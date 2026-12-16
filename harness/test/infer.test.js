@@ -13,7 +13,7 @@ const {Inference, runOnGame} = require('../infer');
 
 const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'sample'));
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
-const spreadKey = (nature, sp) => `${toID(nature)}:${STATS.map(k => sp[k] || 0).join('/')}`;
+const spreadKey = (nature, sp = {}) => `${toID(nature)}:${STATS.map(k => sp[k] || 0).join('/')}`;
 
 function baseOf(species) {
   const {dex} = require('../lib/sd');
@@ -181,4 +181,21 @@ test('inference on Reg M-D newcomers (guessed-set priors) stays consistent with 
       p2: {name: 'b', team: t2, player: g % 3 ? heuristicPlayer() : randomPlayer()}});
     for (const side of ['p1', 'p2']) check(game, side, acc);
   }
+});
+
+test('inference is consistent with the truth on real tournament teams (teams/real)', async () => {
+  const real = loadTeams(path.join(__dirname, '..', '..', 'teams', 'real'));
+  if (!real.length) return;
+  const acc = {prior: [], post: []};
+  const n = +(process.env.INFER_REAL_GAMES || 12);   // more for a sweep
+  const errs = [];
+  for (let g = 0; g < n; g++) {
+    const game = await runBattle({seed: 7700 + g, keepLog: true,
+      p1: {name: 'a', team: real[(5 * g) % real.length].sets, player: heuristicPlayer()},
+      p2: {name: 'b', team: real[(5 * g + 2) % real.length].sets, player: g % 3 ? heuristicPlayer() : randomPlayer()}});
+    for (const side of ['p1', 'p2']) {
+      try { check(game, side, acc); } catch (e) { errs.push(`game ${7700 + g} ${e.message}`); }
+    }
+  }
+  assert.deepStrictEqual(errs, []);
 });

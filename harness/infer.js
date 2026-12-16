@@ -265,9 +265,29 @@ class Belief {
     const totRaw = this.variants.reduce((a, v) => a + v.raw, 0);
     const baseVariant = this.variants.find(v => !v.mega);
     this.particles = [];
+    for (const v of this.variants) v.spreads = spreadsFor(v);
+    // a Mega keeps its base forme's nature and stat points: each variant also takes the other variants' spreads
+    // (10% of its spread mass), so evolving cannot rule out a spread only the other's usage lists
+    if (this.variants.length > 1) {
+      const own = this.variants.map(v => v.spreads);
+      this.variants.forEach((v, vi) => {
+        const have = new Set(v.spreads.map(spreadKey));
+        const extra = [];
+        own.forEach((list, oi) => {
+          if (oi === vi) return;
+          for (const sp of list) {
+            const k = spreadKey(sp);
+            if (!have.has(k)) { have.add(k); extra.push({...sp}); }
+          }
+        });
+        if (!extra.length) return;
+        const ex = extra.reduce((a, x) => a + x.prior, 0) || 1;
+        v.spreads = [...v.spreads.map(x => ({...x, prior: 0.9 * x.prior})),
+          ...extra.map(x => ({...x, prior: 0.1 * x.prior / ex, bg: true}))];
+      });
+    }
     this.variants.forEach((v, vi) => {
       v.prior = v.raw / totRaw;
-      v.spreads = spreadsFor(v);
       v.items = itemsFor(v);
       v.abilities = abilitiesFor(v, baseVariant);
       v.moves = (v.u ? v.u.moves : v.borrowMoves ? v.borrowMoves.moves : []).filter(([m]) => m && dex.moves.get(m).exists).map(([m, f]) => [m, Math.min(0.999, f)]);
@@ -561,6 +581,19 @@ function abilityForCalc(belief, p, mon) {
   return p.ability;
 }
 
+/** Types changed in battle (the typechange volatile: Protean / Libero, Soak, Reflect Type...), for the calc. */
+function battleTypes(mon) {
+  const v = mon && mon.volatiles && mon.volatiles.typechange;
+  if (!v || !v.value) return undefined;
+  const types = String(v.value).split('/').map(x => dex.types.get(x)).filter(x => x.exists).map(x => x.name);
+  return types.length ? types : undefined;
+}
+
+/** Protean / Libero fire once per switch-in (gen 9): once the type has changed, the calc must not add STAB again. */
+function calcAbility(ability, mon) {
+  return ['protean', 'libero'].includes(ability) && battleTypes(mon) ? 'noability' : ability;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 
 class Inference {
@@ -772,8 +805,8 @@ class Inference {
     const ability = mon.megaEvolved ? toID(Object.values(dex.species.get(mon.species).abilities)[0]) : toID(set.ability);
     const item = mon.itemKnown && !mon.item && !opts.keepItem ? '' : set.item;
     const boosts = opts.move ? calcBoosts(mon.boosts, opts.move, ability) : {...mon.boosts};
-    return C.mkPokemon({species: mon.species, nature: set.nature, sp: set.evs, ability, item, boosts,
-      status: mon.status, curHP: opts.curHP !== undefined ? opts.curHP : mon.hp});
+    return C.mkPokemon({species: mon.species, nature: set.nature, sp: set.evs, ability: calcAbility(ability, mon), item,
+      boosts, status: mon.status, curHP: opts.curHP !== undefined ? opts.curHP : mon.hp, types: battleTypes(mon)});
   }
 
   onMoveDamage(ev) {
@@ -785,7 +818,7 @@ class Inference {
     const defMon = t.sides[ev.side].mons.find(m => m.name === ev.mon);
     if (!atkMon || !defMon || ev.sourceSide === ev.side) return;
     if (defMon.volatiles.substitute) return;
-    const field = this.fieldFor(ev.sourceSide, ev.side, atkMon);
+    const field = this.fieldFor(ev.sourceSide, ev.side, atkMon, defMon);
     const spreadHit = !!ev.spread;   // Showdown's [spread] tag = move.spreadHit (0.75x)
     // the calc makes Expanding Force spread in Psychic Terrain even with one target left: no exact model
     if (mv.id === 'expandingforce' && !spreadHit && t.field.terrain === 'psychicterrain') return;
@@ -810,8 +843,9 @@ class Inference {
       b.reweight(p => {
         const s = b.spread(p);
         const ability = abilityForCalc(b, p, atkMon);
-        const att = C.mkPokemon({species: speciesForCalc(b, p, atkMon), nature: s.nature, sp: s.sp, ability,
-          item: itemForCalc(p, atkMon), boosts: calcBoosts(atkMon.boosts, mv.id, ability), status: atkMon.status});
+        const att = C.mkPokemon({species: speciesForCalc(b, p, atkMon), nature: s.nature, sp: s.sp,
+          ability: calcAbility(ability, atkMon), item: itemForCalc(p, atkMon),
+          boosts: calcBoosts(atkMon.boosts, mv.id, ability), status: atkMon.status, types: battleTypes(atkMon)});
         const rs = C.rolls(att, def, move(), field());
         if (!rs || !rs.length) return 1;
         let hit = 0;
@@ -843,7 +877,7 @@ class Inference {
         const s = b.spread(p);
         const ability = abilityForCalc(b, p, defMon);
         const def = C.mkPokemon({species: speciesForCalc(b, p, defMon), nature: s.nature, sp: s.sp,
-          ability, item: heldItem(p), boosts, status});
+          ability: calcAbility(ability, defMon), item: heldItem(p), boosts, status, types: battleTypes(defMon)});
         const maxhp = def.maxHP();
         // HP before: every integer consistent with the shown percentage (100% is exactly full)
         let lo, hi;
@@ -879,18 +913,34 @@ class Inference {
     }
   }
 
-  fieldFor(atkSide, defSide, atkMon) {
+  fieldFor(atkSide, defSide, atkMon, defMon) {
     const t = this.tracker;
     const sc = s => t.sides[s].conditions;
     const f = {weather: t.field.weather, terrain: t.field.terrain, gravity: !!t.field.pseudo.gravity,
       attacker: {helpingHand: !!(atkMon && atkMon.volatiles.helpinghand), tailwind: !!sc(atkSide).tailwind},
       defender: {reflect: !!sc(defSide).reflect, lightScreen: !!sc(defSide).lightscreen,
         auroraVeil: !!sc(defSide).auroraveil}};
-    // Cloud Nine / Air Lock on the field suppress weather
+    // abilities of the active Pokemon that act on the whole field or on an ally: Cloud Nine / Air Lock suppress
+    // weather, Fairy Aura (Mega Floette) powers every Fairy move by 1.33x, an ally's Friend Guard takes 0.75x
     for (const sid of ['p1', 'p2']) for (const m of t.sides[sid].active) {
-      if (m && !m.fainted && ['cloudnine', 'airlock'].includes(m.ability)) f.weather = '';
+      if (!m || m.fainted) continue;
+      const ab = this.knownAbility(sid, m);
+      if (['cloudnine', 'airlock'].includes(ab)) f.weather = '';
+      if (ab === 'fairyaura') f.fairyAura = true;
+      if (ab === 'friendguard' && sid === defSide && m !== defMon) f.defender.friendGuard = true;
     }
     return () => C.mkField(f);
+  }
+
+  /** The ability of an active mon as far as this side knows it (own sets, Mega formes, revealed abilities). */
+  knownAbility(sid, m) {
+    if (m.megaEvolved) return toID(Object.values(dex.species.get(m.species).abilities)[0]);
+    if (m.ability) return m.ability;
+    if (sid === this.side) {
+      const set = this.ownSet(m.name);
+      return set ? toID(set.ability) : '';
+    }
+    return '';
   }
 
   // --- speed / end-of-turn evidence ---------------------------------------------------------------------------
@@ -1112,7 +1162,9 @@ class Inference {
 // CLI: inspect / evaluate on logged games
 
 function truthFor(team, previewSpecies) {
-  return team.find(s => baseIdOf(s.species) === baseIdOf(previewSpecies));
+  const t = team.find(s => baseIdOf(s.species) === baseIdOf(previewSpecies));
+  // a packed team drops an all-zero spread, so unpacked sets may have no evs
+  return t && {...t, evs: {...Object.fromEntries(STATS.map(k => [k, 0])), ...(t.evs || {})}};
 }
 
 function runOnGame(game, side, opts = {}) {
