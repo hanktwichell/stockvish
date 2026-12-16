@@ -280,16 +280,18 @@ impl SearchResult {
 }
 
 /// Value of the position for side 0 after one sample of (c0, c1); with `deep`, the next turn is searched too.
-fn sample_pair(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool) -> f32 {
+/// Also returns how many turn simulations it took.
+fn sample_pair(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool) -> (f32, u32) {
     let mut t = *b;
     {
         let mut cx = Ctx::new(rng);
         advance(&mut t, &mut cx, [c0, c1]);
     }
     if deep {
-        nested_value(&t, rng)
+        let (v, n) = nested_value_count(&t, rng);
+        (v, n + 1)
     } else {
-        eval::evaluate(&t)
+        (eval::evaluate(&t), 1)
     }
 }
 
@@ -343,8 +345,12 @@ pub fn reduced_candidates(b: &Battle, side: usize) -> Vec<Choice> {
 
 /// The value (side 0) of a position by a one-sample matrix game over the next turn's reduced choices.
 pub fn nested_value(b: &Battle, rng: &mut Xoshiro) -> f32 {
+    nested_value_count(b, rng).0
+}
+
+fn nested_value_count(b: &Battle, rng: &mut Xoshiro) -> (f32, u32) {
     if b.ended || b.request != RequestKind::Move {
-        return eval::evaluate(b);
+        return (eval::evaluate(b), 0);
     }
     let c0 = reduced_candidates(b, 0);
     let c1 = reduced_candidates(b, 1);
@@ -352,10 +358,10 @@ pub fn nested_value(b: &Battle, rng: &mut Xoshiro) -> f32 {
     let mut m = vec![0f32; r * c];
     for i in 0..r {
         for j in 0..c {
-            m[i * c + j] = sample_pair(b, c0[i], c1[j], rng, false);
+            m[i * c + j] = sample_pair(b, c0[i], c1[j], rng, false).0;
         }
     }
-    nash::solve(&m, r, c, 200).value
+    (nash::solve(&m, r, c, 200).value, (r * c) as u32)
 }
 
 pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
@@ -399,12 +405,15 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
             (d, t, mine[i])
         }
     };
+    let cost = std::sync::atomic::AtomicU64::new(0);
     let run = |work: &[usize], round: u64, deep: bool| -> Vec<(usize, f32)> {
         if threads == 1 || (work.len() < 64 && !deep) {
             let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15));
             return work.iter().map(|&idx| {
                 let (d, a, c) = pair(idx);
-                (idx, sample_pair(d, a, c, &mut rng, deep))
+                let (v, n) = sample_pair(d, a, c, &mut rng, deep);
+                cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
+                (idx, v)
             }).collect();
         }
         let chunk = work.len().div_ceil(threads);
@@ -414,11 +423,14 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
                 .enumerate()
                 .map(|(ti, w)| {
                     let pair = &pair;
+                    let cost = &cost;
                     s.spawn(move || {
                         let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40));
                         w.iter().map(|&idx| {
                             let (d, a, c) = pair(idx);
-                            (idx, sample_pair(d, a, c, &mut rng, deep))
+                            let (v, n) = sample_pair(d, a, c, &mut rng, deep);
+                            cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
+                            (idx, v)
                         }).collect::<Vec<_>>()
                     })
                 })
@@ -450,13 +462,18 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
         sum[idx] += v as f64;
         cnt[idx] += 1;
     }
-    sims += all.len() as u64;
+    sims = cost.load(std::sync::atomic::Ordering::Relaxed);
     let (mut sol, _) = solve(&sum, &cnt, &dsum, &dcnt);
     let budget = |sims: u64| (p.max_sims == 0 || sims < p.max_sims) && (t0.elapsed().as_millis() as u64) < p.time_ms;
     let shallow_ms = ((1.0 - p.deep.clamp(0.0, 1.0)) * p.time_ms as f32) as u64;
     while budget(sims) {
         round += 1;
-        if p.deep > 0.0 && (t0.elapsed().as_millis() as u64) >= shallow_ms {
+        let deep_now = if p.max_sims > 0 {
+            sims as f32 >= (1.0 - p.deep.clamp(0.0, 1.0)) * p.max_sims as f32 || (t0.elapsed().as_millis() as u64) >= shallow_ms
+        } else {
+            (t0.elapsed().as_millis() as u64) >= shallow_ms
+        };
+        if p.deep > 0.0 && deep_now {
             // two-turn lookahead on the pairs the equilibrium plays, fewest deep samples first
             let mut pri: Vec<(f32, usize)> = (0..n)
                 .map(|idx| {
@@ -472,7 +489,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
                 dsum[idx] += v as f64;
                 dcnt[idx] += 1;
             }
-            sims += work.len() as u64;
+            sims = cost.load(std::sync::atomic::Ordering::Relaxed);
             sol = solve(&sum, &cnt, &dsum, &dcnt).0;
             continue;
         }
@@ -495,7 +512,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
             sum[idx] += v as f64;
             cnt[idx] += 1;
         }
-        sims += work.len() as u64;
+        sims = cost.load(std::sync::atomic::Ordering::Relaxed);
         sol = solve(&sum, &cnt, &dsum, &dcnt).0;
     }
     let opp_policy = sol.col[..theirs.len()].to_vec();

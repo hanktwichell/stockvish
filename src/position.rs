@@ -275,6 +275,7 @@ fn apply_volatile(m: &mut Mon, v: &str) {
         "torment" => m.vol.torment = true,
         "imprison" => m.vol.imprison = true,
         "mustrecharge" => m.vol.recharge = true,
+        "lockedmove" => m.vol.locked_move = a.and_then(|x| d.move_id(x)).map(|id| (id, 1, 0)),
         "syrupbomb" => m.vol.syrup_bomb = num(a).max(1) as u8,
         "charge" => m.vol.charge = true,
         "tarshot" => m.vol.tar_shot = true,
