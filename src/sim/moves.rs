@@ -62,6 +62,14 @@ impl Battle {
         }
         let mv = d.mv(mid);
 
+        // Destiny Bond ends when its user tries any other move (onBeforeMove / onMoveAborted); a repeated Destiny
+        // Bond removes it in onPrepareHit and fails
+        self.destiny_bond_repeat = false;
+        if m.vol.destiny_bond {
+            self.mm(p).vol.destiny_bond = false;
+            self.destiny_bond_repeat = mid == k.m_destinybond;
+        }
+
         // ---- BeforeMove (Glaive Rush's drawback ends first, priority 100)
         if m.vol.glaive_rush > 0 {
             self.mm(p).vol.glaive_rush = 0;
@@ -335,6 +343,11 @@ impl Battle {
 
     /// The RedirectTarget event: Follow Me / Rage Powder on the user's foes (priority 1), then Lightning Rod /
     /// Storm Drain on any other active Pokémon (the last handler's answer wins, as in Showdown's runEvent).
+    #[inline]
+    fn redirect_before(a: (i32, u32), b: (i32, u32)) -> bool {
+        a.0 > b.0 || (a.0 == b.0 && a.1 < b.1)
+    }
+
     fn redirect(&self, p: Pos, am: &ActiveMove, t: Pos) -> Pos {
         let k = ids();
         let sa = self.ability(p);
@@ -342,8 +355,9 @@ impl Battle {
             return t;
         }
         // Showdown's priorityEvent('RedirectTarget'): handlers by priority (Follow Me / Rage Powder 1, Lightning Rod /
-        // Storm Drain 0), then the holder's action speed (fastest first); the first that answers wins.
-        let mut best: Option<(i32, Pos)> = None;
+        // Storm Drain 0), then the holder's action speed (fastest first), then the older abilityState (Showdown's
+        // compareRedirectOrder, a stable sort: no random tie-break); the first that answers wins.
+        let mut best: Option<((i32, u32), Pos)> = None;
         let fs = p.foe_side();
         for slot in 0..2 {
             let q = Pos::new(fs, slot);
@@ -361,9 +375,9 @@ impl Battle {
                 false
             };
             if ok {
-                let sp = self.action_speed(q);
-                if best.map_or(true, |(bs, _)| sp > bs) {
-                    best = Some((sp, q));
+                let key = (self.action_speed(q), self.m(q).ability_order);
+                if best.map_or(true, |(bk, _)| Self::redirect_before(key, bk)) {
+                    best = Some((key, q));
                 }
             }
         }
@@ -382,9 +396,9 @@ impl Battle {
                 if q == p || !self.is_active_alive(q) || self.ability(q) != a || !self.valid_target(p, q, tt) {
                     continue;
                 }
-                let sp = self.action_speed(q);
-                if best.map_or(true, |(bs, _)| sp > bs) {
-                    best = Some((sp, q));
+                let key = (self.action_speed(q), self.m(q).ability_order);
+                if best.map_or(true, |(bk, _)| Self::redirect_before(key, bk)) {
+                    best = Some((key, q));
                 }
             }
             if let Some((_, q)) = best {
@@ -1422,7 +1436,9 @@ impl Battle {
                     self.cure_status(cx, t);
                 }
                 if self.item(t) == k.i_ejectbutton && self.can_switch(t.side as usize) && !self.m(t).force_switch && !self.any_switch_flag() {
-                    self.mm(t).switch_flag = true;
+                    let m = self.mm(t);
+                    m.switch_flag = true;
+                    m.switch_by_move = false;
                     self.consume_item(cx, t);
                 } else if self.item(t) == k.i_redcard && self.is_active_alive(p) && self.can_switch(p.side as usize) && !self.m(p).force_switch && !self.m(t).force_switch {
                     self.consume_item(cx, t);
@@ -1439,8 +1455,10 @@ impl Battle {
         true
     }
 
+    /// Eject Button's `switchFlag === true` check: a switch flag from a U-turn-like move doesn't count (Champions'
+    /// Eject Button no longer cancels the attacker's switch either).
     fn any_switch_flag(&self) -> bool {
-        Battle::all_positions().iter().any(|&q| self.mon(q).map_or(false, |m| m.switch_flag))
+        Battle::all_positions().iter().any(|&q| self.mon(q).map_or(false, |m| m.switch_flag && !m.switch_by_move))
     }
 
     fn apply_recoil(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, total: u32) {
@@ -1685,7 +1703,9 @@ impl Battle {
         if mv.self_switch && self.is_active_alive(p) && self.can_switch(p.side as usize) {
             let parting_ok = !(mid == k.m_partingshot) || res.iter().any(|r| r.is_some());
             if parting_ok && any_ok {
-                self.mm(p).switch_flag = true;
+                let m = self.mm(p);
+                m.switch_flag = true;
+                m.switch_by_move = true;
             }
             if mid == k.m_batonpass {
                 self.mm(p).vol.baton_pass = true;
@@ -1938,6 +1958,9 @@ impl Battle {
                 true
             }
             "destinybond" => {
+                if std::mem::take(&mut self.destiny_bond_repeat) {
+                    return false;
+                }
                 self.mm(t).vol.destiny_bond = true;
                 true
             }
@@ -1954,7 +1977,11 @@ impl Battle {
                 true
             }
             "healblock" => {
-                self.mm(t).vol.heal_block = 2;
+                // Psychic Noise's 2 turns; on a Pokémon already blocked, onRestart keeps the old count
+                let m = self.mm(t);
+                if m.vol.heal_block == 0 {
+                    m.vol.heal_block = 2;
+                }
                 true
             }
             "aquaring" => {
@@ -2227,6 +2254,8 @@ impl Battle {
             let (a, b) = (self.m(p).ability, self.m(t).ability);
             self.mm(p).ability = b;
             self.mm(t).ability = a;
+            self.new_ability_state(p);
+            self.new_ability_state(t);
             return Some(true);
         }
         if mid == k.m_entrainment || mid == k.m_roleplay || mid == k.m_doodle {
@@ -2234,14 +2263,17 @@ impl Battle {
             let b = self.m(t).ability;
             if mid == k.m_entrainment {
                 self.mm(t).ability = a;
+                self.new_ability_state(t);
             } else {
                 self.mm(p).ability = b;
+                self.new_ability_state(p);
             }
             return Some(true);
         }
         if mid == k.m_worryseed || mid == k.m_simplebeam {
             let to = if mid == k.m_worryseed { k.a_insomnia } else { k.a_simple };
             self.mm(t).ability = to;
+            self.new_ability_state(t);
             return Some(true);
         }
         if mid == k.m_coaching || mid == k.m_howl || mid == k.m_aromaticmist || mid == k.m_decorate {
@@ -2249,8 +2281,32 @@ impl Battle {
                 return Some(self.boost(cx, t, &b, Some(p), Some(mid), false));
             }
         }
-        if mid == k.m_afteryou || mid == k.m_quash || mid == k.m_instruct {
-            // reorder effects are not modelled
+        if mid == k.m_afteryou || mid == k.m_quash {
+            // queue.willMove(target): After You moves it to the front (order 3), Quash to after every move (201)
+            let me = self.m(t).team_index;
+            let n = self.qlen as usize;
+            let Some(i) = self.queue[..n]
+                .iter()
+                .position(|a| a.kind == ActionKind::Move && a.side == t.side && a.slot == t.slot && a.mon == me)
+            else {
+                return Some(false);
+            };
+            if mid == k.m_quash {
+                self.queue[i].order = 201;
+                cx.add(|| format!("|-activate|{}|move: Quash", self.ident(t)));
+            } else {
+                let mut a = self.queue[i];
+                a.order = 3;
+                for j in (1..=i).rev() {
+                    self.queue[j] = self.queue[j - 1];
+                }
+                self.queue[0] = a;
+                cx.add(|| format!("|-activate|{}|move: After You", self.ident(t)));
+            }
+            return Some(true);
+        }
+        if mid == k.m_instruct {
+            // the repeat is not modelled
             return Some(self.queued_move(t).is_some());
         }
         if mid == k.m_memento {
@@ -2450,8 +2506,19 @@ impl Battle {
         if self.mon(t).map_or(false, |m| m.hp == 0 && m.vol.destiny_bond) && self.is_active_alive(p) && t.side != p.side {
             self.faint_queue_push(p);
         }
-        // KO effects on the attacker (Moxie, Chilling Neigh, Eelevate...)
-        if self.mon(t).map_or(false, |m| m.hp == 0) && self.is_active_alive(p) {
+        // KO effects on the attacker (Moxie, Chilling Neigh, Eelevate...): Showdown's onSourceAfterFaint, run as the
+        // faint is resolved, when the foe side's pokemonLeft has already dropped (no boost after the last KO)
+        let foe_left_after = || {
+            let side = &self.sides[t.side as usize];
+            let standing = side.mons[..side.n as usize].iter().filter(|m| !m.fainted && m.hp > 0).count();
+            // KO'd but not yet resolved Pokémon later in the faint order still count
+            let later = (0..2u8)
+                .filter(|&sl| sl > t.slot)
+                .filter(|&sl| self.mon(Pos::new(t.side as usize, sl as usize)).map_or(false, |m| m.hp == 0 && !m.fainted))
+                .count();
+            standing + later
+        };
+        if self.mon(t).map_or(false, |m| m.hp == 0) && self.is_active_alive(p) && (t.side == p.side || foe_left_after() > 0) {
             let sa = self.ability(p);
             if sa == k.a_moxie || sa == k.a_chillingneigh {
                 self.boost(cx, p, &[1, 0, 0, 0, 0, 0, 0], Some(p), None, false);

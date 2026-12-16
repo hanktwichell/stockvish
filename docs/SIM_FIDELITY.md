@@ -18,6 +18,9 @@ value f.
 | batch 6 | 2 | 200 | 200 | 200 |
 | batch 6 | 3 | 200 | 200 | 200 |
 | batch 6 | 4 | 199 | 198 | 198 |
+| batch 7 | 1-8 (each) | 200 | 200 | 200 |
+| batch 7, 1000 games | 9 | 1000 | 1000 | 1000 |
+| batch 7, 1000 games | 10 | 996 | 999 | 999 |
 
 ## Fixed so far
 
@@ -66,6 +69,27 @@ value f.
   fainted or left is skipped without the queue re-sort (Showdown's `runAction` returns early); Flash Fire makes the
   rest of the move unmissable (`move.accuracy = true`).
 
+- Batch 7: Destiny Bond ends at the user's next move, and a second one in a row fails; Quash (the action moves to
+  the back, order 201) and After You (to the front); Moxie and other KO boosts need a foe left after the faint;
+  a slot that passes on a switch request keeps its switch flag and is asked again right after the switch action
+  (U-turn beside an Emergency Exit); Champions' Eject Button ignores a U-turn-like switch flag and no longer cancels
+  the attacker's switch (both switch); Psychic Noise on a Pokémon already heal-blocked keeps the old count
+  (onRestart); redirectors tied on speed go by the older ability state (Showdown's compareRedirectOrder, no random
+  tie-break: the Pokémon that switched in, Mega Evolved or changed ability first wins).
+
 ## Known remaining mismatches
 
-See the per-step reports of the last run; categories are listed in the table history above.
+None show up in the 200-game runs of seeds 1 to 8. Mechanics known to be missing or approximated, each too rare in
+the random games to have shown a mismatch:
+
+- Instruct isn't modelled (the move does nothing).
+- Emergency Exit after a switch-in's hazard damage (Showdown's runSwitch EmergencyExit) isn't implemented.
+- Magician isn't implemented (its holders always carry an item in these teams); Frisk only logs.
+- Steel Roller hitting a Substitute (onAfterSubDamage clearing the terrain) isn't handled.
+- Sticky Hold against Knock Off.
+- A chosen switch by a Pokémon that fainted earlier in the turn, and Mega Evolution of a fainted Pokémon, follow
+  the simple path, not Showdown's exact action skipping.
+- Ties in Ally Switch and side-condition ordering aren't shuffled the way Showdown does.
+- Moxie-like faint order with several Pokémon fainting at once is approximated by slot order.
+- When a slot that passed is asked again for its switch, the incoming Pokémon's switch-in effects have already run
+  (Showdown queues them as a runSwitch action after the new request).

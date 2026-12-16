@@ -69,6 +69,8 @@ impl Battle {
             faint_counter: 0,
             move_not_fail: false,
             bouncing: false,
+            destiny_bond_repeat: false,
+            ability_order: 0,
         }
     }
 
@@ -409,27 +411,7 @@ impl Battle {
                 return;
             }
             // mid-turn switches (U-turn, Parting Shot, Eject Button...)
-            let mut any = false;
-            for s in 0..2 {
-                let mut mask = 0u8;
-                for slot in 0..2 {
-                    let p = Pos::new(s, slot);
-                    if let Some(m) = self.mon(p) {
-                        if m.switch_flag {
-                            if self.can_switch(s) && m.alive() {
-                                mask |= 1 << slot;
-                            } else {
-                                self.mm(p).switch_flag = false;
-                            }
-                        }
-                    }
-                }
-                self.switch_mask[s] = mask;
-                any |= mask != 0;
-            }
-            if any {
-                self.request = RequestKind::Switch;
-                self.mid_turn = true;
+            if self.request_flagged_switches() {
                 return;
             }
             // gen 8+: speeds are updated and the queue re-sorted before each move
@@ -500,6 +482,11 @@ impl Battle {
         if self.ended {
             return;
         }
+        // a slot that passed keeps its switch flag (U-turn beside an Emergency Exit with one Pokémon left on the
+        // bench): Showdown asks for it right after the switch action, before the rest of the queue
+        if self.mid_turn && self.request_flagged_switches() {
+            return;
+        }
         self.request = RequestKind::Move;
         if self.mid_turn && self.qlen > 0 {
             self.update_queue_speeds();
@@ -510,6 +497,34 @@ impl Battle {
         } else {
             self.run(cx);
         }
+    }
+
+    /// Showdown's switchFlag check at the end of runAction: a switch request for every active Pokémon whose
+    /// switch flag is up (cleared where the side can't switch). True when a request was made.
+    fn request_flagged_switches(&mut self) -> bool {
+        let mut any = false;
+        for s in 0..2 {
+            let mut mask = 0u8;
+            for slot in 0..2 {
+                let p = Pos::new(s, slot);
+                if let Some(m) = self.mon(p) {
+                    if m.switch_flag {
+                        if self.can_switch(s) && m.alive() {
+                            mask |= 1 << slot;
+                        } else {
+                            self.mm(p).switch_flag = false;
+                        }
+                    }
+                }
+            }
+            self.switch_mask[s] = mask;
+            any |= mask != 0;
+        }
+        if any {
+            self.request = RequestKind::Switch;
+            self.mid_turn = true;
+        }
+        any
     }
 
     /// Runs one action; false when it was skipped the way Showdown's `runAction` returns early.
@@ -590,6 +605,13 @@ impl Battle {
 
     /// Showdown's switchIn: `t` (team index) takes field slot `p`. `effects` = whether the outgoing Pokémon's
     /// switch-out effects run (they don't for a fainted one).
+    /// Showdown's setAbility makes a new abilityState (a new effectOrder).
+    pub fn new_ability_state(&mut self, p: Pos) {
+        self.ability_order += 1;
+        let ao = self.ability_order;
+        self.mm(p).ability_order = ao;
+    }
+
     pub fn switch_in(&mut self, cx: &mut Ctx, p: Pos, t: u8, _effects: bool) {
         let k = ids();
         let s = p.side as usize;
@@ -631,7 +653,10 @@ impl Battle {
             order.swap(a, b);
         }
         self.sides[s].active[p.slot as usize] = t;
+        self.ability_order += 1;
+        let ao = self.ability_order;
         let m = &mut self.sides[s].mons[t as usize];
+        m.ability_order = ao;
         m.active = true;
         m.active_turns = 0;
         m.move_actions = 0;
@@ -871,6 +896,7 @@ impl Battle {
                 let qa = self.ability(q);
                 if qa != NO_ABILITY && qa != k.a_trace && !dex().ability(qa).cant_suppress && qa != k.a_illusion {
                     self.mm(p).ability = qa;
+                    self.new_ability_state(p);
                     self.ability_on_start(cx, p);
                 }
             }
@@ -1003,6 +1029,7 @@ impl Battle {
             m.weight_hg = sp.weight_hg;
             m.can_mega = None;
         }
+        self.new_ability_state(p);
         self.sides[s].mega_used = true;
         for i in 0..self.sides[s].n as usize {
             self.sides[s].mons[i].can_mega = None;

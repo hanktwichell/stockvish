@@ -238,6 +238,9 @@ pub struct Mon {
     pub last_item: ItemId,
     pub ability: AbilityId,
     pub base_ability: AbilityId,
+    /// Showdown's abilityState.effectOrder: when the current ability's state was made (switch-in, Mega Evolution,
+    /// an ability change). Breaks speed ties between redirectors.
+    pub ability_order: u32,
     pub moves: [MoveId; 4],
     pub pp: [u8; 4],
     pub nmoves: u8,
@@ -262,6 +265,9 @@ pub struct Mon {
     pub stats_raised_this_turn: bool,
     pub stats_lowered_this_turn: bool,
     pub switch_flag: bool,
+    /// The switch flag came from the user's own move (U-turn...): Showdown's string switchFlag, which Eject
+    /// Button's `switchFlag === true` check ignores. Read only while `switch_flag` is up.
+    pub switch_by_move: bool,
     /// Showdown's forceSwitchFlag: dragged out (Roar, Dragon Tail, Red Card) at the end of the action.
     pub force_switch: bool,
     pub weight_hg: u32,
@@ -304,6 +310,7 @@ impl Mon {
             last_item: set.item,
             ability: set.ability,
             base_ability: set.ability,
+            ability_order: 0,
             moves,
             pp,
             nmoves: set.moves.len().min(4) as u8,
@@ -325,6 +332,7 @@ impl Mon {
             stats_raised_this_turn: false,
             stats_lowered_this_turn: false,
             switch_flag: false,
+            switch_by_move: false,
             force_switch: false,
             weight_hg: sp.weight_hg,
             started: false,
@@ -535,6 +543,10 @@ pub struct Battle {
     pub move_not_fail: bool,
     /// Transient: the next use_move is a move bounced by Magic Bounce / Magic Coat.
     pub bouncing: bool,
+    /// Transient: the Destiny Bond being used had one still up (its onPrepareHit then fails).
+    pub destiny_bond_repeat: bool,
+    /// Counter behind `Mon::ability_order`.
+    pub ability_order: u32,
 }
 
 impl Battle {

@@ -332,7 +332,9 @@ impl Battle {
         if !self.can_switch(p.side as usize) || m.force_switch || m.switch_flag {
             return;
         }
-        self.mm(p).switch_flag = true;
+        let m = self.mm(p);
+        m.switch_flag = true;
+        m.switch_by_move = false;
         cx.add(|| format!("|-activate|{}|ability: {}", self.ident(p), if ab == k.a_wimpout { "Wimp Out" } else { "Emergency Exit" }));
     }
 
