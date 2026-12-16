@@ -151,3 +151,5 @@ See the log at the end of this file.
   not significant); drawing without the choices under 15% (`cut=0.15`): 156-144 (+14).
 - Lookahead by greedy rollouts (spec `r=N`) instead of the next turn's matrix game: 2 turns 144-156 (-14), 4 turns
   125-175 (-58). The matrix game stays.
+- Share of the time for the two-turn phase at 150 ms: 0.3 151-149, 0.8 142-158 against 0.5. Flat: the search's
+  settings are not what limits it now.
