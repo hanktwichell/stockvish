@@ -23,6 +23,9 @@ pub enum Cause {
     Item,
     Status,
     Weather,
+    /// A confusion self-hit: Showdown gives it effectType Move (Magic Guard lets it through; Sturdy and Focus
+    /// Sash apply).
+    Confusion,
     Other,
 }
 
@@ -237,7 +240,7 @@ impl Battle {
             return 0;
         }
         let mut dmg = amount.max(1);
-        let is_move = matches!(cause, Cause::Move(..));
+        let is_move = matches!(cause, Cause::Move(..) | Cause::Confusion);
         let ab = self.ability(p);
         // Magic Guard: only move damage.
         if !is_move && ab == k.a_magicguard {
@@ -267,11 +270,18 @@ impl Battle {
                 }
             }
         }
+        let src_bit = match cause {
+            Cause::Move(s, _) => self.mon(s).map_or(0, |src| 1u16 << (s.side as u16 * 6 + src.team_index as u16)),
+            _ => 0,
+        };
         let m = self.mm(p);
         let lost = dmg.min(m.hp as u32);
         m.hp -= lost as u16;
         if lost > 0 {
             m.hurt_this_turn = true;
+        }
+        if lost > 0 {
+            m.hurt_by |= src_bit;
         }
         if is_move {
             m.last_damage_taken = lost as u16;
@@ -288,7 +298,7 @@ impl Battle {
                 Cause::Weather => format!("|[from] {}", self.field.weather.id()),
                 Cause::Item => "|[from] item".to_string(),
                 Cause::Ability(_) => "|[from] ability".to_string(),
-                Cause::Other => String::new(),
+                Cause::Other | Cause::Confusion => String::new(),
             };
             cx.add(|| format!("|-damage|{}|{}{}", id, hp, from));
         }
@@ -508,8 +518,63 @@ impl Battle {
             if self.mon(p).map_or(false, |m| m.vol.disguise_busted) {
                 self.disguise_bust(cx, p);
             }
+            self.commander_update(cx, p);
             self.update_items(cx, p);
         }
+    }
+
+    /// Commander's Update (also its onStart and onAnySwitchIn): a Tatsugiri beside a Dondozo jumps into its mouth.
+    /// The Tatsugiri's queued actions are cancelled and it stays in until the Dondozo is gone; the Dondozo gets +2
+    /// in every stat but HP and accuracy/evasion and can't leave.
+    pub fn commander_update(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        if !self.is_active_alive(p) || self.ability(p) != k.a_commander {
+            return;
+        }
+        let ally = self.ally_alive(p);
+        if self.m(p).switch_flag || ally.map_or(false, |a| self.m(a).switch_flag) {
+            return;
+        }
+        let d = dex();
+        let ok = d.sp(self.m(p).species).base_species == "tatsugiri"
+            && ally.map_or(false, |a| d.sp(self.m(a).species).base_species == "dondozo");
+        let Some(a) = ally.filter(|_| ok) else {
+            if self.m(p).vol.commanding {
+                self.mm(p).vol.commanding = false;
+            }
+            return;
+        };
+        if self.m(p).vol.commanding || self.m(a).vol.commanded.is_some() {
+            return;
+        }
+        self.cancel_action(p);
+        cx.add(|| format!("|-activate|{}|ability: Commander|[of] {}", self.ident(p), self.ident(a)));
+        let ti = self.m(p).team_index;
+        self.mm(p).vol.commanding = true;
+        self.mm(a).vol.commanded = Some(ti);
+        self.boost_ex(cx, a, &[2, 2, 2, 2, 2, 0, 0], Some(p), BoostEffect::Other, false);
+    }
+
+    /// Showdown's queue.cancelAction: every queued action of the Pokémon at `p` goes.
+    pub fn cancel_action(&mut self, p: Pos) {
+        let me = self.m(p).team_index;
+        self.cancel_actions_of(p.side, me);
+    }
+
+    /// cancelAction by identity: side and team index.
+    pub fn cancel_actions_of(&mut self, side: u8, me: u8) {
+        let p = Pos::new(side as usize, 0);
+        let n = self.qlen as usize;
+        let mut w = 0;
+        for i in 0..n {
+            let a = self.queue[i];
+            if a.kind != ActionKind::Residual && a.side == p.side && a.mon == me {
+                continue;
+            }
+            self.queue[w] = a;
+            w += 1;
+        }
+        self.qlen = w as u8;
     }
 
     /// Disguise's Update: Mimikyu-Busted (permanent) and an eighth of its HP.

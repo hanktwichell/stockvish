@@ -174,3 +174,17 @@ See the log at the end of this file.
   docs/TEAMS.md now, run 3's team B.
 - A second seed, closed sheets, engine on both sides: team A 61-39, team B 44-56. Over the three 100-game Showdown
   runs: A 180-120 (60%), B 155-145 (52%).
+- Commander in the simulator (Showdown's Champions mod): the Tatsugiri jumps into an allied Dondozo on its own
+  entry, the Dondozo's, or any Update (its queued actions cancelled, `|-activate|...|ability: Commander`), the Dondozo
+  gets +2 Atk/Def/SpA/SpD/Spe and is trapped, neither can be dragged out, the Dondozo can't pivot or Baton Pass, Eject
+  Button doesn't fire on either; the Tatsugiri only passes, nothing hits it (Helping Hand aside), single-target moves
+  at it go at the other foe and spread moves skip it; it leaves when the Dondozo faints. Order Up adds +1 Def
+  (Droopy), Spe (Stretchy) or Atk (Curly, and Megas). The position importer and the harness's tracker read the
+  volatiles from Showdown's log. Differential test on `teams/test/commander.txt` (four teams, Commander active in
+  about 1 game in 3): 900/900 identical, and 1,000/1,000 at f=0.5 on two more seeds. The engine in Showdown with
+  those teams: no fallbacks in 835 decisions over 64 games (it had needed one for every commanding turn).
+- Found on the way, all now matching Showdown: Avalanche and Revenge double only against the Pokémon that hurt
+  the user this turn (they doubled after any hit); Follow Me and Rage Powder turn Dragon Darts into a single-target
+  move; Dragon Darts aimed at a fainted ally goes at a random foe; confusion self-hits get past Magic Guard (they
+  count as a move: Sturdy and Focus Sash apply); a Pokémon forced out loses its queued move even if it is dragged
+  back in the same turn.

@@ -31,6 +31,10 @@ impl Battle {
     pub fn can_choose_switch(&self, p: Pos) -> bool {
         let k = ids();
         let m = self.m(p);
+        // Commander's volatiles trap at priority -11, past Shed Shell and Ghost
+        if m.vol.commanding || m.vol.commanded.is_some() {
+            return false;
+        }
         if m.has_type(Type::Ghost) || self.item(p) == k.i_shedshell {
             return true;
         }
@@ -217,6 +221,10 @@ impl Battle {
             return vec![SlotChoice::Pass];
         }
         let m = self.m(p);
+        // Commander: a Tatsugiri inside its Dondozo only passes
+        if m.vol.commanding {
+            return vec![SlotChoice::Pass];
+        }
         let mut v = vec![];
         let can_mega = m.can_mega.is_some() && !self.sides[side].mega_used;
         let forced = m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge;

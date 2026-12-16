@@ -47,7 +47,7 @@ async function shard(a, start, games, onGame) {
     const rec = {game: g, winner, turns: res.turns, errors: res.errors.length, teams: [t1.name, t2.name]};
     if (a.logs) {
       fs.mkdirSync(a.logs, {recursive: true});
-      fs.writeFileSync(`${a.logs}/game${String(g).padStart(4, '0')}.json`, JSON.stringify({...rec, aSide, log: res.log}));
+      fs.writeFileSync(`${a.logs}/game${String(g).padStart(4, '0')}.json`, JSON.stringify({...rec, aSide, errorList: res.errors, log: res.log}));
     }
     onGame(rec);
   }

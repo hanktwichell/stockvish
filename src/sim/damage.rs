@@ -221,7 +221,9 @@ impl Battle {
             return if t.move_this_turn.is_some() { bp * 2 } else { bp };
         }
         if id == k.m_avalanche || id == k.m_revenge {
-            return if s.hurt_this_turn { bp * 2 } else { bp };
+            // damaged by this target this turn (Showdown's attackedBy)
+            let bit = 1u16 << (target.side as u16 * 6 + t.team_index as u16);
+            return if s.hurt_by & bit != 0 { bp * 2 } else { bp };
         }
         if id == k.m_assurance {
             return if t.hurt_this_turn { bp * 2 } else { bp };

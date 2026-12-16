@@ -522,6 +522,9 @@ class Tracker {
     if (!m) return;
     m.fainted = true;
     m.hp = 0;
+    if (m.volatiles.commanded) {
+      for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
+    }
     this.events.push({type: 'faint', turn: this.turn, side: m.side, mon: m.name});
   }
 
@@ -754,6 +757,12 @@ class Tracker {
       m.protectCount = 0;
       m.protectedThisTurn = false;
       for (const v of STALL_MOVES) delete m.volatiles[v];
+    }
+    if (m && effectId(eff) === 'commander' && kw.of) {
+      // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints
+      const ally = this.mon(kw.of);
+      m.volatiles.commanding = {};
+      if (ally) ally.volatiles.commanded = {};
     }
     if (m) {
       if (/^ability: /i.test(eff)) this.revealAbility(m, effectId(eff));

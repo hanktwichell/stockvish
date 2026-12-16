@@ -639,6 +639,9 @@ impl Battle {
                 passed = Some(om);
             }
             if om.alive() {
+                // Showdown's switchIn: a Pokémon forced out (Whirlwind, Eject Button...) loses its queued actions,
+                // even if it is dragged back in this turn
+                self.cancel_actions_of(p.side, old);
                 // SwitchOut: Regenerator, Natural Cure
                 let ab = if om.vol.ability_suppressed { NO_ABILITY } else { om.ability };
                 let m = &mut self.sides[s].mons[old as usize];
@@ -733,6 +736,7 @@ impl Battle {
         m.move_this_turn = None;
         m.times_attacked = 0;
         m.hurt_this_turn = false;
+        m.hurt_by = 0;
         m.newly_switched = true;
         m.switch_flag = false;
         m.force_switch = false;
@@ -802,7 +806,15 @@ impl Battle {
                 hs.push((-2, rank, 9, q));
             }
         }
-        hs.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+        // Commander's onAnySwitchIn (priority -2), once per holder on the field (an ability: subOrder 7)
+        for &(_, q) in &all {
+            if self.ability(q) == k.a_commander {
+                let rank = all.iter().position(|x| x.1 == q).unwrap_or(9);
+                hs.push((-2, rank, 10, q));
+            }
+        }
+        let so = |x: u8| if x == 10 { 7 } else { x };
+        hs.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(so(a.2).cmp(&so(b.2))));
         for &(_, _, sub, p) in &hs {
             if !self.is_active_alive(p) {
                 continue;
@@ -811,6 +823,7 @@ impl Battle {
                 4 => self.entry_hazards(cx, p),
                 7 => self.ability_on_start(cx, p),
                 9 => self.white_herb(cx, p),
+                10 => self.commander_update(cx, p),
                 _ => {
                     self.item_on_start(cx, p);
                     self.mm(p).started = true;
@@ -880,6 +893,8 @@ impl Battle {
                 }
                 self.boost_ex(cx, q, &[-1, 0, 0, 0, 0, 0, 0], Some(p), super::effects::BoostEffect::Intimidate, true);
             }
+        } else if ab == k.a_commander {
+            self.commander_update(cx, p);
         } else if ab == k.a_drought {
             self.set_weather(cx, Weather::Sun, Some(p));
         } else if ab == k.a_drizzle {
@@ -1604,6 +1619,7 @@ impl Battle {
                     m.stats_raised_this_turn = false;
                     m.stats_lowered_this_turn = false;
                     m.hurt_this_turn = false;
+                    m.hurt_by = 0;
                 }
                 m.last_damage_taken = 0;
                 if !m.fainted {

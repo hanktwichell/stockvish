@@ -283,7 +283,24 @@ fn apply_volatile(m: &mut Mon, v: &str) {
         "glaiverush" => m.vol.glaive_rush = 1,
         "flashfire" => m.vol.flash_fire = true,
         "lastmove" => m.last_move = a.and_then(|x| d.move_id(x)),
+        // Commander: the Dondozo's Tatsugiri is linked once both sides are built (`link_commander`)
+        "commanding" => m.vol.commanding = true,
+        "commanded" => m.vol.commanded = Some(u8::MAX),
         _ => {}
+    }
+}
+
+/// A commanded Dondozo's Tatsugiri is the commanding Pokémon beside it (Order Up reads its forme).
+fn link_commander(b: &mut Battle) {
+    for s in 0..2 {
+        for slot in 0..2 {
+            let (i, j) = (b.sides[s].active[slot], b.sides[s].active[1 - slot]);
+            if i == NONE || b.sides[s].mons[i as usize].vol.commanded.is_none() {
+                continue;
+            }
+            let t = if j != NONE && b.sides[s].mons[j as usize].vol.commanding { j } else { u8::MAX };
+            b.sides[s].mons[i as usize].vol.commanded = Some(t);
+        }
     }
 }
 
@@ -439,6 +456,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
         // Showdown numbers its Pokémon with the actives first; our team indices follow the state's order
         side_ref.order = [0, 1, 2, 3, 4, 5];
     }
+    link_commander(&mut b);
     b.request = match request {
         "teampreview" => RequestKind::TeamPreview,
         "switch" => RequestKind::Switch,

@@ -159,7 +159,7 @@ impl Battle {
             } else if cx.chance(1, 3) {
                 let dmg = self.confusion_damage(cx, p);
                 cx.add(|| format!("|-activate|{}|confusion", self.ident(p)));
-                self.damage(cx, p, dmg, Cause::Other);
+                self.damage(cx, p, dmg, Cause::Confusion);
                 self.mm(p).move_this_turn_failed = true;
                 self.clear_lock_on_fail(p);
                 return;
@@ -247,7 +247,7 @@ impl Battle {
             Target::AdjacentAlly => return self.ally_alive(p),
             Target::AdjacentAllyOrSelf => {
                 if let Some(q) = p.from_loc(loc) {
-                    if self.is_active_alive(q) {
+                    if self.is_active_alive(q) && !self.m(q).vol.commanding {
                         return Some(q);
                     }
                 }
@@ -260,17 +260,19 @@ impl Battle {
                 if q == p {
                     return None;
                 }
-                if self.is_active_alive(q) {
+                // Champions: a commanding Tatsugiri can't be targeted; a move at it goes at a random foe
+                if self.is_active_alive(q) && !self.m(q).vol.commanding {
                     return Some(q);
                 }
-                if q.side == p.side {
-                    // a fainted ally: the move fails at it
+                // a smart-target move (Dragon Darts) at a fainted ally goes at a random foe instead
+                if q.side == p.side && am.id != ids().m_dragondarts {
+                    // a fainted (or commanding) ally: the move fails at it
                     return Some(q);
                 }
             }
         }
-        // random foe
-        let foes: Vec<Pos> = self.foes_alive(p).collect();
+        // random foe (Champions' getRandomTarget leaves out a commanding Tatsugiri)
+        let foes: Vec<Pos> = self.foes_alive(p).filter(|&q| !self.m(q).vol.commanding).collect();
         match foes.len() {
             0 => Some(Pos::new(p.foe_side(), 0)),
             1 => Some(foes[0]),
@@ -283,18 +285,19 @@ impl Battle {
         let k = ids();
         let mut out = vec![];
         match am.target {
+            // Champions: spread moves leave out a commanding Tatsugiri
             Target::AllAdjacent => {
-                if let Some(a) = self.ally_alive(p) {
+                if let Some(a) = self.ally_alive(p).filter(|&a| !self.m(a).vol.commanding) {
                     out.push(a);
                 }
-                out.extend(self.foes_alive(p));
+                out.extend(self.foes_alive(p).filter(|&q| !self.m(q).vol.commanding));
                 // Showdown: allies first, then foes (in slot order)
                 out.sort_by_key(|q| (q.side != p.side, q.slot));
             }
-            Target::AllAdjacentFoes => out.extend(self.foes_alive(p)),
+            Target::AllAdjacentFoes => out.extend(self.foes_alive(p).filter(|&q| !self.m(q).vol.commanding)),
             Target::Allies => {
                 out.push(p);
-                if let Some(a) = self.ally_alive(p) {
+                if let Some(a) = self.ally_alive(p).filter(|&a| !self.m(a).vol.commanding) {
                     out.push(a);
                 }
                 out.sort_by_key(|q| q.slot);
@@ -302,25 +305,27 @@ impl Battle {
             Target::User | Target::AllySide | Target::AllyTeam | Target::All | Target::FoeSide => out.push(p),
             _ => {
                 let mut t = target;
-                if !self.is_active_alive(t) && t.side != p.side {
-                    // a targeted foe fainted: retarget at random
-                    let foes: Vec<Pos> = self.foes_alive(p).collect();
+                let gone = |q: Pos| !self.is_active_alive(q) || self.m(q).vol.commanding;
+                if gone(t) && t.side != p.side {
+                    // a targeted foe fainted (or is commanding): retarget at random
+                    let foes: Vec<Pos> = self.foes_alive(p).filter(|&q| !self.m(q).vol.commanding).collect();
                     if foes.is_empty() {
                         return vec![];
                     }
                     t = foes[0];
                 }
                 // redirection (Follow Me, Rage Powder, Lightning Rod, Storm Drain); also for moves at an ally
-                t = self.redirect(p, am, t);
-                if am.id == k.m_dragondarts {
+                let (nt, redirected) = self.redirect_ex(p, am, t);
+                t = nt;
+                if am.id == k.m_dragondarts && !redirected {
                     let other = t.ally();
-                    if t.side != p.side && self.is_active_alive(other) && self.is_active_alive(t) {
+                    if t.side != p.side && !gone(other) && !gone(t) {
                         out.push(t);
                         out.push(other);
                         return out;
                     }
                 }
-                if !self.is_active_alive(t) {
+                if gone(t) {
                     return vec![];
                 }
                 out.push(t);
@@ -350,10 +355,16 @@ impl Battle {
     }
 
     fn redirect(&self, p: Pos, am: &ActiveMove, t: Pos) -> Pos {
+        self.redirect_ex(p, am, t).0
+    }
+
+    /// The redirection and whether a handler answered (Follow Me, Rage Powder, Lightning Rod and Storm Drain turn
+    /// off Dragon Darts' smart targeting when they do).
+    fn redirect_ex(&self, p: Pos, am: &ActiveMove, t: Pos) -> (Pos, bool) {
         let k = ids();
         let sa = self.ability(p);
         if sa == k.a_stalwart || sa == k.a_propellertail || !am.target.needs_choice() && am.target != Target::RandomNormal {
-            return t;
+            return (t, false);
         }
         // Showdown's priorityEvent('RedirectTarget'): handlers by priority (Follow Me / Rage Powder 1, Lightning Rod /
         // Storm Drain 0), then the holder's action speed (fastest first), then the older abilityState (Showdown's
@@ -383,9 +394,10 @@ impl Battle {
             }
         }
         if let Some((_, q)) = best {
-            return q;
+            return (q, true);
         }
         let mut r = t;
+        let mut fired = false;
         let draw = match am.typ {
             Type::Electric => Some(k.a_lightningrod),
             Type::Water => Some(k.a_stormdrain),
@@ -404,9 +416,10 @@ impl Battle {
             }
             if let Some((_, q)) = best {
                 r = q;
+                fired = true;
             }
         }
-        r
+        (r, fired)
     }
 
     // ------------------------------------------------------------------ useMove
@@ -1002,7 +1015,14 @@ impl Battle {
     /// Down and Thousand Arrows through, Dig Earthquake, Dive Surf and Whirlpool.
     fn invulnerable_to(&self, t: Pos, src: Pos, mid: MoveId) -> bool {
         let k = ids();
-        if mid == k.m_helpinghand || !self.is_semi_invulnerable(t, src) {
+        if mid == k.m_helpinghand {
+            return false;
+        }
+        // Commander: nothing hits a Tatsugiri inside its Dondozo (ahead of No Guard and the Toxic exception)
+        if self.is_active_alive(t) && self.m(t).vol.commanding {
+            return true;
+        }
+        if !self.is_semi_invulnerable(t, src) {
             return false;
         }
         // Toxic from a Poison type: its volatile's onSourceInvulnerability lets it through
@@ -1464,7 +1484,13 @@ impl Battle {
                 if self.m(t).status == Status::Frz && mv.thaws_target {
                     self.cure_status(cx, t);
                 }
-                if self.item(t) == k.i_ejectbutton && self.can_switch(t.side as usize) && !self.m(t).force_switch && !self.any_switch_flag() {
+                if self.item(t) == k.i_ejectbutton
+                    && self.can_switch(t.side as usize)
+                    && !self.m(t).force_switch
+                    && !self.m(t).vol.commanding
+                    && self.m(t).vol.commanded.is_none()
+                    && !self.any_switch_flag()
+                {
                     let m = self.mm(t);
                     m.switch_flag = true;
                     m.switch_by_move = false;
@@ -1517,6 +1543,10 @@ impl Battle {
     fn drag_out(&mut self, cx: &mut Ctx, p: Pos, src: Pos, mid: Option<MoveId>) -> bool {
         let k = ids();
         if !self.is_active_alive(p) {
+            return false;
+        }
+        // Commander's volatiles: onDragOut false (priority 2, before Suction Cups)
+        if self.m(p).vol.commanding || self.m(p).vol.commanded.is_some() {
             return false;
         }
         let ab = self.ability(p);
@@ -1747,7 +1777,7 @@ impl Battle {
         }
         // Poison Touch (attacker), Rocky Helmet etc. are in on_damaging_hit
         // self-switch (U-turn, Parting Shot...)
-        if mv.self_switch && self.is_active_alive(p) && self.can_switch(p.side as usize) {
+        if mv.self_switch && self.is_active_alive(p) && self.can_switch(p.side as usize) && self.m(p).vol.commanded.is_none() {
             let parting_ok = !(mid == k.m_partingshot) || res.iter().any(|r| r.is_some());
             if parting_ok && any_ok {
                 let m = self.mm(p);
@@ -2581,6 +2611,21 @@ impl Battle {
         let k = ids();
         if am.sheer_force {
             return;
+        }
+        // Order Up (Champions): a commanded Dondozo gets +1 in the stat its Tatsugiri's forme names
+        if am.id == k.m_orderup {
+            if let Some(ti) = self.m(p).vol.commanded {
+                let a = p.ally();
+                let t = self.mon(a).filter(|m| m.team_index == ti && m.alive()).map(|m| m.species);
+                if let Some(sp) = t.map(|s| dex().sp(s)).filter(|sp| sp.base_species == "tatsugiri") {
+                    let b: [i8; 7] = match sp.name.as_str() {
+                        "Tatsugiri-Droopy" => [0, 1, 0, 0, 0, 0, 0],
+                        "Tatsugiri-Stretchy" => [0, 0, 0, 0, 1, 0, 0],
+                        _ => [1, 0, 0, 0, 0, 0, 0],
+                    };
+                    self.boost(cx, p, &b, Some(p), Some(am.id), false);
+                }
+            }
         }
         let hp0 = self.m(p).hp as u32;
         let it = self.item(p);

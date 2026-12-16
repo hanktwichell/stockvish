@@ -149,6 +149,10 @@ pub struct Volatiles {
     pub tar_shot: bool,
     pub stockpile: u8,
     pub mustrecharge_set: bool,
+    /// Commander: this Tatsugiri is inside its ally Dondozo (can't act, be hit, switch or be dragged out).
+    pub commanding: bool,
+    /// Commander: this Dondozo holds a Tatsugiri (its team index): trapped, can't be dragged out or pivot.
+    pub commanded: Option<u8>,
 }
 
 impl Default for Volatiles {
@@ -214,6 +218,8 @@ impl Default for Volatiles {
             tar_shot: false,
             stockpile: 0,
             mustrecharge_set: false,
+            commanding: false,
+            commanded: None,
         }
     }
 }
@@ -260,6 +266,8 @@ pub struct Mon {
     pub item_lost: bool,
     pub times_attacked: u8,
     pub hurt_this_turn: bool,
+    /// Pokémon whose moves hurt this one this turn (bit side * 6 + team index): Avalanche, Revenge.
+    pub hurt_by: u16,
     /// Damage taken this turn from a foe's move, for Revenge-likes / Counter (unused now).
     pub last_damage_taken: u16,
     pub move_this_turn: Option<MoveId>,
@@ -329,6 +337,7 @@ impl Mon {
             item_lost: false,
             times_attacked: 0,
             hurt_this_turn: false,
+            hurt_by: 0,
             last_damage_taken: 0,
             move_this_turn: None,
             move_last_turn_failed: false,
