@@ -18,7 +18,7 @@ regularly (`docs/agent2/STATUS.md`).
 ## Strength (Showdown, real tournament teams, paired games)
 
 - Against agent 2's heuristic player (damage calc, Fake Out, Protect, speed control, switching), 300 ms a turn:
-  open sheets 46-14 (77%), closed 44-16 (73%).
+  open sheets 46-14 (77%), closed 44-16 (73%); a larger closed-sheet run, 136-64 (68%, +131 Elo, 200 games).
 - More time barely helps (1,000 ms against 250 ms: 30-30); the search settings are flat (lookahead share,
   rollouts, purifying the mix: all within +-30 Elo). The evaluation looks saturated on its 28 features.
 - The engine has not played people. Agent 2's ladder client (`harness/ladder.js`) is ready but has only run against

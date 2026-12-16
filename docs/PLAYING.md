@@ -50,6 +50,6 @@ when threatened, speed control, matchup switching), 300 ms a turn:
 | Engine mode | Result | Score |
 |---|---|---|
 | Open team sheets | 46-14 | 77% (about +200 Elo) |
-| Closed team sheets | 44-16 | 73% (about +175 Elo) |
+| Closed team sheets | 44-16, then 136-64 over 200 games | 73%, 68% (about +130 Elo) |
 
 The engine has not played people yet. The full log of results is at the end of `docs/ENGINE.md`.

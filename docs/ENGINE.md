@@ -159,3 +159,5 @@ See the log at the end of this file.
   against 89-61 (59%). Hidden information costs about 10 points of win rate there (4 points with the real teams).
 - Closed sheets, 8 against 4 determinizations at 1,000 ms: 40-40. Every fallback in these runs (6 of ~1,650
   decisions) was a commanding Tatsugiri: Commander isn't simulated (docs/STATUS.md, known gaps).
+- Final check of the day, Showdown, closed sheets, 300 ms, real teams, 200 paired games against the heuristic player:
+  136-64 (68%, +131 Elo [+80, +182]); 12 fallbacks in 1,815 decisions.
