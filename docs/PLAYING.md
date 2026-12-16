@@ -10,7 +10,7 @@ ladder's usage, then checked in Showdown). Each is a Showdown paste: in Champion
 same moves, item, ability, nature and stat points (the paste's "EVs" are Champions' stat points, 0-32 a stat, 66 in
 all).
 
-Before the ladder, read the team's game plan (`docs/plans/`): for each real tournament team, which four to bring,
+Before the ladder, read the team's game plan (`docs/plans/team-a.md` for team A): for each real tournament team, which four to bring,
 who leads, and how often the engine wins that matchup. Make it for any team with
 
 ```bash
