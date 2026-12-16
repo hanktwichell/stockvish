@@ -86,10 +86,15 @@ fn mean_speed(b: &Battle, s: usize) -> f32 {
     }
 }
 
-/// Learned weights (data/eval_weights.json, built in; VGC_EVAL_WEIGHTS=path overrides it, VGC_EVAL=heuristic
-/// turns it off).
-fn learned() -> Option<&'static [f32]> {
-    static W: std::sync::OnceLock<Option<Vec<f32>>> = std::sync::OnceLock::new();
+/// The learned evaluation: a linear model (`{"w": [...]}`) or the network (`{"kind": "mlp", ...}`), from
+/// data/eval_weights.json (built in); VGC_EVAL_WEIGHTS=path overrides it, VGC_EVAL=heuristic turns it off.
+pub enum Learned {
+    Linear(Vec<f32>),
+    Net(super::mlp::Mlp),
+}
+
+pub fn learned() -> Option<&'static Learned> {
+    static W: std::sync::OnceLock<Option<Learned>> = std::sync::OnceLock::new();
     W.get_or_init(|| {
         if std::env::var("VGC_EVAL").map_or(false, |v| v == "heuristic") {
             return None;
@@ -99,14 +104,13 @@ fn learned() -> Option<&'static [f32]> {
             Err(_) => include_str!("../../data/eval_weights.json").to_string(),
         };
         let v: serde_json::Value = serde_json::from_str(&text).ok()?;
-        let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
-        if w.len() == super::features::N {
-            Some(w)
-        } else {
-            None
+        if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
+            return super::mlp::Mlp::from_json(&v).map(Learned::Net);
         }
+        let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
+        (w.len() == super::features::N).then_some(Learned::Linear(w))
     })
-    .as_deref()
+    .as_ref()
 }
 
 thread_local! {
@@ -116,12 +120,17 @@ thread_local! {
 
 /// Probability that side 0 wins.
 pub fn evaluate(b: &Battle) -> f32 {
-    if let Some(w) = learned().filter(|_| !FORCE_HEURISTIC.with(|f| f.get())) {
+    if let Some(l) = learned().filter(|_| !FORCE_HEURISTIC.with(|f| f.get())) {
         if b.ended {
             return evaluate_with(b, &DEFAULT);
         }
-        let f = super::features::features(b);
-        let z: f32 = f.iter().zip(w).map(|(a, b)| a * b).sum();
+        let z = match l {
+            Learned::Linear(w) => super::features::features(b).iter().zip(w).map(|(a, b)| a * b).sum::<f32>(),
+            Learned::Net(net) => {
+                let (a, c) = super::features::side_pair(b);
+                net.logit(&a, &c)
+            }
+        };
         return 1.0 / (1.0 + (-z).exp());
     }
     evaluate_with(b, &DEFAULT)

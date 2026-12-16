@@ -47,8 +47,13 @@ fn main() {
             let y: f64 = v[0].parse().unwrap();
             let turn: u32 = v[1].parse().unwrap();
             let mut x = [0f64; N];
+            let paired = v.len() >= 2 * N + 2;
             for i in 0..N {
                 x[i] = v[2 + i].parse().unwrap();
+                if paired {
+                    // side 0's and side 1's features: the model sees the difference
+                    x[i] -= v[2 + N + i].parse::<f64>().unwrap();
+                }
             }
             if turn <= last_turn || games.is_empty() {
                 games.push(vec![]);

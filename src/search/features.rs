@@ -174,13 +174,19 @@ fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N])
     }
 }
 
-/// Side 0's features minus side 1's.
-pub fn features(b: &Battle) -> [f32; N] {
+/// Each side's features (side 0's, side 1's).
+pub fn side_pair(b: &Battle) -> ([f32; N], [f32; N]) {
     let mut scratch = *b;
     let mut a = [0f32; N];
     let mut c = [0f32; N];
     side_features(b, 0, &mut scratch, &mut a);
     side_features(b, 1, &mut scratch, &mut c);
+    (a, c)
+}
+
+/// Side 0's features minus side 1's.
+pub fn features(b: &Battle) -> [f32; N] {
+    let (a, c) = side_pair(b);
     let mut d = [0f32; N];
     for i in 0..N {
         d[i] = a[i] - c[i];
