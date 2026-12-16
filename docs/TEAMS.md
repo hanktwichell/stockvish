@@ -5,7 +5,78 @@ Built by the engine's team builder (`teambuild`) against the 61 published Reg M-
 players and in Showdown's own simulator. The pastes are in `teams/recommended.txt` (both pass Showdown's validator
 for `gen9championsvgc2026regmd`); the "EVs" are Champions' stat points.
 
-## A: Milotic / Indeedee-F / Mega Dragonite / Basculegion / Rillaboom / Sneasler
+## A: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler
+
+```
+Kingambit @ Chople Berry
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Low Kick
+
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+Level: 50
+EVs: 29 HP / 12 Def / 25 SpD
+Sassy Nature
+- Psychic
+- Trick Room
+- Helping Hand
+- Protect
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe
+Adamant Nature
+- Aqua Jet
+- Liquidation
+- Last Respects
+- Protect
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Level: 50
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Follow Me
+- Psychic
+- Trick Room
+- Helping Hand
+
+Dragonite @ Dragoninite
+Ability: Inner Focus
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Protect
+- Dragon Pulse
+- Tailwind
+- Heat Wave
+
+Sneasler @ Life Orb
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Dire Claw
+- Rock Slide
+- Close Combat
+- Protect
+```
+
+Two Trick Room setters (Farigiraf, whose Armor Tail blocks priority, and Indeedee with Follow Me and Psychic
+Terrain) beside Dragonite's Tailwind; Kingambit (Defiant, Sucker Punch, Chople Berry for Fighting moves),
+Basculegion and Mega Dragonite hit hard under either. Found by run 5, which scored teams with a search player.
+
+Its game plan against each real team (what to bring and lead, and how often it wins playing that way):
+[`docs/plans/team-a.md`](plans/team-a.md).
+
+## B: Milotic / Indeedee-F / Mega Dragonite / Basculegion / Rillaboom / Sneasler
 
 ```
 Milotic @ Sitrus Berry
@@ -69,38 +140,30 @@ Adamant Nature
 - Protect
 ```
 
-Two speed modes: Dragonite's Tailwind for the fast attackers (Sneasler, Basculegion, Mega Dragonite), Indeedee's
-Trick Room with Follow Me for Milotic and Rillaboom. Fake Out, Icy Wind and Follow Me buy the turns.
-
-Its game plan against each real team (what to bring and lead, and how often it wins playing that way):
-[`docs/plans/team-a.md`](plans/team-a.md).
-
-## B: Incineroar in place of Milotic
-
-The same core with Incineroar (Sitrus Berry, Intimidate, Impish 32 HP / 32 Def: Flare Blitz, Parting Shot, Fake
-Out, Protect), Indeedee on Psychic Seed instead of Rocky Helmet and Rillaboom's same set. Slightly behind A in every
-check; it trades Milotic's Trick Room damage and Icy Wind for Intimidate cycling.
+The previous team A (run 3). Milotic's Icy Wind and Trick Room damage and Rillaboom's Fake Out in place of
+Kingambit and Farigiraf. Its game plan: [`docs/plans/team-b.md`](plans/team-b.md). A variant with Incineroar for
+Milotic (run 4, `teams/built/run4.txt` built-01) scored a little below it in every check.
 
 ## How they score
 
-Win rate against the 61 real tournament teams (each team meets random real opponents, on both sides in turn):
+Win rate against the 61 real tournament teams (each team meets random real opponents, on both sides in turn).
+Within one row the teams met the same opponents with the same seeds.
 
 | Check | A | B | Run 1's best (Sylveon / Dragonite / Garchomp / Ceruledge / Volcarona / Gholdengo) |
 |---|---|---|---|
-| Our simulator, quick player on both sides (200 games) | 81% | | 66% |
-| Our simulator, search 20 ms on both sides (160 games) | 72% | 71% | 58% |
-| Our simulator, search 200 ms on both sides (100 games) | 65% | | |
-| Showdown, the engine on both sides, open sheets, 200 ms (100 games) | 60% | 56% | 47% |
-| Showdown, the engine on both sides, closed sheets, 200 ms (100 games) | 51% | | 48% |
-| Showdown, agent 2's heuristic player on both sides (400 games) | 66% | | 68% |
-| Against agent 2's 100 usage-v2 teams (not in the build's gauntlet), quick (200 games) | 83% | | 75% |
+| Our simulator, search 20 ms on both sides (240 games) | 75% | 60% | |
+| Our simulator, search 20 ms on both sides (160 games, another seed) | | 72% | 58% |
+| Showdown, the engine on both sides, open sheets, 200 ms (100 games) | 54% | 60% | 47% |
+| Showdown, the engine on both sides, closed sheets, 200 ms (100 games) | 65% | 51% | 48% |
+| Showdown, agent 2's heuristic player on both sides (400 games) | | 66% | 68% |
+| Against agent 2's 100 usage-v2 teams (not in the build's gauntlet), quick (200 games) | | 83% | 75% |
 
-The stronger the players, the smaller the edge: against good play expect the team to be a modest favourite
-against the published tournament teams (55-65%), not a crushing one. The quick player that scores teams during the
-build overrates them; run 4, which scored with a search player, did not find a better team than A.
+Against good play expect these teams to be modest favourites against the published tournament teams (55-65% in
+Showdown with the engine on both sides), not crushing ones: the stronger the players, the smaller a team's edge.
+The quick player that scored teams in runs 1-3 overrated them; runs 4 and 5 scored with a search player.
 
 Variants tried and rejected: Sneasler on Psychic Seed (Unburden off Indeedee's terrain) instead of Life Orb, 64%
-against A's 70% on the same games (search 20 ms).
+against 70% for team B on the same games (search 20 ms).
 
 ## Rebuilding
 

@@ -167,3 +167,8 @@ See the log at the end of this file.
   predictions, same play: the search's choices hang on differences between positions one turn apart, which these
   features already rank alike. The gen34 linear weights are the default now, for their calibration on real-team
   positions (the advisor's win chance).
+- Team build run 5 (search 10 ms as fitness, 16 generations, from runs 3 and 4): Kingambit / Farigiraf /
+  Basculegion / Indeedee-F / Mega Dragonite / Sneasler. Against the real teams with search 20 ms on both sides, same
+  240 games: 0.754 against run 3's built-02 0.604. Showdown, the engine on both sides, 100 games each, same seeds as
+  run 3's: open sheets 54-46 (run 3: 60-40), closed 65-35 (51-49); 119-81 in all against 111-89. It is team A in
+  docs/TEAMS.md now, run 3's team B.
