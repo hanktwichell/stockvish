@@ -39,8 +39,8 @@ async function shard(a, start, games, onGame) {
     const second = g % 2 === 1;
     // first game: A (p1) has t1, B (p2) t2; second: B (p1) has t1, A (p2) t2 (with --fixed: A keeps t1, as p2)
     const swapTeams = second && !a.fixed;
-    const pA = {name: a.p1, team: swapTeams ? t2.sets : t1.sets, player: A};
-    const pB = {name: a.p2, team: swapTeams ? t1.sets : t2.sets, player: B};
+    const pA = {name: 'A ' + a.p1, team: swapTeams ? t2.sets : t1.sets, player: A};
+    const pB = {name: 'B ' + a.p2, team: swapTeams ? t1.sets : t2.sets, player: B};
     const res = await runBattle({seed: `${a.seed}:${pair}`, p1: second ? pB : pA, p2: second ? pA : pB, keepLog: !!a.logs});
     const aSide = second ? 'p2' : 'p1';
     const winner = res.winner === '' ? 'tie' : res.winner === aSide ? 'A' : 'B';
