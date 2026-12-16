@@ -146,7 +146,7 @@ function oppSide(tracker, sideId, mode, sheet, inference, pickedSize) {
     if (mon && mon.ppUsed && Object.keys(mon.ppUsed).length) out.ppUsed = {...mon.ppUsed};
     const inf = inference && inference[idx];
     if (inf) {
-      if (inf.sets) out.sets = inf.sets;
+      if (inf.sets && inf.sets.length) out.sets = inf.sets;
       for (const k of ['moveProbs', 'itemProbs', 'abilityProbs']) if (inf[k]) out[k] = inf[k];
       if (typeof inf.brought === 'number' && !out.revealed) out.brought = inf.brought;
     }
@@ -168,6 +168,7 @@ function buildState(opts) {
   const f = tracker.field;
   const pickedSize = request.maxChosenTeamSize || tracker.sides[foe].teamSize || 4;
   const sides = [];
+  tracker.applyRequest(request);   // our locks (Outrage, charge turn, recharge) are exact in the request
   sides[sideIndex] = ownSide(request, tracker, side, team);
   sides[1 - sideIndex] = oppSide(tracker, foe, mode, mode === 'ots' ? oppSheet : null, inference, pickedSize);
   const state = {

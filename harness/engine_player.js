@@ -1,0 +1,326 @@
+'use strict';
+// A harness player backed by an engine process speaking the docs/ARCHITECTURE.md protocol: the Rust engine
+// (target/release/engine) or the stub (harness/stub_engine.js). One process per player object, kept across games;
+// it is restarted if it dies or stops answering.
+//
+// Spec (CLI --p1/--p2): KIND[:OPT]...  KIND = engine | eng | stub | engine-cts | stub-cts
+//   N          movetime in ms (default 1000; team preview gets 3x)   ots | cts   team sheet mode (default ots)
+//   tN         engine threads (default 1)                              dN          determinizations ("go ... dets N")
+//   noinfer    CTS without harness/infer.js (the engine fills unknowns from usage alone)
+//   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
+//   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
+// e.g. engine:500:cts:t2, stub-cts, eng:300:ots:t1 (agent 1's tools/engine_player.js syntax works too).
+// The binary is $VGC_ENGINE, else target/release/engine (or target/release/vgc-engine).
+//
+// Each decision: `position <state>` + `go movetime N threads T` (or `teampreview <state> movetime N threads T`),
+// then `isready`; everything up to `readyok` is the answer, so `policy` (printed after `bestmove`) is never lost.
+// The engine's choice is checked against the request's legal options per slot before Showdown sees it. A slot
+// with a single legal option (locked move, recharge, pass) is filled with it (`corrected`); any other illegal
+// slot, an error, a timeout or a crash falls back to the fallback player's choice (counted in `stats`).
+// A choice Showdown rejects anyway is not re-asked of the engine (it would answer the same): the fallback decides.
+const {spawn} = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const readline = require('readline');
+const {StateBuilder} = require('./state');
+const {perSlot, jointOk} = require('./lib/choices');
+
+const REPO = path.join(__dirname, '..');
+
+function defaultEnginePath() {
+  if (process.env.VGC_ENGINE) return process.env.VGC_ENGINE;
+  for (const name of ['engine', 'vgc-engine']) {
+    const p = path.join(REPO, 'target', 'release', name);
+    if (fs.existsSync(p)) return p;
+  }
+  return path.join(REPO, 'target', 'release', 'engine');
+}
+
+/** One engine process: line protocol with request/response by sentinel line. */
+class EngineProcess {
+  constructor({cmd, args = [], env = {}}) {
+    this.cmd = cmd;
+    this.args = args;
+    this.env = env;
+    this.alive = false;
+    this.waiter = null;
+    this.buf = [];
+    this.stderr = '';
+    this.id = '';
+  }
+
+  start() {
+    const p = spawn(this.cmd, this.args, {stdio: ['pipe', 'pipe', 'pipe'], env: {...process.env, ...this.env}});
+    this.proc = p;
+    this.alive = true;
+    const died = why => {
+      if (!this.alive) return;
+      this.alive = false;
+      if (this.waiter) {
+        const w = this.waiter;
+        this.waiter = null;
+        clearTimeout(w.timer);
+        w.reject(Object.assign(new Error(`engine died: ${why}${this.stderr ? ' / ' + this.stderr.trim().slice(-300) : ''}`), {code: 'DIED'}));
+      }
+    };
+    p.on('exit', (code, sig) => died(sig ? `signal ${sig}` : `exit code ${code}`));
+    p.on('error', e => died(e.message));
+    p.stdin.on('error', () => {});   // EPIPE when it died; reported through 'exit'
+    p.stderr.on('data', d => {
+      this.stderr = (this.stderr + d).slice(-4000);
+      if (process.env.ENGINE_STDERR) process.stderr.write(d);
+    });
+    readline.createInterface({input: p.stdout}).on('line', line => {
+      this.buf.push(line);
+      const w = this.waiter;
+      if (w && w.until(line)) {
+        this.waiter = null;
+        clearTimeout(w.timer);
+        const lines = this.buf;
+        this.buf = [];
+        w.resolve(lines);
+      }
+    });
+  }
+
+  /** Writes text and resolves with every line up to and including the one `until` accepts. */
+  send(text, until, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      if (!this.alive) { reject(Object.assign(new Error('engine not running'), {code: 'DIED'})); return; }
+      if (this.waiter) { reject(new Error('engine busy')); return; }
+      this.buf = [];
+      const timer = setTimeout(() => {
+        this.waiter = null;
+        this.kill();
+        reject(Object.assign(new Error(`engine timeout after ${timeoutMs} ms`), {code: 'TIMEOUT'}));
+      }, timeoutMs);
+      this.waiter = {until, resolve, reject, timer};
+      this.proc.stdin.write(text);
+    });
+  }
+
+  async handshake(timeoutMs = 10000) {
+    const lines = await this.send('vgc\n', l => l === 'vgcok', timeoutMs);
+    const id = lines.find(l => l.startsWith('id name '));
+    this.id = id ? id.slice(8) : '';
+    return this.id;
+  }
+
+  kill() {
+    this.alive = false;
+    try { this.proc.kill('SIGKILL'); } catch (e) {}
+  }
+
+  async quit() {
+    if (!this.proc) return;
+    if (this.alive) {
+      try { this.proc.stdin.write('quit\n'); this.proc.stdin.end(); } catch (e) {}
+      await new Promise(res => {
+        const t = setTimeout(() => { this.kill(); res(); }, 1000);
+        this.proc.once('exit', () => { clearTimeout(t); res(); });
+      });
+    }
+    this.alive = false;
+  }
+}
+
+/** {bestmove, policy, info: [...], errors: [...]} from the lines of one answer. */
+function parseResponse(lines) {
+  const r = {bestmove: null, policy: null, info: [], errors: []};
+  for (const l of lines) {
+    if (l.startsWith('bestmove ')) r.bestmove = l.slice(9).trim();
+    else if (l.startsWith('policy ')) {
+      try { r.policy = JSON.parse(l.slice(7)); } catch (e) { r.errors.push('bad policy line: ' + l.slice(0, 80)); }
+    } else if (l.startsWith('info error')) r.errors.push(l.slice(11));
+    else if (l.startsWith('info ')) r.info.push(l.slice(5));
+  }
+  return r;
+}
+
+/**
+ * Checks an engine answer against the request. Returns {ok, choice, slots, corrected} where slots[i] is the legal
+ * option object for slot i or null. Empty slots the engine left out get "pass"; a wrong answer for a slot with a
+ * single legal option is replaced by that option, and the slot is listed in `corrected`.
+ */
+function legalize(choice, request) {
+  if (request.teamPreview) {
+    const n = request.side.pokemon.length;
+    const m = /^team (\d+)$/.exec(choice);
+    const size = request.maxChosenTeamSize || Math.min(4, n);
+    const digits = m ? m[1].split('').map(Number) : [];
+    const ok = !!m && digits.length >= size && new Set(digits).size === digits.length && digits.every(d => d >= 1 && d <= n);
+    return {ok, choice: ok ? `team ${digits.slice(0, size).join('')}` : choice, slots: []};
+  }
+  const legal = perSlot(request);
+  let mine = choice.split(',').map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  if (mine.length < legal.length) {
+    const it = mine[Symbol.iterator]();
+    mine = legal.map(l => (l.length === 1 && l[0].choice === 'pass') ? 'pass' : (it.next().value || ''));
+  }
+  // a slot with a single legal option (locked move, recharge, pass) has no choice: take it, and count the fix
+  const corrected = [];
+  const slots = legal.map((l, i) => {
+    const hit = l.find(o => o.choice === mine[i]);
+    if (hit || l.length !== 1 || mine.length !== legal.length) return hit || null;
+    corrected.push(i);
+    mine[i] = l[0].choice;
+    return l[0];
+  });
+  const ok = mine.length === legal.length && slots.every(Boolean) && jointOk(request, slots);
+  return {ok, choice: mine.join(', '), slots, corrected};
+}
+
+/** Engine-backed player. o: {cmd, args, env, movetime, previewTime, mode, threads, dets, infer, fallback, slack} */
+function enginePlayer(o = {}) {
+  o = {movetime: 1000, mode: 'ots', threads: 1, dets: null, infer: true, fallback: 'heuristic', slack: 5000, ...o};
+  if (!o.cmd) o.cmd = defaultEnginePath();
+  if (o.previewTime === undefined) o.previewTime = o.movetime * 3;
+  const players = require('./players');
+  const fb = o.fallback === 'random' ? players.randomPlayer() : players.heuristicPlayer();
+  const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
+    crashes: 0, restarts: 0, ms: 0, lastError: '', lastInfo: ''};
+  let eng = null;
+
+  async function engine() {
+    if (eng && eng.alive) return eng;
+    if (eng) stats.restarts++;
+    eng = new EngineProcess({cmd: o.cmd, args: o.args || [], env: o.env || {}});
+    eng.start();
+    await eng.handshake(o.handshakeTimeout || 10000);
+    return eng;
+  }
+
+  async function askEngine(request, ctx) {
+    const m = ctx.memo;
+    m.sb.update();
+    if (m.inf) {
+      const lines = ctx.log();
+      for (; m.infFed < lines.length; m.infFed++) m.inf.feed(lines[m.infFed]);
+    }
+    const state = m.sb.build(request, m.inf ? m.inf.forState(m.sb.tracker) : null);
+    if (!state) return {why: 'no state'};
+    const e = await engine();
+    const json = JSON.stringify(state);
+    const pv = !!request.teamPreview;
+    const budget = pv ? o.previewTime : o.movetime;
+    const cmd = pv ? `teampreview ${json} movetime ${budget} threads ${o.threads}\n`
+      : `position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}\n`;
+    const t0 = Date.now();
+    const lines = await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack);
+    stats.ms += Date.now() - t0;
+    const r = parseResponse(lines);
+    if (r.errors.length) { stats.errors++; stats.lastError = r.errors[0]; }
+    if (r.info.length) stats.lastInfo = r.info[r.info.length - 1];
+    m.lastPolicy = r.policy;
+    m.lastInfo = r.info;
+    if (!r.bestmove || r.bestmove === 'default') return {why: 'no bestmove' + (r.errors[0] ? ': ' + r.errors[0] : '')};
+    return {answer: r.bestmove};
+  }
+
+  async function choose(request, ctx) {
+    const m = ctx.memo;
+    if (!m.sb) {
+      m.sb = new StateBuilder(ctx, o.mode);
+      if (o.mode === 'cts' && o.infer) {
+        const {Inference} = require('./infer');
+        m.inf = new Inference({side: ctx.side, team: ctx.team});
+        m.infFed = 0;
+      }
+    }
+    stats.decisions++;
+    let why = '';
+    let answer = null;
+    if (ctx.error) {
+      why = 'rejected by Showdown: ' + ctx.error;
+      stats.rejected++;
+    } else {
+      try {
+        const res = await askEngine(request, ctx);
+        why = res.why || '';
+        answer = res.answer || null;
+      } catch (err) {
+        why = err.message;
+        if (err.code === 'TIMEOUT') stats.timeouts++;
+        else stats.crashes++;
+        stats.lastError = err.message;
+      }
+    }
+    let choice = null;
+    let partial = null;
+    if (answer) {
+      const lg = legalize(answer, request);
+      if (lg.corrected && lg.corrected.length) {
+        stats.corrected += lg.corrected.length;
+        if (process.env.ENGINE_DEBUG) {
+          console.error(`[${o.name || 'engine'}] single-option slot(s) ${lg.corrected} in "${answer}" -> ${lg.choice}`);
+        }
+      }
+      if (lg.ok) choice = lg.choice;
+      else { why = `illegal answer "${answer}"`; stats.illegal++; partial = lg; }
+    }
+    if (!choice) {
+      stats.fallbacks++;
+      const fbChoice = await fb.choose(request, ctx);
+      choice = fbChoice;
+      if (partial && !request.teamPreview && partial.slots.some(Boolean)) {
+        // keep the engine's legal slots, fill the rest from the fallback, if the result is still consistent
+        const fbl = legalize(fbChoice, request);
+        if (fbl.ok) {
+          const slots = partial.slots.map((s, i) => s || fbl.slots[i]);
+          if (jointOk(request, slots)) choice = slots.map(s => s.choice).join(', ');
+        }
+      }
+      if (process.env.ENGINE_DEBUG) {
+        const legal = request.teamPreview ? '' : ' legal: ' + JSON.stringify(perSlot(request).map(l => l.map(x => x.choice)));
+        console.error(`[${o.name || 'engine'}] fallback (${why}) -> ${choice}${legal}`);
+      }
+    } else {
+      stats.engine++;
+    }
+    m.sb.chose(request, choice);
+    if (o.onDecision) o.onDecision({ctx, request, choice, fromEngine: !why, why, policy: m.lastPolicy, info: m.lastInfo});
+    return choice;
+  }
+
+  return {
+    name: o.name || 'engine',
+    choose,
+    stats,
+    options: o,
+    engineId: () => (eng ? eng.id : ''),
+    close: async () => { if (eng) await eng.quit(); eng = null; },
+  };
+}
+
+/** Player from a CLI spec (see the header). */
+function fromSpec(spec) {
+  const [kind, ...opts] = spec.split(':');
+  const o = {name: spec};
+  if (kind.endsWith('-cts')) o.mode = 'cts';
+  const isStub = kind.startsWith('stub');
+  if (isStub) {
+    o.cmd = process.execPath;
+    o.args = [path.join(__dirname, 'stub_engine.js')];
+    o.env = {STUB_SEED: String(Math.floor(Math.random() * 2 ** 31))};
+  } else if (!/^(engine|eng)(-cts)?$/.test(kind)) {
+    throw new Error('unknown engine player ' + spec);
+  }
+  for (const p of opts) {
+    if (/^\d+$/.test(p)) o.movetime = +p;
+    else if (p === 'ots' || p === 'cts') o.mode = p;
+    else if (/^t\d+$/.test(p)) o.threads = +p.slice(1);
+    else if (/^d\d+$/.test(p)) o.dets = +p.slice(1);
+    else if (p === 'noinfer') o.infer = false;
+    else if (p.startsWith('fb=')) o.fallback = p.slice(3);
+    else if (p.startsWith('path=')) o.cmd = p.slice(5);
+    else if (p.startsWith('slack=')) o.slack = +p.slice(6);
+    else if (p.startsWith('fault=') && isStub) {
+      const [f, at] = p.slice(6).split('@');
+      Object.assign(o.env, {STUB_FAULT: f, STUB_FAULT_AT: at || '3'});
+    } else throw new Error(`unknown option "${p}" in ${spec}`);
+  }
+  if (isStub && o.movetime === undefined) o.movetime = 0;
+  return enginePlayer(o);
+}
+
+module.exports = {enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};

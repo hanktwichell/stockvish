@@ -62,6 +62,17 @@ function compare(battle, tracker, sideId) {
       }
       if (p.volatiles.substitute) eq(`${who} substitute`, !!m.volatiles.substitute, true);
       if (p.volatiles.confusion) eq(`${who} confusion`, !!m.volatiles.confusion, true);
+      if (!tracker.midTurn) {
+        // locks: charge turn, recharge, Outrage-style rampage (updated at the residual, so not mid-turn)
+        const mv = v => (v ? v.move : '');
+        eq(`${who} twoturnmove`, mv(m.volatiles.twoturnmove), mv(p.volatiles.twoturnmove));
+        eq(`${who} mustrecharge`, !!m.volatiles.mustrecharge, !!p.volatiles.mustrecharge);
+        // a rampage the tracker marks 'maybe' (fatigue confusion possibly blocked silently) may have ended
+        const lk = m.volatiles.lockedmove;
+        if (!(lk && lk.maybe && !p.volatiles.lockedmove)) {
+          eq(`${who} lockedmove`, mv(lk), mv(p.volatiles.lockedmove));
+        }
+      }
     }
     // reveals are consistent with the truth
     for (const m of ts.mons) {
@@ -76,11 +87,14 @@ function compare(battle, tracker, sideId) {
   return errs;
 }
 
-async function check(games, makeP1, makeP2, seed0) {
+const sampleTeams = g => [teams[(2 * g) % teams.length].sets, teams[(2 * g + 1) % teams.length].sets];
+
+async function check(games, makeP1, makeP2, seed0, teamsFor = sampleTeams) {
   const all = [];
   for (let g = 0; g < games; g++) {
-    const res = await runBattle({seed: seed0 + g, p1: {name: 'a', team: teams[(2 * g) % teams.length].sets,
-      player: makeP1()}, p2: {name: 'b', team: teams[(2 * g + 1) % teams.length].sets, player: makeP2()}});
+    const [t1, t2] = teamsFor(g);
+    const res = await runBattle({seed: seed0 + g, p1: {name: 'a', team: t1, player: makeP1()},
+      p2: {name: 'b', team: t2, player: makeP2()}});
     const {parseInputLog} = require('../lib/replay');
     const {Teams} = require('../lib/sd');
     const {players} = parseInputLog(res.inputLog);
@@ -94,6 +108,7 @@ async function check(games, makeP1, makeP2, seed0) {
         const lines = logs.get(sideId);
         for (; fed < lines.length; fed++) tracker.feed(lines[fed]);
         if (side !== sideId || request.teamPreview) return;
+        tracker.applyRequest(request);   // as buildState does
         for (const e of compare(battle, tracker, sideId)) all.push(`game ${seed0 + g} ${sideId}: ${e}`);
       });
     }
@@ -121,6 +136,120 @@ test('tracker matches Showdown internals (random games)', async () => {
 
 test('tracker matches Showdown internals (heuristic games)', async () => {
   const errs = await check(20, heuristicPlayer, heuristicPlayer, 2000);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+// The sample teams have charge moves (Electro Shot, Solar Beam, Phantom Force) but no rampage or recharge moves.
+const {Teams: SDTeams} = require('../lib/sd');
+const LOCK_TEAMS = [`Dragonite @ Sitrus Berry
+Ability: Inner Focus
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Outrage
+- Hyper Beam
+- Protect
+- Substitute
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Outrage
+- Giga Impact
+- Protect
+- Earthquake
+
+Arcanine @ Leftovers
+Ability: Intimidate
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Raging Fury
+- Thrash
+- Protect
+- Snarl
+
+Lilligant @ Focus Sash
+Ability: Own Tempo
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Petal Dance
+- Sleep Powder
+- Protect
+- Hyper Beam
+
+Snorlax @ Chesto Berry
+Ability: Thick Fat
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Giga Impact
+- Rest
+- Outrage
+- Protect
+
+Tyranitar @ Chople Berry
+Ability: Sand Stream
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Thrash
+- Rock Slide
+- Protect
+- Hyper Beam`, `Gengar @ Focus Sash
+Ability: Cursed Body
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Substitute
+- Protect
+- Will-O-Wisp
+
+Clefable @ Leftovers
+Ability: Magic Guard
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Moonblast
+- Follow Me
+- Protect
+- Thunder Wave
+
+Dragonite @ Lum Berry
+Ability: Multiscale
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Outrage
+- Extreme Speed
+- Protect
+- Giga Impact
+
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Spore
+- Rage Powder
+- Protect
+- Pollen Puff
+
+Tauros-Paldea-Blaze @ Charcoal
+Ability: Intimidate
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Raging Fury
+- Thrash
+- Protect
+- Close Combat
+
+Sylveon @ Throat Spray
+Ability: Pixilate
+EVs: 32 HP / 32 SpA / 2 Def
+Modest Nature
+- Hyper Voice
+- Hyper Beam
+- Protect
+- Quick Attack`].map(t => SDTeams.import(t));
+
+test('tracker follows rampage, recharge and charge locks', async () => {
+  const errs = [...await check(24, randomPlayer, randomPlayer, 3000, g => g % 2 ? LOCK_TEAMS : [...LOCK_TEAMS].reverse()),
+    ...await check(12, heuristicPlayer, randomPlayer, 3100, () => LOCK_TEAMS)];
   assert.deepStrictEqual(errs.slice(0, 20), []);
 });
 

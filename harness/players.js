@@ -4,7 +4,7 @@
 //   heuristic  - best immediate damage (via @smogon/calc Champions mechanics) with spread/ally awareness, KO
 //                and overkill sense, Fake Out on the first turn out, Protect when threatened, speed control,
 //                matchup-based switching and team preview
-//   engine[:PATH][@MS] / stub - see engine_player.js
+//   engine[:opts] / stub[:opts] - see engine_player.js
 //
 // Information discipline: the heuristic reads its own side fully, the opponent's open team sheet (ctx.oppSheet:
 // species, items, abilities, moves) and public battle state (species/forme, HP fraction, status, boosts, field,
@@ -385,8 +385,8 @@ function heuristicPlayer(opts = {}) {
     const used = new Set();
     const parts = request.forceSwitch.map((need, slot) => {
       if (!need) return 'pass';
-      const opts = switchSlotOptions(request, slot).filter(o => o.kind !== 'switch' || !used.has(o.switchTo));
-      if (!opts.length || opts[0].kind === 'pass') return 'pass';
+      const opts = switchSlotOptions(request, slot).filter(o => o.kind === 'switch' && !used.has(o.switchTo));
+      if (!opts.length) return 'pass';
       let best = null;
       for (const o of opts) {
         const v = matchup(snap, snap.own[o.switchTo]) + noise * (ctx.rng() - 0.5);
@@ -455,14 +455,14 @@ function heuristicPlayer(opts = {}) {
 }
 const NONE = {dmg: [0, 0], ko: [0, 0], val: 0};
 
-/** Player registry for the CLI: "random", "heuristic", "engine[:PATH][@MS]", "stub". */
+/** Player registry for the CLI: "random", "heuristic[:noise]", "engine[:opts]", "stub[:opts]" (engine_player.js). */
 function makePlayer(spec) {
   const [kind, ...rest] = spec.split(':');
   const arg = rest.join(':');
   switch (kind) {
   case 'random': return randomPlayer();
   case 'heuristic': return heuristicPlayer(arg ? {noise: +arg} : {});
-  case 'engine': case 'stub': case 'engine-cts': case 'stub-cts':
+  case 'engine': case 'eng': case 'stub': case 'engine-cts': case 'eng-cts': case 'stub-cts':
     return require('./engine_player').fromSpec(spec);
   default: throw new Error('unknown player ' + spec);
   }

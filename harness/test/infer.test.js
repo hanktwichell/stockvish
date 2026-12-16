@@ -127,3 +127,21 @@ test('state.js puts the inferred sets on opponent pokemon', async () => {
   });
   assert.ok(states > 0);
 });
+
+test('a revealed item is certain even after evidence pushed it far down, and sets stay normalized', () => {
+  const {Belief} = require('../infer');
+  const b = new Belief('Incineroar', 'p2');
+  const items = b.marginal(p => p.item);
+  const victim = [...items.keys()].find(i => i === 'sitrusberry') || [...items.keys()][0];
+  // evidence (e.g. a mis-modelled damage roll) against the true item, 1e-11 in two steps
+  b.reweight(p => (p.item === victim ? 1e-6 : 1));
+  b.reweight(p => (p.item === victim ? 1e-5 : 1));
+  b.forceItem(victim);
+  assert.ok(b.marginal(p => p.item).get(victim) > 0.999);
+  const sets = b.topSets(8);
+  assert.ok(sets.length > 0 && sets.every(s => s.item === victim), JSON.stringify(sets.map(s => s.item)));
+  assert.ok(Math.abs(sets.reduce((a, s) => a + s.w, 0) - 1) < 0.01);
+  // an adjustment that zeroes every particle still gives sets that sum to 1
+  const z = b.topSets(8, () => 0);
+  assert.ok(Math.abs(z.reduce((a, s) => a + s.w, 0) - 1) < 0.01, JSON.stringify(z.map(s => s.w)));
+});

@@ -79,12 +79,33 @@ function switchSlotOptions(request, slot) {
   if (!request.forceSwitch[slot]) return [{choice: 'pass', kind: 'pass'}];
   const bench = benchIndices(request);
   if (!bench.length) return [{choice: 'pass', kind: 'pass'}];
-  return bench.map(k => ({choice: `switch ${k + 1}`, kind: 'switch', switchTo: k}));
+  const out = bench.map(k => ({choice: `switch ${k + 1}`, kind: 'switch', switchTo: k}));
+  // more slots to fill than Pokémon left: some forced slot passes (which one is up to the player)
+  if (bench.length < forcedCount(request)) out.push({choice: 'pass', kind: 'pass'});
+  return out;
+}
+
+function forcedCount(request) {
+  return request.forceSwitch ? request.forceSwitch.filter(Boolean).length : 0;
 }
 
 function combinable(a, b) {
   if (a.kind === 'switch' && b.kind === 'switch' && a.switchTo === b.switchTo) return false;
   if (a.mega && b.mega) return false;
+  return true;
+}
+
+/**
+ * Whether per-slot options (one per slot) make a legal joint choice: no two switches to the same Pokémon, one Mega
+ * at most, and on a forced switch exactly min(Pokémon left, slots to fill) switches (Showdown refuses passing while
+ * a Pokémon could come in, and there are not enough for every slot).
+ */
+function jointOk(request, slots) {
+  if (slots.length === 2 && !combinable(slots[0], slots[1])) return false;
+  if (request.forceSwitch) {
+    const need = Math.min(benchIndices(request).length, forcedCount(request));
+    if (slots.filter(o => o.kind === 'switch').length !== need) return false;
+  }
   return true;
 }
 
@@ -105,15 +126,8 @@ function jointChoices(request, opts = {}) {
   const slots = perSlot(request, opts);
   if (slots.length === 1) return slots[0].map(o => o.choice);
   const res = [];
-  const bench = request.forceSwitch ? benchIndices(request) : null;
   for (const a of slots[0]) {
-    for (const b of slots[1]) {
-      if (!combinable(a, b)) continue;
-      // forced switch: don't pass in one slot while a Pokémon is left to fill it
-      if (bench && request.forceSwitch[0] && request.forceSwitch[1] && bench.length >= 2 &&
-          (a.kind === 'pass' || b.kind === 'pass')) continue;
-      res.push(`${a.choice}, ${b.choice}`);
-    }
+    for (const b of slots[1]) if (jointOk(request, [a, b])) res.push(`${a.choice}, ${b.choice}`);
   }
   return res;
 }
@@ -152,9 +166,7 @@ function randomChoice(request, rand, opts = {}) {
   const slots = perSlot(request, opts);
   for (let tries = 0; tries < 50; tries++) {
     const picks = slots.map(s => s[rand.int(s.length)]);
-    if (picks.length === 2 && !combinable(picks[0], picks[1])) continue;
-    if (request.forceSwitch && picks.length === 2 && picks.some(p => p.kind === 'pass') &&
-        request.forceSwitch[0] && request.forceSwitch[1] && benchIndices(request).length >= 2) continue;
+    if (!jointOk(request, picks)) continue;
     return picks.map(p => p.choice).join(', ');
   }
   const all = jointChoices(request, opts);
@@ -163,5 +175,5 @@ function randomChoice(request, rand, opts = {}) {
 
 module.exports = {
   NEEDS_TARGET, isFainted, moveTargets, slotOptions, switchSlotOptions, benchIndices, perSlot, jointChoices,
-  teamPreviewChoices, randomChoice, combinable,
+  teamPreviewChoices, randomChoice, combinable, jointOk,
 };

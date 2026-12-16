@@ -22,7 +22,7 @@ Tested against Showdown commit `6b6a5c7` (the one `data/dex.json` was extracted 
 | 1. Battle runner, players, match CLI | `harness/battle.js`, `harness/players.js` | done |
 | 2. Engine state export (OTS / CTS tracker) | `harness/state.js`, `harness/tracker.js` | done |
 | 3. CTS set inference | `harness/infer.js` | done |
-| 4. Engine player + stub engine | `harness/engine_player.js` | not started |
+| 4. Engine player + stub engine | `harness/engine_player.js`, `harness/stub_engine.js` | done |
 | 5. Team generator / real teams | `teams/gen.js` | generator v1 done, real teams not collected |
 | 6. Differential test runner | `harness/difftest.js` | not started |
 | 7. Ladder client | `harness/ladder.js` | not started |
@@ -72,7 +72,9 @@ node harness/state.js harness/out/g/game0000.json --side p1 --mode cts [--turn 3
 - Verified against Showdown's internal state at every decision of 2,000+ random and heuristic games
   (`harness/test/tracker.test.js`; `TRACKER_SWEEP=600 TRACKER_SEED=20000 node --test --test-name-pattern=sweep
   test/tracker.test.js` for a big sweep): weather/terrain/Trick Room/Tailwind/screen durations, HP, status, boosts,
-  Fake Out availability, protect counter, Taunt/Encore/Yawn/Perish durations, choice lock, sleep/toxic counters.
+  Fake Out availability, protect counter, Taunt/Encore/Yawn/Perish durations, choice lock, sleep/toxic counters,
+  and move locks (charge turn, recharge, Outrage-style rampage; also on crafted Outrage/Thrash/Petal Dance/Raging
+  Fury/Hyper Beam teams, since the sample teams have none).
 - OTS: opponent species/ability/item/moves from the sheet (item loss/changes from the log win); no SP/nature.
   CTS: only what the log revealed (`item: "?"` until seen, `ability: ""` unless revealed or the species has a single
   ability, e.g. a Mega). Tested: no CTS state ever contains an unrevealed move/item (`harness/test/state.test.js`).
@@ -91,6 +93,15 @@ Conventions (please mirror in the engine):
 - `fakeoutused` = the pokemon has taken a move action since it came in (Showdown `activeMoveActions > 0`, which also
   counts confusion self-hits and being fully paralysed/asleep), so Fake Out / First Impression fail.
 - `substitute:HP` for our own pokemon (HP when created); just `substitute` for the opponent (HP unknown).
+- Move locks, for both sides (new; the engine ignores them so far, see the requests below):
+  - `twoturnmove:MOVE`: charged on the previous turn (Electro Shot, Solar Beam, Meteor Beam, Phantom Force, Fly,
+    Dig...), so this turn it must use MOVE; Showdown's `twoturnmove`.
+  - `mustrecharge`: must recharge this turn (Hyper Beam, Giga Impact...).
+  - `lockedmove:MOVE:USES`: locked into Outrage / Thrash / Petal Dance / Raging Fury after USES uses (1 or 2). The
+    lock lasts 2 or 3 uses (50/50); after 2 uses without the `[fatigue]` confusion message it is a 3-use lock, except
+    when that confusion would have been blocked silently (Own Tempo, Misty Terrain, Safeguard, already confused), where
+    it ends with probability 1/2. Our own locks are exact (read from the request).
+  For our own side the request's `options` already show a lock as a single `move 1` choice per locked slot.
 - Opponent `hpPercent` is the public value; derive HP as `floor`-consistent: hp in [p, p+1) % of max HP.
 - Opponent `pokemon` always lists the 6 from team preview (preview order) with `revealed` and `brought` (probability
   it was brought: 1 if seen, else uniform over the remaining picks unless inference says otherwise).
@@ -140,6 +151,47 @@ use more off-usage spreads, for which the background spreads are the fallback.
 Stones, sets drawn from usage (ability, item, 4 moves, nature + SP spread), learnsets checked, every team validated
 by Showdown's `TeamValidator`.
 
+### 4. Engine player (`harness/engine_player.js`, `harness/stub_engine.js`)
+
+```bash
+cargo build --release                                            # target/release/engine
+node harness/battle.js --p1 engine:200 --p2 heuristic --games 50 --jobs 4
+node harness/battle.js --p1 engine-cts:200:t2 --p2 heuristic --games 50   # CTS, harness inference, 2 threads
+node harness/battle.js --p1 stub-cts --p2 random --games 20      # the stub engine: random legal answers
+ENGINE_DEBUG=1 node harness/battle.js --p1 engine:100 --p2 heuristic --games 20   # print every fallback
+```
+
+Spec `KIND[:OPT]...`, KIND `engine` | `eng` | `stub` (+ `-cts`); options: `N` movetime in ms (default 1000, team
+preview gets 3×), `ots` | `cts`, `tN` threads, `dN` determinizations (`go ... dets N`), `noinfer` (CTS without
+`harness/infer.js`), `fb=random` fallback player (default heuristic), `path=FILE` binary (default `$VGC_ENGINE`, else
+`target/release/engine`), `slack=MS` extra time before a timeout (default 5000), and for the stub
+`fault=crash|hang|illegal|garbage|slow@N` (fail at decision N). It accepts the same specs as
+`tools/engine_player.js` and adds:
+- CTS inference: in `cts` mode the state carries `sets`, `moveProbs`, `itemProbs`, `abilityProbs` from
+  `harness/infer.js` (fed the same protocol lines as the tracker).
+- Each decision is `position` + `go` (or `teampreview`) followed by `isready`, and the answer is everything up to
+  `readyok`, so the `policy` line printed after `bestmove` is never lost or read as the next answer.
+- The answer is checked against the request's legal options per slot before Showdown sees it. A slot with a single
+  legal option (a locked move, recharge, an empty slot's `pass`) takes it and is counted as `corrected`; any other
+  illegal slot, a timeout, a crash or an `info error` without a `bestmove` goes to the fallback player (keeping
+  the engine's legal slot if the joint choice stays legal). A dead or hung engine is killed and restarted for
+  the next decision.
+- `stats` per player (decisions, engine, fallbacks, illegal, corrected, rejected, errors, timeouts, crashes,
+  restarts, time), printed by `battle.js` after a match.
+
+`stub_engine.js` speaks the protocol with random legal answers from `options`, checks every state against the
+schema (`info error schema: ...`), and injects faults on request. `harness/test/engine_player.test.js`: legality
+cases (locks, forced switches with too few Pokémon left, one Mega, team preview), whole stub matches in OTS and
+CTS with zero fallbacks and zero schema errors, each fault mode handled, and a real-engine smoke match when the
+binary is built.
+
+Results (engine built from `ea23a50`, 100 ms per decision, vs the heuristic player): OTS 18-12, CTS 14-16 (30 games
+each, ~0.2 s per decision), 590 decisions, all from the engine (no fallbacks, no corrections).
+
+Forced switches: Showdown requires exactly min(Pokémon left, slots to fill) switches. When fewer Pokémon are left
+than slots, `options` now lists `pass` next to the switches for each forced slot, and a joint choice must pick
+exactly that many switches (`jointOk` in `harness/lib/choices.js`).
+
 ## Notes for agent 1
 
 - In Showdown's Champions mod the stat points live in `set.evs` (0-32 each, ≤ 66 total) and pastes write them as
@@ -169,7 +221,19 @@ The state JSON carries a few fields beyond the ARCHITECTURE schema; all optional
   add `"samples": N` (draws from the full posterior) or a larger k.
 - `"pickedSize": 4` on team preview.
 
+Requests:
+- **Parse the move-lock volatiles** `twoturnmove:MOVE`, `mustrecharge` (already parsed), `lockedmove:MOVE:USES`
+  (see Conventions). For the opponent they are the only source: a locked opponent slot can do one thing.
+- **Restrict our slots to `options`.** With older states (before these volatiles) the engine answered e.g.
+  `move 3 1` for a slot whose only option was `move 1` (the second turn of Electro Shot), about once per 370
+  decisions; the harness now corrects such slots, but the search should not spend simulations on them.
+- `tools/engine_player.js` can be retired in favour of `harness/engine_player.js` (same specs, plus the above). I
+  have not touched it.
+
 ## Next
 
-Engine player and stub engine (step 4): spawn `target/release/vgc-engine`, speak the ARCHITECTURE protocol, and
-test against a stub that answers with random legal choices from `options`.
+- Use `data/synth_sets.json` (agent 1's guesses for Reg M-D newcomers that have no usage data) as the inference
+  prior for those Pokémon, including their Mega formes.
+- Teams (step 5): real published teams with sources; generator item/move consistency.
+- `harness/difftest.js` (step 6), aligned with agent 1's `tools/difftest.js` / `src/bin/difftrace.rs`.
+- `harness/ladder.js` (step 7), not to be run on the live ladder until the owner says so.

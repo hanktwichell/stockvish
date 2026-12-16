@@ -11,7 +11,7 @@
 //
 // Structured events (tracker.events) carry what inference needs: who moved in which order, damage dealt per
 // hit (with crit/effectiveness/spread flags), and reveals.
-const {toID} = require('./lib/sd');
+const {toID, dex} = require('./lib/sd');
 
 const STALL_MOVES = new Set(['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'silktrap',
   'burningbulwark', 'obstruct', 'maxguard', 'endure']);
@@ -29,6 +29,9 @@ const FIELD_DURATION = {trickroom: 5, gravity: 5, magicroom: 5, wonderroom: 5, m
 // volatiles with fixed durations (Showdown condition.duration); others are tracked as present/absent
 const VOLATILE_DURATION = {taunt: 3, encore: 3, yawn: 2, healblock: 5, throatchop: 2, magnetrise: 5,
   telekinesis: 3, embargo: 5, laserfocus: 2, charge: 2, slowstart: 5, tarshot: 0, disable: 4, torment: 0};
+// moves that lock the user in for 2-3 turns (Showdown's 'lockedmove' volatile)
+const RAMPAGE_MOVES = new Set(['outrage', 'petaldance', 'ragingfury', 'thrash']);
+
 const SINGLE_TURN = new Set(['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'silktrap',
   'burningbulwark', 'obstruct', 'maxguard', 'endure', 'helpinghand', 'followme', 'ragepowder', 'spotlight',
   'roost', 'focuspunch', 'beakblast', 'shelltrap', 'magiccoat', 'snatch', 'quickguard', 'wideguard',
@@ -230,11 +233,81 @@ class Tracker {
     this.events.push({type: 'turn', turn: this.turn});
   }
 
+  /**
+   * Outrage & co. (Showdown 'lockedmove'): a use that hits something starts or extends the lock; a use that hits
+   * nothing, confusion from fatigue, sleep at the residual and a third use end it (the 2-or-3 length is hidden).
+   */
+  updateRampageLocks() {
+    for (const ev of this.events) {
+      if (ev.type !== 'move' || ev.turn !== this.turn || !ev.rampage) continue;
+      const m = this.sides[ev.side].mons.find(x => x.name === ev.mon);
+      if (!m || m.fainted || m.slot === null) continue;
+      const hit = ev.damages.length > 0 || !!ev.subHit;
+      const lock = m.volatiles.lockedmove;
+      if (!hit) delete m.volatiles.lockedmove;
+      else if (!ev.from || !lock || lock.move !== ev.move) m.volatiles.lockedmove = {move: ev.move, uses: ev.from ? 2 : 1, used: this.turn};
+      else { lock.uses++; lock.used = this.turn; }
+    }
+    for (const side of Object.values(this.sides)) {
+      for (const m of side.mons) {
+        const lock = m.volatiles.lockedmove;
+        if (!lock) continue;
+        // the lock lasts 2 turns and each use renews it, so a turn without a use (cant: Disable, paralysis, flinch,
+        // confusion) ends it at the residual
+        if (lock.used !== this.turn || m.fatigued === this.turn || lock.uses >= 3 || m.status === 'slp' || m.fainted) {
+          delete m.volatiles.lockedmove;
+        } else if (lock.uses === 2 && this.fatigueMayBeHidden(m)) {
+          lock.maybe = true;   // 50%: a 2-turn rampage may have ended without the [fatigue] line
+        }
+      }
+    }
+  }
+
+  /**
+   * The confusion that ends a rampage is blocked without a message by Own Tempo, Misty Terrain, Safeguard or an
+   * existing confusion. Then a 2-turn rampage ends silently, and 2 uses without [fatigue] do not prove a third.
+   */
+  fatigueMayBeHidden(m) {
+    if (m.volatiles.confusion || this.field.terrain === 'mistyterrain' || this.sides[m.side].conditions.safeguard) {
+      return true;
+    }
+    if (m.ability) return m.ability === 'owntempo';
+    return Object.values(dex.species.get(m.species).abilities || {}).some(a => toID(a) === 'owntempo');
+  }
+
+  /**
+   * Our own request shows our locks exactly: a locked slot offers one move with no PP (Showdown's getMoves with a
+   * LockMove result). Correct the tracker's guesses (Own Tempo rampages end silently) for our active Pokémon.
+   */
+  applyRequest(request) {
+    if (!request || !request.active || !request.side || request.side.id !== this.perspective) return;
+    const side = this.sides[this.perspective];
+    request.active.forEach((act, i) => {
+      const p = request.side.pokemon[i];
+      const m = p && side.mons.find(x => x.name === parseIdent(p.ident).name);
+      if (!m || !act || !act.moves) return;
+      const one = act.moves.length === 1 && act.moves[0].pp === undefined && act.moves[0].disabled === undefined;
+      const id = one ? toID(act.moves[0].id || act.moves[0].move) : '';
+      if (id === 'recharge') m.volatiles.mustrecharge = {};
+      else delete m.volatiles.mustrecharge;
+      if (RAMPAGE_MOVES.has(id)) {
+        const lock = m.volatiles.lockedmove;
+        if (!lock || lock.move !== id) m.volatiles.lockedmove = {move: id, uses: 1, used: this.turn};
+        else delete lock.maybe;
+      } else {
+        delete m.volatiles.lockedmove;
+      }
+      if (id && dex.moves.get(id).flags.charge) m.volatiles.twoturnmove = {move: id};
+      else delete m.volatiles.twoturnmove;
+    });
+  }
+
   on_upkeep() {
     // end of the residual phase: count down durations, end single-turn effects, update protect counters
     // (consecutive successful protects; Showdown's 'stall' volatile lasts until the end of the next turn)
     this.inUpkeep = true;
     this.lastMoveEvent = null;
+    this.updateRampageLocks();
     for (const side of Object.values(this.sides)) {
       for (const m of side.mons) {
         for (const v of Object.keys(m.volatiles)) if (SINGLE_TURN.has(v)) delete m.volatiles[v];
@@ -470,6 +543,8 @@ class Tracker {
     }
     const rid = effectId(reason);
     if (rid === 'slp') m.statusTurns++;
+    delete m.volatiles.twoturnmove;   // Showdown's onMoveAborted
+    if (rid === 'recharge') delete m.volatiles.mustrecharge;
     m.moveActions++;
     m.actedThisTurn = true;
     if (args[2]) this.revealMove(m, toID(args[2]), false);
@@ -499,11 +574,14 @@ class Tracker {
     if (from && /^ability: /i.test(from)) this.revealFrom(from, m);
     m.actedThisTurn = true;
     const target = args[2] ? parseIdent(args[2]) : null;
+    // the locked turn of a charge move (or one the user could not finish) ends Showdown's 'twoturnmove'
+    if (m.volatiles.twoturnmove && (locked || !from)) delete m.volatiles.twoturnmove;
     const ev = {type: 'move', turn: this.turn, side: m.side, mon: m.name, species: m.species, move,
       target: target && target.name ? {side: target.side, slot: target.slot, name: target.name} : null,
       index: this.moveIndex++, from: from || null, miss: !!kw.miss, still: !!kw.still,
       notarget: !!kw.notarget, spread: kw.spread ? String(kw.spread).split(',') : null,
-      damages: [], hits: {}, crits: new Set(), effs: new Map(), own};
+      damages: [], hits: {}, crits: new Set(), effs: new Map(), own,
+      rampage: RAMPAGE_MOVES.has(move) && (!from || locked)};
     this.events.push(ev);
     this.lastMoveEvent = ev;
   }
@@ -540,6 +618,21 @@ class Tracker {
       if (STALL_COUNTERS.has(this.lastMoveEvent.move)) { m.protectCount = 0; m.protectedThisTurn = false; }
     }
     if (m && kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
+  }
+
+  on__prepare(args) {
+    // charge turn of Solar Beam, Electro Shot, Fly...: locked into the move next turn
+    const m = this.mon(args[0]);
+    if (m) m.volatiles.twoturnmove = {move: toID(args[1])};
+  }
+  on__anim(args) {
+    // the charge was skipped (Power Herb, Electro Shot in rain, Solar Beam in sun): the move ran at once
+    const m = this.mon(args[0]);
+    if (m && m.volatiles.twoturnmove && m.volatiles.twoturnmove.move === toID(args[1])) delete m.volatiles.twoturnmove;
+  }
+  on__mustrecharge(args) {
+    const m = this.mon(args[0]);
+    if (m) m.volatiles.mustrecharge = {};
   }
 
   on__boost(args, kw) { this.boost(args, kw, +1); }
@@ -605,7 +698,11 @@ class Tracker {
     }
     if (kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
     if (id === 'typechange' || id === 'typeadd') { m.volatiles[id] = {value: args[2]}; return; }
-    if (id === 'confusion') { m.volatiles.confusion = {turns: 0}; return; }
+    if (id === 'confusion') {
+      m.volatiles.confusion = {turns: 0};
+      if (kw.fatigue) m.fatigued = this.turn;   // a rampage ended (lockedmove)
+      return;
+    }
     const v = {};
     if (VOLATILE_DURATION[id] !== undefined && VOLATILE_DURATION[id] > 0) {
       v.turns = VOLATILE_DURATION[id];
@@ -624,6 +721,9 @@ class Tracker {
     if (!m) return;
     const id = effectId(args[1]);
     if (id === 'perishsong' || /^perish/.test(id)) delete m.volatiles.perishsong;
+    // a move that breaks a Substitute prints -end with no -activate|[damage]; it still counts as hitting
+    const mv = this.lastMoveEvent;
+    if (id === 'substitute' && mv && (mv.side !== m.side || mv.mon !== m.name)) mv.subHit = true;
     delete m.volatiles[id];
     if (kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
   }
@@ -637,6 +737,7 @@ class Tracker {
   on__activate(args, kw) {
     const m = this.mon(args[0]);
     const eff = String(args[1] || '');
+    if (m && effectId(eff) === 'substitute' && kw.damage && this.lastMoveEvent) this.lastMoveEvent.subHit = true;
     if (m && (kw.broken || effectId(eff) === 'feint')) {
       // Feint / Phantom Force / Shadow Force broke the protection: Showdown (gen 6+) also deletes the counter
       m.protectCount = 0;
@@ -821,6 +922,8 @@ class Tracker {
       else if (k === 'perishsong') out.push(`perishsong:${v.turns}`);
       else if (k === 'confusion') out.push(`confusion:${v.turns}`);
       else if (k === 'typechange') out.push(`typechange:${toID(v.value || '')}`);
+      else if (k === 'twoturnmove') out.push(`twoturnmove:${v.move}`);
+      else if (k === 'lockedmove') out.push(`lockedmove:${v.move}:${v.uses}`);
       else if (typeof v.turns === 'number') out.push(`${k}:${v.turns}`);
       else out.push(k);
     }
@@ -846,5 +949,5 @@ class Tracker {
   }
 }
 
-module.exports = {Tracker, Mon, parseIdent, parseDetails, parseHP, splitLine, effectId, STALL_MOVES, STALL_COUNTERS,
+module.exports = {RAMPAGE_MOVES, Tracker, Mon, parseIdent, parseDetails, parseHP, splitLine, effectId, STALL_MOVES, STALL_COUNTERS,
   CHOICE_ITEMS};

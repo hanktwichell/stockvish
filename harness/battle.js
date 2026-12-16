@@ -172,9 +172,30 @@ async function runMatch({makeA, makeB, nameA = 'A', nameB = 'B', games = 100, te
     }
     if (onGame) onGame(rec, summary);
   }
+  if (A.stats) summary.statsA = {...A.stats};
+  if (B.stats) summary.statsB = {...B.stats};
   if (A.close) await A.close();
   if (B.close) await B.close();
   return summary;
+}
+
+/** Sums player stats from several workers (numbers add up; other fields keep the last value). */
+function mergeStats(into, add) {
+  if (!add) return into;
+  const out = {...(into || {})};
+  for (const [k, v] of Object.entries(add)) out[k] = typeof v === 'number' ? (out[k] || 0) + v : v;
+  return out;
+}
+
+/** One line about an engine player's decisions, from its stats. */
+function statsLine(name, st) {
+  if (!st || !st.decisions) return '';
+  const bad = ['illegal', 'corrected', 'rejected', 'timeouts', 'crashes', 'errors', 'restarts'].filter(k => st[k])
+    .map(k => `${st[k]} ${k}`);
+  const perDecision = st.ms / Math.max(1, st.engine + st.fallbacks) / 1000;
+  return `${name}: ${st.decisions} decisions, ${st.engine} from the engine, ${st.fallbacks} fallbacks` +
+    (bad.length ? ` (${bad.join(', ')})` : '') + `, ${perDecision.toFixed(2)} s/decision` +
+    (st.lastError ? `\n  last error: ${st.lastError}` : '');
 }
 
 function report(nameA, nameB, s) {
@@ -186,7 +207,8 @@ function report(nameA, nameB, s) {
     `${nameA} vs ${nameB}: ${s.games} games, W-L-T ${s.aWins}-${s.bWins}-${s.ties}` +
       `, avg ${(s.turns / Math.max(1, s.games)).toFixed(1)} turns` + (s.errors ? `, ${s.errors} rejected choices` : ''),
     `score ${fmt(w.p)}  95% CI [${fmt(w.lo)}, ${fmt(w.hi)}]  Elo ${elo(w.p)} [${elo(w.lo)}, ${elo(w.hi)}]`,
-  ].join('\n');
+    statsLine(nameA, s.statsA), statsLine(nameB, s.statsB),
+  ].filter(Boolean).join('\n');
 }
 
 function parseArgs(argv) {
@@ -270,7 +292,11 @@ async function main() {
             if (r.winner === 'A') summary.aWins++; else if (r.winner === 'B') summary.bWins++; else summary.ties++;
             summary.results.push(r);
             onGame(r, summary);
-          } else if (m.type === 'done') resolve();
+          } else if (m.type === 'done') {
+            summary.statsA = mergeStats(summary.statsA, m.summary.statsA);
+            summary.statsB = mergeStats(summary.statsB, m.summary.statsB);
+            resolve();
+          }
         });
         w.on('error', reject);
         w.on('exit', code => code ? reject(new Error('worker exited ' + code)) : resolve());

@@ -248,8 +248,16 @@ class Belief {
     this.normalize();
   }
 
-  /** Hard constraint (keeps a floor so contradictions do not wipe the belief). */
+  /** Strong constraint (keeps a floor so contradictions do not wipe the belief). */
   restrict(pred) { this.reweight(p => (pred(p) ? 1 : 1e-9)); }
+
+  /** A revealed fact: keep only the particles that agree (if any do; else as restrict). */
+  keepOnly(pred) {
+    const keep = this.particles.filter(pred);
+    if (!keep.length) { this.restrict(pred); return; }
+    this.particles = keep;
+    this.normalize();
+  }
 
   forceItem(item) {
     if (this.item === item) return;
@@ -257,7 +265,7 @@ class Belief {
     const it = dex.items.get(item);
     if (it.megaStone) {
       const vi = this.variants.findIndex(v => v.stone === item);
-      if (vi >= 0) { this.restrict(p => p.v === vi); return; }
+      if (vi >= 0) { this.keepOnly(p => p.v === vi); return; }
     }
     if (!this.particles.some(p => p.item === item && Math.exp(p.logw) > 1e-12)) {
       // an item outside the candidates: clone the base-variant particles with this item
@@ -272,7 +280,7 @@ class Belief {
       }
       this.particles.push(...add);
     }
-    this.restrict(p => p.item === item);
+    this.keepOnly(p => p.item === item);
   }
 
   forceAbility(ab) {
@@ -289,14 +297,14 @@ class Belief {
       }
       this.particles.push(...add);
     }
-    this.restrict(p => p.ability === ab);
+    this.keepOnly(p => p.ability === ab);
   }
 
   forceVariant(speciesId) {
     const vi = this.variants.findIndex(v => v.id === speciesId);
     if (vi < 0 || this.megaVariant === vi) return;
     this.megaVariant = vi;
-    this.restrict(p => p.v === vi);
+    this.keepOnly(p => p.v === vi);
   }
 
   excludeItem(item) {
@@ -356,15 +364,20 @@ class Belief {
     return top;
   }
 
-  /** Top-k full sets for the engine. */
-  topSets(k = 8) {
-    // merge particles that differ only in nothing (they are unique by construction), take the heaviest
-    const ps = [...this.particles].sort((a, b) => b.logw - a.logw);
+  /**
+   * Top-k full sets for the engine. adj(p), if given, multiplies particle weights first (the Item Clause
+   * marginals), so the top k are picked after it. Weights are relative to the heaviest particle, so a belief whose
+   * mass all sits on tiny weights still yields sets that sum to 1.
+   */
+  topSets(k = 8, adj = null) {
+    const ps = this.particles.map(p => [p, (isFinite(p.logw) ? p.logw : MIN_LOGW) +
+      (adj ? Math.log(Math.max(1e-300, adj(p) || 0)) : 0)]).sort((a, b) => b[1] - a[1]);
+    const top0 = ps.length ? ps[0][1] : 0;
     const sets = [];
     const perVariantMoves = new Map();
-    for (const p of ps) {
+    for (const [p, lw] of ps) {
       if (sets.length >= k * 2) break;
-      const w = Math.exp(p.logw);
+      const w = Math.exp(lw - top0);
       if (w < 1e-6 && sets.length) break;
       if (!perVariantMoves.has(p.v)) perVariantMoves.set(p.v, this.moveSets(p.v, 3));
       const s = this.spread(p);
@@ -375,8 +388,8 @@ class Belief {
     }
     sets.sort((a, b) => b.w - a.w);
     const top = sets.slice(0, k);
-    const tot = top.reduce((a, x) => a + x.w, 0) || 1;
-    for (const s of top) s.w = +(s.w / tot).toFixed(4);
+    const tot = top.reduce((a, x) => a + x.w, 0);
+    for (const s of top) s.w = +(tot > 0 ? s.w / tot : 1 / top.length).toFixed(4);
     return top;
   }
 }
@@ -1009,17 +1022,11 @@ class Inference {
     return roster.map((r, idx) => {
       const b = this.beliefs[idx];
       if (!b) return null;
-      const sets = b.topSets(this.k);
-      // reweight sets by the Item Clause marginals
+      // the particles reweighted by the Item Clause marginals (items a teammate holds become unlikely)
       const itemW = marg[idx];
       const itemM = b.marginal(p => p.item);
-      for (const s of sets) {
-        const ratio = (itemW.get(s.item) || 0) / Math.max(1e-12, itemM.get(s.item) || 0);
-        s.w *= ratio;
-      }
-      const tot = sets.reduce((a, s) => a + s.w, 0) || 1;
-      for (const s of sets) s.w = +(s.w / tot).toFixed(4);
-      sets.sort((a, b2) => b2.w - a.w);
+      const ratio = new Map([...itemM].map(([it, m]) => [it, (itemW.get(it) || 0) / Math.max(1e-300, m)]));
+      const sets = b.topSets(this.k, p => ratio.get(p.item));
       const round = m => Object.fromEntries([...m].sort((a, c) => c[1] - a[1]).filter(x => x[1] >= 0.005)
         .map(([k, v]) => [k, +v.toFixed(3)]));
       return {
