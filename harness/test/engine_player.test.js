@@ -1,0 +1,120 @@
+'use strict';
+// engine_player.js: legalize() on hand-made requests, whole matches against the stub engine (random legal
+// answers from the state's options, injectable faults), and a smoke match against the real engine if it is built.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const {runMatch} = require('../battle');
+const {makePlayer} = require('../players');
+const {legalize, parseResponse, defaultEnginePath} = require('../engine_player');
+const {loadTeams} = require('../lib/teams');
+
+const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'sample'));
+
+const mon = (name, cond = '100/100') => ({ident: `p1: ${name}`, details: name, condition: cond, active: false,
+  moves: ['protect'], item: '', ability: '', baseAbility: ''});
+const sideOf = conds => ({id: 'p1', name: 'a', pokemon: conds.map((c, i) => mon('Mon' + (i + 1), c))});
+const free = (canMega = false) => ({moves: [1, 2, 3, 4].map(i => ({move: 'M' + i, id: 'm' + i, pp: 8, maxpp: 8,
+  target: i === 4 ? 'self' : 'normal', disabled: false})), canMegaEvo: canMega});
+
+test('legalize: locked slots, forced switches, mega, team preview', () => {
+  // slot 0 locked into Outrage (one move, no PP, trapped): any answer for it becomes "move 1", counted as corrected
+  const locked = {active: [{moves: [{move: 'Outrage', id: 'outrage'}], trapped: true}, free()],
+    side: sideOf(['100/100', '100/100', '100/100', '100/100'])};
+  let r = legalize('move 3 1, move 2 2', locked);
+  assert.deepStrictEqual([r.ok, r.choice, r.corrected], [true, 'move 1, move 2 2', [0]]);
+  r = legalize('move 1, move 4', locked);
+  assert.deepStrictEqual([r.ok, r.choice, r.corrected], [true, 'move 1, move 4', []]);
+  r = legalize('move 1, move 2', locked);   // slot 1 needs a target: a real error
+  assert.strictEqual(r.ok, false);
+  r = legalize('move 1, switch 3', locked);
+  assert.strictEqual(r.ok, true);
+  r = legalize('move 1, switch 1', locked);   // switching to an active Pokémon
+  assert.strictEqual(r.ok, false);
+
+  // two slots to fill, one Pokémon left: exactly one switch, the other slot passes
+  const short = {forceSwitch: [true, true], side: sideOf(['0 fnt', '0 fnt', '50/100', '0 fnt'])};
+  for (const [c, ok] of [['switch 3, pass', true], ['pass, switch 3', true], ['switch 3, switch 3', false],
+    ['pass, pass', false]]) assert.strictEqual(legalize(c, short).ok, ok, c);
+  // one slot to fill: the engine may name only that slot
+  const one = {forceSwitch: [false, true], side: sideOf(['100/100', '0 fnt', '50/100', '20/100'])};
+  r = legalize('switch 4', one);
+  assert.deepStrictEqual([r.ok, r.choice], [true, 'pass, switch 4']);
+  r = legalize('switch 3, switch 4', one);   // slot 0 can only pass: corrected
+  assert.deepStrictEqual([r.ok, r.choice, r.corrected], [true, 'pass, switch 4', [0]]);
+  // two slots, two left: both must switch, to different Pokémon
+  const two = {forceSwitch: [true, true], side: sideOf(['0 fnt', '0 fnt', '50/100', '20/100'])};
+  assert.strictEqual(legalize('switch 3, switch 4', two).ok, true);
+  assert.strictEqual(legalize('switch 3, pass', two).ok, false);
+  assert.strictEqual(legalize('switch 4, switch 4', two).ok, false);
+
+  // one Mega per side
+  const megas = {active: [free(true), free(true)], side: sideOf(['100/100', '100/100', '100/100', '100/100'])};
+  assert.strictEqual(legalize('move 1 1 mega, move 2 2', megas).ok, true);
+  assert.strictEqual(legalize('move 1 1 mega, move 2 2 mega', megas).ok, false);
+
+  const preview = {teamPreview: true, maxChosenTeamSize: 4, side: sideOf(Array(6).fill('100/100'))};
+  assert.deepStrictEqual([legalize('team 3142', preview).ok, legalize('team 314256', preview).choice],
+    [true, 'team 3142']);
+  for (const c of ['team 1123', 'team 127', 'team 12', 'move 1']) assert.strictEqual(legalize(c, preview).ok, false, c);
+});
+
+test('parseResponse keeps the policy printed after bestmove', () => {
+  const r = parseResponse(['info sims 100 nps 1000', 'info error schema: x', 'bestmove move 1 1, move 2 2',
+    'policy [{"choice":"move 1 1, move 2 2","p":0.7},{"choice":"move 1 2, move 2 2","p":0.3}]', 'readyok']);
+  assert.strictEqual(r.bestmove, 'move 1 1, move 2 2');
+  assert.strictEqual(r.policy.length, 2);
+  assert.deepStrictEqual(r.errors, ['schema: x']);
+  assert.deepStrictEqual(r.info, ['sims 100 nps 1000']);
+});
+
+async function match(a, b, games, seed) {
+  return runMatch({makeA: () => makePlayer(a), makeB: () => makePlayer(b), nameA: a, nameB: b, games,
+    teamsA: teams, teamsB: teams, seed});
+}
+
+test('stub engine plays whole games in OTS and CTS with no fallbacks and no schema errors', async () => {
+  for (const [spec, opp] of [['stub:50:ots', 'heuristic'], ['stub-cts:50', 'random']]) {
+    const s = await match(spec, opp, 6, 'stub-' + spec);
+    assert.strictEqual(s.games, 6);
+    assert.strictEqual(s.errors, 0, spec);
+    const st = s.statsA;
+    assert.ok(st.decisions > 30, `${spec}: ${st.decisions} decisions`);
+    assert.strictEqual(st.engine, st.decisions, `${spec}: ${JSON.stringify(st)}`);
+    for (const k of ['fallbacks', 'illegal', 'corrected', 'errors', 'rejected', 'crashes', 'timeouts', 'restarts']) {
+      assert.strictEqual(st[k], 0, `${spec} ${k}: ${st.lastError}`);
+    }
+  }
+});
+
+test('engine faults fall back to the heuristic and the engine is restarted', async () => {
+  const cases = [
+    ['crash', st => st.crashes > 0 && st.restarts > 0],
+    ['hang', st => st.timeouts > 0 && st.restarts > 0],
+    ['illegal', st => st.illegal > 0],
+    ['garbage', st => st.illegal > 0],
+    ['slow', st => st.timeouts > 0],
+  ];
+  for (const [fault, ok] of cases) {
+    const s = await match(`stub:50:slack=400:fault=${fault}@4`, 'random', 2, 'fault-' + fault);
+    const st = s.statsA;
+    assert.strictEqual(s.games, 2, fault);
+    assert.strictEqual(s.errors, 0, `${fault}: Showdown rejected a choice`);
+    assert.ok(st.fallbacks > 0 && st.engine > 0 && ok(st), `${fault}: ${JSON.stringify(st)}`);
+  }
+});
+
+const enginePath = defaultEnginePath();
+test('real engine smoke match (skipped unless target/release/engine is built)',
+  {skip: !fs.existsSync(enginePath) && `no engine binary at ${enginePath}`}, async () => {
+    for (const spec of ['engine:50:ots', 'engine-cts:50']) {
+      const s = await match(spec, 'random', 2, 'smoke-' + spec);
+      const st = s.statsA;
+      assert.strictEqual(s.games, 2);
+      assert.strictEqual(s.errors, 0);
+      assert.strictEqual(st.crashes + st.timeouts, 0, `${spec}: ${JSON.stringify(st)}`);
+      // the engine may still answer the odd illegal choice; most decisions must be its own
+      assert.ok(st.engine >= 0.8 * st.decisions, `${spec}: ${JSON.stringify(st)}`);
+    }
+  });

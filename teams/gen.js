@@ -5,7 +5,10 @@
 // Species are drawn by usage, each next pick boosted by the teammate correlations of those already chosen;
 // Species Clause, Item Clause and at most two Mega Stones are enforced. Per Pokémon: ability, item, moves (4,
 // without replacement) and nature + stat points are drawn from the species' usage distributions; moves are
-// checked against data/dex.json learnsets. Every team is validated with Showdown's TeamValidator.
+// checked against data/dex.json learnsets and fitted to the item (no status moves with Assault Vest or a Choice
+// item, Band/Specs prefer their category, Power Herb gets a charge move, Throat Spray a sound move). Every team is
+// validated with Showdown's TeamValidator. teams/sample/generated.txt predates the item fitting and is kept as the
+// engine's fixed training/benchmark set; teams/generated/usage-v2.txt is the current generator's output.
 //
 // usage: node teams/gen.js [--n 100] [--seed 1] [--out teams/sample/generated.txt] [--top 120] [--kappa 2.5]
 //        [--per-file DIR]   (one paste per file instead of one teambuilder backup file)
@@ -71,6 +74,24 @@ function parseSpread(s) {
   return {nature, evs: {hp: v[0], atk: v[1], def: v[2], spa: v[3], spd: v[4], spe: v[5]}};
 }
 
+/**
+ * How well a move fits the item (a weight factor; 0 = never): Assault Vest cannot use status moves, Choice items
+ * lock into one move so Protect and other status moves are wasted (Trick / Switcheroo excepted), Choice Band /
+ * Specs want attacks of their own category.
+ */
+function moveFit(moveId, itemId) {
+  const m = dex.moves.get(moveId);
+  const item = toID(itemId || '');
+  if (item === 'assaultvest') return m.category === 'Status' ? 0 : 1;
+  if (CHOICE.has(item)) {
+    if (m.category === 'Status') return ['trick', 'switcheroo'].includes(m.id) ? 0.5 : 0;
+    if (item === 'choiceband' && m.category === 'Special') return 0.1;
+    if (item === 'choicespecs' && m.category === 'Physical') return 0.1;
+  }
+  return 1;
+}
+const CHOICE = new Set(['choiceband', 'choicespecs', 'choicescarf']);
+
 /** Builds one set for a pool entry given the items already used on the team. */
 function makeSet(entry, usedItems, r, greedy) {
   const {sp, base, u} = entry;
@@ -92,7 +113,8 @@ function makeSet(entry, usedItems, r, greedy) {
   }
 
   const legal = legalMoves(base);
-  const moveCands = u.moves.filter(([m]) => legal.has(m));
+  const moveCands = u.moves.filter(([m]) => legal.has(m)).map(([m, w]) => [m, w * moveFit(m, item)])
+    .filter(([, w]) => w > 0);
   const moves = [];
   const pool = moveCands.map(x => [...x]);
   while (moves.length < 4 && pool.length) {
@@ -103,10 +125,17 @@ function makeSet(entry, usedItems, r, greedy) {
   if (moves.length < 4) {
     // rare species: fill with legal damaging STAB moves, then anything
     const extra = [...legal].filter(m => !moves.includes(m)).map(m => dex.moves.get(m))
-      .filter(m => m.exists && !m.isNonstandard)
+      .filter(m => m.exists && !m.isNonstandard && moveFit(m.id, item) > 0)
       .sort((a, b) => (b.category !== 'Status' && base.types.includes(b.type) ? b.basePower : 0) -
         (a.category !== 'Status' && base.types.includes(a.type) ? a.basePower : 0));
     for (const m of extra) { if (moves.length >= 4) break; moves.push(m.id); }
+  }
+
+  // items that need a kind of move: swap the least likely pick for the likeliest legal move of that kind
+  const needs = {powerherb: m => m.flags.charge, throatspray: m => m.flags.sound && m.category !== 'Status'}[toID(item)];
+  if (needs && !moves.some(m => needs(dex.moves.get(m)))) {
+    const fix = moveCands.filter(([m]) => needs(dex.moves.get(m)) && !moves.includes(m)).sort((x, y) => y[1] - x[1])[0];
+    if (fix && moves.length) moves[moves.length - 1] = fix[0];
   }
 
   const spreads = u.spreads.map(([s, w]) => [s, w]).filter(([s]) => parseSpread(s));
