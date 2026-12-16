@@ -1,0 +1,20 @@
+[package]
+name = "vgc"
+version = "0.1.0"
+edition = "2021"
+description = "A Pokémon Doubles VGC engine: fast simulator, simultaneous-move search, team building"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+debug = 1
+
+[profile.dev]
+opt-level = 1

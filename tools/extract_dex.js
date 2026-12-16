@@ -63,7 +63,7 @@ const outMoves = [...moveIds].sort().map(id => {
   const m = dex.moves.get(id);
   const o = {id: m.id};
   for (const f of MOVE_FIELDS) {
-    if (m[f] === undefined || m[f] === null || m[f] === false) continue;
+    if (m[f] === undefined || m[f] === null || (m[f] === false && f !== 'ignoreImmunity')) continue;
     if (f === 'basePowerCallback') { o.basePowerCallback = true; continue; }
     o[f] = clean(m[f]);
   }

@@ -1,0 +1,787 @@
+//! Damage: Showdown's getDamage and modifyDamage with the Champions mod's changes.
+
+use super::{apply_mod, chain, modv, Ctx, M1};
+use crate::dex::*;
+use crate::ids::ids;
+use crate::state::*;
+
+/// A move as it is being used (Showdown's ActiveMove): type and power after modifications.
+#[derive(Copy, Clone, Debug)]
+pub struct ActiveMove {
+    pub id: MoveId,
+    pub typ: Type,
+    pub category: Category,
+    pub base_power: u16,
+    pub priority: i8,
+    pub target: Target,
+    pub flags: u32,
+    pub spread_hit: bool,
+    pub hit: u8,
+    /// Set by -ate abilities (Pixilate etc.): x1.2 power.
+    pub type_changer: bool,
+    pub prankster: bool,
+    pub ignore_immunity: bool,
+    pub will_crit: bool,
+    pub sheer_force: bool,
+    pub infiltrates: bool,
+    pub z_broken: bool,
+    pub stellar: bool,
+}
+
+impl ActiveMove {
+    pub fn new(id: MoveId) -> ActiveMove {
+        let m = dex().mv(id);
+        ActiveMove {
+            id,
+            typ: m.typ,
+            category: m.category,
+            base_power: m.base_power,
+            priority: m.priority,
+            target: m.target,
+            flags: m.flags,
+            spread_hit: false,
+            hit: 1,
+            type_changer: false,
+            prankster: false,
+            ignore_immunity: m.ignore_immunity.unwrap_or(m.category == Category::Status),
+            will_crit: m.will_crit,
+            sheer_force: false,
+            infiltrates: false,
+            z_broken: false,
+            stellar: false,
+        }
+    }
+    pub fn data(&self) -> &'static MoveData {
+        dex().mv(self.id)
+    }
+    pub fn has(&self, f: u32) -> bool {
+        self.flags & f != 0
+    }
+}
+
+/// Result of a damage calculation for one target.
+#[derive(Copy, Clone, Debug)]
+pub struct DamageResult {
+    pub damage: u32,
+    pub crit: bool,
+    pub type_mod: i8,
+}
+
+impl Battle {
+    /// Showdown's runImmunity for a damaging move: type chart immunity, Ground vs ungrounded.
+    pub fn move_immune(&self, src: Pos, target: Pos, am: &ActiveMove) -> bool {
+        let k = ids();
+        if am.typ == Type::Ground && !self.is_grounded_vs(target, src, am.id) && am.id != k.m_thousandarrows {
+            return true;
+        }
+        if am.ignore_immunity {
+            return false;
+        }
+        let m = self.m(target);
+        let sa = self.ability(src);
+        let scrappy = (sa == k.a_scrappy || sa == k.a_mindseye) && matches!(am.typ, Type::Normal | Type::Fighting);
+        for t in m.cur_types() {
+            if t == Type::Typeless {
+                continue;
+            }
+            if scrappy && t == Type::Ghost {
+                continue;
+            }
+            if dex().type_mod(am.typ, t).is_none() {
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Effectiveness (Showdown's typeMod, clamped -6..6), with Freeze-Dry and Tar Shot.
+    pub fn effectiveness(&self, target: Pos, am: &ActiveMove) -> i8 {
+        let k = ids();
+        let m = self.m(target);
+        let mut total = 0i8;
+        for t in m.cur_types() {
+            if t == Type::Typeless {
+                continue;
+            }
+            let e = dex().type_mod(am.typ, t).unwrap_or(0);
+            total += e;
+            if am.id == k.m_freezedry && t == Type::Water {
+                total += 2; // -1 (resisted) becomes +1
+            }
+        }
+        if m.vol.tar_shot && am.typ == Type::Fire {
+            total += 1;
+        }
+        total.clamp(-6, 6)
+    }
+
+    /// Base power after the move's own callback (Showdown's basePowerCallback).
+    pub fn base_power(&self, src: Pos, target: Pos, am: &ActiveMove) -> u32 {
+        let k = ids();
+        let s = self.m(src);
+        let t = self.m(target);
+        let id = am.id;
+        let bp = am.base_power as u32;
+        if !dex().mv(id).bp_callback && id != k.m_weatherball && id != k.m_terrainpulse {
+            return bp;
+        }
+        if id == k.m_lastrespects {
+            return 50 + 50 * (self.sides[src.side as usize].fainted_total as u32).min(100);
+        }
+        if id == k.m_lowkick || id == k.m_grassknot {
+            let w = self.weight(target);
+            return if w >= 2000 { 120 } else if w >= 1000 { 100 } else if w >= 500 { 80 } else if w >= 250 { 60 } else if w >= 100 { 40 } else { 20 };
+        }
+        if id == k.m_heatcrash || id == k.m_heavyslam {
+            let r = self.weight(src) / self.weight(target).max(1);
+            return if r >= 5 { 120 } else if r >= 4 { 100 } else if r >= 3 { 80 } else if r >= 2 { 60 } else { 40 };
+        }
+        if id == k.m_eruption || id == k.m_waterspout || id == k.m_dragonenergy {
+            return (bp * s.hp as u32 / s.maxhp as u32).max(1);
+        }
+        if id == k.m_acrobatics {
+            return if self.item(src) == NO_ITEM { bp * 2 } else { bp };
+        }
+        if id == k.m_stompingtantrum || id == k.m_temperflare {
+            return if s.move_last_turn_failed { bp * 2 } else { bp };
+        }
+        if id == k.m_ragefist {
+            return (50 + 50 * s.times_attacked as u32).min(350);
+        }
+        if id == k.m_tripleaxel {
+            return 20 * am.hit as u32;
+        }
+        if id == k.m_triplekick {
+            return 10 * am.hit as u32;
+        }
+        if id == k.m_hex {
+            return if t.status != Status::None { bp * 2 } else { bp };
+        }
+        if id == k.m_venoshock {
+            return if matches!(t.status, Status::Psn | Status::Tox) { bp * 2 } else { bp };
+        }
+        if id == k.m_brine {
+            return if t.hp as u32 * 2 <= t.maxhp as u32 { bp * 2 } else { bp };
+        }
+        if id == k.m_facade {
+            return if s.status != Status::None { bp * 2 } else { bp };
+        }
+        if id == k.m_storedpower || id == k.m_powertrip {
+            let pos: u32 = s.boosts.iter().filter(|&&b| b > 0).map(|&b| b as u32).sum();
+            return bp + 20 * pos;
+        }
+        if id == k.m_reversal || id == k.m_flail {
+            let r = 48 * s.hp as u32 / s.maxhp as u32;
+            return if r < 2 { 200 } else if r < 5 { 150 } else if r < 10 { 100 } else if r < 17 { 80 } else if r < 33 { 40 } else { 20 };
+        }
+        if id == k.m_gyroball {
+            let p = 25 * self.speed(target) / self.speed(src).max(1) + 1;
+            return p.min(150);
+        }
+        if id == k.m_electroball {
+            let r = self.speed(src) / self.speed(target).max(1);
+            return match r {
+                0 => 40,
+                1 => 60,
+                2 => 80,
+                3 => 120,
+                _ => 150,
+            };
+        }
+        if id == k.m_crushgrip || id == k.m_wringout {
+            return (120 * 100 * t.hp as u32 / t.maxhp as u32 / 100).max(1);
+        }
+        if id == k.m_hardpress {
+            return (100 * 100 * t.hp as u32 / t.maxhp as u32 / 100).max(1);
+        }
+        if id == k.m_boltbeak || id == k.m_fishiousrend {
+            return if t.move_this_turn.is_none() || t.newly_switched { bp * 2 } else { bp };
+        }
+        if id == k.m_payback {
+            return if t.move_this_turn.is_some() { bp * 2 } else { bp };
+        }
+        if id == k.m_avalanche || id == k.m_revenge {
+            return if s.hurt_this_turn { bp * 2 } else { bp };
+        }
+        if id == k.m_assurance {
+            return if t.hurt_this_turn { bp * 2 } else { bp };
+        }
+        if id == k.m_weatherball {
+            return if self.weather_for(src) != Weather::None { 100 } else { bp };
+        }
+        if id == k.m_terrainpulse {
+            return if self.field.terrain != Terrain::None && self.is_grounded(src) { 100 } else { bp };
+        }
+        if id == k.m_fling {
+            return dex().item(s.item).fling_bp as u32;
+        }
+        if id == k.m_risingvoltage {
+            return if self.field.terrain == Terrain::Electric && self.is_grounded(target) { bp * 2 } else { bp };
+        }
+        bp
+    }
+
+    pub fn weight(&self, p: Pos) -> u32 {
+        let m = self.m(p);
+        let k = ids();
+        let mut w = m.weight_hg;
+        let a = self.ability(p);
+        if a == k.a_heavymetal {
+            w *= 2;
+        } else if a == k.a_lightmetal {
+            w /= 2;
+        }
+        w.max(1)
+    }
+
+    /// Showdown's BasePower event modifiers, chained.
+    fn base_power_mod(&self, src: Pos, target: Pos, am: &ActiveMove, bp: u32) -> u32 {
+        let k = ids();
+        let d = dex();
+        let mv = d.mv(am.id);
+        let s = self.m(src);
+        let t = self.m(target);
+        let sa = self.ability(src);
+        let mut m = M1;
+        // Champions Toxic Boost: physical x2 while poisoned.
+        if sa == k.a_technician && bp <= 60 {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_toughclaws && am.has(flags::CONTACT) && self.item(src) != k.i_protectivepads {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_ironfist && am.has(flags::PUNCH) {
+            m = chain(m, 4915);
+        }
+        if sa == k.a_strongjaw && am.has(flags::BITE) {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_megalauncher && am.has(flags::PULSE) {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_sharpness && am.has(flags::SLICING) {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_punkrock && am.has(flags::SOUND) {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_sheerforce && am.sheer_force {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_reckless && (mv.recoil.is_some() || mv.has_crash_damage) {
+            m = chain(m, 4915);
+        }
+        if sa == k.a_toxicboost && matches!(s.status, Status::Psn | Status::Tox) && am.category == Category::Physical {
+            m = chain(m, 2 * M1);
+        }
+        if sa == k.a_flareboost && s.status == Status::Brn && am.category == Category::Special {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_sandforce && self.weather() == Weather::Sand && matches!(am.typ, Type::Rock | Type::Ground | Type::Steel) {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_analytic && self.moved_last(src) {
+            m = chain(m, 5325);
+        }
+        if am.type_changer {
+            m = chain(m, 4915);
+        }
+        if sa == k.a_steelworker && am.typ == Type::Steel {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_transistor && am.typ == Type::Electric {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_dragonsmaw && am.typ == Type::Dragon {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_rockypayload && am.typ == Type::Rock {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_waterbubble && am.typ == Type::Water {
+            m = chain(m, 2 * M1);
+        }
+        if (sa == k.a_overcoat) && false {
+            m = chain(m, M1);
+        }
+        // Ally's Steely Spirit / Battery / Power Spot
+        if let Some(a) = self.ally_alive(src) {
+            let aa = self.ability(a);
+            if aa == k.a_steelyspirit && am.typ == Type::Steel {
+                m = chain(m, modv(1.5));
+            }
+            if aa == k.a_battery && am.category == Category::Special {
+                m = chain(m, 5325);
+            }
+            if aa == k.a_powerspot {
+                m = chain(m, 5325);
+            }
+        }
+        if s.vol.steelyspirit_self(sa, am) {
+            m = chain(m, modv(1.5));
+        }
+        // Fairy / Dark Aura (any active Pokémon)
+        let fairy = am.typ == Type::Fairy && self.active_alive().any(|p| self.ability(p) == k.a_fairyaura);
+        let dark = am.typ == Type::Dark && self.active_alive().any(|p| self.ability(p) == k.a_darkaura);
+        if fairy || dark {
+            let broken = self.active_alive().any(|p| self.ability(p) == k.a_aurabreak);
+            m = chain(m, if broken { 3072 } else { 5448 });
+        }
+        // target's abilities that cut power
+        let ta = self.target_ability(target, src, am.id);
+        if ta == k.a_heatproof && am.typ == Type::Fire {
+            m = chain(m, 2048);
+        }
+        if ta == k.a_dryskin && am.typ == Type::Fire {
+            m = chain(m, 5120);
+        }
+        // Helping Hand
+        for _ in 0..s.vol.helping_hand {
+            m = chain(m, modv(1.5));
+        }
+        if s.vol.charge && am.typ == Type::Electric {
+            m = chain(m, 2 * M1);
+        }
+        // move-specific
+        if am.id == k.m_knockoff && self.item_removable(target) {
+            m = chain(m, modv(1.5));
+        }
+        if am.id == k.m_expandingforce && self.field.terrain == Terrain::Psychic && self.is_grounded(src) {
+            m = chain(m, modv(1.5));
+        }
+        if am.id == k.m_psyblade && self.field.terrain == Terrain::Electric {
+            m = chain(m, modv(1.5));
+        }
+        if am.id == k.m_mistyexplosion && self.field.terrain == Terrain::Misty && self.is_grounded(src) {
+            m = chain(m, modv(1.5));
+        }
+        if (am.id == k.m_solarbeam || am.id == k.m_solarblade) && matches!(self.weather_for(src), Weather::Rain | Weather::Sand | Weather::Snow) {
+            m = chain(m, modv(0.5));
+        }
+        if (am.id == k.m_collisioncourse || am.id == k.m_electrodrift) && self.effectiveness(target, am) > 0 {
+            m = chain(m, 5461);
+        }
+        // items
+        let it = self.item(src);
+        if it != NO_ITEM {
+            let boost_type = type_boost_item(it);
+            if boost_type == Some(am.typ) {
+                m = chain(m, 4915);
+            }
+            if it == k.i_muscleband && am.category == Category::Physical {
+                m = chain(m, 4505);
+            }
+            if it == k.i_wiseglasses && am.category == Category::Special {
+                m = chain(m, 4505);
+            }
+            if it == k.i_punchingglove && am.has(flags::PUNCH) {
+                m = chain(m, 4506);
+            }
+            if it == k.i_normalgem && am.typ == Type::Normal && am.category != Category::Status {
+                m = chain(m, 5325);
+            }
+        }
+        // terrain
+        match self.field.terrain {
+            Terrain::Electric if am.typ == Type::Electric && self.is_grounded(src) => m = chain(m, 5325),
+            Terrain::Grassy if am.typ == Type::Grass && self.is_grounded(src) => m = chain(m, 5325),
+            Terrain::Psychic if am.typ == Type::Psychic && self.is_grounded(src) => m = chain(m, 5325),
+            Terrain::Misty if am.typ == Type::Dragon && self.is_grounded(target) => m = chain(m, 2048),
+            _ => {}
+        }
+        if self.field.terrain == Terrain::Grassy && (am.id == k.m_earthquake || am.id == k.m_bulldoze) && self.is_grounded(target) {
+            m = chain(m, 2048);
+        }
+        let _ = t;
+        apply_mod(bp, m)
+    }
+
+    fn moved_last(&self, src: Pos) -> bool {
+        // Analytic: no other active Pokémon still to move this turn.
+        let q = &self.queue[..self.qlen as usize];
+        !q.iter().any(|a| a.kind == crate::state::ActionKind::Move && !(a.side == src.side && a.slot == src.slot))
+    }
+
+    /// The attacking or defending stat with boosts and Showdown's Modify* event handlers.
+    fn calc_stat(&self, p: Pos, stat: usize, boost: i8) -> u32 {
+        let m = self.m(p);
+        let mut s = m.stats[stat] as u32;
+        if self.field.wonder_room > 0 {
+            if stat == DEF {
+                s = m.stats[SPD] as u32;
+            } else if stat == SPD {
+                s = m.stats[DEF] as u32;
+            }
+        }
+        Battle::boost_mult(s, boost)
+    }
+
+    /// getDamage for one target. Returns None when the move does no damage (immune / zero power).
+    pub fn get_damage(&mut self, cx: &mut Ctx, src: Pos, target: Pos, am: &ActiveMove) -> Option<DamageResult> {
+        let k = ids();
+        let d = dex();
+        let mv = d.mv(am.id);
+        if self.move_immune(src, target, am) {
+            return None;
+        }
+        // fixed damage
+        if mv.level_damage || am.id == k.m_seismictoss || am.id == k.m_nightshade {
+            return Some(DamageResult { damage: self.m(src).level as u32, crit: false, type_mod: 0 });
+        }
+        if let Some(fd) = mv.fixed_damage {
+            return Some(DamageResult { damage: fd as u32, crit: false, type_mod: 0 });
+        }
+        if am.id == k.m_superfang || am.id == k.m_ruination || am.id == k.m_naturesmadness {
+            return Some(DamageResult { damage: (self.m(target).hp as u32 / 2).max(1), crit: false, type_mod: 0 });
+        }
+        if am.id == k.m_finalgambit {
+            return Some(DamageResult { damage: self.m(src).hp as u32, crit: false, type_mod: 0 });
+        }
+        if am.id == k.m_endeavor {
+            let (sh, th) = (self.m(src).hp as u32, self.m(target).hp as u32);
+            if th <= sh {
+                return None;
+            }
+            return Some(DamageResult { damage: th - sh, crit: false, type_mod: 0 });
+        }
+        let mut bp = self.base_power(src, target, am);
+        if bp == 0 {
+            return None;
+        }
+        // crit
+        let s = *self.m(src);
+        let t = *self.m(target);
+        let mut crit_ratio = mv.crit_ratio as i32;
+        if s.vol.focus_energy {
+            crit_ratio += 2;
+        }
+        if s.vol.dragon_cheer {
+            crit_ratio += if s.has_type(Type::Dragon) { 2 } else { 1 };
+        }
+        let sa = self.ability(src);
+        if sa == k.a_superluck {
+            crit_ratio += 1;
+        }
+        let it = self.item(src);
+        if it == k.i_scopelens {
+            crit_ratio += 1;
+        }
+        if it == k.i_leek && dex().sp(s.species).base_species == "farfetchd" {
+            crit_ratio += 2;
+        }
+        let crit_ratio = crit_ratio.clamp(0, 4) as usize;
+        let mut crit = am.will_crit || s.vol.laser_focus > 0;
+        if !crit && crit_ratio > 0 {
+            let mult = [0u32, 24, 8, 2, 1][crit_ratio];
+            crit = cx.chance(1, mult);
+        }
+        if crit {
+            let ta = self.target_ability(target, src, am.id);
+            if ta == k.a_battlearmor || ta == k.a_shellarmor || self.sides[target.side as usize].cond.lucky_chant > 0 {
+                crit = false;
+            }
+        }
+        bp = self.base_power_mod(src, target, am, bp).max(1);
+
+        // stats
+        let physical = am.category == Category::Physical;
+        let atk_stat = mv.override_offensive_stat.unwrap_or(if physical { ATK } else { SPA });
+        let def_stat = mv.override_defensive_stat.unwrap_or(if physical { DEF } else { SPD });
+        let attacker = if mv.override_offensive_target { target } else { src };
+        let mut atk_boost = self.m(attacker).boosts[atk_stat - 1];
+        let mut def_boost = t.boosts[def_stat - 1];
+        let ta = self.target_ability(target, src, am.id);
+        if ta == k.a_unaware {
+            atk_boost = 0;
+        }
+        if sa == k.a_unaware || mv.ignore_defensive {
+            def_boost = 0;
+        }
+        if crit {
+            atk_boost = atk_boost.max(0);
+            def_boost = def_boost.min(0);
+        }
+        let mut attack = self.calc_stat(attacker, atk_stat, atk_boost);
+        let mut defense = self.calc_stat(target, def_stat, def_boost);
+
+        // ModifyAtk / ModifySpA (attacker's, then target's onSourceModify*)
+        let mut am_ = M1;
+        let atk_is_physical = physical; // Showdown re-maps attackStat to atk/spa by category for the event
+        if atk_is_physical {
+            if sa == k.a_hugepower || sa == k.a_purepower {
+                am_ = chain(am_, 2 * M1);
+            }
+            if sa == k.a_guts && s.status != Status::None {
+                am_ = chain(am_, modv(1.5));
+            }
+            if sa == k.a_hustle {
+                am_ = chain(am_, modv(1.5));
+            }
+            if it == k.i_choiceband {
+                am_ = chain(am_, modv(1.5));
+            }
+            if sa == k.a_gorillatactics {
+                am_ = chain(am_, modv(1.5));
+            }
+        } else {
+            if it == k.i_choicespecs {
+                am_ = chain(am_, modv(1.5));
+            }
+            if sa == k.a_solarpower && self.weather_for(src) == Weather::Sun {
+                am_ = chain(am_, modv(1.5));
+            }
+        }
+        if (s.vol.flash_fire && am.typ == Type::Fire) || (sa == k.a_firemane && am.typ == Type::Fire) {
+            am_ = chain(am_, modv(1.5));
+        }
+        if it == k.i_lightball && dex().sp(s.species).base_species == "pikachu" {
+            am_ = chain(am_, 2 * M1);
+        }
+        if sa == k.a_defeatist && s.hp as u32 * 2 <= s.maxhp as u32 {
+            am_ = chain(am_, modv(0.5));
+        }
+        if (ta == k.a_thickfat) && matches!(am.typ, Type::Fire | Type::Ice) {
+            am_ = chain(am_, modv(0.5));
+        }
+        if ta == k.a_waterbubble && am.typ == Type::Fire {
+            am_ = chain(am_, modv(0.5));
+        }
+        if ta == k.a_purifyingsalt && am.typ == Type::Ghost {
+            am_ = chain(am_, modv(0.5));
+        }
+        if am_ != M1 {
+            attack = apply_mod(attack, am_);
+        }
+        // ModifyDef / ModifySpD
+        let mut dm = M1;
+        let tit = self.item(target);
+        let def_is_physical = def_stat == DEF;
+        if def_is_physical {
+            if self.weather() == Weather::Snow && t.has_type(Type::Ice) {
+                dm = chain(dm, modv(1.5));
+            }
+            if ta == k.a_marvelscale && t.status != Status::None {
+                dm = chain(dm, modv(1.5));
+            }
+            if ta == k.a_furcoat {
+                dm = chain(dm, 2 * M1);
+            }
+            if ta == k.a_grasspelt && self.field.terrain == Terrain::Grassy {
+                dm = chain(dm, modv(1.5));
+            }
+        } else {
+            if self.weather() == Weather::Sand && t.has_type(Type::Rock) {
+                dm = chain(dm, modv(1.5));
+            }
+            if tit == k.i_assaultvest {
+                dm = chain(dm, modv(1.5));
+            }
+        }
+        if dm != M1 {
+            defense = apply_mod(defense, dm);
+        }
+        let level = s.level as u32;
+        let base = ((2 * level / 5 + 2) * bp * attack / defense.max(1)) / 50;
+        let (dmg, tm) = self.modify_damage(cx, src, target, am, base, crit);
+        Some(DamageResult { damage: dmg, crit, type_mod: tm })
+    }
+
+    fn modify_damage(&mut self, cx: &mut Ctx, src: Pos, target: Pos, am: &ActiveMove, base: u32, crit: bool) -> (u32, i8) {
+        let k = ids();
+        let mut dmg = base + 2;
+        if am.spread_hit {
+            dmg = apply_mod(dmg, 3072);
+        }
+        // weather (Mega Sol: the user's moves act as in sun)
+        let sa = self.ability(src);
+        let mut w = self.weather_for(target);
+        if sa == k.a_megasol {
+            w = Weather::Sun;
+        }
+        match w {
+            Weather::Sun if am.typ == Type::Fire => dmg = apply_mod(dmg, modv(1.5)),
+            Weather::Sun if am.typ == Type::Water && am.id != k.m_hydrosteam_or_none() => dmg = apply_mod(dmg, modv(0.5)),
+            Weather::Rain if am.typ == Type::Water => dmg = apply_mod(dmg, modv(1.5)),
+            Weather::Rain if am.typ == Type::Fire => dmg = apply_mod(dmg, modv(0.5)),
+            _ => {}
+        }
+        if crit {
+            dmg = dmg * 3 / 2;
+        }
+        // random roll
+        dmg = dmg * (100 - cx.random(16)) / 100;
+        // STAB
+        let s = self.m(src);
+        if am.typ != Type::Typeless && s.has_type(am.typ) {
+            let stab = if sa == k.a_adaptability { 2 * M1 } else { modv(1.5) };
+            dmg = apply_mod(dmg, stab);
+        }
+        // effectiveness
+        let tm = self.effectiveness(target, am);
+        if tm > 0 {
+            for _ in 0..tm {
+                dmg *= 2;
+            }
+        } else if tm < 0 {
+            for _ in 0..(-tm) {
+                dmg /= 2;
+            }
+        }
+        // burn
+        if s.status == Status::Brn && am.category == Category::Physical && sa != k.a_guts && am.id != k.m_facade {
+            dmg = apply_mod(dmg, modv(0.5));
+        }
+        // ModifyDamage event
+        let mut m = M1;
+        let t = *self.m(target);
+        let ta = self.target_ability(target, src, am.id);
+        let tside = &self.sides[target.side as usize];
+        let infiltrator = sa == k.a_infiltrator;
+        if !crit && !infiltrator {
+            let screen = if am.category == Category::Physical { tside.cond.reflect > 0 } else { tside.cond.light_screen > 0 };
+            if screen || tside.cond.aurora_veil > 0 {
+                if am.category != Category::Status && src.side != target.side {
+                    m = chain(m, 2732);
+                }
+            }
+        }
+        if (ta == k.a_multiscale || ta == k.a_shadowshield) && t.hp == t.maxhp {
+            m = chain(m, 2048);
+        }
+        if (ta == k.a_filter || ta == k.a_solidrock || ta == k.a_prismarmor) && tm > 0 {
+            m = chain(m, 3072);
+        }
+        if ta == k.a_fluffy {
+            if am.has(flags::CONTACT) {
+                m = chain(m, 2048);
+            }
+            if am.typ == Type::Fire {
+                m = chain(m, 2 * M1);
+            }
+        }
+        if ta == k.a_icescales && am.category == Category::Special {
+            m = chain(m, 2048);
+        }
+        if ta == k.a_punkrock && am.has(flags::SOUND) {
+            m = chain(m, 2048);
+        }
+        if ta == k.a_auraguard && am.has(flags::CONTACT) {
+            m = chain(m, 2048);
+        }
+        if let Some(a) = self.ally_alive(target) {
+            if self.ability(a) == k.a_friendguard && !self.ability_ignored(a, Some(src), Some(am.id)) {
+                m = chain(m, 3072);
+            }
+        }
+        if t.vol.glaive_rush > 0 {
+            m = chain(m, 2 * M1);
+        }
+        if sa == k.a_sniper && crit {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_tintedlens && tm < 0 {
+            m = chain(m, 2 * M1);
+        }
+        let it = self.item(src);
+        if it == k.i_lifeorb {
+            m = chain(m, 5324);
+        }
+        if it == k.i_expertbelt && tm > 0 {
+            m = chain(m, 4915);
+        }
+        if it == k.i_metronome {
+            // consecutive use counter not modelled
+        }
+        // resist berries
+        let tit = self.item(target);
+        if tit != NO_ITEM && src != target {
+            if let Some(bt) = resist_berry(tit) {
+                let unnerved = self.foes_alive(target).any(|q| self.ability(q) == k.a_unnerve);
+                if bt == am.typ && (tm > 0 || bt == Type::Normal) && !unnerved && am.category != Category::Status {
+                    let ripen = self.ability(target) == k.a_ripen;
+                    m = chain(m, if ripen { 1024 } else { 2048 });
+                    cx.add(|| format!("|-enditem|{}|{}|[eat]", self.ident(target), dex().item(tit).name));
+                    self.consume_item(cx, target);
+                }
+            }
+        }
+        if m != M1 {
+            dmg = apply_mod(dmg, m);
+        }
+        if am.z_broken {
+            dmg = apply_mod(dmg, 1024);
+        }
+        dmg &= 0xFFFF;
+        (dmg.max(1), tm)
+    }
+}
+
+trait SteelySelf {
+    fn steelyspirit_self(&self, sa: AbilityId, am: &ActiveMove) -> bool;
+}
+impl SteelySelf for Volatiles {
+    fn steelyspirit_self(&self, sa: AbilityId, am: &ActiveMove) -> bool {
+        sa == ids().a_steelyspirit && am.typ == Type::Steel
+    }
+}
+
+trait MaybeIds {
+    fn m_hydrosteam_or_none(&self) -> MoveId;
+}
+impl MaybeIds for crate::ids::Ids {
+    fn m_hydrosteam_or_none(&self) -> MoveId {
+        u16::MAX
+    }
+}
+
+/// Type-boosting held items (x1.2).
+pub fn type_boost_item(it: ItemId) -> Option<Type> {
+    let k = ids();
+    let table = [
+        (k.i_charcoal, Type::Fire),
+        (k.i_mysticwater, Type::Water),
+        (k.i_miracleseed, Type::Grass),
+        (k.i_magnet, Type::Electric),
+        (k.i_nevermeltice, Type::Ice),
+        (k.i_blackbelt, Type::Fighting),
+        (k.i_poisonbarb, Type::Poison),
+        (k.i_softsand, Type::Ground),
+        (k.i_sharpbeak, Type::Flying),
+        (k.i_twistedspoon, Type::Psychic),
+        (k.i_silverpowder, Type::Bug),
+        (k.i_hardstone, Type::Rock),
+        (k.i_spelltag, Type::Ghost),
+        (k.i_dragonfang, Type::Dragon),
+        (k.i_blackglasses, Type::Dark),
+        (k.i_metalcoat, Type::Steel),
+        (k.i_silkscarf, Type::Normal),
+        (k.i_fairyfeather, Type::Fairy),
+    ];
+    table.iter().find(|(i, _)| *i == it).map(|(_, t)| *t)
+}
+
+/// Type-resist berries: halve a super-effective hit of their type (Chilan: any Normal hit).
+pub fn resist_berry(it: ItemId) -> Option<Type> {
+    let k = ids();
+    let table = [
+        (k.i_occaberry, Type::Fire),
+        (k.i_passhoberry, Type::Water),
+        (k.i_wacanberry, Type::Electric),
+        (k.i_rindoberry, Type::Grass),
+        (k.i_yacheberry, Type::Ice),
+        (k.i_chopleberry, Type::Fighting),
+        (k.i_kebiaberry, Type::Poison),
+        (k.i_shucaberry, Type::Ground),
+        (k.i_cobaberry, Type::Flying),
+        (k.i_payapaberry, Type::Psychic),
+        (k.i_tangaberry, Type::Bug),
+        (k.i_chartiberry, Type::Rock),
+        (k.i_kasibberry, Type::Ghost),
+        (k.i_habanberry, Type::Dragon),
+        (k.i_colburberry, Type::Dark),
+        (k.i_babiriberry, Type::Steel),
+        (k.i_roseliberry, Type::Fairy),
+        (k.i_chilanberry, Type::Normal),
+    ];
+    table.iter().find(|(i, _)| *i == it).map(|(_, t)| *t)
+}

@@ -1,0 +1,577 @@
+//! Battle state. Plain data, cheap to clone (no heap allocation), so the search can copy it freely.
+
+use crate::dex::*;
+use crate::team::PokemonSet;
+
+pub const NONE: u8 = 255;
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum Weather {
+    None,
+    Sun,
+    Rain,
+    Sand,
+    Snow,
+}
+
+impl Weather {
+    pub fn parse(s: &str) -> Weather {
+        match s {
+            "sunnyday" | "sun" | "SunnyDay" => Weather::Sun,
+            "raindance" | "rain" | "RainDance" => Weather::Rain,
+            "sandstorm" | "sand" | "Sandstorm" => Weather::Sand,
+            "snowscape" | "snow" | "hail" | "Snowscape" | "Snow" => Weather::Snow,
+            _ => Weather::None,
+        }
+    }
+    pub fn id(self) -> &'static str {
+        match self {
+            Weather::None => "",
+            Weather::Sun => "sunnyday",
+            Weather::Rain => "raindance",
+            Weather::Sand => "sandstorm",
+            Weather::Snow => "snowscape",
+        }
+    }
+}
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum Terrain {
+    None,
+    Electric,
+    Grassy,
+    Misty,
+    Psychic,
+}
+
+impl Terrain {
+    pub fn parse(s: &str) -> Terrain {
+        match s {
+            "electricterrain" | "electric" => Terrain::Electric,
+            "grassyterrain" | "grassy" => Terrain::Grassy,
+            "mistyterrain" | "misty" => Terrain::Misty,
+            "psychicterrain" | "psychic" => Terrain::Psychic,
+            _ => Terrain::None,
+        }
+    }
+    pub fn id(self) -> &'static str {
+        match self {
+            Terrain::None => "",
+            Terrain::Electric => "electricterrain",
+            Terrain::Grassy => "grassyterrain",
+            Terrain::Misty => "mistyterrain",
+            Terrain::Psychic => "psychicterrain",
+        }
+    }
+}
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum ProtectKind {
+    None,
+    Protect,
+    SpikyShield,
+    KingsShield,
+    BanefulBunker,
+    SilkTrap,
+    BurningBulwark,
+    Obstruct,
+}
+
+/// Per-Pokémon volatile conditions (cleared on switch-out).
+#[derive(Copy, Clone, Debug)]
+pub struct Volatiles {
+    pub protect: ProtectKind,
+    /// Showdown's `stall` volatile: counter for consecutive Protect-likes (1 = none active).
+    pub stall_counter: u16,
+    pub stall_active: bool,
+    pub flinch: bool,
+    pub helping_hand: u8,
+    pub follow_me: bool,
+    pub rage_powder: bool,
+    pub encore_turns: u8,
+    pub encore_move: u8,
+    pub taunt_turns: u8,
+    pub disable_turns: u8,
+    pub disable_move: MoveId,
+    pub substitute: u16,
+    pub confusion: u8,
+    pub choice_lock: Option<MoveId>,
+    pub throat_chop: u8,
+    pub yawn: u8,
+    pub perish: u8,
+    /// Two-turn move being charged (move, target loc).
+    pub charging: Option<(MoveId, i8)>,
+    pub recharge: bool,
+    /// Outrage-like lock: (move, turns left, target loc).
+    pub locked_move: Option<(MoveId, u8, i8)>,
+    pub focus_energy: bool,
+    pub leech_seed: Option<(u8, u8)>,
+    pub partial_trap: u8,
+    pub trap_source: Option<(u8, u8)>,
+    pub destiny_bond: bool,
+    pub endure: bool,
+    pub roost: bool,
+    pub glaive_rush: u8,
+    pub trapped: bool,
+    pub flash_fire: bool,
+    pub charge: bool,
+    pub salt_cure: bool,
+    pub syrup_bomb: u8,
+    pub laser_focus: u8,
+    pub magic_coat: bool,
+    pub ability_suppressed: bool,
+    pub imprison: bool,
+    pub torment: bool,
+    pub heal_block: u8,
+    pub aqua_ring: bool,
+    pub ingrain: bool,
+    pub minimize: bool,
+    pub type_changed: bool,
+    pub smack_down: bool,
+    pub drowsy: bool,
+    pub electrified: bool,
+    pub quash: bool,
+    pub beak_blast: bool,
+    pub focus_punch: bool,
+    pub dragon_cheer: bool,
+    pub tar_shot: bool,
+    pub stockpile: u8,
+    pub mustrecharge_set: bool,
+}
+
+impl Default for Volatiles {
+    fn default() -> Self {
+        Volatiles {
+            protect: ProtectKind::None,
+            stall_counter: 1,
+            stall_active: false,
+            flinch: false,
+            helping_hand: 0,
+            follow_me: false,
+            rage_powder: false,
+            encore_turns: 0,
+            encore_move: 0,
+            taunt_turns: 0,
+            disable_turns: 0,
+            disable_move: 0,
+            substitute: 0,
+            confusion: 0,
+            choice_lock: None,
+            throat_chop: 0,
+            yawn: 0,
+            perish: 0,
+            charging: None,
+            recharge: false,
+            locked_move: None,
+            focus_energy: false,
+            leech_seed: None,
+            partial_trap: 0,
+            trap_source: None,
+            destiny_bond: false,
+            endure: false,
+            roost: false,
+            glaive_rush: 0,
+            trapped: false,
+            flash_fire: false,
+            charge: false,
+            salt_cure: false,
+            syrup_bomb: 0,
+            laser_focus: 0,
+            magic_coat: false,
+            ability_suppressed: false,
+            imprison: false,
+            torment: false,
+            heal_block: 0,
+            aqua_ring: false,
+            ingrain: false,
+            minimize: false,
+            type_changed: false,
+            smack_down: false,
+            drowsy: false,
+            electrified: false,
+            quash: false,
+            beak_blast: false,
+            focus_punch: false,
+            dragon_cheer: false,
+            tar_shot: false,
+            stockpile: 0,
+            mustrecharge_set: false,
+        }
+    }
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct Mon {
+    /// Index in the side's team as brought (stable identity, Showdown's slot in `side.pokemon` at battle start).
+    pub team_index: u8,
+    pub species: SpeciesId,
+    /// The species before Mega Evolution.
+    pub base_species: SpeciesId,
+    pub types: [Type; 2],
+    /// Type added by moves like Forest's Curse (unused) / changed by Protean etc.
+    pub stats: [u16; 6],
+    pub sp: [u8; 6],
+    pub nature: u8,
+    pub level: u8,
+    pub hp: u16,
+    pub maxhp: u16,
+    pub status: Status,
+    /// Sleep: turns left (Showdown's statusState.time); Toxic: stage; Freeze: turns left.
+    pub status_turns: u8,
+    pub boosts: Boosts,
+    pub item: ItemId,
+    /// Item the Pokémon started with / last held (for Unburden, Recycle, Knock Off logic).
+    pub last_item: ItemId,
+    pub ability: AbilityId,
+    pub base_ability: AbilityId,
+    pub moves: [MoveId; 4],
+    pub pp: [u8; 4],
+    pub nmoves: u8,
+    pub active: bool,
+    pub fainted: bool,
+    pub vol: Volatiles,
+    pub can_mega: Option<SpeciesId>,
+    pub last_move: Option<MoveId>,
+    /// Showdown's activeMoveActions: moves used since switching in (Fake Out works at 0).
+    pub move_actions: u8,
+    pub active_turns: u8,
+    pub newly_switched: bool,
+    pub item_lost: bool,
+    pub times_attacked: u8,
+    pub hurt_this_turn: bool,
+    /// Damage taken this turn from a foe's move, for Revenge-likes / Counter (unused now).
+    pub last_damage_taken: u16,
+    pub move_this_turn: Option<MoveId>,
+    /// Result of the last move used: true success, false fail (Stomping Tantrum).
+    pub move_last_turn_failed: bool,
+    pub move_this_turn_failed: bool,
+    pub stats_raised_this_turn: bool,
+    pub stats_lowered_this_turn: bool,
+    pub switch_flag: bool,
+    pub weight_hg: u32,
+    /// Ability already announced / started (Intimidate etc.) since entering.
+    pub started: bool,
+    pub gender: char,
+    pub used_item_this_turn: bool,
+    pub ate_berry: bool,
+    /// Place in the faint queue (0: not queued).
+    pub faint_seq: u16,
+}
+
+impl Mon {
+    pub fn from_set(set: &PokemonSet, team_index: u8) -> Mon {
+        let d = dex();
+        let sp = d.sp(set.species);
+        let stats = set.stats();
+        let mut moves = [0 as MoveId; 4];
+        let mut pp = [0u8; 4];
+        for (i, &m) in set.moves.iter().take(4).enumerate() {
+            moves[i] = m;
+            pp[i] = max_pp(d.mv(m));
+        }
+        let can_mega = sp.megas.iter().find(|(it, _)| *it == set.item).map(|(_, m)| *m);
+        Mon {
+            team_index,
+            species: set.species,
+            base_species: set.species,
+            types: sp.types,
+            stats,
+            sp: set.sp,
+            nature: set.nature as u8,
+            level: set.level,
+            hp: stats[HP],
+            maxhp: stats[HP],
+            status: Status::None,
+            status_turns: 0,
+            boosts: [0; 7],
+            item: set.item,
+            last_item: set.item,
+            ability: set.ability,
+            base_ability: set.ability,
+            moves,
+            pp,
+            nmoves: set.moves.len().min(4) as u8,
+            active: false,
+            fainted: false,
+            vol: Volatiles::default(),
+            can_mega,
+            last_move: None,
+            move_actions: 0,
+            active_turns: 0,
+            newly_switched: false,
+            item_lost: false,
+            times_attacked: 0,
+            hurt_this_turn: false,
+            last_damage_taken: 0,
+            move_this_turn: None,
+            move_last_turn_failed: false,
+            move_this_turn_failed: false,
+            stats_raised_this_turn: false,
+            stats_lowered_this_turn: false,
+            switch_flag: false,
+            weight_hg: sp.weight_hg,
+            started: false,
+            gender: set.gender,
+            used_item_this_turn: false,
+            ate_berry: false,
+            faint_seq: 0,
+        }
+    }
+
+    pub fn alive(&self) -> bool {
+        self.hp > 0 && !self.fainted
+    }
+    pub fn has_type(&self, t: Type) -> bool {
+        if t == Type::Flying && self.vol.roost {
+            return false;
+        }
+        self.types[0] == t || self.types[1] == t
+    }
+    /// Current types (Roost removes Flying).
+    pub fn cur_types(&self) -> [Type; 2] {
+        let mut t = self.types;
+        if self.vol.roost {
+            if t[0] == Type::Flying {
+                t[0] = if t[1] == Type::Typeless { Type::Normal } else { t[1] };
+                t[1] = Type::Typeless;
+            } else if t[1] == Type::Flying {
+                t[1] = Type::Typeless;
+            }
+        }
+        t
+    }
+    pub fn move_slot(&self, m: MoveId) -> Option<usize> {
+        (0..self.nmoves as usize).find(|&i| self.moves[i] == m)
+    }
+    pub fn hp_fraction(&self) -> f32 {
+        if self.maxhp == 0 {
+            0.0
+        } else {
+            self.hp as f32 / self.maxhp as f32
+        }
+    }
+    pub fn species_data(&self) -> &'static SpeciesData {
+        dex().sp(self.species)
+    }
+    pub fn name(&self) -> &'static str {
+        &dex().sp(self.species).name
+    }
+}
+
+#[derive(Copy, Clone, Debug, Default)]
+pub struct SideConditions {
+    pub tailwind: u8,
+    pub reflect: u8,
+    pub light_screen: u8,
+    pub aurora_veil: u8,
+    pub safeguard: u8,
+    pub mist: u8,
+    pub wide_guard: bool,
+    pub quick_guard: bool,
+    pub mat_block: bool,
+    pub crafty_shield: bool,
+    pub spikes: u8,
+    pub toxic_spikes: u8,
+    pub stealth_rock: bool,
+    pub sticky_web: bool,
+    pub lucky_chant: u8,
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct Side {
+    pub mons: [Mon; 6],
+    pub n: u8,
+    /// Showdown's `side.pokemon` order (team indices); switches swap entries as Showdown does.
+    pub order: [u8; 6],
+    /// Team index of the Pokémon in each field slot, NONE when empty.
+    pub active: [u8; 2],
+    pub cond: SideConditions,
+    pub mega_used: bool,
+    /// Wish: (turns until it lands, hp) per slot.
+    pub wish: [(u8, u16); 2],
+    /// Future Sight-likes: (turns, source side, source team index, move) per slot.
+    pub future: [(u8, u8, MoveId); 2],
+    pub fainted_total: u8,
+    pub fainted_last_turn: bool,
+    pub fainted_this_turn: bool,
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct Field {
+    pub weather: Weather,
+    pub weather_turns: u8,
+    pub terrain: Terrain,
+    pub terrain_turns: u8,
+    pub trick_room: u8,
+    pub gravity: u8,
+    pub magic_room: u8,
+    pub wonder_room: u8,
+}
+
+impl Default for Field {
+    fn default() -> Self {
+        Field {
+            weather: Weather::None,
+            weather_turns: 0,
+            terrain: Terrain::None,
+            terrain_turns: 0,
+            trick_room: 0,
+            gravity: 0,
+            magic_room: 0,
+            wonder_room: 0,
+        }
+    }
+}
+
+/// A Pokémon on the field: (side, slot).
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
+pub struct Pos {
+    pub side: u8,
+    pub slot: u8,
+}
+
+impl Pos {
+    pub fn new(side: usize, slot: usize) -> Pos {
+        Pos { side: side as u8, slot: slot as u8 }
+    }
+    pub fn ally(self) -> Pos {
+        Pos { side: self.side, slot: 1 - self.slot }
+    }
+    pub fn foe_side(self) -> usize {
+        1 - self.side as usize
+    }
+    /// Showdown target location of `target` as seen from `self`: foes 1 (left) and 2, allies -1 and -2.
+    pub fn loc_of(self, target: Pos) -> i8 {
+        if target.side == self.side {
+            -(target.slot as i8 + 1)
+        } else {
+            target.slot as i8 + 1
+        }
+    }
+    pub fn from_loc(self, loc: i8) -> Option<Pos> {
+        match loc {
+            1 | 2 => Some(Pos { side: 1 - self.side, slot: (loc - 1) as u8 }),
+            -1 | -2 => Some(Pos { side: self.side, slot: (-loc - 1) as u8 }),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum ActionKind {
+    Switch,
+    Mega,
+    Move,
+    Residual,
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct Action {
+    pub kind: ActionKind,
+    pub order: u16,
+    pub priority: i8,
+    pub frac_priority: i8,
+    pub speed: i32,
+    pub side: u8,
+    pub slot: u8,
+    /// Team index of the acting Pokémon (to check it is still the one in the slot).
+    pub mon: u8,
+    /// Move: move slot index (or 4 = Struggle); Switch: team index to bring in.
+    pub arg: u8,
+    pub target_loc: i8,
+    /// Random tiebreak key (Showdown shuffles speed ties).
+    pub tiebreak: u32,
+    pub mega: bool,
+}
+
+pub const MAX_QUEUE: usize = 12;
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum RequestKind {
+    None,
+    TeamPreview,
+    Move,
+    /// Mid-turn or end-of-turn switch for the slots in `switch_mask`.
+    Switch,
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct Battle {
+    pub sides: [Side; 2],
+    pub field: Field,
+    pub turn: u16,
+    pub queue: [Action; MAX_QUEUE],
+    pub qlen: u8,
+    pub request: RequestKind,
+    /// Per side, which slots must choose a replacement (bit per slot).
+    pub switch_mask: [u8; 2],
+    /// Whether the current switch request is mid-turn (U-turn) rather than end of turn.
+    pub mid_turn: bool,
+    pub winner: Option<u8>,
+    pub ended: bool,
+    /// Last move used successfully this turn (Copycat etc.) — unused for now.
+    pub last_move_this_turn: Option<MoveId>,
+    pub pick: u8,
+    /// Counter for the faint queue's order.
+    pub faint_counter: u16,
+}
+
+impl Battle {
+    pub fn mon(&self, p: Pos) -> Option<&Mon> {
+        let i = self.sides[p.side as usize].active[p.slot as usize];
+        if i == NONE {
+            None
+        } else {
+            Some(&self.sides[p.side as usize].mons[i as usize])
+        }
+    }
+    pub fn mon_mut(&mut self, p: Pos) -> Option<&mut Mon> {
+        let i = self.sides[p.side as usize].active[p.slot as usize];
+        if i == NONE {
+            None
+        } else {
+            Some(&mut self.sides[p.side as usize].mons[i as usize])
+        }
+    }
+    /// The active Pokémon at `p`, which the caller knows is there.
+    pub fn m(&self, p: Pos) -> &Mon {
+        self.mon(p).expect("no active pokemon at pos")
+    }
+    pub fn mm(&mut self, p: Pos) -> &mut Mon {
+        self.mon_mut(p).expect("no active pokemon at pos")
+    }
+    pub fn is_active_alive(&self, p: Pos) -> bool {
+        self.mon(p).map_or(false, |m| m.alive())
+    }
+    pub fn all_positions() -> [Pos; 4] {
+        [Pos::new(0, 0), Pos::new(0, 1), Pos::new(1, 0), Pos::new(1, 1)]
+    }
+    pub fn active_alive(&self) -> impl Iterator<Item = Pos> + '_ {
+        Self::all_positions().into_iter().filter(move |&p| self.is_active_alive(p))
+    }
+    pub fn foes_alive(&self, p: Pos) -> impl Iterator<Item = Pos> + '_ {
+        let s = p.foe_side();
+        [Pos::new(s, 0), Pos::new(s, 1)].into_iter().filter(move |&q| self.is_active_alive(q))
+    }
+    pub fn ally_alive(&self, p: Pos) -> Option<Pos> {
+        let a = p.ally();
+        if self.is_active_alive(a) {
+            Some(a)
+        } else {
+            None
+        }
+    }
+    pub fn pokemon_left(&self, side: usize) -> usize {
+        let s = &self.sides[side];
+        s.mons[..s.n as usize].iter().filter(|m| m.alive()).count()
+    }
+    /// Bench Pokémon that could switch in.
+    pub fn can_switch(&self, side: usize) -> bool {
+        let s = &self.sides[side];
+        s.mons[..s.n as usize].iter().any(|m| m.alive() && !m.active)
+    }
+    pub fn switchable(&self, side: usize) -> impl Iterator<Item = usize> + '_ {
+        let s = &self.sides[side];
+        (0..s.n as usize).filter(move |&i| s.mons[i].alive() && !s.mons[i].active)
+    }
+}

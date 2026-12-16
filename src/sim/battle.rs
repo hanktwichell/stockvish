@@ -1,0 +1,1211 @@
+//! Turn flow: team preview, the action queue, switching, fainting, residual effects, end of turn.
+
+use super::choice::{Choice, SlotChoice, TeamChoice};
+use super::effects::Cause;
+use super::Ctx;
+use crate::dex::*;
+use crate::ids::ids;
+use crate::state::*;
+use crate::team::PokemonSet;
+
+pub const ORDER_INSTASWITCH: u16 = 3;
+pub const ORDER_SWITCH: u16 = 103;
+pub const ORDER_MEGA: u16 = 104;
+pub const ORDER_MOVE: u16 = 200;
+pub const ORDER_RESIDUAL: u16 = 300;
+
+fn empty_action() -> Action {
+    Action {
+        kind: ActionKind::Residual,
+        order: ORDER_RESIDUAL,
+        priority: 0,
+        frac_priority: 0,
+        speed: 0,
+        side: 0,
+        slot: 0,
+        mon: 0,
+        arg: 0,
+        target_loc: 0,
+        tiebreak: 0,
+        mega: false,
+    }
+}
+
+impl Battle {
+    /// A battle at team preview. `teams` hold up to 6 sets each.
+    pub fn new(teams: [&[PokemonSet]; 2]) -> Battle {
+        let mk_side = |team: &[PokemonSet]| {
+            let mut mons = [Mon::from_set(&team[0], 0); 6];
+            for (i, s) in team.iter().enumerate().take(6) {
+                mons[i] = Mon::from_set(s, i as u8);
+            }
+            Side {
+                mons,
+                n: team.len().min(6) as u8,
+                order: [0, 1, 2, 3, 4, 5],
+                active: [NONE, NONE],
+                cond: SideConditions::default(),
+                mega_used: false,
+                wish: [(0, 0); 2],
+                future: [(0, 0, 0); 2],
+                fainted_total: 0,
+                fainted_last_turn: false,
+                fainted_this_turn: false,
+            }
+        };
+        Battle {
+            sides: [mk_side(teams[0]), mk_side(teams[1])],
+            field: Field::default(),
+            turn: 0,
+            queue: [empty_action(); MAX_QUEUE],
+            qlen: 0,
+            request: RequestKind::TeamPreview,
+            switch_mask: [0, 0],
+            mid_turn: false,
+            winner: None,
+            ended: false,
+            last_move_this_turn: None,
+            pick: 4,
+            faint_counter: 0,
+        }
+    }
+
+    /// Team preview: each side brings `picks` (team indices, first two lead) and the battle starts.
+    pub fn team_preview(&mut self, cx: &mut Ctx, picks: [TeamChoice; 2]) {
+        for s in 0..2 {
+            let side = &mut self.sides[s];
+            let old = side.mons;
+            let n = (side.n as usize).min(4);
+            for (j, &i) in picks[s].0.iter().take(n).enumerate() {
+                side.mons[j] = old[i as usize];
+                side.mons[j].team_index = j as u8;
+            }
+            side.n = n as u8;
+            side.order = [0, 1, 2, 3, 4, 5];
+        }
+        self.start(cx);
+    }
+
+    /// Starts the battle with the first two of each side's team on the field (the team is already picked).
+    pub fn start(&mut self, cx: &mut Ctx) {
+        self.turn = 0;
+        let mut ins = vec![];
+        for s in 0..2 {
+            for slot in 0..2.min(self.sides[s].n as usize) {
+                self.switch_in(cx, Pos::new(s, slot), slot as u8, false);
+                ins.push(Pos::new(s, slot));
+            }
+        }
+        self.run_switch_effects(cx, &ins);
+        self.resolve_faints(cx);
+        self.turn = 1;
+        self.request = RequestKind::Move;
+        cx.add(|| "|turn|1".to_string());
+        self.end_turn_disable_checks();
+    }
+
+    // ------------------------------------------------------------------ choices
+
+    /// Applies both sides' choices for the current request and runs until the next request.
+    pub fn choose(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
+        if self.ended {
+            return;
+        }
+        match self.request {
+            RequestKind::Move => self.start_turn(cx, choices),
+            RequestKind::Switch => self.do_switch_request(cx, choices),
+            RequestKind::TeamPreview => panic!("use team_preview"),
+            RequestKind::None => {}
+        }
+    }
+
+    fn push_action(&mut self, a: Action) {
+        assert!((self.qlen as usize) < MAX_QUEUE, "action queue full");
+        self.queue[self.qlen as usize] = a;
+        self.qlen += 1;
+    }
+
+    fn pop_front(&mut self) -> Option<Action> {
+        if self.qlen == 0 {
+            return None;
+        }
+        let a = self.queue[0];
+        for i in 1..self.qlen as usize {
+            self.queue[i - 1] = self.queue[i];
+        }
+        self.qlen -= 1;
+        Some(a)
+    }
+
+    fn start_turn(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
+        self.qlen = 0;
+        let mut idx = 0u32;
+        for s in 0..2 {
+            for slot in 0..2 {
+                let p = Pos::new(s, slot);
+                if !self.is_active_alive(p) {
+                    continue;
+                }
+                let mon = self.sides[s].active[slot];
+                let tb = |cx: &mut Ctx, idx: u32| if cx.rng.shuffles() { cx.random(1 << 30) } else { idx };
+                match choices[s].slots[slot] {
+                    SlotChoice::Switch(t) => {
+                        let tbv = tb(cx, idx);
+                        self.push_action(Action {
+                            kind: ActionKind::Switch,
+                            order: ORDER_SWITCH,
+                            priority: 0,
+                            frac_priority: 0,
+                            speed: 0,
+                            side: s as u8,
+                            slot: slot as u8,
+                            mon,
+                            arg: t,
+                            target_loc: 0,
+                            tiebreak: tbv,
+                            mega: false,
+                        });
+                    }
+                    SlotChoice::Move { slot: ms, target, mega } => {
+                        if mega && self.m(p).can_mega.is_some() && !self.sides[s].mega_used {
+                            let tbv = tb(cx, idx);
+                            self.push_action(Action {
+                                kind: ActionKind::Mega,
+                                order: ORDER_MEGA,
+                                priority: 0,
+                                frac_priority: 0,
+                                speed: 0,
+                                side: s as u8,
+                                slot: slot as u8,
+                                mon,
+                                arg: 0,
+                                target_loc: 0,
+                                tiebreak: tbv,
+                                mega: true,
+                            });
+                        }
+                        let tbv = tb(cx, idx);
+                        // Encore (Champions): the encored move replaces the choice
+                        let mut ms = ms;
+                        let m = self.m(p);
+                        if m.vol.encore_turns > 0 && ms != 4 {
+                            ms = m.vol.encore_move;
+                        }
+                        self.push_action(Action {
+                            kind: ActionKind::Move,
+                            order: ORDER_MOVE,
+                            priority: 0,
+                            frac_priority: 0,
+                            speed: 0,
+                            side: s as u8,
+                            slot: slot as u8,
+                            mon,
+                            arg: ms,
+                            target_loc: target,
+                            tiebreak: tbv,
+                            mega: false,
+                        });
+                    }
+                    SlotChoice::Pass => {}
+                }
+                idx += 1;
+            }
+        }
+        self.push_action(Action { tiebreak: u32::MAX, ..empty_action() });
+        self.mid_turn = true;
+        // move priorities (with Prankster etc.) are fixed when the turn starts
+        for i in 0..self.qlen as usize {
+            let a = self.queue[i];
+            if a.kind == ActionKind::Move {
+                let (pri, frac) = self.move_priority(Pos::new(a.side as usize, a.slot as usize), a.arg, cx);
+                self.queue[i].priority = pri;
+                self.queue[i].frac_priority = frac;
+            }
+        }
+        self.update_queue_speeds();
+        self.sort_queue();
+        // turn-start effects: Focus Punch etc. are not modelled
+        self.run(cx);
+    }
+
+    /// Priority of a move action (Showdown's getActionSpeed priority part): Prankster, Gale Wings, Grassy Glide,
+    /// Triage; fractional priority from Quick Claw / Lagging Tail / Stall.
+    pub fn move_priority(&self, p: Pos, ms: u8, cx: &mut Ctx) -> (i8, i8) {
+        let k = ids();
+        let m = self.m(p);
+        let id = if ms == 4 { k.m_struggle } else { m.moves[ms as usize] };
+        let mv = dex().mv(id);
+        let mut pri = mv.priority;
+        let ab = self.ability(p);
+        if ab == k.a_prankster && mv.is_status() {
+            pri += 1;
+        }
+        if ab == k.a_galewings && mv.typ == Type::Flying && m.hp == m.maxhp {
+            pri += 1;
+        }
+        if ab == k.a_triage && mv.has(flags::HEAL) {
+            pri += 3;
+        }
+        if id == k.m_grassyglide && self.field.terrain == Terrain::Grassy && self.is_grounded(p) {
+            pri += 1;
+        }
+        let mut frac = 0i8;
+        let it = self.item(p);
+        if it == k.i_quickclaw && cx.chance(1, 5) {
+            frac = 1;
+        }
+        if it == k.i_laggingtail || ab == k.a_stall {
+            frac = -1;
+        }
+        if ab == k.a_quickdraw && !mv.is_status() && cx.chance(3, 10) {
+            frac = 1;
+        }
+        if ab == k.a_mycelium_or_myceliummight() && mv.is_status() {
+            frac = -1;
+        }
+        (pri, frac)
+    }
+
+    fn update_queue_speeds(&mut self) {
+        for i in 0..self.qlen as usize {
+            let a = self.queue[i];
+            if matches!(a.kind, ActionKind::Residual) {
+                continue;
+            }
+            let p = Pos::new(a.side as usize, a.slot as usize);
+            if self.mon(p).map_or(false, |m| m.team_index == a.mon) {
+                self.queue[i].speed = self.action_speed(p);
+            }
+        }
+    }
+
+    fn sort_queue(&mut self) {
+        let n = self.qlen as usize;
+        let q = &mut self.queue[..n];
+        q.sort_by(|a, b| {
+            a.order
+                .cmp(&b.order)
+                .then(b.priority.cmp(&a.priority))
+                .then(b.frac_priority.cmp(&a.frac_priority))
+                .then(b.speed.cmp(&a.speed))
+                .then(a.tiebreak.cmp(&b.tiebreak))
+        });
+    }
+
+    // ------------------------------------------------------------------ the loop
+
+    fn run(&mut self, cx: &mut Ctx) {
+        while let Some(a) = self.pop_front() {
+            self.run_action(cx, a);
+            if self.ended {
+                return;
+            }
+            self.resolve_faints(cx);
+            if self.ended {
+                return;
+            }
+            // mid-turn switches (U-turn, Parting Shot, Eject Button...)
+            let mut any = false;
+            for s in 0..2 {
+                let mut mask = 0u8;
+                for slot in 0..2 {
+                    let p = Pos::new(s, slot);
+                    if let Some(m) = self.mon(p) {
+                        if m.switch_flag {
+                            if self.can_switch(s) && m.alive() {
+                                mask |= 1 << slot;
+                            } else {
+                                self.mm(p).switch_flag = false;
+                            }
+                        }
+                    }
+                }
+                self.switch_mask[s] = mask;
+                any |= mask != 0;
+            }
+            if any {
+                self.request = RequestKind::Switch;
+                self.mid_turn = true;
+                return;
+            }
+            // gen 8+: speeds are updated and the queue re-sorted before each move
+            if self.qlen > 0 && self.queue[0].kind == ActionKind::Move {
+                self.update_queue_speeds();
+                self.sort_queue();
+            }
+        }
+        // the queue is empty: replacements for fainted Pokémon, then the next turn
+        let mut any = false;
+        for s in 0..2 {
+            let mut mask = 0u8;
+            let mut bench = self.switchable(s).count();
+            for slot in 0..2 {
+                let i = self.sides[s].active[slot];
+                let needs = i == NONE || !self.sides[s].mons[i as usize].alive();
+                if needs && bench > 0 && (i != NONE || slot < self.sides[s].n as usize) {
+                    mask |= 1 << slot;
+                    bench -= 1;
+                }
+            }
+            self.switch_mask[s] = mask;
+            any |= mask != 0;
+        }
+        if any {
+            self.request = RequestKind::Switch;
+            self.mid_turn = false;
+            return;
+        }
+        self.end_turn(cx);
+    }
+
+    fn do_switch_request(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
+        // instaswitches, fastest first (by the outgoing slot's... Showdown sorts instaswitch by speed of the
+        // Pokémon coming in? It sorts by the action's pokemon, which is the outgoing one)
+        let mut list: Vec<(i32, u32, Pos, u8)> = vec![];
+        let mut idx = 0;
+        for s in 0..2 {
+            for slot in 0..2 {
+                if self.switch_mask[s] & (1 << slot) == 0 {
+                    continue;
+                }
+                if let SlotChoice::Switch(t) = choices[s].slots[slot] {
+                    let p = Pos::new(s, slot);
+                    let sp = if self.mon(p).is_some() { self.action_speed(p) } else { 0 };
+                    let tb = if cx.rng.shuffles() { cx.random(1 << 30) } else { idx };
+                    list.push((sp, tb, p, t));
+                    idx += 1;
+                }
+            }
+        }
+        list.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+        self.switch_mask = [0, 0];
+        let mut ins = vec![];
+        for &(_, _, p, t) in &list {
+            if let Some(m) = self.mon(p) {
+                if m.alive() {
+                    // a mid-turn self-switch
+                    self.mm(p).switch_flag = false;
+                }
+            }
+            if self.sides[p.side as usize].mons[t as usize].alive() && !self.sides[p.side as usize].mons[t as usize].active {
+                self.switch_in(cx, p, t, true);
+                ins.push(p);
+            }
+        }
+        self.run_switch_effects(cx, &ins);
+        self.resolve_faints(cx);
+        if self.ended {
+            return;
+        }
+        self.request = RequestKind::Move;
+        if self.mid_turn && self.qlen > 0 {
+            self.update_queue_speeds();
+            self.sort_queue();
+            self.run(cx);
+        } else if self.mid_turn {
+            self.run(cx);
+        } else {
+            self.run(cx);
+        }
+    }
+
+    fn run_action(&mut self, cx: &mut Ctx, a: Action) {
+        let p = Pos::new(a.side as usize, a.slot as usize);
+        match a.kind {
+            ActionKind::Switch => {
+                // the Pokémon that chose to switch must still be there
+                if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
+                    return;
+                }
+                if self.sides[p.side as usize].mons[a.arg as usize].active || !self.sides[p.side as usize].mons[a.arg as usize].alive() {
+                    return;
+                }
+                self.switch_in(cx, p, a.arg, true);
+                self.run_switch_effects(cx, &[p]);
+            }
+            ActionKind::Mega => {
+                if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
+                    return;
+                }
+                self.mega_evolve(cx, p);
+            }
+            ActionKind::Move => {
+                if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
+                    return;
+                }
+                self.run_move(cx, p, a.arg, a.target_loc, a.priority);
+            }
+            ActionKind::Residual => {
+                self.residual(cx);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ switching
+
+    /// Showdown's switchIn: `t` (team index) takes field slot `p`. `effects` = whether the outgoing Pokémon's
+    /// switch-out effects run (they don't for a fainted one).
+    pub fn switch_in(&mut self, cx: &mut Ctx, p: Pos, t: u8, _effects: bool) {
+        let k = ids();
+        let s = p.side as usize;
+        let old = self.sides[s].active[p.slot as usize];
+        if old != NONE {
+            let om = self.sides[s].mons[old as usize];
+            if om.alive() {
+                // SwitchOut: Regenerator, Natural Cure
+                let ab = if om.vol.ability_suppressed { NO_ABILITY } else { om.ability };
+                let m = &mut self.sides[s].mons[old as usize];
+                if ab == k.a_regenerator {
+                    m.hp = (m.hp as u32 + m.maxhp as u32 / 3).min(m.maxhp as u32) as u16;
+                }
+                if ab == k.a_naturalcure {
+                    m.status = Status::None;
+                    m.status_turns = 0;
+                }
+                // Champions: Toxic counter resets on switch (Showdown: tox stage resets on switch-in)
+            }
+            self.clear_volatile(s, old as usize);
+            let m = &mut self.sides[s].mons[old as usize];
+            m.active = false;
+            if m.fainted {
+                m.status = Status::None;
+            }
+            // Showdown swaps the two in side.pokemon
+            let order = &mut self.sides[s].order;
+            let a = order.iter().position(|&x| x == old).unwrap();
+            let b = order.iter().position(|&x| x == t).unwrap();
+            order.swap(a, b);
+        } else {
+            let order = &mut self.sides[s].order;
+            let a = p.slot as usize;
+            let b = order.iter().position(|&x| x == t).unwrap();
+            order.swap(a, b);
+        }
+        self.sides[s].active[p.slot as usize] = t;
+        let m = &mut self.sides[s].mons[t as usize];
+        m.active = true;
+        m.active_turns = 0;
+        m.move_actions = 0;
+        m.newly_switched = true;
+        m.started = false;
+        m.switch_flag = false;
+        if m.status == Status::Tox {
+            m.status_turns = 0;
+        }
+        if cx.logging() {
+            let line = format!("|switch|{}|{}", self.ident(p), self.hp_str(p));
+            cx.add(|| line);
+        }
+    }
+
+    /// Clears what leaves with a Pokémon (Showdown's clearVolatile).
+    pub fn clear_volatile(&mut self, s: usize, i: usize) {
+        let m = &mut self.sides[s].mons[i];
+        m.boosts = [0; 7];
+        m.vol = Volatiles::default();
+        m.ability = m.base_ability;
+        m.types = dex().sp(m.species).types;
+        m.last_move = None;
+        m.move_this_turn = None;
+        m.times_attacked = 0;
+        m.hurt_this_turn = false;
+        m.newly_switched = true;
+        m.switch_flag = false;
+        // leech seed / traps sourced from this Pokémon end
+        for side in 0..2 {
+            for j in 0..self.sides[side].n as usize {
+                let o = &mut self.sides[side].mons[j];
+                if o.vol.trap_source == Some((s as u8, i as u8)) {
+                    o.vol.partial_trap = 0;
+                    o.vol.trap_source = None;
+                    o.vol.trapped = false;
+                }
+            }
+        }
+    }
+
+    /// Showdown's runSwitch for a batch of switch-ins: abilities and items that act on entry, fastest first.
+    pub fn run_switch_effects(&mut self, cx: &mut Ctx, ins: &[Pos]) {
+        if ins.is_empty() {
+            return;
+        }
+        let mut order: Vec<(i32, u32, Pos)> = ins
+            .iter()
+            .filter(|&&p| self.is_active_alive(p))
+            .map(|&p| (self.speed(p) as i32, if cx.rng.shuffles() { cx.random(1 << 30) } else { 0 }, p))
+            .collect();
+        order.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+        // entry hazards first
+        for &(_, _, p) in &order {
+            self.entry_hazards(cx, p);
+        }
+        for &(_, _, p) in &order {
+            if self.is_active_alive(p) {
+                self.ability_on_start(cx, p);
+            }
+        }
+        for &(_, _, p) in &order {
+            if self.is_active_alive(p) {
+                self.item_on_start(cx, p);
+                self.mm(p).started = true;
+            }
+        }
+        self.update_all(cx);
+    }
+
+    fn entry_hazards(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        if !self.is_active_alive(p) || self.item(p) == k.i_heavydutyboots {
+            return;
+        }
+        let c = self.sides[p.side as usize].cond;
+        if c.stealth_rock {
+            let e = self.type_mod(Type::Rock, p).unwrap_or(0);
+            let maxhp = self.m(p).maxhp as u32;
+            let dmg = (maxhp * (1u32 << (e + 3).max(0) as u32) / 64).max(1);
+            self.damage(cx, p, dmg, Cause::Other);
+        }
+        if c.spikes > 0 && self.is_grounded(p) {
+            let maxhp = self.m(p).maxhp as u32;
+            let div = [0, 8, 6, 4][c.spikes.min(3) as usize];
+            self.damage(cx, p, maxhp / div, Cause::Other);
+        }
+        if c.sticky_web && self.is_grounded(p) {
+            self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], None, None, false);
+        }
+    }
+
+    /// Abilities that act when a Pokémon enters (or Mega Evolves).
+    pub fn ability_on_start(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        let ab = self.ability(p);
+        if ab == NO_ABILITY {
+            return;
+        }
+        if ab == k.a_intimidate {
+            cx.add(|| format!("|-ability|{}|Intimidate|boost", self.ident(p)));
+            let foes: Vec<Pos> = self.foes_alive(p).collect();
+            for q in foes {
+                if self.m(q).vol.substitute > 0 {
+                    continue;
+                }
+                let qa = self.ability(q);
+                if qa == k.a_innerfocus || qa == k.a_oblivious || qa == k.a_owntempo || qa == k.a_scrappy {
+                    cx.add(|| format!("|-fail|{}|unboost|[from] ability", self.ident(q)));
+                    continue;
+                }
+                if qa == k.a_guarddog_or_none() {
+                    self.boost(cx, q, &[1, 0, 0, 0, 0, 0, 0], Some(q), None, false);
+                    continue;
+                }
+                self.boost(cx, q, &[-1, 0, 0, 0, 0, 0, 0], Some(p), None, false);
+                if self.ability(q) == k.a_rattled {
+                    self.boost(cx, q, &[0, 0, 0, 0, 1, 0, 0], Some(q), None, false);
+                }
+                if self.item(q) == k.i_adrenalineorb {
+                    self.consume_item(cx, q);
+                    self.boost(cx, q, &[0, 0, 0, 0, 1, 0, 0], Some(q), None, false);
+                }
+            }
+        } else if ab == k.a_drought {
+            self.set_weather(cx, Weather::Sun, Some(p));
+        } else if ab == k.a_drizzle {
+            self.set_weather(cx, Weather::Rain, Some(p));
+        } else if ab == k.a_sandstream {
+            self.set_weather(cx, Weather::Sand, Some(p));
+        } else if ab == k.a_snowwarning {
+            self.set_weather(cx, Weather::Snow, Some(p));
+        } else if ab == k.a_megasol {
+            // Mega Sol: the user's moves act as in sun; no field weather
+        } else if ab == k.a_grassysurge {
+            self.set_terrain(cx, Terrain::Grassy, Some(p));
+        } else if ab == k.a_psychicsurge {
+            self.set_terrain(cx, Terrain::Psychic, Some(p));
+        } else if ab == k.a_electricsurge {
+            self.set_terrain(cx, Terrain::Electric, Some(p));
+        } else if ab == k.a_mistysurge {
+            self.set_terrain(cx, Terrain::Misty, Some(p));
+        } else if ab == k.a_hospitality {
+            if let Some(a) = self.ally_alive(p) {
+                let mx = self.m(a).maxhp as u32;
+                self.heal(cx, a, mx / 4);
+            }
+        } else if ab == k.a_specialorder {
+            self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), None, false);
+        } else if ab == k.a_trace {
+            let foes: Vec<Pos> = self.foes_alive(p).collect();
+            if !foes.is_empty() {
+                let q = foes[if foes.len() > 1 { cx.random(foes.len() as u32) as usize } else { 0 }];
+                let qa = self.ability(q);
+                if qa != NO_ABILITY && qa != k.a_trace && !dex().ability(qa).cant_suppress && qa != k.a_illusion {
+                    self.mm(p).ability = qa;
+                    self.ability_on_start(cx, p);
+                }
+            }
+        } else if ab == k.a_download {
+            let (mut def, mut spd) = (0u32, 0u32);
+            for q in self.foes_alive(p).collect::<Vec<_>>() {
+                let m = self.m(q);
+                def += Battle::boost_mult(m.stats[DEF] as u32, m.boosts[B_DEF]);
+                spd += Battle::boost_mult(m.stats[SPD] as u32, m.boosts[B_SPD]);
+            }
+            if def > 0 || spd > 0 {
+                if spd <= def {
+                    self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), None, false);
+                } else {
+                    self.boost(cx, p, &[1, 0, 0, 0, 0, 0, 0], Some(p), None, false);
+                }
+            }
+        } else if ab == k.a_pressure || ab == k.a_moldbreaker || ab == k.a_unnerve {
+            // announcements only
+        }
+    }
+
+    fn item_on_start(&mut self, cx: &mut Ctx, p: Pos) {
+        self.terrain_seed(cx, p);
+    }
+
+    /// Terrain seeds: +1 Def or SpD when their terrain is up.
+    pub fn terrain_seed(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return;
+        }
+        let it = self.item(p);
+        let boost = match self.field.terrain {
+            Terrain::Grassy if it == k.i_grassyseed => Some(B_DEF),
+            Terrain::Electric if it == k.i_electricseed => Some(B_DEF),
+            Terrain::Psychic if it == k.i_psychicseed => Some(B_SPD),
+            Terrain::Misty if it == k.i_mistyseed => Some(B_SPD),
+            _ => None,
+        };
+        if let Some(b) = boost {
+            let mut bs = [0i8; 7];
+            bs[b] = 1;
+            if self.boost(cx, p, &bs, Some(p), None, false) {
+                self.consume_item(cx, p);
+            }
+        }
+    }
+
+    pub fn set_weather(&mut self, cx: &mut Ctx, w: Weather, src: Option<Pos>) -> bool {
+        let k = ids();
+        if self.field.weather == w {
+            return false;
+        }
+        let mut turns = 5;
+        if let Some(s) = src {
+            let it = self.item(s);
+            if (w == Weather::Sun && it == k.i_heatrock)
+                || (w == Weather::Rain && it == k.i_damprock)
+                || (w == Weather::Sand && it == k.i_smoothrock)
+                || (w == Weather::Snow && it == k.i_icyrock)
+            {
+                turns = 8;
+            }
+        }
+        self.field.weather = w;
+        self.field.weather_turns = turns;
+        cx.add(|| format!("|-weather|{}", w.id()));
+        true
+    }
+
+    pub fn set_terrain(&mut self, cx: &mut Ctx, t: Terrain, src: Option<Pos>) -> bool {
+        let k = ids();
+        if self.field.terrain == t {
+            return false;
+        }
+        let mut turns = 5;
+        if let Some(s) = src {
+            if self.item(s) == k.i_terrainextender {
+                turns = 8;
+            }
+        }
+        self.field.terrain = t;
+        self.field.terrain_turns = turns;
+        cx.add(|| format!("|-fieldstart|{}", t.id()));
+        // seeds react to the change, fastest first
+        let mut ps: Vec<(u32, Pos)> = self.active_alive().map(|p| (self.speed(p), p)).collect();
+        ps.sort_by(|a, b| b.0.cmp(&a.0));
+        for (_, p) in ps {
+            self.terrain_seed(cx, p);
+        }
+        true
+    }
+
+    // ------------------------------------------------------------------ Mega Evolution
+
+    pub fn mega_evolve(&mut self, cx: &mut Ctx, p: Pos) {
+        let Some(forme) = self.m(p).can_mega else { return };
+        let s = p.side as usize;
+        if self.sides[s].mega_used {
+            return;
+        }
+        let d = dex();
+        let sp = d.sp(forme);
+        {
+            let m = self.mm(p);
+            m.species = forme;
+            m.types = sp.types;
+            let nature = &d.natures[m.nature as usize];
+            let st = crate::team::calc_stats(sp, &m.sp, nature);
+            // HP stays (Mega formes share their base HP)
+            m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+            let ab = sp.abilities.first().copied().unwrap_or(m.ability);
+            m.ability = ab;
+            m.base_ability = ab;
+            m.weight_hg = sp.weight_hg;
+            m.can_mega = None;
+        }
+        self.sides[s].mega_used = true;
+        for i in 0..self.sides[s].n as usize {
+            self.sides[s].mons[i].can_mega = None;
+        }
+        cx.add(|| format!("|-mega|{}|{}", self.ident(p), d.sp(forme).name));
+        self.ability_on_start(cx, p);
+        self.update_all(cx);
+    }
+
+    // ------------------------------------------------------------------ fainting
+
+    pub fn resolve_faints(&mut self, cx: &mut Ctx) {
+        let mut q: Vec<(u16, Pos)> = vec![];
+        for p in Battle::all_positions() {
+            let s = p.side as usize;
+            let i = self.sides[s].active[p.slot as usize];
+            if i == NONE {
+                continue;
+            }
+            let m = &self.sides[s].mons[i as usize];
+            if m.hp == 0 && !m.fainted {
+                q.push((if m.faint_seq == 0 { u16::MAX } else { m.faint_seq }, p));
+            }
+        }
+        if q.is_empty() {
+            return;
+        }
+        q.sort_by_key(|x| x.0);
+        let mut last = 0usize;
+        for &(_, p) in &q {
+            let s = p.side as usize;
+            let i = self.sides[s].active[p.slot as usize] as usize;
+            cx.add(|| format!("|faint|{}", self.ident(p)));
+            let m = &mut self.sides[s].mons[i];
+            m.fainted = true;
+            m.faint_seq = 0;
+            m.status = Status::None;
+            m.switch_flag = false;
+            self.sides[s].fainted_total += 1;
+            self.sides[s].fainted_this_turn = true;
+            // clear the fainted Pokémon's volatiles but keep it in the slot until replaced
+            self.clear_volatile(s, i);
+            self.sides[s].mons[i].boosts = [0; 7];
+            last = s;
+        }
+        self.check_win_last(cx, Some(last));
+    }
+
+    pub fn check_win(&mut self, cx: &mut Ctx) {
+        self.check_win_last(cx, None);
+    }
+
+    /// Showdown's checkWin: when both sides are out, the side whose Pokémon fainted last wins (Gen 5+).
+    pub fn check_win_last(&mut self, cx: &mut Ctx, last: Option<usize>) {
+        let l0 = self.pokemon_left(0);
+        let l1 = self.pokemon_left(1);
+        if l0 == 0 || l1 == 0 {
+            self.ended = true;
+            self.winner = if l0 == 0 && l1 == 0 { last.map(|s| s as u8) } else if l0 == 0 { Some(1) } else { Some(0) };
+            self.request = RequestKind::None;
+            let w = self.winner;
+            cx.add(|| match w {
+                Some(x) => format!("|win|p{}", x + 1),
+                None => "|tie".to_string(),
+            });
+        }
+    }
+
+    // ------------------------------------------------------------------ residual
+
+    /// End-of-turn effects in Showdown's residual order.
+    fn residual(&mut self, cx: &mut Ctx) {
+        let k = ids();
+        // per-turn volatiles end (duration 1 effects)
+        for p in Battle::all_positions() {
+            if let Some(m) = self.mon_mut(p) {
+                m.vol.protect = ProtectKind::None;
+                m.vol.flinch = false;
+                m.vol.helping_hand = 0;
+                m.vol.follow_me = false;
+                m.vol.rage_powder = false;
+                m.vol.endure = false;
+                m.vol.magic_coat = false;
+                m.vol.roost = false;
+                m.vol.charge = m.vol.charge && false;
+                m.vol.quash = false;
+                if !m.vol.stall_active {
+                    m.vol.stall_counter = 1;
+                }
+                m.vol.stall_active = false;
+                if m.vol.laser_focus > 0 {
+                    m.vol.laser_focus -= 1;
+                }
+                if m.vol.glaive_rush > 0 {
+                    m.vol.glaive_rush -= 1;
+                }
+            }
+        }
+        for s in 0..2 {
+            let c = &mut self.sides[s].cond;
+            c.wide_guard = false;
+            c.quick_guard = false;
+            c.mat_block = false;
+            c.crafty_shield = false;
+        }
+
+        // order 1: weather
+        if self.field.weather != Weather::None {
+            self.field.weather_turns = self.field.weather_turns.saturating_sub(1);
+            if self.field.weather_turns == 0 {
+                cx.add(|| "|-weather|none".to_string());
+                self.field.weather = Weather::None;
+            } else if self.weather() == Weather::Sand {
+                for p in self.by_speed() {
+                    if !self.is_active_alive(p) {
+                        continue;
+                    }
+                    let m = self.m(p);
+                    let ab = self.ability(p);
+                    let immune = m.has_type(Type::Rock)
+                        || m.has_type(Type::Ground)
+                        || m.has_type(Type::Steel)
+                        || ab == k.a_sandveil
+                        || ab == k.a_sandrush
+                        || ab == k.a_sandforce
+                        || ab == k.a_overcoat
+                        || self.item(p) == k.i_safetygoggles;
+                    if !immune {
+                        let d = (m.maxhp as u32 / 16).max(1);
+                        self.damage(cx, p, d, Cause::Weather);
+                    }
+                }
+            }
+        }
+        // order 4: Wish
+        for s in 0..2 {
+            for slot in 0..2 {
+                let (t, hp) = self.sides[s].wish[slot];
+                if t > 0 {
+                    self.sides[s].wish[slot].0 = t - 1;
+                    if t == 1 {
+                        let p = Pos::new(s, slot);
+                        if self.is_active_alive(p) {
+                            self.heal(cx, p, hp as u32);
+                        }
+                    }
+                }
+            }
+        }
+        // per-Pokémon effects, by order then speed then sub-order
+        let mut entries: Vec<(u8, i32, u8, u32, Pos)> = vec![];
+        let tie = |cx: &mut Ctx| if cx.rng.shuffles() { cx.random(1 << 30) } else { 0 };
+        for p in Battle::all_positions() {
+            if !self.is_active_alive(p) {
+                continue;
+            }
+            let sp = self.speed(p) as i32;
+            for &(order, sub) in &[
+                (5u8, 2u8), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
+                (24, 0), (28, 2), (28, 3), (29, 0),
+            ] {
+                let t = tie(cx);
+                entries.push((order, sp, sub, t, p));
+            }
+        }
+        entries.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)).then(a.3.cmp(&b.3)));
+        // side conditions (26) and field conditions (27) go between orders 25 and 28
+        let mut did_side_field = false;
+        for (order, _, sub, _, p) in entries {
+            if order >= 28 && !did_side_field {
+                self.residual_side_field(cx);
+                did_side_field = true;
+            }
+            if self.ended {
+                return;
+            }
+            if !self.is_active_alive(p) {
+                continue;
+            }
+            self.residual_one(cx, p, order, sub);
+        }
+        if !did_side_field {
+            self.residual_side_field(cx);
+        }
+        self.update_all(cx);
+    }
+
+    fn by_speed(&self) -> Vec<Pos> {
+        let mut v: Vec<(u32, Pos)> = self.active_alive().map(|p| (self.speed(p), p)).collect();
+        v.sort_by(|a, b| b.0.cmp(&a.0));
+        v.into_iter().map(|x| x.1).collect()
+    }
+
+    fn residual_one(&mut self, cx: &mut Ctx, p: Pos, order: u8, sub: u8) {
+        let k = ids();
+        let m = *self.m(p);
+        let maxhp = m.maxhp as u32;
+        match (order, sub) {
+            (5, 2) => {
+                if self.field.terrain == Terrain::Grassy && self.field.terrain_turns > 0 && self.is_grounded(p) && m.hp < m.maxhp {
+                    self.heal(cx, p, (maxhp / 16).max(1));
+                }
+            }
+            (5, 3) => {
+                let ab = self.ability(p);
+                if ab == k.a_shedskin && m.status != Status::None && cx.chance(1, 3) {
+                    self.cure_status(cx, p);
+                } else if ab == k.a_hydration && m.status != Status::None && self.weather_for(p) == Weather::Rain {
+                    self.cure_status(cx, p);
+                } else if ab == k.a_healer {
+                    if let Some(a) = self.ally_alive(p) {
+                        if self.m(a).status != Status::None && cx.chance(1, 2) {
+                            self.cure_status(cx, a);
+                        }
+                    }
+                }
+            }
+            (5, 4) => {
+                let it = self.item(p);
+                if it == k.i_leftovers && m.hp < m.maxhp {
+                    self.heal(cx, p, (maxhp / 16).max(1));
+                } else if it == k.i_blacksludge {
+                    if m.has_type(Type::Poison) {
+                        if m.hp < m.maxhp {
+                            self.heal(cx, p, (maxhp / 16).max(1));
+                        }
+                    } else {
+                        self.damage(cx, p, (maxhp / 8).max(1), Cause::Item);
+                    }
+                }
+            }
+            (6, _) => {
+                if m.vol.aqua_ring {
+                    self.heal(cx, p, (maxhp / 16).max(1));
+                }
+            }
+            (7, _) => {
+                if m.vol.ingrain {
+                    self.heal(cx, p, (maxhp / 16).max(1));
+                }
+            }
+            (8, _) => {
+                if let Some((ss, sslot)) = m.vol.leech_seed {
+                    let src = Pos { side: ss, slot: sslot };
+                    let d = self.damage(cx, p, (maxhp / 8).max(1), Cause::Other);
+                    if self.is_active_alive(src) && d > 0 {
+                        self.heal(cx, src, d);
+                    }
+                }
+            }
+            (9, _) => {
+                if matches!(m.status, Status::Psn | Status::Tox) && self.ability(p) != k.a_magicguard {
+                    if self.ability(p) == k.a_poisonheal_or_none() {
+                        self.heal(cx, p, maxhp / 8);
+                    } else if m.status == Status::Psn {
+                        self.damage(cx, p, (maxhp / 8).max(1), Cause::Status);
+                    } else {
+                        let stage = (m.status_turns + 1).min(15);
+                        self.mm(p).status_turns = stage;
+                        self.damage(cx, p, (maxhp * stage as u32 / 16).max(1), Cause::Status);
+                    }
+                }
+            }
+            (10, _) => {
+                if m.status == Status::Brn {
+                    let div = if self.ability(p) == k.a_heatproof { 32 } else { 16 };
+                    self.damage(cx, p, (maxhp / div).max(1), Cause::Status);
+                }
+            }
+            (13, 0) => {
+                if m.vol.partial_trap > 0 {
+                    let left = m.vol.partial_trap - 1;
+                    self.mm(p).vol.partial_trap = left;
+                    if left == 0 {
+                        self.mm(p).vol.trap_source = None;
+                    } else {
+                        let big = m.vol.trap_source.map_or(false, |(s, i)| {
+                            let sm = &self.sides[s as usize].mons[i as usize];
+                            sm.item == k.i_bindingband
+                        });
+                        self.damage(cx, p, (maxhp / if big { 6 } else { 8 }).max(1), Cause::Other);
+                    }
+                }
+            }
+            (13, 1) => {
+                if m.vol.salt_cure {
+                    let div = if m.has_type(Type::Water) || m.has_type(Type::Steel) { 8 } else { 16 };
+                    self.damage(cx, p, (maxhp / div).max(1), Cause::Other);
+                }
+            }
+            (14, _) => {
+                if m.vol.syrup_bomb > 0 {
+                    self.mm(p).vol.syrup_bomb -= 1;
+                    self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], None, None, true);
+                }
+            }
+            (15, _) => {
+                if m.vol.taunt_turns > 0 {
+                    self.mm(p).vol.taunt_turns -= 1;
+                }
+            }
+            (16, _) => {
+                if m.vol.encore_turns > 0 {
+                    let mm = self.mm(p);
+                    mm.vol.encore_turns -= 1;
+                    // encore ends early if the move runs out of PP
+                    if mm.pp[mm.vol.encore_move as usize] == 0 {
+                        mm.vol.encore_turns = 0;
+                    }
+                }
+            }
+            (17, _) => {
+                if m.vol.disable_turns > 0 {
+                    self.mm(p).vol.disable_turns -= 1;
+                }
+            }
+            (20, _) => {
+                if m.vol.heal_block > 0 {
+                    self.mm(p).vol.heal_block -= 1;
+                }
+            }
+            (22, _) => {
+                if m.vol.throat_chop > 0 {
+                    self.mm(p).vol.throat_chop -= 1;
+                }
+            }
+            (23, _) => {
+                if m.vol.yawn > 0 {
+                    self.mm(p).vol.yawn -= 1;
+                    if m.vol.yawn == 1 {
+                        self.try_set_status(cx, p, Status::Slp, None, None);
+                    }
+                }
+            }
+            (24, _) => {
+                if m.vol.perish > 0 {
+                    let left = m.vol.perish - 1;
+                    self.mm(p).vol.perish = left;
+                    cx.add(|| format!("|-start|{}|perish{}", self.ident(p), left));
+                    if left == 0 {
+                        self.faint_queue_push(p);
+                    }
+                }
+            }
+            (28, 2) => {
+                if self.ability(p) == k.a_speedboost && m.active_turns > 0 {
+                    self.boost(cx, p, &[0, 0, 0, 0, 1, 0, 0], Some(p), None, false);
+                }
+            }
+            (28, 3) => {
+                let it = self.item(p);
+                if it == k.i_flameorb {
+                    self.try_set_status(cx, p, Status::Brn, None, None);
+                } else if it == k.i_toxicorb {
+                    self.try_set_status(cx, p, Status::Tox, None, None);
+                }
+            }
+            (29, _) => {
+                // White Herb / Mirror Herb / Eject Pack checks are done on update
+            }
+            _ => {}
+        }
+    }
+
+    fn residual_side_field(&mut self, cx: &mut Ctx) {
+        for s in 0..2 {
+            let c = &mut self.sides[s].cond;
+            for t in [&mut c.reflect, &mut c.light_screen, &mut c.safeguard, &mut c.mist, &mut c.tailwind, &mut c.lucky_chant, &mut c.aurora_veil] {
+                if *t > 0 {
+                    *t -= 1;
+                }
+            }
+        }
+        let f = &mut self.field;
+        if f.trick_room > 0 {
+            f.trick_room -= 1;
+        }
+        if f.gravity > 0 {
+            f.gravity -= 1;
+        }
+        if f.wonder_room > 0 {
+            f.wonder_room -= 1;
+        }
+        if f.magic_room > 0 {
+            f.magic_room -= 1;
+        }
+        if f.terrain != Terrain::None {
+            f.terrain_turns = f.terrain_turns.saturating_sub(1);
+            if f.terrain_turns == 0 {
+                f.terrain = Terrain::None;
+                cx.add(|| "|-fieldend|terrain".to_string());
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ end of turn
+
+    fn end_turn(&mut self, cx: &mut Ctx) {
+        self.turn += 1;
+        self.mid_turn = false;
+        for s in 0..2 {
+            self.sides[s].fainted_last_turn = self.sides[s].fainted_this_turn;
+            self.sides[s].fainted_this_turn = false;
+            for slot in 0..2 {
+                let i = self.sides[s].active[slot];
+                if i == NONE {
+                    continue;
+                }
+                let m = &mut self.sides[s].mons[i as usize];
+                m.move_this_turn = None;
+                m.newly_switched = false;
+                m.move_last_turn_failed = m.move_this_turn_failed;
+                m.move_this_turn_failed = false;
+                m.used_item_this_turn = false;
+                m.stats_raised_this_turn = false;
+                m.stats_lowered_this_turn = false;
+                m.hurt_this_turn = false;
+                m.last_damage_taken = 0;
+                if m.alive() {
+                    m.active_turns = m.active_turns.saturating_add(1);
+                }
+            }
+        }
+        self.end_turn_disable_checks();
+        self.request = RequestKind::Move;
+        let t = self.turn;
+        cx.add(|| format!("|turn|{}", t));
+    }
+
+    fn end_turn_disable_checks(&mut self) {
+        // nothing stored: usable_moves() derives disabled moves on demand
+    }
+}
+
+trait MaybeAbility {
+    fn a_guarddog_or_none(&self) -> AbilityId;
+    fn a_poisonheal_or_none(&self) -> AbilityId;
+    fn a_mycelium_or_myceliummight(&self) -> AbilityId;
+}
+impl MaybeAbility for crate::ids::Ids {
+    fn a_guarddog_or_none(&self) -> AbilityId {
+        static X: std::sync::OnceLock<AbilityId> = std::sync::OnceLock::new();
+        *X.get_or_init(|| dex().ability_id("guarddog").filter(|&x| x != 0).unwrap_or(u16::MAX))
+    }
+    fn a_poisonheal_or_none(&self) -> AbilityId {
+        static X: std::sync::OnceLock<AbilityId> = std::sync::OnceLock::new();
+        *X.get_or_init(|| dex().ability_id("poisonheal").filter(|&x| x != 0).unwrap_or(u16::MAX))
+    }
+    fn a_mycelium_or_myceliummight(&self) -> AbilityId {
+        self.a_myceliummight
+    }
+}

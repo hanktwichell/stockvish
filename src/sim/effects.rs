@@ -1,0 +1,712 @@
+//! Abilities, items, statuses, boosts, HP changes: Showdown's event handlers written out.
+
+use super::{apply_mod, chain, modv, Ctx, M1};
+use crate::dex::*;
+use crate::ids::ids;
+use crate::state::*;
+
+/// Who caused an HP change or boost, for the handlers that care.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum Cause {
+    Move(Pos, MoveId),
+    Ability(Pos),
+    Item,
+    Status,
+    Weather,
+    Other,
+}
+
+impl Battle {
+    // ------------------------------------------------------------------ queries
+
+    /// The ability that is in effect (Gastro Acid suppresses; Neutralizing Gas is unobtainable here).
+    #[inline]
+    pub fn ability(&self, p: Pos) -> AbilityId {
+        let m = self.m(p);
+        if m.vol.ability_suppressed {
+            NO_ABILITY
+        } else {
+            m.ability
+        }
+    }
+    #[inline]
+    pub fn has_ability(&self, p: Pos, a: AbilityId) -> bool {
+        self.mon(p).map_or(false, |m| !m.vol.ability_suppressed && m.ability == a)
+    }
+    /// The held item that is in effect (Magic Room, Klutz).
+    #[inline]
+    pub fn item(&self, p: Pos) -> ItemId {
+        let m = self.m(p);
+        if self.field.magic_room > 0 || (m.ability == ids().a_klutz && !m.vol.ability_suppressed) {
+            NO_ITEM
+        } else {
+            m.item
+        }
+    }
+    #[inline]
+    pub fn has_item(&self, p: Pos, i: ItemId) -> bool {
+        self.mon(p).is_some() && self.item(p) == i
+    }
+
+    /// Whether the active move ignores the target's ability (Mold Breaker and co. against breakable abilities).
+    pub fn ability_ignored(&self, target: Pos, by: Option<Pos>, mv: Option<MoveId>) -> bool {
+        let Some(src) = by else { return false };
+        if src == target {
+            return false;
+        }
+        let k = ids();
+        let a = self.ability(target);
+        if a == NO_ABILITY || !dex().ability(a).breakable {
+            return false;
+        }
+        let sa = self.ability(src);
+        if sa == k.a_moldbreaker || sa == k.a_teravolt || sa == k.a_turboblaze {
+            return true;
+        }
+        if let Some(m) = mv {
+            if dex().mv(m).ignore_ability {
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Effective ability of `target` when hit by a move from `src` (NO_ABILITY if ignored).
+    pub fn target_ability(&self, target: Pos, src: Pos, mv: MoveId) -> AbilityId {
+        if self.ability_ignored(target, Some(src), Some(mv)) {
+            NO_ABILITY
+        } else {
+            self.ability(target)
+        }
+    }
+
+    pub fn is_grounded(&self, p: Pos) -> bool {
+        let m = self.m(p);
+        let k = ids();
+        if self.field.gravity > 0 || m.vol.smack_down || m.vol.ingrain {
+            return true;
+        }
+        if self.item(p) == k.i_ironball {
+            return true;
+        }
+        if m.has_type(Type::Flying) {
+            return false;
+        }
+        if self.ability(p) == k.a_levitate {
+            return false;
+        }
+        if self.item(p) == k.i_airballoon {
+            return false;
+        }
+        if m.vol.charging.map_or(false, |(mv, _)| mv == k.m_fly || mv == k.m_bounce) {
+            return false;
+        }
+        true
+    }
+
+    /// Grounded for a move that might ignore Levitate (Mold Breaker attacker).
+    pub fn is_grounded_vs(&self, p: Pos, src: Pos, mv: MoveId) -> bool {
+        if self.is_grounded(p) {
+            return true;
+        }
+        let m = self.m(p);
+        let k = ids();
+        // Levitate (breakable) is ignored by Mold Breaker; Flying type, Air Balloon are not.
+        if self.ability(p) == k.a_levitate && self.ability_ignored(p, Some(src), Some(mv)) {
+            return !m.has_type(Type::Flying) && self.item(p) != k.i_airballoon;
+        }
+        false
+    }
+
+    pub fn weather(&self) -> Weather {
+        // Cloud Nine / Air Lock suppress weather effects while active.
+        let k = ids();
+        for p in Battle::all_positions() {
+            if let Some(m) = self.mon(p) {
+                if m.alive() && !m.vol.ability_suppressed && (m.ability == k.a_cloudnine || m.ability == k.a_airlock) {
+                    return Weather::None;
+                }
+            }
+        }
+        self.field.weather
+    }
+
+    /// Weather as it affects this Pokémon (Utility Umbrella ignores sun and rain).
+    pub fn weather_for(&self, p: Pos) -> Weather {
+        let w = self.weather();
+        if matches!(w, Weather::Sun | Weather::Rain) && self.has_item(p, ids().i_utilityumbrella) {
+            return Weather::None;
+        }
+        w
+    }
+
+    /// Type effectiveness exponent (Showdown's typeMod) of a move type against the target, or None if immune
+    /// by type chart. Does not include abilities (Levitate and co. are checked separately).
+    pub fn type_mod(&self, mtype: Type, target: Pos) -> Option<i8> {
+        let d = dex();
+        let m = self.m(target);
+        let mut total = 0i8;
+        for t in m.cur_types() {
+            if t == Type::Typeless {
+                continue;
+            }
+            total += d.type_mod(mtype, t)?;
+        }
+        Some(total)
+    }
+
+    pub fn boost_mult(stat: u32, boost: i8) -> u32 {
+        let b = boost.clamp(-6, 6);
+        if b >= 0 {
+            stat * (2 + b as u32) / 2
+        } else {
+            stat * 2 / (2 + (-b) as u32)
+        }
+    }
+
+    /// Speed as Showdown's getStat('spe') computes it (boosts, then modifiers).
+    pub fn speed(&self, p: Pos) -> u32 {
+        let m = self.m(p);
+        let k = ids();
+        let mut s = Battle::boost_mult(m.stats[SPE] as u32, m.boosts[B_SPE]);
+        let mut md = M1;
+        let ab = self.ability(p);
+        let w = self.weather();
+        if self.sides[p.side as usize].cond.tailwind > 0 {
+            md = chain(md, 2 * M1);
+        }
+        if ab == k.a_swiftswim && w == Weather::Rain && !self.has_item(p, k.i_utilityumbrella) {
+            md = chain(md, 2 * M1);
+        }
+        if ab == k.a_chlorophyll && w == Weather::Sun && !self.has_item(p, k.i_utilityumbrella) {
+            md = chain(md, 2 * M1);
+        }
+        if ab == k.a_sandrush && w == Weather::Sand {
+            md = chain(md, 2 * M1);
+        }
+        if ab == k.a_slushrush && w == Weather::Snow {
+            md = chain(md, 2 * M1);
+        }
+        if ab == k.a_unburden && m.item_lost && m.item == NO_ITEM {
+            md = chain(md, 2 * M1);
+        }
+        if ab == k.a_quickfeet && m.status != Status::None {
+            md = chain(md, modv(1.5));
+        }
+        let it = self.item(p);
+        if it == k.i_choicescarf {
+            md = chain(md, modv(1.5));
+        }
+        if it == k.i_ironball {
+            md = chain(md, modv(0.5));
+        }
+        if m.status == Status::Par && ab != k.a_quickfeet {
+            md = chain(md, modv(0.5));
+        }
+        s = apply_mod(s, md);
+        s.min(10000)
+    }
+
+    /// Speed used to order actions: negated under Trick Room.
+    pub fn action_speed(&self, p: Pos) -> i32 {
+        let s = self.speed(p) as i32;
+        if self.field.trick_room > 0 {
+            -s
+        } else {
+            s
+        }
+    }
+
+    // ------------------------------------------------------------------ HP
+
+    /// Direct HP loss (Showdown's spreadDamage for one target, with its Damage event handlers).
+    /// Returns the HP actually lost.
+    pub fn damage(&mut self, cx: &mut Ctx, p: Pos, amount: u32, cause: Cause) -> u32 {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return 0;
+        }
+        let mut dmg = amount.max(1);
+        let is_move = matches!(cause, Cause::Move(..));
+        let ab = self.ability(p);
+        // Magic Guard: only move damage.
+        if !is_move && ab == k.a_magicguard {
+            return 0;
+        }
+        if is_move {
+            let m = self.m(p);
+            let full = m.hp == m.maxhp;
+            let hp = m.hp as u32;
+            if dmg >= hp {
+                if m.vol.endure {
+                    dmg = hp - 1;
+                    cx.add(|| format!("|-activate|{}|move: Endure", self.ident(p)));
+                } else if full && hp > 1 {
+                    let src_mb = if let Cause::Move(s, mv) = cause { self.ability_ignored(p, Some(s), Some(mv)) } else { false };
+                    if ab == k.a_sturdy && !src_mb {
+                        dmg = hp - 1;
+                        cx.add(|| format!("|-activate|{}|ability: Sturdy", self.ident(p)));
+                    } else if self.item(p) == k.i_focussash {
+                        dmg = hp - 1;
+                        cx.add(|| format!("|-enditem|{}|Focus Sash", self.ident(p)));
+                        self.consume_item(cx, p);
+                    }
+                }
+                if dmg >= hp && self.item(p) == k.i_focusband && cx.chance(1, 10) {
+                    dmg = hp - 1;
+                }
+            }
+        }
+        let m = self.mm(p);
+        let lost = dmg.min(m.hp as u32);
+        m.hp -= lost as u16;
+        if lost > 0 {
+            m.hurt_this_turn = true;
+        }
+        if is_move {
+            m.last_damage_taken = lost as u16;
+        }
+        if cx.logging() {
+            let hp = self.hp_str(p);
+            let id = self.ident(p);
+            let from = match cause {
+                Cause::Move(..) => String::new(),
+                Cause::Status => format!("|[from] {}", self.m(p).status.id()),
+                Cause::Weather => format!("|[from] {}", self.field.weather.id()),
+                Cause::Item => "|[from] item".to_string(),
+                Cause::Ability(_) => "|[from] ability".to_string(),
+                Cause::Other => String::new(),
+            };
+            cx.add(|| format!("|-damage|{}|{}{}", id, hp, from));
+        }
+        if self.m(p).hp == 0 {
+            self.faint_queue_push(p);
+        }
+        lost
+    }
+
+    pub fn heal(&mut self, cx: &mut Ctx, p: Pos, amount: u32) -> u32 {
+        if !self.is_active_alive(p) {
+            return 0;
+        }
+        let m = self.mm(p);
+        if m.vol.heal_block > 0 {
+            return 0;
+        }
+        let room = (m.maxhp - m.hp) as u32;
+        let h = amount.max(1).min(room);
+        m.hp += h as u16;
+        if h > 0 && cx.logging() {
+            let s = format!("|-heal|{}|{}", self.ident(p), self.hp_str(p));
+            cx.add(|| s);
+        }
+        h
+    }
+
+    /// Showdown's pokemon.faint: HP to 0 and a place in the faint queue (resolved after the action).
+    pub fn faint_queue_push(&mut self, p: Pos) {
+        self.faint_counter += 1;
+        let c = self.faint_counter;
+        if let Some(m) = self.mon_mut(p) {
+            m.hp = 0;
+            m.switch_flag = false;
+            if m.faint_seq == 0 {
+                m.faint_seq = c;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ items
+
+    /// Uses up the held item (berries, sashes, gems, herbs, balloons...).
+    pub fn consume_item(&mut self, _cx: &mut Ctx, p: Pos) {
+        let m = self.mm(p);
+        m.last_item = m.item;
+        if dex().item(m.item).is_berry {
+            m.ate_berry = true;
+        }
+        m.item = NO_ITEM;
+        m.item_lost = true;
+        m.used_item_this_turn = true;
+    }
+
+    /// Removes the item without "using" it (Knock Off, Trick).
+    pub fn take_item(&mut self, p: Pos) -> ItemId {
+        let m = self.mm(p);
+        let it = m.item;
+        m.item = NO_ITEM;
+        if it != NO_ITEM {
+            m.item_lost = true;
+        }
+        it
+    }
+
+    /// Whether the item can be removed (Mega Stones of their holder can't).
+    pub fn item_removable(&self, p: Pos) -> bool {
+        let m = self.m(p);
+        if m.item == NO_ITEM {
+            return false;
+        }
+        let it = dex().item(m.item);
+        if !it.mega_stone.is_empty() {
+            let base = &dex().sp(m.base_species).id;
+            let cur = &dex().sp(m.species).base_species;
+            if it.mega_stone.iter().any(|(b, _)| b == base || b == cur) {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// Berry and herb checks after anything changes (Showdown's Update event): Sitrus at half HP, pinch berries,
+    /// Lum and status berries, White Herb, Mental Herb.
+    pub fn update_items(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return;
+        }
+        let it = self.item(p);
+        if it == NO_ITEM {
+            return;
+        }
+        // Unnerve on the other side stops berries.
+        let unnerved = self.foes_alive(p).any(|q| self.ability(q) == k.a_unnerve);
+        let m = *self.m(p);
+        let gluttony = self.ability(p) == k.a_gluttony;
+        let ripen = self.ability(p) == k.a_ripen;
+        let mult = if ripen { 2 } else { 1 };
+        if dex().item(it).is_berry && unnerved {
+            return;
+        }
+        if it == k.i_sitrusberry && m.hp as u32 * 2 <= m.maxhp as u32 && m.vol.heal_block == 0 {
+            cx.add(|| format!("|-enditem|{}|Sitrus Berry|[eat]", self.ident(p)));
+            self.consume_item(cx, p);
+            self.heal(cx, p, (m.maxhp as u32 / 4) * mult);
+        } else if it == k.i_oranberry && m.hp as u32 * 2 <= m.maxhp as u32 {
+            self.consume_item(cx, p);
+            self.heal(cx, p, 10 * mult);
+        } else if [k.i_figyberry, k.i_aguavberry, k.i_iapapaberry, k.i_magoberry, k.i_wikiberry].contains(&it)
+            && (m.hp as u32 * 4 <= m.maxhp as u32 || (gluttony && m.hp as u32 * 2 <= m.maxhp as u32))
+        {
+            self.consume_item(cx, p);
+            self.heal(cx, p, (m.maxhp as u32 / 3) * mult);
+            // confusion from the disliked flavor is not modelled (natures are mostly neutral to these)
+        } else if it == k.i_lumberry && (m.status != Status::None || m.vol.confusion > 0) {
+            self.consume_item(cx, p);
+            let mm = self.mm(p);
+            mm.status = Status::None;
+            mm.status_turns = 0;
+            mm.vol.confusion = 0;
+            cx.add(|| format!("|-curestatus|{}|[from] item: Lum Berry", self.ident(p)));
+        } else if (it == k.i_cheriberry && m.status == Status::Par)
+            || (it == k.i_chestoberry && m.status == Status::Slp)
+            || (it == k.i_pechaberry && matches!(m.status, Status::Psn | Status::Tox))
+            || (it == k.i_rawstberry && m.status == Status::Brn)
+            || (it == k.i_aspearberry && m.status == Status::Frz)
+        {
+            self.consume_item(cx, p);
+            let mm = self.mm(p);
+            mm.status = Status::None;
+            mm.status_turns = 0;
+        } else if it == k.i_persimberry && m.vol.confusion > 0 {
+            self.consume_item(cx, p);
+            self.mm(p).vol.confusion = 0;
+        } else if it == k.i_whiteherb && m.boosts.iter().any(|&b| b < 0) {
+            self.consume_item(cx, p);
+            let mm = self.mm(p);
+            for b in mm.boosts.iter_mut() {
+                if *b < 0 {
+                    *b = 0;
+                }
+            }
+            cx.add(|| format!("|-enditem|{}|White Herb", self.ident(p)));
+        } else if it == k.i_mentalherb && (m.vol.taunt_turns > 0 || m.vol.encore_turns > 0 || m.vol.disable_turns > 0 || m.vol.torment || m.vol.heal_block > 0) {
+            self.consume_item(cx, p);
+            let mm = self.mm(p);
+            mm.vol.taunt_turns = 0;
+            mm.vol.encore_turns = 0;
+            mm.vol.disable_turns = 0;
+            mm.vol.torment = false;
+            mm.vol.heal_block = 0;
+        }
+    }
+
+    pub fn update_all(&mut self, cx: &mut Ctx) {
+        for p in Battle::all_positions() {
+            self.update_items(cx, p);
+        }
+    }
+
+    // ------------------------------------------------------------------ boosts
+
+    /// Applies stat changes to `p`. `src` = who caused it (for Mirror Armor, Defiant, Competitive, Clear Body).
+    /// Returns whether any stat changed.
+    pub fn boost(&mut self, cx: &mut Ctx, p: Pos, boosts: &Boosts, src: Option<Pos>, from_move: Option<MoveId>, secondary: bool) -> bool {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return false;
+        }
+        let mut b = *boosts;
+        let own = src.map_or(true, |s| s == p);
+        let ab = if let (Some(s), Some(mv)) = (src, from_move) { self.target_ability(p, s, mv) } else { self.ability(p) };
+        // Contrary / Simple
+        if ab == k.a_contrary {
+            for x in b.iter_mut() {
+                *x = -*x;
+            }
+        } else if ab == k.a_simple {
+            for x in b.iter_mut() {
+                *x *= 2;
+            }
+        }
+        // drops from others: Clear Body and friends, Mist, Mirror Armor, Clear Amulet
+        if !own && b.iter().any(|&x| x < 0) {
+            let blocked_all = ab == k.a_clearbody || ab == k.a_whitesmoke || ab == k.a_fullmetalbody
+                || self.item(p) == k.i_clearamulet
+                || (self.sides[p.side as usize].cond.mist > 0 && !src.map_or(false, |s| self.ability(s) == k.a_infiltrator));
+            if ab == k.a_mirrorarmor {
+                // bounce the drops back
+                let mut back = [0i8; 7];
+                for i in 0..7 {
+                    if b[i] < 0 {
+                        back[i] = b[i];
+                        b[i] = 0;
+                    }
+                }
+                if let Some(s) = src {
+                    if s.side != p.side && self.is_active_alive(s) {
+                        cx.add(|| format!("|-ability|{}|Mirror Armor", self.ident(p)));
+                        self.boost(cx, s, &back, Some(p), None, secondary);
+                    }
+                }
+            } else if blocked_all {
+                for x in b.iter_mut() {
+                    if *x < 0 {
+                        *x = 0;
+                    }
+                }
+                if !secondary {
+                    cx.add(|| format!("|-fail|{}|unboost", self.ident(p)));
+                }
+            } else {
+                if (ab == k.a_hypercutter && b[B_ATK] < 0) || (ab == k.a_keeneye && b[B_ACC] < 0) || (ab == k.a_bigpecks && b[B_DEF] < 0) {
+                    // single-stat guards
+                    if ab == k.a_keeneye {
+                        b[B_ACC] = 0;
+                    } else if ab == k.a_hypercutter {
+                        b[B_ATK] = 0;
+                    } else {
+                        b[B_DEF] = 0;
+                    }
+                }
+                if ab == k.a_mindseye && b[B_ACC] < 0 {
+                    b[B_ACC] = 0;
+                }
+            }
+        }
+        let mut changed = false;
+        let mut lowered_by_foe = false;
+        let mut raised = false;
+        let mut lowered = false;
+        {
+            let m = self.mm(p);
+            for i in 0..7 {
+                if b[i] == 0 {
+                    continue;
+                }
+                let old = m.boosts[i];
+                let new = (old as i32 + b[i] as i32).clamp(-6, 6) as i8;
+                let delta = new - old;
+                m.boosts[i] = new;
+                if delta != 0 {
+                    changed = true;
+                    if delta > 0 {
+                        raised = true;
+                    } else {
+                        lowered = true;
+                        if !own {
+                            lowered_by_foe = true;
+                        }
+                    }
+                }
+                if cx.logging() {
+                    let name = BOOST_NAMES[i];
+                    let line = if b[i] > 0 { format!("|-boost|{}|{}|{}", "?", name, delta) } else { format!("|-unboost|{}|{}|{}", "?", name, -delta) };
+                    let id = format!("p{}{}", p.side + 1, if p.slot == 0 { 'a' } else { 'b' });
+                    cx.add(|| line.replacen('?', &id, 1));
+                }
+            }
+            if raised {
+                m.stats_raised_this_turn = true;
+            }
+            if lowered {
+                m.stats_lowered_this_turn = true;
+            }
+        }
+        // Defiant / Competitive: a drop from a foe (not an ally, not self)
+        if lowered_by_foe && src.map_or(false, |s| s.side != p.side) {
+            let ab_now = self.ability(p);
+            if ab_now == k.a_defiant {
+                self.boost(cx, p, &[2, 0, 0, 0, 0, 0, 0], Some(p), None, false);
+            } else if ab_now == k.a_competitive {
+                self.boost(cx, p, &[0, 0, 2, 0, 0, 0, 0], Some(p), None, false);
+            }
+        }
+        if lowered {
+            self.update_items(cx, p);
+        }
+        changed
+    }
+
+    // ------------------------------------------------------------------ status
+
+    /// trySetStatus. `src` is the Pokémon applying it (None for Toxic Orb / Flame Orb / terrain etc.).
+    pub fn try_set_status(&mut self, cx: &mut Ctx, p: Pos, st: Status, src: Option<Pos>, mv: Option<MoveId>) -> bool {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return false;
+        }
+        let m = *self.m(p);
+        if m.status != Status::None {
+            return false;
+        }
+        // type immunities
+        match st {
+            Status::Brn if m.has_type(Type::Fire) => return false,
+            Status::Par if m.has_type(Type::Electric) => return false,
+            Status::Frz if m.has_type(Type::Ice) => return false,
+            Status::Psn | Status::Tox => {
+                let corrosion = src.map_or(false, |s| self.ability(s) == k.a_corrosion);
+                if (m.has_type(Type::Poison) || m.has_type(Type::Steel)) && !corrosion {
+                    return false;
+                }
+            }
+            _ => {}
+        }
+        if st == Status::Frz && self.weather_for(p) == Weather::Sun {
+            return false;
+        }
+        let ab = match (src, mv) {
+            (Some(s), Some(mvid)) => self.target_ability(p, s, mvid),
+            _ => self.ability(p),
+        };
+        let blocked = match st {
+            Status::Slp => ab == k.a_insomnia || ab == k.a_vitalspirit || ab == k.a_sweetveil || self.ally_has(p, k.a_sweetveil),
+            Status::Par => ab == k.a_limber,
+            Status::Brn => ab == k.a_waterveil || ab == k.a_waterbubble || ab == k.a_thermalexchange,
+            Status::Psn | Status::Tox => ab == k.a_immunity || ab == k.a_pastelveil || self.ally_has(p, k.a_pastelveil),
+            Status::Frz => ab == k.a_magmaarmor,
+            Status::None => false,
+        } || ab == k.a_purifyingsalt
+            || (ab == k.a_leafguard && self.weather_for(p) == Weather::Sun)
+            || (ab == k.a_flowerveil && (m.has_type(Type::Grass)))
+            || (self.ally_has(p, k.a_flowerveil) && m.has_type(Type::Grass));
+        if blocked {
+            return false;
+        }
+        // terrains (grounded targets)
+        if self.is_grounded(p) {
+            if self.field.terrain == Terrain::Misty {
+                return false;
+            }
+            if self.field.terrain == Terrain::Electric && st == Status::Slp {
+                return false;
+            }
+        }
+        // Safeguard against foes' moves
+        if let Some(s) = src {
+            if s.side != p.side && self.sides[p.side as usize].cond.safeguard > 0 && self.ability(s) != k.a_infiltrator {
+                return false;
+            }
+        }
+        if st == Status::Slp && m.vol.substitute > 0 && src.map_or(false, |s| s != p) {
+            // handled by the substitute check in move execution
+        }
+        self.set_status(cx, p, st, src);
+        true
+    }
+
+    fn ally_has(&self, p: Pos, a: AbilityId) -> bool {
+        self.ally_alive(p).map_or(false, |q| self.ability(q) == a)
+    }
+
+    /// Sets the status unconditionally (Champions durations), then the reactions to it.
+    pub fn set_status(&mut self, cx: &mut Ctx, p: Pos, st: Status, src: Option<Pos>) {
+        let k = ids();
+        let turns = match st {
+            // Champions: sleep lasts 2-3 turns: sample([2, 3, 3])
+            Status::Slp => [2u8, 3, 3][cx.random(3) as usize],
+            Status::Frz => 3,
+            _ => 0,
+        };
+        {
+            let m = self.mm(p);
+            m.status = st;
+            m.status_turns = turns;
+        }
+        cx.add(|| format!("|-status|{}|{}", self.ident(p), st.id()));
+        // Synchronize
+        if let Some(s) = src {
+            if s.side != p.side && self.ability(p) == k.a_synchronize && matches!(st, Status::Brn | Status::Par | Status::Psn | Status::Tox) {
+                let back = if st == Status::Tox { Status::Psn } else { st };
+                self.try_set_status(cx, s, back, Some(p), None);
+            }
+        }
+        self.update_items(cx, p);
+    }
+
+    pub fn cure_status(&mut self, cx: &mut Ctx, p: Pos) {
+        let m = self.mm(p);
+        m.status = Status::None;
+        m.status_turns = 0;
+        cx.add(|| format!("|-curestatus|{}", self.ident(p)));
+    }
+
+    /// Confusion as a volatile (2-5 turns in Gen 9 Showdown: random(2, 6)).
+    pub fn try_confuse(&mut self, cx: &mut Ctx, p: Pos, src: Option<Pos>, mv: Option<MoveId>) -> bool {
+        let k = ids();
+        if !self.is_active_alive(p) || self.m(p).vol.confusion > 0 {
+            return false;
+        }
+        let ab = match (src, mv) {
+            (Some(s), Some(mvid)) => self.target_ability(p, s, mvid),
+            _ => self.ability(p),
+        };
+        if ab == k.a_owntempo {
+            return false;
+        }
+        if self.is_grounded(p) && self.field.terrain == Terrain::Misty {
+            return false;
+        }
+        if let Some(s) = src {
+            if s.side != p.side && self.sides[p.side as usize].cond.safeguard > 0 {
+                return false;
+            }
+        }
+        let t = cx.rng.range(2, 6) as u8;
+        self.mm(p).vol.confusion = t;
+        cx.add(|| format!("|-start|{}|confusion", self.ident(p)));
+        if self.item(p) == k.i_persimberry || self.item(p) == k.i_lumberry {
+            self.update_items(cx, p);
+        }
+        true
+    }
+
+    // ------------------------------------------------------------------ logging helpers
+
+    pub fn ident(&self, p: Pos) -> String {
+        let name = self.mon(p).map(|m| m.name()).unwrap_or("?");
+        format!("p{}{}: {}", p.side + 1, if p.slot == 0 { 'a' } else { 'b' }, name)
+    }
+    pub fn hp_str(&self, p: Pos) -> String {
+        match self.mon(p) {
+            Some(m) if m.hp == 0 => "0 fnt".to_string(),
+            Some(m) => {
+                let st = if m.status != Status::None { format!(" {}", m.status.id()) } else { String::new() };
+                format!("{}/{}{}", m.hp, m.maxhp, st)
+            }
+            None => "?".into(),
+        }
+    }
+}
+
