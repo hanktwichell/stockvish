@@ -98,10 +98,9 @@ impl Battle {
         }
         self.run_switch_effects(cx, &ins);
         self.resolve_faints(cx);
-        self.turn = 1;
-        self.request = RequestKind::Move;
-        cx.add(|| "|turn|1".to_string());
-        self.end_turn_disable_checks();
+        // Showdown's nextTurn takes the battle from turn 0 to turn 1
+        self.turn = 0;
+        self.end_turn(cx);
     }
 
     // ------------------------------------------------------------------ choices
@@ -591,30 +590,66 @@ impl Battle {
         }
     }
 
-    /// Showdown's runSwitch for a batch of switch-ins: abilities and items that act on entry, fastest first.
+    /// Showdown's runSwitch for a batch of switch-ins: the SwitchIn field event. Every switcher's handlers (entry
+    /// hazards, its ability's onStart, its item's onStart) are sorted by priority, then by the Pokémon's place in a
+    /// speed order fixed beforehand (ties shuffled once), then hazards before abilities before items.
     pub fn run_switch_effects(&mut self, cx: &mut Ctx, ins: &[Pos]) {
         if ins.is_empty() {
             return;
         }
-        let mut order: Vec<(i32, u32, Pos)> = ins
-            .iter()
-            .filter(|&&p| self.is_active_alive(p))
-            .map(|&p| (self.speed(p) as i32, 0u32, p))
+        let k = ids();
+        // Showdown: speedSort(getAllActive()), Trick Room reversing it
+        let mut all: Vec<(i32, Pos)> = Battle::all_positions()
+            .into_iter()
+            .filter(|&p| self.is_active_alive(p))
+            .map(|p| (self.action_speed(p), p))
             .collect();
-        super::speed_sort(cx, &mut order, |a, b| b.0.cmp(&a.0));
-        // entry hazards first
-        for &(_, _, p) in &order {
-            self.entry_hazards(cx, p);
-        }
-        for &(_, _, p) in &order {
-            if self.is_active_alive(p) {
-                self.ability_on_start(cx, p);
+        super::speed_sort(cx, &mut all, |a, b| b.0.cmp(&a.0));
+        // (priority, speed rank, subOrder, pos)
+        let mut hs: Vec<(i8, usize, u8, Pos)> = vec![];
+        for &p in ins {
+            if !self.is_active_alive(p) {
+                continue;
             }
+            let rank = all.iter().position(|x| x.1 == p).unwrap_or(9);
+            hs.push((0, rank, 4, p));
+            let ab = self.ability(p);
+            let apri: i8 = if ab == k.a_unnerve || ab == k.a_klutz {
+                1
+            } else if ab == k.a_hospitality || ab == k.a_protosynthesis || ab == k.a_quarkdrive || ab == k.a_costar || ab == k.a_flowergift || ab == k.a_iceface || ab == k.a_forecast {
+                -2
+            } else if ab == k.a_mimicry || ab == k.a_schooling || ab == k.a_shieldsdown {
+                -1
+            } else {
+                0
+            };
+            hs.push((apri, rank, 7, p));
+            let it = self.item(p);
+            let ipri: i8 = if it == k.i_boosterenergy {
+                -2
+            } else if it == k.i_electricseed || it == k.i_grassyseed || it == k.i_mistyseed || it == k.i_psychicseed || it == k.i_roomservice {
+                -1
+            } else {
+                0
+            };
+            hs.push((ipri, rank, 8, p));
         }
-        for &(_, _, p) in &order {
-            if self.is_active_alive(p) {
-                self.item_on_start(cx, p);
-                self.mm(p).started = true;
+        hs.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+        for &(_, _, sub, p) in &hs {
+            if !self.is_active_alive(p) {
+                continue;
+            }
+            match sub {
+                4 => self.entry_hazards(cx, p),
+                7 => self.ability_on_start(cx, p),
+                _ => {
+                    self.item_on_start(cx, p);
+                    self.mm(p).started = true;
+                }
+            }
+            self.resolve_faints(cx);
+            if self.ended {
+                return;
             }
         }
         self.update_all(cx);
@@ -622,23 +657,37 @@ impl Battle {
 
     fn entry_hazards(&mut self, cx: &mut Ctx, p: Pos) {
         let k = ids();
-        if !self.is_active_alive(p) || self.item(p) == k.i_heavydutyboots {
+        if !self.is_active_alive(p) {
             return;
         }
+        let boots = self.item(p) == k.i_heavydutyboots;
         let c = self.sides[p.side as usize].cond;
-        if c.stealth_rock {
+        if c.stealth_rock && !boots {
             let e = self.type_mod(Type::Rock, p).unwrap_or(0);
             let maxhp = self.m(p).maxhp as u32;
             let dmg = (maxhp * (1u32 << (e + 3).max(0) as u32) / 64).max(1);
             self.damage(cx, p, dmg, Cause::Other);
         }
-        if c.spikes > 0 && self.is_grounded(p) {
+        if c.spikes > 0 && self.is_grounded(p) && !boots && self.is_active_alive(p) {
             let maxhp = self.m(p).maxhp as u32;
-            let div = [0, 8, 6, 4][c.spikes.min(3) as usize];
-            self.damage(cx, p, maxhp / div, Cause::Other);
+            let n = [0, 3, 4, 6][c.spikes.min(3) as usize];
+            self.damage(cx, p, n * maxhp / 24, Cause::Other);
         }
-        if c.sticky_web && self.is_grounded(p) {
-            self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], None, None, false);
+        if c.toxic_spikes > 0 && self.is_grounded(p) && self.is_active_alive(p) {
+            let m = self.m(p);
+            if m.has_type(Type::Poison) {
+                self.sides[p.side as usize].cond.toxic_spikes = 0;
+            } else if !m.has_type(Type::Steel) && !boots {
+                let st = if c.toxic_spikes >= 2 { Status::Tox } else { Status::Psn };
+                let q = Pos::new(p.foe_side(), 0);
+                let src = if self.mon(q).is_some() { Some(q) } else { None };
+                self.try_set_status(cx, p, st, src, None);
+            }
+        }
+        if c.sticky_web && self.is_grounded(p) && !boots && self.is_active_alive(p) {
+            let q = Pos::new(p.foe_side(), 0);
+            let src = if self.mon(q).is_some() { Some(q) } else { None };
+            self.boost_ex(cx, p, &[0, 0, 0, 0, -1, 0, 0], src, super::effects::BoostEffect::Other, false);
         }
     }
 
@@ -653,26 +702,14 @@ impl Battle {
             cx.add(|| format!("|-ability|{}|Intimidate|boost", self.ident(p)));
             let foes: Vec<Pos> = self.foes_alive(p).collect();
             for q in foes {
+                if !self.is_active_alive(q) {
+                    continue;
+                }
                 if self.m(q).vol.substitute > 0 {
+                    cx.add(|| format!("|-immune|{}", self.ident(q)));
                     continue;
                 }
-                let qa = self.ability(q);
-                if qa == k.a_innerfocus || qa == k.a_oblivious || qa == k.a_owntempo || qa == k.a_scrappy {
-                    cx.add(|| format!("|-fail|{}|unboost|[from] ability", self.ident(q)));
-                    continue;
-                }
-                if qa == k.a_guarddog_or_none() {
-                    self.boost(cx, q, &[1, 0, 0, 0, 0, 0, 0], Some(q), None, false);
-                    continue;
-                }
-                self.boost(cx, q, &[-1, 0, 0, 0, 0, 0, 0], Some(p), None, false);
-                if self.ability(q) == k.a_rattled {
-                    self.boost(cx, q, &[0, 0, 0, 0, 1, 0, 0], Some(q), None, false);
-                }
-                if self.item(q) == k.i_adrenalineorb {
-                    self.consume_item(cx, q);
-                    self.boost(cx, q, &[0, 0, 0, 0, 1, 0, 0], Some(q), None, false);
-                }
+                self.boost_ex(cx, q, &[-1, 0, 0, 0, 0, 0, 0], Some(p), super::effects::BoostEffect::Intimidate, true);
             }
         } else if ab == k.a_drought {
             self.set_weather(cx, Weather::Sun, Some(p));
@@ -1294,6 +1331,7 @@ impl Battle {
 
     fn end_turn(&mut self, cx: &mut Ctx) {
         self.turn += 1;
+        let t = self.turn;
         self.mid_turn = false;
         for s in 0..2 {
             self.sides[s].fainted_last_turn = self.sides[s].fainted_this_turn;
@@ -1308,19 +1346,20 @@ impl Battle {
                 m.newly_switched = false;
                 m.move_last_turn_failed = m.move_this_turn_failed;
                 m.move_this_turn_failed = false;
-                m.used_item_this_turn = false;
-                m.stats_raised_this_turn = false;
-                m.stats_lowered_this_turn = false;
-                m.hurt_this_turn = false;
+                if t != 1 {
+                    m.used_item_this_turn = false;
+                    m.stats_raised_this_turn = false;
+                    m.stats_lowered_this_turn = false;
+                    m.hurt_this_turn = false;
+                }
                 m.last_damage_taken = 0;
-                if m.alive() {
+                if !m.fainted {
                     m.active_turns = m.active_turns.saturating_add(1);
                 }
             }
         }
         self.end_turn_disable_checks();
         self.request = RequestKind::Move;
-        let t = self.turn;
         cx.add(|| format!("|turn|{}", t));
     }
 

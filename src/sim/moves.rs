@@ -271,16 +271,15 @@ impl Battle {
             _ => {
                 let mut t = target;
                 if !self.is_active_alive(t) && t.side != p.side {
-                    // chosen foe fainted: retarget at random (done by get_target); nothing alive
-                    return vec![];
+                    // a targeted foe fainted: retarget at random
+                    let foes: Vec<Pos> = self.foes_alive(p).collect();
+                    if foes.is_empty() {
+                        return vec![];
+                    }
+                    t = foes[0];
                 }
-                if !self.is_active_alive(t) {
-                    return vec![];
-                }
-                // redirection (Follow Me, Rage Powder, Lightning Rod, Storm Drain)
-                if am.target.needs_choice() && t.side != p.side {
-                    t = self.redirect(p, am, t);
-                }
+                // redirection (Follow Me, Rage Powder, Lightning Rod, Storm Drain); also for moves at an ally
+                t = self.redirect(p, am, t);
                 if am.id == k.m_dragondarts {
                     let other = t.ally();
                     if t.side != p.side && self.is_active_alive(other) && self.is_active_alive(t) {
@@ -289,61 +288,80 @@ impl Battle {
                         return out;
                     }
                 }
+                if !self.is_active_alive(t) {
+                    return vec![];
+                }
                 out.push(t);
             }
         }
         out
     }
 
+    /// Showdown's validTarget for a doubles battle: whether `src` could target `t` with a move of this target type.
+    fn valid_target(&self, src: Pos, t: Pos, target: Target) -> bool {
+        if t == src {
+            return false;
+        }
+        match target {
+            Target::Normal | Target::RandomNormal | Target::Scripted | Target::Any => true,
+            Target::AdjacentAlly | Target::AdjacentAllyOrSelf => t.side == src.side,
+            Target::AdjacentFoe => t.side != src.side,
+            _ => false,
+        }
+    }
+
+    /// The RedirectTarget event: Follow Me / Rage Powder on the user's foes (priority 1), then Lightning Rod /
+    /// Storm Drain on any other active Pokémon (the last handler's answer wins, as in Showdown's runEvent).
     fn redirect(&self, p: Pos, am: &ActiveMove, t: Pos) -> Pos {
         let k = ids();
         let sa = self.ability(p);
-        if sa == k.a_stalwart || sa == k.a_propellertail {
+        if sa == k.a_stalwart || sa == k.a_propellertail || !am.target.needs_choice() && am.target != Target::RandomNormal {
             return t;
         }
-        // center of attention on the target's side
+        let mut r = t;
+        let fs = p.foe_side();
         for slot in 0..2 {
-            let q = Pos::new(t.side as usize, slot);
+            let q = Pos::new(fs, slot);
             if !self.is_active_alive(q) {
                 continue;
             }
             let m = self.m(q);
-            if m.vol.follow_me {
-                return q;
+            if m.vol.follow_me && self.valid_target(p, q, am.target) {
+                r = q;
+                break;
             }
             if m.vol.rage_powder {
                 let att = self.m(p);
                 let powder_immune = att.has_type(Type::Grass) || sa == k.a_overcoat || self.item(p) == k.i_safetygoggles;
-                if !powder_immune {
-                    return q;
+                if !powder_immune && self.valid_target(p, q, am.target) {
+                    r = q;
+                    break;
                 }
             }
         }
-        // Lightning Rod / Storm Drain: any other active Pokémon draws the move
         let draw = match am.typ {
             Type::Electric => Some(k.a_lightningrod),
             Type::Water => Some(k.a_stormdrain),
             _ => None,
         };
         if let Some(a) = draw {
-            if self.ability(t) == a {
-                return t;
-            }
-            let mut best: Option<Pos> = None;
+            let tt = if matches!(am.target, Target::RandomNormal | Target::AdjacentFoe) { Target::Normal } else { am.target };
+            // the slowest holder's handler runs last and wins
+            let mut best: Option<(u32, Pos)> = None;
             for q in Battle::all_positions() {
-                if q == p || !self.is_active_alive(q) {
+                if q == p || !self.is_active_alive(q) || self.ability(q) != a || !self.valid_target(p, q, tt) {
                     continue;
                 }
-                if self.ability(q) == a {
-                    best = Some(q);
-                    break;
+                let sp = self.speed(q);
+                if best.map_or(true, |(bs, _)| sp <= bs) {
+                    best = Some((sp, q));
                 }
             }
-            if let Some(q) = best {
-                return q;
+            if let Some((_, q)) = best {
+                r = q;
             }
         }
-        t
+        r
     }
 
     // ------------------------------------------------------------------ useMove
@@ -402,6 +420,11 @@ impl Battle {
                 self.try_spread_move_hit(cx, p, &mut am, &mut targets)
             }
         };
+        if result && self.is_active_alive(p) {
+            if let Some(b) = mv.self_boost {
+                self.boost(cx, p, &b, Some(p), Some(mid), false);
+            }
+        }
         if (mid == k.m_memento || mid == k.m_healingwish || mid == k.m_lunardance) && self.mon(p).map_or(false, |m| m.hp > 0) {
             if result || mid != k.m_memento {
                 if mid != k.m_memento || result {
@@ -986,7 +1009,7 @@ impl Battle {
                 if am.has(flags::BULLET) && ta == k.a_bulletproof {
                     return false;
                 }
-                if foe && am.category == Category::Status && ta == k.a_goodasgold {
+                if am.category == Category::Status && ta == k.a_goodasgold {
                     cx.add(|| format!("|-immune|{}|[from] ability: Good as Gold", self.ident(t)));
                     return false;
                 }
