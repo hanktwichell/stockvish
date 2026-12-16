@@ -58,7 +58,8 @@ function mkMove(name, opts = {}) {
     moveCache.set(id, ov);
   }
   const mo = {...opts};
-  if (ov) mo.overrides = ov;
+  // overrides survive Move.clone() (which calculate() does); fields set on the object afterwards do not
+  if (ov || opts.overrides) mo.overrides = {...(ov || {}), ...(opts.overrides || {})};
   return new calc.Move(gen, ov ? 'Tackle' : dex.moves.get(id).name, mo);
 }
 

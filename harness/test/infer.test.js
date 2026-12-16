@@ -1,0 +1,129 @@
+'use strict';
+// CTS inference against the truth of self-played games: reveals become certain, sets are well formed, evidence
+// never rules out the true item / ability / spread (each bug found so far cut the truth by 100x or more), and the
+// posterior beats the usage prior on average.
+const test = require('node:test');
+const assert = require('node:assert');
+const path = require('path');
+const {runBattle} = require('../battle');
+const {heuristicPlayer, randomPlayer} = require('../players');
+const {loadTeams} = require('../lib/teams');
+const {toID} = require('../lib/sd');
+const {Inference, runOnGame} = require('../infer');
+
+const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'sample'));
+const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+const spreadKey = (nature, sp) => `${toID(nature)}:${STATS.map(k => sp[k] || 0).join('/')}`;
+
+function baseOf(species) {
+  const {dex} = require('../lib/sd');
+  const s = dex.species.get(species);
+  return toID(s.battleOnly ? [].concat(s.battleOnly)[0] : s.name);
+}
+
+async function games(n, seed0, mk) {
+  const out = [];
+  for (let g = 0; g < n; g++) {
+    const t1 = teams[(seed0 + 2 * g) % teams.length].sets;
+    const t2 = teams[(seed0 + 2 * g + 1) % teams.length].sets;
+    out.push(await runBattle({seed: seed0 + g, keepLog: true, p1: {name: 'a', team: t1, player: mk(0)},
+      p2: {name: 'b', team: t2, player: mk(1)}}));
+  }
+  return out;
+}
+
+function check(game, side, acc) {
+  const {inf, out, oppTeam} = runOnGame(game, side);
+  assert.ok(out, 'beliefs after team preview');
+  // the prior: a fresh belief fed only up to team preview
+  const fresh = new Inference({side, team: []});
+  for (const l of side === 'p1' ? game.p1Log : game.p2Log) { fresh.feed(l); if (fresh.beliefs) break; }
+  const roster = inf.tracker.sideRoster(inf.foe);
+  roster.forEach((r, idx) => {
+    const o = out[idx];
+    const b = inf.beliefs[idx];
+    const b0 = fresh.beliefs[idx];
+    if (!o || !b) return;
+    // well-formed output
+    const wsum = o.sets.reduce((a, s) => a + s.w, 0);
+    assert.ok(o.sets.length >= 1 && o.sets.length <= 8, 'top-k sets');
+    assert.ok(Math.abs(wsum - 1) < 0.01, `weights sum to 1 (${wsum})`);
+    assert.ok(o.brought >= 0 && o.brought <= 1);
+    const mon = r.mon;
+    if (!mon || !mon.revealed) return;
+    assert.strictEqual(o.brought, 1);
+    for (const m of mon.moves) {
+      assert.strictEqual(o.moveProbs[m], 1, `revealed move ${m}`);
+      for (const s of o.sets) assert.ok(s.moves.includes(m), `set includes revealed ${m}`);
+    }
+    for (const s of o.sets) {
+      assert.ok(s.moves.length <= 4);
+      const tot = STATS.reduce((a, k) => a + s.sp[k], 0);
+      assert.ok(tot <= 66 && STATS.every(k => s.sp[k] >= 0 && s.sp[k] <= 32), 'legal stat points');
+    }
+    if (mon.itemKnown && !b.tainted) {
+      const orig = mon.item || mon.lostItem;
+      assert.ok((o.itemProbs[orig] || 0) > 0.99, `revealed item ${orig}: ${JSON.stringify(o.itemProbs)}`);
+    }
+    if (mon.baseAbility) assert.ok((o.abilityProbs[mon.baseAbility] || 0) > 0.99, `revealed ability ${mon.baseAbility}`);
+    const truth = oppTeam.find(s => baseOf(s.species) === baseOf(r.preview.species));
+    if (!truth) return;
+    // evidence never cuts the truth by more than 1000x against its prior
+    const ratio = (field, key) => {
+      const post = b.marginal(field).get(key) || 0;
+      const prior = b0.marginal(field).get(key) || 0;
+      return prior > 0 ? post / prior : null;
+    };
+    const tag = `${side} sees ${truth.species}`;
+    const ri = ratio(p => p.item, toID(truth.item));
+    if (ri !== null) assert.ok(ri > 1e-3, `${tag}: item ${truth.item} cut ${ri}`);
+    const ra = ratio(p => p.ability, toID(truth.ability));
+    if (ra !== null) assert.ok(ra > 1e-3, `${tag}: ability ${truth.ability} cut ${ra}`);
+    const rs = ratio(p => { const s = b.spread(p); return spreadKey(s.nature, s.sp); }, spreadKey(truth.nature, truth.evs));
+    if (rs !== null) assert.ok(rs > 1e-3, `${tag}: spread cut ${rs}`);
+    if (!mon.itemKnown) {
+      acc.post.push(b.marginal(p => p.item).get(toID(truth.item)) || 0);
+      acc.prior.push(b0.marginal(p => p.item).get(toID(truth.item)) || 0);
+    }
+  });
+}
+
+test('inference is consistent with the truth of self-played games', async () => {
+  const acc = {prior: [], post: []};
+  const played = [
+    ...await games(10, 300, () => heuristicPlayer()),
+    ...await games(6, 900, i => (i ? heuristicPlayer() : randomPlayer())),
+  ];
+  for (const g of played) for (const side of ['p1', 'p2']) check(g, side, acc);
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  assert.ok(acc.post.length > 20, 'enough unrevealed items');
+  assert.ok(mean(acc.post) > mean(acc.prior), `posterior ${mean(acc.post)} > prior ${mean(acc.prior)}`);
+});
+
+test('state.js puts the inferred sets on opponent pokemon', async () => {
+  const {buildState, makeTracker} = require('../state');
+  const {replay, parseInputLog} = require('../lib/replay');
+  const {Teams} = require('../lib/sd');
+  const [game] = await games(1, 42, () => heuristicPlayer());
+  const {players} = parseInputLog(game.inputLog);
+  const team = Teams.unpack(players.p1.team);
+  const tracker = makeTracker('p1', {team, mode: 'cts'});
+  const inf = new Inference({side: 'p1', team});
+  let fed = 0;
+  let states = 0;
+  replay(game.inputLog, (battle, side, request, logs) => {
+    const lines = logs.get('p1');
+    for (; fed < lines.length; fed++) { tracker.feed(lines[fed]); inf.feed(lines[fed]); }
+    if (side !== 'p1' || request.teamPreview) return;
+    const st = buildState({request, tracker, side: 'p1', mode: 'cts', team, inference: inf.forState(tracker)});
+    if (!st) return;
+    const opp = st.sides[1 - st.side];
+    for (const p of opp.pokemon) {
+      assert.ok(Array.isArray(p.sets) && p.sets.length, `sets on ${p.species}`);
+      assert.ok(p.moveProbs && p.itemProbs && p.abilityProbs);
+      assert.ok(p.sets.every(s => s.species && s.nature && s.sp && s.item && s.ability));
+    }
+    states++;
+  });
+  assert.ok(states > 0);
+});

@@ -21,7 +21,7 @@ Tested against Showdown commit `6b6a5c7` (the one `data/dex.json` was extracted 
 |---|---|---|
 | 1. Battle runner, players, match CLI | `harness/battle.js`, `harness/players.js` | done |
 | 2. Engine state export (OTS / CTS tracker) | `harness/state.js`, `harness/tracker.js` | done |
-| 3. CTS set inference | `harness/infer.js` | not started |
+| 3. CTS set inference | `harness/infer.js` | done |
 | 4. Engine player + stub engine | `harness/engine_player.js` | not started |
 | 5. Team generator / real teams | `teams/gen.js` | generator v1 done, real teams not collected |
 | 6. Differential test runner | `harness/difftest.js` | not started |
@@ -95,6 +95,44 @@ Conventions (please mirror in the engine):
 - Opponent `pokemon` always lists the 6 from team preview (preview order) with `revealed` and `brought` (probability
   it was brought: 1 if seen, else uniform over the remaining picks unless inference says otherwise).
 
+### 3. CTS set inference (`harness/infer.js`)
+
+```bash
+node harness/infer.js harness/out/hh/game0000.json --side p1     # beliefs about p2's six vs the truth
+node harness/infer.js --eval harness/out/hh                       # accuracy over a directory of game logs
+node harness/state.js harness/out/hh/game0000.json --side p1 --mode cts --infer   # states with "sets"
+```
+
+`new Inference({side, team})`, then `feed(line)` for each line of our side's protocol view and `forState()` for an
+array aligned with the opponent's team-preview order: `{brought, sets, moveProbs, itemProbs, abilityProbs}`.
+
+- Belief per opponent Pokémon: ~1-3k weighted particles over (base forme or Mega, ability, item, nature + SP
+  spread) from `data/usage.json` (variant by raw count, the rest by usage frequency), plus ~50 background spreads
+  around the usage ones (usage lists cover only 30-85% of spreads). Moves: revealed ones plus usage frequencies for
+  the free slots.
+- Evidence, read only from the protocol log via the tracker: reveals and Item Clause; **damage rolls** in both
+  directions (exact HP loss on our side, public HP% on theirs) against @smogon/calc for every hypothesis; **speed
+  order** of same-priority moves (snapshotting speeds when the earlier mon acts, since Showdown re-sorts the queue
+  after every action); negative evidence (items that would already have activated, no Leftovers / Life Orb /
+  Rocky Helmet message, Choice lock, Assault Vest, missing switch-in announcements, not mega evolving).
+- Cost: ~0.15 s per game side in total, worst single line 37 ms, `forState()` 8 ms.
+
+Accuracy on 200 self-played games (heuristic and random players, every revealed opponent Pokémon, both sides):
+
+| | prior | posterior |
+|---|---|---|
+| P(true item) | 0.46 | 0.77 (0.54 on items never revealed, from 0.37) |
+| P(true ability) | 0.91 | 0.94 |
+| P(exact true nature + SP spread) | 0.11 | 0.27 |
+| mean \|E[Speed] − true Speed\| | 8.8 | 5.5 |
+| mean P(true move) | 0.65 | 0.73 |
+
+`harness/test/infer.test.js` plays fresh games and checks that reveals become certain, sets are well formed, and
+that evidence never cuts the true item, ability or spread by more than 1000× against the prior. Every inference bug
+found so far violated that last check (a calc mismatch rules the truth out), so it is the regression guard. The
+teams come from the usage generator, so this measures consistency more than real-world accuracy: real players
+use more off-usage spreads, for which the background spreads are the fallback.
+
 ### Teams (`teams/gen.js`)
 
 `node teams/gen.js --n 100 --seed 1` → `teams/sample/generated.txt` (Showdown teambuilder backup format: one
@@ -121,10 +159,17 @@ The state JSON carries a few fields beyond the ARCHITECTURE schema; all optional
   still runs after the switch: `acted` says who already moved, `lastChoice` is our own choice for the turn; the
   opponent's remaining actions are unknown. Single-turn volatiles (`protect`, `helpinghand`, `followme`,
   `ragepowder`, `wideguard`...) only appear in mid-turn states.
-- Opponent pokemon: `"brought"` (probability), `"ppUsed": {move: n}`, and in CTS mode `"sets"`: weighted candidate
-  sets from `harness/infer.js` (see step 3) for the engine to sample from.
+- Opponent pokemon: `"brought"` (probability), `"ppUsed": {move: n}`, and in CTS mode with inference:
+  - `"sets": [{w, species, ability, item, moves, nature, sp}]`: the top 8 weighted complete sets (weights sum
+    to 1) for determinization. `species` is the forme the set implies (`charizardmegay` when the belief is that it
+    holds the stone and has not evolved yet), `nature` is an id, `sp` the six stat points.
+  - `"moveProbs"`, `"itemProbs"`, `"abilityProbs"`: `{id: P}` marginals (P ≥ 0.005), for sampling beyond the top
+    8 or for move ordering. Revealed moves have P = 1.
+  The top-k sets condense a belief with thousands of hypotheses. If the search wants more diversity, ask: I can
+  add `"samples": N` (draws from the full posterior) or a larger k.
 - `"pickedSize": 4` on team preview.
 
 ## Next
 
-CTS set inference (step 3).
+Engine player and stub engine (step 4): spawn `target/release/vgc-engine`, speak the ARCHITECTURE protocol, and
+test against a stub that answers with random legal choices from `options`.

@@ -15,8 +15,9 @@
 //   "options": [[...], [...]]     per active slot, every legal choice string (harness/lib/choices.js)
 //   "midTurn": true, "lastChoice": "..."  on switch requests in the middle of a turn (U-turn, Parting Shot, Eject
 //                                 Button): the rest of the turn still runs; active pokemon get "acted": bool
-//   opponent pokemon "brought": P(brought to this game), "sets": [{w, ability, item, moves, nature, sp}] (CTS
-//   inference, harness/infer.js), "hpPercent" instead of hp/maxhp.
+//   opponent pokemon "brought": P(brought to this game), "hpPercent" instead of hp/maxhp, and with CTS inference
+//   (harness/infer.js): "sets": [{w, species, ability, item, moves, nature, sp}] (top-k, weights sum to 1),
+//   "moveProbs" / "itemProbs" / "abilityProbs": {id: P} marginals.
 //
 // CLI: node harness/state.js GAME.json [--side p1] [--mode ots|cts] [--turn N] [--infer]
 //   GAME.json is a game log from `battle.js --logs DIR`; prints one state JSON line per decision of that side.
@@ -146,6 +147,7 @@ function oppSide(tracker, sideId, mode, sheet, inference, pickedSize) {
     const inf = inference && inference[idx];
     if (inf) {
       if (inf.sets) out.sets = inf.sets;
+      for (const k of ['moveProbs', 'itemProbs', 'abilityProbs']) if (inf[k]) out[k] = inf[k];
       if (typeof inf.brought === 'number' && !out.revealed) out.brought = inf.brought;
     }
     return out;
