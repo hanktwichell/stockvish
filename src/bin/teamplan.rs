@@ -82,7 +82,9 @@ fn main() {
                     .map(|&i| format!("{} ({:.0}%)", names(ours, &plan.options[i]), 100.0 * plan.policy[i]))
                     .collect();
                 let opp: Vec<String> = theirs.iter().map(|s| dex().sp(s.species).name.clone()).collect();
-                let label = gauntlet[k].0.trim_start_matches("[gen9championsvgc2026regmd] ").to_string();
+                // "Player - 1st Event (record)" -> "1st Event (record)"
+                let full = gauntlet[k].0.trim_start_matches("[gen9championsvgc2026regmd] ");
+                let label = full.split_once(" - ").map_or(full, |x| x.1).replace("2027 Las Vegas Pokémon VGC Regional Championships", "Las Vegas Regional");
                 rows.lock().unwrap().push((score / games as f32, label, opp.join(", "), opts.join("; ")));
             });
         }
