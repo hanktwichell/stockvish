@@ -161,3 +161,9 @@ See the log at the end of this file.
   decisions) was a commanding Tatsugiri: Commander isn't simulated (docs/STATUS.md, known gaps).
 - Final check of the day, Showdown, closed sheets, 300 ms, real teams, 200 paired games against the heuristic player:
   136-64 (68%, +131 Elo [+80, +182]); 12 fallbacks in 1,815 decisions.
+- Self-play on the real and usage-v2 teams (gen 4: 12,000 games, 92,600 positions, search 30 ms). Trained on gen 3 +
+  gen 4: linear held-out log loss 0.4520, an MLP (16 hidden) 0.4442; on gen 4's held-out games gen012 scores
+  0.4641 and the new linear 0.4538. At 100 ms against gen012: linear 206-194 (+10), MLP 202-198 (+3). Better
+  predictions, same play: the search's choices hang on differences between positions one turn apart, which these
+  features already rank alike. The gen34 linear weights are the default now, for their calibration on real-team
+  positions (the advisor's win chance).
