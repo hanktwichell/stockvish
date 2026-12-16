@@ -257,7 +257,14 @@ impl Battle {
                 }
                 SlotChoice::Switch(i) => format!("switch {}", self.showdown_slot_of(side, i)),
                 SlotChoice::Move { slot: ms, target, mega } => {
-                    let mut s = if ms == 4 { "move struggle".to_string() } else { format!("move {}", ms + 1) };
+                    // a locked move (charging, Outrage, recharge) or Struggle is the request's only move
+                    let m = self.mon(p);
+                    let forced = m.map_or(false, |m| m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge);
+                    if ms == 4 || forced {
+                        parts.push("move 1".to_string());
+                        continue;
+                    }
+                    let mut s = format!("move {}", ms + 1);
                     if target != 0 {
                         s += &format!(" {}", target);
                     }

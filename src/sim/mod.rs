@@ -64,3 +64,47 @@ pub fn chain(prev: u32, next: u32) -> u32 {
 pub fn apply_mod(value: u32, m: u32) -> u32 {
     ((value as u64 * m as u64 + 2047) / 4096) as u32
 }
+
+/// Showdown's speedSort: a selection sort that shuffles each run of ties with the battle's RNG (so a fixed RNG
+/// orders ties as Showdown's does). `cmp(a, b)` is Less when `a` acts first.
+pub fn speed_sort<T>(cx: &mut Ctx, list: &mut [T], cmp: impl Fn(&T, &T) -> std::cmp::Ordering) {
+    use std::cmp::Ordering::*;
+    let n = list.len();
+    if n < 2 {
+        return;
+    }
+    let mut sorted = 0;
+    let mut next: Vec<usize> = Vec::with_capacity(n);
+    while sorted + 1 < n {
+        next.clear();
+        next.push(sorted);
+        for i in sorted + 1..n {
+            match cmp(&list[next[0]], &list[i]) {
+                Less => {}
+                Greater => {
+                    next.clear();
+                    next.push(i);
+                }
+                Equal => next.push(i),
+            }
+        }
+        for (i, &index) in next.iter().enumerate() {
+            if index != sorted + i {
+                list.swap(sorted + i, index);
+            }
+        }
+        let k = next.len();
+        if k > 1 {
+            // prng.shuffle(list, sorted, sorted + k)
+            let (mut start, end) = (sorted, sorted + k);
+            while start + 1 < end {
+                let j = cx.rng.range(start as u32, end as u32) as usize;
+                if j != start {
+                    list.swap(start, j);
+                }
+                start += 1;
+            }
+        }
+        sorted += k;
+    }
+}

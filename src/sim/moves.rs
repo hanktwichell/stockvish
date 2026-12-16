@@ -1608,15 +1608,8 @@ impl Battle {
                 match queued {
                     None => turns += 1,
                     Some(arg) if arg != slot as u8 && self.item(t) != k.i_mentalherb => {
-                        // Champions: change the target's action to the encored move
-                        let me = m.team_index;
-                        for i in 0..self.qlen as usize {
-                            let a = &mut self.queue[i];
-                            if a.kind == ActionKind::Move && a.side == t.side && a.slot == t.slot && a.mon == me {
-                                a.arg = slot as u8;
-                                a.target_loc = 0;
-                            }
-                        }
+                        // Champions: the target's action becomes the encored move, re-queued with its priority
+                        self.change_move_action(cx, t, slot as u8);
                     }
                     _ => {}
                 }

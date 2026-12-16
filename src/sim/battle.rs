@@ -125,6 +125,71 @@ impl Battle {
         self.qlen += 1;
     }
 
+    /// Showdown's queue.insertChoice: the action goes among the actions it ties with, at a random place.
+    pub fn insert_action(&mut self, cx: &mut Ctx, a: Action) {
+        let cmp = |x: &Action, y: &Action| {
+            x.order
+                .cmp(&y.order)
+                .then(y.priority.cmp(&x.priority))
+                .then(y.frac_priority.cmp(&x.frac_priority))
+                .then(y.speed.cmp(&x.speed))
+        };
+        let n = self.qlen as usize;
+        let mut first = None;
+        let mut last = None;
+        for i in 0..n {
+            let c = cmp(&a, &self.queue[i]);
+            if c != std::cmp::Ordering::Greater && first.is_none() {
+                first = Some(i);
+            }
+            if c == std::cmp::Ordering::Less {
+                last = Some(i);
+                break;
+            }
+        }
+        let at = match first {
+            None => n,
+            Some(f) => {
+                let l = last.unwrap_or(n);
+                f + cx.random((l - f + 1) as u32) as usize
+            }
+        };
+        assert!(n < MAX_QUEUE, "action queue full");
+        for i in (at..n).rev() {
+            self.queue[i + 1] = self.queue[i];
+        }
+        self.queue[at] = a;
+        self.qlen += 1;
+    }
+
+    /// Showdown's queue.changeAction for a move (Champions Encore): the Pokémon's queued move becomes `ms`, with
+    /// that move's priority, re-inserted in order.
+    pub fn change_move_action(&mut self, cx: &mut Ctx, p: Pos, ms: u8) {
+        let me = match self.mon(p) {
+            Some(m) => m.team_index,
+            None => return,
+        };
+        let n = self.qlen as usize;
+        let Some(i) = (0..n).find(|&i| {
+            let a = &self.queue[i];
+            a.kind == ActionKind::Move && a.side == p.side && a.slot == p.slot && a.mon == me
+        }) else {
+            return;
+        };
+        let mut a = self.queue[i];
+        for j in i + 1..n {
+            self.queue[j - 1] = self.queue[j];
+        }
+        self.qlen -= 1;
+        a.arg = ms;
+        a.target_loc = 0;
+        let (pri, frac) = self.move_priority(p, ms, cx);
+        a.priority = pri;
+        a.frac_priority = frac;
+        a.speed = self.action_speed(p);
+        self.insert_action(cx, a);
+    }
+
     fn pop_front(&mut self) -> Option<Action> {
         if self.qlen == 0 {
             return None;
@@ -147,7 +212,7 @@ impl Battle {
                     continue;
                 }
                 let mon = self.sides[s].active[slot];
-                let tb = |cx: &mut Ctx, idx: u32| if cx.rng.shuffles() { cx.random(1 << 30) } else { idx };
+                let tb = |_cx: &mut Ctx, idx: u32| idx;
                 match choices[s].slots[slot] {
                     SlotChoice::Switch(t) => {
                         let tbv = tb(cx, idx);
@@ -223,8 +288,12 @@ impl Battle {
             }
         }
         self.update_queue_speeds();
-        self.sort_queue();
-        // turn-start effects: Focus Punch etc. are not modelled
+        self.sort_queue(cx);
+        // Showdown's 'beforeTurn' action runs first; the gen 8+ re-sort follows it when a move is next
+        if self.qlen > 0 && self.queue[0].kind == ActionKind::Move {
+            self.update_queue_speeds();
+            self.sort_queue(cx);
+        }
         self.run(cx);
     }
 
@@ -279,16 +348,15 @@ impl Battle {
         }
     }
 
-    fn sort_queue(&mut self) {
+    fn sort_queue(&mut self, cx: &mut Ctx) {
         let n = self.qlen as usize;
         let q = &mut self.queue[..n];
-        q.sort_by(|a, b| {
+        super::speed_sort(cx, q, |a, b| {
             a.order
                 .cmp(&b.order)
                 .then(b.priority.cmp(&a.priority))
                 .then(b.frac_priority.cmp(&a.frac_priority))
                 .then(b.speed.cmp(&a.speed))
-                .then(a.tiebreak.cmp(&b.tiebreak))
         });
     }
 
@@ -331,7 +399,7 @@ impl Battle {
             // gen 8+: speeds are updated and the queue re-sorted before each move
             if self.qlen > 0 && self.queue[0].kind == ActionKind::Move {
                 self.update_queue_speeds();
-                self.sort_queue();
+                self.sort_queue(cx);
             }
         }
         // the queue is empty: replacements for fainted Pokémon, then the next turn
@@ -371,13 +439,12 @@ impl Battle {
                 if let SlotChoice::Switch(t) = choices[s].slots[slot] {
                     let p = Pos::new(s, slot);
                     let sp = if self.mon(p).is_some() { self.action_speed(p) } else { 0 };
-                    let tb = if cx.rng.shuffles() { cx.random(1 << 30) } else { idx };
-                    list.push((sp, tb, p, t));
+                    list.push((sp, idx, p, t));
                     idx += 1;
                 }
             }
         }
-        list.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+        super::speed_sort(cx, &mut list, |a, b| b.0.cmp(&a.0));
         self.switch_mask = [0, 0];
         let mut ins = vec![];
         for &(_, _, p, t) in &list {
@@ -400,7 +467,7 @@ impl Battle {
         self.request = RequestKind::Move;
         if self.mid_turn && self.qlen > 0 {
             self.update_queue_speeds();
-            self.sort_queue();
+            self.sort_queue(cx);
             self.run(cx);
         } else if self.mid_turn {
             self.run(cx);
@@ -532,9 +599,9 @@ impl Battle {
         let mut order: Vec<(i32, u32, Pos)> = ins
             .iter()
             .filter(|&&p| self.is_active_alive(p))
-            .map(|&p| (self.speed(p) as i32, if cx.rng.shuffles() { cx.random(1 << 30) } else { 0 }, p))
+            .map(|&p| (self.speed(p) as i32, 0u32, p))
             .collect();
-        order.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+        super::speed_sort(cx, &mut order, |a, b| b.0.cmp(&a.0));
         // entry hazards first
         for &(_, _, p) in &order {
             self.entry_hazards(cx, p);
@@ -869,24 +936,14 @@ impl Battle {
             if self.field.weather_turns == 0 {
                 cx.add(|| "|-weather|none".to_string());
                 self.field.weather = Weather::None;
-            } else if self.weather() == Weather::Sand {
-                for p in self.by_speed() {
-                    if !self.is_active_alive(p) {
-                        continue;
-                    }
-                    let m = self.m(p);
-                    let ab = self.ability(p);
-                    let immune = m.has_type(Type::Rock)
-                        || m.has_type(Type::Ground)
-                        || m.has_type(Type::Steel)
-                        || ab == k.a_sandveil
-                        || ab == k.a_sandrush
-                        || ab == k.a_sandforce
-                        || ab == k.a_overcoat
-                        || self.item(p) == k.i_safetygoggles;
-                    if !immune {
-                        let d = (m.maxhp as u32 / 16).max(1);
-                        self.damage(cx, p, d, Cause::Weather);
+            } else {
+                // the weather's Weather event on each active Pokémon, fastest first
+                let mut order: Vec<(i32, Pos)> =
+                    Battle::all_positions().into_iter().filter(|&p| self.is_active_alive(p)).map(|p| (self.speed(p) as i32, p)).collect();
+                super::speed_sort(cx, &mut order, |a, b| b.0.cmp(&a.0));
+                for (_, p) in order {
+                    if self.is_active_alive(p) {
+                        self.weather_event(cx, p);
                     }
                 }
             }
@@ -908,7 +965,6 @@ impl Battle {
         }
         // per-Pokémon effects, by order then speed then sub-order
         let mut entries: Vec<(u8, i32, u8, u32, Pos)> = vec![];
-        let tie = |cx: &mut Ctx| if cx.rng.shuffles() { cx.random(1 << 30) } else { 0 };
         for p in Battle::all_positions() {
             if !self.is_active_alive(p) {
                 continue;
@@ -918,11 +974,12 @@ impl Battle {
                 (5u8, 2u8), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
                 (24, 0), (28, 2), (28, 3), (29, 0),
             ] {
-                let t = tie(cx);
-                entries.push((order, sp, sub, t, p));
+                entries.push((order, sp, sub, 0, p));
             }
         }
-        entries.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)).then(a.3.cmp(&b.3)));
+        // only handlers that apply take part in Showdown's sort (and its tie shuffles)
+        entries.retain(|&(order, _, sub, _, p)| self.residual_applies(p, order, sub));
+        super::speed_sort(cx, &mut entries, |a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
         // side conditions (26) and field conditions (27) go between orders 25 and 28
         let mut did_side_field = false;
         for (order, _, sub, _, p) in entries {
@@ -948,6 +1005,87 @@ impl Battle {
         let mut v: Vec<(u32, Pos)> = self.active_alive().map(|p| (self.speed(p), p)).collect();
         v.sort_by(|a, b| b.0.cmp(&a.0));
         v.into_iter().map(|x| x.1).collect()
+    }
+
+    /// The Weather event at the end of the turn: sandstorm damage, Solar Power, Dry Skin, Rain Dish, Ice Body.
+    fn weather_event(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        let w = self.weather();
+        let m = *self.m(p);
+        let maxhp = m.maxhp as u32;
+        let ab = self.ability(p);
+        let umbrella = self.item(p) == k.i_utilityumbrella;
+        if w == Weather::Sand {
+            let immune = m.has_type(Type::Rock)
+                || m.has_type(Type::Ground)
+                || m.has_type(Type::Steel)
+                || ab == k.a_sandveil
+                || ab == k.a_sandrush
+                || ab == k.a_sandforce
+                || ab == k.a_overcoat
+                || ab == k.a_magicguard
+                || self.item(p) == k.i_safetygoggles;
+            if !immune {
+                self.damage(cx, p, (maxhp / 16).max(1), Cause::Weather);
+            }
+            return;
+        }
+        if umbrella && matches!(w, Weather::Sun | Weather::Rain) {
+            return;
+        }
+        match (w, ab) {
+            (Weather::Sun, a) if a == k.a_solarpower || a == k.a_dryskin => {
+                self.damage(cx, p, (maxhp / 8).max(1), Cause::Ability(p));
+            }
+            (Weather::Rain, a) if a == k.a_dryskin => {
+                self.heal(cx, p, (maxhp / 8).max(1));
+            }
+            (Weather::Rain, a) if a == k.a_raindish => {
+                self.heal(cx, p, (maxhp / 16).max(1));
+            }
+            (Weather::Snow, a) if a == k.a_icebody => {
+                self.heal(cx, p, (maxhp / 16).max(1));
+            }
+            _ => {}
+        }
+    }
+
+    /// Whether the Pokémon at `p` has the residual handler (order, sub) at all (Showdown sorts only those).
+    fn residual_applies(&self, p: Pos, order: u8, sub: u8) -> bool {
+        let k = ids();
+        let m = self.m(p);
+        match (order, sub) {
+            (5, 2) => self.field.terrain == Terrain::Grassy,
+            (5, 3) => {
+                let a = self.ability(p);
+                a == k.a_shedskin || a == k.a_hydration || a == k.a_healer
+            }
+            (5, 4) => {
+                let i = self.item(p);
+                i == k.i_leftovers || i == k.i_blacksludge
+            }
+            (6, _) => m.vol.aqua_ring,
+            (7, _) => m.vol.ingrain,
+            (8, _) => m.vol.leech_seed.is_some(),
+            (9, _) => matches!(m.status, Status::Psn | Status::Tox),
+            (10, _) => m.status == Status::Brn,
+            (13, 0) => m.vol.partial_trap > 0,
+            (13, 1) => m.vol.salt_cure,
+            (14, _) => m.vol.syrup_bomb > 0,
+            (15, _) => m.vol.taunt_turns > 0,
+            (16, _) => m.vol.encore_turns > 0,
+            (17, _) => m.vol.disable_turns > 0,
+            (20, _) => m.vol.heal_block > 0,
+            (22, _) => m.vol.throat_chop > 0,
+            (23, _) => m.vol.yawn > 0,
+            (24, _) => m.vol.perish > 0,
+            (28, 2) => self.ability(p) == k.a_speedboost,
+            (28, 3) => {
+                let i = self.item(p);
+                i == k.i_flameorb || i == k.i_toxicorb
+            }
+            _ => false,
+        }
     }
 
     fn residual_one(&mut self, cx: &mut Ctx, p: Pos, order: u8, sub: u8) {
