@@ -107,6 +107,7 @@ class Mon {
     this.item = null;            // null unknown, '' none, else item id
     this.itemKnown = false;
     this.lostItem = null;        // last item it had before losing it
+    this.itemLostActive = false; // lost it during the current stint on the field (Unburden)
     this.ability = null;         // current ability if known
     this.baseAbility = null;     // set ability if known
     this.moves = [];             // revealed move ids (own moves, in order of reveal)
@@ -381,6 +382,8 @@ class Tracker {
     m.choiceLock = '';
     m.moveActions = 0;
     m.protectCount = 0;
+    m.itemLostActive = false;
+    m.lastMove = '';             // Showdown's clearVolatile (Encore needs a move used since switching in)
     // abilities that revert (e.g. after Trace / Skill Swap) go back to the base ability
     if (m.baseAbility) m.ability = m.baseAbility;
   }
@@ -441,10 +444,18 @@ class Tracker {
     const d = parseDetails(args[1]);
     m.species = d.species;
     m.details = args[1];
+    this.resetTypes(m);
   }
   on__formechange(args) {
     const m = this.mon(args[0]);
-    if (m) m.species = args[1];
+    if (!m) return;
+    m.species = args[1];
+    this.resetTypes(m);
+  }
+  /** A forme change (Mega Evolution included) sets the new forme's types: Protean / Soak type changes end. */
+  resetTypes(m) {
+    delete m.volatiles.typechange;
+    delete m.volatiles.typeadd;
   }
   on__mega(args) {
     const m = this.mon(args[0]);
@@ -772,6 +783,7 @@ class Tracker {
     m.item = '';
     m.itemKnown = true;
     m.choiceLock = '';
+    if (m.slot !== null) m.itemLostActive = true;
     if (kw.from && /ability:/i.test(String(kw.from)) && kw.of) this.revealFrom(kw.from, this.mon(kw.of));
     this.events.push({type: 'enditem', turn: this.turn, side: m.side, mon: m.name, item, from: kw.from || null,
       eat: !!kw.eat, consumed: !!kw.consumed});

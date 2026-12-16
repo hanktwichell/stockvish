@@ -54,8 +54,145 @@ function sideFlags(side) {
   return {tailwind: !!sc.tailwind, reflect: !!sc.reflect, lightScreen: !!sc.lightscreen, auroraVeil: !!sc.auroraveil};
 }
 
+/**
+ * A guessed sheet for an opponent with no open team sheet (closed team sheets, e.g. on the ladder): revealed moves,
+ * item and ability first, the rest from usage.
+ */
+function guessSheet(species, mon) {
+  const sp = dex.species.get(species);
+  const u = usageById.get(toID(species)) || usageById.get(toID(sp.baseSpecies)) ||
+    (sp.battleOnly ? usageById.get(toID(Array.isArray(sp.battleOnly) ? sp.battleOnly[0] : sp.battleOnly)) : null);
+  const moves = mon && mon.moves ? mon.moves.map(toID) : [];
+  for (const [m] of (u && u.moves) || []) {
+    if (moves.length >= 4) break;
+    if (!moves.includes(m) && dex.moves.get(m).exists) moves.push(m);
+  }
+  const ability = (mon && (mon.ability || mon.baseAbility)) || (u && u.abilities.length ? u.abilities[0][0] : '');
+  let item = u && u.items.length ? u.items[0][0] : '';
+  if (mon && mon.item !== null && mon.item !== undefined) item = mon.item; // '' = known to have none
+  return {species: sp.name, moves, ability, item};
+}
+
+/** Opponent sheets for team preview: the open sheet, else guesses for the species of the |poke| lines. */
+function previewSheets(ctx) {
+  if (ctx.oppSheet && ctx.oppSheet.length) return ctx.oppSheet;
+  const tr = logTracker(ctx);
+  const foe = tr.sides[ctx.side === 'p1' ? 'p2' : 'p1'];
+  return foe.preview.map(p => guessSheet(p.species, null));
+}
+
+/** The heuristic's protocol tracker (per game, in ctx.memo), for games without an in-process Battle. */
+function logTracker(ctx) {
+  const memo = ctx.memo || (ctx.memo = {});
+  if (!memo.heuristicState) {
+    const {StateBuilder} = require('./state');
+    memo.heuristicState = new StateBuilder(ctx, ctx.oppSheet && ctx.oppSheet.length ? 'ots' : 'cts');
+  }
+  return memo.heuristicState.update();
+}
+
+function parseCondition(cond) {
+  const [hpPart, status] = String(cond || '').split(' ');
+  if (status === 'fnt' || hpPart === '0') return {hp: 0, maxhp: 1, status: '', fainted: true};
+  const [hp, maxhp] = hpPart.split('/').map(Number);
+  return {hp, maxhp: maxhp || 100, status: status || '', fainted: false};
+}
+
+function typesOf(species, mon) {
+  const v = mon && mon.volatiles && mon.volatiles.typechange;
+  if (v && v.value) {
+    const t = String(v.value).split('/').map(x => dex.types.get(x)).filter(x => x.exists).map(x => x.name);
+    if (t.length) return t;
+  }
+  return [...dex.species.get(species).types];
+}
+
+const SPEED_WEATHER = {chlorophyll: ['sunnyday', 'desolateland'], swiftswim: ['raindance', 'primordialsea'],
+  sandrush: ['sandstorm'], slushrush: ['snowscape', 'hail']};
+
+/**
+ * The same snapshot built from the request and this side's protocol log only (no Battle object): what a client
+ * on a server sees. Own side from request.side.pokemon + ctx.team; foes from the log tracker and the open sheet
+ * (or usage guesses under closed sheets).
+ */
+function logSnapshot(ctx) {
+  const tr = logTracker(ctx);
+  const req = ctx.request;
+  const meId = ctx.side;
+  const foeId = meId === 'p1' ? 'p2' : 'p1';
+  const meT = tr.sides[meId];
+  const foeT = tr.sides[foeId];
+  const reqMons = (req && req.side && req.side.pokemon) || [];
+  // Cloud Nine / Air Lock on the field suppress the weather (Showdown's effectiveWeather)
+  const noWeather = reqMons.some(p => p.active && !/ fnt$/.test(p.condition) &&
+    ['cloudnine', 'airlock'].includes(toID(p.ability))) ||
+    foeT.active.some(m => m && !m.fainted && ['cloudnine', 'airlock'].includes(m.ability));
+  const field = {
+    weather: noWeather ? '' : tr.field.weather || '', terrain: tr.field.terrain || '',
+    trickRoom: !!tr.field.pseudo.trickroom, gravity: !!tr.field.pseudo.gravity,
+  };
+  const flags = s => ({tailwind: !!s.conditions.tailwind, reflect: !!s.conditions.reflect,
+    lightScreen: !!s.conditions.lightscreen, auroraVeil: !!s.conditions.auroraveil});
+  const mySide = flags(meT);
+  const foeSide = flags(foeT);
+  const team = ctx.team || [];
+  const own = reqMons.map((p, i) => {
+    const name = p.ident.slice(p.ident.indexOf(':') + 1).trim();
+    const c = parseCondition(p.condition);
+    const tm = meT.mons.find(m => m.name === name) || null;
+    const active = p.active && !c.fainted ? i : null;
+    // temporary formes (Stance Change) are not in the request's details; the log has them
+    const species = active !== null && tm && tm.species ? tm.species : p.details.split(',')[0];
+    const base = dex.species.get(species).baseSpecies;
+    const set = team.find(s => (s.name || s.species) === name) ||
+      team.find(s => dex.species.get(s.species).baseSpecies === base) || null;
+    const spread = set ? {nature: set.nature, sp: set.evs} : mostCommonSpread(species);
+    const boosts = tm && !c.fainted ? {...tm.boosts} : {};
+    const ability = toID(p.ability || p.baseAbility);
+    let spe = Math.floor(p.stats.spe * boostMult(boosts.spe));
+    spe *= (c.status === 'par' ? 0.5 : 1) * (mySide.tailwind ? 2 : 1);
+    if (toID(p.item) === 'choicescarf') spe *= 1.5;
+    if (SPEED_WEATHER[ability] && SPEED_WEATHER[ability].includes(field.weather)) spe *= 2;
+    if (ability === 'unburden' && tm && tm.itemLostActive && !p.item) spe *= 2;
+    spe = Math.floor(spe); // Showdown rounds each modifier half down
+    // Mega Evolution: the request says so for active mons; a benched mon can if it holds its stone and the side
+    // has not Mega Evolved yet
+    let canMega = false;
+    if (active !== null && req.active) canMega = !!(req.active[active] && req.active[active].canMegaEvo);
+    else if (!c.fainted && !meT.megaUsed && !dex.species.get(species).isMega) {
+      const it = dex.items.get(p.item);
+      const stone = it.megaStone && (typeof it.megaStone === 'string' ? [it.megaEvolves] : Object.keys(it.megaStone));
+      canMega = !!(stone && stone.includes(dex.species.get(species).name));
+    }
+    return {
+      ref: null, species, ability, item: p.item || '', nature: spread.nature, sp: spread.sp,
+      moves: p.moves.map(toID), boosts, status: c.fainted ? 'fnt' : c.status, hpFrac: c.hp / c.maxhp, curHP: c.hp,
+      fainted: c.fainted, active, firstTurn: active !== null && (!tm || tm.moveActions === 0),
+      protectCount: tm ? tm.protectCount : 0, lastMove: tm ? tm.lastMove : '',
+      canMega, types: typesOf(species, tm), spe,
+    };
+  });
+  const sheetBySpecies = new Map((ctx.oppSheet || []).map(s => [toID(dex.species.get(s.species).baseSpecies), s]));
+  const foes = [0, 1].map(slot => {
+    const m = foeT.active[slot];
+    if (!m || m.fainted) return null;
+    const sheet = sheetBySpecies.get(toID(dex.species.get(m.species).baseSpecies)) || guessSheet(m.species, m);
+    const spread = mostCommonSpread(m.species);
+    const item = m.item === '' ? '' : (m.item || sheet.item || '');
+    const ability = m.ability || sheet.ability || '';
+    const est = C.mkPokemon({species: m.species, nature: spread.nature, sp: spread.sp, ability, item});
+    const boosts = {...m.boosts};
+    const moves = [...new Set([...sheet.moves.map(toID), ...m.moves.map(toID)])];
+    return {ref: null, slot, species: m.species, ability, item, moves, boosts, status: m.status,
+      hpFrac: m.hp / (m.maxhp || 100), types: typesOf(m.species, m), spread,
+      spe: est.stats.spe * boostMult(boosts.spe) * (m.status === 'par' ? 0.5 : 1) * (foeSide.tailwind ? 2 : 1)};
+  });
+  return {b: {turn: tr.turn}, me: null, foe: null, field, own, foes, mySide, foeSide};
+}
+
 /** Public snapshot for the heuristic. Own side: full info. Foes: species, HP fraction, status, boosts, sheet. */
-function snapshot(ctx) {
+function snapshot(ctx, opts = {}) {
+  if (!ctx.battle || opts.fromLog) return logSnapshot(ctx);
   const b = ctx.battle;
   const me = b.sides[ctx.sideIndex];
   const foe = b.sides[1 - ctx.sideIndex];
@@ -114,6 +251,9 @@ function calcFoe(f) {
 
 function heuristicPlayer(opts = {}) {
   const noise = opts.noise ?? 0.05;
+  // fromLog: build the snapshot from the request and the protocol log even when a Battle is at hand (what a
+  // server client sees); without ctx.battle (ladder.js) it always does
+  const snapshotOf = ctx => snapshot(ctx, {fromLog: !!opts.fromLog});
 
   function damageFrac(att, def, move, field, defCurHP) {
     const rs = C.rolls(att, def, move, field);
@@ -348,7 +488,7 @@ function heuristicPlayer(opts = {}) {
   }
 
   function chooseMoves(request, ctx) {
-    const snap = snapshot(ctx);
+    const snap = snapshotOf(ctx);
     const thr = threats(snap);
     const foeAlive = [0, 1].map(i => !!snap.foes[i]);
     const slots = request.active.map((_, i) => slotOptions(request, i, {foeAlive, noAllyTargets: false}));
@@ -381,7 +521,7 @@ function heuristicPlayer(opts = {}) {
   }
 
   function chooseSwitch(request, ctx) {
-    const snap = snapshot(ctx);
+    const snap = snapshotOf(ctx);
     const used = new Set();
     const parts = request.forceSwitch.map((need, slot) => {
       if (!need) return 'pass';
@@ -400,7 +540,7 @@ function heuristicPlayer(opts = {}) {
 
   function choosePreview(request, ctx) {
     const mine = ctx.team;
-    const theirs = ctx.oppSheet;
+    const theirs = previewSheets(ctx);
     const field = C.mkField({});
     const opp = theirs.map(s => {
       const spread = mostCommonSpread(s.species);
@@ -442,6 +582,8 @@ function heuristicPlayer(opts = {}) {
   }
 
   function choose(request, ctx) {
+    // cts: closed team sheets: no open sheet for the opponent, so its sets are guessed from the log and usage
+    if (opts.cts) ctx = {...ctx, oppSheet: [], battle: null};
     try {
       if (request.teamPreview) return choosePreview(request, ctx);
       if (request.forceSwitch) return chooseSwitch(request, ctx);
@@ -451,21 +593,28 @@ function heuristicPlayer(opts = {}) {
     }
     return randomChoice(request, ctx.rng);
   }
-  return {name: 'heuristic', choose};
+  return {name: opts.cts ? 'heuristic-cts' : opts.fromLog ? 'heuristic-log' : 'heuristic', choose};
 }
 const NONE = {dmg: [0, 0], ko: [0, 0], val: 0};
 
-/** Player registry for the CLI: "random", "heuristic[:noise]", "engine[:opts]", "stub[:opts]" (engine_player.js). */
+/**
+ * Player registry for the CLI: "random", "heuristic[:noise]", "heuristic-log[:noise]" (the heuristic on the
+ * request + protocol log only, as on a server), "heuristic-cts[:noise]" (the same without the opponent's open
+ * sheet), "engine[:opts]", "stub[:opts]" (engine_player.js).
+ */
 function makePlayer(spec) {
   const [kind, ...rest] = spec.split(':');
   const arg = rest.join(':');
   switch (kind) {
   case 'random': return randomPlayer();
   case 'heuristic': return heuristicPlayer(arg ? {noise: +arg} : {});
+  case 'heuristic-log': return heuristicPlayer({...(arg ? {noise: +arg} : {}), fromLog: true});
+  case 'heuristic-cts': return heuristicPlayer({...(arg ? {noise: +arg} : {}), fromLog: true, cts: true});
   case 'engine': case 'eng': case 'stub': case 'engine-cts': case 'eng-cts': case 'stub-cts':
     return require('./engine_player').fromSpec(spec);
   default: throw new Error('unknown player ' + spec);
   }
 }
 
-module.exports = {randomPlayer, heuristicPlayer, makePlayer, snapshot, mostCommonSpread, benchIndices, isFainted};
+module.exports = {randomPlayer, heuristicPlayer, makePlayer, snapshot, logSnapshot, guessSheet, mostCommonSpread,
+  benchIndices, isFainted};
