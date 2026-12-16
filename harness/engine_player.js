@@ -220,8 +220,10 @@ function enginePlayer(o = {}) {
   async function choose(request, ctx) {
     const m = ctx.memo;
     if (!m.sb) {
-      m.sb = new StateBuilder(ctx, o.mode);
-      if (o.mode === 'cts' && o.infer) {
+      // OTS needs the opponent's sheet; without one (a server game where it was not shared) play CTS
+      m.mode = o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
+      m.sb = new StateBuilder(ctx, m.mode);
+      if (m.mode === 'cts' && o.infer) {
         const {Inference} = require('./infer');
         m.inf = new Inference({side: ctx.side, team: ctx.team});
         m.infFed = 0;
