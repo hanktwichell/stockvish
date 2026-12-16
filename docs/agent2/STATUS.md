@@ -20,7 +20,7 @@ Tested against Showdown commit `6b6a5c7` (the one `data/dex.json` was extracted 
 | Part | File | State |
 |---|---|---|
 | 1. Battle runner, players, match CLI | `harness/battle.js`, `harness/players.js` | done |
-| 2. Engine state export (OTS / CTS tracker) | `harness/state.js` | not started |
+| 2. Engine state export (OTS / CTS tracker) | `harness/state.js`, `harness/tracker.js` | done |
 | 3. CTS set inference | `harness/infer.js` | not started |
 | 4. Engine player + stub engine | `harness/engine_player.js` | not started |
 | 5. Team generator / real teams | `teams/gen.js` | generator v1 done, real teams not collected |
@@ -53,6 +53,48 @@ Players (`harness/players.js`), `--p1/--p2` names:
 
 Baseline results (teams/sample, seed 1/5): heuristic vs random 98-99%; heuristic vs heuristic 50%.
 
+### 2. State export (`harness/state.js`, `harness/tracker.js`)
+
+```bash
+node harness/battle.js --p1 heuristic --p2 random --games 5 --logs harness/out/g
+node harness/state.js harness/out/g/game0000.json --side p1 --mode cts [--turn 3] [--pretty]   # one state per decision
+```
+
+`buildState({request, tracker, side, mode, team, oppSheet})` returns the ARCHITECTURE.md state for one decision.
+`StateBuilder(ctx, mode)` is the per-game helper players use (feeds `ctx.log()` into a tracker).
+
+- `tracker.js` rebuilds the battle from one side's protocol lines only (never Showdown's objects): HP (own exact,
+  opponent as Champions' public `floor(100*hp/maxhp)`, min 1), status and sleep/toxic counters, boosts (incl. Psych
+  Up, Baton Pass, Haze, White Herb...), volatiles, field and side conditions with durations, Ally Switch, megas,
+  forme changes, Illusion, and reveals of moves/items/abilities (from `[from] item:`/`[from] ability:` tags,
+  `-item`, `-enditem`, `-mega`, Frisk, Trace...). It also emits structured events (move order, per-hit damage
+  with crit/effectiveness/spread flags) for inference.
+- Verified against Showdown's internal state at every decision of 2,000+ random and heuristic games
+  (`harness/test/tracker.test.js`; `TRACKER_SWEEP=600 TRACKER_SEED=20000 node --test --test-name-pattern=sweep
+  test/tracker.test.js` for a big sweep): weather/terrain/Trick Room/Tailwind/screen durations, HP, status, boosts,
+  Fake Out availability, protect counter, Taunt/Encore/Yawn/Perish durations, choice lock, sleep/toxic counters.
+- OTS: opponent species/ability/item/moves from the sheet (item loss/changes from the log win); no SP/nature.
+  CTS: only what the log revealed (`item: "?"` until seen, `ability: ""` unless revealed or the species has a single
+  ability, e.g. a Mega). Tested: no CTS state ever contains an unrevealed move/item (`harness/test/state.test.js`).
+
+Conventions (please mirror in the engine):
+- Durations (`weatherTurns`, `terrainTurns`, `trickRoom`, `gravity`, side conditions, `taunt:N`, `encore:N:move`,
+  `yawn:N`, `perishsong:N`, `disable:N:move`) are **Showdown's remaining `duration` at decision time**: the effect is
+  still active for N more end-of-turn residuals (Tailwind used on turn 3 reads 3 at turn 4 and ends after turn 6;
+  `perishsong:3` faints at the end of the third turn from now). Rock / Light Clay / Terrain Extender durations use
+  the setter's item when known (own team, OTS sheet, or revealed); in CTS an unrevealed item counts as no item.
+- `confusion:N` = turns **elapsed** since confused (the real duration is random). `statusTurns`: sleep = number of
+  turns already spent asleep (Champions sleep lasts 2 turns with p=1/3, 3 with p=2/3); toxic = Showdown's stage.
+- `protect_count:N` = consecutive successful Protect/Detect/... uses including Wide Guard and Quick Guard (they feed
+  Showdown's counter too), reset by a failed protect and by Feint/Phantom Force breaking it. Next success chance is
+  1/3^min(N,6).
+- `fakeoutused` = the pokemon has taken a move action since it came in (Showdown `activeMoveActions > 0`, which also
+  counts confusion self-hits and being fully paralysed/asleep), so Fake Out / First Impression fail.
+- `substitute:HP` for our own pokemon (HP when created); just `substitute` for the opponent (HP unknown).
+- Opponent `hpPercent` is the public value; derive HP as `floor`-consistent: hp in [p, p+1) % of max HP.
+- Opponent `pokemon` always lists the 6 from team preview (preview order) with `revealed` and `brought` (probability
+  it was brought: 1 if seen, else uniform over the remaining picks unless inference says otherwise).
+
 ### Teams (`teams/gen.js`)
 
 `node teams/gen.js --n 100 --seed 1` → `teams/sample/generated.txt` (Showdown teambuilder backup format: one
@@ -67,6 +109,22 @@ by Showdown's `TeamValidator`.
 - Showdown draws a random gender at battle creation when a set has none (one PRNG call per Pokémon). The harness
   always fills genders (`fixGenders`) so the PRNG stream starts clean at team preview.
 
+## Interface notes / requests for agent 1
+
+The state JSON carries a few fields beyond the ARCHITECTURE schema; all optional, safe to ignore:
+- `"options": [[...], [...]]`: per active slot, every legal Showdown choice string for this request (targets, mega,
+  switches; `pass` for empty slots). Lets the engine skip re-deriving legality; the stub engine uses it.
+- `"forceSwitch": [bool, bool]` on `"switch"` requests: which slots must be replaced. **Needed**: without it a switch
+  request does not say which slot is empty.
+- `"midTurn": true`, `"lastChoice"` and per-active-pokemon `"acted": bool` on switch requests in the middle of a
+  turn (U-turn, Volt Switch, Flip Turn, Parting Shot, Eject Button/Pack, Emergency Exit). The rest of that turn
+  still runs after the switch: `acted` says who already moved, `lastChoice` is our own choice for the turn; the
+  opponent's remaining actions are unknown. Single-turn volatiles (`protect`, `helpinghand`, `followme`,
+  `ragepowder`, `wideguard`...) only appear in mid-turn states.
+- Opponent pokemon: `"brought"` (probability), `"ppUsed": {move: n}`, and in CTS mode `"sets"`: weighted candidate
+  sets from `harness/infer.js` (see step 3) for the engine to sample from.
+- `"pickedSize": 4` on team preview.
+
 ## Next
 
-State export and the protocol tracker (step 2).
+CTS set inference (step 3).
