@@ -92,7 +92,8 @@ impl PreviewResult {
     }
 }
 
-pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64) -> PreviewResult {
+/// `horizon`: turns a playout runs before the evaluation scores it (30: in effect to the end).
+pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64, horizon: u16) -> PreviewResult {
     let t0 = Instant::now();
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
@@ -134,7 +135,7 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
                             .map(|&idx| {
                                 let (i, j) = (idx / cols, idx % cols);
                                 let picks = if side == 0 { [mine[i], theirs[j]] } else { [theirs[j], mine[i]] };
-                                let v = playout(b, picks, &mut rng, 30);
+                                let v = playout(b, picks, &mut rng, horizon);
                                 (idx, if side == 0 { v } else { 1.0 - v })
                             })
                             .collect::<Vec<_>>()

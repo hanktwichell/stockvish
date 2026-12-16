@@ -217,6 +217,8 @@ pub struct SearchPlayer {
     pub greedy_pick: bool,
     /// Team preview by the playout matrix game for this many ms (spec `p=MS`); 0: the matchup heuristic.
     pub preview_ms: u64,
+    /// Turns a preview playout runs before the evaluation (spec `ph=N`, default 30).
+    pub preview_horizon: u16,
 }
 
 impl Player for SearchPlayer {
@@ -225,7 +227,7 @@ impl Player for SearchPlayer {
     }
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
         if self.preview_ms > 0 {
-            let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64());
+            let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon);
             return r.pick(&mut self.rng);
         }
         super::preview::heuristic_preview(b, side, &mut self.rng)
@@ -277,6 +279,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 last: None,
                 greedy_pick: parts.contains(&"max"),
                 preview_ms: parts.iter().find_map(|p| p.strip_prefix("p=").and_then(|x| x.parse().ok())).unwrap_or(0),
+                preview_horizon: parts.iter().find_map(|p| p.strip_prefix("ph=").and_then(|x| x.parse().ok())).unwrap_or(30),
             })
         }
         _ => panic!("unknown player {spec}"),
