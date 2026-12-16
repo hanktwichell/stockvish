@@ -217,7 +217,7 @@ pub struct SearchPlayer {
     pub greedy_pick: bool,
     /// Team preview by the playout matrix game for this many ms (spec `p=MS`); 0: the matchup heuristic.
     pub preview_ms: u64,
-    /// Turns a preview playout runs before the evaluation (spec `ph=N`, default 30).
+    /// Turns a preview playout runs before the evaluation (spec `ph=N`, default 3).
     pub preview_horizon: u16,
 }
 
@@ -279,7 +279,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 last: None,
                 greedy_pick: parts.contains(&"max"),
                 preview_ms: parts.iter().find_map(|p| p.strip_prefix("p=").and_then(|x| x.parse().ok())).unwrap_or(0),
-                preview_horizon: parts.iter().find_map(|p| p.strip_prefix("ph=").and_then(|x| x.parse().ok())).unwrap_or(30),
+                preview_horizon: parts.iter().find_map(|p| p.strip_prefix("ph=").and_then(|x| x.parse().ok())).unwrap_or(3),
             })
         }
         _ => panic!("unknown player {spec}"),

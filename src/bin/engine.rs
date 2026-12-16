@@ -75,7 +75,7 @@ fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, m
     };
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
-        let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 30);
+        let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3);
         let pick = r.pick(rng);
         writeln!(out, "info playouts {} value {:.3}", r.playouts, r.value).ok();
         let mut pol: Vec<(f32, String)> =

@@ -70,7 +70,7 @@ fn main() {
                 }
                 let theirs = &gauntlet[k].1;
                 let b = Battle::new([ours.as_slice(), theirs.as_slice()]);
-                let plan = preview_search(&b, 0, ms, 1, seed ^ k as u64, 30);
+                let plan = preview_search(&b, 0, ms, 1, seed ^ k as u64, 3);
                 let mut r = Xoshiro::new(seed.wrapping_mul(0x9E3779B97F4A7C15) ^ k as u64);
                 let score: f32 = (0..games).map(|_| play(&player, ours, theirs, &plan, r.next_u64())).sum();
                 let mut order: Vec<usize> = (0..plan.options.len()).collect();

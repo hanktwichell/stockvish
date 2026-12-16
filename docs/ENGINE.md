@@ -121,3 +121,14 @@ See the log at the end of this file.
   had fitted the ladder usage teams. The usage priors now blend the real teams in (tools/blend_real.py:
   data/usage_chaos.json + teams/real -> data/usage.json), and team building runs on a pool with their 163 sets
   (teams/pool/pool_real.txt) against a gauntlet of the real teams (counted twice) and the 100 usage teams.
+- 28-feature weights trained on 5,000 new games (gen 3): held-out log loss 0.4644 against gen012's 0.4649 on the
+  same games; at 100 ms they tie gen012 197-203. An MLP (16 hidden) overfits (best 0.4604, then worse). The linear
+  evaluation looks saturated on these features; gen012 stays the default.
+- Showdown with the real teams, paired, 300 ms a turn, against agent 2's heuristic player: open sheets 46-14 (77%),
+  closed sheets 44-16 (73%); no illegal choices in 1,074 decisions. Engine against itself with closed sheets,
+  1,000 ms against 250 ms: 30-30, so more time buys little now.
+- Simulator, real teams: team preview by the playout matrix game (1 s) over the matchup heuristic 160-140 (+23);
+  3-turn playouts (then the evaluation) over playouts to the end 160-140 (+23); the two-turn phase (d0.5) over
+  none 157-143 (+16). None significant alone.
+- Team preview by the playout matrix game with 3-turn playouts against the matchup heuristic: 321-279 over 600 games
+  (+24 Elo). The engine's `teampreview` and `teamplan` now use 3-turn playouts.
