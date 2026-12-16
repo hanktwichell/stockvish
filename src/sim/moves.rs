@@ -1,0 +1,2289 @@
+//! Move execution: Showdown's runMove, useMove, trySpreadMoveHit and its hit steps, spreadMoveHit, effects.
+
+use super::damage::ActiveMove;
+use super::effects::Cause;
+use super::{apply_mod, chain, modv, Ctx, M1};
+use crate::dex::*;
+use crate::ids::ids;
+use crate::state::*;
+
+/// Moves that charge for a turn before hitting (semi-invulnerable ones marked).
+fn two_turn(id: MoveId) -> Option<bool> {
+    let k = ids();
+    if id == k.m_fly || id == k.m_bounce || id == k.m_dig || id == k.m_dive || id == k.m_phantomforce || id == k.m_shadowforce {
+        Some(true)
+    } else if id == k.m_solarbeam || id == k.m_solarblade || id == k.m_electroshot || id == k.m_meteorbeam || id == k.m_skullbash
+        || id == k.m_skyattack || id == k.m_freezeshock || id == k.m_iceburn || id == k.m_geomancy || id == k.m_razorwind
+    {
+        Some(false)
+    } else {
+        None
+    }
+}
+
+impl Battle {
+    /// Whether any Pokémon still has a move or switch queued this turn (Showdown's queue.willAct).
+    fn will_act(&self) -> bool {
+        self.queue[..self.qlen as usize].iter().any(|a| matches!(a.kind, ActionKind::Move | ActionKind::Switch | ActionKind::Mega))
+    }
+
+    /// The queued move action of the Pokémon at `p`, if it hasn't moved yet.
+    fn queued_move(&self, p: Pos) -> Option<&Action> {
+        let me = self.mon(p)?.team_index;
+        self.queue[..self.qlen as usize]
+            .iter()
+            .find(|a| a.kind == ActionKind::Move && a.side == p.side && a.slot == p.slot && a.mon == me)
+    }
+
+    // ------------------------------------------------------------------ runMove
+
+    pub fn run_move(&mut self, cx: &mut Ctx, p: Pos, ms: u8, target_loc: i8, priority: i8) {
+        let k = ids();
+        let d = dex();
+        {
+            let m = self.mm(p);
+            m.move_actions = m.move_actions.saturating_add(1);
+        }
+        let mut m = *self.m(p);
+        // locked / charging moves take over
+        let mut target_loc = target_loc;
+        let mut mid = if ms == 4 { k.m_struggle } else { m.moves[ms as usize] };
+        let mut locked = false;
+        if let Some((lm, _, loc)) = m.vol.locked_move {
+            mid = lm;
+            target_loc = loc;
+            locked = true;
+        }
+        let charging_now = m.vol.charging;
+        if let Some((cm, loc)) = charging_now {
+            mid = cm;
+            target_loc = loc;
+            locked = true;
+        }
+        let mv = d.mv(mid);
+
+        // ---- BeforeMove
+        if m.vol.recharge {
+            self.mm(p).vol.recharge = false;
+            cx.add(|| format!("|cant|{}|recharge", self.ident(p)));
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
+        if m.status == Status::Slp {
+            let dec = if self.ability(p) == k.a_earlybird { 2 } else { 1 };
+            let t = m.status_turns.saturating_sub(dec);
+            self.mm(p).status_turns = t;
+            if t == 0 {
+                self.cure_status(cx, p);
+            } else {
+                cx.add(|| format!("|cant|{}|slp", self.ident(p)));
+                if !mv.sleep_usable {
+                    self.mm(p).move_this_turn_failed = true;
+                    self.clear_lock_on_fail(p);
+                    return;
+                }
+            }
+        }
+        if m.status == Status::Frz {
+            let thaws = mv.has(flags::DEFROST);
+            if !thaws {
+                let t = m.status_turns.saturating_sub(1);
+                self.mm(p).status_turns = t;
+                if t == 0 || cx.chance(1, 4) {
+                    self.cure_status(cx, p);
+                } else {
+                    cx.add(|| format!("|cant|{}|frz", self.ident(p)));
+                    self.mm(p).move_this_turn_failed = true;
+                    return;
+                }
+            }
+        }
+        m = *self.m(p);
+        if m.vol.flinch {
+            cx.add(|| format!("|cant|{}|flinch", self.ident(p)));
+            if self.ability(p) == k.a_steadfast {
+                self.boost(cx, p, &[0, 0, 0, 0, 1, 0, 0], Some(p), None, false);
+            }
+            self.mm(p).move_this_turn_failed = true;
+            self.clear_lock_on_fail(p);
+            return;
+        }
+        if m.vol.disable_turns > 0 && m.vol.disable_move == mid && !locked {
+            cx.add(|| format!("|cant|{}|Disable", self.ident(p)));
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
+        if m.vol.throat_chop > 0 && mv.has(flags::SOUND) {
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
+        if m.vol.heal_block > 0 && mv.has(flags::HEAL) {
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
+        if m.vol.taunt_turns > 0 && mv.is_status() && mid != k.m_struggle {
+            cx.add(|| format!("|cant|{}|move: Taunt", self.ident(p)));
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
+        if self.field.gravity > 0 && mv.has(flags::GRAVITY) {
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
+        if m.vol.confusion > 0 {
+            let c = m.vol.confusion - 1;
+            self.mm(p).vol.confusion = c;
+            if c == 0 {
+                cx.add(|| format!("|-end|{}|confusion", self.ident(p)));
+            } else if cx.chance(1, 3) {
+                let dmg = self.confusion_damage(cx, p);
+                cx.add(|| format!("|-activate|{}|confusion", self.ident(p)));
+                self.damage(cx, p, dmg, Cause::Other);
+                self.mm(p).move_this_turn_failed = true;
+                self.clear_lock_on_fail(p);
+                return;
+            }
+        }
+        if self.m(p).status == Status::Par && cx.chance(1, 8) {
+            cx.add(|| format!("|cant|{}|par", self.ident(p)));
+            self.mm(p).move_this_turn_failed = true;
+            self.clear_lock_on_fail(p);
+            return;
+        }
+
+        // ---- PP, last move, choice lock
+        if !locked && ms < 4 {
+            let mm = self.mm(p);
+            mm.pp[ms as usize] = mm.pp[ms as usize].saturating_sub(1);
+        }
+        {
+            let mm = self.mm(p);
+            mm.last_move = Some(mid);
+            mm.move_this_turn = Some(mid);
+        }
+        let it = self.item(p);
+        if d.item(it).is_choice && self.m(p).vol.choice_lock.is_none() && mid != k.m_struggle {
+            self.mm(p).vol.choice_lock = Some(mid);
+        }
+        let ok = self.use_move(cx, p, mid, target_loc, priority, locked);
+        self.mm_opt_failed(p, !ok);
+        // lock bookkeeping for Outrage-likes
+        if self.is_active_alive(p) {
+            if let Some((lm, left, loc)) = self.m(p).vol.locked_move {
+                if left <= 1 {
+                    self.mm(p).vol.locked_move = None;
+                    self.try_confuse(cx, p, None, None);
+                } else {
+                    self.mm(p).vol.locked_move = Some((lm, left - 1, loc));
+                }
+            } else if ok && (mid == k.m_outrage || mid == k.m_petaldance || mid == k.m_thrash || mid == k.m_ragingfury) {
+                let turns = 1 + cx.random(2) as u8; // 2-3 turns in all
+                self.mm(p).vol.locked_move = Some((mid, turns, target_loc));
+            }
+        }
+        self.update_all(cx);
+    }
+
+    fn mm_opt_failed(&mut self, p: Pos, failed: bool) {
+        if let Some(m) = self.mon_mut(p) {
+            m.move_this_turn_failed = failed;
+        }
+    }
+
+    fn clear_lock_on_fail(&mut self, p: Pos) {
+        let m = self.mm(p);
+        m.vol.locked_move = None;
+        m.vol.charging = None;
+    }
+
+    fn confusion_damage(&mut self, cx: &mut Ctx, p: Pos) -> u32 {
+        let m = self.m(p);
+        let atk = Battle::boost_mult(m.stats[ATK] as u32, m.boosts[B_ATK]);
+        let def = Battle::boost_mult(m.stats[DEF] as u32, m.boosts[B_DEF]);
+        let level = m.level as u32;
+        let base = ((2 * level / 5 + 2) * 40 * atk / def.max(1)) / 50 + 2;
+        (base * (100 - cx.random(16)) / 100).max(1)
+    }
+
+    // ------------------------------------------------------------------ targets
+
+    /// Showdown's getTarget (Champions version): the Pokémon the move goes at before redirection.
+    fn get_target(&self, cx: &mut Ctx, p: Pos, am: &ActiveMove, loc: i8) -> Option<Pos> {
+        let t = am.target;
+        match t {
+            Target::User | Target::AllySide | Target::AllyTeam | Target::Allies | Target::All | Target::FoeSide => return Some(p),
+            Target::AdjacentAlly => return self.ally_alive(p),
+            Target::AdjacentAllyOrSelf => {
+                if let Some(q) = p.from_loc(loc) {
+                    if self.is_active_alive(q) {
+                        return Some(q);
+                    }
+                }
+                return Some(p);
+            }
+            _ => {}
+        }
+        if t != Target::RandomNormal {
+            if let Some(q) = p.from_loc(loc) {
+                if q == p {
+                    return None;
+                }
+                if self.is_active_alive(q) {
+                    return Some(q);
+                }
+                if q.side == p.side {
+                    // a fainted ally: the move fails at it
+                    return Some(q);
+                }
+            }
+        }
+        // random foe
+        let foes: Vec<Pos> = self.foes_alive(p).collect();
+        match foes.len() {
+            0 => Some(Pos::new(p.foe_side(), 0)),
+            1 => Some(foes[0]),
+            _ => Some(foes[cx.random(2) as usize]),
+        }
+    }
+
+    /// getMoveTargets: the list hit (spread lists, redirection, Dragon Darts).
+    fn get_move_targets(&self, p: Pos, am: &mut ActiveMove, target: Pos) -> Vec<Pos> {
+        let k = ids();
+        let mut out = vec![];
+        match am.target {
+            Target::AllAdjacent => {
+                if let Some(a) = self.ally_alive(p) {
+                    out.push(a);
+                }
+                out.extend(self.foes_alive(p));
+                // Showdown: allies first, then foes (in slot order)
+                out.sort_by_key(|q| (q.side != p.side, q.slot));
+            }
+            Target::AllAdjacentFoes => out.extend(self.foes_alive(p)),
+            Target::Allies => {
+                out.push(p);
+                if let Some(a) = self.ally_alive(p) {
+                    out.push(a);
+                }
+                out.sort_by_key(|q| q.slot);
+            }
+            Target::User | Target::AllySide | Target::AllyTeam | Target::All | Target::FoeSide => out.push(p),
+            _ => {
+                let mut t = target;
+                if !self.is_active_alive(t) && t.side != p.side {
+                    // chosen foe fainted: retarget at random (done by get_target); nothing alive
+                    return vec![];
+                }
+                if !self.is_active_alive(t) {
+                    return vec![];
+                }
+                // redirection (Follow Me, Rage Powder, Lightning Rod, Storm Drain)
+                if am.target.needs_choice() && t.side != p.side {
+                    t = self.redirect(p, am, t);
+                }
+                if am.id == k.m_dragondarts {
+                    let other = t.ally();
+                    if t.side != p.side && self.is_active_alive(other) && self.is_active_alive(t) {
+                        out.push(t);
+                        out.push(other);
+                        return out;
+                    }
+                }
+                out.push(t);
+            }
+        }
+        out
+    }
+
+    fn redirect(&self, p: Pos, am: &ActiveMove, t: Pos) -> Pos {
+        let k = ids();
+        let sa = self.ability(p);
+        if sa == k.a_stalwart || sa == k.a_propellertail {
+            return t;
+        }
+        // center of attention on the target's side
+        for slot in 0..2 {
+            let q = Pos::new(t.side as usize, slot);
+            if !self.is_active_alive(q) {
+                continue;
+            }
+            let m = self.m(q);
+            if m.vol.follow_me {
+                return q;
+            }
+            if m.vol.rage_powder {
+                let att = self.m(p);
+                let powder_immune = att.has_type(Type::Grass) || sa == k.a_overcoat || self.item(p) == k.i_safetygoggles;
+                if !powder_immune {
+                    return q;
+                }
+            }
+        }
+        // Lightning Rod / Storm Drain: any other active Pokémon draws the move
+        let draw = match am.typ {
+            Type::Electric => Some(k.a_lightningrod),
+            Type::Water => Some(k.a_stormdrain),
+            _ => None,
+        };
+        if let Some(a) = draw {
+            if self.ability(t) == a {
+                return t;
+            }
+            let mut best: Option<Pos> = None;
+            for q in Battle::all_positions() {
+                if q == p || !self.is_active_alive(q) {
+                    continue;
+                }
+                if self.ability(q) == a {
+                    best = Some(q);
+                    break;
+                }
+            }
+            if let Some(q) = best {
+                return q;
+            }
+        }
+        t
+    }
+
+    // ------------------------------------------------------------------ useMove
+
+    /// Returns whether the move succeeded (Showdown's moveResult).
+    pub fn use_move(&mut self, cx: &mut Ctx, p: Pos, mid: MoveId, loc: i8, priority: i8, locked: bool) -> bool {
+        let k = ids();
+        let d = dex();
+        let mv = d.mv(mid);
+        let mut am = ActiveMove::new(mid);
+        am.priority = priority;
+        let sa = self.ability(p);
+        if sa == k.a_prankster && mv.is_status() {
+            am.prankster = true;
+        }
+        // ModifyType
+        self.modify_type(p, &mut am);
+        // ModifyMove
+        if sa == k.a_sheerforce && (mv.secondaries.iter().any(|_| true) || mv.has_sheer_force) {
+            am.sheer_force = true;
+        }
+        if sa == k.a_infiltrator {
+            am.infiltrates = true;
+        }
+        if mid == k.m_expandingforce && self.field.terrain == Terrain::Psychic && self.is_grounded(p) {
+            am.target = Target::AllAdjacentFoes;
+        }
+        cx.add(|| format!("|move|{}|{}", self.ident(p), mv.name));
+
+        let target = match self.get_target(cx, p, &am, loc) {
+            Some(t) => t,
+            None => {
+                cx.add(|| "|-fail|notarget".into());
+                return false;
+            }
+        };
+        let mut targets = self.get_move_targets(p, &mut am, target);
+
+        // TryMove (the user's checks): Armor Tail and co., charge turns, Fake Out, Sucker Punch
+        if !self.try_move(cx, p, &am, &targets, target, locked, loc) {
+            return false;
+        }
+        if mv.selfdestruct && (mid == k.m_explosion || mid == k.m_selfdestruct || mid == k.m_mistyexplosion || mid == k.m_memento || mid == k.m_healingwish || mid == k.m_lunardance) {
+            // selfdestruct: 'always' moves faint the user before hitting
+            if mid == k.m_explosion || mid == k.m_selfdestruct || mid == k.m_mistyexplosion {
+                self.faint_queue_push(p);
+            }
+        }
+        let result = match am.target {
+            Target::All | Target::FoeSide | Target::AllySide | Target::AllyTeam => self.try_move_hit_field(cx, p, &am),
+            _ => {
+                if targets.is_empty() {
+                    cx.add(|| "|-fail|notarget".into());
+                    return false;
+                }
+                self.try_spread_move_hit(cx, p, &mut am, &mut targets)
+            }
+        };
+        if (mid == k.m_memento || mid == k.m_healingwish || mid == k.m_lunardance) && self.mon(p).map_or(false, |m| m.hp > 0) {
+            if result || mid != k.m_memento {
+                if mid != k.m_memento || result {
+                    self.faint_queue_push(p);
+                }
+            }
+        }
+        if result && self.is_active_alive(p) {
+            self.after_move_self(cx, p, &am);
+        }
+        result
+    }
+
+    fn modify_type(&self, p: Pos, am: &mut ActiveMove) {
+        let k = ids();
+        let sa = self.ability(p);
+        let mv = dex().mv(am.id);
+        if am.id == k.m_weatherball {
+            am.typ = match self.weather_for(p) {
+                Weather::Sun => Type::Fire,
+                Weather::Rain => Type::Water,
+                Weather::Sand => Type::Rock,
+                Weather::Snow => Type::Ice,
+                Weather::None => Type::Normal,
+            };
+            if sa == k.a_megasol {
+                am.typ = Type::Fire;
+            }
+        }
+        if am.id == k.m_terrainpulse && self.is_grounded(p) {
+            am.typ = match self.field.terrain {
+                Terrain::Electric => Type::Electric,
+                Terrain::Grassy => Type::Grass,
+                Terrain::Misty => Type::Fairy,
+                Terrain::Psychic => Type::Psychic,
+                Terrain::None => Type::Normal,
+            };
+        }
+        if am.category != Category::Status && am.typ == Type::Normal && am.id != k.m_weatherball && am.id != k.m_terrainpulse && am.id != k.m_struggle {
+            let to = if sa == k.a_pixilate {
+                Some(Type::Fairy)
+            } else if sa == k.a_aerilate {
+                Some(Type::Flying)
+            } else if sa == k.a_refrigerate {
+                Some(Type::Ice)
+            } else if sa == k.a_galvanize {
+                Some(Type::Electric)
+            } else if sa == k.a_dragonize {
+                Some(Type::Dragon)
+            } else {
+                None
+            };
+            if let Some(t) = to {
+                am.typ = t;
+                am.type_changer = true;
+            }
+        }
+        if sa == k.a_liquidvoice && mv.has(flags::SOUND) {
+            am.typ = Type::Water;
+        }
+        let _ = M1;
+    }
+
+    /// Showdown's TryMove event and the move's own onTry / onTryMove.
+    fn try_move(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, targets: &[Pos], target: Pos, locked: bool, loc: i8) -> bool {
+        let k = ids();
+        let mid = am.id;
+        // charging turn
+        if let Some(semi) = two_turn(mid) {
+            let charged = self.m(p).vol.charging.is_some();
+            if charged {
+                self.mm(p).vol.charging = None;
+            } else {
+                let w = self.weather_for(p);
+                let skip = (matches!(mid, x if x == k.m_solarbeam || x == k.m_solarblade) && w == Weather::Sun)
+                    || (mid == k.m_electroshot && w == Weather::Rain);
+                if mid == k.m_electroshot || mid == k.m_meteorbeam {
+                    self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), Some(mid), false);
+                }
+                if !skip {
+                    if self.item(p) == k.i_powerherb_or_none() {
+                        self.consume_item(cx, p);
+                    } else {
+                        cx.add(|| format!("|-prepare|{}|{}", self.ident(p), dex().mv(mid).name));
+                        self.mm(p).vol.charging = Some((mid, loc));
+                        let _ = semi;
+                        return false;
+                    }
+                }
+            }
+        }
+        // Armor Tail / Queenly Majesty / Dazzling: priority moves at their side
+        if am.priority > 0 || (am.prankster && dex().mv(mid).priority >= 0 && am.priority > 0) {
+            let targ_all = am.target == Target::All;
+            if am.target != Target::FoeSide && !(targ_all && (mid == k.m_perishsong)) {
+                for q in self.foes_alive(p).collect::<Vec<_>>() {
+                    let qa = self.ability(q);
+                    if (qa == k.a_armortail || qa == k.a_queenlymajesty || qa == k.a_dazzling) && !self.ability_ignored(q, Some(p), Some(mid)) {
+                        if targ_all || target.side == q.side {
+                            cx.add(|| format!("|cant|{}|ability: Armor Tail", self.ident(p)));
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        if (mid == k.m_fakeout || mid == k.m_firstimpression) && self.m(p).move_actions > 1 {
+            cx.add(|| "|-fail|".into());
+            return false;
+        }
+        if mid == k.m_suckerpunch || mid == k.m_thunderclap {
+            let t = targets.first().copied().unwrap_or(target);
+            let ok = self.is_active_alive(t)
+                && self.queued_move(t).map_or(false, |a| {
+                    let tm = self.m(t);
+                    let id = if a.arg == 4 { k.m_struggle } else { tm.moves[a.arg as usize] };
+                    !dex().mv(id).is_status() || id == k.m_mefirst
+                });
+            if !ok {
+                cx.add(|| "|-fail|".into());
+                return false;
+            }
+        }
+        if mid == k.m_poltergeist {
+            let t = targets.first().copied().unwrap_or(target);
+            if !self.is_active_alive(t) || self.m(t).item == NO_ITEM {
+                return false;
+            }
+        }
+        if mid == k.m_steelroller && self.field.terrain == Terrain::None {
+            return false;
+        }
+        if mid == k.m_burnup && !self.m(p).has_type(Type::Fire) {
+            return false;
+        }
+        if (mid == k.m_auroraveil) && self.weather() != Weather::Snow {
+            return false;
+        }
+        let _ = locked;
+        true
+    }
+
+    // ------------------------------------------------------------------ field / side moves
+
+    fn try_move_hit_field(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove) -> bool {
+        let k = ids();
+        let mid = am.id;
+        let mv = dex().mv(mid);
+        let side = p.side as usize;
+        let foe = p.foe_side();
+        // stalling side moves (Wide Guard, Quick Guard)
+        if mv.stalling && !self.stall_check(cx, p) {
+            return false;
+        }
+        let ok = if mid == k.m_tailwind {
+            if self.sides[side].cond.tailwind > 0 {
+                false
+            } else {
+                self.sides[side].cond.tailwind = 4;
+                // Wind Rider / Wind Power on the user's side
+                for slot in 0..2 {
+                    let q = Pos::new(side, slot);
+                    if self.is_active_alive(q) && self.ability(q) == k.a_windrider {
+                        self.boost(cx, q, &[1, 0, 0, 0, 0, 0, 0], Some(q), None, false);
+                    }
+                }
+                true
+            }
+        } else if mid == k.m_trickroom {
+            if self.field.trick_room > 0 {
+                self.field.trick_room = 0;
+            } else {
+                self.field.trick_room = 5;
+            }
+            true
+        } else if mid == k.m_gravity {
+            if self.field.gravity > 0 {
+                false
+            } else {
+                self.field.gravity = 5;
+                true
+            }
+        } else if mid == k.m_magicroom {
+            self.field.magic_room = if self.field.magic_room > 0 { 0 } else { 5 };
+            true
+        } else if mid == k.m_wonderroom {
+            self.field.wonder_room = if self.field.wonder_room > 0 { 0 } else { 5 };
+            true
+        } else if mid == k.m_wideguard {
+            self.sides[side].cond.wide_guard = true;
+            self.add_stall(p);
+            true
+        } else if mid == k.m_quickguard {
+            self.sides[side].cond.quick_guard = true;
+            self.add_stall(p);
+            true
+        } else if mid == k.m_matblock {
+            if self.m(p).active_turns > 0 {
+                false
+            } else {
+                self.sides[side].cond.mat_block = true;
+                true
+            }
+        } else if mid == k.m_craftyshield {
+            self.sides[side].cond.crafty_shield = true;
+            true
+        } else if mid == k.m_reflect || mid == k.m_lightscreen || mid == k.m_auroraveil {
+            let turns = if self.item(p) == k.i_lightclay { 8 } else { 5 };
+            let c = &mut self.sides[side].cond;
+            let slot = if mid == k.m_reflect {
+                &mut c.reflect
+            } else if mid == k.m_lightscreen {
+                &mut c.light_screen
+            } else {
+                &mut c.aurora_veil
+            };
+            if *slot > 0 {
+                false
+            } else {
+                *slot = turns;
+                true
+            }
+        } else if mid == k.m_safeguard_or_none() {
+            if self.sides[side].cond.safeguard > 0 {
+                false
+            } else {
+                self.sides[side].cond.safeguard = 5;
+                true
+            }
+        } else if mid == k.m_stealthrock {
+            if self.sides[foe].cond.stealth_rock {
+                false
+            } else {
+                self.sides[foe].cond.stealth_rock = true;
+                true
+            }
+        } else if mid == k.m_spikes {
+            if self.sides[foe].cond.spikes >= 3 {
+                false
+            } else {
+                self.sides[foe].cond.spikes += 1;
+                true
+            }
+        } else if mid == k.m_toxicspikes {
+            if self.sides[foe].cond.toxic_spikes >= 2 {
+                false
+            } else {
+                self.sides[foe].cond.toxic_spikes += 1;
+                true
+            }
+        } else if mid == k.m_stickyweb {
+            if self.sides[foe].cond.sticky_web {
+                false
+            } else {
+                self.sides[foe].cond.sticky_web = true;
+                true
+            }
+        } else if mid == k.m_haze {
+            for q in Battle::all_positions() {
+                if let Some(m) = self.mon_mut(q) {
+                    m.boosts = [0; 7];
+                }
+            }
+            true
+        } else if mid == k.m_perishsong {
+            let mut any = false;
+            for q in Battle::all_positions() {
+                if !self.is_active_alive(q) {
+                    continue;
+                }
+                if self.ability(q) == k.a_soundproof && q != p && !self.ability_ignored(q, Some(p), Some(mid)) {
+                    continue;
+                }
+                if self.m(q).vol.perish == 0 {
+                    self.mm(q).vol.perish = 4;
+                    any = true;
+                }
+            }
+            any
+        } else if mid == k.m_courtchange {
+            let (a, b) = (self.sides[0].cond, self.sides[1].cond);
+            self.sides[0].cond = b;
+            self.sides[1].cond = a;
+            true
+        } else if let Some(w) = mv.weather.as_deref() {
+            let wt = Weather::parse(w);
+            if wt == Weather::None {
+                false
+            } else {
+                self.set_weather(cx, wt, Some(p))
+            }
+        } else if let Some(t) = mv.terrain.as_deref() {
+            let tt = Terrain::parse(t);
+            self.set_terrain(cx, tt, Some(p))
+        } else if mv.boosts.is_some() && am.target == Target::AllySide {
+            // e.g. side-wide boosts (Howl targets allies in data as 'allies')
+            let b = mv.boosts.unwrap();
+            let mut any = false;
+            for slot in 0..2 {
+                let q = Pos::new(side, slot);
+                if self.is_active_alive(q) {
+                    any |= self.boost(cx, q, &b, Some(p), Some(mid), false);
+                }
+            }
+            any
+        } else if am.target == Target::AllyTeam {
+            // Heal Bell / Aromatherapy style: cure the team
+            for i in 0..self.sides[side].n as usize {
+                self.sides[side].mons[i].status = Status::None;
+            }
+            true
+        } else {
+            // unmodelled field move: treat as a no-op success
+            true
+        };
+        if !ok {
+            cx.add(|| format!("|-fail|{}", self.ident(p)));
+        }
+        ok
+    }
+
+    /// Protect-like success check (Showdown's onPrepareHit: willAct && StallMove).
+    fn stall_check(&mut self, cx: &mut Ctx, p: Pos) -> bool {
+        if !self.will_act() {
+            self.mm(p).vol.stall_counter = 1;
+            return false;
+        }
+        let c = self.m(p).vol.stall_counter;
+        if c > 1 && !cx.chance(1, c as u32) {
+            self.mm(p).vol.stall_counter = 1;
+            return false;
+        }
+        true
+    }
+
+    fn add_stall(&mut self, p: Pos) {
+        let m = self.mm(p);
+        m.vol.stall_counter = if m.vol.stall_counter > 1 { (m.vol.stall_counter * 3).min(729) } else { 3 };
+        m.vol.stall_active = true;
+    }
+
+    // ------------------------------------------------------------------ trySpreadMoveHit
+
+    fn try_spread_move_hit(&mut self, cx: &mut Ctx, p: Pos, am: &mut ActiveMove, targets: &mut Vec<Pos>) -> bool {
+        let k = ids();
+        let mid = am.id;
+        let mv = dex().mv(mid);
+        if targets.len() > 1 && mid != k.m_dragondarts {
+            am.spread_hit = true;
+        }
+        // Try / PrepareHit: stalling moves
+        if mv.stalling && !self.stall_check(cx, p) {
+            cx.add(|| format!("|-fail|{}", self.ident(p)));
+            return false;
+        }
+        if mid == k.m_allyswitch_or_none() && self.ally_alive(p).is_none() {
+            return false;
+        }
+        let mut any_failure = false;
+        // step 1: invulnerability (semi-invulnerable charging moves)
+        targets.retain(|&t| {
+            let ok = !self.is_semi_invulnerable(t, p);
+            if !ok {
+                any_failure = true;
+            }
+            ok
+        });
+        // step 2: TryHit (protect, wide guard, absorbing abilities, terrain...)
+        let mut i = 0;
+        while i < targets.len() {
+            let t = targets[i];
+            if !self.step_try_hit(cx, p, am, t) {
+                targets.remove(i);
+                any_failure = true;
+            } else {
+                i += 1;
+            }
+        }
+        // step 3: type immunity
+        targets.retain(|&t| {
+            let immune = if am.category == Category::Status {
+                !am.ignore_immunity && self.move_immune(p, t, am)
+            } else {
+                self.move_immune(p, t, am)
+            };
+            if immune {
+                any_failure = true;
+                cx.add(|| format!("|-immune|{}", self.ident(t)));
+            }
+            !immune
+        });
+        // step 4: TryImmunity: Prankster vs Dark, powder vs Grass, and the move's own
+        targets.retain(|&t| {
+            let ok = self.step_try_immunity(p, am, t);
+            if !ok {
+                any_failure = true;
+                cx.add(|| format!("|-immune|{}", self.ident(t)));
+            }
+            ok
+        });
+        // step 5: accuracy
+        let mut i = 0;
+        while i < targets.len() {
+            let t = targets[i];
+            if !self.accuracy_check(cx, p, am, t) {
+                cx.add(|| format!("|-miss|{}|{}", self.ident(p), self.ident(t)));
+                targets.remove(i);
+                any_failure = true;
+                if self.item(p) == k.i_blunderpolicy_or_none() {
+                    self.consume_item(cx, p);
+                    self.boost(cx, p, &[0, 0, 0, 0, 2, 0, 0], Some(p), None, false);
+                }
+            } else {
+                i += 1;
+            }
+        }
+        // step 6: break protection
+        if mv.breaks_protect {
+            for &t in targets.iter() {
+                if let Some(m) = self.mon_mut(t) {
+                    m.vol.protect = ProtectKind::None;
+                }
+                let c = &mut self.sides[t.side as usize].cond;
+                c.wide_guard = false;
+                c.quick_guard = false;
+                c.mat_block = false;
+                c.crafty_shield = false;
+            }
+        }
+        if targets.is_empty() {
+            let _ = any_failure;
+            return false;
+        }
+        // step 7: the hit loop
+        self.hit_loop(cx, p, am, targets)
+    }
+
+    fn is_semi_invulnerable(&self, t: Pos, src: Pos) -> bool {
+        let k = ids();
+        if t == src || !self.is_active_alive(t) {
+            return false;
+        }
+        if self.ability(src) == k.a_noguard || self.ability(t) == k.a_noguard {
+            return false;
+        }
+        match self.m(t).vol.charging {
+            Some((m, _)) => two_turn(m) == Some(true),
+            None => false,
+        }
+    }
+
+    /// TryHit: Protect and friends, Wide Guard, Quick Guard, Psychic Terrain, absorbing abilities, Good as Gold,
+    /// Soundproof, Bulletproof, Magic Bounce (bounced moves just fail here), the move's own onTryHit.
+    fn step_try_hit(&mut self, cx: &mut Ctx, p: Pos, am: &mut ActiveMove, t: Pos) -> bool {
+        let k = ids();
+        let mid = am.id;
+        let mv = dex().mv(mid);
+        let foe = t.side != p.side;
+        if t != p {
+            // Protect-likes
+            let prot = self.m(t).vol.protect;
+            if prot != ProtectKind::None && am.has(flags::PROTECT) {
+                let is_status = am.category == Category::Status;
+                let blocks = match prot {
+                    ProtectKind::KingsShield | ProtectKind::SilkTrap | ProtectKind::Obstruct => !is_status,
+                    _ => true,
+                };
+                if blocks {
+                    // Champions: Piercing Drill / Unseen Fist hit through for a quarter with contact moves
+                    let sa = self.ability(p);
+                    let contact = am.has(flags::CONTACT) && self.item(p) != k.i_protectivepads && self.item(p) != k.i_punchingglove_contact(am);
+                    if (sa == k.a_piercingdrill || sa == k.a_unseenfist_or_none()) && am.has(flags::CONTACT) && !is_status {
+                        am.z_broken = true;
+                    } else {
+                        cx.add(|| format!("|-activate|{}|move: Protect", self.ident(t)));
+                        if contact {
+                            match prot {
+                                ProtectKind::SpikyShield => {
+                                    let d = (self.m(p).maxhp as u32 / 8).max(1);
+                                    self.damage(cx, p, d, Cause::Other);
+                                }
+                                ProtectKind::KingsShield => {
+                                    self.boost(cx, p, &[-1, 0, 0, 0, 0, 0, 0], Some(t), None, false);
+                                }
+                                ProtectKind::BanefulBunker => {
+                                    self.try_set_status(cx, p, Status::Psn, Some(t), None);
+                                }
+                                ProtectKind::BurningBulwark => {
+                                    self.try_set_status(cx, p, Status::Brn, Some(t), None);
+                                }
+                                ProtectKind::SilkTrap => {
+                                    self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], Some(t), None, false);
+                                }
+                                ProtectKind::Obstruct => {
+                                    self.boost(cx, p, &[0, -2, 0, 0, 0, 0, 0], Some(t), None, false);
+                                }
+                                _ => {}
+                            }
+                        }
+                        return false;
+                    }
+                }
+            }
+            let tc = self.sides[t.side as usize].cond;
+            // Wide Guard: spread moves
+            if tc.wide_guard && (mv.target == Target::AllAdjacent || mv.target == Target::AllAdjacentFoes || am.target == Target::AllAdjacentFoes) {
+                cx.add(|| format!("|-activate|{}|move: Wide Guard", self.ident(t)));
+                return false;
+            }
+            // Quick Guard: priority moves
+            if tc.quick_guard && am.priority > 0 && am.has(flags::PROTECT) {
+                return false;
+            }
+            if tc.mat_block && foe && am.category != Category::Status && am.has(flags::PROTECT) {
+                return false;
+            }
+            if tc.crafty_shield && am.category == Category::Status && foe && mv.target != Target::All {
+                return false;
+            }
+            // Psychic Terrain blocks priority moves at grounded foes
+            if foe && self.field.terrain == Terrain::Psychic && am.priority > 0 && self.is_grounded(t) {
+                cx.add(|| format!("|-activate|{}|move: Psychic Terrain", self.ident(t)));
+                return false;
+            }
+            // abilities
+            let ta = self.target_ability(t, p, mid);
+            if ta != NO_ABILITY {
+                let heal_q = |b: &Battle| (b.m(t).maxhp as u32 / 4).max(1);
+                if am.typ == Type::Electric && am.category != Category::Status || (am.typ == Type::Electric && mid == k.m_thunderwave) {
+                    if ta == k.a_voltabsorb {
+                        let h = heal_q(self);
+                        self.heal(cx, t, h);
+                        return false;
+                    }
+                    if ta == k.a_lightningrod {
+                        self.boost(cx, t, &[0, 0, 1, 0, 0, 0, 0], Some(t), None, false);
+                        return false;
+                    }
+                    if ta == k.a_motordrive {
+                        self.boost(cx, t, &[0, 0, 0, 0, 1, 0, 0], Some(t), None, false);
+                        return false;
+                    }
+                }
+                if am.typ == Type::Water {
+                    if ta == k.a_waterabsorb || ta == k.a_dryskin {
+                        let h = heal_q(self);
+                        self.heal(cx, t, h);
+                        return false;
+                    }
+                    if ta == k.a_stormdrain {
+                        self.boost(cx, t, &[0, 0, 1, 0, 0, 0, 0], Some(t), None, false);
+                        return false;
+                    }
+                }
+                if am.typ == Type::Fire {
+                    if ta == k.a_flashfire {
+                        self.mm(t).vol.flash_fire = true;
+                        cx.add(|| format!("|-start|{}|ability: Flash Fire", self.ident(t)));
+                        return false;
+                    }
+                    if ta == k.a_wellbakedbody {
+                        self.boost(cx, t, &[0, 2, 0, 0, 0, 0, 0], Some(t), None, false);
+                        return false;
+                    }
+                }
+                if am.typ == Type::Grass && ta == k.a_sapsipper {
+                    self.boost(cx, t, &[1, 0, 0, 0, 0, 0, 0], Some(t), None, false);
+                    return false;
+                }
+                if am.typ == Type::Ground && ta == k.a_eartheater {
+                    let h = heal_q(self);
+                    self.heal(cx, t, h);
+                    return false;
+                }
+                if am.has(flags::WIND) && ta == k.a_windrider {
+                    self.boost(cx, t, &[1, 0, 0, 0, 0, 0, 0], Some(t), None, false);
+                    return false;
+                }
+                if am.has(flags::SOUND) && ta == k.a_soundproof {
+                    return false;
+                }
+                if am.has(flags::BULLET) && ta == k.a_bulletproof {
+                    return false;
+                }
+                if foe && am.category == Category::Status && ta == k.a_goodasgold {
+                    cx.add(|| format!("|-immune|{}|[from] ability: Good as Gold", self.ident(t)));
+                    return false;
+                }
+                if foe && am.category == Category::Status && am.has(flags::REFLECTABLE) && ta == k.a_magicbounce {
+                    return false;
+                }
+                if !foe && ta == k.a_telepathy_or_none() && am.category != Category::Status {
+                    return false;
+                }
+            }
+            // ally Soundproof covers... (Showdown: onAllyTryHitSide for soundproof)
+            if am.has(flags::REFLECTABLE) && foe && self.m(t).vol.magic_coat {
+                return false;
+            }
+        }
+        // the move's own onTryHit
+        if mid == k.m_helpinghand {
+            // fails if the ally has already moved this turn (and didn't just switch in)
+            let tm = self.m(t);
+            if !tm.newly_switched && self.queued_move(t).is_none() {
+                return false;
+            }
+        }
+        if mid == k.m_yawn {
+            let tm = self.m(t);
+            if tm.status != Status::None || tm.vol.yawn > 0 {
+                return false;
+            }
+            if self.is_grounded(t) && matches!(self.field.terrain, Terrain::Electric | Terrain::Misty) {
+                return false;
+            }
+        }
+        if mid == k.m_brickbreak || mid == k.m_psychicfangs || mid == k.m_ragingbull {
+            if t.side != p.side {
+                let c = &mut self.sides[t.side as usize].cond;
+                c.reflect = 0;
+                c.light_screen = 0;
+                c.aurora_veil = 0;
+            }
+        }
+        true
+    }
+
+    fn step_try_immunity(&self, p: Pos, am: &ActiveMove, t: Pos) -> bool {
+        let k = ids();
+        let mv = dex().mv(am.id);
+        if am.prankster && t.side != p.side && self.m(t).has_type(Type::Dark) && am.category == Category::Status && t != p {
+            return false;
+        }
+        if am.has(flags::POWDER) && t != p {
+            let tm = self.m(t);
+            if tm.has_type(Type::Grass) || self.ability(t) == k.a_overcoat || self.item(t) == k.i_safetygoggles {
+                return false;
+            }
+        }
+        if am.id == k.m_leechseed && self.m(t).has_type(Type::Grass) {
+            return false;
+        }
+        if am.id == k.m_thunderwave && (self.m(t).has_type(Type::Ground)) {
+            return false;
+        }
+        let _ = mv;
+        true
+    }
+
+    fn accuracy_check(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, t: Pos) -> bool {
+        let k = ids();
+        let mv = dex().mv(am.id);
+        let mut acc = match mv.accuracy {
+            None => return true,
+            Some(a) => a as u32,
+        };
+        // self-targeted status moves always hit
+        if mv.target == Target::User && am.category == Category::Status {
+            return true;
+        }
+        if am.id == k.m_toxic && self.m(p).has_type(Type::Poison) {
+            return true;
+        }
+        if self.ability(p) == k.a_noguard || self.ability(t) == k.a_noguard {
+            return true;
+        }
+        if self.m(t).vol.glaive_rush > 0 {
+            return true;
+        }
+        let w = self.weather_for(t);
+        if am.id == k.m_hurricane || am.id == k.m_thunder {
+            match w {
+                Weather::Rain => return true,
+                Weather::Sun => acc = 50,
+                _ => {}
+            }
+        }
+        if am.id == k.m_blizzard && self.weather() == Weather::Snow {
+            return true;
+        }
+        if t.side == p.side && false {
+            return true;
+        }
+        // ModifyAccuracy
+        let mut md = M1;
+        let sa = self.ability(p);
+        if sa == k.a_compoundeyes {
+            md = chain(md, 5325);
+        }
+        if sa == k.a_hustle && am.category == Category::Physical {
+            md = chain(md, 3277);
+        }
+        if self.item(p) == k.i_widelens {
+            md = chain(md, 4505);
+        }
+        if self.item(p) == k.i_zoomlens && self.queued_move(t).is_none() {
+            md = chain(md, 4915);
+        }
+        let ta = self.target_ability(t, p, am.id);
+        if ta == k.a_sandveil && self.weather() == Weather::Sand {
+            md = chain(md, 3277);
+        }
+        if ta == k.a_snowcloak && self.weather() == Weather::Snow {
+            md = chain(md, 3277);
+        }
+        if self.item(t) == k.i_brightpowder {
+            md = chain(md, 3686);
+        }
+        if self.field.gravity > 0 {
+            md = chain(md, 6840);
+        }
+        if md != M1 {
+            acc = apply_mod(acc, md);
+        }
+        // accuracy / evasion stages
+        let mut boost = self.m(p).boosts[B_ACC] as i32;
+        if !mv.ignore_evasion && sa != k.a_mindseye && sa != k.a_keeneye {
+            boost -= self.m(t).boosts[B_EVA] as i32;
+        }
+        if ta == k.a_unaware {
+            boost = -(self.m(t).boosts[B_EVA] as i32).min(0) * 0 + boost.min(boost) - self.m(p).boosts[B_ACC] as i32 * 0;
+        }
+        let boost = boost.clamp(-6, 6);
+        if boost > 0 {
+            acc = acc * (3 + boost as u32) / 3;
+        } else if boost < 0 {
+            acc = acc * 3 / (3 + (-boost) as u32);
+        }
+        if acc >= 100 && boost >= 0 && md >= M1 {
+            // Showdown still rolls for 100% accuracy; random(100) < 100 always passes
+        }
+        cx.chance(acc, 100)
+    }
+
+    // ------------------------------------------------------------------ hit loop
+
+    fn hit_loop(&mut self, cx: &mut Ctx, p: Pos, am: &mut ActiveMove, targets: &mut Vec<Pos>) -> bool {
+        let k = ids();
+        let mid = am.id;
+        let mv = dex().mv(mid);
+        let mut hits = 1u8;
+        if let Some((lo, hi)) = mv.multihit {
+            if lo == 2 && hi == 5 {
+                if self.ability(p) == k.a_skilllink {
+                    hits = 5;
+                } else {
+                    hits = [2u8, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5][cx.random(20) as usize];
+                    if hits < 4 && self.item(p) == k.i_loadeddice {
+                        hits = 5 - cx.random(2) as u8;
+                    }
+                }
+            } else if lo == hi {
+                hits = lo;
+                if hits == 10 && self.item(p) == k.i_loadeddice {
+                    hits -= cx.random(7) as u8;
+                }
+            } else {
+                hits = cx.rng.range(lo as u32, hi as u32 + 1) as u8;
+            }
+        }
+        let smart = mid == k.m_dragondarts && targets.len() == 2;
+        if smart {
+            hits = 2;
+        }
+        let mut total_damage = 0u32;
+        let mut any_hit = false;
+        let mut damage_by_target: Vec<(Pos, u32)> = targets.iter().map(|&t| (t, 0u32)).collect();
+        let mut hit = 1u8;
+        let mut did = vec![false; targets.len()];
+        while hit <= hits {
+            if !self.is_active_alive(p) && hit > 1 {
+                break;
+            }
+            if hit > 1 && self.m(p).status == Status::Slp && !mv.sleep_usable {
+                break;
+            }
+            let hit_targets: Vec<Pos> = if smart { vec![targets[(hit - 1) as usize]] } else { targets.clone() };
+            if hit_targets.iter().all(|&t| !self.is_active_alive(t)) {
+                break;
+            }
+            am.hit = hit;
+            if mv.multiaccuracy && hit > 1 {
+                let t = hit_targets[0];
+                if !self.accuracy_check(cx, p, am, t) {
+                    break;
+                }
+            }
+            let res = self.spread_move_hit(cx, p, am, &hit_targets);
+            let mut any_this = false;
+            for (j, &t) in hit_targets.iter().enumerate() {
+                if let Some(dmg) = res[j] {
+                    any_this = true;
+                    let idx = targets.iter().position(|&x| x == t).unwrap();
+                    did[idx] = true;
+                    damage_by_target[idx].1 += dmg;
+                    total_damage += dmg;
+                }
+            }
+            if !any_this {
+                break;
+            }
+            any_hit = true;
+            self.update_all(cx);
+            if !self.is_active_alive(p) && targets.len() == 1 {
+                hit += 1;
+                break;
+            }
+            hit += 1;
+        }
+        if hit == 1 || !any_hit {
+            return false;
+        }
+        if mv.multihit.is_some() {
+            let n = hit - 1;
+            cx.add(|| format!("|-hitcount|{}|{}", "?", n));
+        }
+        // recoil
+        if total_damage > 0 && self.is_active_alive(p) {
+            self.apply_recoil(cx, p, am, total_damage);
+        }
+        // Rage Fist counter etc.
+        for &(t, dmg) in &damage_by_target {
+            if self.mon(t).is_some() && t != p && dmg > 0 {
+                let m = self.mm(t);
+                m.times_attacked = m.times_attacked.saturating_add(if smart { 1 } else { hit - 1 });
+            }
+        }
+        // AfterMoveSecondary (per target): Eject Button, Red Card
+        if !am.sheer_force {
+            for (j, &(t, dmg)) in damage_by_target.iter().enumerate() {
+                if !did[j] || !self.is_active_alive(t) || t == p || am.category == Category::Status {
+                    continue;
+                }
+                let _ = dmg;
+                if self.item(t) == k.i_ejectbutton && self.can_switch(t.side as usize) && !self.any_switch_flag() {
+                    self.mm(t).switch_flag = true;
+                    self.consume_item(cx, t);
+                } else if self.item(t) == k.i_redcard && self.is_active_alive(p) && t.side != p.side && self.can_switch(p.side as usize) {
+                    self.consume_item(cx, t);
+                    self.drag_out(cx, p);
+                }
+            }
+        }
+        true
+    }
+
+    fn any_switch_flag(&self) -> bool {
+        Battle::all_positions().iter().any(|&q| self.mon(q).map_or(false, |m| m.switch_flag))
+    }
+
+    fn apply_recoil(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, total: u32) {
+        let k = ids();
+        let mv = dex().mv(am.id);
+        if am.id == k.m_struggle {
+            let d = ((self.m(p).maxhp as f64 / 4.0).round() as u32).max(1);
+            self.damage(cx, p, d, Cause::Other);
+            return;
+        }
+        if mv.mind_blown_recoil {
+            let d = (self.m(p).maxhp as f64 / 2.0).round() as u32;
+            self.damage(cx, p, d.max(1), Cause::Other);
+            return;
+        }
+        if let Some((n, dd)) = mv.recoil {
+            if self.ability(p) == k.a_rockhead {
+                return;
+            }
+            let r = ((total as f64 * n as f64 / dd as f64).round() as u32).max(1);
+            self.damage(cx, p, r, Cause::Other);
+        }
+    }
+
+    /// Red Card / Roar: the Pokémon at `p` is replaced by a random benched one.
+    fn drag_out(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return;
+        }
+        if self.ability(p) == k.a_suctioncups || self.m(p).vol.ingrain {
+            return;
+        }
+        let bench: Vec<usize> = self.switchable(p.side as usize).collect();
+        if bench.is_empty() {
+            return;
+        }
+        let pick = bench[cx.random(bench.len() as u32) as usize];
+        self.switch_in(cx, p, pick as u8, true);
+        self.run_switch_effects(cx, &[p]);
+    }
+
+    // ------------------------------------------------------------------ spreadMoveHit
+
+    /// One hit on each target. Returns, per target, the damage dealt (Some(0) for a status move's success),
+    /// or None where the hit failed.
+    fn spread_move_hit(&mut self, cx: &mut Ctx, p: Pos, am: &mut ActiveMove, targets: &[Pos]) -> Vec<Option<u32>> {
+        let k = ids();
+        let mid = am.id;
+        let mv = dex().mv(mid);
+        let mut res: Vec<Option<u32>> = vec![Some(0); targets.len()];
+        let mut sub_hit = vec![false; targets.len()];
+        let mut damaged: Vec<(Pos, u32, i8, bool)> = vec![];
+        // TryPrimaryHit: substitutes
+        for (j, &t) in targets.iter().enumerate() {
+            if !self.is_active_alive(t) {
+                res[j] = None;
+                continue;
+            }
+            if t != p && self.m(t).vol.substitute > 0 && !am.has(flags::BYPASSSUB) && !am.has(flags::SOUND) && !am.infiltrates {
+                if am.category == Category::Status {
+                    res[j] = None;
+                    continue;
+                }
+                sub_hit[j] = true;
+            }
+        }
+        // damage
+        if am.category != Category::Status {
+            for (j, &t) in targets.iter().enumerate() {
+                if res[j].is_none() {
+                    continue;
+                }
+                // Pollen Puff at an ally heals instead
+                if mid == k.m_pollenpuff && t.side == p.side {
+                    let h = self.m(t).maxhp as u32 / 2;
+                    self.heal(cx, t, h);
+                    continue;
+                }
+                match self.get_damage(cx, p, t, am) {
+                    None => {
+                        res[j] = None;
+                        cx.add(|| format!("|-immune|{}", self.ident(t)));
+                    }
+                    Some(dr) => {
+                        if cx.logging() {
+                            if dr.crit {
+                                cx.add(|| format!("|-crit|{}", self.ident(t)));
+                            }
+                            if dr.type_mod > 0 {
+                                cx.add(|| format!("|-supereffective|{}", self.ident(t)));
+                            } else if dr.type_mod < 0 {
+                                cx.add(|| format!("|-resisted|{}", self.ident(t)));
+                            }
+                        }
+                        if sub_hit[j] {
+                            let sub = self.m(t).vol.substitute as u32;
+                            let left = sub.saturating_sub(dr.damage);
+                            self.mm(t).vol.substitute = left as u16;
+                            res[j] = Some(0);
+                            continue;
+                        }
+                        let dealt = self.damage(cx, t, dr.damage, Cause::Move(p, mid));
+                        res[j] = Some(dealt);
+                        damaged.push((t, dealt, dr.type_mod, dr.crit));
+                        // drain
+                        if let Some((n, dd)) = mv.drain {
+                            if dealt > 0 && self.is_active_alive(p) {
+                                let h = (dealt as f64 * n as f64 / dd as f64).round() as u32;
+                                if self.item(p) == k.i_bigroot {
+                                    let h2 = apply_mod(h, 5324);
+                                    self.heal(cx, p, h2);
+                                } else {
+                                    self.heal(cx, p, h);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // move effects
+        for (j, &t) in targets.iter().enumerate() {
+            if res[j].is_none() || sub_hit[j] {
+                continue;
+            }
+            let ok = self.run_move_effects(cx, p, am, t);
+            if !ok && am.category == Category::Status {
+                res[j] = None;
+            }
+        }
+        // self effects (once)
+        let any_ok = res.iter().any(|r| r.is_some());
+        if any_ok && self.is_active_alive(p) {
+            if let Some(b) = mv.self_boosts {
+                let roll = cx.random(100);
+                if mv.self_chance.map_or(true, |c| roll < c as u32) {
+                    self.boost(cx, p, &b, Some(p), Some(mid), false);
+                }
+            }
+            if let Some(v) = mv.self_volatile.as_deref() {
+                self.add_self_volatile(cx, p, v, mid);
+            }
+        }
+        // secondaries
+        if !am.sheer_force && !mv.secondaries.is_empty() {
+            for (j, &t) in targets.iter().enumerate() {
+                if res[j].is_none() || sub_hit[j] || !self.is_active_alive(t) {
+                    continue;
+                }
+                let ta = self.target_ability(t, p, mid);
+                let shielded = t != p && (ta == k.a_shielddust || self.item(t) == k.i_covertcloak);
+                for sec in &mv.secondaries {
+                    let roll = cx.random(100);
+                    let chance = sec.chance.unwrap_or(100) as u32;
+                    let chance = if self.ability(p) == k.a_serenegrace { chance * 2 } else { chance };
+                    if roll >= chance {
+                        continue;
+                    }
+                    if let Some(sb) = sec.self_boosts {
+                        if self.is_active_alive(p) {
+                            self.boost(cx, p, &sb, Some(p), Some(mid), true);
+                        }
+                    }
+                    if shielded {
+                        continue;
+                    }
+                    if !self.is_active_alive(t) {
+                        continue;
+                    }
+                    if let Some(st) = sec.status {
+                        self.try_set_status(cx, t, st, Some(p), Some(mid));
+                    }
+                    if let Some(v) = sec.volatile.as_deref() {
+                        self.add_target_volatile(cx, p, t, v, mid, true);
+                    }
+                    if let Some(b) = sec.boosts {
+                        self.boost(cx, t, &b, Some(p), Some(mid), true);
+                    }
+                    self.secondary_special(cx, p, t, mid);
+                }
+            }
+        }
+        // DamagingHit reactions, then the move's onAfterHit
+        for &(t, dealt, tm, crit) in &damaged {
+            self.on_damaging_hit(cx, p, t, am, dealt, tm, crit);
+        }
+        for &(t, _, _, _) in &damaged {
+            self.after_hit(cx, p, t, am);
+        }
+        // Poison Touch (attacker), Rocky Helmet etc. are in on_damaging_hit
+        // self-switch (U-turn, Parting Shot...)
+        if mv.self_switch && self.is_active_alive(p) && self.can_switch(p.side as usize) {
+            let parting_ok = !(mid == k.m_partingshot) || res.iter().any(|r| r.is_some());
+            if parting_ok && any_ok {
+                self.mm(p).switch_flag = true;
+            }
+        }
+        res
+    }
+
+    /// Showdown's runMoveEffects for one target: the move's main effect.
+    fn run_move_effects(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, t: Pos) -> bool {
+        let k = ids();
+        let mid = am.id;
+        let mv = dex().mv(mid);
+        let mut ok = am.category != Category::Status;
+        let mut did_something = false;
+        if !self.is_active_alive(t) {
+            return ok;
+        }
+        // special moves
+        if let Some(r) = self.special_effect(cx, p, t, am) {
+            return r;
+        }
+        if let Some(b) = mv.boosts {
+            if self.boost(cx, t, &b, Some(p), Some(mid), false) {
+                did_something = true;
+            } else if am.category == Category::Status {
+                return false;
+            }
+        }
+        if let Some((n, d)) = mv.heal {
+            let m = self.m(t);
+            if m.hp >= m.maxhp {
+                return false;
+            }
+            let amt = (m.maxhp as f64 * n as f64 / d as f64).round() as u32;
+            self.heal(cx, t, amt);
+            did_something = true;
+        }
+        if let Some(st) = mv.status {
+            if !self.try_set_status(cx, t, st, Some(p), Some(mid)) {
+                if am.category == Category::Status {
+                    cx.add(|| format!("|-fail|{}", self.ident(t)));
+                    return false;
+                }
+            } else {
+                did_something = true;
+            }
+        }
+        if let Some(v) = mv.volatile.as_deref() {
+            if self.add_target_volatile(cx, p, t, v, mid, false) {
+                did_something = true;
+            } else if am.category == Category::Status {
+                return false;
+            }
+        }
+        if mv.force_switch && am.category == Category::Status {
+            if self.can_switch(t.side as usize) && self.is_active_alive(p) {
+                self.drag_out(cx, t);
+                did_something = true;
+            } else {
+                return false;
+            }
+        }
+        if am.category == Category::Status {
+            ok = did_something || (mv.boosts.is_none() && mv.heal.is_none() && mv.status.is_none() && mv.volatile.is_none());
+        }
+        ok
+    }
+
+    fn add_self_volatile(&mut self, cx: &mut Ctx, p: Pos, v: &str, mid: MoveId) {
+        let k = ids();
+        match v {
+            "mustrecharge" => self.mm(p).vol.recharge = true,
+            "lockedmove" => {}
+            "roost" => self.mm(p).vol.roost = true,
+            "glaiverush" => self.mm(p).vol.glaive_rush = 2,
+            "charge" => self.mm(p).vol.charge = true,
+            _ => {
+                let _ = (cx, mid, k);
+            }
+        }
+    }
+
+    /// Volatile statuses from moves (main effect or secondary). Returns whether it was applied.
+    fn add_target_volatile(&mut self, cx: &mut Ctx, p: Pos, t: Pos, v: &str, mid: MoveId, secondary: bool) -> bool {
+        let k = ids();
+        match v {
+            "flinch" => {
+                // flinching only works if the target hasn't moved yet
+                if self.queued_move(t).is_some() {
+                    let ta = self.target_ability(t, p, mid);
+                    if ta == k.a_innerfocus {
+                        return false;
+                    }
+                    self.mm(t).vol.flinch = true;
+                    true
+                } else {
+                    false
+                }
+            }
+            "confusion" => self.try_confuse(cx, t, Some(p), Some(mid)),
+            "protect" => {
+                self.mm(t).vol.protect = ProtectKind::Protect;
+                self.add_stall(t);
+                true
+            }
+            "spikyshield" | "kingsshield" | "banefulbunker" | "silktrap" | "burningbulwark" | "obstruct" => {
+                self.mm(t).vol.protect = match v {
+                    "spikyshield" => ProtectKind::SpikyShield,
+                    "kingsshield" => ProtectKind::KingsShield,
+                    "banefulbunker" => ProtectKind::BanefulBunker,
+                    "silktrap" => ProtectKind::SilkTrap,
+                    "burningbulwark" => ProtectKind::BurningBulwark,
+                    _ => ProtectKind::Obstruct,
+                };
+                self.add_stall(t);
+                true
+            }
+            "endure" => {
+                self.mm(t).vol.endure = true;
+                self.add_stall(t);
+                true
+            }
+            "helpinghand" => {
+                self.mm(t).vol.helping_hand += 1;
+                true
+            }
+            "followme" => {
+                if self.ally_alive(p).is_none() {
+                    return false;
+                }
+                self.mm(t).vol.follow_me = true;
+                true
+            }
+            "ragepowder" => {
+                if self.ally_alive(p).is_none() {
+                    return false;
+                }
+                self.mm(t).vol.rage_powder = true;
+                true
+            }
+            "taunt" => {
+                let m = self.m(t);
+                if m.vol.taunt_turns > 0 || self.target_ability(t, p, mid) == k.a_oblivious {
+                    return false;
+                }
+                // 3 turns; one more if the target has already moved this turn
+                let extra = if m.active_turns > 0 && self.queued_move(t).is_none() { 1 } else { 0 };
+                self.mm(t).vol.taunt_turns = 3 + extra;
+                self.update_items(cx, t);
+                true
+            }
+            "encore" => {
+                let m = *self.m(t);
+                let Some(last) = m.last_move else { return false };
+                let Some(slot) = m.move_slot(last) else { return false };
+                if m.vol.encore_turns > 0 || m.pp[slot] == 0 || dex().mv(last).has(flags::FAILENCORE) {
+                    return false;
+                }
+                let queued = self.queued_move(t).map(|a| a.arg);
+                let mut turns = 3;
+                match queued {
+                    None => turns += 1,
+                    Some(arg) if arg != slot as u8 && self.item(t) != k.i_mentalherb => {
+                        // Champions: the target's action becomes the encored move, re-queued with its priority
+                        self.change_move_action(cx, t, slot as u8);
+                    }
+                    _ => {}
+                }
+                let mm = self.mm(t);
+                mm.vol.encore_turns = turns;
+                mm.vol.encore_move = slot as u8;
+                self.update_items(cx, t);
+                true
+            }
+            "disable" => {
+                let m = *self.m(t);
+                let Some(last) = m.last_move else { return false };
+                if m.vol.disable_turns > 0 || last == k.m_struggle {
+                    return false;
+                }
+                let extra = if self.queued_move(t).is_none() { 1 } else { 0 };
+                let mm = self.mm(t);
+                mm.vol.disable_turns = 4 + extra;
+                mm.vol.disable_move = last;
+                self.update_items(cx, t);
+                true
+            }
+            "yawn" => {
+                if self.m(t).status != Status::None {
+                    return false;
+                }
+                self.mm(t).vol.yawn = 2;
+                true
+            }
+            "substitute" => {
+                let m = self.m(t);
+                let cost = m.maxhp / 4;
+                if m.vol.substitute > 0 || m.hp <= cost {
+                    return false;
+                }
+                let mm = self.mm(t);
+                mm.hp -= cost;
+                mm.vol.substitute = cost.max(1);
+                true
+            }
+            "leechseed" => {
+                if self.m(t).vol.leech_seed.is_some() {
+                    return false;
+                }
+                self.mm(t).vol.leech_seed = Some((p.side, p.slot));
+                true
+            }
+            "partiallytrapped" => {
+                if self.m(t).vol.partial_trap > 0 {
+                    return false;
+                }
+                let turns = if self.item(p) == k.i_gripclaw_or_none() { 7 } else { 4 + cx.random(2) as u8 };
+                let me = self.m(p).team_index;
+                let mm = self.mm(t);
+                mm.vol.partial_trap = turns;
+                mm.vol.trap_source = Some((p.side, me));
+                true
+            }
+            "saltcure" => {
+                self.mm(t).vol.salt_cure = true;
+                true
+            }
+            "syrupbomb" => {
+                self.mm(t).vol.syrup_bomb = 3;
+                true
+            }
+            "focusenergy" => {
+                if self.m(t).vol.focus_energy {
+                    return false;
+                }
+                self.mm(t).vol.focus_energy = true;
+                true
+            }
+            "dragoncheer" => {
+                self.mm(t).vol.dragon_cheer = true;
+                true
+            }
+            "destinybond" => {
+                self.mm(t).vol.destiny_bond = true;
+                true
+            }
+            "magiccoat" => {
+                self.mm(t).vol.magic_coat = true;
+                true
+            }
+            "imprison" => {
+                self.mm(t).vol.imprison = true;
+                true
+            }
+            "torment" => {
+                self.mm(t).vol.torment = true;
+                true
+            }
+            "healblock" => {
+                self.mm(t).vol.heal_block = 2;
+                true
+            }
+            "aquaring" => {
+                self.mm(t).vol.aqua_ring = true;
+                true
+            }
+            "ingrain" => {
+                self.mm(t).vol.ingrain = true;
+                true
+            }
+            "charge" => {
+                self.mm(t).vol.charge = true;
+                true
+            }
+            "laserfocus" => {
+                self.mm(t).vol.laser_focus = 2;
+                true
+            }
+            "tarshot" => {
+                self.mm(t).vol.tar_shot = true;
+                true
+            }
+            "smackdown" => {
+                self.mm(t).vol.smack_down = true;
+                true
+            }
+            "minimize" => {
+                self.mm(t).vol.minimize = true;
+                true
+            }
+            "gastroacid" => {
+                if dex().ability(self.m(t).ability).cant_suppress {
+                    return false;
+                }
+                self.mm(t).vol.ability_suppressed = true;
+                true
+            }
+            "attract" | "nightmare" | "curse" | "telekinesis" | "embargo" | "electrify" | "powder" | "spotlight" | "octolock" => {
+                let _ = secondary;
+                true
+            }
+            "throatchop" => {
+                self.mm(t).vol.throat_chop = 2;
+                true
+            }
+            "stockpile" => {
+                let m = self.mm(t);
+                if m.vol.stockpile >= 3 {
+                    return false;
+                }
+                m.vol.stockpile += 1;
+                true
+            }
+            _ => true,
+        }
+    }
+
+    /// Secondary effects that are code in Showdown rather than data.
+    fn secondary_special(&mut self, cx: &mut Ctx, p: Pos, t: Pos, mid: MoveId) {
+        let k = ids();
+        if mid == k.m_direclaw {
+            let st = [Status::Psn, Status::Par, Status::Slp][cx.random(3) as usize];
+            self.try_set_status(cx, t, st, Some(p), Some(mid));
+        } else if mid == k.m_throatchop {
+            self.mm(t).vol.throat_chop = 2;
+        } else if mid == k.m_saltcure {
+            self.mm(t).vol.salt_cure = true;
+        } else if mid == k.m_burningjealousy {
+            if self.m(t).stats_raised_this_turn {
+                self.try_set_status(cx, t, Status::Brn, Some(p), Some(mid));
+            }
+        } else if mid == k.m_alluringvoice {
+            if self.m(t).stats_raised_this_turn {
+                self.try_confuse(cx, t, Some(p), Some(mid));
+            }
+        } else if mid == k.m_clearsmog {
+            self.mm(t).boosts = [0; 7];
+        } else if mid == k.m_spiritshackle || mid == k.m_anchorshot {
+            self.mm(t).vol.trapped = true;
+            let me = self.m(p).team_index;
+            self.mm(t).vol.trap_source = Some((p.side, me));
+        } else if mid == k.m_eeriespell {
+            let m = self.m(t);
+            if let Some(last) = m.last_move {
+                if let Some(s) = m.move_slot(last) {
+                    let mm = self.mm(t);
+                    mm.pp[s] = mm.pp[s].saturating_sub(3);
+                }
+            }
+        } else if mid == k.m_ceaselessedge {
+            let s = t.side as usize;
+            if self.sides[s].cond.spikes < 3 {
+                self.sides[s].cond.spikes += 1;
+            }
+        } else if mid == k.m_stoneaxe {
+            self.sides[t.side as usize].cond.stealth_rock = true;
+        }
+    }
+
+    /// Status moves with code in Showdown (onHit / onHitSide / special targets). Returns Some(result) when
+    /// handled.
+    fn special_effect(&mut self, cx: &mut Ctx, p: Pos, t: Pos, am: &ActiveMove) -> Option<bool> {
+        let k = ids();
+        let mid = am.id;
+        let mv = dex().mv(mid);
+        if mid == k.m_partingshot {
+            let r = self.boost(cx, t, &[-1, 0, -1, 0, 0, 0, 0], Some(p), Some(mid), false);
+            // the switch only happens if a stat went down (Mirror Armor still lets it switch)
+            if !r && self.ability(t) != k.a_mirrorarmor {
+                return Some(false);
+            }
+            return Some(true);
+        }
+        if mid == k.m_knockoff || mv.category != Category::Status {
+            return None;
+        }
+        if mid == k.m_roost {
+            let m = self.m(t);
+            if m.hp >= m.maxhp {
+                return Some(false);
+            }
+            let amt = (m.maxhp as f64 / 2.0).round() as u32;
+            self.heal(cx, t, amt);
+            self.mm(t).vol.roost = true;
+            return Some(true);
+        }
+        if mid == k.m_moonlight || mid == k.m_morningsun || mid == k.m_synthesis {
+            let m = self.m(t);
+            if m.hp >= m.maxhp {
+                return Some(false);
+            }
+            let f = match self.weather_for(t) {
+                Weather::Sun => 2.0 / 3.0,
+                Weather::None => 0.5,
+                _ => 0.25,
+            };
+            let amt = (m.maxhp as f64 * f).round() as u32;
+            self.heal(cx, t, amt);
+            return Some(true);
+        }
+        if mid == k.m_shoreup {
+            let m = self.m(t);
+            if m.hp >= m.maxhp {
+                return Some(false);
+            }
+            let f = if self.weather() == Weather::Sand { 2.0 / 3.0 } else { 0.5 };
+            let amt = (m.maxhp as f64 * f).round() as u32;
+            self.heal(cx, t, amt);
+            return Some(true);
+        }
+        if mid == k.m_lifedew || mid == k.m_junglehealing || mid == k.m_lunarblessing {
+            let m = self.m(t);
+            let amt = (m.maxhp as f64 / 4.0).round() as u32;
+            let healed = self.heal(cx, t, amt);
+            if mid != k.m_lifedew && self.m(t).status != Status::None {
+                self.cure_status(cx, t);
+                return Some(true);
+            }
+            return Some(healed > 0);
+        }
+        if mid == k.m_healpulse || mid == k.m_floralhealing {
+            let m = self.m(t);
+            if m.hp >= m.maxhp {
+                return Some(false);
+            }
+            let f = if mid == k.m_floralhealing && self.field.terrain == Terrain::Grassy { 0.75 } else if self.ability(p) == k.a_megalauncher { 0.75 } else { 0.5 };
+            let amt = (m.maxhp as f64 * f).round() as u32;
+            self.heal(cx, t, amt);
+            return Some(true);
+        }
+        if mid == k.m_strengthsap {
+            let m = self.m(t);
+            if m.boosts[B_ATK] == -6 {
+                return Some(false);
+            }
+            let atk = Battle::boost_mult(m.stats[ATK] as u32, m.boosts[B_ATK]);
+            let lowered = self.boost(cx, t, &[-1, 0, 0, 0, 0, 0, 0], Some(p), Some(mid), false);
+            let h = self.heal(cx, p, atk);
+            return Some(lowered || h > 0);
+        }
+        if mid == k.m_bellydrum {
+            let m = self.m(p);
+            let cost = m.maxhp / 2;
+            if m.hp <= cost || m.boosts[B_ATK] >= 6 {
+                return Some(false);
+            }
+            self.mm(p).hp -= cost;
+            self.mm(p).boosts[B_ATK] = 6;
+            return Some(true);
+        }
+        if mid == k.m_clangoroussoul {
+            let m = self.m(p);
+            let cost = m.maxhp / 3;
+            if m.hp <= cost {
+                return Some(false);
+            }
+            self.mm(p).hp -= cost;
+            self.boost(cx, p, &[1, 1, 1, 1, 1, 0, 0], Some(p), Some(mid), false);
+            return Some(true);
+        }
+        if mid == k.m_trick || mid == k.m_switcheroo {
+            if !self.item_removable(t) && self.m(t).item != NO_ITEM || !self.item_removable(p) && self.m(p).item != NO_ITEM {
+                return Some(false);
+            }
+            if self.m(t).item == NO_ITEM && self.m(p).item == NO_ITEM {
+                return Some(false);
+            }
+            let a = self.m(p).item;
+            let b = self.m(t).item;
+            self.mm(p).item = b;
+            self.mm(t).item = a;
+            if a != NO_ITEM {
+                self.mm(p).item_lost = true;
+            }
+            if b != NO_ITEM {
+                self.mm(t).item_lost = true;
+            }
+            self.mm(p).vol.choice_lock = None;
+            self.mm(t).vol.choice_lock = None;
+            return Some(true);
+        }
+        if mid == k.m_allyswitch_or_none() {
+            let a = p.ally();
+            let s = p.side as usize;
+            self.sides[s].active.swap(0, 1);
+            let _ = a;
+            self.add_stall(Pos::new(s, 1 - p.slot as usize));
+            return Some(true);
+        }
+        if mid == k.m_wish {
+            let s = p.side as usize;
+            if self.sides[s].wish[p.slot as usize].0 > 0 {
+                return Some(false);
+            }
+            let hp = self.m(p).maxhp / 2;
+            self.sides[s].wish[p.slot as usize] = (2, hp);
+            return Some(true);
+        }
+        if mid == k.m_haze {
+            return Some(true);
+        }
+        if mid == k.m_topsyturvy {
+            let m = self.mm(t);
+            for b in m.boosts.iter_mut() {
+                *b = -*b;
+            }
+            return Some(true);
+        }
+        if mid == k.m_skillswap {
+            let (a, b) = (self.m(p).ability, self.m(t).ability);
+            self.mm(p).ability = b;
+            self.mm(t).ability = a;
+            return Some(true);
+        }
+        if mid == k.m_entrainment || mid == k.m_roleplay || mid == k.m_doodle {
+            let a = self.m(p).ability;
+            let b = self.m(t).ability;
+            if mid == k.m_entrainment {
+                self.mm(t).ability = a;
+            } else {
+                self.mm(p).ability = b;
+            }
+            return Some(true);
+        }
+        if mid == k.m_worryseed || mid == k.m_simplebeam {
+            let to = if mid == k.m_worryseed { k.a_insomnia } else { k.a_simple };
+            self.mm(t).ability = to;
+            return Some(true);
+        }
+        if mid == k.m_coaching || mid == k.m_howl || mid == k.m_aromaticmist || mid == k.m_decorate {
+            if let Some(b) = mv.boosts {
+                return Some(self.boost(cx, t, &b, Some(p), Some(mid), false));
+            }
+        }
+        if mid == k.m_afteryou || mid == k.m_quash || mid == k.m_instruct {
+            // reorder effects are not modelled
+            return Some(self.queued_move(t).is_some());
+        }
+        if mid == k.m_memento {
+            let r = self.boost(cx, t, &[-2, 0, -2, 0, 0, 0, 0], Some(p), Some(mid), false);
+            return Some(r || true);
+        }
+        if mid == k.m_curse {
+            if self.m(p).has_type(Type::Ghost) {
+                let d = self.m(p).maxhp as u32 / 2;
+                self.damage(cx, p, d, Cause::Other);
+                return Some(true);
+            }
+            return Some(self.boost(cx, p, &[1, 1, 0, 0, -1, 0, 0], Some(p), Some(mid), false));
+        }
+        if mid == k.m_shedtail {
+            return Some(false);
+        }
+        None
+    }
+
+    /// The move's onAfterHit (after damage): Knock Off, Thief and the like.
+    fn after_hit(&mut self, cx: &mut Ctx, p: Pos, t: Pos, am: &ActiveMove) {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return;
+        }
+        if am.id == k.m_knockoff && self.mon(t).is_some() && self.item_removable(t) {
+            let it = self.take_item(t);
+            cx.add(|| format!("|-enditem|{}|{}|[from] move: Knock Off", self.ident(t), dex().item(it).name));
+        }
+        if (am.id == k.m_rapidspin || am.id == k.m_mortalspin) && self.is_active_alive(p) {
+            let c = &mut self.sides[p.side as usize].cond;
+            c.spikes = 0;
+            c.toxic_spikes = 0;
+            c.stealth_rock = false;
+            c.sticky_web = false;
+            if am.id == k.m_mortalspin {
+                // poison is a secondary in data
+            }
+        }
+        if am.id == k.m_smackdown || am.id == k.m_thousandarrows {
+            if let Some(m) = self.mon_mut(t) {
+                m.vol.smack_down = true;
+            }
+        }
+    }
+
+    /// DamagingHit: the target's abilities and items that react to a damaging hit, and the attacker's.
+    fn on_damaging_hit(&mut self, cx: &mut Ctx, p: Pos, t: Pos, am: &ActiveMove, dealt: u32, type_mod: i8, crit: bool) {
+        let k = ids();
+        let _ = dealt;
+        let contact = am.has(flags::CONTACT) && self.mon(p).is_some() && self.item(p) != k.i_protectivepads
+            && !(self.item(p) == k.i_punchingglove && am.has(flags::PUNCH));
+        let t_alive = self.is_active_alive(t);
+        let ta = if self.mon(t).is_some() { self.ability(t) } else { NO_ABILITY };
+        let ignored = self.mon(t).is_some() && self.ability_ignored(t, Some(p), Some(am.id));
+        // abilities of the target (work even if it fainted, as Showdown runs DamagingHit on fainted targets)
+        if self.mon(t).is_some() && !ignored {
+            if contact && (ta == k.a_roughskin || ta == k.a_ironbarbs) && self.is_active_alive(p) {
+                let d = (self.m(p).maxhp as u32 / 8).max(1);
+                self.damage(cx, p, d, Cause::Ability(t));
+            }
+            if contact && ta == k.a_flamebody && self.is_active_alive(p) && cx.chance(3, 10) {
+                self.try_set_status(cx, p, Status::Brn, Some(t), None);
+            }
+            if contact && ta == k.a_static && self.is_active_alive(p) && cx.chance(3, 10) {
+                self.try_set_status(cx, p, Status::Par, Some(t), None);
+            }
+            if contact && ta == k.a_poisonpoint && self.is_active_alive(p) && cx.chance(3, 10) {
+                self.try_set_status(cx, p, Status::Psn, Some(t), None);
+            }
+            if contact && ta == k.a_effectspore && self.is_active_alive(p) && !self.m(p).has_type(Type::Grass) {
+                let r = cx.random(100);
+                if r < 11 {
+                    self.try_set_status(cx, p, Status::Slp, Some(t), None);
+                } else if r < 21 {
+                    self.try_set_status(cx, p, Status::Par, Some(t), None);
+                } else if r < 30 {
+                    self.try_set_status(cx, p, Status::Psn, Some(t), None);
+                }
+            }
+            if ta == k.a_spicyspray && self.is_active_alive(p) {
+                self.try_set_status(cx, p, Status::Brn, Some(t), None);
+            }
+            if contact && (ta == k.a_gooey || ta == k.a_tanglinghair) && self.is_active_alive(p) {
+                self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], Some(t), None, false);
+            }
+            if contact && ta == k.a_cutecharm {
+                // attract not modelled
+            }
+            if t_alive {
+                if ta == k.a_stamina {
+                    self.boost(cx, t, &[0, 1, 0, 0, 0, 0, 0], Some(t), None, false);
+                }
+                if ta == k.a_weakarmor && am.category == Category::Physical {
+                    self.boost(cx, t, &[0, -1, 0, 0, 2, 0, 0], Some(t), None, false);
+                }
+                if ta == k.a_justified && am.typ == Type::Dark {
+                    self.boost(cx, t, &[1, 0, 0, 0, 0, 0, 0], Some(t), None, false);
+                }
+                if ta == k.a_rattled && matches!(am.typ, Type::Bug | Type::Dark | Type::Ghost) {
+                    self.boost(cx, t, &[0, 0, 0, 0, 1, 0, 0], Some(t), None, false);
+                }
+                if ta == k.a_thermalexchange && am.typ == Type::Fire {
+                    self.boost(cx, t, &[1, 0, 0, 0, 0, 0, 0], Some(t), None, false);
+                }
+                if ta == k.a_steamengine_or_none() && matches!(am.typ, Type::Fire | Type::Water) {
+                    self.boost(cx, t, &[0, 0, 0, 0, 6, 0, 0], Some(t), None, false);
+                }
+                if ta == k.a_waterbubble && false {
+                    // passive
+                }
+                if ta == k.a_angerpoint && crit {
+                    self.mm(t).boosts[B_ATK] = 6;
+                }
+                if ta == k.a_cursedbody && self.is_active_alive(p) && cx.chance(3, 10) {
+                    if self.m(p).vol.disable_turns == 0 {
+                        self.mm(p).vol.disable_turns = 4;
+                        self.mm(p).vol.disable_move = am.id;
+                    }
+                }
+                if ta == k.a_toxicdebris && am.category == Category::Physical {
+                    let s = p.side as usize;
+                    if self.sides[s].cond.toxic_spikes < 2 {
+                        self.sides[s].cond.toxic_spikes += 1;
+                    }
+                }
+                if ta == k.a_seedsower {
+                    self.set_terrain(cx, Terrain::Grassy, Some(t));
+                }
+                if ta == k.a_sandspit {
+                    self.set_weather(cx, Weather::Sand, Some(t));
+                }
+                if ta == k.a_electromorphosis {
+                    self.mm(t).vol.charge = true;
+                }
+                if (ta == k.a_berserk || ta == k.a_angershell) && !am.sheer_force {
+                    let m = self.m(t);
+                    let half = m.maxhp as u32 / 2;
+                    if m.hp as u32 <= half && m.hp as u32 + dealt > half {
+                        if ta == k.a_berserk {
+                            self.boost(cx, t, &[0, 0, 1, 0, 0, 0, 0], Some(t), None, false);
+                        } else {
+                            self.boost(cx, t, &[1, -1, 1, -1, 1, 0, 0], Some(t), None, false);
+                        }
+                    }
+                }
+            }
+        }
+        // the target's items
+        if t_alive {
+            let it = self.item(t);
+            if it == k.i_weaknesspolicy && type_mod > 0 {
+                self.consume_item(cx, t);
+                self.boost(cx, t, &[2, 0, 2, 0, 0, 0, 0], Some(t), None, false);
+            } else if it == k.i_airballoon {
+                self.take_item(t);
+                cx.add(|| format!("|-enditem|{}|Air Balloon", self.ident(t)));
+            } else if it == k.i_keeberry_or_none() && am.category == Category::Physical {
+                self.consume_item(cx, t);
+                self.boost(cx, t, &[0, 1, 0, 0, 0, 0, 0], Some(t), None, false);
+            } else if it == k.i_marangaberry_or_none() && am.category == Category::Special {
+                self.consume_item(cx, t);
+                self.boost(cx, t, &[0, 0, 0, 1, 0, 0, 0], Some(t), None, false);
+            }
+        }
+        if self.mon(t).is_some() && contact && self.item(t) == k.i_rockyhelmet && self.is_active_alive(p) {
+            let d = (self.m(p).maxhp as u32 / 6).max(1);
+            self.damage(cx, p, d, Cause::Item);
+        }
+        // the attacker's Poison Touch
+        if contact && self.is_active_alive(p) && self.ability(p) == k.a_poisontouch && t_alive && cx.chance(3, 10) {
+            self.try_set_status(cx, t, Status::Psn, Some(p), None);
+        }
+        // Destiny Bond
+        if self.mon(t).map_or(false, |m| m.hp == 0 && m.vol.destiny_bond) && self.is_active_alive(p) && t.side != p.side {
+            self.faint_queue_push(p);
+        }
+        // KO effects on the attacker (Moxie, Chilling Neigh, Eelevate...)
+        if self.mon(t).map_or(false, |m| m.hp == 0) && self.is_active_alive(p) {
+            let sa = self.ability(p);
+            if sa == k.a_moxie || sa == k.a_chillingneigh {
+                self.boost(cx, p, &[1, 0, 0, 0, 0, 0, 0], Some(p), None, false);
+            } else if sa == k.a_grimneigh {
+                self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), None, false);
+            } else if sa == k.a_beastboost || sa == k.a_eelevate {
+                let m = self.m(p);
+                let mut best = ATK;
+                for s in [DEF, SPA, SPD, SPE] {
+                    if m.stats[s] > m.stats[best] {
+                        best = s;
+                    }
+                }
+                let mut b = [0i8; 7];
+                b[best - 1] = 1;
+                self.boost(cx, p, &b, Some(p), None, false);
+            }
+        }
+    }
+
+    /// After the move, on the user: Life Orb, Shell Bell, Throat Spray.
+    fn after_move_self(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove) {
+        let k = ids();
+        let it = self.item(p);
+        if am.category == Category::Status {
+            return;
+        }
+        let dealt = self.last_dealt_this_move(p);
+        if it == k.i_lifeorb && !am.sheer_force && dealt > 0 && self.ability(p) != k.a_magicguard {
+            let d = (self.m(p).maxhp as u32 / 10).max(1);
+            self.damage(cx, p, d, Cause::Item);
+        } else if it == k.i_shellbell && dealt > 0 {
+            self.heal(cx, p, (dealt / 8).max(1));
+        } else if it == k.i_throatspray && am.has(flags::SOUND) {
+            self.consume_item(cx, p);
+            self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), None, false);
+        }
+    }
+
+    fn last_dealt_this_move(&self, _p: Pos) -> u32 {
+        // Damage dealt by the move this action: any foe or ally took move damage this action.
+        let mut tot = 0;
+        for q in Battle::all_positions() {
+            if let Some(m) = self.mon(q) {
+                tot += m.last_damage_taken as u32;
+            }
+        }
+        tot
+    }
+}
+
+trait MaybeMoreIds {
+    fn i_powerherb_or_none(&self) -> ItemId;
+    fn i_blunderpolicy_or_none(&self) -> ItemId;
+    fn i_gripclaw_or_none(&self) -> ItemId;
+    fn i_keeberry_or_none(&self) -> ItemId;
+    fn i_marangaberry_or_none(&self) -> ItemId;
+    fn i_punchingglove_contact(&self, am: &ActiveMove) -> ItemId;
+    fn a_unseenfist_or_none(&self) -> AbilityId;
+    fn a_telepathy_or_none(&self) -> AbilityId;
+    fn a_steamengine_or_none(&self) -> AbilityId;
+    fn m_safeguard_or_none(&self) -> MoveId;
+    fn m_allyswitch_or_none(&self) -> MoveId;
+}
+
+fn lookup(kind: u8, name: &'static str) -> u16 {
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+    use std::sync::OnceLock;
+    static CACHE: OnceLock<Mutex<HashMap<(u8, &'static str), u16>>> = OnceLock::new();
+    let c = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut g = c.lock().unwrap();
+    *g.entry((kind, name)).or_insert_with(|| {
+        let d = dex();
+        match kind {
+            0 => d.item_id(name).filter(|&x| x != 0).unwrap_or(u16::MAX),
+            1 => d.ability_id(name).filter(|&x| x != 0).unwrap_or(u16::MAX),
+            _ => d.move_id(name).unwrap_or(u16::MAX),
+        }
+    })
+}
+
+impl MaybeMoreIds for crate::ids::Ids {
+    fn i_powerherb_or_none(&self) -> ItemId {
+        lookup(0, "powerherb")
+    }
+    fn i_blunderpolicy_or_none(&self) -> ItemId {
+        lookup(0, "blunderpolicy")
+    }
+    fn i_gripclaw_or_none(&self) -> ItemId {
+        lookup(0, "gripclaw")
+    }
+    fn i_keeberry_or_none(&self) -> ItemId {
+        lookup(0, "keeberry")
+    }
+    fn i_marangaberry_or_none(&self) -> ItemId {
+        lookup(0, "marangaberry")
+    }
+    fn i_punchingglove_contact(&self, am: &ActiveMove) -> ItemId {
+        if am.has(flags::PUNCH) {
+            self.i_punchingglove
+        } else {
+            u16::MAX - 1
+        }
+    }
+    fn a_unseenfist_or_none(&self) -> AbilityId {
+        lookup(1, "unseenfist")
+    }
+    fn a_telepathy_or_none(&self) -> AbilityId {
+        lookup(1, "telepathy")
+    }
+    fn a_steamengine_or_none(&self) -> AbilityId {
+        lookup(1, "steamengine")
+    }
+    fn m_safeguard_or_none(&self) -> MoveId {
+        lookup(2, "safeguard")
+    }
+    fn m_allyswitch_or_none(&self) -> MoveId {
+        self.m_allyswitch
+    }
+}
+
+#[allow(dead_code)]
+fn _unused() {
+    let _ = modv(1.0);
+}

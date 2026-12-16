@@ -1,0 +1,182 @@
+//! Players for self-play and testing: random, greedy (most damage now), and the search engine.
+
+use super::{candidates, search, SearchParams, SearchResult};
+use crate::dex::*;
+use crate::rng::{FixedRng, Rng, Xoshiro};
+use crate::sim::choice::{Choice, SlotChoice, TeamChoice};
+use crate::sim::damage::ActiveMove;
+use crate::sim::Ctx;
+use crate::state::*;
+
+pub trait Player: Send {
+    fn name(&self) -> String;
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice;
+    /// Team preview: 4 team indices, the first two lead. Default: random.
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        random_preview(b.sides[side].n as usize, self.rng())
+    }
+    fn rng(&mut self) -> &mut Xoshiro;
+}
+
+pub fn random_preview(n: usize, rng: &mut Xoshiro) -> TeamChoice {
+    let mut idx: Vec<u8> = (0..n as u8).collect();
+    for i in (1..idx.len()).rev() {
+        let j = rng.random(i as u32 + 1) as usize;
+        idx.swap(i, j);
+    }
+    while idx.len() < 4 {
+        idx.push(idx.len() as u8);
+    }
+    TeamChoice([idx[0], idx[1], idx[2], idx[3]])
+}
+
+pub struct RandomPlayer {
+    pub rng: Xoshiro,
+}
+
+impl Player for RandomPlayer {
+    fn name(&self) -> String {
+        "random".into()
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        let c = b.legal_choices(side, false);
+        c[self.rng.random(c.len() as u32) as usize]
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
+    }
+}
+
+/// Picks, for each slot, the attack and target that do the most damage (as a fraction of the target's HP, a KO
+/// counting extra); Mega Evolves when it can, never switches unless it must.
+pub struct GreedyPlayer {
+    pub rng: Xoshiro,
+}
+
+fn damage_frac(b: &Battle, p: Pos, mid: MoveId, t: Pos) -> f32 {
+    if !b.is_active_alive(t) {
+        return 0.0;
+    }
+    let mut c = *b;
+    let mut r = FixedRng { f: 0.5 };
+    let mut cx = Ctx::new(&mut r);
+    let am = ActiveMove::new(mid);
+    match c.get_damage(&mut cx, p, t, &am) {
+        Some(d) => {
+            let hp = b.m(t).hp.max(1) as f32;
+            let f = (d.damage as f32 / hp).min(1.0);
+            if d.damage as f32 >= hp {
+                f + 0.6
+            } else {
+                f
+            }
+        }
+        None => 0.0,
+    }
+}
+
+pub fn greedy_slot_score(b: &Battle, p: Pos, o: &SlotChoice) -> f32 {
+    let SlotChoice::Move { slot, target, .. } = *o else { return -1.0 };
+    if slot == 4 {
+        return 0.01;
+    }
+    let m = b.m(p);
+    let mid = m.moves[slot as usize];
+    let mv = dex().mv(mid);
+    if mv.is_status() {
+        return 0.05;
+    }
+    match mv.target {
+        Target::AllAdjacentFoes => b.foes_alive(p).map(|t| damage_frac(b, p, mid, t) * 0.75).sum(),
+        Target::AllAdjacent => {
+            let foes: f32 = b.foes_alive(p).map(|t| damage_frac(b, p, mid, t) * 0.75).sum();
+            let ally = b.ally_alive(p).map_or(0.0, |a| damage_frac(b, p, mid, a) * 0.75);
+            foes - 1.2 * ally
+        }
+        _ => match p.from_loc(target) {
+            Some(t) if t.side != p.side => damage_frac(b, p, mid, t),
+            _ => -0.5,
+        },
+    }
+}
+
+impl Player for GreedyPlayer {
+    fn name(&self) -> String {
+        "greedy".into()
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        if b.request != RequestKind::Move {
+            let c = b.legal_choices(side, false);
+            return c[self.rng.random(c.len() as u32) as usize];
+        }
+        let cands = candidates(b, side);
+        let mut best = (f32::MIN, 0usize);
+        for (i, c) in cands.iter().enumerate() {
+            let mut s = 0f32;
+            for slot in 0..2 {
+                let p = Pos::new(side, slot);
+                if b.is_active_alive(p) {
+                    s += greedy_slot_score(b, p, &c.slots[slot]);
+                }
+            }
+            s += self.rng.random(1000) as f32 * 1e-6;
+            if s > best.0 {
+                best = (s, i);
+            }
+        }
+        cands[best.1]
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
+    }
+}
+
+pub struct SearchPlayer {
+    pub params: SearchParams,
+    pub rng: Xoshiro,
+    pub last: Option<SearchResult>,
+    /// Play the most likely choice instead of sampling the mixed strategy.
+    pub greedy_pick: bool,
+}
+
+impl Player for SearchPlayer {
+    fn name(&self) -> String {
+        format!("search{}ms/d{}", self.params.time_ms, self.params.deep)
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        let c = b.legal_choices(side, false);
+        if c.len() == 1 {
+            return c[0];
+        }
+        self.params.seed = self.rng.next_u64();
+        let r = search(b, side, &self.params);
+        let ch = if self.greedy_pick { r.best() } else { r.pick(&mut self.rng) };
+        self.last = Some(r);
+        ch
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
+    }
+}
+
+/// A player from a spec: `random`, `greedy`, `search:MS[:dF][:max]` (dF: fraction of time on two-turn lookahead,
+/// default 0.5; max: play the most likely choice instead of sampling the mix).
+pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
+    let rng = Xoshiro::new(seed);
+    let parts: Vec<&str> = spec.split(':').collect();
+    match parts[0] {
+        "random" => Box::new(RandomPlayer { rng }),
+        "greedy" => Box::new(GreedyPlayer { rng }),
+        "search" => {
+            let ms = parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(200);
+            let deep = parts.iter().find_map(|p| p.strip_prefix('d').and_then(|x| x.parse().ok())).unwrap_or(0.5);
+            Box::new(SearchPlayer {
+                params: SearchParams { time_ms: ms, deep, threads: 1, max_sims: 0, seed },
+                rng,
+                last: None,
+                greedy_pick: parts.contains(&"max"),
+            })
+        }
+        _ => panic!("unknown player {spec}"),
+    }
+}

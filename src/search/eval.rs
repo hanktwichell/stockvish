@@ -1,0 +1,141 @@
+//! Position evaluation: the probability that side 0 wins. A hand-made material/condition score passed through a
+//! logistic; the learned evaluation (features + weights fitted on self-play) replaces it.
+
+use crate::dex::*;
+use crate::ids::ids;
+use crate::state::*;
+
+pub struct EvalWeights {
+    pub alive: f32,
+    pub hp: f32,
+    pub status: [f32; 7],
+    pub boost: f32,
+    pub tailwind: f32,
+    pub screen: f32,
+    pub trick_room: f32,
+    pub scale: f32,
+}
+
+pub const DEFAULT: EvalWeights = EvalWeights {
+    alive: 0.45,
+    hp: 0.55,
+    // none, brn, par, slp, frz, psn, tox (fraction of the Pokémon's value lost)
+    status: [0.0, 0.18, 0.15, 0.3, 0.35, 0.08, 0.15],
+    boost: 0.06,
+    tailwind: 0.09,
+    screen: 0.05,
+    trick_room: 0.10,
+    scale: 1.15,
+};
+
+fn status_index(s: Status) -> usize {
+    match s {
+        Status::None => 0,
+        Status::Brn => 1,
+        Status::Par => 2,
+        Status::Slp => 3,
+        Status::Frz => 4,
+        Status::Psn => 5,
+        Status::Tox => 6,
+    }
+}
+
+/// Material score of one side, in "Pokémon" units.
+fn side_score(b: &Battle, s: usize, w: &EvalWeights) -> f32 {
+    let side = &b.sides[s];
+    let mut score = 0f32;
+    for i in 0..side.n as usize {
+        let m = &side.mons[i];
+        if !m.alive() {
+            continue;
+        }
+        let frac = m.hp as f32 / m.maxhp.max(1) as f32;
+        let mut v = w.alive + w.hp * frac;
+        let mut st = w.status[status_index(m.status)];
+        if m.status == Status::Brn && m.stats[ATK] < m.stats[SPA] {
+            st *= 0.4; // a special attacker barely minds a burn
+        }
+        v *= 1.0 - st;
+        if m.active {
+            let bsum: i32 = m.boosts[B_ATK].max(-2) as i32 + m.boosts[B_SPA].max(-2) as i32 + m.boosts[B_SPE] as i32
+                + (m.boosts[B_DEF] as i32 + m.boosts[B_SPD] as i32) / 2;
+            v += w.boost * (bsum as f32).clamp(-4.0, 6.0) * frac;
+        }
+        score += v;
+    }
+    let c = &side.cond;
+    score += w.tailwind * c.tailwind as f32 / 4.0;
+    score += w.screen * (c.reflect.max(c.aurora_veil) as f32 + c.light_screen.max(c.aurora_veil) as f32) / 5.0;
+    score
+}
+
+fn mean_speed(b: &Battle, s: usize) -> f32 {
+    let side = &b.sides[s];
+    let (mut t, mut n) = (0f32, 0f32);
+    for i in 0..side.n as usize {
+        let m = &side.mons[i];
+        if m.alive() {
+            t += m.stats[SPE] as f32;
+            n += 1.0;
+        }
+    }
+    if n > 0.0 {
+        t / n
+    } else {
+        0.0
+    }
+}
+
+/// Learned weights (data/eval_weights.json, built in; VGC_EVAL_WEIGHTS=path overrides it, VGC_EVAL=heuristic
+/// turns it off).
+fn learned() -> Option<&'static [f32]> {
+    static W: std::sync::OnceLock<Option<Vec<f32>>> = std::sync::OnceLock::new();
+    W.get_or_init(|| {
+        if std::env::var("VGC_EVAL").map_or(false, |v| v == "heuristic") {
+            return None;
+        }
+        let text = match std::env::var("VGC_EVAL_WEIGHTS") {
+            Ok(path) => std::fs::read_to_string(path).ok()?,
+            Err(_) => include_str!("../../data/eval_weights.json").to_string(),
+        };
+        let v: serde_json::Value = serde_json::from_str(&text).ok()?;
+        let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
+        if w.len() == super::features::N {
+            Some(w)
+        } else {
+            None
+        }
+    })
+    .as_deref()
+}
+
+/// Probability that side 0 wins.
+pub fn evaluate(b: &Battle) -> f32 {
+    if let Some(w) = learned() {
+        if b.ended {
+            return evaluate_with(b, &DEFAULT);
+        }
+        let f = super::features::features(b);
+        let z: f32 = f.iter().zip(w).map(|(a, b)| a * b).sum();
+        return 1.0 / (1.0 + (-z).exp());
+    }
+    evaluate_with(b, &DEFAULT)
+}
+
+pub fn evaluate_with(b: &Battle, w: &EvalWeights) -> f32 {
+    if b.ended {
+        return match b.winner {
+            Some(0) => 1.0,
+            Some(_) => 0.0,
+            None => 0.5,
+        };
+    }
+    let _ = ids();
+    let mut d = side_score(b, 0, w) - side_score(b, 1, w);
+    if b.field.trick_room > 0 {
+        let (s0, s1) = (mean_speed(b, 0), mean_speed(b, 1));
+        let sign = if s0 < s1 { 1.0 } else if s0 > s1 { -1.0 } else { 0.0 };
+        d += sign * w.trick_room * b.field.trick_room as f32 / 4.0;
+    }
+    1.0 / (1.0 + (-w.scale * d).exp())
+}
