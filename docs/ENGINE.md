@@ -172,3 +172,5 @@ See the log at the end of this file.
   240 games: 0.754 against run 3's built-02 0.604. Showdown, the engine on both sides, 100 games each, same seeds as
   run 3's: open sheets 54-46 (run 3: 60-40), closed 65-35 (51-49); 119-81 in all against 111-89. It is team A in
   docs/TEAMS.md now, run 3's team B.
+- A second seed, closed sheets, engine on both sides: team A 61-39, team B 44-56. Over the three 100-game Showdown
+  runs: A 180-120 (60%), B 155-145 (52%).

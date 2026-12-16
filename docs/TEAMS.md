@@ -155,6 +155,8 @@ Within one row the teams met the same opponents with the same seeds.
 | Our simulator, search 20 ms on both sides (160 games, another seed) | | 72% | 58% |
 | Showdown, the engine on both sides, open sheets, 200 ms (100 games) | 54% | 60% | 47% |
 | Showdown, the engine on both sides, closed sheets, 200 ms (100 games) | 65% | 51% | 48% |
+| The same, another seed (100 games) | 61% | 44% | |
+| Showdown, the engine on both sides, all three runs above (300 games) | 60% | 52% | |
 | Showdown, agent 2's heuristic player on both sides (400 games) | | 66% | 68% |
 | Against agent 2's 100 usage-v2 teams (not in the build's gauntlet), quick (200 games) | | 83% | 75% |
 
