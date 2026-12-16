@@ -1,6 +1,6 @@
 'use strict';
 // A harness player that asks the Rust engine (target/release/engine) for each decision.
-// Spec: "eng[:MS][:ots|cts][:tN]" e.g. eng:500:ots:t1. One engine process per player object.
+// Spec: "eng[:MS][:ots|cts][:tN][:dK]" (dK: K guesses at hidden sets) e.g. eng:500:ots:t1. One engine process per player object.
 // The engine's choice is checked against the request's legal options per slot; an illegal slot falls back to the
 // harness's heuristic choice (counted in `fallbacks`).
 const {spawn} = require('child_process');
@@ -48,11 +48,12 @@ function markLocks(state, request) {
 
 function fromSpec(spec) {
   const parts = spec.split(':').slice(1);
-  let ms = 300, mode = 'ots', threads = 1;
+  let ms = 300, mode = 'ots', threads = 1, dets = '';
   for (const p of parts) {
     if (/^\d+$/.test(p)) ms = +p;
     else if (p === 'ots' || p === 'cts') mode = p;
     else if (/^t\d+$/.test(p)) threads = +p.slice(1);
+    else if (/^d\d+$/.test(p)) dets = ` dets ${p.slice(1)}`;
   }
   const eng = new Engine({});
   const stats = {fallbacks: 0, decisions: 0, errors: 0};
@@ -67,7 +68,7 @@ function fromSpec(spec) {
       if (!state) return 'default';
       markLocks(state, request);
       const cmd = request.teamPreview ? `teampreview ${JSON.stringify(state)} movetime ${ms * 3} threads ${threads}`
-        : `position ${JSON.stringify(state)}\ngo movetime ${ms} threads ${threads}`;
+        : `position ${JSON.stringify(state)}\ngo movetime ${ms} threads ${threads}${dets}`;
       const out = await eng.ask(cmd);
       const err = out.find(l => l.startsWith('info error'));
       if (err) { stats.errors++; if (process.env.ENGINE_DEBUG) console.error(err, JSON.stringify(state)); }
