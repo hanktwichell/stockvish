@@ -7,6 +7,7 @@ use crate::rng::{Rng, Xoshiro};
 use crate::sim::choice::TeamChoice;
 use crate::sim::Ctx;
 use crate::state::*;
+use crate::dex::{ATK, DEF, HP, SPA, SPD, SPE};
 use std::time::Instant;
 
 /// All (lead pair, back pair) choices for a team of `n`.
@@ -155,4 +156,74 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
         }
     }
     PreviewResult { options: mine, policy: sol.row, value: sol.value, playouts }
+}
+
+/// Each of `side`'s Pokémon against each of the opponent's, one on one: (best damage fraction dealt (a KO counts
+/// extra), best taken, faster). Mega Evolutions count when the Pokémon holds its stone.
+pub fn matchups(b: &Battle, side: usize) -> Vec<Vec<(f32, f32, bool)>> {
+    let (n0, n1) = (b.sides[side].n as usize, b.sides[1 - side].n as usize);
+    let me = Pos::new(side, 0);
+    let foe = Pos::new(1 - side, 0);
+    let mut out = vec![vec![(0f32, 0f32, false); n1]; n0];
+    let mega = |m: &mut Mon| {
+        if let Some(s) = m.can_mega {
+            let sp = crate::dex::dex().sp(s);
+            let st = crate::team::calc_stats(sp, &m.sp, &crate::dex::dex().natures[m.nature as usize]);
+            m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+            m.species = s;
+            m.types = sp.types;
+            if let Some(&a) = sp.abilities.first() {
+                m.ability = a;
+            }
+        }
+    };
+    for i in 0..n0 {
+        for j in 0..n1 {
+            let mut t = *b;
+            for s in 0..2 {
+                t.sides[s].active = [NONE, NONE];
+            }
+            t.sides[side].active[0] = i as u8;
+            t.sides[1 - side].active[0] = j as u8;
+            t.sides[side].mons[i].active = true;
+            t.sides[1 - side].mons[j].active = true;
+            mega(&mut t.sides[side].mons[i]);
+            mega(&mut t.sides[1 - side].mons[j]);
+            let best = |t: &Battle, a: Pos, d: Pos| {
+                let m = t.m(a);
+                (0..m.nmoves as usize)
+                    .map(|k| m.moves[k])
+                    .filter(|&mv| !crate::dex::dex().mv(mv).is_status())
+                    .map(|mv| super::player::damage_frac(t, a, mv, d))
+                    .fold(0f32, f32::max)
+            };
+            let dealt = best(&t, me, foe);
+            let taken = best(&t, foe, me);
+            let faster = t.m(me).stats[SPE] > t.m(foe).stats[SPE];
+            out[i][j] = (dealt, taken, faster);
+        }
+    }
+    out
+}
+
+/// A quick team preview: each Pokémon scored by its one-on-one matchups against the opponent's whole team; the best
+/// four come, the best two lead.
+pub fn heuristic_preview(b: &Battle, side: usize, rng: &mut Xoshiro) -> TeamChoice {
+    let mu = matchups(b, side);
+    let n = mu.len();
+    let mut score: Vec<(f32, u8)> = (0..n)
+        .map(|i| {
+            let s: f32 = mu[i].iter().map(|&(d, t, f)| d - t + if f { 0.15 } else { 0.0 }).sum();
+            (s + rng.random(1000) as f32 * 1e-5, i as u8)
+        })
+        .collect();
+    score.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+    let mut pick = [0u8; 4];
+    for k in 0..4.min(n) {
+        pick[k] = score[k].1;
+    }
+    for k in n..4 {
+        pick[k] = k as u8;
+    }
+    TeamChoice(pick)
 }

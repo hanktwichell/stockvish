@@ -208,6 +208,12 @@ pub fn replacement(b: &Battle, cx: &mut Ctx) -> [Choice; 2] {
     [c0[best0], c1[best1]]
 }
 
+/// One side's replacement choice (see `replacement`).
+pub fn replacement_for(b: &Battle, side: usize, rng: &mut Xoshiro) -> Choice {
+    let mut cx = Ctx::new(rng);
+    replacement(b, &mut cx)[side]
+}
+
 /// Applies both choices and settles any switch requests that follow, until the next move request or the end.
 pub fn advance(b: &mut Battle, cx: &mut Ctx, ch: [Choice; 2]) {
     b.choose(cx, ch);
