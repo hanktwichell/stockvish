@@ -389,6 +389,15 @@ impl Battle {
         if mid == k.m_expandingforce && self.field.terrain == Terrain::Psychic && self.is_grounded(p) {
             am.target = Target::AllAdjacentFoes;
         }
+        // Stance Change
+        if sa == k.a_stancechange && (am.category != Category::Status || mid == k.m_kingsshield) {
+            let sp = self.m(p).species;
+            let want = if mid == k.m_kingsshield { k.s_aegislash } else { k.s_aegislashblade };
+            if (sp == k.s_aegislash || sp == k.s_aegislashblade) && sp != want {
+                self.set_species(p.side as usize, self.sides[p.side as usize].active[p.slot as usize] as usize, want);
+                cx.add(|| format!("|-formechange|{}|{}", self.ident(p), dex().sp(want).name));
+            }
+        }
         cx.add(|| format!("|move|{}|{}", self.ident(p), mv.name));
 
         let target = match self.get_target(cx, p, &am, loc) {
@@ -1195,6 +1204,10 @@ impl Battle {
         let mut damage_by_target: Vec<(Pos, u32)> = targets.iter().map(|&t| (t, 0u32)).collect();
         let mut hit = 1u8;
         let mut did = vec![false; targets.len()];
+        let mut hp_before = [0u16; 4];
+        for (j, &t) in targets.iter().enumerate().take(4) {
+            hp_before[j] = self.mon(t).map_or(0, |m| m.hp);
+        }
         while hit <= hits {
             if !self.is_active_alive(p) && hit > 1 {
                 break;
@@ -1238,13 +1251,22 @@ impl Battle {
         if hit == 1 || !any_hit {
             return false;
         }
+        am.total_damage = total_damage;
+        // Champions' hit loop resolves faints before recoil; the win waits unless the user fainted
+        let user_down = !self.is_active_alive(p);
+        self.resolve_faints_ex(cx, user_down);
+        if self.ended {
+            return true;
+        }
         if mv.multihit.is_some() {
             let n = hit - 1;
             cx.add(|| format!("|-hitcount|{}|{}", "?", n));
         }
         // recoil
-        if total_damage > 0 && self.is_active_alive(p) {
+        if (total_damage > 0 || am.id == k.m_struggle) && self.is_active_alive(p) {
+            let hp0 = self.m(p).hp as u32;
             self.apply_recoil(cx, p, am, total_damage);
+            self.emergency_exit(cx, p, hp0);
         }
         // Rage Fist counter etc.
         for &(t, dmg) in &damage_by_target {
@@ -1253,20 +1275,27 @@ impl Battle {
                 m.times_attacked = m.times_attacked.saturating_add(if smart { 1 } else { hit - 1 });
             }
         }
-        // AfterMoveSecondary (per target): Eject Button, Red Card
-        if !am.sheer_force {
+        self.update_all(cx);
+        // AfterMoveSecondary (per target): Eject Button, Red Card (Champions: not suppressed by Sheer Force)
+        {
             for (j, &(t, dmg)) in damage_by_target.iter().enumerate() {
                 if !did[j] || !self.is_active_alive(t) || t == p || am.category == Category::Status {
                     continue;
                 }
                 let _ = dmg;
-                if self.item(t) == k.i_ejectbutton && self.can_switch(t.side as usize) && !self.any_switch_flag() {
+                if self.item(t) == k.i_ejectbutton && self.can_switch(t.side as usize) && !self.m(t).force_switch && !self.any_switch_flag() {
                     self.mm(t).switch_flag = true;
                     self.consume_item(cx, t);
-                } else if self.item(t) == k.i_redcard && self.is_active_alive(p) && t.side != p.side && self.can_switch(p.side as usize) {
+                } else if self.item(t) == k.i_redcard && self.is_active_alive(p) && self.can_switch(p.side as usize) && !self.m(p).force_switch && !self.m(t).force_switch {
                     self.consume_item(cx, t);
-                    self.drag_out(cx, p);
+                    self.drag_out(cx, p, t, None);
                 }
+            }
+        }
+        // Emergency Exit on each damaged target (HP before the move's damage)
+        for (j, &(t, _)) in damage_by_target.iter().enumerate() {
+            if did[j] && t != p {
+                self.emergency_exit(cx, t, hp_before[j] as u32);
             }
         }
         true
@@ -1298,22 +1327,27 @@ impl Battle {
         }
     }
 
-    /// Red Card / Roar: the Pokémon at `p` is replaced by a random benched one.
-    fn drag_out(&mut self, cx: &mut Ctx, p: Pos) {
+    /// Red Card / Roar / Dragon Tail: the DragOut event, then Showdown's forceSwitchFlag (the Pokémon is replaced
+    /// by a random benched one at the end of the action).
+    fn drag_out(&mut self, cx: &mut Ctx, p: Pos, src: Pos, mid: Option<MoveId>) -> bool {
         let k = ids();
         if !self.is_active_alive(p) {
-            return;
+            return false;
         }
-        if self.ability(p) == k.a_suctioncups || self.m(p).vol.ingrain {
-            return;
+        let ab = self.ability(p);
+        if ab == k.a_suctioncups && !self.ability_ignored(p, Some(src), mid) {
+            cx.add(|| format!("|-activate|{}|ability: Suction Cups", self.ident(p)));
+            return false;
         }
-        let bench: Vec<usize> = self.switchable(p.side as usize).collect();
-        if bench.is_empty() {
-            return;
+        if ab == k.a_guarddog && !self.ability_ignored(p, Some(src), mid) {
+            return false;
         }
-        let pick = bench[cx.random(bench.len() as u32) as usize];
-        self.switch_in(cx, p, pick as u8, true);
-        self.run_switch_effects(cx, &[p]);
+        if self.m(p).vol.ingrain {
+            cx.add(|| format!("|-activate|{}|move: Ingrain", self.ident(p)));
+            return false;
+        }
+        self.mm(p).force_switch = true;
+        true
     }
 
     // ------------------------------------------------------------------ spreadMoveHit
@@ -1457,12 +1491,27 @@ impl Battle {
                 }
             }
         }
-        // DamagingHit reactions, then the move's onAfterHit
+        // force switch (Dragon Tail, Circle Throw)
+        if mv.force_switch && am.category != Category::Status {
+            for (j, &t) in targets.iter().enumerate() {
+                if res[j].is_none() || sub_hit[j] {
+                    continue;
+                }
+                if self.is_active_alive(t) && self.is_active_alive(p) && self.can_switch(t.side as usize) {
+                    self.drag_out(cx, t, p, Some(mid));
+                }
+            }
+        }
+        // DamagingHit reactions, then the move's onAfterHit, then the user's Emergency Exit
+        let user_hp = self.mon(p).map_or(0, |m| m.hp as u32);
         for &(t, dealt, tm, crit) in &damaged {
             self.on_damaging_hit(cx, p, t, am, dealt, tm, crit);
         }
         for &(t, _, _, _) in &damaged {
             self.after_hit(cx, p, t, am);
+        }
+        if !damaged.is_empty() {
+            self.emergency_exit(cx, p, user_hp);
         }
         // Poison Touch (attacker), Rocky Helmet etc. are in on_damaging_hit
         // self-switch (U-turn, Parting Shot...)
@@ -1524,7 +1573,7 @@ impl Battle {
         }
         if mv.force_switch && am.category == Category::Status {
             if self.can_switch(t.side as usize) && self.is_active_alive(p) {
-                self.drag_out(cx, t);
+                self.drag_out(cx, t, p, Some(mid));
                 did_something = true;
             } else {
                 return false;
@@ -2094,6 +2143,23 @@ impl Battle {
             if contact && ta == k.a_cutecharm {
                 // attract not modelled
             }
+            // these four don't check the target's HP in Showdown
+            if ta == k.a_cursedbody && self.is_active_alive(p) && self.m(p).vol.disable_turns == 0 && am.id != k.m_struggle && cx.chance(3, 10) {
+                self.mm(p).vol.disable_turns = 4;
+                self.mm(p).vol.disable_move = am.id;
+            }
+            if ta == k.a_toxicdebris && am.category == Category::Physical {
+                let s = if p.side == t.side { 1 - p.side as usize } else { p.side as usize };
+                if self.sides[s].cond.toxic_spikes < 2 {
+                    self.sides[s].cond.toxic_spikes += 1;
+                }
+            }
+            if ta == k.a_seedsower {
+                self.set_terrain(cx, Terrain::Grassy, Some(t));
+            }
+            if ta == k.a_sandspit {
+                self.set_weather(cx, Weather::Sand, Some(t));
+            }
             if t_alive {
                 if ta == k.a_stamina {
                     self.boost(cx, t, &[0, 1, 0, 0, 0, 0, 0], Some(t), None, false);
@@ -2119,24 +2185,6 @@ impl Battle {
                 if ta == k.a_angerpoint && crit {
                     self.mm(t).boosts[B_ATK] = 6;
                 }
-                if ta == k.a_cursedbody && self.is_active_alive(p) && cx.chance(3, 10) {
-                    if self.m(p).vol.disable_turns == 0 {
-                        self.mm(p).vol.disable_turns = 4;
-                        self.mm(p).vol.disable_move = am.id;
-                    }
-                }
-                if ta == k.a_toxicdebris && am.category == Category::Physical {
-                    let s = p.side as usize;
-                    if self.sides[s].cond.toxic_spikes < 2 {
-                        self.sides[s].cond.toxic_spikes += 1;
-                    }
-                }
-                if ta == k.a_seedsower {
-                    self.set_terrain(cx, Terrain::Grassy, Some(t));
-                }
-                if ta == k.a_sandspit {
-                    self.set_weather(cx, Weather::Sand, Some(t));
-                }
                 if ta == k.a_electromorphosis {
                     self.mm(t).vol.charge = true;
                 }
@@ -2153,15 +2201,16 @@ impl Battle {
                 }
             }
         }
-        // the target's items
+        // the target's items (Air Balloon pops even if the hit knocked it out)
+        if self.mon(t).is_some() && self.item(t) == k.i_airballoon {
+            self.take_item(t);
+            cx.add(|| format!("|-enditem|{}|Air Balloon", self.ident(t)));
+        }
         if t_alive {
             let it = self.item(t);
             if it == k.i_weaknesspolicy && type_mod > 0 {
                 self.consume_item(cx, t);
                 self.boost(cx, t, &[2, 0, 2, 0, 0, 0, 0], Some(t), None, false);
-            } else if it == k.i_airballoon {
-                self.take_item(t);
-                cx.add(|| format!("|-enditem|{}|Air Balloon", self.ident(t)));
             } else if it == k.i_keeberry_or_none() && am.category == Category::Physical {
                 self.consume_item(cx, t);
                 self.boost(cx, t, &[0, 1, 0, 0, 0, 0, 0], Some(t), None, false);
@@ -2205,34 +2254,33 @@ impl Battle {
     }
 
     /// After the move, on the user: Life Orb, Shell Bell, Throat Spray.
+    /// AfterMoveSecondarySelf (skipped when Sheer Force suppresses secondaries), then the user's Emergency Exit.
     fn after_move_self(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove) {
         let k = ids();
-        let it = self.item(p);
-        if am.category == Category::Status {
+        if am.sheer_force {
             return;
         }
-        let dealt = self.last_dealt_this_move(p);
-        if it == k.i_lifeorb && !am.sheer_force && dealt > 0 && self.ability(p) != k.a_magicguard {
-            let d = (self.m(p).maxhp as u32 / 10).max(1);
-            self.damage(cx, p, d, Cause::Item);
-        } else if it == k.i_shellbell && dealt > 0 {
-            self.heal(cx, p, (dealt / 8).max(1));
+        let hp0 = self.m(p).hp as u32;
+        let it = self.item(p);
+        let fs = self.m(p).force_switch;
+        if it == k.i_lifeorb {
+            if am.category != Category::Status && !fs {
+                let d = (self.m(p).maxhp as u32 / 10).max(1);
+                self.damage(cx, p, d, Cause::Item);
+            }
+        } else if it == k.i_shellbell {
+            if am.total_damage > 0 && !fs {
+                self.heal(cx, p, (am.total_damage / 8).max(1));
+            }
         } else if it == k.i_throatspray && am.has(flags::SOUND) {
             self.consume_item(cx, p);
             self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), None, false);
         }
+        if am.category != Category::Status {
+            self.emergency_exit(cx, p, hp0);
+        }
     }
 
-    fn last_dealt_this_move(&self, _p: Pos) -> u32 {
-        // Damage dealt by the move this action: any foe or ally took move damage this action.
-        let mut tot = 0;
-        for q in Battle::all_positions() {
-            if let Some(m) = self.mon(q) {
-                tot += m.last_damage_taken as u32;
-            }
-        }
-        tot
-    }
 }
 
 trait MaybeMoreIds {

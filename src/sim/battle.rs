@@ -367,7 +367,12 @@ impl Battle {
             if self.ended {
                 return;
             }
+            self.run_drags(cx);
             self.resolve_faints(cx);
+            if !self.ended {
+                // checkWinIfNoFaints: a side emptied by a faint resolved earlier without a win check
+                self.check_win(cx);
+            }
             if self.ended {
                 return;
             }
@@ -502,9 +507,49 @@ impl Battle {
                 self.run_move(cx, p, a.arg, a.target_loc, a.priority);
             }
             ActionKind::Residual => {
+                let mut hp0 = [0u16; 4];
+                for (j, q) in Battle::all_positions().into_iter().enumerate() {
+                    hp0[j] = self.mon(q).map_or(0, |m| m.hp);
+                }
                 self.residual(cx);
+                if !self.ended {
+                    self.update_all(cx);
+                    for (j, q) in Battle::all_positions().into_iter().enumerate() {
+                        self.emergency_exit(cx, q, hp0[j] as u32);
+                    }
+                }
             }
         }
+    }
+
+    /// The end of runAction: Pokémon flagged by Roar, Dragon Tail or Red Card are dragged out.
+    fn run_drags(&mut self, cx: &mut Ctx) {
+        for p in Battle::all_positions() {
+            let Some(m) = self.mon(p) else { continue };
+            if !m.force_switch {
+                continue;
+            }
+            self.mm(p).force_switch = false;
+            if !self.is_active_alive(p) {
+                continue;
+            }
+            if let Some(pick) = self.random_switchable(cx, p.side as usize) {
+                self.switch_in(cx, p, pick as u8, true);
+                self.run_switch_effects(cx, &[p]);
+            }
+        }
+    }
+
+    /// Showdown's getRandomSwitchable: a random benched Pokémon, in `side.pokemon` order.
+    pub fn random_switchable(&self, cx: &mut Ctx, s: usize) -> Option<usize> {
+        let sd = &self.sides[s];
+        let ok = |i: u8| sd.mons[i as usize].alive() && !sd.mons[i as usize].active;
+        let n = sd.order[..sd.n as usize].iter().filter(|&&i| ok(i)).count();
+        if n == 0 {
+            return None;
+        }
+        let r = cx.random(n as u32) as usize;
+        sd.order[..sd.n as usize].iter().copied().filter(|&i| ok(i)).nth(r).map(|i| i as usize)
     }
 
     // ------------------------------------------------------------------ switching
@@ -566,6 +611,10 @@ impl Battle {
 
     /// Clears what leaves with a Pokémon (Showdown's clearVolatile).
     pub fn clear_volatile(&mut self, s: usize, i: usize) {
+        // battle-only formes go back to the permanent species (Showdown's setSpecies(baseSpecies))
+        if self.sides[s].mons[i].species == ids().s_aegislashblade {
+            self.set_species(s, i, ids().s_aegislash);
+        }
         let m = &mut self.sides[s].mons[i];
         m.boosts = [0; 7];
         m.vol = Volatiles::default();
@@ -577,6 +626,7 @@ impl Battle {
         m.hurt_this_turn = false;
         m.newly_switched = true;
         m.switch_flag = false;
+        m.force_switch = false;
         // leech seed / traps sourced from this Pokémon end
         for side in 0..2 {
             for j in 0..self.sides[side].n as usize {
@@ -837,6 +887,19 @@ impl Battle {
         true
     }
 
+    /// Showdown's setSpecies: species, types, weight and stats other than HP (a non-permanent forme change).
+    pub fn set_species(&mut self, s: usize, i: usize, forme: SpeciesId) {
+        let d = dex();
+        let sp = d.sp(forme);
+        let m = &mut self.sides[s].mons[i];
+        m.species = forme;
+        m.types = sp.types;
+        let nature = &d.natures[m.nature as usize];
+        let st = crate::team::calc_stats(sp, &m.sp, nature);
+        m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+        m.weight_hg = sp.weight_hg;
+    }
+
     // ------------------------------------------------------------------ Mega Evolution
 
     pub fn mega_evolve(&mut self, cx: &mut Ctx, p: Pos) {
@@ -873,6 +936,11 @@ impl Battle {
     // ------------------------------------------------------------------ fainting
 
     pub fn resolve_faints(&mut self, cx: &mut Ctx) {
+        self.resolve_faints_ex(cx, true);
+    }
+
+    /// Showdown's resolveFaints; `check_win` false defers the win check (the hit loop's, unless the user fainted).
+    pub fn resolve_faints_ex(&mut self, cx: &mut Ctx, check_win: bool) {
         let mut q: Vec<(u16, Pos)> = vec![];
         for p in Battle::all_positions() {
             let s = p.side as usize;
@@ -906,7 +974,9 @@ impl Battle {
             self.sides[s].mons[i].boosts = [0; 7];
             last = s;
         }
-        self.check_win_last(cx, Some(last));
+        if check_win {
+            self.check_win_last(cx, Some(last));
+        }
     }
 
     pub fn check_win(&mut self, cx: &mut Ctx) {
@@ -976,13 +1046,18 @@ impl Battle {
             } else {
                 // the weather's Weather event on each active Pokémon, fastest first
                 let mut order: Vec<(i32, Pos)> =
-                    Battle::all_positions().into_iter().filter(|&p| self.is_active_alive(p)).map(|p| (self.speed(p) as i32, p)).collect();
+                    Battle::all_positions().into_iter().filter(|&p| self.is_active_alive(p)).map(|p| (self.action_speed(p), p)).collect();
                 super::speed_sort(cx, &mut order, |a, b| b.0.cmp(&a.0));
                 for (_, p) in order {
                     if self.is_active_alive(p) {
                         self.weather_event(cx, p);
                     }
                 }
+            }
+            // Showdown's fieldEvent resolves faints after each handler
+            self.resolve_faints(cx);
+            if self.ended {
+                return;
             }
         }
         // order 4: Wish
@@ -1000,13 +1075,17 @@ impl Battle {
                 }
             }
         }
+        self.resolve_faints(cx);
+        if self.ended {
+            return;
+        }
         // per-Pokémon effects, by order then speed then sub-order
         let mut entries: Vec<(u8, i32, u8, u32, Pos)> = vec![];
         for p in Battle::all_positions() {
             if !self.is_active_alive(p) {
                 continue;
             }
-            let sp = self.speed(p) as i32;
+            let sp = self.action_speed(p);
             for &(order, sub) in &[
                 (5u8, 2u8), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
                 (24, 0), (28, 2), (28, 3), (29, 0),
@@ -1031,6 +1110,10 @@ impl Battle {
                 continue;
             }
             self.residual_one(cx, p, order, sub);
+            self.resolve_faints(cx);
+            if self.ended {
+                return;
+            }
         }
         if !did_side_field {
             self.residual_side_field(cx);

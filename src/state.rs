@@ -248,6 +248,8 @@ pub struct Mon {
     pub stats_raised_this_turn: bool,
     pub stats_lowered_this_turn: bool,
     pub switch_flag: bool,
+    /// Showdown's forceSwitchFlag: dragged out (Roar, Dragon Tail, Red Card) at the end of the action.
+    pub force_switch: bool,
     pub weight_hg: u32,
     /// Ability already announced / started (Intimidate etc.) since entering.
     pub started: bool,
@@ -309,6 +311,7 @@ impl Mon {
             stats_raised_this_turn: false,
             stats_lowered_this_turn: false,
             switch_flag: false,
+            force_switch: false,
             weight_hg: sp.weight_hg,
             started: false,
             gender: set.gender,

@@ -26,6 +26,8 @@ pub struct ActiveMove {
     pub infiltrates: bool,
     pub z_broken: bool,
     pub stellar: bool,
+    /// Showdown's move.totalDamage: damage dealt by the hit loop.
+    pub total_damage: u32,
 }
 
 impl ActiveMove {
@@ -49,6 +51,7 @@ impl ActiveMove {
             infiltrates: false,
             z_broken: false,
             stellar: false,
+            total_damage: 0,
         }
     }
     pub fn data(&self) -> &'static MoveData {

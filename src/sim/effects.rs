@@ -314,6 +314,28 @@ impl Battle {
     }
 
     /// Showdown's pokemon.faint: HP to 0 and a place in the faint queue (resolved after the action).
+    /// Showdown's EmergencyExit event (Champions' Emergency Exit / Wimp Out): HP fell to half or less from above.
+    pub fn emergency_exit(&mut self, cx: &mut Ctx, p: Pos, original_hp: u32) {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return;
+        }
+        let ab = self.ability(p);
+        if ab != k.a_emergencyexit && ab != k.a_wimpout {
+            return;
+        }
+        let m = self.m(p);
+        let (hp, maxhp) = (m.hp as u32, m.maxhp as u32);
+        if 2 * hp > maxhp || 2 * original_hp <= maxhp {
+            return;
+        }
+        if !self.can_switch(p.side as usize) || m.force_switch || m.switch_flag {
+            return;
+        }
+        self.mm(p).switch_flag = true;
+        cx.add(|| format!("|-activate|{}|ability: {}", self.ident(p), if ab == k.a_wimpout { "Wimp Out" } else { "Emergency Exit" }));
+    }
+
     pub fn faint_queue_push(&mut self, p: Pos) {
         self.faint_counter += 1;
         let c = self.faint_counter;
@@ -467,8 +489,9 @@ impl Battle {
         if !self.is_active_alive(p) {
             return false;
         }
-        // gen 6+: no boosts once the foe side has nothing left
-        if self.pokemon_left(p.foe_side()) == 0 {
+        // gen 6+: no boosts once the foe side has nothing left (pokemonLeft drops as a faint is resolved)
+        let fs = &self.sides[p.foe_side()];
+        if !fs.mons[..fs.n as usize].iter().any(|m| !m.fainted) {
             return false;
         }
         let mut b = *boosts;
