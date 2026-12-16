@@ -6,6 +6,7 @@ use crate::dex::*;
 use crate::state::*;
 use crate::team::{calc_stats, PokemonSet};
 use crate::usage::{parse_spread, usage};
+use crate::rng::Xoshiro;
 use serde_json::Value;
 
 pub struct Position {
@@ -26,22 +27,79 @@ fn n(v: &Value, k: &str) -> i64 {
 const STATS: [&str; 6] = ["hp", "atk", "def", "spa", "spd", "spe"];
 const BOOSTS: [&str; 7] = ["atk", "def", "spa", "spd", "spe", "accuracy", "evasion"];
 
-/// The set for one entry, unknowns filled from usage.
-fn build_set(p: &Value) -> Result<PokemonSet, String> {
+/// Index drawn from weights (the first when `r` is None or all weights are 0).
+fn draw<T>(list: &[(T, f64)], ok: impl Fn(&T) -> bool, r: &mut Option<&mut Xoshiro>) -> Option<usize> {
+    let tot: f64 = list.iter().filter(|x| ok(&x.0)).map(|x| x.1.max(0.0)).sum();
+    let Some(r) = r.as_deref_mut() else { return list.iter().position(|x| ok(&x.0)) };
+    if tot <= 0.0 {
+        return list.iter().position(|x| ok(&x.0));
+    }
+    let mut u = r.next_f64() * tot;
+    for (i, x) in list.iter().enumerate() {
+        if !ok(&x.0) {
+            continue;
+        }
+        if u < x.1.max(0.0) {
+            return Some(i);
+        }
+        u -= x.1.max(0.0);
+    }
+    list.iter().rposition(|x| ok(&x.0))
+}
+
+/// An entry with the unknowns its `sets` (CTS inference) fill: a draw by weight, or the likeliest.
+fn with_inferred(p: &Value, r: &mut Option<&mut Xoshiro>) -> Value {
+    let Some(sets) = p.get("sets").and_then(|x| x.as_array()).filter(|a| !a.is_empty()) else { return p.clone() };
+    let ws: Vec<((), f64)> = sets.iter().map(|x| ((), x.get("w").and_then(|w| w.as_f64()).unwrap_or(1.0))).collect();
+    let i = if r.is_some() {
+        draw(&ws, |_| true, r).unwrap_or(0)
+    } else {
+        (0..ws.len()).max_by(|&a, &b| ws[a].1.partial_cmp(&ws[b].1).unwrap()).unwrap_or(0)
+    };
+    let set = &sets[i];
+    let mut q = p.clone();
+    let o = q.as_object_mut().unwrap();
+    if s(p, "item") == "?" && set.get("item").is_some() {
+        o.insert("item".into(), set["item"].clone());
+    }
+    if s(p, "ability").is_empty() && set.get("ability").is_some() {
+        o.insert("ability".into(), set["ability"].clone());
+    }
+    let mut moves: Vec<Value> = p.get("moves").and_then(|m| m.as_array()).cloned().unwrap_or_default();
+    for m in set.get("moves").and_then(|m| m.as_array()).into_iter().flatten() {
+        if moves.len() < 4 && !moves.contains(m) {
+            moves.push(m.clone());
+        }
+    }
+    o.insert("moves".into(), Value::Array(moves));
+    for k in ["nature", "sp"] {
+        if p.get(k).is_none() {
+            if let Some(v) = set.get(k) {
+                o.insert(k.into(), v.clone());
+            }
+        }
+    }
+    q
+}
+
+/// The set for one entry, unknowns filled from usage: the likeliest values, or with `r` a draw from them.
+fn build_set(p: &Value, mut r: Option<&mut Xoshiro>) -> Result<PokemonSet, String> {
+    let filled = with_inferred(p, &mut r);
+    let p = &filled;
     let d = dex();
     let base = if s(p, "baseSpecies").is_empty() { s(p, "species") } else { s(p, "baseSpecies") };
     let species = d.species_id(base).ok_or(format!("unknown species {base}"))?;
     let u = usage().get_or_base(base);
     let item = match s(p, "item") {
         "?" => u
-            .and_then(|u| u.items.iter().find_map(|(i, _)| d.item_id(i)))
+            .and_then(|u| draw(&u.items, |i| d.item_id(i).is_some(), &mut r).and_then(|k| d.item_id(&u.items[k].0)))
             .unwrap_or(NO_ITEM),
         "" => NO_ITEM,
         i => d.item_id(i).ok_or(format!("unknown item {i}"))?,
     };
     let ability = match s(p, "ability") {
         "" => u
-            .and_then(|u| u.abilities.iter().find_map(|(a, _)| d.ability_id(a)))
+            .and_then(|u| draw(&u.abilities, |a| d.ability_id(a).is_some(), &mut r).and_then(|k| d.ability_id(&u.abilities[k].0)))
             .or_else(|| d.sp(species).abilities.first().copied())
             .unwrap_or(NO_ABILITY),
         a => d.ability_id(a).ok_or(format!("unknown ability {a}"))?,
@@ -58,14 +116,11 @@ fn build_set(p: &Value) -> Result<PokemonSet, String> {
     if moves.len() < 4 {
         // closed sheets: the likeliest moves not seen yet
         if let Some(u) = u {
-            for (m, _) in &u.moves {
-                if moves.len() >= 4 {
-                    break;
-                }
-                if let Some(id) = d.move_id(m) {
-                    if !moves.contains(&id) && d.sp(species).learnset.contains(&id) {
-                        moves.push(id);
-                    }
+            while moves.len() < 4 {
+                let ok = |m: &String| d.move_id(m).map_or(false, |id| !moves.contains(&id) && d.sp(species).learnset.contains(&id));
+                match draw(&u.moves, ok, &mut r) {
+                    Some(k) => moves.push(d.move_id(&u.moves[k].0).unwrap()),
+                    None => break,
                 }
             }
         }
@@ -83,7 +138,9 @@ fn build_set(p: &Value) -> Result<PokemonSet, String> {
         }
     }
     if nature == usize::MAX || !have_sp {
-        let spread = u.and_then(|u| u.spreads.first()).and_then(|(sp, _)| parse_spread(sp));
+        let spread = u
+            .and_then(|u| draw(&u.spreads, |x| parse_spread(x).is_some(), &mut r).map(|k| &u.spreads[k]))
+            .and_then(|(sp, _)| parse_spread(sp));
         match spread {
             Some((nat, ssp)) => {
                 if nature == usize::MAX {
@@ -107,7 +164,7 @@ fn build_set(p: &Value) -> Result<PokemonSet, String> {
 }
 
 /// Which entries of a side's list make up its team in this battle (4 after team preview).
-fn pick_entries(list: &[Value], request: &str, picked: usize) -> Vec<usize> {
+fn pick_entries(list: &[Value], request: &str, picked: usize, r: Option<&mut Xoshiro>) -> Vec<usize> {
     if request == "teampreview" || list.len() <= picked {
         return (0..list.len()).collect();
     }
@@ -122,7 +179,25 @@ fn pick_entries(list: &[Value], request: &str, picked: usize) -> Vec<usize> {
         (if revealed { 2.0 } else { 0.0 }) + brought + u * 0.01
     };
     idx.sort_by(|&a, &b| score(b).partial_cmp(&score(a)).unwrap());
-    let mut chosen: Vec<usize> = idx.into_iter().take(picked).collect();
+    let mut chosen: Vec<usize> = idx.iter().copied().take(picked).collect();
+    if let Some(r) = r {
+        // revealed entries stay; the rest are drawn by how likely each was brought
+        let mut pool: Vec<(usize, f64)> = idx.iter().filter(|&&i| score(i) < 2.0).map(|&i| (i, score(i).max(0.01))).collect();
+        chosen.retain(|&i| score(i) >= 2.0);
+        while chosen.len() < picked && !pool.is_empty() {
+            let tot: f64 = pool.iter().map(|x| x.1).sum();
+            let mut u = r.next_f64() * tot;
+            let mut k = pool.len() - 1;
+            for (j, x) in pool.iter().enumerate() {
+                if u < x.1 {
+                    k = j;
+                    break;
+                }
+                u -= x.1;
+            }
+            chosen.push(pool.remove(k).0);
+        }
+    }
     chosen.sort();
     chosen
 }
@@ -185,6 +260,22 @@ fn apply_volatile(m: &mut Mon, v: &str) {
 }
 
 pub fn from_json(v: &Value) -> Result<Position, String> {
+    from_json_sampled(v, None)
+}
+
+/// `count` positions for a search over the opponent's hidden information: the likeliest first, then draws.
+pub fn determinizations(v: &Value, count: usize, seed: u64) -> Result<Vec<Position>, String> {
+    let mut out = vec![from_json(v)?];
+    let mut r = Xoshiro::new(seed);
+    for _ in 1..count {
+        out.push(from_json_sampled(v, Some(&mut r))?);
+    }
+    Ok(out)
+}
+
+/// A position with the opponent's unknowns drawn by `r` (the likeliest values when None). Our own side is never
+/// sampled.
+pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Position, String> {
     let d = dex();
     let request = s(v, "request");
     let side = n(v, "side").clamp(0, 1) as usize;
@@ -198,9 +289,10 @@ pub fn from_json(v: &Value) -> Result<Position, String> {
         let list = sides[si].get("pokemon").and_then(|x| x.as_array()).ok_or("no pokemon")?;
         // our own list after team preview is exactly the brought team; the opponent's may hold all six
         let picked = if si == side { list.len().min(if request == "teampreview" { 6 } else { 4 }) } else { 4 };
-        let chosen = pick_entries(list, request, picked);
+        let theirs = si != side;
+        let chosen = pick_entries(list, request, picked, if theirs { r.as_deref_mut() } else { None });
         for &i in &chosen {
-            sets[si].push(build_set(&list[i]).map_err(|e| format!("p{} #{}: {}", si + 1, i + 1, e))?);
+            sets[si].push(build_set(&list[i], if theirs { r.as_deref_mut() } else { None }).map_err(|e| format!("p{} #{}: {}", si + 1, i + 1, e))?);
         }
         src[si] = chosen;
     }

@@ -2,10 +2,10 @@
 //! `teampreview <json> [movetime N]`, `isready`, `quit`.
 use serde_json::Value;
 use std::io::{BufRead, Write};
-use vgc::position::{from_json, team_choice_string, Position};
+use vgc::position::{determinizations, from_json, team_choice_string, Position};
 use vgc::rng::Xoshiro;
 use vgc::search::preview::preview_search;
-use vgc::search::{search, SearchParams};
+use vgc::search::{search_multi, SearchParams};
 use vgc::state::RequestKind;
 
 fn arg<T: std::str::FromStr>(words: &[&str], key: &str, default: T) -> T {
@@ -16,6 +16,7 @@ fn main() {
     let stdin = std::io::stdin();
     let mut out = std::io::stdout();
     let mut pos: Option<Position> = None;
+    let mut state: Value = Value::Null;
     let mut rng = Xoshiro::new(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let default_threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
     for line in stdin.lock().lines() {
@@ -36,7 +37,8 @@ fn main() {
                     Some(i) => (&rest[..=i], &rest[i + 1..]),
                     None => (rest, ""),
                 };
-                match serde_json::from_str::<Value>(json).map_err(|e| e.to_string()).and_then(|v| from_json(&v)) {
+                let parsed = serde_json::from_str::<Value>(json).map_err(|e| e.to_string());
+                match parsed.clone().and_then(|v| from_json(&v)) {
                     Ok(p) => pos = Some(p),
                     Err(e) => {
                         writeln!(out, "info error {e}").ok();
@@ -45,12 +47,16 @@ fn main() {
                 }
                 if cmd == "teampreview" {
                     let words: Vec<&str> = tail.split_whitespace().collect();
-                    go(&mut out, &pos, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), &mut rng);
+                    go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), &mut rng);
                 }
+                state = parsed.unwrap_or(Value::Null);
             }
             "go" => {
                 let words: Vec<&str> = rest.split_whitespace().collect();
-                go(&mut out, &pos, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), &mut rng);
+                // guesses at the opponent's hidden sets: more with closed sheets
+                let cts = state.get("cts").and_then(|x| x.as_bool()).unwrap_or(false);
+                let dets = arg(&words, "dets", if cts { 4 } else { 2 });
+                go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), &mut rng);
             }
             "quit" => break,
             "" => {}
@@ -62,7 +68,7 @@ fn main() {
     }
 }
 
-fn go(out: &mut impl Write, pos: &Option<Position>, ms: u64, threads: usize, rng: &mut Xoshiro) {
+fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, ms: u64, threads: usize, rng: &mut Xoshiro) {
     let Some(p) = pos else {
         writeln!(out, "bestmove default").ok();
         return;
@@ -85,9 +91,15 @@ fn go(out: &mut impl Write, pos: &Option<Position>, ms: u64, threads: usize, rng
         writeln!(out, "bestmove {}", b.choice_string(p.side, &legal[0])).ok();
         return;
     }
-    let r = search(b, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64() });
+    let mut boards = vec![*b];
+    if dets > 1 && !json.is_null() {
+        if let Ok(ps) = determinizations(json, dets, rng.next_u64()) {
+            boards.extend(ps.into_iter().skip(1).filter(|q| q.battle.request == b.request).map(|q| q.battle));
+        }
+    }
+    let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64() });
     let pick = r.pick(rng);
-    writeln!(out, "info sims {} rows {} cols {} value {:.3} time {}", r.sims, r.choices.len(), r.opp_choices.len(), r.value, r.ms).ok();
+    writeln!(out, "info sims {} rows {} cols {} dets {} value {:.3} time {}", r.sims, r.choices.len(), r.opp_choices.len(), boards.len(), r.value, r.ms).ok();
     writeln!(out, "bestmove {}", b.choice_string(p.side, &pick)).ok();
     let mut pol: Vec<(f32, String)> =
         r.choices.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(c, &q)| (q, b.choice_string(p.side, c))).collect();

@@ -353,30 +353,52 @@ pub fn nested_value(b: &Battle, rng: &mut Xoshiro) -> f32 {
 }
 
 pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
+    search_multi(std::slice::from_ref(b), side, p)
+}
+
+/// Search over several guesses at the opponent's hidden information (determinizations, equally likely; our own
+/// side must be the same in all). The opponent picks a strategy per guess, we pick one against them all
+/// (a Bayesian matrix game, `nash::solve_blocks`). The opponent's choices and policy returned are the first guess's.
+pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchResult {
     let t0 = Instant::now();
+    let b = &dets[0];
     let mine = candidates(b, side);
-    let theirs = candidates(b, 1 - side);
-    let (rows, cols) = (mine.len(), theirs.len());
+    let mut theirs_k: Vec<Vec<Choice>> = vec![];
+    let mut blocks: Vec<(usize, usize, f32)> = vec![];
+    let mut col_of: Vec<(u16, u16)> = vec![];
+    for (k, d) in dets.iter().enumerate() {
+        let t = candidates(d, 1 - side);
+        blocks.push((col_of.len(), t.len(), 1.0));
+        for j in 0..t.len() {
+            col_of.push((k as u16, j as u16));
+        }
+        theirs_k.push(t);
+    }
+    let theirs = theirs_k[0].clone();
+    let (rows, cols) = (mine.len(), col_of.len());
     let n = rows * cols;
     let mut sum = vec![0f64; n];
     let mut cnt = vec![0u32; n];
     let mut sims = 0u64;
     let threads = p.threads.max(1);
     let mut round = 0u64;
-    let pair = |idx: usize| -> (Choice, Choice) {
-        let (i, j) = (idx / cols, idx % cols);
+    let pair = |idx: usize| -> (&Battle, Choice, Choice) {
+        let (i, c) = (idx / cols, idx % cols);
+        let (k, j) = col_of[c];
+        let t = theirs_k[k as usize][j as usize];
+        let d = &dets[k as usize];
         if side == 0 {
-            (mine[i], theirs[j])
+            (d, mine[i], t)
         } else {
-            (theirs[j], mine[i])
+            (d, t, mine[i])
         }
     };
     let run = |work: &[usize], round: u64, deep: bool| -> Vec<(usize, f32)> {
         if threads == 1 || (work.len() < 64 && !deep) {
             let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15));
             return work.iter().map(|&idx| {
-                let (a, c) = pair(idx);
-                (idx, sample_pair(b, a, c, &mut rng, deep))
+                let (d, a, c) = pair(idx);
+                (idx, sample_pair(d, a, c, &mut rng, deep))
             }).collect();
         }
         let chunk = work.len().div_ceil(threads);
@@ -389,8 +411,8 @@ pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
                     s.spawn(move || {
                         let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40));
                         w.iter().map(|&idx| {
-                            let (a, c) = pair(idx);
-                            (idx, sample_pair(b, a, c, &mut rng, deep))
+                            let (d, a, c) = pair(idx);
+                            (idx, sample_pair(d, a, c, &mut rng, deep))
                         }).collect::<Vec<_>>()
                     })
                 })
@@ -414,7 +436,7 @@ pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
             })
             .collect();
         let iters = if n > 4000 { 400 } else { 1000 };
-        (nash::solve(&m, rows, cols, iters), m)
+        (nash::solve_blocks(&m, rows, &blocks, iters), m)
     };
     // first pass: every pair twice
     let all: Vec<usize> = (0..n).flat_map(|i| [i, i]).collect();
@@ -470,12 +492,13 @@ pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
         sims += work.len() as u64;
         sol = solve(&sum, &cnt, &dsum, &dcnt).0;
     }
+    let opp_policy = sol.col[..theirs.len()].to_vec();
     SearchResult {
         choices: mine,
         policy: sol.row,
         value: sol.value,
         opp_choices: theirs,
-        opp_policy: sol.col,
+        opp_policy,
         sims,
         ms: t0.elapsed().as_millis() as u64,
     }
