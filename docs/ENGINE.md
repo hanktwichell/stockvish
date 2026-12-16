@@ -157,3 +157,5 @@ See the log at the end of this file.
   89-61 (59%), open sheets against random 100-0; no illegal choices or engine errors in 2,080 decisions.
 - Open against closed sheets on the same games (150 ms, heuristic opponent, usage-v2 teams, 150 games): 103-47 (69%)
   against 89-61 (59%). Hidden information costs about 10 points of win rate there (4 points with the real teams).
+- Closed sheets, 8 against 4 determinizations at 1,000 ms: 40-40. Every fallback in these runs (6 of ~1,650
+  decisions) was a commanding Tatsugiri: Commander isn't simulated (docs/STATUS.md, known gaps).

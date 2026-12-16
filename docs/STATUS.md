@@ -24,12 +24,22 @@ regularly (`docs/agent2/STATUS.md`).
 - The engine has not played people. Agent 2's ladder client (`harness/ladder.js`) is ready but has only run against
   a local server: live play needs the owner's go-ahead, an account, and network access to Showdown's servers.
 
+## Known gaps
+
+- **Commander** (Tatsugiri inside Dondozo: Tatsugiri can't act or be hit, Dondozo +2 in every stat and trapped;
+  Order Up's boost; Champions' Mega Tatsugiri) is not in the simulator. In Showdown the harness turns the engine's
+  move for a commanding Tatsugiri into the required pass (counted as a fallback), but the search misjudges those
+  positions. Dondozo + Tatsugiri is on 1 of the 61 real teams. Showdown: `data/abilities.ts` (commander),
+  `data/conditions.ts` (commanded, commanding), `sim/battle-actions.ts` (hitStepInvulnerabilityEvent),
+  `data/mods/champions/scripts.ts` (redirection away from a commanding Pokémon).
+
 ## Next steps
 
 1. Live games against people (Showdown ladder through `harness/ladder.js`, or the owner on Champions with
    `advise.py`) to measure what the simulator can't: how the engine does against human play.
 2. A stronger evaluation: more expressive features or a value network trained on positions from real-team games
    (self-play on `teams/real`), since search settings no longer move the needle.
-3. Team building with a stronger fitness player (search instead of quick) over more generations, and new sets
+3. Commander in the simulator (above), with a differential test on teams that carry Dondozo and Tatsugiri.
+4. Team building with a stronger fitness player (search instead of quick) over more generations, and new sets
    for the pool as the Reg M-D meta settles (rerun `tools/real_pool.py` and `tools/blend_real.py` when
    `teams/real` grows).
