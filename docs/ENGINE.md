@@ -1,0 +1,84 @@
+# The engine: how it plays, how to run it, how strong it is
+
+Agent 1's part (`src/`, `tools/`). The interfaces are in `docs/ARCHITECTURE.md`; agent 2's harness in
+`docs/agent2/STATUS.md`; the simulator's agreement with Showdown in `docs/SIM_FIDELITY.md`.
+
+## Build
+
+```bash
+cargo build --release
+```
+
+Binaries in `target/release/`: `engine` (the protocol below), `arena` (matches in our simulator), `teambuild`,
+`selfgen` / `train_eval` (learned evaluation), `analyze` (one search, printed), `selfplay` and `difftrace` (simulator
+tests).
+
+## Protocol (`engine`)
+
+One command per line on stdin:
+
+| Command | Answer |
+|---|---|
+| `vgc` | `id name ...`, `vgcok` |
+| `isready` | `readyok` |
+| `position <state JSON>` | nothing (`info error ...` if the state is bad) |
+| `go movetime MS [threads N] [dets K]` | `info ...`, `bestmove <Showdown choice>`, `policy [{"choice","p"}...]` |
+| `teampreview <state JSON> [movetime MS] [threads N]` | `bestmove team 1234...`, `policy [...]` |
+| `quit` | |
+
+The state JSON is the harness's (`harness/state.js`). `dets` is how many guesses at the opponent's hidden
+information the search plays against (default 4 with `"cts": true`, 2 with open sheets).
+
+## How it decides
+
+- **A turn is a simultaneous-move matrix game.** Rows: our joint choices for both slots (moves, targets, Mega,
+  switches; useless ones pruned: an attack into an immunity, a status move that fails). Columns: the opponent's.
+  Each cell is the evaluation after simulating the turn (our own Showdown-faithful simulator, `src/sim/`) with
+  random rolls; cells are sampled where the equilibrium plays, and the game is solved by regret matching+
+  (`src/search/nash.rs`). The engine plays the equilibrium's mixed strategy (dust under 3% dropped).
+- **Two-turn lookahead** for the pairs the equilibrium plays (half the time budget): the cell's value becomes a
+  nested matrix game over the next turn's reduced choices.
+- **Hidden information** (`position::determinizations`, `search_multi`): the opponent's unknown items, abilities,
+  moves, stat points and which Pokémon were brought are drawn from usage statistics (or the harness's inferred
+  sets); the opponent may play differently in each guess, we play one strategy against all of them (a Bayesian
+  matrix game, `nash::solve_blocks`).
+- **Team preview**: a 90 x 90 matrix game over (lead pair, back pair) choices scored by fast greedy playouts
+  (`src/search/preview.rs`).
+- **Evaluation** (`src/search/eval.rs`): a hand-made win probability (Pokémon left, HP, status, boosts, Tailwind,
+  screens, Trick Room), or the learned one when `data/eval_weights.json` holds weights (a logistic model on 20
+  features, `src/search/features.rs`, fitted on self-play results by `train_eval`). `VGC_EVAL=heuristic` forces the
+  hand-made one; `VGC_EVAL_WEIGHTS=FILE` loads other weights.
+
+## Players (`arena`, `teambuild`, `selfgen`)
+
+`random`, `greedy` (most damage now; team preview by one-on-one matchups), `quick[:N]` (one-turn matrix game over
+reduced choices, N samples a cell: ~30 games/s a thread), `search:MS[:dF][:max]`.
+
+## Team building
+
+```bash
+node tools/set_pool.js 80 3 > teams/pool/pool.txt      # validated sets: top 80 Pokémon x top 3 items
+./target/release/teambuild teams/pool/pool.txt teams/sample/generated.txt teams/built/run.txt gens=30 pop=32 games=240 threads=4
+```
+
+Evolution (mutations: swap a member, change a member's item variant, swap two items; crossover) of teams of pool
+sets, scored against the generated usage-based gauntlet plus a hall of fame of earlier winners, both sides played by
+`quick`. The winners are then checked with stronger players.
+
+## In Showdown
+
+```bash
+node tools/sd_arena.js --p1 eng:300:ots --p2 heuristic --games 100 --jobs 1
+```
+
+`eng[:MS][:ots|cts][:tN]` is the engine through `tools/engine_player.js` (agent 2's harness builds the state from
+the protocol). A choice Showdown would reject falls back to the harness's heuristic player (counted).
+
+## Results so far
+
+See the log at the end of this file.
+
+## Log
+
+- Dec 16: search:100 beat greedy 26-14 in our simulator; greedy beats random 199-1. Heuristic team preview +74 Elo
+  over random for greedy (4,000 games). quick beats greedy 57% (400 games).

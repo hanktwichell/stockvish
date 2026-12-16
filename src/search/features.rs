@@ -15,16 +15,19 @@ pub const NAMES: [&str; 20] = [
 ];
 pub const N: usize = NAMES.len();
 
+/// Skip the real damage calculation (fast; the weights are fitted on these features as computed).
+const ROUGH_ONLY: bool = true;
+
 /// Damage fraction (of the target's current HP, capped at 1) of the best attack from `p` at `t`, mid roll, no
-/// crit; and whether it KOs.
+/// crit; and whether it KOs. The moves are ranked by a rough estimate (power, STAB, type chart, attack/defense) and
+/// only the best ones go through the real damage calculation.
 fn best_hit(b: &Battle, scratch: &mut Battle, p: Pos, t: Pos) -> (f32, bool) {
     let d = dex();
     let m = b.m(p);
-    let thp = b.m(t).hp.max(1) as f32;
+    let tm = b.m(t);
+    let thp = tm.hp.max(1) as f32;
     let two_foes = b.foes_alive(p).count() == 2;
-    let mut best = 0f32;
-    let mut rng = FixedRng { f: 0.5 };
-    *scratch = *b;
+    let mut rough: [(f32, usize); 4] = [(-1.0, 0); 4];
     for i in 0..m.nmoves as usize {
         let id = m.moves[i];
         let mv = d.mv(id);
@@ -37,14 +40,59 @@ fn best_hit(b: &Battle, scratch: &mut Battle, p: Pos, t: Pos) -> (f32, bool) {
         if id == ids().m_fakeout && m.move_actions > 0 {
             continue;
         }
+        let Some(tmod) = b.type_mod(mv.typ, t) else { continue };
+        let bp = if mv.base_power == 0 { 60.0 } else { mv.base_power as f32 };
+        let stab = if m.has_type(mv.typ) { 1.5 } else { 1.0 };
+        let (a, df) = if mv.category == Category::Physical {
+            (Battle::boost_mult(m.stats[ATK] as u32, m.boosts[B_ATK]), Battle::boost_mult(tm.stats[DEF] as u32, tm.boosts[B_DEF]))
+        } else {
+            (Battle::boost_mult(m.stats[SPA] as u32, m.boosts[B_SPA]), Battle::boost_mult(tm.stats[SPD] as u32, tm.boosts[B_SPD]))
+        };
+        let spread = if mv.target.is_spread() && two_foes { 0.75 } else { 1.0 };
+        rough[i] = (bp * stab * 2f32.powi(tmod as i32) * spread * a as f32 / df.max(1) as f32, i);
+    }
+    if ROUGH_ONLY {
+        // level 50 damage formula, mid roll: (22 * bp * A / D / 50 + 2) * modifiers * 0.925
+        let mut best = 0f32;
+        for &(score, i) in &rough {
+            if score < 0.0 {
+                continue;
+            }
+            let mv = d.mv(m.moves[i]);
+            let bp = if mv.base_power == 0 { 60.0 } else { mv.base_power as f32 };
+            let ratio = score / bp; // stab * eff * spread * A / D
+            let mut dmg = (22.0 * bp / 50.0) * ratio + 2.0 * ratio;
+            if m.status == Status::Brn && mv.category == Category::Physical {
+                dmg *= 0.5;
+            }
+            best = best.max(dmg * 0.925 / thp);
+        }
+        return (best.min(1.0), best >= 1.0);
+    }
+    rough.sort_by(|x, y| y.0.partial_cmp(&x.0).unwrap());
+    let mut rng = FixedRng { f: 0.5 };
+    let ti = b.sides[t.side as usize].active[t.slot as usize] as usize;
+    let mut best = 0f32;
+    let mut done = 0;
+    for &(score, i) in &rough {
+        if score < 0.0 || done >= 1 {
+            break;
+        }
+        let id = m.moves[i];
         let am = ActiveMove::new(id);
         let mut cx = Ctx::new(&mut rng);
-        if let Some(r) = scratch.get_damage(&mut cx, p, t, &am) {
+        let r = scratch.get_damage(&mut cx, p, t, &am);
+        // a resist berry eaten in the calculation: put the target back as it was
+        if scratch.sides[t.side as usize].mons[ti].item != b.sides[t.side as usize].mons[ti].item {
+            scratch.sides[t.side as usize].mons[ti] = b.sides[t.side as usize].mons[ti];
+        }
+        if let Some(r) = r {
             let mut dmg = r.damage as f32;
-            if mv.target.is_spread() && two_foes {
+            if d.mv(id).target.is_spread() && two_foes {
                 dmg *= 0.75;
             }
             best = best.max(dmg / thp);
+            done += 1;
         }
     }
     (best.min(1.0), best >= 1.0)
@@ -98,6 +146,8 @@ fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N])
         }
     }
     // the active matchup: who moves first, and how hard each of ours hits each of theirs
+    let speed = |q: Pos| if b.is_active_alive(q) { b.action_speed(q) } else { 0 };
+    let sp_o = [speed(Pos::new(o, 0)), speed(Pos::new(o, 1))];
     for slot in 0..2 {
         let p = Pos::new(s, slot);
         if !b.is_active_alive(p) {
@@ -108,7 +158,7 @@ fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N])
             if !b.is_active_alive(t) {
                 continue;
             }
-            let faster = b.action_speed(p) > b.action_speed(t);
+            let faster = speed(p) > sp_o[tslot];
             if faster {
                 out[14] += 1.0;
             }
