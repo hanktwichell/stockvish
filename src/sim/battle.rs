@@ -70,6 +70,7 @@ impl Battle {
             move_not_fail: false,
             bouncing: false,
             destiny_bond_repeat: false,
+            status_from_hazard: false,
             ability_order: 0,
             pending_switch_ins: [Pos::new(0, 0); 8],
             n_pending_switch_ins: 0,
@@ -626,6 +627,7 @@ impl Battle {
         self.ability_order += 1;
         let ao = self.ability_order;
         self.mm(p).ability_order = ao;
+        self.mm(p).vol.protean_used = false;
     }
 
     pub fn switch_in(&mut self, cx: &mut Ctx, p: Pos, t: u8, _effects: bool) {
@@ -863,7 +865,9 @@ impl Battle {
                 let st = if c.toxic_spikes >= 2 { Status::Tox } else { Status::Psn };
                 let q = Pos::new(p.foe_side(), 0);
                 let src = if self.mon(q).is_some() { Some(q) } else { None };
+                self.status_from_hazard = true;
                 self.try_set_status(cx, p, st, src, None);
+                self.status_from_hazard = false;
             }
         }
         if c.sticky_web && self.is_grounded(p) && !boots && self.is_active_alive(p) {
@@ -1446,7 +1450,16 @@ impl Battle {
                 }
             }
             (13, 0) => {
-                if m.vol.partial_trap > 0 {
+                // Showdown: the trap ends silently once its source has fainted or left the field
+                let gone = m.vol.trap_source.map_or(false, |(s, i)| {
+                    let side = &self.sides[s as usize];
+                    side.mons[i as usize].hp == 0 || !side.mons[i as usize].active
+                });
+                if m.vol.partial_trap > 0 && gone {
+                    let v = &mut self.mm(p).vol;
+                    v.partial_trap = 0;
+                    v.trap_source = None;
+                } else if m.vol.partial_trap > 0 {
                     let left = m.vol.partial_trap - 1;
                     self.mm(p).vol.partial_trap = left;
                     if left == 0 {

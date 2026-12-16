@@ -32,6 +32,8 @@ pub struct ActiveMove {
     pub bounced: bool,
     /// `move.accuracy = true` set mid-move (Flash Fire's TryHit): the other targets can't be missed.
     pub always_hit: bool,
+    /// Fling: the item thrown (set at PrepareHit; NO_ITEM otherwise).
+    pub fling: ItemId,
 }
 
 impl ActiveMove {
@@ -58,6 +60,7 @@ impl ActiveMove {
             total_damage: 0,
             bounced: false,
             always_hit: false,
+            fling: NO_ITEM,
         }
     }
     pub fn data(&self) -> &'static MoveData {
@@ -311,24 +314,6 @@ impl Battle {
         if am.type_changer {
             m = chain(m, 4915);
         }
-        if sa == k.a_steelworker && am.typ == Type::Steel {
-            m = chain(m, modv(1.5));
-        }
-        if sa == k.a_transistor && am.typ == Type::Electric {
-            m = chain(m, 5325);
-        }
-        if sa == k.a_dragonsmaw && am.typ == Type::Dragon {
-            m = chain(m, modv(1.5));
-        }
-        if sa == k.a_rockypayload && am.typ == Type::Rock {
-            m = chain(m, modv(1.5));
-        }
-        if sa == k.a_waterbubble && am.typ == Type::Water {
-            m = chain(m, 2 * M1);
-        }
-        if (sa == k.a_overcoat) && false {
-            m = chain(m, M1);
-        }
         // Ally's Steely Spirit / Battery / Power Spot
         if let Some(a) = self.ally_alive(src) {
             let aa = self.ability(a);
@@ -571,6 +556,19 @@ impl Battle {
         if (s.vol.flash_fire && am.typ == Type::Fire) || (sa == k.a_firemane && am.typ == Type::Fire) {
             am_ = chain(am_, modv(1.5));
         }
+        // type-boosting abilities that modify the attacking stat (Showdown's onModifyAtk / onModifySpA)
+        if (sa == k.a_steelworker && am.typ == Type::Steel)
+            || (sa == k.a_dragonsmaw && am.typ == Type::Dragon)
+            || (sa == k.a_rockypayload && am.typ == Type::Rock)
+        {
+            am_ = chain(am_, modv(1.5));
+        }
+        if sa == k.a_transistor && am.typ == Type::Electric {
+            am_ = chain(am_, 5325);
+        }
+        if sa == k.a_waterbubble && am.typ == Type::Water {
+            am_ = chain(am_, 2 * M1);
+        }
         if it == k.i_lightball && dex().sp(s.species).base_species == "pikachu" {
             am_ = chain(am_, 2 * M1);
         }
@@ -739,7 +737,8 @@ impl Battle {
         }
         // resist berries
         let tit = self.item(target);
-        if tit != NO_ITEM && src != target {
+        let hits_sub = self.m(target).vol.substitute > 0 && !am.has(flags::BYPASSSUB) && !am.infiltrates;
+        if tit != NO_ITEM && src != target && !hits_sub {
             if let Some(bt) = resist_berry(tit) {
                 let unnerved = self.foes_alive(target).any(|q| self.ability(q) == k.a_unnerve);
                 if bt == am.typ && (tm > 0 || bt == Type::Normal) && !unnerved && am.category != Category::Status {

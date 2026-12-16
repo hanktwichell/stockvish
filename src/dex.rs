@@ -378,6 +378,10 @@ pub struct ItemData {
     pub is_choice: bool,
     pub mega_stone: Vec<(String, String)>,
     pub fling_bp: u16,
+    /// Fling's effect on the target: a status (Flame Orb, Toxic Orb, Light Ball, Poison Barb) or a flinch (King's
+    /// Rock, Razor Fang).
+    pub fling_status: Option<Status>,
+    pub fling_flinch: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -386,6 +390,8 @@ pub struct AbilityData {
     pub name: String,
     pub breakable: bool,
     pub cant_suppress: bool,
+    /// Can't be swapped (Skill Swap, Wandering Spirit): Commander, Disguise, Illusion...
+    pub fail_skill_swap: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -446,8 +452,8 @@ impl Dex {
             abilities_by_id: HashMap::new(),
         };
         // index 0 of items/abilities is "none"
-        d.items.push(ItemData { id: String::new(), name: "(none)".into(), is_berry: false, is_choice: false, mega_stone: vec![], fling_bp: 0 });
-        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false });
+        d.items.push(ItemData { id: String::new(), name: "(none)".into(), is_berry: false, is_choice: false, mega_stone: vec![], fling_bp: 0, fling_status: None, fling_flinch: false });
+        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false, fail_skill_swap: false });
         for it in v["items"].as_array().unwrap() {
             let id = it["id"].as_str().unwrap().to_string();
             let mut mega_stone = vec![];
@@ -464,6 +470,8 @@ impl Dex {
                 is_choice: it["isChoice"].as_bool().unwrap_or(false),
                 mega_stone,
                 fling_bp: it["fling"]["basePower"].as_u64().unwrap_or(0) as u16,
+                fling_status: it["fling"]["status"].as_str().map(Status::parse),
+                fling_flinch: it["fling"]["volatileStatus"].as_str() == Some("flinch"),
             });
         }
         for a in v["abilities"].as_array().unwrap() {
@@ -474,6 +482,7 @@ impl Dex {
                 name: a["name"].as_str().unwrap().to_string(),
                 breakable: a["flags"]["breakable"].as_u64().unwrap_or(0) != 0,
                 cant_suppress: a["flags"]["cantsuppress"].as_u64().unwrap_or(0) != 0,
+                fail_skill_swap: a["flags"]["failskillswap"].as_u64().unwrap_or(0) != 0,
             });
         }
         for m in v["moves"].as_array().unwrap() {

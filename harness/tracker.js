@@ -764,6 +764,20 @@ class Tracker {
       m.volatiles.commanding = {};
       if (ally) ally.volatiles.commanded = {};
     }
+    if (m && effectId(eff) === 'skillswap' && kw.of) {
+      // Skill Swap (the move, or Wandering Spirit's contact swap): |-activate|SOURCE|Skill Swap|TARGET'S|SOURCE'S|[of] TARGET
+      // (between allies both names are blank). The two Pokémon swap abilities until they switch out.
+      const t = this.mon(kw.of);
+      if (t) {
+        const ta = args[2] ? toID(args[2]) : t.ability;
+        const sa = args[3] ? toID(args[3]) : m.ability;
+        if (args[2]) this.revealAbility(t, ta);
+        if (args[3]) this.revealAbility(m, sa);
+        m.ability = ta || null;
+        t.ability = sa || null;
+      }
+      return;
+    }
     if (m) {
       if (/^ability: /i.test(eff)) this.revealAbility(m, effectId(eff));
       else if (/^item: /i.test(eff)) this.revealItem(m, effectId(eff));

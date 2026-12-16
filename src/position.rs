@@ -285,6 +285,25 @@ fn apply_volatile(m: &mut Mon, v: &str) {
         "lastmove" => m.last_move = a.and_then(|x| d.move_id(x)),
         // Commander: the Dondozo's Tatsugiri is linked once both sides are built (`link_commander`)
         "commanding" => m.vol.commanding = true,
+        // a type change (Protean, Libero): "typechange:water", or two types run together ("waterdark")
+        "typechange" => {
+            let s = a.unwrap_or("").to_ascii_lowercase();
+            let split = TYPE_NAMES.iter().enumerate().find_map(|(i, n)| {
+                let n = n.to_ascii_lowercase();
+                let rest = s.strip_prefix(n.as_str())?;
+                let t0 = Type::from_name(TYPE_NAMES[i]);
+                if rest.is_empty() {
+                    return Some([t0, Type::Typeless]);
+                }
+                let t1 = Type::from_name(rest);
+                (t1 != Type::Typeless).then_some([t0, t1])
+            });
+            if let Some(t) = split.filter(|t| t[0] != Type::Typeless) {
+                m.types = t;
+                m.vol.type_changed = true;
+                m.vol.protean_used = true;
+            }
+        }
         "commanded" => m.vol.commanded = Some(u8::MAX),
         _ => {}
     }

@@ -26,9 +26,12 @@ regularly (`docs/agent2/STATUS.md`).
 
 ## Known gaps
 
-- The real-team differential test still differs from Showdown in about 5% of random-choice games (372, 379 and 379
-  of 400 identical at the three fixed RNG values); those differences predate Commander and are the next fidelity
-  work. The generated and Commander teams match on every game tested.
+- The real-team differential test matches Showdown on 11,998 of 12,000 random-choice games (four seeds of 1,000 at
+  each of the three fixed RNG values). The two left are one artifact: with two Pokémon at the same Speed, Showdown's
+  end-of-turn list also holds duration-only volatiles (Protect's counter and the like), which changes how its tie
+  shuffle lands under a fixed RNG; with real randomness both orders are equally likely in either simulator. The
+  generated and Commander teams match on every game tested. Fling with a berry does damage only (the berry's effect
+  isn't applied to the target).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 

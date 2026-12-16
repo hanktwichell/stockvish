@@ -153,6 +153,10 @@ pub struct Volatiles {
     pub commanding: bool,
     /// Commander: this Dondozo holds a Tatsugiri (its team index): trapped, can't be dragged out or pivot.
     pub commanded: Option<u8>,
+    /// Fling's volatile: the thrown item leaves at the next Update.
+    pub fling: bool,
+    /// Protean / Libero changed the type once this switch-in (gen 9: once per entry).
+    pub protean_used: bool,
 }
 
 impl Default for Volatiles {
@@ -220,6 +224,8 @@ impl Default for Volatiles {
             mustrecharge_set: false,
             commanding: false,
             commanded: None,
+            fling: false,
+            protean_used: false,
         }
     }
 }
@@ -558,6 +564,8 @@ pub struct Battle {
     pub bouncing: bool,
     /// Transient: the Destiny Bond being used had one still up (its onPrepareHit then fails).
     pub destiny_bond_repeat: bool,
+    /// Transient: the status being set comes from Toxic Spikes (Synchronize ignores it).
+    pub status_from_hazard: bool,
     /// Counter behind `Mon::ability_order`.
     pub ability_order: u32,
     /// Switch-ins whose switch-in effects wait for a further switch request's (Showdown's queued runSwitch).

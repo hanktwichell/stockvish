@@ -254,3 +254,26 @@ test('tracker follows rampage, recharge and charge locks', async () => {
 });
 
 module.exports = {compare, check};
+
+test('tracker swaps abilities on Skill Swap and Wandering Spirit lines', () => {
+  const {Teams} = require('../lib/sd');
+  const team = Teams.import('Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\n- Fake Out\n- Flare Blitz\n');
+  const t = makeTracker('p1', {team, mode: 'ots'});
+  t.feedAll([
+    '|switch|p1a: Incineroar|Incineroar, L50, F|100/100',
+    '|switch|p2a: Runerigus|Runerigus, L50, F|100/100',
+    '|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100',
+    // Wandering Spirit: |-activate|ATTACKER|Skill Swap|HOLDER'S|ATTACKER'S|[of] HOLDER
+    '|-activate|p1a: Incineroar|Skill Swap|Wandering Spirit|Intimidate|[of] p2a: Runerigus',
+  ]);
+  const inc = t.sides.p1.mons.find(m => m.name === 'Incineroar');
+  const rune = t.sides.p2.mons.find(m => m.name === 'Runerigus');
+  assert.strictEqual(inc.ability, 'wanderingspirit');
+  assert.strictEqual(rune.ability, 'intimidate');
+  assert.strictEqual(rune.baseAbility, 'wanderingspirit');
+  // between allies the names are hidden: the tracked abilities trade places
+  t.feed('|-activate|p2b: Indeedee|Skill Swap|||[of] p2a: Runerigus');
+  const ind = t.sides.p2.mons.find(m => m.name === 'Indeedee');
+  assert.strictEqual(ind.ability, 'intimidate');
+  assert.strictEqual(rune.ability, null);
+});

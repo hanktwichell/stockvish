@@ -354,9 +354,6 @@ impl Battle {
         a.0 > b.0 || (a.0 == b.0 && a.1 < b.1)
     }
 
-    fn redirect(&self, p: Pos, am: &ActiveMove, t: Pos) -> Pos {
-        self.redirect_ex(p, am, t).0
-    }
 
     /// The redirection and whether a handler answered (Follow Me, Rage Powder, Lightning Rod and Storm Drain turn
     /// off Dragon Darts' smart targeting when they do).
@@ -621,6 +618,7 @@ impl Battle {
         if mid == k.m_suckerpunch || mid == k.m_thunderclap {
             let t = targets.first().copied().unwrap_or(target);
             let ok = self.is_active_alive(t)
+                && !self.m(t).vol.recharge
                 && self.queued_move(t).map_or(false, |a| {
                     let tm = self.m(t);
                     let id = if a.arg == 4 { k.m_struggle } else { tm.moves[a.arg as usize] };
@@ -652,6 +650,25 @@ impl Battle {
 
     // ------------------------------------------------------------------ field / side moves
 
+    /// Protean / Libero's PrepareHit: the user becomes the move's type, once per switch-in.
+    fn protean(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove) {
+        let k = ids();
+        let ab = self.ability(p);
+        if (ab != k.a_protean && ab != k.a_libero) || self.m(p).vol.protean_used || am.bounced || am.typ == Type::Typeless {
+            return;
+        }
+        let m = self.m(p);
+        if m.types == [am.typ, Type::Typeless] {
+            return;
+        }
+        let m = self.mm(p);
+        m.types = [am.typ, Type::Typeless];
+        m.vol.type_changed = true;
+        m.vol.protean_used = true;
+        let name = if ab == k.a_libero { "Libero" } else { "Protean" };
+        cx.add(|| format!("|-start|{}|typechange|{:?}|[from] ability: {}", self.ident(p), am.typ, name));
+    }
+
     fn try_move_hit_field(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove) -> bool {
         let k = ids();
         let mid = am.id;
@@ -662,6 +679,7 @@ impl Battle {
         if mv.stalling && !self.stall_check(cx, p) {
             return false;
         }
+        self.protean(cx, p, am);
         // Magic Bounce / Magic Coat on the foe side (onAllyTryHitSide)
         if am.has(flags::REFLECTABLE) && am.target == Target::FoeSide && !am.bounced {
             for slot in 0..2 {
@@ -711,23 +729,35 @@ impl Battle {
             self.field.wonder_room = if self.field.wonder_room > 0 { 0 } else { 5 };
             true
         } else if mid == k.m_wideguard {
-            self.sides[side].cond.wide_guard = true;
-            self.add_stall(p);
-            true
+            if !self.will_act() {
+                false
+            } else {
+                self.sides[side].cond.wide_guard = true;
+                self.add_stall(p);
+                true
+            }
         } else if mid == k.m_quickguard {
-            self.sides[side].cond.quick_guard = true;
-            self.add_stall(p);
-            true
+            if !self.will_act() {
+                false
+            } else {
+                self.sides[side].cond.quick_guard = true;
+                self.add_stall(p);
+                true
+            }
         } else if mid == k.m_matblock {
-            if self.m(p).active_turns > 0 {
+            if self.m(p).active_turns > 0 || !self.will_act() {
                 false
             } else {
                 self.sides[side].cond.mat_block = true;
                 true
             }
         } else if mid == k.m_craftyshield {
-            self.sides[side].cond.crafty_shield = true;
-            true
+            if !self.will_act() {
+                false
+            } else {
+                self.sides[side].cond.crafty_shield = true;
+                true
+            }
         } else if mid == k.m_reflect || mid == k.m_lightscreen || mid == k.m_auroraveil {
             let turns = if self.item(p) == k.i_lightclay { 8 } else { 5 };
             let c = &mut self.sides[side].cond;
@@ -884,6 +914,19 @@ impl Battle {
             cx.add(|| format!("|-fail|{}", self.ident(p)));
             return false;
         }
+        if mid == k.m_fling {
+            // onPrepareHit: the held item sets the power and the effect; it leaves at the next Update
+            let it = self.item(p);
+            let fd = dex().item(it);
+            if it == NO_ITEM || fd.fling_bp == 0 || !self.item_removable(p) {
+                cx.add(|| format!("|-fail|{}", self.ident(p)));
+                return false;
+            }
+            am.base_power = fd.fling_bp;
+            am.fling = it;
+            self.mm(p).vol.fling = true;
+        }
+        self.protean(cx, p, am);
         if mid == k.m_allyswitch {
             // onPrepareHit: addVolatile('allyswitch'); a restart succeeds with chance 1/counter
             let m = self.m(p);
@@ -1061,7 +1104,24 @@ impl Battle {
         let mv = dex().mv(mid);
         let foe = t.side != p.side;
         if t != p {
-            // Protect-likes
+            let tc = self.sides[t.side as usize].cond;
+            // Wide Guard: spread moves
+            if tc.wide_guard && (mv.target == Target::AllAdjacent || mv.target == Target::AllAdjacentFoes || am.target == Target::AllAdjacentFoes) {
+                cx.add(|| format!("|-activate|{}|move: Wide Guard", self.ident(t)));
+                self.move_not_fail = true;
+                return false;
+            }
+            // Quick Guard: priority moves
+            if tc.quick_guard && am.priority > 0 && am.has(flags::PROTECT) {
+                self.move_not_fail = true;
+                return false;
+            }
+            // Psychic Terrain blocks priority moves at grounded foes
+            if foe && self.field.terrain == Terrain::Psychic && am.priority > 0 && self.is_grounded(t) {
+                cx.add(|| format!("|-activate|{}|move: Psychic Terrain", self.ident(t)));
+                return false;
+            }
+            // Protect-likes (TryHit priority 3, after Wide Guard, Quick Guard and Psychic Terrain's 4)
             let prot = self.m(t).vol.protect;
             if prot != ProtectKind::None && am.has(flags::PROTECT) {
                 let is_status = am.category == Category::Status;
@@ -1106,29 +1166,12 @@ impl Battle {
                     }
                 }
             }
-            let tc = self.sides[t.side as usize].cond;
-            // Wide Guard: spread moves
-            if tc.wide_guard && (mv.target == Target::AllAdjacent || mv.target == Target::AllAdjacentFoes || am.target == Target::AllAdjacentFoes) {
-                cx.add(|| format!("|-activate|{}|move: Wide Guard", self.ident(t)));
-                self.move_not_fail = true;
-                return false;
-            }
-            // Quick Guard: priority moves
-            if tc.quick_guard && am.priority > 0 && am.has(flags::PROTECT) {
-                self.move_not_fail = true;
-                return false;
-            }
             if tc.mat_block && foe && am.category != Category::Status && am.has(flags::PROTECT) {
                 self.move_not_fail = true;
                 return false;
             }
             if tc.crafty_shield && am.category == Category::Status && foe && mv.target != Target::All {
                 self.move_not_fail = true;
-                return false;
-            }
-            // Psychic Terrain blocks priority moves at grounded foes
-            if foe && self.field.terrain == Terrain::Psychic && am.priority > 0 && self.is_grounded(t) {
-                cx.add(|| format!("|-activate|{}|move: Psychic Terrain", self.ident(t)));
                 return false;
             }
             // abilities
@@ -1299,9 +1342,6 @@ impl Battle {
         if am.id == k.m_blizzard && self.weather() == Weather::Snow {
             return true;
         }
-        if t.side == p.side && false {
-            return true;
-        }
         // ModifyAccuracy
         let mut md = M1;
         let sa = self.ability(p);
@@ -1333,22 +1373,17 @@ impl Battle {
         if md != M1 {
             acc = apply_mod(acc, md);
         }
-        // accuracy / evasion stages
-        let mut boost = self.m(p).boosts[B_ACC] as i32;
+        // accuracy / evasion stages (Unaware on either side zeroes the other's stage)
+        let mut boost = if ta == k.a_unaware { 0 } else { (self.m(p).boosts[B_ACC] as i32).clamp(-6, 6) };
         if !mv.ignore_evasion && sa != k.a_mindseye && sa != k.a_keeneye {
-            boost -= self.m(t).boosts[B_EVA] as i32;
-        }
-        if ta == k.a_unaware {
-            boost = -(self.m(t).boosts[B_EVA] as i32).min(0) * 0 + boost.min(boost) - self.m(p).boosts[B_ACC] as i32 * 0;
+            let eva = if sa == k.a_unaware { 0 } else { self.m(t).boosts[B_EVA] as i32 };
+            boost -= eva;
         }
         let boost = boost.clamp(-6, 6);
         if boost > 0 {
             acc = acc * (3 + boost as u32) / 3;
         } else if boost < 0 {
             acc = acc * 3 / (3 + (-boost) as u32);
-        }
-        if acc >= 100 && boost >= 0 && md >= M1 {
-            // Showdown still rolls for 100% accuracy; random(100) < 100 always passes
         }
         cx.chance(acc, 100)
     }
@@ -1714,7 +1749,37 @@ impl Battle {
             }
         }
         // secondaries
-        if !am.sheer_force && !mv.secondaries.is_empty() {
+        // the move's secondaries (none under Sheer Force), then King's Rock's (ModifyMove, after Sheer Force), then
+        // Fling's (PrepareHit)
+        let flinch = |chance: Option<u8>| Secondary { chance, status: None, volatile: Some("flinch".to_string()), boosts: None, self_boosts: None };
+        let kings_rock = am.category != Category::Status
+            && self.item(p) == k.i_kingsrock
+            && (am.sheer_force || !mv.secondaries.iter().any(|s| s.volatile.as_deref() == Some("flinch")));
+        let fling_fd = (am.fling != NO_ITEM).then(|| dex().item(am.fling)).filter(|fd| fd.fling_status.is_some() || fd.fling_flinch);
+        let extra;
+        let secondaries: &[Secondary] = if kings_rock || fling_fd.is_some() {
+            let mut v: Vec<Secondary> = if am.sheer_force { vec![] } else { mv.secondaries.clone() };
+            if kings_rock {
+                v.push(flinch(Some(10)));
+            }
+            if let Some(fd) = fling_fd {
+                v.push(Secondary {
+                    chance: None,
+                    status: fd.fling_status,
+                    volatile: if fd.fling_flinch { Some("flinch".to_string()) } else { None },
+                    boosts: None,
+                    self_boosts: None,
+                });
+            }
+            extra = v;
+            &extra
+        } else if am.sheer_force {
+            &[]
+        } else {
+            &mv.secondaries
+        };
+        let own_secondaries = if am.sheer_force { 0 } else { mv.secondaries.len() };
+        if !secondaries.is_empty() {
             for (j, &t) in targets.iter().enumerate() {
                 // Showdown rolls secondaries even for a target the hit knocked out (its self effects still apply)
                 if res[j].is_none() || sub_hit[j] || self.mon(t).is_none() {
@@ -1722,7 +1787,7 @@ impl Battle {
                 }
                 let ta = self.target_ability(t, p, mid);
                 let shielded = t != p && (ta == k.a_shielddust || self.item(t) == k.i_covertcloak);
-                for sec in &mv.secondaries {
+                for (si, sec) in secondaries.iter().enumerate() {
                     let roll = cx.random(100);
                     let chance = sec.chance.unwrap_or(100) as u32;
                     let chance = if self.ability(p) == k.a_serenegrace { chance * 2 } else { chance };
@@ -1749,7 +1814,10 @@ impl Battle {
                     if let Some(b) = sec.boosts {
                         self.boost(cx, t, &b, Some(p), Some(mid), true);
                     }
-                    self.secondary_special(cx, p, t, mid);
+                    // the move's own secondary effects (not King's Rock's or Fling's)
+                    if si < own_secondaries {
+                        self.secondary_special(cx, p, t, mid);
+                    }
                 }
             }
         }
@@ -2539,6 +2607,41 @@ impl Battle {
                 }
                 if ta == k.a_electromorphosis {
                     self.mm(t).vol.charge = true;
+                }
+                if ta == k.a_watercompaction && am.typ == Type::Water {
+                    self.boost(cx, t, &[0, 2, 0, 0, 0, 0, 0], Some(t), None, false);
+                }
+            }
+            // Wandering Spirit: Showdown's battle.skillSwap(source, target). It checks the fainted flag, not HP,
+            // so a knocked-out holder still swaps and its new ability starts.
+            if contact && ta == k.a_wanderingspirit && self.mon(p).map_or(false, |m| !m.fainted) && !self.m(t).fainted {
+                let d = dex();
+                let sab = self.m(p).ability;
+                let shield = if self.item(t) == k.i_abilityshield {
+                    Some(t)
+                } else if self.item(p) == k.i_abilityshield {
+                    Some(p)
+                } else {
+                    None
+                };
+                if d.ability(sab).fail_skill_swap || d.ability(ta).fail_skill_swap {
+                } else if let Some(q) = shield {
+                    cx.add(|| format!("|-block|{}|item: Ability Shield", self.ident(q)));
+                } else {
+                    if cx.logging() {
+                        let line = if t.side == p.side {
+                            format!("|-activate|{}|Skill Swap|||[of] {}", self.ident(p), self.ident(t))
+                        } else {
+                            format!("|-activate|{}|Skill Swap|{}|{}|[of] {}", self.ident(p), d.ability(ta).name, d.ability(sab).name, self.ident(t))
+                        };
+                        cx.add(|| line);
+                    }
+                    self.mm(p).ability = ta;
+                    self.mm(t).ability = sab;
+                    self.new_ability_state(p);
+                    self.new_ability_state(t);
+                    self.ability_on_start(cx, t);
+                    self.ability_on_start(cx, p);
                 }
             }
         }

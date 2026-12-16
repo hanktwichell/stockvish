@@ -515,6 +515,9 @@ impl Battle {
 
     pub fn update_all(&mut self, cx: &mut Ctx) {
         for p in Battle::all_positions() {
+            if self.mon(p).map_or(false, |m| m.vol.fling) {
+                self.fling_item_leaves(cx, p);
+            }
             if self.mon(p).map_or(false, |m| m.vol.disguise_busted) {
                 self.disguise_bust(cx, p);
             }
@@ -553,6 +556,21 @@ impl Battle {
         self.mm(p).vol.commanding = true;
         self.mm(a).vol.commanded = Some(ti);
         self.boost_ex(cx, a, &[2, 2, 2, 2, 2, 0, 0], Some(p), BoostEffect::Other, false);
+    }
+
+    /// Fling's volatile onUpdate: the thrown item is gone (it counts as used: Unburden).
+    fn fling_item_leaves(&mut self, cx: &mut Ctx, p: Pos) {
+        let m = self.mm(p);
+        m.vol.fling = false;
+        let it = m.item;
+        if it == NO_ITEM {
+            return;
+        }
+        m.item = NO_ITEM;
+        m.last_item = it;
+        m.item_lost = true;
+        m.used_item_this_turn = true;
+        cx.add(|| format!("|-enditem|{}|{}|[from] move: Fling", self.ident(p), dex().item(it).name));
     }
 
     /// Showdown's queue.cancelAction: every queued action of the Pokémon at `p` goes.
@@ -878,11 +896,15 @@ impl Battle {
             m.status_turns = turns;
         }
         cx.add(|| format!("|-status|{}|{}", self.ident(p), st.id()));
-        // Synchronize
+        // Synchronize (Showdown: any other source, the same status, never from Toxic Spikes)
         if let Some(s) = src {
-            if s.side != p.side && self.ability(p) == k.a_synchronize && matches!(st, Status::Brn | Status::Par | Status::Psn | Status::Tox) {
-                let back = if st == Status::Tox { Status::Psn } else { st };
-                self.try_set_status(cx, s, back, Some(p), None);
+            if s != p
+                && !std::mem::take(&mut self.status_from_hazard)
+                && self.ability(p) == k.a_synchronize
+                && matches!(st, Status::Brn | Status::Par | Status::Psn | Status::Tox)
+            {
+                cx.add(|| format!("|-activate|{}|ability: Synchronize", self.ident(p)));
+                self.try_set_status(cx, s, st, Some(p), None);
             }
         }
         self.update_items(cx, p);

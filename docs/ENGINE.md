@@ -188,3 +188,15 @@ See the log at the end of this file.
   move; Dragon Darts aimed at a fainted ally goes at a random foe; confusion self-hits get past Magic Guard (they
   count as a move: Sturdy and Focus Sash apply); a Pokémon forced out loses its queued move even if it is dragged
   back in the same turn.
+- The rest of the real-team differences, found by the differential test and all matching Showdown now: Fling (power
+  from the item, the item gone after the move, its status or flinch); Protean and Libero (once per entry, again after
+  Mega Evolution); King's Rock's flinch; Wandering Spirit (Showdown's Skill Swap: it also swaps when the hit knocks
+  the holder out, and the new ability starts); Water Compaction; Steelworker, Transistor, Dragon's Maw, Rocky Payload
+  and Water Bubble modify the attack stat, not the move's power; a resist berry isn't eaten when the hit lands on a
+  Substitute; Wide Guard, Quick Guard, Crafty Shield and Mat Block fail when the user moves last (and then don't feed
+  the Protect counter); Psychic Terrain, Wide Guard and Quick Guard stop a move before a Protect-like does (no
+  Baneful Bunker poison on a Fake Out the terrain blocks); Sucker Punch fails on a target that must recharge;
+  Unaware ignores the attacker's accuracy stage (and an Unaware attacker the target's evasion); a partial trap ends
+  when its source has fainted or left; Synchronize passes the same status back (Toxic stays Toxic), allies included,
+  but not Toxic Spikes'. The harness's tracker reads Showdown's Skill Swap line (`|-activate|A|Skill Swap|B's|A's|[of]
+  B`). Real teams: 11,998 of 12,000 games identical (four seeds, three RNG values), against 372-379 of 400 before.
