@@ -221,6 +221,8 @@ def main():
     ap.add_argument('--opp-sheet', help='the opponent\'s open team sheet as a paste')
     ap.add_argument('--ms', type=int, default=3000)
     ap.add_argument('--threads', type=int, default=os.cpu_count() or 1)
+    ap.add_argument('--dets', type=int, default=8,
+                    help='closed sheets: how many guesses at the opponent\'s sets the engine plays against at once')
     ap.add_argument('--script', help='read commands from this file first (for testing)')
     a = ap.parse_args()
     team = parse_paste(open(a.team).read())
@@ -233,7 +235,7 @@ def main():
     def advise(request, ms):
         st = g.state(request)
         cmd = (f'teampreview {json.dumps(st)} movetime {ms} threads {a.threads}' if request == 'teampreview'
-               else f'position {json.dumps(st)}\ngo movetime {ms} threads {a.threads}')
+               else f'position {json.dumps(st)}\ngo movetime {ms} threads {a.threads}' + ('' if sheet else f' dets {a.dets}'))
         out = eng.ask(cmd)
         for l in out:
             if l.startswith('info error'):

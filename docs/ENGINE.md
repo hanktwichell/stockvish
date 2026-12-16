@@ -153,3 +153,7 @@ See the log at the end of this file.
   125-175 (-58). The matrix game stays.
 - Share of the time for the two-turn phase at 150 ms: 0.3 151-149, 0.8 142-158 against 0.5. Flat: the search's
   settings are not what limits it now.
+- Reliability in Showdown: closed sheets at 150 ms against the heuristic player on agent 2's 100 usage-v2 teams
+  89-61 (59%), open sheets against random 100-0; no illegal choices or engine errors in 2,080 decisions.
+- Open against closed sheets on the same games (150 ms, heuristic opponent, usage-v2 teams, 150 games): 103-47 (69%)
+  against 89-61 (59%). Hidden information costs about 10 points of win rate there (4 points with the real teams).
