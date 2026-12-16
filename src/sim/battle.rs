@@ -391,7 +391,11 @@ impl Battle {
 
     fn run(&mut self, cx: &mut Ctx) {
         while let Some(a) = self.pop_front() {
-            self.run_action(cx, a);
+            if !self.run_action(cx, a) {
+                // Showdown's runAction returns early for a move whose user fainted or left: no faint check, no
+                // re-sort of the queue
+                continue;
+            }
             if self.ended {
                 return;
             }
@@ -508,29 +512,30 @@ impl Battle {
         }
     }
 
-    fn run_action(&mut self, cx: &mut Ctx, a: Action) {
+    /// Runs one action; false when it was skipped the way Showdown's `runAction` returns early.
+    fn run_action(&mut self, cx: &mut Ctx, a: Action) -> bool {
         let p = Pos::new(a.side as usize, a.slot as usize);
         match a.kind {
             ActionKind::Switch => {
                 // the Pokémon that chose to switch must still be there
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
-                    return;
+                    return true;
                 }
                 if self.sides[p.side as usize].mons[a.arg as usize].active || !self.sides[p.side as usize].mons[a.arg as usize].alive() {
-                    return;
+                    return true;
                 }
                 self.switch_in(cx, p, a.arg, true);
                 self.run_switch_effects(cx, &[p]);
             }
             ActionKind::Mega => {
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
-                    return;
+                    return true;
                 }
                 self.mega_evolve(cx, p);
             }
             ActionKind::Move => {
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
-                    return;
+                    return false;
                 }
                 self.run_move(cx, p, a.arg, a.target_loc, a.priority);
             }
@@ -548,6 +553,7 @@ impl Battle {
                 }
             }
         }
+        true
     }
 
     /// The end of runAction: Pokémon flagged by Roar, Dragon Tail or Red Card are dragged out.
@@ -748,6 +754,13 @@ impl Battle {
             };
             hs.push((ipri, rank, 8, p));
         }
+        // White Herb's onAnySwitchIn (priority -2), once per holder on the field
+        for &(_, q) in &all {
+            if self.item(q) == k.i_whiteherb {
+                let rank = all.iter().position(|x| x.1 == q).unwrap_or(9);
+                hs.push((-2, rank, 9, q));
+            }
+        }
         hs.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
         for &(_, _, sub, p) in &hs {
             if !self.is_active_alive(p) {
@@ -756,6 +769,7 @@ impl Battle {
             match sub {
                 4 => self.entry_hazards(cx, p),
                 7 => self.ability_on_start(cx, p),
+                9 => self.white_herb(cx, p),
                 _ => {
                     self.item_on_start(cx, p);
                     self.mm(p).started = true;
@@ -881,6 +895,7 @@ impl Battle {
 
     fn item_on_start(&mut self, cx: &mut Ctx, p: Pos) {
         self.terrain_seed(cx, p);
+        self.white_herb(cx, p);
     }
 
     /// Terrain seeds: +1 Def or SpD when their terrain is up.
@@ -995,6 +1010,8 @@ impl Battle {
         cx.add(|| format!("|-mega|{}|{}", self.ident(p), d.sp(forme).name));
         self.ability_on_start(cx, p);
         self.update_all(cx);
+        // AfterMega: White Herb's onAnyAfterMega
+        self.white_herb_all(cx);
     }
 
     // ------------------------------------------------------------------ fainting
@@ -1115,6 +1132,8 @@ impl Battle {
                         self.weather_event(cx, p);
                     }
                 }
+                // eachEvent('Weather') is followed by eachEvent('Update') (gen 7+): berries after the chip damage
+                self.update_all(cx);
             }
             // Showdown's fieldEvent resolves faints after each handler
             self.resolve_faints(cx);
@@ -1281,6 +1300,7 @@ impl Battle {
                 let i = self.item(p);
                 i == k.i_flameorb || i == k.i_toxicorb
             }
+            (29, _) => self.item(p) == k.i_whiteherb,
             _ => false,
         }
     }
@@ -1455,9 +1475,7 @@ impl Battle {
                     self.try_set_status(cx, p, Status::Tox, None, None);
                 }
             }
-            (29, _) => {
-                // White Herb / Mirror Herb / Eject Pack checks are done on update
-            }
+            (29, _) => self.white_herb(cx, p),
             _ => {}
         }
     }

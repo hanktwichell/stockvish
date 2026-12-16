@@ -14,6 +14,10 @@ value f.
 | batch 5 | 1 | 200 | 200 | 200 |
 | batch 5 | 2 | 197 | 197 | 199 |
 | batch 5 | 3 | 198 | 197 | 196 |
+| batch 6 | 1 | 200 | 200 | 200 |
+| batch 6 | 2 | 200 | 200 | 200 |
+| batch 6 | 3 | 200 | 200 | 200 |
+| batch 6 | 4 | 199 | 198 | 198 |
 
 ## Fixed so far
 
@@ -53,6 +57,14 @@ value f.
   sub's damage (capped at its HP) and log its end. Speed: the residual handler list and `speed_sort`'s tie buffer are
   on the stack, `update_items` returns early for items it doesn't handle, and the `*_or_none` id lookups (a mutex
   and a hash map per call) are plain id fields now; instruction count per turn is back to the baseline's.
+- Batch 6: Armor Tail / Queenly Majesty / Dazzling ignore 'all' moves but Perish Song, and check the target after
+  redirection; weather chip damage is followed by an Update (Sitrus Berry); freeze thaws on a defrost move (user),
+  a damaging Fire move and Scald-likes (target); Follow Me / Rage Powder / Lightning Rod / Storm Drain: the fastest
+  holder (by action speed) wins, and the priority-1 moves beat the abilities; White Herb only on switch-ins, Mega
+  Evolution, after each move and at residual (no Update); Helping Hand reaches a semi-invulnerable ally, and Fly /
+  Dig / Dive let their usual moves through (Earthquake into Dig and Surf into Dive doubled); a move whose user
+  fainted or left is skipped without the queue re-sort (Showdown's `runAction` returns early); Flash Fire makes the
+  rest of the move unmissable (`move.accuracy = true`).
 
 ## Known remaining mismatches
 

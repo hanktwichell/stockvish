@@ -401,9 +401,9 @@ impl Battle {
         if it == NO_ITEM {
             return;
         }
-        // only berries and the two herbs react here
+        // only berries and Mental Herb react here (White Herb has no onUpdate: see `white_herb`)
         let is_berry = dex().item(it).is_berry;
-        if !is_berry && it != k.i_whiteherb && it != k.i_mentalherb {
+        if !is_berry && it != k.i_mentalherb {
             return;
         }
         // Unnerve on the other side stops berries.
@@ -447,15 +447,6 @@ impl Battle {
         } else if it == k.i_persimberry && m.vol.confusion > 0 {
             self.consume_item(cx, p);
             self.mm(p).vol.confusion = 0;
-        } else if it == k.i_whiteherb && m.boosts.iter().any(|&b| b < 0) {
-            self.consume_item(cx, p);
-            let mm = self.mm(p);
-            for b in mm.boosts.iter_mut() {
-                if *b < 0 {
-                    *b = 0;
-                }
-            }
-            cx.add(|| format!("|-enditem|{}|White Herb", self.ident(p)));
         } else if it == k.i_mentalherb && (m.vol.taunt_turns > 0 || m.vol.encore_turns > 0 || m.vol.disable_turns > 0 || m.vol.torment || m.vol.heal_block > 0) {
             self.consume_item(cx, p);
             let mm = self.mm(p);
@@ -464,6 +455,42 @@ impl Battle {
             mm.vol.disable_turns = 0;
             mm.vol.torment = false;
             mm.vol.heal_block = 0;
+        }
+    }
+
+    /// White Herb's check (its onStart, also run on any switch-in, Mega Evolution, move and at residual order 29).
+    pub fn white_herb(&mut self, cx: &mut Ctx, p: Pos) {
+        if !self.is_active_alive(p) || self.item(p) != ids().i_whiteherb || !self.m(p).boosts.iter().any(|&b| b < 0) {
+            return;
+        }
+        self.consume_item(cx, p);
+        let mm = self.mm(p);
+        for b in mm.boosts.iter_mut() {
+            if *b < 0 {
+                *b = 0;
+            }
+        }
+        cx.add(|| format!("|-enditem|{}|White Herb", self.ident(p)));
+    }
+
+    /// White Herb's onAny* handlers: every holder on the field, fastest first.
+    pub fn white_herb_all(&mut self, cx: &mut Ctx) {
+        let k = ids();
+        let mut hs = [(0i32, Pos::new(0, 0)); 4];
+        let mut n = 0;
+        for p in Battle::all_positions() {
+            if self.is_active_alive(p) && self.item(p) == k.i_whiteherb {
+                hs[n] = (self.action_speed(p), p);
+                n += 1;
+            }
+        }
+        if n == 0 {
+            return;
+        }
+        let hs = &mut hs[..n];
+        super::speed_sort(cx, hs, |a, b| b.0.cmp(&a.0));
+        for &mut (_, p) in hs {
+            self.white_herb(cx, p);
         }
     }
 

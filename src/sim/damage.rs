@@ -30,6 +30,8 @@ pub struct ActiveMove {
     pub total_damage: u32,
     /// Bounced by Magic Bounce / Magic Coat (can't be bounced again).
     pub bounced: bool,
+    /// `move.accuracy = true` set mid-move (Flash Fire's TryHit): the other targets can't be missed.
+    pub always_hit: bool,
 }
 
 impl ActiveMove {
@@ -55,6 +57,7 @@ impl ActiveMove {
             stellar: false,
             total_damage: 0,
             bounced: false,
+            always_hit: false,
         }
     }
     pub fn data(&self) -> &'static MoveData {
@@ -677,6 +680,12 @@ impl Battle {
                 if am.category != Category::Status && src != target {
                     m = chain(m, 2732);
                 }
+            }
+        }
+        // the semi-invulnerable states' onSourceModifyDamage: Earthquake into Dig, Surf / Whirlpool into Dive
+        if let Some((cm, _)) = t.vol.charging {
+            if (cm == k.m_dig && am.id == k.m_earthquake) || (cm == k.m_dive && (am.id == k.m_surf || am.id == k.m_whirlpool)) {
+                m = chain(m, 2 * M1);
             }
         }
         if (ta == k.a_multiscale || ta == k.a_shadowshield) && t.hp == t.maxhp {
