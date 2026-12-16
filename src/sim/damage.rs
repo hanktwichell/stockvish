@@ -28,6 +28,8 @@ pub struct ActiveMove {
     pub stellar: bool,
     /// Showdown's move.totalDamage: damage dealt by the hit loop.
     pub total_damage: u32,
+    /// Bounced by Magic Bounce / Magic Coat (can't be bounced again).
+    pub bounced: bool,
 }
 
 impl ActiveMove {
@@ -52,6 +54,7 @@ impl ActiveMove {
             z_broken: false,
             stellar: false,
             total_damage: 0,
+            bounced: false,
         }
     }
     pub fn data(&self) -> &'static MoveData {
@@ -95,6 +98,17 @@ impl Battle {
             }
         }
         false
+    }
+
+    /// Mimikyu's Disguise still up against this move (not behind a substitute; Mold Breaker ignores it).
+    pub fn disguise_intact(&self, target: Pos, src: Pos, am: &ActiveMove) -> bool {
+        let k = ids();
+        let m = self.m(target);
+        if m.species != k.s_mimikyu || m.vol.disguise_busted || self.target_ability(target, src, am.id) != k.a_disguise {
+            return false;
+        }
+        let behind_sub = m.vol.substitute > 0 && !am.has(flags::BYPASSSUB) && !am.infiltrates && target != src;
+        !behind_sub
     }
 
     /// Effectiveness (Showdown's typeMod, clamped -6..6), with Freeze-Dry and Tar Shot.
@@ -483,6 +497,9 @@ impl Battle {
             if ta == k.a_battlearmor || ta == k.a_shellarmor || self.sides[target.side as usize].cond.lucky_chant > 0 {
                 crit = false;
             }
+            if self.disguise_intact(target, src, am) {
+                crit = false;
+            }
         }
         bp = self.base_power_mod(src, target, am, bp).max(1);
 
@@ -619,8 +636,8 @@ impl Battle {
             let stab = if sa == k.a_adaptability { 2 * M1 } else { modv(1.5) };
             dmg = apply_mod(dmg, stab);
         }
-        // effectiveness
-        let tm = self.effectiveness(target, am);
+        // effectiveness (an intact Disguise takes the hit as neutral)
+        let tm = if self.disguise_intact(target, src, am) { 0 } else { self.effectiveness(target, am) };
         if tm > 0 {
             for _ in 0..tm {
                 dmg *= 2;

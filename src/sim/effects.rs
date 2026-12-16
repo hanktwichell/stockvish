@@ -465,8 +465,25 @@ impl Battle {
 
     pub fn update_all(&mut self, cx: &mut Ctx) {
         for p in Battle::all_positions() {
+            if self.mon(p).map_or(false, |m| m.vol.disguise_busted) {
+                self.disguise_bust(cx, p);
+            }
             self.update_items(cx, p);
         }
+    }
+
+    /// Disguise's Update: Mimikyu-Busted (permanent) and an eighth of its HP.
+    fn disguise_bust(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        self.mm(p).vol.disguise_busted = false;
+        if !self.is_active_alive(p) || self.m(p).species != k.s_mimikyu {
+            return;
+        }
+        let i = self.sides[p.side as usize].active[p.slot as usize] as usize;
+        self.set_species(p.side as usize, i, k.s_mimikyubusted);
+        cx.add(|| format!("|detailschange|{}|Mimikyu-Busted", self.ident(p)));
+        let d = (self.m(p).maxhp as u32 / 8).max(1);
+        self.damage(cx, p, d, Cause::Other);
     }
 
     // ------------------------------------------------------------------ boosts
@@ -537,6 +554,32 @@ impl Battle {
                 }
                 if any && !secondary {
                     cx.add(|| format!("|-fail|{}|unboost", self.ident(p)));
+                }
+            }
+            // Flower Veil (the holder's or its ally's): Grass types' drops
+            if self.m(p).has_type(Type::Grass) {
+                let fv_at = |b: &Battle, q: Pos| {
+                    b.is_active_alive(q)
+                        && (if q == p { ab } else { b.ability(q) }) == k.a_flowerveil
+                        && !(q != p && from_move.is_some() && b.ability_ignored(q, src, from_move))
+                };
+                let holder = if fv_at(self, p) {
+                    Some(p)
+                } else {
+                    self.ally_alive(p).filter(|&q| fv_at(self, q))
+                };
+                if let Some(h) = holder {
+                    let mut any = false;
+                    for i in 0..7 {
+                        if present[i] && b[i] < 0 {
+                            present[i] = false;
+                            b[i] = 0;
+                            any = true;
+                        }
+                    }
+                    if any && !secondary {
+                        cx.add(|| format!("|-block|{}|ability: Flower Veil|[of] {}", self.ident(p), self.ident(h)));
+                    }
                 }
             }
             let single = if ab == k.a_hypercutter {

@@ -67,6 +67,8 @@ impl Battle {
             last_move_this_turn: None,
             pick: 4,
             faint_counter: 0,
+            move_not_fail: false,
+            bouncing: false,
         }
     }
 
@@ -296,9 +298,9 @@ impl Battle {
         self.run(cx);
     }
 
-    /// Priority of a move action (Showdown's getActionSpeed priority part): Prankster, Gale Wings, Grassy Glide,
-    /// Triage; fractional priority from Quick Claw / Lagging Tail / Stall.
-    pub fn move_priority(&self, p: Pos, ms: u8, cx: &mut Ctx) -> (i8, i8) {
+    /// The priority part of Showdown's getActionSpeed (ModifyPriority: Prankster, Gale Wings, Triage, Grassy
+    /// Glide), recomputed whenever the queue is re-sorted.
+    pub fn move_base_priority(&self, p: Pos, ms: u8) -> i8 {
         let k = ids();
         let m = self.m(p);
         let id = if ms == 4 { k.m_struggle } else { m.moves[ms as usize] };
@@ -317,6 +319,17 @@ impl Battle {
         if id == k.m_grassyglide && self.field.terrain == Terrain::Grassy && self.is_grounded(p) {
             pri += 1;
         }
+        pri
+    }
+
+    /// Priority of a move action (Showdown's getActionSpeed priority part): Prankster, Gale Wings, Grassy Glide,
+    /// Triage; fractional priority from Quick Claw / Lagging Tail / Stall.
+    pub fn move_priority(&self, p: Pos, ms: u8, cx: &mut Ctx) -> (i8, i8) {
+        let k = ids();
+        let id = if ms == 4 { k.m_struggle } else { self.m(p).moves[ms as usize] };
+        let mv = dex().mv(id);
+        let pri = self.move_base_priority(p, ms);
+        let ab = self.ability(p);
         let mut frac = 0i8;
         let it = self.item(p);
         if it == k.i_quickclaw && cx.chance(1, 5) {
@@ -343,6 +356,9 @@ impl Battle {
             let p = Pos::new(a.side as usize, a.slot as usize);
             if self.mon(p).map_or(false, |m| m.team_index == a.mon) {
                 self.queue[i].speed = self.action_speed(p);
+                if a.kind == ActionKind::Move {
+                    self.queue[i].priority = self.move_base_priority(p, a.arg);
+                }
             }
         }
     }
@@ -1024,9 +1040,6 @@ impl Battle {
                 if m.vol.laser_focus > 0 {
                     m.vol.laser_focus -= 1;
                 }
-                if m.vol.glaive_rush > 0 {
-                    m.vol.glaive_rush -= 1;
-                }
             }
         }
         for s in 0..2 {
@@ -1110,6 +1123,10 @@ impl Battle {
                 continue;
             }
             self.residual_one(cx, p, order, sub);
+            // a volatile ending by its duration (Perish Song's count reaching 0) skips the faint check
+            if order == 24 && self.mon(p).map_or(false, |m| m.vol.perish == 0) {
+                continue;
+            }
             self.resolve_faints(cx);
             if self.ended {
                 return;

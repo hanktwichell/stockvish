@@ -9,6 +9,7 @@ value f.
 | baseline (78de053) | 1 | 146 | 127 | 106 |
 | batch 1 | 1 | 150 | 140 | 140 |
 | batch 2 | 1 | 182 | 165 | 161 |
+| batch 3 | 1 | 196 | 172 | 172 |
 
 ## Fixed so far
 
@@ -26,6 +27,12 @@ value f.
   forceSwitchFlag, random pick in `side.pokemon` order); Dragon Tail / Circle Throw; Life Orb and Shell Bell by the
   move's total damage; the win is checked after every action. Difftest tool: both sides' requests are read before
   either choice (the last choice runs the turn on).
+- Batch 3: moves stopped by Protect-likes don't count as failed (Stomping Tantrum; Showdown's NOT_FAIL); secondaries
+  roll for a target the hit knocked out (Ancient Power's self-boost); Flower Veil on boosts; Disguise (Mimikyu-Busted);
+  move priority recomputed whenever the queue is re-sorted (Grassy Glide after the terrain changes); Follow Me / Rage
+  Powder work without an ally; Ally Switch moves queued actions and `side.pokemon` with the Pokémon; Clear Smog;
+  Glaive Rush's drawback ends at the user's next move; Perish Song's count ending skips the residual faint check;
+  Magic Bounce / Magic Coat bounce the move (also side moves).
 
 ## Known remaining mismatches
 

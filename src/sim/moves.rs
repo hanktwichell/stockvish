@@ -62,7 +62,10 @@ impl Battle {
         }
         let mv = d.mv(mid);
 
-        // ---- BeforeMove
+        // ---- BeforeMove (Glaive Rush's drawback ends first, priority 100)
+        if m.vol.glaive_rush > 0 {
+            self.mm(p).vol.glaive_rush = 0;
+        }
         if m.vol.recharge {
             self.mm(p).vol.recharge = false;
             cx.add(|| format!("|cant|{}|recharge", self.ident(p)));
@@ -165,8 +168,10 @@ impl Battle {
         if d.item(it).is_choice && self.m(p).vol.choice_lock.is_none() && mid != k.m_struggle {
             self.mm(p).vol.choice_lock = Some(mid);
         }
+        self.move_not_fail = false;
         let ok = self.use_move(cx, p, mid, target_loc, priority, locked);
-        self.mm_opt_failed(p, !ok);
+        let nf = self.move_not_fail;
+        self.mm_opt_failed(p, !ok && !nf);
         // lock bookkeeping for Outrage-likes
         if self.is_active_alive(p) {
             if let Some((lm, left, loc)) = self.m(p).vol.locked_move {
@@ -373,8 +378,9 @@ impl Battle {
         let mv = d.mv(mid);
         let mut am = ActiveMove::new(mid);
         am.priority = priority;
+        am.bounced = std::mem::take(&mut self.bouncing);
         let sa = self.ability(p);
-        if sa == k.a_prankster && mv.is_status() {
+        if sa == k.a_prankster && mv.is_status() && !am.bounced {
             am.prankster = true;
         }
         // ModifyType
@@ -587,6 +593,20 @@ impl Battle {
         // stalling side moves (Wide Guard, Quick Guard)
         if mv.stalling && !self.stall_check(cx, p) {
             return false;
+        }
+        // Magic Bounce / Magic Coat on the foe side (onAllyTryHitSide)
+        if am.has(flags::REFLECTABLE) && am.target == Target::FoeSide && !am.bounced {
+            for slot in 0..2 {
+                let q = Pos::new(foe, slot);
+                if !self.is_active_alive(q) || self.is_semi_invulnerable(q, p) {
+                    continue;
+                }
+                let qa = self.target_ability(q, p, mid);
+                if qa == k.a_magicbounce || self.m(q).vol.magic_coat {
+                    self.bounce(cx, q, p, mid);
+                    return false;
+                }
+            }
         }
         let ok = if mid == k.m_tailwind {
             if self.sides[side].cond.tailwind > 0 {
@@ -805,9 +825,10 @@ impl Battle {
         let mut i = 0;
         while i < targets.len() {
             let t = targets[i];
+            self.move_not_fail = false;
             if !self.step_try_hit(cx, p, am, t) {
                 targets.remove(i);
-                any_failure = true;
+                any_failure |= !self.move_not_fail;
             } else {
                 i += 1;
             }
@@ -863,12 +884,23 @@ impl Battle {
                 c.crafty_shield = false;
             }
         }
+        // moveThisTurnResult null when every target was stopped without a failure (Protect)
+        self.move_not_fail = targets.is_empty() && !any_failure;
         if targets.is_empty() {
-            let _ = any_failure;
             return false;
         }
         // step 7: the hit loop
         self.hit_loop(cx, p, am, targets)
+    }
+
+    /// Magic Bounce / Magic Coat: `t` uses the move back at `src`.
+    fn bounce(&mut self, cx: &mut Ctx, t: Pos, src: Pos, mid: MoveId) {
+        self.bouncing = true;
+        let pri = dex().mv(mid).priority;
+        let saved = self.move_not_fail;
+        self.use_move(cx, t, mid, t.loc_of(src), pri, false);
+        self.move_not_fail = saved;
+        self.bouncing = false;
     }
 
     fn is_semi_invulnerable(&self, t: Pos, src: Pos) -> bool {
@@ -909,6 +941,7 @@ impl Battle {
                         am.z_broken = true;
                     } else {
                         cx.add(|| format!("|-activate|{}|move: Protect", self.ident(t)));
+                        self.move_not_fail = true;
                         if contact {
                             match prot {
                                 ProtectKind::SpikyShield => {
@@ -941,16 +974,20 @@ impl Battle {
             // Wide Guard: spread moves
             if tc.wide_guard && (mv.target == Target::AllAdjacent || mv.target == Target::AllAdjacentFoes || am.target == Target::AllAdjacentFoes) {
                 cx.add(|| format!("|-activate|{}|move: Wide Guard", self.ident(t)));
+                self.move_not_fail = true;
                 return false;
             }
             // Quick Guard: priority moves
             if tc.quick_guard && am.priority > 0 && am.has(flags::PROTECT) {
+                self.move_not_fail = true;
                 return false;
             }
             if tc.mat_block && foe && am.category != Category::Status && am.has(flags::PROTECT) {
+                self.move_not_fail = true;
                 return false;
             }
             if tc.crafty_shield && am.category == Category::Status && foe && mv.target != Target::All {
+                self.move_not_fail = true;
                 return false;
             }
             // Psychic Terrain blocks priority moves at grounded foes
@@ -1022,7 +1059,8 @@ impl Battle {
                     cx.add(|| format!("|-immune|{}|[from] ability: Good as Gold", self.ident(t)));
                     return false;
                 }
-                if foe && am.category == Category::Status && am.has(flags::REFLECTABLE) && ta == k.a_magicbounce {
+                if am.has(flags::REFLECTABLE) && ta == k.a_magicbounce && !am.bounced && !self.is_semi_invulnerable(t, p) {
+                    self.bounce(cx, t, p, mid);
                     return false;
                 }
                 if !foe && ta == k.a_telepathy_or_none() && am.category != Category::Status {
@@ -1030,7 +1068,8 @@ impl Battle {
                 }
             }
             // ally Soundproof covers... (Showdown: onAllyTryHitSide for soundproof)
-            if am.has(flags::REFLECTABLE) && foe && self.m(t).vol.magic_coat {
+            if am.has(flags::REFLECTABLE) && self.m(t).vol.magic_coat && !am.bounced && !self.is_semi_invulnerable(t, p) {
+                self.bounce(cx, t, p, mid);
                 return false;
             }
         }
@@ -1410,6 +1449,13 @@ impl Battle {
                             res[j] = Some(0);
                             continue;
                         }
+                        if self.disguise_intact(t, p, am) {
+                            cx.add(|| format!("|-activate|{}|ability: Disguise", self.ident(t)));
+                            self.mm(t).vol.disguise_busted = true;
+                            res[j] = Some(0);
+                            damaged.push((t, 0, dr.type_mod, dr.crit));
+                            continue;
+                        }
                         let dealt = self.damage(cx, t, dr.damage, Cause::Move(p, mid));
                         res[j] = Some(dealt);
                         damaged.push((t, dealt, dr.type_mod, dr.crit));
@@ -1455,7 +1501,8 @@ impl Battle {
         // secondaries
         if !am.sheer_force && !mv.secondaries.is_empty() {
             for (j, &t) in targets.iter().enumerate() {
-                if res[j].is_none() || sub_hit[j] || !self.is_active_alive(t) {
+                // Showdown rolls secondaries even for a target the hit knocked out (its self effects still apply)
+                if res[j].is_none() || sub_hit[j] || self.mon(t).is_none() {
                     continue;
                 }
                 let ta = self.target_ability(t, p, mid);
@@ -1534,6 +1581,11 @@ impl Battle {
         if !self.is_active_alive(t) {
             return ok;
         }
+        // Clear Smog's onHit
+        if mid == k.m_clearsmog {
+            self.mm(t).boosts = [0; 7];
+            cx.add(|| format!("|-clearboost|{}", self.ident(t)));
+        }
         // special moves
         if let Some(r) = self.special_effect(cx, p, t, am) {
             return r;
@@ -1591,7 +1643,7 @@ impl Battle {
             "mustrecharge" => self.mm(p).vol.recharge = true,
             "lockedmove" => {}
             "roost" => self.mm(p).vol.roost = true,
-            "glaiverush" => self.mm(p).vol.glaive_rush = 2,
+            "glaiverush" => self.mm(p).vol.glaive_rush = 1,
             "charge" => self.mm(p).vol.charge = true,
             _ => {
                 let _ = (cx, mid, k);
@@ -1644,16 +1696,12 @@ impl Battle {
                 true
             }
             "followme" => {
-                if self.ally_alive(p).is_none() {
-                    return false;
-                }
+                // onTry: activePerHalf > 1, always true in doubles
                 self.mm(t).vol.follow_me = true;
                 true
             }
             "ragepowder" => {
-                if self.ally_alive(p).is_none() {
-                    return false;
-                }
+                // onTry: activePerHalf > 1, always true in doubles
                 self.mm(t).vol.rage_powder = true;
                 true
             }
@@ -1852,8 +1900,6 @@ impl Battle {
             if self.m(t).stats_raised_this_turn {
                 self.try_confuse(cx, t, Some(p), Some(mid));
             }
-        } else if mid == k.m_clearsmog {
-            self.mm(t).boosts = [0; 7];
         } else if mid == k.m_spiritshackle || mid == k.m_anchorshot {
             self.mm(t).vol.trapped = true;
             let me = self.m(p).team_index;
@@ -1999,11 +2045,20 @@ impl Battle {
             return Some(true);
         }
         if mid == k.m_allyswitch_or_none() {
-            let a = p.ally();
+            // Showdown's swapPosition: the field slots and side.pokemon's first two entries swap; queued actions
+            // follow their Pokémon
             let s = p.side as usize;
             self.sides[s].active.swap(0, 1);
-            let _ = a;
-            self.add_stall(Pos::new(s, 1 - p.slot as usize));
+            self.sides[s].order.swap(0, 1);
+            for i in 0..self.qlen as usize {
+                let a = &mut self.queue[i];
+                if a.side as usize == s && !matches!(a.kind, ActionKind::Residual) {
+                    a.slot = 1 - a.slot;
+                }
+            }
+            let np = Pos::new(s, 1 - p.slot as usize);
+            cx.add(|| format!("|swap|{}|{}", self.ident(np), np.slot));
+            self.add_stall(np);
             return Some(true);
         }
         if mid == k.m_wish {

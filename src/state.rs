@@ -81,6 +81,8 @@ pub enum ProtectKind {
 #[derive(Copy, Clone, Debug)]
 pub struct Volatiles {
     pub protect: ProtectKind,
+    /// Disguise took a hit; Mimikyu changes forme on the next Update.
+    pub disguise_busted: bool,
     /// Showdown's `stall` volatile: counter for consecutive Protect-likes (1 = none active).
     pub stall_counter: u16,
     pub stall_active: bool,
@@ -143,6 +145,7 @@ impl Default for Volatiles {
     fn default() -> Self {
         Volatiles {
             protect: ProtectKind::None,
+            disguise_busted: false,
             stall_counter: 1,
             stall_active: false,
             flinch: false,
@@ -517,6 +520,10 @@ pub struct Battle {
     pub pick: u8,
     /// Counter for the faint queue's order.
     pub faint_counter: u16,
+    /// Transient: the move being used was stopped without failing (Showdown's NOT_FAIL / moveThisTurnResult null).
+    pub move_not_fail: bool,
+    /// Transient: the next use_move is a move bounced by Magic Bounce / Magic Coat.
+    pub bouncing: bool,
 }
 
 impl Battle {
