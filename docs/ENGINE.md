@@ -132,3 +132,18 @@ See the log at the end of this file.
   none 157-143 (+16). None significant alone.
 - Team preview by the playout matrix game with 3-turn playouts against the matchup heuristic: 321-279 over 600 games
   (+24 Elo). The engine's `teampreview` and `teamplan` now use 3-turn playouts.
+- Closed sheets, 12 determinizations against 4, in Showdown: 36-24 and 27-33 at 1,000 ms, 45-35 at 300 ms: 108-92
+  (54%, +28 Elo, not significant). The default stays 4.
+- Team build run 3 (pool with the real sets, gauntlet of the real teams twice and the usage teams, 30 generations,
+  started from run 1): it settled on Milotic / Indeedee-F / Dragonite-Mega / Basculegion / Rillaboom / Sneasler.
+  Against the real teams (in its gauntlet), quick on both sides, 200 games each: run 3's teams 0.60-0.82 (most
+  0.78-0.82), run 1's 0.58-0.68. Out of sample, against agent 2's 100 usage-v2 teams: run 3 0.77-0.85, run 1
+  0.73-0.78. Search (20 ms) on both sides against the real teams, 120 games: run 3 0.64-0.73, run 1's best 0.575.
+  In Showdown with agent 2's heuristic player on both sides, against the real teams (400 games): run 1's built-01
+  68%, run 3's 64-68%: that player doesn't use Trick Room and Follow Me as the run 3 team needs.
+- The same check with the engine on both sides in Showdown (200 ms, the built team fixed against the real teams,
+  100 games each): run 3's built-02 60-40 with open sheets and 51-49 with closed, run 1's built-01 47-53 and 48-52.
+  In our simulator, search 200 ms on both sides: built-02 0.65. So the edge of a built team shrinks as the players
+  get stronger (quick 0.81, search 20 ms 0.73, 200 ms 0.65, the engine in Showdown 0.55): the quick player that
+  scores teams in `teambuild` overrates them, though it ranks run 3 over run 1 as the stronger players do. Run 4
+  refines run 3 with search (10 ms) as the fitness player against the real teams.
