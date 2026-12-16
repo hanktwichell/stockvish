@@ -57,6 +57,15 @@ fn main() {
             games.last_mut().unwrap().push((y, x));
         }
     }
+    // DROP=name,name: leave features out (their weight stays 0)
+    let drop: Vec<usize> = std::env::var("DROP").unwrap_or_default().split(',').filter_map(|n| NAMES.iter().position(|x| x == &n)).collect();
+    for g in games.iter_mut() {
+        for (_, x) in g.iter_mut() {
+            for &i in &drop {
+                x[i] = 0.0;
+            }
+        }
+    }
     let split = games.len() * 4 / 5;
     let train: Vec<&(f64, [f64; N])> = games[..split].iter().flatten().collect();
     let test: Vec<&(f64, [f64; N])> = games[split..].iter().flatten().collect();

@@ -109,9 +109,14 @@ fn learned() -> Option<&'static [f32]> {
     .as_deref()
 }
 
+thread_local! {
+    /// Set by a player that wants the hand-made evaluation in this thread (A/B tests in one process).
+    pub static FORCE_HEURISTIC: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// Probability that side 0 wins.
 pub fn evaluate(b: &Battle) -> f32 {
-    if let Some(w) = learned() {
+    if let Some(w) = learned().filter(|_| !FORCE_HEURISTIC.with(|f| f.get())) {
         if b.ended {
             return evaluate_with(b, &DEFAULT);
         }

@@ -93,8 +93,11 @@ fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, m
     }
     let mut boards = vec![*b];
     if dets > 1 && !json.is_null() {
-        if let Ok(ps) = determinizations(json, dets, rng.next_u64()) {
-            boards.extend(ps.into_iter().skip(1).filter(|q| q.battle.request == b.request).map(|q| q.battle));
+        match determinizations(json, dets, rng.next_u64()) {
+            Ok(ps) => boards.extend(ps.into_iter().skip(1).filter(|q| q.battle.request == b.request).map(|q| q.battle)),
+            Err(e) => {
+                writeln!(out, "info error determinizations: {e}").ok();
+            }
         }
     }
     let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64() });

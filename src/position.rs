@@ -47,9 +47,36 @@ fn draw<T>(list: &[(T, f64)], ok: impl Fn(&T) -> bool, r: &mut Option<&mut Xoshi
     list.iter().rposition(|x| ok(&x.0))
 }
 
+/// Heuristic sets for Pokémon with no usage data (tools/synth_sets.js), by species id.
+fn synth_set(species: &str) -> Option<&'static Value> {
+    static S: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    let all = S.get_or_init(|| serde_json::from_str(include_str!("../data/synth_sets.json")).unwrap_or(Value::Null));
+    let id: String = species.to_lowercase().chars().filter(|c| c.is_ascii_alphanumeric()).collect();
+    all.get(&id)
+}
+
 /// An entry with the unknowns its `sets` (CTS inference) fill: a draw by weight, or the likeliest.
 fn with_inferred(p: &Value, r: &mut Option<&mut Xoshiro>) -> Value {
-    let Some(sets) = p.get("sets").and_then(|x| x.as_array()).filter(|a| !a.is_empty()) else { return p.clone() };
+    let base = if s(p, "baseSpecies").is_empty() { s(p, "species") } else { s(p, "baseSpecies") };
+    let synth;
+    let sets: &Vec<Value> = match p.get("sets").and_then(|x| x.as_array()).filter(|a| !a.is_empty()) {
+        Some(x) => x,
+        None => match synth_set(base).filter(|_| usage().get_or_base(base).is_none()) {
+            Some(st) => {
+                // a synthetic set: its spread as nature + sp
+                let mut st = st.clone();
+                if let Some((nat, sp)) = st.get("spread").and_then(|x| x.as_str()).and_then(parse_spread) {
+                    let o = st.as_object_mut().unwrap();
+                    o.insert("nature".into(), Value::String(nat));
+                    let keys = ["hp", "atk", "def", "spa", "spd", "spe"];
+                    o.insert("sp".into(), serde_json::json!(keys.iter().zip(sp).map(|(k, v)| (k.to_string(), Value::from(v))).collect::<serde_json::Map<String, Value>>()));
+                }
+                synth = vec![st];
+                &synth
+            }
+            None => return p.clone(),
+        },
+    };
     let ws: Vec<((), f64)> = sets.iter().map(|x| ((), x.get("w").and_then(|w| w.as_f64()).unwrap_or(1.0))).collect();
     let i = if r.is_some() {
         draw(&ws, |_| true, r).unwrap_or(0)

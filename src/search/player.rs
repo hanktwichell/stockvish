@@ -53,7 +53,7 @@ pub struct GreedyPlayer {
     pub rng: Xoshiro,
 }
 
-fn damage_frac(b: &Battle, p: Pos, mid: MoveId, t: Pos) -> f32 {
+pub fn damage_frac(b: &Battle, p: Pos, mid: MoveId, t: Pos) -> f32 {
     if !b.is_active_alive(t) {
         return 0.0;
     }
@@ -104,6 +104,9 @@ impl Player for GreedyPlayer {
     fn name(&self) -> String {
         "greedy".into()
     }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        super::preview::heuristic_preview(b, side, &mut self.rng)
+    }
     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
         if b.request != RequestKind::Move {
             let c = b.legal_choices(side, false);
@@ -131,7 +134,80 @@ impl Player for GreedyPlayer {
     }
 }
 
+/// Greedy play with a random team preview (to measure the preview heuristic).
+pub struct GreedyRandomPreview(pub GreedyPlayer);
+
+impl Player for GreedyRandomPreview {
+    fn name(&self) -> String {
+        "greedyrp".into()
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        self.0.choose(b, side)
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.0.rng
+    }
+}
+
+/// A one-turn matrix game over reduced candidates (top attacks, status moves, one switch), one sample per pair:
+/// fast enough for team building, and it uses Protect, Tailwind, Fake Out and friends when the evaluation says so.
+pub struct QuickPlayer {
+    pub rng: Xoshiro,
+    pub samples: u32,
+}
+
+impl Player for QuickPlayer {
+    fn name(&self) -> String {
+        format!("quick{}", self.samples)
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        if b.request != RequestKind::Move {
+            return super::replacement_for(b, side, &mut self.rng);
+        }
+        let mine = super::reduced_candidates(b, side);
+        let theirs = super::reduced_candidates(b, 1 - side);
+        if mine.len() == 1 {
+            return mine[0];
+        }
+        let (r, c) = (mine.len(), theirs.len());
+        let mut m = vec![0f32; r * c];
+        for i in 0..r {
+            for j in 0..c {
+                let mut v = 0f32;
+                for _ in 0..self.samples {
+                    let (a, bb) = if side == 0 { (mine[i], theirs[j]) } else { (theirs[j], mine[i]) };
+                    let mut t = *b;
+                    let mut cx = Ctx::new(&mut self.rng);
+                    super::advance(&mut t, &mut cx, [a, bb]);
+                    v += super::eval::evaluate(&t);
+                }
+                v /= self.samples as f32;
+                m[i * c + j] = if side == 0 { v } else { 1.0 - v };
+            }
+        }
+        let sol = super::nash::solve(&m, r, c, 300);
+        let res = SearchResult {
+            choices: mine,
+            policy: sol.row,
+            value: sol.value,
+            opp_choices: theirs,
+            opp_policy: sol.col,
+            sims: (r * c) as u64,
+            ms: 0,
+        };
+        res.pick(&mut self.rng)
+    }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        super::preview::heuristic_preview(b, side, &mut self.rng)
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
+    }
+}
+
 pub struct SearchPlayer {
+    /// Use the hand-made evaluation even when learned weights are loaded.
+    pub heuristic: bool,
     pub params: SearchParams,
     pub rng: Xoshiro,
     pub last: Option<SearchResult>,
@@ -143,13 +219,18 @@ impl Player for SearchPlayer {
     fn name(&self) -> String {
         format!("search{}ms/d{}", self.params.time_ms, self.params.deep)
     }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        super::preview::heuristic_preview(b, side, &mut self.rng)
+    }
     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
         let c = b.legal_choices(side, false);
         if c.len() == 1 {
             return c[0];
         }
         self.params.seed = self.rng.next_u64();
+        super::eval::FORCE_HEURISTIC.with(|f| f.set(self.heuristic));
         let r = search(b, side, &self.params);
+        super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
         let ch = if self.greedy_pick { r.best() } else { r.pick(&mut self.rng) };
         self.last = Some(r);
         ch
@@ -167,11 +248,20 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
     match parts[0] {
         "random" => Box::new(RandomPlayer { rng }),
         "greedy" => Box::new(GreedyPlayer { rng }),
+        "quick" => Box::new(QuickPlayer { rng, samples: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1) }),
+        "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),
         "search" => {
             let ms = parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(200);
             let deep = parts.iter().find_map(|p| p.strip_prefix('d').and_then(|x| x.parse().ok())).unwrap_or(0.5);
             Box::new(SearchPlayer {
-                params: SearchParams { time_ms: ms, deep, threads: 1, max_sims: 0, seed },
+                heuristic: parts.contains(&"h"),
+                params: SearchParams {
+                    time_ms: ms,
+                    deep,
+                    threads: 1,
+                    max_sims: parts.iter().find_map(|p| p.strip_prefix('s').and_then(|x| x.parse().ok())).unwrap_or(0),
+                    seed,
+                },
                 rng,
                 last: None,
                 greedy_pick: parts.contains(&"max"),
