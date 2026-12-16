@@ -52,7 +52,10 @@ information the search plays against (default 4 with `"cts": true`, 2 with open 
 ## Players (`arena`, `teambuild`, `selfgen`)
 
 `random`, `greedy` (most damage now; team preview by one-on-one matchups), `quick[:N]` (one-turn matrix game over
-reduced choices, N samples a cell: ~30 games/s a thread), `search:MS[:dF][:max]`.
+reduced choices, N samples a cell: ~30 games/s a thread), `search:MS[:dF][:max][:sN][:h][:m=PATH][:p=MS]`
+(d: share of the time for the two-turn phase; max: play the likeliest choice; sN: simulation cap; h: hand-made
+evaluation; m=: another evaluation model; p=: team preview by the playout matrix game instead of the matchup
+heuristic).
 
 ## Team building
 
@@ -64,6 +67,19 @@ node tools/set_pool.js 80 3 > teams/pool/pool.txt      # validated sets: top 80 
 Evolution (mutations: swap a member, change a member's item variant, swap two items; crossover) of teams of pool
 sets, scored against the generated usage-based gauntlet plus a hall of fame of earlier winners, both sides played by
 `quick`. The winners are then checked with stronger players.
+
+With the real tournament teams:
+
+```bash
+python3 tools/real_pool.py teams/pool/pool.txt teams/pool/pool_real.txt     # the pool plus the real teams' sets
+cat teams/real/*.txt teams/real/*.txt teams/sample/generated.txt > gauntlet.txt
+./target/release/teambuild teams/pool/pool_real.txt gauntlet.txt teams/built/run3.txt start=teams/built/run1.txt threads=4
+./target/release/teameval teams/built/run3.txt <(cat teams/real/*.txt) games=200 threads=4
+./target/release/teamplan teams/built/run3.txt <(cat teams/real/*.txt) team=0 games=40 ms=1500 > plan.md
+```
+
+`teamplan` writes a game plan for one team: for each opponent team, what to bring and lead (the team preview matrix
+game's mix) and the win rate when playing that way, worst matchups first.
 
 ## In Showdown
 

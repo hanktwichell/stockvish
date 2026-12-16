@@ -102,6 +102,8 @@ fn best_hit(b: &Battle, scratch: &mut Battle, p: Pos, t: Pos) -> (f32, bool) {
 fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N]) {
     let side = &b.sides[s];
     let o = 1 - s;
+    let k = ids();
+    let d = dex();
     for i in 0..side.n as usize {
         let m = &side.mons[i];
         if !m.alive() {
@@ -130,7 +132,6 @@ fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N])
         if m.can_mega.is_some() && !side.mega_used {
             out[18] = 1.0;
         }
-        let k = ids();
         let moves = &m.moves[..m.nmoves as usize];
         if m.active && m.move_actions == 0 && moves.contains(&k.m_fakeout) {
             out[19] += 1.0;
@@ -163,7 +164,6 @@ fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N])
         if m.item_lost || (m.item == NO_ITEM && m.last_item != NO_ITEM) {
             out[26] += 1.0;
         }
-        let d = dex();
         if moves.iter().any(|&x| x != k.m_fakeout && d.mv(x).priority > 0 && !d.mv(x).is_status()) {
             out[27] += 1.0;
         }
@@ -188,12 +188,13 @@ fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N])
         if !b.is_active_alive(p) {
             continue;
         }
+        let sp_p = speed(p);
         for tslot in 0..2 {
             let t = Pos::new(o, tslot);
             if !b.is_active_alive(t) {
                 continue;
             }
-            let faster = speed(p) > sp_o[tslot];
+            let faster = sp_p > sp_o[tslot];
             if faster {
                 out[14] += 1.0;
             }
