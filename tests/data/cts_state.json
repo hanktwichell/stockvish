@@ -1,0 +1,159 @@
+{
+ "request": "move",
+ "side": 0,
+ "turn": 1,
+ "cts": true,
+ "field": {},
+ "sides": [
+  {
+   "pokemon": [
+    {
+     "species": "incineroar",
+     "item": "sitrusberry",
+     "ability": "intimidate",
+     "moves": [
+      "fakeout",
+      "flareblitz",
+      "knockoff",
+      "protect"
+     ],
+     "nature": "Careful",
+     "sp": {
+      "hp": 32,
+      "atk": 2,
+      "def": 0,
+      "spa": 0,
+      "spd": 32,
+      "spe": 0
+     },
+     "hp": 177,
+     "maxhp": 177,
+     "active": 0
+    },
+    {
+     "species": "garchomp",
+     "item": "lifeorb",
+     "ability": "roughskin",
+     "moves": [
+      "earthquake",
+      "dragonclaw",
+      "rockslide",
+      "protect"
+     ],
+     "nature": "Jolly",
+     "sp": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "hp": 185,
+     "maxhp": 185,
+     "active": 1
+    },
+    {
+     "species": "sneasler",
+     "item": "whiteherb",
+     "ability": "unburden",
+     "moves": [
+      "closecombat",
+      "direclaw",
+      "protect",
+      "fakeout"
+     ],
+     "nature": "Jolly",
+     "sp": {
+      "hp": 2,
+      "atk": 32,
+      "def": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 32
+     },
+     "hp": 155,
+     "maxhp": 155
+    },
+    {
+     "species": "sinistcha",
+     "item": "leftovers",
+     "ability": "hospitality",
+     "moves": [
+      "matchagotcha",
+      "ragepowder",
+      "trickroom",
+      "protect"
+     ],
+     "nature": "Quiet",
+     "sp": {
+      "hp": 32,
+      "atk": 0,
+      "def": 2,
+      "spa": 32,
+      "spd": 0,
+      "spe": 0
+     },
+     "hp": 170,
+     "maxhp": 170
+    }
+   ]
+  },
+  {
+   "pokemon": [
+    {
+     "species": "latios",
+     "item": "?",
+     "ability": "",
+     "moves": [
+      "dracometeor"
+     ],
+     "hpPercent": 100,
+     "active": 0,
+     "revealed": true
+    },
+    {
+     "species": "heatran",
+     "item": "?",
+     "ability": "",
+     "moves": [],
+     "hpPercent": 100,
+     "active": 1,
+     "revealed": true
+    },
+    {
+     "species": "terrakion",
+     "item": "?",
+     "ability": "",
+     "moves": [],
+     "hpPercent": 100,
+     "revealed": false
+    },
+    {
+     "species": "kingambit",
+     "item": "?",
+     "ability": "",
+     "moves": [],
+     "hpPercent": 100,
+     "revealed": false
+    },
+    {
+     "species": "garchomp",
+     "item": "?",
+     "ability": "",
+     "moves": [],
+     "hpPercent": 100,
+     "revealed": false
+    },
+    {
+     "species": "rillaboom",
+     "item": "?",
+     "ability": "",
+     "moves": [],
+     "hpPercent": 100,
+     "revealed": false
+    }
+   ]
+  }
+ ]
+}
