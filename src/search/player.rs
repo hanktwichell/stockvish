@@ -219,6 +219,8 @@ pub struct SearchPlayer {
     pub preview_ms: u64,
     /// Turns a preview playout runs before the evaluation (spec `ph=N`, default 3).
     pub preview_horizon: u16,
+    /// Choices below this share are left out of the draw (spec `cut=X`, default 0.03).
+    pub cut: f32,
 }
 
 impl Player for SearchPlayer {
@@ -243,7 +245,7 @@ impl Player for SearchPlayer {
         let r = search(b, side, &self.params);
         super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
         super::eval::MODEL.with(|m| m.set(None));
-        let ch = if self.greedy_pick { r.best() } else { r.pick(&mut self.rng) };
+        let ch = if self.greedy_pick { r.best() } else { r.pick_cut(&mut self.rng, self.cut) };
         self.last = Some(r);
         ch
     }
@@ -274,11 +276,13 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                     threads: 1,
                     max_sims: parts.iter().find_map(|p| p.strip_prefix('s').and_then(|x| x.parse().ok())).unwrap_or(0),
                     seed,
+                    rollout: parts.iter().find_map(|p| p.strip_prefix("r=").and_then(|x| x.parse().ok())).unwrap_or(0),
                 },
                 rng,
                 last: None,
                 greedy_pick: parts.contains(&"max"),
                 preview_ms: parts.iter().find_map(|p| p.strip_prefix("p=").and_then(|x| x.parse().ok())).unwrap_or(0),
+                cut: parts.iter().find_map(|p| p.strip_prefix("cut=").and_then(|x| x.parse().ok())).unwrap_or(0.03),
                 preview_horizon: parts.iter().find_map(|p| p.strip_prefix("ph=").and_then(|x| x.parse().ok())).unwrap_or(3),
             })
         }

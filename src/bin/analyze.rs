@@ -29,7 +29,7 @@ fn main() {
                 m.moves[..m.nmoves as usize].iter().map(|&x| d.mv(x).name.clone()).collect::<Vec<_>>());
         }
     }
-    let r = search(&b, 0, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed });
+    let r = search(&b, 0, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed, rollout: 0 });
     println!("{} x {} choices, {} sims in {} ms, value {:.3}", r.choices.len(), r.opp_choices.len(), r.sims, r.ms, r.value);
     let mut idx: Vec<usize> = (0..r.choices.len()).collect();
     idx.sort_by(|&x, &y| r.policy[y].partial_cmp(&r.policy[x]).unwrap());

@@ -235,11 +235,14 @@ pub struct SearchParams {
     /// Stop after this many simulations (0: no limit).
     pub max_sims: u64,
     pub seed: u64,
+    /// The lookahead phase plays this many turns greedily after the pair instead of solving the next turn's matrix
+    /// game (0: the matrix game).
+    pub rollout: u16,
 }
 
 impl Default for SearchParams {
     fn default() -> Self {
-        SearchParams { time_ms: 1000, deep: 0.5, threads: 1, max_sims: 0, seed: 1 }
+        SearchParams { time_ms: 1000, deep: 0.5, threads: 1, max_sims: 0, seed: 1, rollout: 0 }
     }
 }
 
@@ -258,13 +261,17 @@ pub struct SearchResult {
 impl SearchResult {
     /// The choice to play: a draw from the mixed strategy (dust below 3% removed).
     pub fn pick(&self, rng: &mut dyn Rng) -> Choice {
-        let tot: f32 = self.policy.iter().filter(|&&p| p >= 0.03).sum();
+        self.pick_cut(rng, 0.03)
+    }
+    /// A draw from the mixed strategy without the choices below `cut`.
+    pub fn pick_cut(&self, rng: &mut dyn Rng, cut: f32) -> Choice {
+        let tot: f32 = self.policy.iter().filter(|&&p| p >= cut).sum();
         if tot <= 0.0 {
             return self.best();
         }
         let mut r = rng.random(1 << 24) as f32 / (1 << 24) as f32 * tot;
         for (c, &p) in self.choices.iter().zip(&self.policy) {
-            if p < 0.03 {
+            if p < cut {
                 continue;
             }
             if r < p {
@@ -283,10 +290,31 @@ impl SearchResult {
 /// Value of the position for side 0 after one sample of (c0, c1); with `deep`, the next turn is searched too.
 /// Also returns how many turn simulations it took.
 fn sample_pair(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool) -> (f32, u32) {
+    sample_pair_r(b, c0, c1, rng, deep, 0)
+}
+
+fn sample_pair_r(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool, rollout: u16) -> (f32, u32) {
     let mut t = *b;
     {
         let mut cx = Ctx::new(rng);
         advance(&mut t, &mut cx, [c0, c1]);
+    }
+    if deep && rollout > 0 {
+        let mut p0 = player::GreedyPlayer { rng: Xoshiro::new(rng.next_u64()) };
+        let mut p1 = player::GreedyPlayer { rng: Xoshiro::new(rng.next_u64()) };
+        let mut n = 1;
+        for _ in 0..rollout {
+            if t.ended || t.request != RequestKind::Move {
+                break;
+            }
+            use player::Player;
+            let a = p0.choose(&t, 0);
+            let c = p1.choose(&t, 1);
+            let mut cx = Ctx::new(rng);
+            advance(&mut t, &mut cx, [a, c]);
+            n += 1;
+        }
+        return (eval::evaluate(&t), n);
     }
     if deep {
         let (v, n) = nested_value_count(&t, rng);
@@ -412,7 +440,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
             let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15));
             return work.iter().map(|&idx| {
                 let (d, a, c) = pair(idx);
-                let (v, n) = sample_pair(d, a, c, &mut rng, deep);
+                let (v, n) = sample_pair_r(d, a, c, &mut rng, deep, p.rollout);
                 cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
                 (idx, v)
             }).collect();
@@ -429,7 +457,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
                         let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40));
                         w.iter().map(|&idx| {
                             let (d, a, c) = pair(idx);
-                            let (v, n) = sample_pair(d, a, c, &mut rng, deep);
+                            let (v, n) = sample_pair_r(d, a, c, &mut rng, deep, p.rollout);
                             cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
                             (idx, v)
                         }).collect::<Vec<_>>()
@@ -483,7 +511,8 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
                     (w / (dcnt[idx] as f32 + 1.0), idx)
                 })
                 .collect();
-            let k = (threads * 2).min(n);
+            // a nested matrix game is ~100 turns; a rollout a few, so it takes bigger batches between solves
+            let k = if p.rollout > 0 { (threads * 48).min(n) } else { (threads * 2).min(n) };
             pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
             let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
             for (idx, v) in run(&work, round, true) {

@@ -147,3 +147,7 @@ See the log at the end of this file.
   get stronger (quick 0.81, search 20 ms 0.73, 200 ms 0.65, the engine in Showdown 0.55): the quick player that
   scores teams in `teambuild` overrates them, though it ranks run 3 over run 1 as the stronger players do. Run 4
   refines run 3 with search (10 ms) as the fitness player against the real teams.
+- Playing the likeliest choice instead of drawing from the mix (`max`): 163-137 against the mix at 150 ms (+30,
+  not significant); drawing without the choices under 15% (`cut=0.15`): 156-144 (+14).
+- Lookahead by greedy rollouts (spec `r=N`) instead of the next turn's matrix game: 2 turns 144-156 (-14), 4 turns
+  125-175 (-58). The matrix game stays.
