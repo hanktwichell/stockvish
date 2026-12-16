@@ -83,9 +83,14 @@ pub struct Volatiles {
     pub protect: ProtectKind,
     /// Disguise took a hit; Mimikyu changes forme on the next Update.
     pub disguise_busted: bool,
+    /// Ghost-type Curse: a quarter of max HP each turn.
+    pub curse: bool,
     /// Showdown's `stall` volatile: counter for consecutive Protect-likes (1 = none active).
     pub stall_counter: u16,
     pub stall_active: bool,
+    /// Ally Switch's own volatile: turns left (0 = none) and its success counter.
+    pub ally_switch: u8,
+    pub ally_switch_counter: u16,
     pub flinch: bool,
     pub helping_hand: u8,
     pub follow_me: bool,
@@ -146,8 +151,11 @@ impl Default for Volatiles {
         Volatiles {
             protect: ProtectKind::None,
             disguise_busted: false,
+            curse: false,
             stall_counter: 1,
             stall_active: false,
+            ally_switch: 0,
+            ally_switch_counter: 0,
             flinch: false,
             helping_hand: 0,
             follow_me: false,

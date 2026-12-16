@@ -264,6 +264,9 @@ impl Battle {
         if sa == k.a_technician && bp <= 60 {
             m = chain(m, modv(1.5));
         }
+        if sa == k.a_rivalry && matches!(s.gender, 'M' | 'F') && matches!(t.gender, 'M' | 'F') {
+            m = chain(m, if s.gender == t.gender { modv(1.25) } else { modv(0.75) });
+        }
         if sa == k.a_toughclaws && am.has(flags::CONTACT) && self.item(src) != k.i_protectivepads {
             m = chain(m, 5325);
         }
@@ -551,6 +554,15 @@ impl Battle {
                 am_ = chain(am_, modv(1.5));
             }
         }
+        if (sa == k.a_blaze && am.typ == Type::Fire)
+            || (sa == k.a_torrent && am.typ == Type::Water)
+            || (sa == k.a_overgrow && am.typ == Type::Grass)
+            || (sa == k.a_swarm && am.typ == Type::Bug)
+        {
+            if s.hp as u32 * 3 <= s.maxhp as u32 {
+                am_ = chain(am_, modv(1.5));
+            }
+        }
         if (s.vol.flash_fire && am.typ == Type::Fire) || (sa == k.a_firemane && am.typ == Type::Fire) {
             am_ = chain(am_, modv(1.5));
         }
@@ -660,7 +672,8 @@ impl Battle {
         if !crit && !infiltrator {
             let screen = if am.category == Category::Physical { tside.cond.reflect > 0 } else { tside.cond.light_screen > 0 };
             if screen || tside.cond.aurora_veil > 0 {
-                if am.category != Category::Status && src.side != target.side {
+                // screens cut an ally's hits too (Showdown: target !== source)
+                if am.category != Category::Status && src != target {
                     m = chain(m, 2732);
                 }
             }

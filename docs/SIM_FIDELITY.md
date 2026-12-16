@@ -10,6 +10,7 @@ value f.
 | batch 1 | 1 | 150 | 140 | 140 |
 | batch 2 | 1 | 182 | 165 | 161 |
 | batch 3 | 1 | 196 | 172 | 172 |
+| batch 4 | 1 | 200 | 199 | 194 |
 
 ## Fixed so far
 
@@ -33,6 +34,16 @@ value f.
   Powder work without an ally; Ally Switch moves queued actions and `side.pokemon` with the Pokémon; Clear Smog;
   Glaive Rush's drawback ends at the user's next move; Perish Song's count ending skips the residual faint check;
   Magic Bounce / Magic Coat bounce the move (also side moves).
+
+- Batch 4: Toxic's damage `floor(maxhp/16) * stage`; the Moonlight family, Shore Up, Jungle Healing, Lunar Blessing,
+  Life Dew, Heal Pulse and Floral Healing amounts; screens also cut allies' hits; Struggle is typeless; Ally Switch's
+  own success counter; Roost's grounding lasts through the Grassy Terrain heal, which skips semi-invulnerable
+  Pokémon; side and field conditions end in Showdown's residual sub-order with faint checks between; Ghost Curse
+  (volatile, a quarter per turn, random foe when aimed at the own side); partial traps last `random(5, 7)` turns
+  (Grip Claw 8); Psych Up; Blaze / Torrent / Overgrow / Swarm; Rivalry (unset genders drawn as Showdown does);
+  a move's own onTryHit runs in spreadMoveHit after accuracy and immunity (Psychic Fangs doesn't break screens on an
+  immune target); Knock Off removes the item even when the user fainted on contact; Steel Roller clears the terrain;
+  Unburden ends on switching out.
 
 ## Known remaining mismatches
 

@@ -74,6 +74,18 @@ impl Battle {
 
     /// Team preview: each side brings `picks` (team indices, first two lead) and the battle starts.
     pub fn team_preview(&mut self, cx: &mut Ctx, picks: [TeamChoice; 2]) {
+        // Showdown's Pokemon constructor: set gender, else the species', else sample(['M', 'F'])
+        for s in 0..2 {
+            for i in 0..self.sides[s].n as usize {
+                if !matches!(self.sides[s].mons[i].gender, 'M' | 'F' | 'N') {
+                    let g = dex().sp(self.sides[s].mons[i].species).gender.chars().next();
+                    self.sides[s].mons[i].gender = match g {
+                        Some(c @ ('M' | 'F' | 'N')) => c,
+                        _ => if cx.random(2) == 1 { 'F' } else { 'M' },
+                    };
+                }
+            }
+        }
         for s in 0..2 {
             let side = &mut self.sides[s];
             let old = side.mons;
@@ -643,6 +655,8 @@ impl Battle {
         m.newly_switched = true;
         m.switch_flag = false;
         m.force_switch = false;
+        // the unburden volatile ends on switching out
+        m.item_lost = false;
         // leech seed / traps sourced from this Pokémon end
         for side in 0..2 {
             for j in 0..self.sides[side].n as usize {
@@ -1030,11 +1044,13 @@ impl Battle {
                 m.vol.rage_powder = false;
                 m.vol.endure = false;
                 m.vol.magic_coat = false;
-                m.vol.roost = false;
                 m.vol.charge = m.vol.charge && false;
                 m.vol.quash = false;
                 if !m.vol.stall_active {
                     m.vol.stall_counter = 1;
+                }
+                if m.vol.ally_switch > 0 {
+                    m.vol.ally_switch -= 1;
                 }
                 m.vol.stall_active = false;
                 if m.vol.laser_focus > 0 {
@@ -1100,7 +1116,7 @@ impl Battle {
             }
             let sp = self.action_speed(p);
             for &(order, sub) in &[
-                (5u8, 2u8), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
+                (5u8, 2u8), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
                 (24, 0), (28, 2), (28, 3), (29, 0),
             ] {
                 entries.push((order, sp, sub, 0, p));
@@ -1113,6 +1129,7 @@ impl Battle {
         let mut did_side_field = false;
         for (order, _, sub, _, p) in entries {
             if order >= 28 && !did_side_field {
+                self.end_roost();
                 self.residual_side_field(cx);
                 did_side_field = true;
             }
@@ -1133,9 +1150,19 @@ impl Battle {
             }
         }
         if !did_side_field {
+            self.end_roost();
             self.residual_side_field(cx);
         }
         self.update_all(cx);
+    }
+
+    /// Roost's volatile ends at residual order 25 (after the terrain heal, which sees the user grounded).
+    fn end_roost(&mut self) {
+        for p in Battle::all_positions() {
+            if let Some(m) = self.mon_mut(p) {
+                m.vol.roost = false;
+            }
+        }
     }
 
     fn by_speed(&self) -> Vec<Pos> {
@@ -1206,6 +1233,7 @@ impl Battle {
             (8, _) => m.vol.leech_seed.is_some(),
             (9, _) => matches!(m.status, Status::Psn | Status::Tox),
             (10, _) => m.status == Status::Brn,
+            (12, _) => m.vol.curse,
             (13, 0) => m.vol.partial_trap > 0,
             (13, 1) => m.vol.salt_cure,
             (14, _) => m.vol.syrup_bomb > 0,
@@ -1231,7 +1259,8 @@ impl Battle {
         let maxhp = m.maxhp as u32;
         match (order, sub) {
             (5, 2) => {
-                if self.field.terrain == Terrain::Grassy && self.field.terrain_turns > 0 && self.is_grounded(p) && m.hp < m.maxhp {
+                let semi = matches!(m.vol.charging, Some((mv, _)) if super::moves::two_turn(mv) == Some(true));
+                if self.field.terrain == Terrain::Grassy && self.field.terrain_turns > 0 && self.is_grounded(p) && !semi && m.hp < m.maxhp {
                     self.heal(cx, p, (maxhp / 16).max(1));
                 }
             }
@@ -1291,7 +1320,7 @@ impl Battle {
                     } else {
                         let stage = (m.status_turns + 1).min(15);
                         self.mm(p).status_turns = stage;
-                        self.damage(cx, p, (maxhp * stage as u32 / 16).max(1), Cause::Status);
+                        self.damage(cx, p, (maxhp / 16).max(1) * stage as u32, Cause::Status);
                     }
                 }
             }
@@ -1299,6 +1328,11 @@ impl Battle {
                 if m.status == Status::Brn {
                     let div = if self.ability(p) == k.a_heatproof { 32 } else { 16 };
                     self.damage(cx, p, (maxhp / div).max(1), Cause::Status);
+                }
+            }
+            (12, _) => {
+                if m.vol.curse {
+                    self.damage(cx, p, (maxhp / 4).max(1), Cause::Other);
                 }
             }
             (13, 0) => {
@@ -1396,33 +1430,59 @@ impl Battle {
         }
     }
 
+    /// Side conditions (order 26) then field conditions (order 27), each its own handler in Showdown's sub-order:
+    /// one that lasts on is followed by a faint check (one that ends is not).
     fn residual_side_field(&mut self, cx: &mut Ctx) {
-        for s in 0..2 {
-            let c = &mut self.sides[s].cond;
-            for t in [&mut c.reflect, &mut c.light_screen, &mut c.safeguard, &mut c.mist, &mut c.tailwind, &mut c.lucky_chant, &mut c.aurora_veil] {
+        // sub-orders: Reflect 1, Light Screen 2, Safeguard 3, Mist 4, Tailwind 5, Lucky Chant 6, Aurora Veil 10
+        for which in 0..7u8 {
+            for s in 0..2 {
+                let c = &mut self.sides[s].cond;
+                let t = match which {
+                    0 => &mut c.reflect,
+                    1 => &mut c.light_screen,
+                    2 => &mut c.safeguard,
+                    3 => &mut c.mist,
+                    4 => &mut c.tailwind,
+                    5 => &mut c.lucky_chant,
+                    _ => &mut c.aurora_veil,
+                };
                 if *t > 0 {
                     *t -= 1;
+                    if *t > 0 {
+                        self.resolve_faints(cx);
+                        if self.ended {
+                            return;
+                        }
+                    }
                 }
             }
         }
-        let f = &mut self.field;
-        if f.trick_room > 0 {
-            f.trick_room -= 1;
+        // Trick Room 1, Gravity 2, Wonder Room 5, Magic Room 6, terrain 7
+        for which in 0..4u8 {
+            let f = &mut self.field;
+            let t = match which {
+                0 => &mut f.trick_room,
+                1 => &mut f.gravity,
+                2 => &mut f.wonder_room,
+                _ => &mut f.magic_room,
+            };
+            if *t > 0 {
+                *t -= 1;
+                if *t > 0 {
+                    self.resolve_faints(cx);
+                    if self.ended {
+                        return;
+                    }
+                }
+            }
         }
-        if f.gravity > 0 {
-            f.gravity -= 1;
-        }
-        if f.wonder_room > 0 {
-            f.wonder_room -= 1;
-        }
-        if f.magic_room > 0 {
-            f.magic_room -= 1;
-        }
-        if f.terrain != Terrain::None {
-            f.terrain_turns = f.terrain_turns.saturating_sub(1);
-            if f.terrain_turns == 0 {
-                f.terrain = Terrain::None;
+        if self.field.terrain != Terrain::None {
+            self.field.terrain_turns = self.field.terrain_turns.saturating_sub(1);
+            if self.field.terrain_turns == 0 {
+                self.field.terrain = Terrain::None;
                 cx.add(|| "|-fieldend|terrain".to_string());
+            } else {
+                self.resolve_faints(cx);
             }
         }
     }
