@@ -145,3 +145,40 @@ test('a revealed item is certain even after evidence pushed it far down, and set
   const z = b.topSets(8, () => 0);
   assert.ok(Math.abs(z.reduce((a, s) => a + s.w, 0) - 1) < 0.01, JSON.stringify(z.map(s => s.w)));
 });
+
+// Reg M-D newcomers have no usage data: the prior comes from agent 1's guessed sets (data/synth_sets.json). Real
+// players will differ from the guess, so half of these sets get another item and spread.
+function newcomerTeam(ids, flip) {
+  const {dex} = require('../lib/sd');
+  const synth = require('../../data/synth_sets.json');
+  const spare = ['sitrusberry', 'leftovers', 'focussash', 'lumberry', 'choicescarf', 'rockyhelmet', 'assaultvest'];
+  const used = new Set();
+  return ids.map((id, i) => {
+    const g = synth[id];
+    const [nature, sps] = g.spread.split(':');
+    const v = sps.split('/').map(Number);
+    const evs = Object.fromEntries(STATS.map((k, j) => [k, v[j]]));
+    let item = toID(g.item);
+    if ((i + flip) % 2 || used.has(item)) {
+      item = spare.find(x => !used.has(x));
+      const from = evs.spe >= 16 ? 'spe' : evs.atk >= 16 ? 'atk' : 'spa';
+      if (evs[from] >= 16) { evs[from] -= 16; evs.hp = Math.min(32, evs.hp + 16); }
+    }
+    used.add(item);
+    return {name: '', species: dex.species.get(id).name, item, ability: g.ability, moves: g.moves, nature, evs,
+      gender: '', level: 50};
+  });
+}
+
+test('inference on Reg M-D newcomers (guessed-set priors) stays consistent with the truth', async () => {
+  const A = newcomerTeam(['latios', 'heatran', 'terrakion', 'dondozo', 'tatsugiri', 'porygonz'], 0);
+  const B = newcomerTeam(['lopunny', 'cobalion', 'flygon', 'registeel', 'grafaiai', 'latias'], 1);
+  const acc = {prior: [], post: []};
+  for (let g = 0; g < 8; g++) {
+    const other = teams[g % teams.length].sets;
+    const [t1, t2] = g % 4 === 0 ? [A, B] : g % 2 ? [A, other] : [other, B];
+    const game = await runBattle({seed: 4400 + g, keepLog: true, p1: {name: 'a', team: t1, player: heuristicPlayer()},
+      p2: {name: 'b', team: t2, player: g % 3 ? heuristicPlayer() : randomPlayer()}});
+    for (const side of ['p1', 'p2']) check(game, side, acc);
+  }
+});

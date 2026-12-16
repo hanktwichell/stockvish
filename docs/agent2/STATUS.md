@@ -121,6 +121,12 @@ array aligned with the opponent's team-preview order: `{brought, sets, moveProbs
   spread) from `data/usage.json` (variant by raw count, the rest by usage frequency), plus ~50 background spreads
   around the usage ones (usage lists cover only 30-85% of spreads). Moves: revealed ones plus usage frequencies for
   the free slots.
+- Reg M-D newcomers have no usage data (the stats are Reg M-C). For them the prior is agent 1's guessed set
+  (`data/synth_sets.json`) held loosely: ability 60%, item 35% (the rest generic items), spread 30% (the rest
+  background), each guessed move ~55%, plus support moves and strong STAB/coverage from the species' learnset. If the
+  guess holds a Mega Stone, the Mega forme is a variant (60%). Tested on newcomer teams whose sets differ from the
+  guesses (`harness/test/infer.test.js`).
+- A revealed item, ability or Mega forme keeps only the particles that agree with it.
 - Evidence, read only from the protocol log via the tracker: reveals and Item Clause; **damage rolls** in both
   directions (exact HP loss on our side, public HP% on theirs) against @smogon/calc for every hypothesis; **speed
   order** of same-priority moves (snapshotting speeds when the earlier mon acts, since Showdown re-sorts the queue
@@ -232,8 +238,6 @@ Requests:
 
 ## Next
 
-- Use `data/synth_sets.json` (agent 1's guesses for Reg M-D newcomers that have no usage data) as the inference
-  prior for those Pokémon, including their Mega formes.
 - Teams (step 5): real published teams with sources; generator item/move consistency.
 - `harness/difftest.js` (step 6), aligned with agent 1's `tools/difftest.js` / `src/bin/difftrace.rs`.
 - `harness/ladder.js` (step 7), not to be run on the live ladder until the owner says so.

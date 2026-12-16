@@ -45,6 +45,52 @@ const EPS = 0.02;                 // outlier mixture for damage / speed likeliho
 const MIN_LOGW = -60;
 
 const usageById = new Map(Object.entries(usageAll).map(([k, v]) => [toID(k), {name: k, ...v}]));
+// agent 1's guessed sets for Reg M-D newcomers that have no usage data (tools/synth_sets.js)
+const synthAll = (() => { try { return require('../data/synth_sets.json'); } catch (e) { return {}; } })();
+const learnsets = (() => { try { return require('../data/dex.json').learnsets || {}; } catch (e) { return {}; } })();
+
+// moves worth a slot for a newcomer beyond its guessed four, if it learns them
+const SUPPORT_MOVES = ['protect', 'fakeout', 'tailwind', 'trickroom', 'helpinghand', 'followme', 'ragepowder',
+  'icywind', 'snarl', 'electroweb', 'willowisp', 'thunderwave', 'taunt', 'encore', 'spore', 'sleeppowder',
+  'partingshot', 'uturn', 'voltswitch', 'allyswitch', 'wideguard', 'calmmind', 'swordsdance', 'nastyplot',
+  'dragondance', 'recover', 'roost', 'rockslide', 'heatwave', 'dazzlinggleam', 'hypervoice', 'earthquake',
+  'reflect', 'lightscreen', 'healpulse', 'lifedew', 'pollenpuff', 'knockoff', 'coaching', 'quickguard'];
+
+/**
+ * A usage-shaped entry built from the guessed set of a species with no usage data, held loosely: the guessed
+ * ability 60%, item 35%, spread 30% (the rest to generic items and background spreads), the four guessed moves
+ * ~55% each, plus support moves and strong STAB/coverage the species learns.
+ */
+function synthUsage(speciesId) {
+  const g = synthAll[speciesId];
+  if (!g) return null;
+  const sp = dex.species.get(speciesId);
+  const legal = Object.values(sp.abilities).map(toID);
+  const ab = toID(g.ability);
+  const abilities = legal.map(a => [a, a === ab ? 0.6 : 0.4 / Math.max(1, legal.length - 1)]);
+  const item = toID(g.item);
+  const guessed = g.moves.map(toID).filter(m => dex.moves.get(m).exists);
+  const spread = parseSpread(g.spread || '');
+  const physical = spread ? spread.sp.atk >= spread.sp.spa : sp.baseStats.atk >= sp.baseStats.spa;
+  const moves = guessed.map(m => [m, 0.55]);
+  for (const m of learnsets[speciesId] || learnsets[toID(sp.baseSpecies)] || []) {
+    if (guessed.includes(m)) continue;
+    const mv = dex.moves.get(m);
+    if (!mv.exists) continue;
+    let f = 0;
+    if (SUPPORT_MOVES.includes(m)) f = 0.1;
+    else if (mv.category !== 'Status' && !mv.flags.charge && !mv.flags.recharge) {
+      const stab = sp.types.includes(mv.type);
+      const fits = (mv.category === 'Physical') === physical;
+      if (stab && mv.basePower >= 70) f = fits ? 0.1 : 0.03;
+      else if (mv.basePower >= 80) f = fits ? 0.04 : 0.01;
+    }
+    if (f) moves.push([m, f]);
+  }
+  moves.sort((x, y) => y[1] - x[1]);
+  return {name: sp.name, synth: true, raw: 1, abilities, items: [[item, 0.35]], moves: moves.slice(0, 24),
+    spreads: spread ? [[g.spread, 0.3]] : [], stone: dex.items.get(item).megaStone ? item : null};
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // usage → candidates
@@ -54,6 +100,14 @@ function baseIdOf(species) {
   if (!s.exists) return toID(species);
   if (s.battleOnly) return toID(Array.isArray(s.battleOnly) ? s.battleOnly[0] : s.battleOnly);
   return s.id;
+}
+
+/** The Mega forme a stone gives this species ('' if none); some stones map each forme to its own Mega. */
+function megaOf(stone, species) {
+  const ms = dex.items.get(stone).megaStone;
+  if (!ms) return '';
+  if (typeof ms === 'string') return ms;
+  return ms[species.name] || ms[species.baseSpecies] || '';
 }
 
 /** Usage variants for a preview species: the base entry and its Mega entries. */
@@ -76,6 +130,20 @@ function variantsFor(previewSpecies) {
     if (!uf) continue;
     const stone = uf.items.length ? uf.items[0][0] : toID(fs.requiredItem || '');
     add(fs, uf, stone);
+  }
+  if (!out.length) {
+    // no usage at all (Reg M-D newcomers): agent 1's guessed set, and its Mega if the guess holds the stone
+    const su = synthUsage(base.id);
+    if (su) {
+      add(base, su, null);
+      const ms = su.stone ? dex.species.get(megaOf(su.stone, base)) : null;
+      if (ms && ms.exists && ms.isMega) {
+        add(ms, su, su.stone);
+        out[0].raw = 0.4;
+        out[1].raw = 0.6;
+      }
+      return out;
+    }
   }
   if (!out.some(v => !v.mega)) {
     // no usage for the base forme (only its Mega): keep it possible, borrowing the Mega's moves
