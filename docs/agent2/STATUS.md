@@ -23,7 +23,7 @@ Tested against Showdown commit `6b6a5c7` (the one `data/dex.json` was extracted 
 | 2. Engine state export (OTS / CTS tracker) | `harness/state.js`, `harness/tracker.js` | done |
 | 3. CTS set inference | `harness/infer.js` | done |
 | 4. Engine player + stub engine | `harness/engine_player.js`, `harness/stub_engine.js` | done |
-| 5. Team generator / real teams | `teams/gen.js` | generator v1 done, real teams not collected |
+| 5. Team generator / real teams | `teams/gen.js`, `teams/collect_real.js`, `teams/real/` | done (61 real teams) |
 | 6. Differential test runner | `harness/difftest.js` | not started |
 | 7. Ladder client | `harness/ladder.js` | not started |
 
@@ -128,7 +128,9 @@ array aligned with the opponent's team-preview order: `{brought, sets, moveProbs
   guesses (`harness/test/infer.test.js`).
 - A revealed item, ability or Mega forme keeps only the particles that agree with it.
 - Evidence, read only from the protocol log via the tracker: reveals and Item Clause; **damage rolls** in both
-  directions (exact HP loss on our side, public HP% on theirs) against @smogon/calc for every hypothesis; **speed
+  directions (exact HP loss on our side, public HP% on theirs) against @smogon/calc for every hypothesis (with the
+  field: weather and Cloud Nine, terrain, screens, Helping Hand, Fairy Aura, an ally's Friend Guard, and types
+  changed in battle, e.g. by Protean); **speed
   order** of same-priority moves (snapshotting speeds when the earlier mon acts, since Showdown re-sorts the queue
   after every action); negative evidence (items that would already have activated, no Leftovers / Life Orb /
   Rocky Helmet message, Choice lock, Assault Vest, missing switch-in announcements, not mega evolving).
@@ -144,18 +146,54 @@ Accuracy on 200 self-played games (heuristic and random players, every revealed 
 | mean \|E[Speed] − true Speed\| | 8.8 | 5.5 |
 | mean P(true move) | 0.65 | 0.73 |
 
-`harness/test/infer.test.js` plays fresh games and checks that reveals become certain, sets are well formed, and
-that evidence never cuts the true item, ability or spread by more than 1000× against the prior. Every inference bug
-found so far violated that last check (a calc mismatch rules the truth out), so it is the regression guard. The
-teams come from the usage generator, so this measures consistency more than real-world accuracy: real players
-use more off-usage spreads, for which the background spreads are the fallback.
+On 100 games between the real tournament teams (`teams/real/`, heuristic and random players), whose sets are
+further from the usage stats:
 
-### Teams (`teams/gen.js`)
+| | prior | posterior |
+|---|---|---|
+| P(true item) | 0.50 | 0.81 |
+| P(true ability) | 0.88 | 0.91 |
+| P(exact true nature + SP spread) | 0.08 | 0.17 |
+| mean \|E[Speed] − true Speed\| | 8.7 | 7.0 |
+| mean P(true move) | 0.71 | 0.77 |
 
-`node teams/gen.js --n 100 --seed 1` → `teams/sample/generated.txt` (Showdown teambuilder backup format: one
-`=== [format] name ===` header per team). Usage-weighted species with teammate boosts, Species/Item Clause, ≤ 2 Mega
-Stones, sets drawn from usage (ability, item, 4 moves, nature + SP spread), learnsets checked, every team validated
-by Showdown's `TeamValidator`.
+`harness/test/infer.test.js` plays fresh games (generated and real teams) and checks that reveals become certain,
+sets are well formed, and that evidence never cuts the true item, ability or spread by more than 1000× against the
+prior. Every inference bug found so far violated that last check (a calc mismatch rules the truth out), so it is the
+regression guard; `INFER_REAL_GAMES=150` runs a longer sweep on the real teams.
+
+**Damage calc vs Showdown** (`harness/test/damage.test.js`): every damage likelihood the inference evaluates for the
+opponent's true set must contain the damage Showdown dealt. @smogon/calc 0.12.0's Champions mechanics leave out
+Assault Vest, Choice Band / Specs, Transistor, Dragon's Maw and Champions' 2× Toxic Boost (all legal here; an
+Assault Vest holder took 2/3 of the calc's damage). `harness/lib/calc.js` compiles that calc module from its own
+source plus the gen 9 lines into the require cache before the calc loads (node_modules untouched; `CALC_PATCH=0`
+turns it off). With that and the field fixes above: 0 misses in about 7,200 checks over 500 games on the real,
+generated and sample teams (`DAMAGE_GAMES=N` per team directory). The heuristic player uses the same calc, so it
+now sees these items too.
+
+### 5. Teams (`teams/`)
+
+All team files use Showdown's teambuilder backup format (one `=== [format] name ===` header per team), load with
+`harness/lib/teams.js` and pass Showdown's `TeamValidator` for the format.
+
+- `teams/real/`: **61 real tournament teams** with sources (`teams/real/SOURCES.md`: player, event, date, placing,
+  record, PokéPaste and MetaVGC links). `lasvegas-regional-2026-12.txt` is the top 50 of the Las Vegas Regional
+  (2026-12-05, Reg M-D, places 1-51, 12-2 to 9-3); `online-2026-12.txt` is 11 online-tournament teams with 4+ wins.
+  The 366 sets match MetaVGC's own data. 19 sets have no stat points because their pastes have none (kept as
+  0 SP; treat those spreads as unknown).
+- `teams/collect_real.js` collects them: it reads MetaVGC listings (`https://metavgc.com/teams/tournaments`,
+  `.../teams/featured/regulation-md`), fetches each PokéPaste, translates in-game export names (`Arcanine [Hisuian
+  Form]`, `Indeedee [Female]`, `Basculegion-Male`, Tauros breeds, Maushold `Family of Four`), turns a written Mega
+  forme into the base forme with its stone, validates, and writes the paste file and its table in SOURCES.md.
+  It needs network access to metavgc.com and pokepast.es:
+  `node teams/collect_real.js --out teams/real/FILE.txt --sources teams/real/SOURCES.md [--min-wins 4] URL`.
+- `teams/gen.js`: usage-weighted generator. Species with teammate boosts, Species / Item Clause, ≤ 2 Mega Stones;
+  ability, item, 4 moves and nature + SP spread from usage, learnsets checked, and moves fitted to the item (no
+  status moves with Assault Vest or a Choice item, Band / Specs prefer their category, Power Herb gets a charge
+  move, Throat Spray a sound move). `node teams/gen.js --n 100 --seed 1 --out FILE`.
+  - `teams/generated/usage-v2.txt`: 100 teams from the current generator.
+  - `teams/sample/generated.txt`: the first generator's output, kept unchanged as the engine's fixed
+    training/benchmark set. 26 of its sets carry status moves on a Choice Scarf; usage-v2 and the real teams have none.
 
 ### 4. Engine player (`harness/engine_player.js`, `harness/stub_engine.js`)
 
@@ -204,6 +242,11 @@ exactly that many switches (`jointOk` in `harness/lib/choices.js`).
   `EVs: 32 HP / ...`. Stats: HP = base + SP + 75, others = (base + SP + 20) × nature (floor).
 - Showdown draws a random gender at battle creation when a set has none (one PRNG call per Pokémon). The harness
   always fills genders (`fixGenders`) so the PRNG stream starts clean at team preview.
+- If anything of yours checks damage against `@smogon/calc` (Champions mechanics, `Generations.get(0)`): that calc
+  ignores Assault Vest, Choice Band / Specs, Transistor, Dragon's Maw and Champions' 2× Toxic Boost. Showdown
+  applies all of them. `harness/lib/calc.js` has a patched copy (see section 3).
+- Real teams for benchmarks: `teams/real/` (61 teams); `teams/generated/usage-v2.txt` is a cleaner generated set
+  than `teams/sample/generated.txt` (no status moves on Choice / Assault Vest holders).
 
 ## Interface notes / requests for agent 1
 
@@ -228,8 +271,9 @@ The state JSON carries a few fields beyond the ARCHITECTURE schema; all optional
 - `"pickedSize": 4` on team preview.
 
 Requests:
-- **Parse the move-lock volatiles** `twoturnmove:MOVE`, `mustrecharge` (already parsed), `lockedmove:MOVE:USES`
-  (see Conventions). For the opponent they are the only source: a locked opponent slot can do one thing.
+- **Parse the move-lock volatiles** (see Conventions). `mustrecharge` and `lockedmove:MOVE` are parsed now
+  (`dc49503`); still open: `twoturnmove:MOVE` and the `USES` count of `lockedmove` (after 2 uses, a lock that did
+  not end is a 3-use lock). For the opponent they are the only source: a locked opponent slot can do one thing.
 - **Restrict our slots to `options`.** With older states (before these volatiles) the engine answered e.g.
   `move 3 1` for a slot whose only option was `move 1` (the second turn of Electro Shot), about once per 370
   decisions; the harness now corrects such slots, but the search should not spend simulations on them.
@@ -238,6 +282,5 @@ Requests:
 
 ## Next
 
-- Teams (step 5): real published teams with sources; generator item/move consistency.
 - `harness/difftest.js` (step 6), aligned with agent 1's `tools/difftest.js` / `src/bin/difftrace.rs`.
 - `harness/ladder.js` (step 7), not to be run on the live ladder until the owner says so.
