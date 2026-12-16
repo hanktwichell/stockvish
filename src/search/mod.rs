@@ -4,6 +4,7 @@
 //! weight.
 
 pub mod eval;
+pub mod features;
 pub mod nash;
 pub mod player;
 pub mod preview;

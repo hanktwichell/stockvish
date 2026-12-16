@@ -86,8 +86,39 @@ fn mean_speed(b: &Battle, s: usize) -> f32 {
     }
 }
 
+/// Learned weights (data/eval_weights.json, built in; VGC_EVAL_WEIGHTS=path overrides it, VGC_EVAL=heuristic
+/// turns it off).
+fn learned() -> Option<&'static [f32]> {
+    static W: std::sync::OnceLock<Option<Vec<f32>>> = std::sync::OnceLock::new();
+    W.get_or_init(|| {
+        if std::env::var("VGC_EVAL").map_or(false, |v| v == "heuristic") {
+            return None;
+        }
+        let text = match std::env::var("VGC_EVAL_WEIGHTS") {
+            Ok(path) => std::fs::read_to_string(path).ok()?,
+            Err(_) => include_str!("../../data/eval_weights.json").to_string(),
+        };
+        let v: serde_json::Value = serde_json::from_str(&text).ok()?;
+        let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
+        if w.len() == super::features::N {
+            Some(w)
+        } else {
+            None
+        }
+    })
+    .as_deref()
+}
+
 /// Probability that side 0 wins.
 pub fn evaluate(b: &Battle) -> f32 {
+    if let Some(w) = learned() {
+        if b.ended {
+            return evaluate_with(b, &DEFAULT);
+        }
+        let f = super::features::features(b);
+        let z: f32 = f.iter().zip(w).map(|(a, b)| a * b).sum();
+        return 1.0 / (1.0 + (-z).exp());
+    }
     evaluate_with(b, &DEFAULT)
 }
 
