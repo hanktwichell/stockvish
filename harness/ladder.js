@@ -63,7 +63,7 @@ class LadderClient {
    *        loginUrl, log (fn), verbose, WebSocket (class, for tests)}
    */
   constructor(opts) {
-    this.opts = {format: FORMAT, games: 1, ots: 'accept', otsWait: 15000, settle: 1500, loginUrl: LOGIN_URL,
+    this.opts = {format: FORMAT, games: 1, ots: 'accept', otsWait: 15000, settle: 3000, loginUrl: LOGIN_URL,
       server: DEFAULT_SERVER, ...opts};
     this.log = this.opts.log || (s => console.log(s));
     this.player = this.opts.player;
@@ -247,9 +247,11 @@ class LadderClient {
   game(room) {
     let g = this.games.get(room);
     if (g) return g;
-    g = {room, lines: [], raw: [], side: null, ctx: null, request: null, pending: null, fresh: false, busy: false,
-      started: false, ended: false, error: null, attempts: 0, last: null, choices: [], errors: [], names: {},
-      ratings: {}, ots: 'none', oppSheet: [], otsSince: 0, timers: {}};
+    g = {room, lines: [], raw: [], side: null, ctx: null, request: null, pending: null, busy: false, started: false,
+      ended: false, error: null, attempts: 0, last: null, choices: [], errors: [], names: {}, ratings: {},
+      ots: 'none', oppSheet: [], otsSince: 0, timers: {},
+      // when a request is ready to answer (its log has arrived): see ready()
+      order: null, sawPreview: false, turnLines: 0, turnDecided: 0, linesAtRequest: 0, linesAtDecision: 0};
     this.games.set(room, g);
     return g;
   }
@@ -264,7 +266,6 @@ class LadderClient {
     // a battle we play in: |init|battle, or a request for a room we are already in
     if (!this.games.has(room) && !lines.some(l => l === '|init|battle' || l.startsWith('|request|'))) return;
     const g = this.game(room);
-    let fresh = false;
     let end = null;
     for (const line of lines) {
       g.raw.push(line);
@@ -282,27 +283,24 @@ class LadderClient {
       } else if (cmd === 'showteam') {
         if (g.side && parts[2] !== g.side) { g.oppSheet = sheetFromPacked(parts.slice(3).join('|')); g.ots = 'shown'; }
         else if (!g.side) g.pendingShowteam = [...(g.pendingShowteam || []), [parts[2], parts.slice(3).join('|')]];
-        fresh = true;
       } else if (cmd === 'uhtml' && parts[2] === 'otsrequest') {
         this.onOtsOffer(g);
       } else if (!line.startsWith('|') && / rejected open team sheets\.?$/.test(line)) {
         g.ots = 'rejected';
-        fresh = true;
       } else if (cmd === 'win' || cmd === 'tie') {
         end = cmd === 'tie' ? '' : parts.slice(2).join('|');
       } else if (cmd === 'turn') {
         g.turn = +parts[2];
+        g.turnLines++;
+      } else if (cmd === 'teampreview') {
+        g.sawPreview = true;
+        // Showdown's servers send a request before the log lines it belongs to; a local BattleStream after them
+        if (!g.order) g.order = g.pending && g.pending.teamPreview ? 'request-first' : 'log-first';
       }
-      if (line.startsWith('|') && !NON_BATTLE.has(cmd)) {
-        g.lines.push(line);
-        fresh = true;
-      }
+      if (line.startsWith('|') && !NON_BATTLE.has(cmd)) g.lines.push(line);
     }
     if (end !== null) { this.finish(g, end); return; }
-    if (fresh) {
-      g.fresh = true;
-      this.kick(g);
-    }
+    this.kick(g);
   }
 
   onOtsOffer(g) {
@@ -323,13 +321,27 @@ class LadderClient {
     if (!g.side && req.side) this.setSide(g, req.side.id);
     if (req.wait) { g.pending = null; return; }
     g.pending = req;
+    g.linesAtRequest = g.lines.length;
     clearTimeout(g.timers.retry);
-    if (g.fresh) this.kick(g);
-    else {
-      // on Showdown's servers the request usually comes before the log lines of that turn: wait for them
-      clearTimeout(g.timers.settle);
-      g.timers.settle = setTimeout(() => this.decide(g), this.opts.settle);
+    // a backstop in case the log a request waits for never comes
+    clearTimeout(g.timers.settle);
+    g.timers.settle = setTimeout(() => this.decide(g, true), this.opts.settle);
+    this.kick(g);
+  }
+
+  /**
+   * Whether the log a request belongs to has arrived: team preview after |teampreview|, a move request after a
+   * new |turn| line, a forced switch after log lines newer than the last decision (log-first servers) or than the
+   * request (request-first servers, Showdown's own). A retry after a rejected choice is always ready.
+   */
+  ready(g, req) {
+    if (g.error) return true;
+    if (req.teamPreview) return g.sawPreview;
+    if (req.forceSwitch) {
+      return g.order === 'log-first' ? g.lines.length > g.linesAtDecision : g.lines.length > g.linesAtRequest;
     }
+    if (req.active) return g.turnLines > g.turnDecided;
+    return true;
   }
 
   setSide(g, side) {
@@ -349,7 +361,6 @@ class LadderClient {
     this.log(`[${g.room}] ${msg}`);
     if (/rejected open team sheets/i.test(msg)) { // our accept came after the opponent's rejection
       g.ots = 'rejected';
-      g.fresh = true;
       this.kick(g);
       return;
     }
@@ -362,14 +373,13 @@ class LadderClient {
     g.timers.retry = setTimeout(() => {
       if (!g.pending && !g.busy && g.last && !g.ended) {
         g.pending = g.last.req;
-        g.fresh = true;
         this.kick(g);
       }
     }, 300);
   }
 
   kick(g) {
-    if (!g.pending || !g.fresh || g.busy || g.ended || g.timers.kick) return;
+    if (!g.pending || g.busy || g.ended || g.timers.kick || !this.ready(g, g.pending)) return;
     g.timers.kick = setTimeout(() => { delete g.timers.kick; this.decide(g); }, 0);
   }
 
@@ -379,18 +389,22 @@ class LadderClient {
     const left = g.otsSince + this.opts.otsWait - Date.now();
     if (left <= 0) return false;
     clearTimeout(g.timers.ots);
-    g.timers.ots = setTimeout(() => { g.fresh = true; this.kick(g); }, left + 5);
+    g.timers.ots = setTimeout(() => this.kick(g), left + 5);
     return true;
   }
 
-  async decide(g) {
-    clearTimeout(g.timers.settle);
+  /** Answers the pending request; `force` (the settle backstop) skips the wait for its log. */
+  async decide(g, force = false) {
     if (!g.pending || g.busy || g.ended || !g.ctx) return;
     const req = g.pending;
+    if (!force && !this.ready(g, req)) return;
     if (this.waitingForOts(g, req)) return;
+    if (force && !this.ready(g, req)) this.log(`[${g.room}] answering without the log of this request (--settle)`);
+    clearTimeout(g.timers.settle);
     g.pending = null;
-    g.fresh = false;
     g.busy = true;
+    g.linesAtDecision = g.lines.length;
+    if (req.active && !req.forceSwitch) g.turnDecided = g.turnLines;
     const ctx = g.ctx;
     const retry = !!g.error;
     if (!retry) g.attempts = 0;
@@ -459,7 +473,7 @@ function summary(results, name) {
 }
 
 function parseArgs(argv) {
-  const a = {games: 1, ots: 'accept', otsWait: 15, settle: 1500, server: DEFAULT_SERVER, format: FORMAT, teamIndex: 0};
+  const a = {games: 1, ots: 'accept', otsWait: 15, settle: 3000, server: DEFAULT_SERVER, format: FORMAT, teamIndex: 0};
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => argv[++i];

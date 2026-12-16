@@ -25,7 +25,7 @@ Tested against Showdown commit `6b6a5c7` (the one `data/dex.json` was extracted 
 | 4. Engine player + stub engine | `harness/engine_player.js`, `harness/stub_engine.js` | done |
 | 5. Team generator / real teams | `teams/gen.js`, `teams/collect_real.js`, `teams/real/` | done (61 real teams) |
 | 6. Differential test runner | `harness/difftest.js`, `docs/agent2/RNG.md` | done |
-| 7. Ladder client | `harness/ladder.js` | not started |
+| 7. Ladder client | `harness/ladder.js` | done; tested on a local Showdown server only, **not run on the live ladder** |
 
 ### 1. Battles (`harness/battle.js`)
 
@@ -50,8 +50,14 @@ Players (`harness/players.js`), `--p1/--p2` names:
   Psychic Terrain), Protect when threatened (never twice), Tailwind/Trick Room by speed comparison, status moves by
   simple rules, mega always, matchup-based switching and team preview. It reads only its own side, the opponent's
   open team sheet and public state; the opponent's SPs/nature are assumed to be the top usage spread.
+- `heuristic-log`: the same heuristic on the request and the protocol log only (no `Battle` object), which is what
+  it gets on a server (`ctx.battle` is null there and it switches to this by itself). `heuristic-cts`: the same
+  without the opponent's sheet: revealed moves, item and ability, the rest from usage (`guessSheet`), also at team
+  preview. The engine player's fallback uses this on the ladder.
 
-Baseline results (teams/sample, seed 1/5): heuristic vs random 98-99%; heuristic vs heuristic 50%.
+Baseline results (teams/sample, seed 1/5): heuristic vs random 98-99%; heuristic vs heuristic 50%. On real teams
+(400 games each, vs `heuristic`): `heuristic-log` 50.5% [45.6, 55.4], `heuristic-cts` 48.8% [43.9, 53.6].
+`harness/test/players.test.js` compares the log snapshot with the `Battle` one at every decision of 12 games.
 
 ### 2. State export (`harness/state.js`, `harness/tracker.js`)
 
@@ -75,6 +81,8 @@ node harness/state.js harness/out/g/game0000.json --side p1 --mode cts [--turn 3
   Fake Out availability, protect counter, Taunt/Encore/Yawn/Perish durations, choice lock, sleep/toxic counters,
   and move locks (charge turn, recharge, Outrage-style rampage; also on crafted Outrage/Thrash/Petal Dance/Raging
   Fury/Hyper Beam teams, since the sample teams have none).
+- A forme change (Mega Evolution, Stance Change...) ends Protean / Soak type changes, and switching out clears the
+  last move, as in Showdown (found by the log-snapshot comparison above).
 - OTS: opponent species/ability/item/moves from the sheet (item loss/changes from the log win); no SP/nature.
   CTS: only what the log revealed (`item: "?"` until seen, `ability: ""` unless revealed or the species has a single
   ability, e.g. a Mega). Tested: no CTS state ever contains an unrevealed move/item (`harness/test/state.test.js`).
@@ -208,6 +216,9 @@ binary is built.
 Results (engine built from `ea23a50`, 100 ms per decision, vs the heuristic player): OTS 18-12, CTS 14-16 (30 games
 each, ~0.2 s per decision), 590 decisions, all from the engine (no fallbacks, no corrections).
 
+An `ots` engine whose game has no opponent sheet (on a server, when open team sheets were not agreed) plays that
+game as `cts`.
+
 Forced switches: Showdown requires exactly min(Pokémon left, slots to fill) switches. When fewer Pokémon are left
 than slots, `options` now lists `pass` next to the switches for each forced slot, and a joint choice must pick
 exactly that many switches (`jointOk` in `harness/lib/choices.js`).
@@ -272,6 +283,53 @@ node harness/difftest.js --calls 300 --md                       # PRNG call site
   round trips.
 - `runBattle` (`harness/battle.js`) now takes `prng` (any PRNG object) and `onStep({battle, step, choices})`.
 
+### 7. Ladder client (`harness/ladder.js`)
+
+**Not run on the live server.** It connects only to `localhost` / `127.0.0.1` unless given `--live` *and*
+`SHOWDOWN_LIVE=1`; use those only once the owner says so. Credentials come from the environment only
+(`SHOWDOWN_USER`, `SHOWDOWN_PASS`; no password flag).
+
+```bash
+# a local Showdown server for testing (in a copy of the checkout, so the reference stays clean):
+cp -al ../smogon/pokemon-showdown /tmp/ps-local && cd /tmp/ps-local && rm config/config.js
+cp config/config-example.js config/config.js
+# in config/config.js: exports.noguestsecurity = true (log in without a password);
+# exports.noipchecks = true (ladder search pairs two clients from one machine)
+node pokemon-showdown start --skip-build 8000
+
+SHOWDOWN_USER=BotA node harness/ladder.js --player engine-cts:1000 --team teams/real/online-2026-12.txt \
+  --team-index 0 --search --games 10 --logs harness/out/ladder
+SHOWDOWN_USER=BotB node harness/ladder.js --player heuristic --team FILE --search --games 10
+SHOWDOWN_USER=BotA node harness/ladder.js --player engine:500 --team FILE --challenge BotB --games 5
+SHOWDOWN_USER=BotB node harness/ladder.js --player heuristic --team FILE --accept BotA --games 5
+# live, once approved: SHOWDOWN_USER=... SHOWDOWN_PASS=... SHOWDOWN_LIVE=1 node harness/ladder.js --main --live ...
+```
+
+- Login: `|challstr|` → `act=login` POST to `play.pokemonshowdown.com/action.php` with the password (or
+  `act=getassertion` without one) → `/trn NAME,0,ASSERTION`. A local server with `noguestsecurity` takes an empty
+  assertion. Then `/utm` with the packed team and `/search FORMAT`, `/challenge USER, FORMAT`, or `/accept USER`
+  when a `/challenge FORMAT` PM comes in (only this exact format: the Bo3 variant is a different format id).
+- Players get the same `ctx` as in `battle.js` except `battle: null`: `log()` is the room's battle lines (chat and
+  UI lines removed), `team` our sets, `oppSheet` the opponent's sheet when both agreed to open team sheets (we
+  accept by default; `--ots reject|ignore`) and `|showteam|` came, else `[]`. At team preview it waits up to
+  `--ots-wait` (15 s) for the opponent's answer.
+- Showdown's servers send a request before the log lines of the turn it belongs to; a local BattleStream sends them
+  after. The client answers a move request once a new `|turn|` line is in, team preview after `|teampreview`, and a
+  forced switch after the lines that follow it (the order is detected per game at team preview). `--settle` (3 s)
+  is a backstop that answers anyway.
+- Rejected choices: re-asked with `ctx.error`, then a random legal choice, then `default`. Challenges are spaced
+  11 s apart (the server cancels faster ones). Finished games: one line each, W-L-T with a 95% interval at the end,
+  and `--logs DIR` writes `ROOM.json` (result, sides, ratings, choices, rejected choices, the battle lines and the
+  raw room lines).
+- Tested on a local Showdown server (commit `6b6a5c7`): challenge/accept and ladder search between two clients,
+  open team sheets accepted and rejected, the heuristic, the stub and the Rust engine (5 games, 39 decisions, all
+  from the engine, no fallbacks). `harness/test/ladder.test.js` runs the client against a fake server that drives
+  an in-process `BattleStream`: request-before-log ordering (each move decision sees its own `|turn|`), sheets
+  accepted / rejected / unanswered, invalid choices retried, the stub engine, and the live guard (refuses before
+  opening a connection).
+- For live play the machine needs `sim3.psim.us` and `play.pokemonshowdown.com` (not allowed in the cloud sessions
+  so far). Node's `ws` and `fetch` do not read `HTTPS_PROXY`; behind a proxy they need an agent.
+
 ## Notes for agent 1
 
 - In Showdown's Champions mod the stat points live in `set.evs` (0-32 each, ≤ 66 total) and pastes write them as
@@ -327,4 +385,8 @@ Requests:
 
 ## Next
 
-- `harness/ladder.js` (step 7), not to be run on the live ladder until the owner says so.
+All seven parts are in. Open:
+- Live ladder play: waiting for the owner's go-ahead (and an account in `SHOWDOWN_USER` / `SHOWDOWN_PASS`).
+- The requests to agent 1 above (move-lock volatiles, `options`, the speed-tie shuffle choice).
+- Inference: spreads are the weak part (top-1 spread right 17-27% of the time on real teams); more real teams with
+  published spreads would help the prior.
