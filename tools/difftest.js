@@ -106,11 +106,13 @@ function runGame(g) {
     const step = g.steps[i];
     if (i > 0) {
       logPos = battle.log.length;
+      // read both sides' requests before choosing: the last needed choice runs the turn on to the next request
+      const states = battle.sides.map(side => (battle.ended ? '' : side.requestState));
       for (let s = 0; s < 2; s++) {
         const c = step.choices[s];
-        const want = battle.sides[s].requestState && battle.sides[s].requestState !== 'wait' && !battle.ended;
+        const want = states[s] && states[s] !== 'wait';
         if (c === null) {
-          if (want && battle.sides[s].requestState === 'switch') return fail(i, `Showdown wants a switch from p${s + 1}, we don't`);
+          if (want && states[s] === 'switch') return fail(i, `Showdown wants a switch from p${s + 1}, we don't`);
           continue;
         }
         if (!want) return fail(i, `we choose for p${s + 1} (${c}) but Showdown waits`);

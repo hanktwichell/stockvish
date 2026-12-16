@@ -208,6 +208,8 @@ impl Player for QuickPlayer {
 pub struct SearchPlayer {
     /// Use the hand-made evaluation even when learned weights are loaded.
     pub heuristic: bool,
+    /// Its own evaluation model (spec `m=PATH`).
+    pub model: Option<&'static super::eval::Learned>,
     pub params: SearchParams,
     pub rng: Xoshiro,
     pub last: Option<SearchResult>,
@@ -229,8 +231,10 @@ impl Player for SearchPlayer {
         }
         self.params.seed = self.rng.next_u64();
         super::eval::FORCE_HEURISTIC.with(|f| f.set(self.heuristic));
+        super::eval::MODEL.with(|m| m.set(self.model));
         let r = search(b, side, &self.params);
         super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
+        super::eval::MODEL.with(|m| m.set(None));
         let ch = if self.greedy_pick { r.best() } else { r.pick(&mut self.rng) };
         self.last = Some(r);
         ch
@@ -255,6 +259,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
             let deep = parts.iter().find_map(|p| p.strip_prefix('d').and_then(|x| x.parse().ok())).unwrap_or(0.5);
             Box::new(SearchPlayer {
                 heuristic: parts.contains(&"h"),
+                model: parts.iter().find_map(|p| p.strip_prefix("m=")).map(|p| super::eval::load_model(p).expect("model file")),
                 params: SearchParams {
                     time_ms: ms,
                     deep,

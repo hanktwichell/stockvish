@@ -16,6 +16,7 @@ function args() {
   const v = process.argv.slice(2);
   for (let i = 0; i < v.length; i++) {
     const k = v[i].replace(/^--/, '');
+    if (k === 'fixed' || k === 'verbose') { a[k] = true; continue; }
     a[k] = /^\d+$/.test(v[i + 1]) ? +v[++i] : v[++i];
   }
   return a;
@@ -25,17 +26,21 @@ function args() {
 // the first team, then A as p2 with the second), so the teams' matchup cancels out.
 async function shard(a, start, games, onGame) {
   const teams = loadTeams(a.teams);
+  // --team1 FILE: player A's teams (then B plays the --teams pool); games still come in team-swapped pairs unless
+  // --fixed (A always has its own team)
+  const teamsA = a.team1 ? loadTeams(a.team1) : teams;
   const A = make(a.p1), B = make(a.p2);
   const {hashSeed, rng} = require('../harness/lib/stats');
   const fs = require('fs');
   for (let g = start; g < start + games; g++) {
     const pair = Math.floor(g / 2);
     const r = rng(hashSeed(`pairs:${a.seed}:${pair}`));
-    const t1 = teams[r.int(teams.length)], t2 = teams[r.int(teams.length)];
+    const t1 = teamsA[r.int(teamsA.length)], t2 = teams[r.int(teams.length)];
     const second = g % 2 === 1;
-    // first game: A (p1) has t1, B (p2) t2; second: B (p1) has t1, A (p2) t2
-    const pA = {name: a.p1, team: second ? t2.sets : t1.sets, player: A};
-    const pB = {name: a.p2, team: second ? t1.sets : t2.sets, player: B};
+    // first game: A (p1) has t1, B (p2) t2; second: B (p1) has t1, A (p2) t2 (with --fixed: A keeps t1, as p2)
+    const swapTeams = second && !a.fixed;
+    const pA = {name: 'A ' + a.p1, team: swapTeams ? t2.sets : t1.sets, player: A};
+    const pB = {name: 'B ' + a.p2, team: swapTeams ? t1.sets : t2.sets, player: B};
     const res = await runBattle({seed: `${a.seed}:${pair}`, p1: second ? pB : pA, p2: second ? pA : pB, keepLog: !!a.logs});
     const aSide = second ? 'p2' : 'p1';
     const winner = res.winner === '' ? 'tie' : res.winner === aSide ? 'A' : 'B';

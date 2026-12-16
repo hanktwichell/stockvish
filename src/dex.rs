@@ -295,6 +295,8 @@ pub struct MoveData {
     pub self_boosts: Option<Boosts>,
     pub self_volatile: Option<String>,
     pub self_chance: Option<u8>,
+    /// `selfBoost`: boosts the user gets once after the move succeeds (Clanging Scales, Scale Shot).
+    pub self_boost: Option<Boosts>,
     pub drain: Option<(u16, u16)>,
     pub recoil: Option<(u16, u16)>,
     pub heal: Option<(u16, u16)>,
@@ -668,6 +670,7 @@ fn parse_move(m: &Value) -> MoveData {
         self_boosts: selfv.get("boosts").and_then(parse_boosts),
         self_volatile: selfv.get("volatileStatus").and_then(|x| x.as_str()).map(|x| x.to_string()),
         self_chance: selfv.get("chance").and_then(|x| x.as_u64()).map(|x| x as u8),
+        self_boost: m["selfBoost"].get("boosts").and_then(parse_boosts),
         drain: pair(&m["drain"]),
         recoil: pair(&m["recoil"]),
         heal: pair(&m["heal"]),

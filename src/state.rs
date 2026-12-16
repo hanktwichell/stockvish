@@ -81,9 +81,21 @@ pub enum ProtectKind {
 #[derive(Copy, Clone, Debug)]
 pub struct Volatiles {
     pub protect: ProtectKind,
+    /// Disguise took a hit; Mimikyu changes forme on the next Update.
+    pub disguise_busted: bool,
+    /// Ghost-type Curse: a quarter of max HP each turn.
+    pub curse: bool,
+    /// Berserk / Anger Shell holder hit by a single-hit move this action (Showdown's checkedBerserk false): healing
+    /// berries wait until its AfterMoveSecondary check.
+    pub berserk_hold: bool,
+    /// Set by Baton Pass: the replacement copies boosts and volatiles (Showdown's copyvolatile).
+    pub baton_pass: bool,
     /// Showdown's `stall` volatile: counter for consecutive Protect-likes (1 = none active).
     pub stall_counter: u16,
     pub stall_active: bool,
+    /// Ally Switch's own volatile: turns left (0 = none) and its success counter.
+    pub ally_switch: u8,
+    pub ally_switch_counter: u16,
     pub flinch: bool,
     pub helping_hand: u8,
     pub follow_me: bool,
@@ -143,8 +155,14 @@ impl Default for Volatiles {
     fn default() -> Self {
         Volatiles {
             protect: ProtectKind::None,
+            disguise_busted: false,
+            berserk_hold: false,
+            curse: false,
+            baton_pass: false,
             stall_counter: 1,
             stall_active: false,
+            ally_switch: 0,
+            ally_switch_counter: 0,
             flinch: false,
             helping_hand: 0,
             follow_me: false,
@@ -224,6 +242,9 @@ pub struct Mon {
     pub last_item: ItemId,
     pub ability: AbilityId,
     pub base_ability: AbilityId,
+    /// Showdown's abilityState.effectOrder: when the current ability's state was made (switch-in, Mega Evolution,
+    /// an ability change). Breaks speed ties between redirectors.
+    pub ability_order: u32,
     pub moves: [MoveId; 4],
     pub pp: [u8; 4],
     pub nmoves: u8,
@@ -248,6 +269,11 @@ pub struct Mon {
     pub stats_raised_this_turn: bool,
     pub stats_lowered_this_turn: bool,
     pub switch_flag: bool,
+    /// The switch flag came from the user's own move (U-turn...): Showdown's string switchFlag, which Eject
+    /// Button's `switchFlag === true` check ignores. Read only while `switch_flag` is up.
+    pub switch_by_move: bool,
+    /// Showdown's forceSwitchFlag: dragged out (Roar, Dragon Tail, Red Card) at the end of the action.
+    pub force_switch: bool,
     pub weight_hg: u32,
     /// Ability already announced / started (Intimidate etc.) since entering.
     pub started: bool,
@@ -288,6 +314,7 @@ impl Mon {
             last_item: set.item,
             ability: set.ability,
             base_ability: set.ability,
+            ability_order: 0,
             moves,
             pp,
             nmoves: set.moves.len().min(4) as u8,
@@ -309,6 +336,8 @@ impl Mon {
             stats_raised_this_turn: false,
             stats_lowered_this_turn: false,
             switch_flag: false,
+            switch_by_move: false,
+            force_switch: false,
             weight_hg: sp.weight_hg,
             started: false,
             gender: set.gender,
@@ -514,6 +543,17 @@ pub struct Battle {
     pub pick: u8,
     /// Counter for the faint queue's order.
     pub faint_counter: u16,
+    /// Transient: the move being used was stopped without failing (Showdown's NOT_FAIL / moveThisTurnResult null).
+    pub move_not_fail: bool,
+    /// Transient: the next use_move is a move bounced by Magic Bounce / Magic Coat.
+    pub bouncing: bool,
+    /// Transient: the Destiny Bond being used had one still up (its onPrepareHit then fails).
+    pub destiny_bond_repeat: bool,
+    /// Counter behind `Mon::ability_order`.
+    pub ability_order: u32,
+    /// Switch-ins whose switch-in effects wait for a further switch request's (Showdown's queued runSwitch).
+    pub pending_switch_ins: [Pos; 8],
+    pub n_pending_switch_ins: u8,
 }
 
 impl Battle {

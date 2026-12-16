@@ -1,10 +1,10 @@
 //! Self-play data for the learned evaluation: `selfgen OUT GAMES THREADS SPEC_A SPEC_B [EPS] [SEED] [TEAMS]`.
-//! Writes one CSV line per move request: result for side 0 (1, 0, 0.5), turn, then the features.
+//! Writes one CSV line per move request: result for side 0 (1, 0, 0.5), turn, then side 0's features and side 1's.
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use vgc::rng::{Rng, Xoshiro};
-use vgc::search::features::features;
+use vgc::search::features::side_pair;
 use vgc::search::player::from_spec;
 use vgc::sim::Ctx;
 use vgc::state::*;
@@ -39,7 +39,7 @@ fn main() {
                 let mut b = Battle::new([&teams[ta].1, &teams[tb].1]);
                 let mut rng = Xoshiro::new(r.next_u64());
                 let picks = [p[0].team_preview(&b, 0), p[1].team_preview(&b, 1)];
-                let mut rows: Vec<(u16, [f32; vgc::search::features::N])> = vec![];
+                let mut rows: Vec<(u16, [f32; vgc::search::features::N], [f32; vgc::search::features::N])> = vec![];
                 {
                     let mut cx = Ctx::new(&mut rng);
                     b.team_preview(&mut cx, picks);
@@ -48,7 +48,8 @@ fn main() {
                 while !b.ended && steps < 300 {
                     steps += 1;
                     if b.request == RequestKind::Move {
-                        rows.push((b.turn, features(&b)));
+                        let (fa, fc) = side_pair(&b);
+                        rows.push((b.turn, fa, fc));
                     }
                     let mut ch = [p[0].choose(&b, 0), p[1].choose(&b, 1)];
                     for s in 0..2 {
@@ -69,10 +70,10 @@ fn main() {
                     None => "0.5",
                 };
                 let mut text = String::new();
-                for (turn, f) in rows {
+                for (turn, fa, fc) in rows {
                     text.push_str(res);
                     text.push_str(&format!(",{turn}"));
-                    for x in f {
+                    for x in fa.iter().chain(fc.iter()) {
                         text.push_str(&format!(",{x:.4}"));
                     }
                     text.push('\n');

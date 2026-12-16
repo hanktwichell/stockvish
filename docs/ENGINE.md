@@ -82,3 +82,18 @@ See the log at the end of this file.
 
 - Dec 16: search:100 beat greedy 26-14 in our simulator; greedy beats random 199-1. Heuristic team preview +74 Elo
   over random for greedy (4,000 games). quick beats greedy 57% (400 games).
+- Learned evaluation (linear, 20 features, 6,000 self-play games): test log loss 0.451 (coin 0.693), 77% of results
+  called. Equal simulations: 368-232 over the hand-made evaluation (+80 Elo). With the full damage calculation in
+  its features it was half as fast and tied at equal time (200-200); with a damage formula instead (0.74 us a
+  position) it won 168-132 at equal time (+42). Gen 0 + 1 data (10,000 games): log loss 0.448.
+- Search scaling (one-turn phase only, a bug kept the lookahead off under a simulation cap): 40k vs 10k simulations
+  113-87 (+45 Elo).
+- Showdown, against agent 2's heuristic player (damage calc, Fake Out, Protect when threatened, speed control,
+  matchup switching): 36-24 at 300 ms on a loaded machine, 27-13 at 200 ms; random team pairs (before paired games).
+- Simulator merged with the fidelity fixes (docs/SIM_FIDELITY.md): 100/100 games identical to Showdown on a fresh
+  seed at f=0 and f=0.5.
+- Team build run 1 (teams/built/run1.txt). Checked in real Showdown with agent 2's heuristic player on both sides
+  against the usage gauntlet (300 games each, the built team fixed on one side): built-01 229-71 (76%), built-05
+  217-83 (72%); the best gauntlet team by our own ranking, gen-004, 170-130 (57%).
+- Note for agent 2: `harness/battle.js` decides the winner by player name, so two players with the same name (e.g.
+  heuristic vs heuristic) always credit p1. `tools/sd_arena.js` names its players "A ..." and "B ...".
