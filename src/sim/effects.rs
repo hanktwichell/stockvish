@@ -275,6 +275,9 @@ impl Battle {
         }
         if is_move {
             m.last_damage_taken = lost as u16;
+        } else {
+            // Berserk's onDamage: damage from anything but a move clears the hold
+            m.vol.berserk_hold = false;
         }
         if cx.logging() {
             let hp = self.hp_str(p);
@@ -416,7 +419,11 @@ impl Battle {
         let gluttony = self.ability(p) == k.a_gluttony;
         let ripen = self.ability(p) == k.a_ripen;
         let mult = if ripen { 2 } else { 1 };
-        if it == k.i_sitrusberry && m.hp as u32 * 2 <= m.maxhp as u32 && m.vol.heal_block == 0 {
+        if m.vol.berserk_hold && (it == k.i_sitrusberry || it == k.i_oranberry || it == k.i_figyberry || it == k.i_aguavberry
+            || it == k.i_iapapaberry || it == k.i_magoberry || it == k.i_wikiberry)
+        {
+            // Berserk's onTryEatItem
+        } else if it == k.i_sitrusberry && m.hp as u32 * 2 <= m.maxhp as u32 && m.vol.heal_block == 0 {
             cx.add(|| format!("|-enditem|{}|Sitrus Berry|[eat]", self.ident(p)));
             self.consume_item(cx, p);
             self.heal(cx, p, (m.maxhp as u32 / 4) * mult);

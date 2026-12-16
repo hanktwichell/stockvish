@@ -85,6 +85,9 @@ pub struct Volatiles {
     pub disguise_busted: bool,
     /// Ghost-type Curse: a quarter of max HP each turn.
     pub curse: bool,
+    /// Berserk / Anger Shell holder hit by a single-hit move this action (Showdown's checkedBerserk false): healing
+    /// berries wait until its AfterMoveSecondary check.
+    pub berserk_hold: bool,
     /// Set by Baton Pass: the replacement copies boosts and volatiles (Showdown's copyvolatile).
     pub baton_pass: bool,
     /// Showdown's `stall` volatile: counter for consecutive Protect-likes (1 = none active).
@@ -153,6 +156,7 @@ impl Default for Volatiles {
         Volatiles {
             protect: ProtectKind::None,
             disguise_busted: false,
+            berserk_hold: false,
             curse: false,
             baton_pass: false,
             stall_counter: 1,
@@ -547,6 +551,9 @@ pub struct Battle {
     pub destiny_bond_repeat: bool,
     /// Counter behind `Mon::ability_order`.
     pub ability_order: u32,
+    /// Switch-ins whose switch-in effects wait for a further switch request's (Showdown's queued runSwitch).
+    pub pending_switch_ins: [Pos; 8],
+    pub n_pending_switch_ins: u8,
 }
 
 impl Battle {

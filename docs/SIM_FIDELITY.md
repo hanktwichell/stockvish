@@ -21,6 +21,9 @@ value f.
 | batch 7 | 1-8 (each) | 200 | 200 | 200 |
 | batch 7, 1000 games | 9 | 1000 | 1000 | 1000 |
 | batch 7, 1000 games | 10 | 996 | 999 | 999 |
+| batch 8 | 1-8 (each) | 200 | 200 | 200 |
+| batch 8, 1000 games | 10 | 1000 | 1000 | 1000 |
+| batch 8, 1000 games | 11 | 1000 | 1000 | 1000 |
 
 ## Fixed so far
 
@@ -77,9 +80,18 @@ value f.
   (onRestart); redirectors tied on speed go by the older ability state (Showdown's compareRedirectOrder, no random
   tie-break: the Pokémon that switched in, Mega Evolved or changed ability first wins).
 
+- Batch 8: a defrost move thaws its frozen user only once nothing else (flinch, paralysis...) stopped it (frz's
+  onModifyMove); Berserk checks after the whole move (onAfterMoveSecondary, also under Sheer Force in Champions) and
+  holds the holder's healing berry until then; a Poison type's Toxic hits a semi-invulnerable target; no Mega
+  Evolution is offered with Struggle (Showdown's Struggle action drops it); a spread move's damage is worked out for
+  every target before any is dealt (a Fairy Aura holder it knocks out still boosts it for the other target); breaking
+  a protection (Phantom Force, Feint) ends the stall counter; the switch-in effects of a switch made beside a passing,
+  still-flagged slot wait for that slot's switch (one SwitchIn event, as Showdown's queued runSwitch). Cost: about 67.7k
+  instructions per random-play turn against the baseline's 65.7k (callgrind, `selfplay ... 1000 7`).
+
 ## Known remaining mismatches
 
-None show up in the 200-game runs of seeds 1 to 8. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Instruct isn't modelled (the move does nothing).
@@ -91,5 +103,3 @@ the random games to have shown a mismatch:
   the simple path, not Showdown's exact action skipping.
 - Ties in Ally Switch and side-condition ordering aren't shuffled the way Showdown does.
 - Moxie-like faint order with several Pokémon fainting at once is approximated by slot order.
-- When a slot that passed is asked again for its switch, the incoming Pokémon's switch-in effects have already run
-  (Showdown queues them as a runSwitch action after the new request).

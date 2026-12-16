@@ -71,6 +71,8 @@ impl Battle {
             bouncing: false,
             destiny_bond_repeat: false,
             ability_order: 0,
+            pending_switch_ins: [Pos::new(0, 0); 8],
+            n_pending_switch_ins: 0,
         }
     }
 
@@ -477,13 +479,27 @@ impl Battle {
                 ins.push(p);
             }
         }
+        // a slot that passed keeps its switch flag (U-turn beside an Emergency Exit with one Pokémon left on the
+        // bench): Showdown asks for it right after the switch action, before the rest of the queue, and the
+        // switch-in effects (its queued runSwitch) wait to run with the next switch-ins
+        if self.mid_turn && self.request_flagged_switches() {
+            for &p in &ins {
+                self.pending_switch_ins[self.n_pending_switch_ins as usize] = p;
+                self.n_pending_switch_ins += 1;
+            }
+            return;
+        }
+        if self.n_pending_switch_ins > 0 {
+            let n = std::mem::take(&mut self.n_pending_switch_ins) as usize;
+            let mut all = self.pending_switch_ins[..n].to_vec();
+            all.extend_from_slice(&ins);
+            ins = all;
+        }
         self.run_switch_effects(cx, &ins);
         self.resolve_faints(cx);
         if self.ended {
             return;
         }
-        // a slot that passed keeps its switch flag (U-turn beside an Emergency Exit with one Pokémon left on the
-        // bench): Showdown asks for it right after the switch action, before the rest of the queue
         if self.mid_turn && self.request_flagged_switches() {
             return;
         }

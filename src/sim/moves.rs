@@ -96,14 +96,8 @@ impl Battle {
             }
         }
         if m.status == Status::Frz {
-            let thaws = mv.has(flags::DEFROST);
-            if thaws {
-                // frz's onModifyMove: a defrost move thaws the user
-                let mm = self.mm(p);
-                mm.status = Status::None;
-                mm.status_turns = 0;
-                cx.add(|| format!("|-curestatus|{}|frz", self.ident(p)));
-            } else {
+            // a defrost move passes frz's onBeforeMove; it thaws the user in onModifyMove, below
+            if !mv.has(flags::DEFROST) {
                 let t = m.status_turns.saturating_sub(1);
                 self.mm(p).status_turns = t;
                 if t == 0 || cx.chance(1, 4) {
@@ -191,6 +185,13 @@ impl Battle {
         let it = self.item(p);
         if d.item(it).is_choice && self.m(p).vol.choice_lock.is_none() && mid != k.m_struggle {
             self.mm(p).vol.choice_lock = Some(mid);
+        }
+        // frz's onModifyMove: a defrost move thaws the user once nothing else stopped it (flinch, paralysis...)
+        if self.m(p).status == Status::Frz && mv.has(flags::DEFROST) {
+            let mm = self.mm(p);
+            mm.status = Status::None;
+            mm.status_turns = 0;
+            cx.add(|| format!("|-curestatus|{}|frz", self.ident(p)));
         }
         self.move_not_fail = false;
         let ok = self.use_move(cx, p, mid, target_loc, priority, locked);
@@ -957,14 +958,25 @@ impl Battle {
         // step 6: break protection
         if mv.breaks_protect {
             for &t in targets.iter() {
+                let mut broke = false;
                 if let Some(m) = self.mon_mut(t) {
+                    broke = m.vol.protect != ProtectKind::None;
                     m.vol.protect = ProtectKind::None;
                 }
                 let c = &mut self.sides[t.side as usize].cond;
+                broke |= c.wide_guard || c.quick_guard || c.mat_block || c.crafty_shield;
                 c.wide_guard = false;
                 c.quick_guard = false;
                 c.mat_block = false;
                 c.crafty_shield = false;
+                if broke {
+                    cx.add(|| format!("|-activate|{}|move: {}|[broken]", self.ident(t), mv.name));
+                    // gen 6+: breaking a protection also ends the stall counter
+                    if let Some(m) = self.mon_mut(t) {
+                        m.vol.stall_counter = 1;
+                        m.vol.stall_active = false;
+                    }
+                }
             }
         }
         // moveThisTurnResult null when every target was stopped without a failure (Protect)
@@ -991,6 +1003,10 @@ impl Battle {
     fn invulnerable_to(&self, t: Pos, src: Pos, mid: MoveId) -> bool {
         let k = ids();
         if mid == k.m_helpinghand || !self.is_semi_invulnerable(t, src) {
+            return false;
+        }
+        // Toxic from a Poison type: its volatile's onSourceInvulnerability lets it through
+        if mid == k.m_toxic && self.m(src).has_type(Type::Poison) {
             return false;
         }
         match self.m(t).vol.charging {
@@ -1430,7 +1446,20 @@ impl Battle {
                 if !did[j] || !self.is_active_alive(t) || t == p || am.category == Category::Status {
                     continue;
                 }
-                let _ = dmg;
+                // Berserk / Anger Shell (onAfterMoveSecondary; Champions runs it under Sheer Force too)
+                let ta = self.ability(t);
+                if ta == k.a_berserk || ta == k.a_angershell {
+                    self.mm(t).vol.berserk_hold = false;
+                    let d = if mv.multihit.is_some() && !smart { total_damage } else { dmg };
+                    let m = self.m(t);
+                    if total_damage > 0 && 2 * m.hp as u32 <= m.maxhp as u32 && 2 * (m.hp as u32 + d) > m.maxhp as u32 {
+                        if ta == k.a_berserk {
+                            self.boost(cx, t, &[0, 0, 1, 0, 0, 0, 0], Some(t), None, false);
+                        } else {
+                            self.boost(cx, t, &[1, -1, 1, -1, 1, 0, 0], Some(t), None, false);
+                        }
+                    }
+                }
                 // frz's onAfterMoveSecondary: Scald and the like thaw the target
                 if self.m(t).status == Status::Frz && mv.thaws_target {
                     self.cure_status(cx, t);
@@ -1538,8 +1567,9 @@ impl Battle {
                 sub_hit[j] = true;
             }
         }
-        // damage
+        // damage: every target's first
         if am.category != Category::Status {
+            let mut drs = [None; 4];
             for (j, &t) in targets.iter().enumerate() {
                 if res[j].is_none() {
                     continue;
@@ -1566,6 +1596,16 @@ impl Battle {
                                 cx.add(|| format!("|-resisted|{}", self.ident(t)));
                             }
                         }
+                        drs[j] = Some(dr);
+                    }
+                }
+            }
+            // then apply them (Showdown's getSpreadDamage before spreadDamage: a Fairy Aura holder knocked out by
+            // the same spread move still boosts it for the other targets)
+            for (j, &t) in targets.iter().enumerate() {
+                match drs[j] {
+                    None => {}
+                    Some(dr) => {
                         if sub_hit[j] {
                             // substitute's onTryPrimaryHit: damage capped at the sub's HP, then recoil and drain
                             let sub = self.m(t).vol.substitute as u32;
@@ -1595,6 +1635,13 @@ impl Battle {
                             continue;
                         }
                         let dealt = self.damage(cx, t, dr.damage, Cause::Move(p, mid));
+                        if self.mon(t).is_some() {
+                            let ta = self.ability(t);
+                            if ta == k.a_berserk || ta == k.a_angershell {
+                                // Champions' onDamage: a single-hit move holds healing berries until AfterMoveSecondary
+                                self.mm(t).vol.berserk_hold = mv.multihit.is_none();
+                            }
+                        }
                         res[j] = Some(dealt);
                         damaged.push((t, dealt, dr.type_mod, dr.crit));
                         // drain
@@ -2462,17 +2509,6 @@ impl Battle {
                 }
                 if ta == k.a_electromorphosis {
                     self.mm(t).vol.charge = true;
-                }
-                if (ta == k.a_berserk || ta == k.a_angershell) && !am.sheer_force {
-                    let m = self.m(t);
-                    let half = m.maxhp as u32 / 2;
-                    if m.hp as u32 <= half && m.hp as u32 + dealt > half {
-                        if ta == k.a_berserk {
-                            self.boost(cx, t, &[0, 0, 1, 0, 0, 0, 0], Some(t), None, false);
-                        } else {
-                            self.boost(cx, t, &[1, -1, 1, -1, 1, 0, 0], Some(t), None, false);
-                        }
-                    }
                 }
             }
         }
