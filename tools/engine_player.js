@@ -32,6 +32,20 @@ class Engine {
   close() { try { this.p.stdin.write('quit\n'); this.p.stdin.end(); } catch (e) {} }
 }
 
+/** Our own locks that only the request shows (Outrage-likes, recharge): one move offered where the set has more. */
+function markLocks(state, request) {
+  if (!request.active) return;
+  const mine = state.sides[state.side].pokemon;
+  request.active.forEach((act, slot) => {
+    const mon = mine.find(p => p.active === slot);
+    if (!mon || !act || !act.moves || act.moves.length !== 1) return;
+    const id = act.moves[0].id;
+    mon.volatiles = mon.volatiles || [];
+    if (id === 'recharge') mon.volatiles.push('mustrecharge');
+    else if ((mon.moves || []).length > 1 && !mon.volatiles.some(v => v.startsWith('choicelock'))) mon.volatiles.push(`lockedmove:${id}`);
+  });
+}
+
 function fromSpec(spec) {
   const parts = spec.split(':').slice(1);
   let ms = 300, mode = 'ots', threads = 1;
@@ -51,6 +65,7 @@ function fromSpec(spec) {
     try {
       const state = sb.build(request);
       if (!state) return 'default';
+      markLocks(state, request);
       const cmd = request.teamPreview ? `teampreview ${JSON.stringify(state)} movetime ${ms * 3} threads ${threads}`
         : `position ${JSON.stringify(state)}\ngo movetime ${ms} threads ${threads}`;
       const out = await eng.ask(cmd);
@@ -74,7 +89,10 @@ function fromSpec(spec) {
         choice = mine.join(', ');
       }
       if (mine.length !== legal.length || mine.some((c, i) => !legal[i].includes(c))) {
-        if (process.env.ENGINE_DEBUG) console.error('illegal', choice, JSON.stringify(legal));
+        if (process.env.ENGINE_DEBUG) {
+          console.error('illegal', choice, JSON.stringify(legal));
+          require('fs').appendFileSync('/tmp/engine_illegal.jsonl', JSON.stringify({choice, legal, request, state: sb.build(request)}) + '\n');
+        }
         const fb = (await fallback.choose(request, ctx)).split(',').map(s => s.trim());
         choice = mine.map((c, i) => (legal[i] && legal[i].includes(c)) ? c : fb[i]).join(', ');
         stats.fallbacks++;
