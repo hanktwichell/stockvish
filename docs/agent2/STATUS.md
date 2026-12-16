@@ -24,7 +24,7 @@ Tested against Showdown commit `6b6a5c7` (the one `data/dex.json` was extracted 
 | 3. CTS set inference | `harness/infer.js` | done |
 | 4. Engine player + stub engine | `harness/engine_player.js`, `harness/stub_engine.js` | done |
 | 5. Team generator / real teams | `teams/gen.js`, `teams/collect_real.js`, `teams/real/` | done (61 real teams) |
-| 6. Differential test runner | `harness/difftest.js` | not started |
+| 6. Differential test runner | `harness/difftest.js`, `docs/agent2/RNG.md` | done |
 | 7. Ladder client | `harness/ladder.js` | not started |
 
 ### 1. Battles (`harness/battle.js`)
@@ -171,30 +171,6 @@ turns it off). With that and the field fixes above: 0 misses in about 7,200 chec
 generated and sample teams (`DAMAGE_GAMES=N` per team directory). The heuristic player uses the same calc, so it
 now sees these items too.
 
-### 5. Teams (`teams/`)
-
-All team files use Showdown's teambuilder backup format (one `=== [format] name ===` header per team), load with
-`harness/lib/teams.js` and pass Showdown's `TeamValidator` for the format.
-
-- `teams/real/`: **61 real tournament teams** with sources (`teams/real/SOURCES.md`: player, event, date, placing,
-  record, PokéPaste and MetaVGC links). `lasvegas-regional-2026-12.txt` is the top 50 of the Las Vegas Regional
-  (2026-12-05, Reg M-D, places 1-51, 12-2 to 9-3); `online-2026-12.txt` is 11 online-tournament teams with 4+ wins.
-  The 366 sets match MetaVGC's own data. 19 sets have no stat points because their pastes have none (kept as
-  0 SP; treat those spreads as unknown).
-- `teams/collect_real.js` collects them: it reads MetaVGC listings (`https://metavgc.com/teams/tournaments`,
-  `.../teams/featured/regulation-md`), fetches each PokéPaste, translates in-game export names (`Arcanine [Hisuian
-  Form]`, `Indeedee [Female]`, `Basculegion-Male`, Tauros breeds, Maushold `Family of Four`), turns a written Mega
-  forme into the base forme with its stone, validates, and writes the paste file and its table in SOURCES.md.
-  It needs network access to metavgc.com and pokepast.es:
-  `node teams/collect_real.js --out teams/real/FILE.txt --sources teams/real/SOURCES.md [--min-wins 4] URL`.
-- `teams/gen.js`: usage-weighted generator. Species with teammate boosts, Species / Item Clause, ≤ 2 Mega Stones;
-  ability, item, 4 moves and nature + SP spread from usage, learnsets checked, and moves fitted to the item (no
-  status moves with Assault Vest or a Choice item, Band / Specs prefer their category, Power Herb gets a charge
-  move, Throat Spray a sound move). `node teams/gen.js --n 100 --seed 1 --out FILE`.
-  - `teams/generated/usage-v2.txt`: 100 teams from the current generator.
-  - `teams/sample/generated.txt`: the first generator's output, kept unchanged as the engine's fixed
-    training/benchmark set. 26 of its sets carry status moves on a Choice Scarf; usage-v2 and the real teams have none.
-
 ### 4. Engine player (`harness/engine_player.js`, `harness/stub_engine.js`)
 
 ```bash
@@ -236,6 +212,66 @@ Forced switches: Showdown requires exactly min(Pokémon left, slots to fill) swi
 than slots, `options` now lists `pass` next to the switches for each forced slot, and a joint choice must pick
 exactly that many switches (`jointOk` in `harness/lib/choices.js`).
 
+### 5. Teams (`teams/`)
+
+All team files use Showdown's teambuilder backup format (one `=== [format] name ===` header per team), load with
+`harness/lib/teams.js` and pass Showdown's `TeamValidator` for the format.
+
+- `teams/real/`: **61 real tournament teams** with sources (`teams/real/SOURCES.md`: player, event, date, placing,
+  record, PokéPaste and MetaVGC links). `lasvegas-regional-2026-12.txt` is the top 50 of the Las Vegas Regional
+  (2026-12-05, Reg M-D, places 1-51, 12-2 to 9-3); `online-2026-12.txt` is 11 online-tournament teams with 4+ wins.
+  The 366 sets match MetaVGC's own data. 19 sets have no stat points because their pastes have none (kept as
+  0 SP; treat those spreads as unknown).
+- `teams/collect_real.js` collects them: it reads MetaVGC listings (`https://metavgc.com/teams/tournaments`,
+  `.../teams/featured/regulation-md`), fetches each PokéPaste, translates in-game export names (`Arcanine [Hisuian
+  Form]`, `Indeedee [Female]`, `Basculegion-Male`, Tauros breeds, Maushold `Family of Four`), turns a written Mega
+  forme into the base forme with its stone, validates, and writes the paste file and its table in SOURCES.md.
+  It needs network access to metavgc.com and pokepast.es:
+  `node teams/collect_real.js --out teams/real/FILE.txt --sources teams/real/SOURCES.md [--min-wins 4] URL`.
+- `teams/gen.js`: usage-weighted generator. Species with teammate boosts, Species / Item Clause, ≤ 2 Mega Stones;
+  ability, item, 4 moves and nature + SP spread from usage, learnsets checked, and moves fitted to the item (no
+  status moves with Assault Vest or a Choice item, Band / Specs prefer their category, Power Herb gets a charge
+  move, Throat Spray a sound move). `node teams/gen.js --n 100 --seed 1 --out FILE`.
+  - `teams/generated/usage-v2.txt`: 100 teams from the current generator.
+  - `teams/sample/generated.txt`: the first generator's output, kept unchanged as the engine's fixed
+    training/benchmark set. 26 of its sets carry status moves on a Choice Scarf; usage-v2 and the real teams have none.
+
+### 6. Differential tests (`harness/difftest.js`, `docs/agent2/RNG.md`)
+
+```bash
+node harness/difftest.js SPEC.json [--rng 0.5]                 # a spec (or JSON lines of specs) -> states
+node harness/difftest.js --play 20 --rng 0.5 > out.jsonl        # random-choice games; each is also a spec
+node harness/difftest.js --replay out.jsonl                      # replays them and checks every state
+target/release/difftrace teams/sample/generated.txt 40 7 0.5 | node harness/difftest.js --trace
+node harness/difftest.js --calls 300 --md                       # PRNG call sites with counts (RNG.md)
+```
+
+- Spec: `{"rng": 0 | 0.5 | 0.999 | "seed", "seed": ..., "teams": [paste | packed | sets, ...], "preview":
+  ["team 1234", "team 2143"], "choices": [["move 1 1, move 2 2", "move 1, switch 3"], [null, "switch 4"], ...]}`.
+  One `choices` entry per decision: a turn, or a mid-turn / end-of-turn switch (null for the side that waits).
+  agent 1's difftrace `steps` are accepted too. A choice Showdown rejects, or a missing one, ends the run with
+  an `error` line naming each side's request.
+- Output: a `start` line, one `step` line per decision with `choices`, `state` and the step's protocol `log`
+  (exact HP), then `end`. `state` has every field of `tools/difftest.js`'s `sdState`, so the two compare
+  directly, plus weather / terrain / pseudo-weather / side-condition turns, each side's request and forced
+  switches, and per Pokémon ability, sleep turns or toxic stage, volatiles with durations and move PP.
+- RNG modes: `battle.prng` is replaced before the battle is created. In the fixed modes `random(n)` = floor(f·n),
+  `random(m, n)` = m + floor(f·(n−m)), `randomChance(a, b)` = `random(b) < a`, `sample(x)` = `x[random(len)]`,
+  `shuffle` = no-op, and `--shuffle fy` gives Showdown's Fisher-Yates with that random instead. `seed` is the real
+  PRNG. Each call then depends only on its arguments, so the call order doesn't matter.
+  `docs/agent2/RNG.md` lists every call site in this format with the ranges it asks for, the counts from 600
+  games, what each common call returns at f = 0 / 0.5 / 0.999, and the calls that are easy to miss (the
+  `sample(foes)` behind every spread move and every retarget, speed-tie lists, queue inserts, genders).
+- `--trace` replays agent 1's `difftrace` JSON lines and compares on the fields their states carry (Pokémon
+  matched by set species). Speed ties default to Fisher-Yates there, because that's what `difftrace` does today.
+  On 40 games per f from `teams/sample/generated.txt` (seed 7): 24/40 identical to the end at f = 0, 26/40 at
+  0.5 and 24/40 at 0.999 (`tools/difftest.js`: 24, 23, 23). Most differences are HP and boosts; one is
+  Basculegion poisoned on switch-in in Showdown but not in the engine (f = 0, game 18, step 9).
+- `harness/test/difftest.test.js`: the PRNG semantics, played games replaying to identical states at each f,
+  f = 0 never missing, f = 0.999 never critting with every roll at 85%, bad specs reported, and difftrace
+  round trips.
+- `runBattle` (`harness/battle.js`) now takes `prng` (any PRNG object) and `onStep({battle, step, choices})`.
+
 ## Notes for agent 1
 
 - In Showdown's Champions mod the stat points live in `set.evs` (0-32 each, ≤ 66 total) and pastes write them as
@@ -247,6 +283,15 @@ exactly that many switches (`jointOk` in `harness/lib/choices.js`).
   applies all of them. `harness/lib/calc.js` has a patched copy (see section 3).
 - Real teams for benchmarks: `teams/real/` (61 teams); `teams/generated/usage-v2.txt` is a cleaner generated set
   than `teams/sample/generated.txt` (no status moves on Choice / Assault Vest holders).
+- **Speed ties under the fixed RNG.** The spec makes `shuffle` a no-op, and `FixedRng::shuffles()` returns false,
+  but `src/sim/mod.rs` `speed_sort` never asks it: it always runs Fisher-Yates with `rng.range`. That matches
+  `tools/difftest.js` (which overrides only `random`, so Showdown's shuffle still runs) and differs from the spec
+  at f = 0.5 and 0.999. `harness/difftest.js` does both (`--shuffle none|fy`). Please pick one; if it is the
+  no-op, make `speed_sort` skip the shuffle when `!cx.rng.shuffles()` and run `--trace --shuffle none`.
+- `tools/difftest.js` reads a side's request after applying the other side's choice in the same step. When p1's
+  mid-turn switch (U-turn, Flip Turn, Parting Shot) runs the rest of the turn, p2's new end-of-turn switch request
+  shows up and is flagged "Showdown wants a switch from p2, we don't" (f = 0 game 18 step 5 above).
+  `harness/difftest.js --trace` reads both requests first, as `runBattle` does.
 
 ## Interface notes / requests for agent 1
 
@@ -282,5 +327,4 @@ Requests:
 
 ## Next
 
-- `harness/difftest.js` (step 6), aligned with agent 1's `tools/difftest.js` / `src/bin/difftrace.rs`.
 - `harness/ladder.js` (step 7), not to be run on the live ladder until the owner says so.

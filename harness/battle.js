@@ -42,7 +42,9 @@ function asPlayer(p) {
 
 /**
  * Plays one battle. Returns {winner: 'p1'|'p2'|'', turns, seed, log, inputLog, p1Log, p2Log, errors}.
- * opts: {seed, format, maxTurns, p1: {name, team, player}, p2: {...}, keepLog}
+ * opts: {seed, format, maxTurns, p1: {name, team, player}, p2: {...}, keepLog,
+ *        prng (a PRNG object used instead of the seed, e.g. harness/difftest.js's fixed one),
+ *        onStep({battle, step, choices}) (after each decision; choices = [p1, p2] as accepted, null = no choice)}
  */
 async function runBattle(opts) {
   const format = opts.format || FORMAT;
@@ -52,7 +54,7 @@ async function runBattle(opts) {
   const teams = specs.map(s => fixGenders(s.team, dex));
   const players = specs.map(s => asPlayer(s.player));
   const battle = new Battle({
-    formatid: format, seed,
+    formatid: format, seed, prng: opts.prng,
     p1: {name: specs[0].name || 'p1', team: teams[0]},
     p2: {name: specs[1].name || 'p2', team: teams[1]},
   });
@@ -75,6 +77,7 @@ async function runBattle(opts) {
 
   const errors = [];
   let guard = 0;
+  let steps = 0;
   while (!battle.ended) {
     if (battle.turn > maxTurns || ++guard > maxTurns * 6) {
       battle.tiebreak();
@@ -90,6 +93,7 @@ async function runBattle(opts) {
       pending.push(i);
     }
     if (!pending.length) throw new Error(`battle stuck at turn ${battle.turn} (no side to move)`);
+    const accepted = [null, null];
     const choices = await Promise.all(pending.map(async i => {
       const ctx = ctxs[i];
       ctx.request = battle.sides[i].activeRequest;
@@ -103,7 +107,7 @@ async function runBattle(opts) {
       let ok = false;
       for (let attempt = 0; attempt < 4 && !battle.ended; attempt++) {
         side.clearChoice();
-        if (choice && battle.choose(side.id, choice)) { ok = true; break; }
+        if (choice && battle.choose(side.id, choice)) { ok = true; accepted[i] = choice; break; }
         const err = side.choice.error || `invalid choice "${choice}"`;
         errors.push({turn: battle.turn, side: side.id, choice, error: err});
         if (attempt === 3) break;
@@ -115,13 +119,15 @@ async function runBattle(opts) {
       if (!ok && !battle.ended) {
         side.clearChoice();
         if (!battle.choose(side.id, 'default')) throw new Error(`cannot make any choice for ${side.id}: ${side.choice.error}`);
+        accepted[i] = 'default';
       }
     }
+    if (opts.onStep) opts.onStep({battle, step: ++steps, choices: accepted});
   }
   syncLogs();
   const winnerName = battle.winner || '';
   const winner = winnerName === battle.p1.name ? 'p1' : winnerName === battle.p2.name ? 'p2' : '';
-  const result = {winner, turns: battle.turn, seed, errors, format};
+  const result = {winner, turns: battle.turn, seed: opts.prng ? battle.prngSeed : seed, errors, format};
   if (opts.keepLog !== false) {
     result.log = battle.log.slice();
     result.inputLog = battle.inputLog.slice();
