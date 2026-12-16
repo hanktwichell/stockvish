@@ -93,7 +93,22 @@ pub enum Learned {
     Net(super::mlp::Mlp),
 }
 
+/// Loads a model file (for a player that brings its own evaluation); leaked, as players live for the process.
+pub fn load_model(path: &str) -> Option<&'static Learned> {
+    let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()?;
+    let l = if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
+        Learned::Net(super::mlp::Mlp::from_json(&v)?)
+    } else {
+        let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
+        Learned::Linear(w)
+    };
+    Some(Box::leak(Box::new(l)))
+}
+
 pub fn learned() -> Option<&'static Learned> {
+    if let Some(m) = MODEL.with(|m| m.get()) {
+        return Some(m);
+    }
     static W: std::sync::OnceLock<Option<Learned>> = std::sync::OnceLock::new();
     W.get_or_init(|| {
         if std::env::var("VGC_EVAL").map_or(false, |v| v == "heuristic") {
@@ -114,6 +129,8 @@ pub fn learned() -> Option<&'static Learned> {
 }
 
 thread_local! {
+    /// A player's own model for this thread (A/B tests in one process).
+    pub static MODEL: std::cell::Cell<Option<&'static Learned>> = const { std::cell::Cell::new(None) };
     /// Set by a player that wants the hand-made evaluation in this thread (A/B tests in one process).
     pub static FORCE_HEURISTIC: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
