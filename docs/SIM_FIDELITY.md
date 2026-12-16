@@ -11,6 +11,9 @@ value f.
 | batch 2 | 1 | 182 | 165 | 161 |
 | batch 3 | 1 | 196 | 172 | 172 |
 | batch 4 | 1 | 200 | 199 | 194 |
+| batch 5 | 1 | 200 | 200 | 200 |
+| batch 5 | 2 | 197 | 197 | 199 |
+| batch 5 | 3 | 198 | 197 | 196 |
 
 ## Fixed so far
 
@@ -44,6 +47,12 @@ value f.
   a move's own onTryHit runs in spreadMoveHit after accuracy and immunity (Psychic Fangs doesn't break screens on an
   immune target); Knock Off removes the item even when the user fainted on contact; Steel Roller clears the terrain;
   Unburden ends on switching out.
+- Batch 5: Disable stops a move mid-charge; Clangorous Soul's cost (`maxhp * 33 / 100`, after the boosts); Baton
+  Pass passes boosts and the copyable volatiles; Perish Song's per-Pokémon TryHit (Good as Gold, Soundproof,
+  semi-invulnerable); Imprison stops a foe's move at BeforeMove; hits on a Substitute apply recoil and drain on the
+  sub's damage (capped at its HP) and log its end. Speed: the residual handler list and `speed_sort`'s tie buffer are
+  on the stack, `update_items` returns early for items it doesn't handle, and the `*_or_none` id lookups (a mutex
+  and a hash map per call) are plain id fields now; instruction count per turn is back to the baseline's.
 
 ## Known remaining mismatches
 

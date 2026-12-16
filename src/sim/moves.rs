@@ -111,9 +111,11 @@ impl Battle {
             self.clear_lock_on_fail(p);
             return;
         }
-        if m.vol.disable_turns > 0 && m.vol.disable_move == mid && !locked {
+        if m.vol.disable_turns > 0 && m.vol.disable_move == mid {
+            // Disable stops the move even mid-charge (MoveAborted ends the charge; a rampage lock stays)
             cx.add(|| format!("|cant|{}|Disable", self.ident(p)));
             self.mm(p).move_this_turn_failed = true;
+            self.mm(p).vol.charging = None;
             return;
         }
         if m.vol.throat_chop > 0 && mv.has(flags::SOUND) {
@@ -126,6 +128,14 @@ impl Battle {
         }
         if m.vol.taunt_turns > 0 && mv.is_status() && mid != k.m_struggle {
             cx.add(|| format!("|cant|{}|move: Taunt", self.ident(p)));
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
+        // Imprison: onFoeBeforeMove of an active foe that knows the move
+        if mid != k.m_struggle
+            && self.foes_alive(p).any(|q| self.m(q).vol.imprison && self.m(q).moves.iter().any(|&x| x == mid))
+        {
+            cx.add(|| format!("|cant|{}|move: Imprison", self.ident(p)));
             self.mm(p).move_this_turn_failed = true;
             return;
         }
@@ -532,7 +542,7 @@ impl Battle {
                     self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), Some(mid), false);
                 }
                 if !skip {
-                    if self.item(p) == k.i_powerherb_or_none() {
+                    if self.item(p) == k.i_powerherb {
                         self.consume_item(cx, p);
                     } else {
                         cx.add(|| format!("|-prepare|{}|{}", self.ident(p), dex().mv(mid).name));
@@ -688,7 +698,7 @@ impl Battle {
                 *slot = turns;
                 true
             }
-        } else if mid == k.m_safeguard_or_none() {
+        } else if mid == k.m_safeguard {
             if self.sides[side].cond.safeguard > 0 {
                 false
             } else {
@@ -736,7 +746,14 @@ impl Battle {
                 if !self.is_active_alive(q) {
                     continue;
                 }
-                if self.ability(q) == k.a_soundproof && q != p && !self.ability_ignored(q, Some(p), Some(mid)) {
+                // onHitField runs Invulnerability and TryHit for each (Soundproof, Good as Gold)
+                if self.is_semi_invulnerable(q, p) {
+                    any = true;
+                    continue;
+                }
+                let qa = self.ability(q);
+                if (qa == k.a_soundproof || qa == k.a_goodasgold) && q != p && !self.ability_ignored(q, Some(p), Some(mid)) {
+                    any = true;
                     continue;
                 }
                 if self.m(q).vol.perish == 0 {
@@ -821,7 +838,7 @@ impl Battle {
             cx.add(|| format!("|-fail|{}", self.ident(p)));
             return false;
         }
-        if mid == k.m_allyswitch_or_none() {
+        if mid == k.m_allyswitch {
             // onPrepareHit: addVolatile('allyswitch'); a restart succeeds with chance 1/counter
             let m = self.m(p);
             if m.vol.ally_switch > 0 {
@@ -897,7 +914,7 @@ impl Battle {
                 cx.add(|| format!("|-miss|{}|{}", self.ident(p), self.ident(t)));
                 targets.remove(i);
                 any_failure = true;
-                if self.item(p) == k.i_blunderpolicy_or_none() {
+                if self.item(p) == k.i_blunderpolicy {
                     self.consume_item(cx, p);
                     self.boost(cx, p, &[0, 0, 0, 0, 2, 0, 0], Some(p), None, false);
                 }
@@ -971,7 +988,7 @@ impl Battle {
                     // Champions: Piercing Drill / Unseen Fist hit through for a quarter with contact moves
                     let sa = self.ability(p);
                     let contact = am.has(flags::CONTACT) && self.item(p) != k.i_protectivepads && self.item(p) != k.i_punchingglove_contact(am);
-                    if (sa == k.a_piercingdrill || sa == k.a_unseenfist_or_none()) && am.has(flags::CONTACT) && !is_status {
+                    if (sa == k.a_piercingdrill || sa == k.a_unseenfist) && am.has(flags::CONTACT) && !is_status {
                         am.z_broken = true;
                     } else {
                         cx.add(|| format!("|-activate|{}|move: Protect", self.ident(t)));
@@ -1097,7 +1114,7 @@ impl Battle {
                     self.bounce(cx, t, p, mid);
                     return false;
                 }
-                if !foe && ta == k.a_telepathy_or_none() && am.category != Category::Status {
+                if !foe && ta == k.a_telepathy && am.category != Category::Status {
                     return false;
                 }
             }
@@ -1491,9 +1508,23 @@ impl Battle {
                             }
                         }
                         if sub_hit[j] {
+                            // substitute's onTryPrimaryHit: damage capped at the sub's HP, then recoil and drain
                             let sub = self.m(t).vol.substitute as u32;
-                            let left = sub.saturating_sub(dr.damage);
+                            let dmg = dr.damage.min(sub);
+                            let left = sub - dmg;
                             self.mm(t).vol.substitute = left as u16;
+                            if left == 0 {
+                                cx.add(|| format!("|-end|{}|Substitute", self.ident(t)));
+                            }
+                            if dmg > 0 && self.is_active_alive(p) {
+                                if mv.recoil.is_some() {
+                                    self.apply_recoil(cx, p, am, dmg);
+                                }
+                                if let Some((n, dd)) = mv.drain {
+                                    let h = (dmg * n as u32).div_ceil(dd as u32);
+                                    self.heal(cx, p, h);
+                                }
+                            }
                             res[j] = Some(0);
                             continue;
                         }
@@ -1614,6 +1645,9 @@ impl Battle {
             let parting_ok = !(mid == k.m_partingshot) || res.iter().any(|r| r.is_some());
             if parting_ok && any_ok {
                 self.mm(p).switch_flag = true;
+            }
+            if mid == k.m_batonpass {
+                self.mm(p).vol.baton_pass = true;
             }
         }
         res
@@ -1836,7 +1870,7 @@ impl Battle {
                     return false;
                 }
                 // Showdown: durationCallback random(5, 7), Grip Claw 8 (the count includes the turn it ends)
-                let turns = if self.item(p) == k.i_gripclaw_or_none() { 8 } else { 5 + cx.random(2) as u8 };
+                let turns = if self.item(p) == k.i_gripclaw { 8 } else { 5 + cx.random(2) as u8 };
                 let me = self.m(p).team_index;
                 let mm = self.mm(t);
                 mm.vol.partial_trap = turns;
@@ -2077,13 +2111,19 @@ impl Battle {
             return Some(true);
         }
         if mid == k.m_clangoroussoul {
+            // onTry: hp <= maxhp * 33 / 100 fails; onTryHit: the boosts (none possible: null);
+            // onHit: directDamage(maxhp * 33 / 100), truncated
             let m = self.m(p);
-            let cost = m.maxhp / 3;
-            if m.hp <= cost {
+            if m.hp as u32 * 100 <= m.maxhp as u32 * 33 {
                 return Some(false);
             }
-            self.mm(p).hp -= cost;
-            self.boost(cx, p, &[1, 1, 1, 1, 1, 0, 0], Some(p), Some(mid), false);
+            let cost = (m.maxhp as u32 * 33 / 100).max(1) as u16;
+            if !self.boost(cx, p, &[1, 1, 1, 1, 1, 0, 0], Some(p), Some(mid), false) {
+                return Some(false);
+            }
+            let mm = self.mm(p);
+            mm.hp = mm.hp.saturating_sub(cost);
+            cx.add(|| format!("|-damage|{}|{}", self.ident(p), self.hp_str(p)));
             return Some(true);
         }
         if mid == k.m_trick || mid == k.m_switcheroo {
@@ -2107,7 +2147,7 @@ impl Battle {
             self.mm(t).vol.choice_lock = None;
             return Some(true);
         }
-        if mid == k.m_allyswitch_or_none() {
+        if mid == k.m_allyswitch {
             // Showdown's swapPosition: the field slots and side.pokemon's first two entries swap; queued actions
             // follow their Pokémon
             let s = p.side as usize;
@@ -2310,7 +2350,7 @@ impl Battle {
                 if ta == k.a_thermalexchange && am.typ == Type::Fire {
                     self.boost(cx, t, &[1, 0, 0, 0, 0, 0, 0], Some(t), None, false);
                 }
-                if ta == k.a_steamengine_or_none() && matches!(am.typ, Type::Fire | Type::Water) {
+                if ta == k.a_steamengine && matches!(am.typ, Type::Fire | Type::Water) {
                     self.boost(cx, t, &[0, 0, 0, 0, 6, 0, 0], Some(t), None, false);
                 }
                 if ta == k.a_waterbubble && false {
@@ -2345,10 +2385,10 @@ impl Battle {
             if it == k.i_weaknesspolicy && type_mod > 0 {
                 self.consume_item(cx, t);
                 self.boost(cx, t, &[2, 0, 2, 0, 0, 0, 0], Some(t), None, false);
-            } else if it == k.i_keeberry_or_none() && am.category == Category::Physical {
+            } else if it == k.i_keeberry && am.category == Category::Physical {
                 self.consume_item(cx, t);
                 self.boost(cx, t, &[0, 1, 0, 0, 0, 0, 0], Some(t), None, false);
-            } else if it == k.i_marangaberry_or_none() && am.category == Category::Special {
+            } else if it == k.i_marangaberry && am.category == Category::Special {
                 self.consume_item(cx, t);
                 self.boost(cx, t, &[0, 0, 0, 1, 0, 0, 0], Some(t), None, false);
             }
@@ -2418,73 +2458,16 @@ impl Battle {
 }
 
 trait MaybeMoreIds {
-    fn i_powerherb_or_none(&self) -> ItemId;
-    fn i_blunderpolicy_or_none(&self) -> ItemId;
-    fn i_gripclaw_or_none(&self) -> ItemId;
-    fn i_keeberry_or_none(&self) -> ItemId;
-    fn i_marangaberry_or_none(&self) -> ItemId;
     fn i_punchingglove_contact(&self, am: &ActiveMove) -> ItemId;
-    fn a_unseenfist_or_none(&self) -> AbilityId;
-    fn a_telepathy_or_none(&self) -> AbilityId;
-    fn a_steamengine_or_none(&self) -> AbilityId;
-    fn m_safeguard_or_none(&self) -> MoveId;
-    fn m_allyswitch_or_none(&self) -> MoveId;
-}
-
-fn lookup(kind: u8, name: &'static str) -> u16 {
-    use std::collections::HashMap;
-    use std::sync::Mutex;
-    use std::sync::OnceLock;
-    static CACHE: OnceLock<Mutex<HashMap<(u8, &'static str), u16>>> = OnceLock::new();
-    let c = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    let mut g = c.lock().unwrap();
-    *g.entry((kind, name)).or_insert_with(|| {
-        let d = dex();
-        match kind {
-            0 => d.item_id(name).filter(|&x| x != 0).unwrap_or(u16::MAX),
-            1 => d.ability_id(name).filter(|&x| x != 0).unwrap_or(u16::MAX),
-            _ => d.move_id(name).unwrap_or(u16::MAX),
-        }
-    })
 }
 
 impl MaybeMoreIds for crate::ids::Ids {
-    fn i_powerherb_or_none(&self) -> ItemId {
-        lookup(0, "powerherb")
-    }
-    fn i_blunderpolicy_or_none(&self) -> ItemId {
-        lookup(0, "blunderpolicy")
-    }
-    fn i_gripclaw_or_none(&self) -> ItemId {
-        lookup(0, "gripclaw")
-    }
-    fn i_keeberry_or_none(&self) -> ItemId {
-        lookup(0, "keeberry")
-    }
-    fn i_marangaberry_or_none(&self) -> ItemId {
-        lookup(0, "marangaberry")
-    }
     fn i_punchingglove_contact(&self, am: &ActiveMove) -> ItemId {
         if am.has(flags::PUNCH) {
             self.i_punchingglove
         } else {
             u16::MAX - 1
         }
-    }
-    fn a_unseenfist_or_none(&self) -> AbilityId {
-        lookup(1, "unseenfist")
-    }
-    fn a_telepathy_or_none(&self) -> AbilityId {
-        lookup(1, "telepathy")
-    }
-    fn a_steamengine_or_none(&self) -> AbilityId {
-        lookup(1, "steamengine")
-    }
-    fn m_safeguard_or_none(&self) -> MoveId {
-        lookup(2, "safeguard")
-    }
-    fn m_allyswitch_or_none(&self) -> MoveId {
-        self.m_allyswitch
     }
 }
 

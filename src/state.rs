@@ -85,6 +85,8 @@ pub struct Volatiles {
     pub disguise_busted: bool,
     /// Ghost-type Curse: a quarter of max HP each turn.
     pub curse: bool,
+    /// Set by Baton Pass: the replacement copies boosts and volatiles (Showdown's copyvolatile).
+    pub baton_pass: bool,
     /// Showdown's `stall` volatile: counter for consecutive Protect-likes (1 = none active).
     pub stall_counter: u16,
     pub stall_active: bool,
@@ -152,6 +154,7 @@ impl Default for Volatiles {
             protect: ProtectKind::None,
             disguise_busted: false,
             curse: false,
+            baton_pass: false,
             stall_counter: 1,
             stall_active: false,
             ally_switch: 0,

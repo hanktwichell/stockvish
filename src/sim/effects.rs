@@ -401,15 +401,19 @@ impl Battle {
         if it == NO_ITEM {
             return;
         }
+        // only berries and the two herbs react here
+        let is_berry = dex().item(it).is_berry;
+        if !is_berry && it != k.i_whiteherb && it != k.i_mentalherb {
+            return;
+        }
         // Unnerve on the other side stops berries.
-        let unnerved = self.foes_alive(p).any(|q| self.ability(q) == k.a_unnerve);
+        if is_berry && self.foes_alive(p).any(|q| self.ability(q) == k.a_unnerve) {
+            return;
+        }
         let m = *self.m(p);
         let gluttony = self.ability(p) == k.a_gluttony;
         let ripen = self.ability(p) == k.a_ripen;
         let mult = if ripen { 2 } else { 1 };
-        if dex().item(it).is_berry && unnerved {
-            return;
-        }
         if it == k.i_sitrusberry && m.hp as u32 * 2 <= m.maxhp as u32 && m.vol.heal_block == 0 {
             cx.add(|| format!("|-enditem|{}|Sitrus Berry|[eat]", self.ident(p)));
             self.consume_item(cx, p);

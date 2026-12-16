@@ -632,7 +632,8 @@ impl Battle {
         }
         match w {
             Weather::Sun if am.typ == Type::Fire => dmg = apply_mod(dmg, modv(1.5)),
-            Weather::Sun if am.typ == Type::Water && am.id != k.m_hydrosteam_or_none() => dmg = apply_mod(dmg, modv(0.5)),
+            Weather::Sun if am.id == k.m_hydrosteam => dmg = apply_mod(dmg, modv(1.5)),
+            Weather::Sun if am.typ == Type::Water => dmg = apply_mod(dmg, modv(0.5)),
             Weather::Rain if am.typ == Type::Water => dmg = apply_mod(dmg, modv(1.5)),
             Weather::Rain if am.typ == Type::Fire => dmg = apply_mod(dmg, modv(0.5)),
             _ => {}
@@ -755,15 +756,6 @@ trait SteelySelf {
 impl SteelySelf for Volatiles {
     fn steelyspirit_self(&self, sa: AbilityId, am: &ActiveMove) -> bool {
         sa == ids().a_steelyspirit && am.typ == Type::Steel
-    }
-}
-
-trait MaybeIds {
-    fn m_hydrosteam_or_none(&self) -> MoveId;
-}
-impl MaybeIds for crate::ids::Ids {
-    fn m_hydrosteam_or_none(&self) -> MoveId {
-        u16::MAX
     }
 }
 

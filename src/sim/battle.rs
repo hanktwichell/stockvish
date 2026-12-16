@@ -588,8 +588,12 @@ impl Battle {
         let k = ids();
         let s = p.side as usize;
         let old = self.sides[s].active[p.slot as usize];
+        let mut passed: Option<Mon> = None;
         if old != NONE {
             let om = self.sides[s].mons[old as usize];
+            if om.alive() && om.vol.baton_pass {
+                passed = Some(om);
+            }
             if om.alive() {
                 // SwitchOut: Regenerator, Natural Cure
                 let ab = if om.vol.ability_suppressed { NO_ABILITY } else { om.ability };
@@ -631,10 +635,40 @@ impl Battle {
         if m.status == Status::Tox {
             m.status_turns = 0;
         }
+        if let Some(om) = passed {
+            Self::copy_volatiles(m, &om);
+        }
         if cx.logging() {
             let line = format!("|switch|{}|{}", self.ident(p), self.hp_str(p));
             cx.add(|| line);
         }
+    }
+
+    /// Showdown's copyVolatileFrom for Baton Pass: the boosts and every volatile without `noCopy`.
+    fn copy_volatiles(m: &mut Mon, from: &Mon) {
+        let f = &from.vol;
+        m.boosts = from.boosts;
+        let v = &mut m.vol;
+        v.substitute = f.substitute;
+        v.confusion = f.confusion;
+        v.focus_energy = f.focus_energy;
+        v.leech_seed = f.leech_seed;
+        v.curse = f.curse;
+        v.aqua_ring = f.aqua_ring;
+        v.ingrain = f.ingrain;
+        v.perish = f.perish;
+        v.heal_block = f.heal_block;
+        v.laser_focus = f.laser_focus;
+        v.dragon_cheer = f.dragon_cheer;
+        v.partial_trap = f.partial_trap;
+        v.trap_source = f.trap_source;
+        v.charge = f.charge;
+        v.throat_chop = f.throat_chop;
+        v.tar_shot = f.tar_shot;
+        v.stall_counter = f.stall_counter;
+        v.stall_active = f.stall_active;
+        // gastroacid's onCopy drops it for an ability that can't be suppressed
+        v.ability_suppressed = f.ability_suppressed && !dex().ability(m.ability).cant_suppress;
     }
 
     /// Clears what leaves with a Pokémon (Showdown's clearVolatile).
@@ -1033,7 +1067,6 @@ impl Battle {
 
     /// End-of-turn effects in Showdown's residual order.
     fn residual(&mut self, cx: &mut Ctx) {
-        let k = ids();
         // per-turn volatiles end (duration 1 effects)
         for p in Battle::all_positions() {
             if let Some(m) = self.mon_mut(p) {
@@ -1109,25 +1142,30 @@ impl Battle {
             return;
         }
         // per-Pokémon effects, by order then speed then sub-order
-        let mut entries: Vec<(u8, i32, u8, u32, Pos)> = vec![];
+        const HANDLERS: [(u8, u8); 22] = [
+            (5, 2), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
+            (24, 0), (28, 2), (28, 3), (29, 0),
+        ];
+        // only handlers that apply take part in Showdown's sort (and its tie shuffles)
+        let mut entries = [(0u8, 0i32, 0u8, Pos::new(0, 0)); 4 * HANDLERS.len()];
+        let mut ne = 0;
         for p in Battle::all_positions() {
             if !self.is_active_alive(p) {
                 continue;
             }
             let sp = self.action_speed(p);
-            for &(order, sub) in &[
-                (5u8, 2u8), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
-                (24, 0), (28, 2), (28, 3), (29, 0),
-            ] {
-                entries.push((order, sp, sub, 0, p));
+            for &(order, sub) in &HANDLERS {
+                if self.residual_applies(p, order, sub) {
+                    entries[ne] = (order, sp, sub, p);
+                    ne += 1;
+                }
             }
         }
-        // only handlers that apply take part in Showdown's sort (and its tie shuffles)
-        entries.retain(|&(order, _, sub, _, p)| self.residual_applies(p, order, sub));
-        super::speed_sort(cx, &mut entries, |a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
+        let entries = &mut entries[..ne];
+        super::speed_sort(cx, entries, |a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
         // side conditions (26) and field conditions (27) go between orders 25 and 28
         let mut did_side_field = false;
-        for (order, _, sub, _, p) in entries {
+        for &mut (order, _, sub, p) in entries {
             if order >= 28 && !did_side_field {
                 self.end_roost();
                 self.residual_side_field(cx);
@@ -1163,12 +1201,6 @@ impl Battle {
                 m.vol.roost = false;
             }
         }
-    }
-
-    fn by_speed(&self) -> Vec<Pos> {
-        let mut v: Vec<(u32, Pos)> = self.active_alive().map(|p| (self.speed(p), p)).collect();
-        v.sort_by(|a, b| b.0.cmp(&a.0));
-        v.into_iter().map(|x| x.1).collect()
     }
 
     /// The Weather event at the end of the turn: sandstorm damage, Solar Power, Dry Skin, Rain Dish, Ice Body.
@@ -1313,7 +1345,7 @@ impl Battle {
             }
             (9, _) => {
                 if matches!(m.status, Status::Psn | Status::Tox) && self.ability(p) != k.a_magicguard {
-                    if self.ability(p) == k.a_poisonheal_or_none() {
+                    if self.ability(p) == k.a_poisonheal {
                         self.heal(cx, p, maxhp / 8);
                     } else if m.status == Status::Psn {
                         self.damage(cx, p, (maxhp / 8).max(1), Cause::Status);
@@ -1529,19 +1561,9 @@ impl Battle {
 }
 
 trait MaybeAbility {
-    fn a_guarddog_or_none(&self) -> AbilityId;
-    fn a_poisonheal_or_none(&self) -> AbilityId;
     fn a_mycelium_or_myceliummight(&self) -> AbilityId;
 }
 impl MaybeAbility for crate::ids::Ids {
-    fn a_guarddog_or_none(&self) -> AbilityId {
-        static X: std::sync::OnceLock<AbilityId> = std::sync::OnceLock::new();
-        *X.get_or_init(|| dex().ability_id("guarddog").filter(|&x| x != 0).unwrap_or(u16::MAX))
-    }
-    fn a_poisonheal_or_none(&self) -> AbilityId {
-        static X: std::sync::OnceLock<AbilityId> = std::sync::OnceLock::new();
-        *X.get_or_init(|| dex().ability_id("poisonheal").filter(|&x| x != 0).unwrap_or(u16::MAX))
-    }
     fn a_mycelium_or_myceliummight(&self) -> AbilityId {
         self.a_myceliummight
     }
