@@ -23,5 +23,22 @@ for (const e of buildPool(top)) {
     out.push(`=== [${FORMAT}] ${e.name}#${k} ${e.u.usage.toFixed(4)} ===\n\n${exportTeam([set])}`);
   }
 }
+// Pokémon with no usage data yet (new in the regulation): a heuristic set each, if strong enough
+const {synthSet} = require('./synth_sets');
+const {dex} = require('../harness/lib/sd');
+const usage = require('../data/usage.json').species;
+const have = new Set(Object.keys(usage).map(toID));
+const minBst = +(process.env.SYNTH_MIN_BST || 480);
+for (const s of require('../data/dex.json').species) {
+  if (s.isMega || s.battleOnly || have.has(s.id)) continue;
+  const sp = dex.species.get(s.name);
+  if (sp.cosmeticFormes === undefined && sp.forme && /Vivillon|Alcremie|Squawkabilly|Castform/.test(sp.name)) continue;
+  const mega = (sp.otherFormes || []).map(f => dex.species.get(f)).find(f => f.isMega);
+  if ((mega || sp).bst < minBst) continue;
+  const set = synthSet(s.name);
+  const problems = v.validateSet(JSON.parse(JSON.stringify(set)), {});
+  if (problems && problems.length) { bad++; console.error('synth', s.name, problems.join('; ')); continue; }
+  out.push(`=== [${FORMAT}] ${s.name}#s 0.0000 ===\n\n${exportTeam([set])}`);
+}
 process.stdout.write(out.join('\n'));
 console.error(`${out.length} sets, ${bad} rejected`);
