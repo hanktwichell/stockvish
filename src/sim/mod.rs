@@ -74,26 +74,37 @@ pub fn speed_sort<T>(cx: &mut Ctx, list: &mut [T], cmp: impl Fn(&T, &T) -> std::
         return;
     }
     let mut sorted = 0;
-    let mut next: Vec<usize> = Vec::with_capacity(n);
+    // the indices tied for the next place (on the stack for the usual small lists)
+    let mut stack = [0usize; 128];
+    let mut heap: Vec<usize> = Vec::new();
+    let next: &mut [usize] = if n <= stack.len() {
+        &mut stack[..n]
+    } else {
+        heap.resize(n, 0);
+        &mut heap[..]
+    };
     while sorted + 1 < n {
-        next.clear();
-        next.push(sorted);
+        let mut len = 1;
+        next[0] = sorted;
         for i in sorted + 1..n {
             match cmp(&list[next[0]], &list[i]) {
                 Less => {}
                 Greater => {
-                    next.clear();
-                    next.push(i);
+                    next[0] = i;
+                    len = 1;
                 }
-                Equal => next.push(i),
+                Equal => {
+                    next[len] = i;
+                    len += 1;
+                }
             }
         }
-        for (i, &index) in next.iter().enumerate() {
+        for (i, &index) in next[..len].iter().enumerate() {
             if index != sorted + i {
                 list.swap(sorted + i, index);
             }
         }
-        let k = next.len();
+        let k = len;
         if k > 1 {
             // prng.shuffle(list, sorted, sorted + k)
             let (mut start, end) = (sorted, sorted + k);

@@ -25,7 +25,7 @@ fn main() {
         let mut battle = Battle::new([&teams[a].1, &teams[b].1]);
         let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut cx = if log { Ctx::with_log(&mut b_rng, &mut lines) } else { Ctx::new(&mut b_rng) };
-            let mut pick = |n: usize, r: &mut Xoshiro| {
+            let pick = |n: usize, r: &mut Xoshiro| {
                 let mut idx: Vec<u8> = (0..n as u8).collect();
                 for i in (1..idx.len()).rev() {
                     let j = r.random(i as u32 + 1) as usize;

@@ -176,7 +176,7 @@ pub fn parse_team_file(text: &str) -> Result<Vec<(String, Vec<PokemonSet>)>, Str
     let mut out = vec![];
     let mut name = String::from("team");
     let mut cur = String::new();
-    let mut flush = |name: &str, cur: &mut String, out: &mut Vec<(String, Vec<PokemonSet>)>| -> Result<(), String> {
+    let flush = |name: &str, cur: &mut String, out: &mut Vec<(String, Vec<PokemonSet>)>| -> Result<(), String> {
         if cur.trim().is_empty() {
             return Ok(());
         }

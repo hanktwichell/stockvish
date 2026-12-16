@@ -57,7 +57,7 @@ const MOVE_FIELDS = ['num', 'name', 'type', 'category', 'basePower', 'accuracy',
   'overrideOffensivePokemon', 'overrideDefensiveStat', 'ignoreDefensive', 'ignoreEvasion', 'ignoreAbility',
   'hasCrashDamage', 'mindBlownRecoil', 'stealsBoosts', 'struggleRecoil', 'thawsTarget', 'tracksTarget', 'smartTarget',
   'damage', 'ohko', 'noPPBoosts', 'isZ', 'isMax', 'nonGhostTarget', 'pressureTarget', 'sleepUsable', 'stallingMove',
-  'hasSheerForce', 'basePowerCallback'];
+  'hasSheerForce', 'basePowerCallback', 'selfBoost'];
 const clean = v => JSON.parse(JSON.stringify(v, (k, x) => typeof x === 'function' ? undefined : x));
 const outMoves = [...moveIds].sort().map(id => {
   const m = dex.moves.get(id);

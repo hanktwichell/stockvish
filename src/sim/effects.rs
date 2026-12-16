@@ -5,6 +5,16 @@ use crate::dex::*;
 use crate::ids::ids;
 use crate::state::*;
 
+/// What caused a boost (Showdown's `effect` argument), for the handlers that care.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum BoostEffect {
+    Move(MoveId),
+    Intimidate,
+    MirrorArmor,
+    Item,
+    Other,
+}
+
 /// Who caused an HP change or boost, for the handlers that care.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum Cause {
@@ -265,6 +275,9 @@ impl Battle {
         }
         if is_move {
             m.last_damage_taken = lost as u16;
+        } else {
+            // Berserk's onDamage: damage from anything but a move clears the hold
+            m.vol.berserk_hold = false;
         }
         if cx.logging() {
             let hp = self.hp_str(p);
@@ -304,6 +317,30 @@ impl Battle {
     }
 
     /// Showdown's pokemon.faint: HP to 0 and a place in the faint queue (resolved after the action).
+    /// Showdown's EmergencyExit event (Champions' Emergency Exit / Wimp Out): HP fell to half or less from above.
+    pub fn emergency_exit(&mut self, cx: &mut Ctx, p: Pos, original_hp: u32) {
+        let k = ids();
+        if !self.is_active_alive(p) {
+            return;
+        }
+        let ab = self.ability(p);
+        if ab != k.a_emergencyexit && ab != k.a_wimpout {
+            return;
+        }
+        let m = self.m(p);
+        let (hp, maxhp) = (m.hp as u32, m.maxhp as u32);
+        if 2 * hp > maxhp || 2 * original_hp <= maxhp {
+            return;
+        }
+        if !self.can_switch(p.side as usize) || m.force_switch || m.switch_flag {
+            return;
+        }
+        let m = self.mm(p);
+        m.switch_flag = true;
+        m.switch_by_move = false;
+        cx.add(|| format!("|-activate|{}|ability: {}", self.ident(p), if ab == k.a_wimpout { "Wimp Out" } else { "Emergency Exit" }));
+    }
+
     pub fn faint_queue_push(&mut self, p: Pos) {
         self.faint_counter += 1;
         let c = self.faint_counter;
@@ -369,16 +406,24 @@ impl Battle {
         if it == NO_ITEM {
             return;
         }
+        // only berries and Mental Herb react here (White Herb has no onUpdate: see `white_herb`)
+        let is_berry = dex().item(it).is_berry;
+        if !is_berry && it != k.i_mentalherb {
+            return;
+        }
         // Unnerve on the other side stops berries.
-        let unnerved = self.foes_alive(p).any(|q| self.ability(q) == k.a_unnerve);
+        if is_berry && self.foes_alive(p).any(|q| self.ability(q) == k.a_unnerve) {
+            return;
+        }
         let m = *self.m(p);
         let gluttony = self.ability(p) == k.a_gluttony;
         let ripen = self.ability(p) == k.a_ripen;
         let mult = if ripen { 2 } else { 1 };
-        if dex().item(it).is_berry && unnerved {
-            return;
-        }
-        if it == k.i_sitrusberry && m.hp as u32 * 2 <= m.maxhp as u32 && m.vol.heal_block == 0 {
+        if m.vol.berserk_hold && (it == k.i_sitrusberry || it == k.i_oranberry || it == k.i_figyberry || it == k.i_aguavberry
+            || it == k.i_iapapaberry || it == k.i_magoberry || it == k.i_wikiberry)
+        {
+            // Berserk's onTryEatItem
+        } else if it == k.i_sitrusberry && m.hp as u32 * 2 <= m.maxhp as u32 && m.vol.heal_block == 0 {
             cx.add(|| format!("|-enditem|{}|Sitrus Berry|[eat]", self.ident(p)));
             self.consume_item(cx, p);
             self.heal(cx, p, (m.maxhp as u32 / 4) * mult);
@@ -411,15 +456,6 @@ impl Battle {
         } else if it == k.i_persimberry && m.vol.confusion > 0 {
             self.consume_item(cx, p);
             self.mm(p).vol.confusion = 0;
-        } else if it == k.i_whiteherb && m.boosts.iter().any(|&b| b < 0) {
-            self.consume_item(cx, p);
-            let mm = self.mm(p);
-            for b in mm.boosts.iter_mut() {
-                if *b < 0 {
-                    *b = 0;
-                }
-            }
-            cx.add(|| format!("|-enditem|{}|White Herb", self.ident(p)));
         } else if it == k.i_mentalherb && (m.vol.taunt_turns > 0 || m.vol.encore_turns > 0 || m.vol.disable_turns > 0 || m.vol.torment || m.vol.heal_block > 0) {
             self.consume_item(cx, p);
             let mm = self.mm(p);
@@ -431,10 +467,63 @@ impl Battle {
         }
     }
 
+    /// White Herb's check (its onStart, also run on any switch-in, Mega Evolution, move and at residual order 29).
+    pub fn white_herb(&mut self, cx: &mut Ctx, p: Pos) {
+        if !self.is_active_alive(p) || self.item(p) != ids().i_whiteherb || !self.m(p).boosts.iter().any(|&b| b < 0) {
+            return;
+        }
+        self.consume_item(cx, p);
+        let mm = self.mm(p);
+        for b in mm.boosts.iter_mut() {
+            if *b < 0 {
+                *b = 0;
+            }
+        }
+        cx.add(|| format!("|-enditem|{}|White Herb", self.ident(p)));
+    }
+
+    /// White Herb's onAny* handlers: every holder on the field, fastest first.
+    pub fn white_herb_all(&mut self, cx: &mut Ctx) {
+        let k = ids();
+        let mut hs = [(0i32, Pos::new(0, 0)); 4];
+        let mut n = 0;
+        for p in Battle::all_positions() {
+            if self.is_active_alive(p) && self.item(p) == k.i_whiteherb {
+                hs[n] = (self.action_speed(p), p);
+                n += 1;
+            }
+        }
+        if n == 0 {
+            return;
+        }
+        let hs = &mut hs[..n];
+        super::speed_sort(cx, hs, |a, b| b.0.cmp(&a.0));
+        for &mut (_, p) in hs {
+            self.white_herb(cx, p);
+        }
+    }
+
     pub fn update_all(&mut self, cx: &mut Ctx) {
         for p in Battle::all_positions() {
+            if self.mon(p).map_or(false, |m| m.vol.disguise_busted) {
+                self.disguise_bust(cx, p);
+            }
             self.update_items(cx, p);
         }
+    }
+
+    /// Disguise's Update: Mimikyu-Busted (permanent) and an eighth of its HP.
+    fn disguise_bust(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        self.mm(p).vol.disguise_busted = false;
+        if !self.is_active_alive(p) || self.m(p).species != k.s_mimikyu {
+            return;
+        }
+        let i = self.sides[p.side as usize].active[p.slot as usize] as usize;
+        self.set_species(p.side as usize, i, k.s_mimikyubusted);
+        cx.add(|| format!("|detailschange|{}|Mimikyu-Busted", self.ident(p)));
+        let d = (self.m(p).maxhp as u32 / 8).max(1);
+        self.damage(cx, p, d, Cause::Other);
     }
 
     // ------------------------------------------------------------------ boosts
@@ -442,14 +531,31 @@ impl Battle {
     /// Applies stat changes to `p`. `src` = who caused it (for Mirror Armor, Defiant, Competitive, Clear Body).
     /// Returns whether any stat changed.
     pub fn boost(&mut self, cx: &mut Ctx, p: Pos, boosts: &Boosts, src: Option<Pos>, from_move: Option<MoveId>, secondary: bool) -> bool {
+        let eff = match from_move {
+            Some(m) => BoostEffect::Move(m),
+            None => BoostEffect::Other,
+        };
+        self.boost_ex(cx, p, boosts, src, eff, secondary)
+    }
+
+    /// Showdown's battle.boost: ChangeBoost (Contrary, Simple), capping, TryBoost (Clear Body and friends, Mirror
+    /// Armor, Mist), then each stat with its AfterEachBoost (Defiant, Competitive), then AfterBoost (Rattled,
+    /// Adrenaline Orb).
+    pub fn boost_ex(&mut self, cx: &mut Ctx, p: Pos, boosts: &Boosts, src: Option<Pos>, eff: BoostEffect, secondary: bool) -> bool {
         let k = ids();
         if !self.is_active_alive(p) {
             return false;
         }
+        // gen 6+: no boosts once the foe side has nothing left (pokemonLeft drops as a faint is resolved)
+        let fs = &self.sides[p.foe_side()];
+        if !fs.mons[..fs.n as usize].iter().any(|m| !m.fainted) {
+            return false;
+        }
         let mut b = *boosts;
-        let own = src.map_or(true, |s| s == p);
+        let own = src.map_or(false, |s| s == p);
+        let from_move = if let BoostEffect::Move(m) = eff { Some(m) } else { None };
         let ab = if let (Some(s), Some(mv)) = (src, from_move) { self.target_ability(p, s, mv) } else { self.ability(p) };
-        // Contrary / Simple
+        // ChangeBoost: Contrary / Simple
         if ab == k.a_contrary {
             for x in b.iter_mut() {
                 *x = -*x;
@@ -459,103 +565,165 @@ impl Battle {
                 *x *= 2;
             }
         }
-        // drops from others: Clear Body and friends, Mist, Mirror Armor, Clear Amulet
-        if !own && b.iter().any(|&x| x < 0) {
-            let blocked_all = ab == k.a_clearbody || ab == k.a_whitesmoke || ab == k.a_fullmetalbody
-                || self.item(p) == k.i_clearamulet
-                || (self.sides[p.side as usize].cond.mist > 0 && !src.map_or(false, |s| self.ability(s) == k.a_infiltrator));
-            if ab == k.a_mirrorarmor {
-                // bounce the drops back
-                let mut back = [0i8; 7];
-                for i in 0..7 {
-                    if b[i] < 0 {
-                        back[i] = b[i];
-                        b[i] = 0;
-                    }
-                }
-                if let Some(s) = src {
-                    if s.side != p.side && self.is_active_alive(s) {
-                        cx.add(|| format!("|-ability|{}|Mirror Armor", self.ident(p)));
-                        self.boost(cx, s, &back, Some(p), None, secondary);
-                    }
-                }
-            } else if blocked_all {
-                for x in b.iter_mut() {
-                    if *x < 0 {
-                        *x = 0;
-                    }
-                }
-                if !secondary {
-                    cx.add(|| format!("|-fail|{}|unboost", self.ident(p)));
-                }
-            } else {
-                if (ab == k.a_hypercutter && b[B_ATK] < 0) || (ab == k.a_keeneye && b[B_ACC] < 0) || (ab == k.a_bigpecks && b[B_DEF] < 0) {
-                    // single-stat guards
-                    if ab == k.a_keeneye {
-                        b[B_ACC] = 0;
-                    } else if ab == k.a_hypercutter {
-                        b[B_ATK] = 0;
-                    } else {
-                        b[B_DEF] = 0;
-                    }
-                }
-                if ab == k.a_mindseye && b[B_ACC] < 0 {
-                    b[B_ACC] = 0;
+        // getCappedBoost: entries stay (possibly at 0) so handlers can see them
+        let mut present = [false; 7];
+        {
+            let m = self.m(p);
+            for i in 0..7 {
+                if b[i] != 0 {
+                    present[i] = true;
+                    b[i] = ((m.boosts[i] as i32 + b[i] as i32).clamp(-6, 6) - m.boosts[i] as i32) as i8;
                 }
             }
         }
-        let mut changed = false;
-        let mut lowered_by_foe = false;
-        let mut raised = false;
-        let mut lowered = false;
-        {
-            let m = self.mm(p);
-            for i in 0..7 {
-                if b[i] == 0 {
-                    continue;
+        // TryBoost
+        if !own {
+            let item_blocks = self.item(p) == k.i_clearamulet;
+            let blocks_all = ab == k.a_clearbody || ab == k.a_whitesmoke || ab == k.a_fullmetalbody || item_blocks;
+            let mist = self.sides[p.side as usize].cond.mist > 0
+                && src.map_or(true, |s| s.side == p.side || self.ability(s) != k.a_infiltrator)
+                && src.is_some();
+            if blocks_all || mist {
+                let mut any = false;
+                for i in 0..7 {
+                    if present[i] && b[i] < 0 {
+                        present[i] = false;
+                        b[i] = 0;
+                        any = true;
+                    }
                 }
-                let old = m.boosts[i];
-                let new = (old as i32 + b[i] as i32).clamp(-6, 6) as i8;
-                let delta = new - old;
-                m.boosts[i] = new;
-                if delta != 0 {
-                    changed = true;
-                    if delta > 0 {
-                        raised = true;
-                    } else {
-                        lowered = true;
-                        if !own {
-                            lowered_by_foe = true;
+                if any && !secondary {
+                    cx.add(|| format!("|-fail|{}|unboost", self.ident(p)));
+                }
+            }
+            // Flower Veil (the holder's or its ally's): Grass types' drops
+            if self.m(p).has_type(Type::Grass) {
+                let fv_at = |b: &Battle, q: Pos| {
+                    b.is_active_alive(q)
+                        && (if q == p { ab } else { b.ability(q) }) == k.a_flowerveil
+                        && !(q != p && from_move.is_some() && b.ability_ignored(q, src, from_move))
+                };
+                let holder = if fv_at(self, p) {
+                    Some(p)
+                } else {
+                    self.ally_alive(p).filter(|&q| fv_at(self, q))
+                };
+                if let Some(h) = holder {
+                    let mut any = false;
+                    for i in 0..7 {
+                        if present[i] && b[i] < 0 {
+                            present[i] = false;
+                            b[i] = 0;
+                            any = true;
+                        }
+                    }
+                    if any && !secondary {
+                        cx.add(|| format!("|-block|{}|ability: Flower Veil|[of] {}", self.ident(p), self.ident(h)));
+                    }
+                }
+            }
+            let single = if ab == k.a_hypercutter {
+                Some(B_ATK)
+            } else if ab == k.a_keeneye || ab == k.a_mindseye || ab == k.a_illuminate {
+                Some(B_ACC)
+            } else if ab == k.a_bigpecks {
+                Some(B_DEF)
+            } else {
+                None
+            };
+            if let Some(i) = single {
+                if present[i] && b[i] < 0 {
+                    present[i] = false;
+                    b[i] = 0;
+                }
+            }
+            if ab == k.a_mirrorarmor && src.is_some() && eff != BoostEffect::MirrorArmor {
+                let s = src.unwrap();
+                for i in 0..7 {
+                    if present[i] && b[i] < 0 {
+                        if self.m(p).boosts[i] == -6 {
+                            continue;
+                        }
+                        let mut neg = [0i8; 7];
+                        neg[i] = b[i];
+                        present[i] = false;
+                        b[i] = 0;
+                        if self.mon(s).map_or(false, |m| m.hp > 0) {
+                            cx.add(|| format!("|-ability|{}|Mirror Armor", self.ident(p)));
+                            self.boost_ex(cx, s, &neg, Some(p), BoostEffect::MirrorArmor, true);
                         }
                     }
                 }
-                if cx.logging() {
-                    let name = BOOST_NAMES[i];
-                    let line = if b[i] > 0 { format!("|-boost|{}|{}|{}", "?", name, delta) } else { format!("|-unboost|{}|{}|{}", "?", name, -delta) };
-                    let id = format!("p{}{}", p.side + 1, if p.slot == 0 { 'a' } else { 'b' });
-                    cx.add(|| line.replacen('?', &id, 1));
+            }
+        }
+        if eff == BoostEffect::Intimidate && present[B_ATK] {
+            if ab == k.a_innerfocus || ab == k.a_oblivious || ab == k.a_owntempo || ab == k.a_scrappy {
+                present[B_ATK] = false;
+                b[B_ATK] = 0;
+                cx.add(|| format!("|-fail|{}|unboost|[from] ability", self.ident(p)));
+            } else if ab == k.a_guarddog {
+                present[B_ATK] = false;
+                b[B_ATK] = 0;
+                self.boost_ex(cx, p, &[1, 0, 0, 0, 0, 0, 0], Some(p), BoostEffect::Other, false);
+            }
+        }
+        if !self.is_active_alive(p) {
+            return false;
+        }
+        let mut success = false;
+        for i in 0..7 {
+            if !present[i] {
+                continue;
+            }
+            let delta = {
+                let m = self.mm(p);
+                let old = m.boosts[i];
+                let new = (old as i32 + b[i] as i32).clamp(-6, 6) as i8;
+                m.boosts[i] = new;
+                new - old
+            };
+            if cx.logging() {
+                let name = BOOST_NAMES[i];
+                let id = format!("p{}{}", p.side + 1, if p.slot == 0 { 'a' } else { 'b' });
+                let line = if b[i] > 0 { format!("|-boost|{}|{}|{}", id, name, delta) } else { format!("|-unboost|{}|{}|{}", id, name, -delta) };
+                cx.add(|| line);
+            }
+            if delta != 0 {
+                success = true;
+                // AfterEachBoost: Defiant / Competitive, for a drop caused by a foe
+                if b[i] < 0 && src.map_or(false, |s| s.side != p.side) && self.is_active_alive(p) {
+                    let a = self.ability(p);
+                    if a == k.a_defiant {
+                        self.boost_ex(cx, p, &[2, 0, 0, 0, 0, 0, 0], Some(p), BoostEffect::Other, false);
+                    } else if a == k.a_competitive {
+                        self.boost_ex(cx, p, &[0, 0, 2, 0, 0, 0, 0], Some(p), BoostEffect::Other, false);
+                    }
                 }
             }
-            if raised {
+        }
+        // AfterBoost
+        if eff == BoostEffect::Intimidate && self.is_active_alive(p) {
+            if present[B_ATK] && b[B_ATK] != 0 && self.ability(p) == k.a_rattled {
+                self.boost_ex(cx, p, &[0, 0, 0, 0, 1, 0, 0], Some(p), BoostEffect::Other, false);
+            }
+            if self.item(p) == k.i_adrenalineorb && self.m(p).boosts[B_SPE] < 6 && !(present[B_ATK] && b[B_ATK] == 0) {
+                self.consume_item(cx, p);
+                self.boost_ex(cx, p, &[0, 0, 0, 0, 1, 0, 0], Some(p), BoostEffect::Item, false);
+            }
+        }
+        if success {
+            let m = self.mm(p);
+            if (0..7).any(|i| present[i] && b[i] > 0) {
                 m.stats_raised_this_turn = true;
             }
-            if lowered {
+            if (0..7).any(|i| present[i] && b[i] < 0) {
                 m.stats_lowered_this_turn = true;
             }
-        }
-        // Defiant / Competitive: a drop from a foe (not an ally, not self)
-        if lowered_by_foe && src.map_or(false, |s| s.side != p.side) {
-            let ab_now = self.ability(p);
-            if ab_now == k.a_defiant {
-                self.boost(cx, p, &[2, 0, 0, 0, 0, 0, 0], Some(p), None, false);
-            } else if ab_now == k.a_competitive {
-                self.boost(cx, p, &[0, 0, 2, 0, 0, 0, 0], Some(p), None, false);
+            if (0..7).any(|i| present[i] && b[i] < 0) {
+                self.update_items(cx, p);
             }
         }
-        if lowered {
-            self.update_items(cx, p);
-        }
-        changed
+        success
     }
 
     // ------------------------------------------------------------------ status

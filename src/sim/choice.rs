@@ -227,7 +227,8 @@ impl Battle {
             let targets = if forced { vec![0] } else { self.move_targets(p, mid, allow_ally) };
             for t in targets {
                 v.push(SlotChoice::Move { slot: ms, target: t, mega: false });
-                if can_mega && !forced {
+                // Showdown's Struggle action carries no Mega Evolution
+                if can_mega && !forced && ms != 4 {
                     v.push(SlotChoice::Move { slot: ms, target: t, mega: true });
                 }
             }

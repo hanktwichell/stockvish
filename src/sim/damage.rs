@@ -26,6 +26,12 @@ pub struct ActiveMove {
     pub infiltrates: bool,
     pub z_broken: bool,
     pub stellar: bool,
+    /// Showdown's move.totalDamage: damage dealt by the hit loop.
+    pub total_damage: u32,
+    /// Bounced by Magic Bounce / Magic Coat (can't be bounced again).
+    pub bounced: bool,
+    /// `move.accuracy = true` set mid-move (Flash Fire's TryHit): the other targets can't be missed.
+    pub always_hit: bool,
 }
 
 impl ActiveMove {
@@ -49,6 +55,9 @@ impl ActiveMove {
             infiltrates: false,
             z_broken: false,
             stellar: false,
+            total_damage: 0,
+            bounced: false,
+            always_hit: false,
         }
     }
     pub fn data(&self) -> &'static MoveData {
@@ -92,6 +101,17 @@ impl Battle {
             }
         }
         false
+    }
+
+    /// Mimikyu's Disguise still up against this move (not behind a substitute; Mold Breaker ignores it).
+    pub fn disguise_intact(&self, target: Pos, src: Pos, am: &ActiveMove) -> bool {
+        let k = ids();
+        let m = self.m(target);
+        if m.species != k.s_mimikyu || m.vol.disguise_busted || self.target_ability(target, src, am.id) != k.a_disguise {
+            return false;
+        }
+        let behind_sub = m.vol.substitute > 0 && !am.has(flags::BYPASSSUB) && !am.infiltrates && target != src;
+        !behind_sub
     }
 
     /// Effectiveness (Showdown's typeMod, clamped -6..6), with Freeze-Dry and Tar Shot.
@@ -246,6 +266,9 @@ impl Battle {
         // Champions Toxic Boost: physical x2 while poisoned.
         if sa == k.a_technician && bp <= 60 {
             m = chain(m, modv(1.5));
+        }
+        if sa == k.a_rivalry && matches!(s.gender, 'M' | 'F') && matches!(t.gender, 'M' | 'F') {
+            m = chain(m, if s.gender == t.gender { modv(1.25) } else { modv(0.75) });
         }
         if sa == k.a_toughclaws && am.has(flags::CONTACT) && self.item(src) != k.i_protectivepads {
             m = chain(m, 5325);
@@ -480,6 +503,9 @@ impl Battle {
             if ta == k.a_battlearmor || ta == k.a_shellarmor || self.sides[target.side as usize].cond.lucky_chant > 0 {
                 crit = false;
             }
+            if self.disguise_intact(target, src, am) {
+                crit = false;
+            }
         }
         bp = self.base_power_mod(src, target, am, bp).max(1);
 
@@ -528,6 +554,15 @@ impl Battle {
                 am_ = chain(am_, modv(1.5));
             }
             if sa == k.a_solarpower && self.weather_for(src) == Weather::Sun {
+                am_ = chain(am_, modv(1.5));
+            }
+        }
+        if (sa == k.a_blaze && am.typ == Type::Fire)
+            || (sa == k.a_torrent && am.typ == Type::Water)
+            || (sa == k.a_overgrow && am.typ == Type::Grass)
+            || (sa == k.a_swarm && am.typ == Type::Bug)
+        {
+            if s.hp as u32 * 3 <= s.maxhp as u32 {
                 am_ = chain(am_, modv(1.5));
             }
         }
@@ -600,7 +635,8 @@ impl Battle {
         }
         match w {
             Weather::Sun if am.typ == Type::Fire => dmg = apply_mod(dmg, modv(1.5)),
-            Weather::Sun if am.typ == Type::Water && am.id != k.m_hydrosteam_or_none() => dmg = apply_mod(dmg, modv(0.5)),
+            Weather::Sun if am.id == k.m_hydrosteam => dmg = apply_mod(dmg, modv(1.5)),
+            Weather::Sun if am.typ == Type::Water => dmg = apply_mod(dmg, modv(0.5)),
             Weather::Rain if am.typ == Type::Water => dmg = apply_mod(dmg, modv(1.5)),
             Weather::Rain if am.typ == Type::Fire => dmg = apply_mod(dmg, modv(0.5)),
             _ => {}
@@ -616,8 +652,8 @@ impl Battle {
             let stab = if sa == k.a_adaptability { 2 * M1 } else { modv(1.5) };
             dmg = apply_mod(dmg, stab);
         }
-        // effectiveness
-        let tm = self.effectiveness(target, am);
+        // effectiveness (an intact Disguise takes the hit as neutral)
+        let tm = if self.disguise_intact(target, src, am) { 0 } else { self.effectiveness(target, am) };
         if tm > 0 {
             for _ in 0..tm {
                 dmg *= 2;
@@ -640,9 +676,16 @@ impl Battle {
         if !crit && !infiltrator {
             let screen = if am.category == Category::Physical { tside.cond.reflect > 0 } else { tside.cond.light_screen > 0 };
             if screen || tside.cond.aurora_veil > 0 {
-                if am.category != Category::Status && src.side != target.side {
+                // screens cut an ally's hits too (Showdown: target !== source)
+                if am.category != Category::Status && src != target {
                     m = chain(m, 2732);
                 }
+            }
+        }
+        // the semi-invulnerable states' onSourceModifyDamage: Earthquake into Dig, Surf / Whirlpool into Dive
+        if let Some((cm, _)) = t.vol.charging {
+            if (cm == k.m_dig && am.id == k.m_earthquake) || (cm == k.m_dive && (am.id == k.m_surf || am.id == k.m_whirlpool)) {
+                m = chain(m, 2 * M1);
             }
         }
         if (ta == k.a_multiscale || ta == k.a_shadowshield) && t.hp == t.maxhp {
@@ -722,15 +765,6 @@ trait SteelySelf {
 impl SteelySelf for Volatiles {
     fn steelyspirit_self(&self, sa: AbilityId, am: &ActiveMove) -> bool {
         sa == ids().a_steelyspirit && am.typ == Type::Steel
-    }
-}
-
-trait MaybeIds {
-    fn m_hydrosteam_or_none(&self) -> MoveId;
-}
-impl MaybeIds for crate::ids::Ids {
-    fn m_hydrosteam_or_none(&self) -> MoveId {
-        u16::MAX
     }
 }
 
