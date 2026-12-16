@@ -215,6 +215,8 @@ pub struct SearchPlayer {
     pub last: Option<SearchResult>,
     /// Play the most likely choice instead of sampling the mixed strategy.
     pub greedy_pick: bool,
+    /// Team preview by the playout matrix game for this many ms (spec `p=MS`); 0: the matchup heuristic.
+    pub preview_ms: u64,
 }
 
 impl Player for SearchPlayer {
@@ -222,6 +224,10 @@ impl Player for SearchPlayer {
         format!("search{}ms/d{}", self.params.time_ms, self.params.deep)
     }
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        if self.preview_ms > 0 {
+            let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64());
+            return r.pick(&mut self.rng);
+        }
         super::preview::heuristic_preview(b, side, &mut self.rng)
     }
     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
@@ -270,6 +276,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 rng,
                 last: None,
                 greedy_pick: parts.contains(&"max"),
+                preview_ms: parts.iter().find_map(|p| p.strip_prefix("p=").and_then(|x| x.parse().ok())).unwrap_or(0),
             })
         }
         _ => panic!("unknown player {spec}"),

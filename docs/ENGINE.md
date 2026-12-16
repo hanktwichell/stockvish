@@ -97,3 +97,11 @@ See the log at the end of this file.
   217-83 (72%); the best gauntlet team by our own ranking, gen-004, 170-130 (57%).
 - Note for agent 2: `harness/battle.js` decides the winner by player name, so two players with the same name (e.g.
   heuristic vs heuristic) always credit p1. `tools/sd_arena.js` names its players "A ..." and "B ...".
+- Evaluation with 28 features (speed control, Focus Sash, redirection, Intimidate in the back, Protect ready, lost
+  items, priority...). Older 20-feature weights are padded with zeros. gen012 linear weights (15,000 games) made the
+  default: 214-186 over gen01 at 100 ms (+24 Elo, not significant).
+- Real teams: agent 2 collected 61 Reg M-D tournament teams (teams/real, Las Vegas Regional and online events). Run 1's
+  built teams against them (quick player, 120 games each): 0.48-0.70, against 0.73-0.82 on the usage gauntlet: run 1
+  had fitted the ladder usage teams. The usage priors now blend the real teams in (tools/blend_real.py:
+  data/usage_chaos.json + teams/real -> data/usage.json), and team building runs on a pool with their 163 sets
+  (teams/pool/pool_real.txt) against a gauntlet of the real teams (counted twice) and the 100 usage teams.
