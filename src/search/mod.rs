@@ -1,0 +1,481 @@
+//! Search: each decision is a simultaneous-move matrix game. Both sides' joint choices are enumerated (pruned of
+//! choices that can't help), each pair is simulated several times with fresh randomness and scored by the
+//! evaluation, and the game is solved for a Nash mixed strategy. Samples are spent where the equilibrium puts
+//! weight.
+
+pub mod eval;
+pub mod nash;
+pub mod player;
+pub mod preview;
+
+use crate::dex::*;
+use crate::ids::ids;
+use crate::rng::{Rng, Xoshiro};
+use crate::sim::choice::{Choice, SlotChoice};
+use crate::sim::damage::ActiveMove;
+use crate::sim::Ctx;
+use crate::state::*;
+use std::time::Instant;
+
+/// The move's type as the user's ability makes it (-ate abilities), for pruning.
+fn move_type_for(b: &Battle, p: Pos, mid: MoveId) -> Type {
+    let k = ids();
+    let mv = dex().mv(mid);
+    if mv.typ == Type::Normal && !mv.is_status() {
+        let a = b.ability(p);
+        if a == k.a_pixilate {
+            return Type::Fairy;
+        } else if a == k.a_aerilate {
+            return Type::Flying;
+        } else if a == k.a_refrigerate {
+            return Type::Ice;
+        } else if a == k.a_galvanize {
+            return Type::Electric;
+        } else if a == k.a_dragonize {
+            return Type::Dragon;
+        }
+    }
+    mv.typ
+}
+
+/// Options that can't be right: status moves that must fail, single-target attacks into an immunity, Protect
+/// right after Protect, setting a weather/terrain/Tailwind/screen that is already up.
+pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
+    let k = ids();
+    let d = dex();
+    let SlotChoice::Move { slot, target, .. } = *o else { return false };
+    if slot == 4 {
+        return false;
+    }
+    let m = b.m(p);
+    let mid = m.moves[slot as usize];
+    let mv = d.mv(mid);
+    let side = p.side as usize;
+    let tpos = if target != 0 { p.from_loc(target) } else { None };
+    let tgt_alive = tpos.map_or(false, |t| b.is_active_alive(t));
+    // the user's own side
+    if mv.stalling && m.vol.stall_counter > 1 && mv.target == Target::User {
+        return true;
+    }
+    if mid == k.m_tailwind && b.sides[side].cond.tailwind > 1 {
+        return true;
+    }
+    if (mid == k.m_reflect && b.sides[side].cond.reflect > 1)
+        || (mid == k.m_lightscreen && b.sides[side].cond.light_screen > 1)
+        || (mid == k.m_auroraveil && (b.sides[side].cond.aurora_veil > 1 || b.weather() != Weather::Snow))
+    {
+        return true;
+    }
+    if let Some(w) = mv.weather.as_deref() {
+        if Weather::parse(w) == b.field.weather && b.field.weather != Weather::None {
+            return true;
+        }
+    }
+    if let Some(t) = mv.terrain.as_deref() {
+        if Terrain::parse(t) == b.field.terrain && b.field.terrain != Terrain::None {
+            return true;
+        }
+    }
+    if mv.target == Target::AdjacentAlly && b.ally_alive(p).is_none() {
+        return true;
+    }
+    let Some(t) = tpos else { return false };
+    if !tgt_alive {
+        return false;
+    }
+    let tm = b.m(t);
+    let foe = t.side != p.side;
+    if mv.is_status() {
+        if foe {
+            if let Some(st) = mv.status {
+                if tm.status != Status::None || b.sides[t.side as usize].cond.safeguard > 0 {
+                    return true;
+                }
+                let immune = match st {
+                    Status::Par => tm.has_type(Type::Electric) || (mid == k.m_thunderwave && tm.has_type(Type::Ground)),
+                    Status::Brn => tm.has_type(Type::Fire),
+                    Status::Psn | Status::Tox => tm.has_type(Type::Poison) || tm.has_type(Type::Steel),
+                    Status::Slp => b.ability(t) == k.a_insomnia || b.ability(t) == k.a_vitalspirit,
+                    _ => false,
+                };
+                if immune {
+                    return true;
+                }
+            }
+            if mv.has(flags::POWDER) && (tm.has_type(Type::Grass) || b.ability(t) == k.a_overcoat || b.item(t) == k.i_safetygoggles) {
+                return true;
+            }
+            if mid == k.m_taunt && tm.vol.taunt_turns > 0 {
+                return true;
+            }
+            if mid == k.m_encore && (tm.last_move.is_none() || tm.vol.encore_turns > 0) {
+                return true;
+            }
+            if b.ability(t) == k.a_goodasgold {
+                return true;
+            }
+            if b.ability(p) == k.a_prankster && tm.has_type(Type::Dark) && mv.priority >= 0 {
+                return true;
+            }
+        }
+        return false;
+    }
+    // a single-target attack into a type immunity (spread moves still hit the other target)
+    if !mv.target.is_spread() && !mv.ignore_immunity.unwrap_or(false) {
+        let mut am = ActiveMove::new(mid);
+        am.typ = move_type_for(b, p, mid);
+        if b.move_immune(p, t, &am) {
+            return true;
+        }
+    }
+    false
+}
+
+/// Joint choices worth searching for `side` at the current request.
+pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
+    if b.request != RequestKind::Move {
+        return b.legal_choices(side, false);
+    }
+    let mut per: [Vec<SlotChoice>; 2] = [vec![], vec![]];
+    let mut can_mega = [false; 2];
+    for slot in 0..2 {
+        let p = Pos::new(side, slot);
+        let opts = b.slot_options(side, slot, true);
+        let kept: Vec<SlotChoice> = opts.iter().copied().filter(|o| !slot_useless(b, p, o)).collect();
+        per[slot] = if kept.is_empty() { opts } else { kept };
+        can_mega[slot] = per[slot].iter().any(|o| matches!(o, SlotChoice::Move { mega: true, .. }));
+    }
+    let mut out = vec![];
+    for a in &per[0] {
+        for c in &per[1] {
+            if let (SlotChoice::Switch(x), SlotChoice::Switch(y)) = (a, c) {
+                if x == y {
+                    continue;
+                }
+            }
+            let ma = matches!(a, SlotChoice::Move { mega: true, .. });
+            let mc = matches!(c, SlotChoice::Move { mega: true, .. });
+            if ma && mc {
+                continue;
+            }
+            // Mega Evolve whenever possible: a capable slot that moves without it, while nobody megas, is pruned
+            let moves_a = matches!(a, SlotChoice::Move { .. });
+            let moves_c = matches!(c, SlotChoice::Move { .. });
+            let wants = (can_mega[0] && moves_a) || (can_mega[1] && moves_c);
+            if wants && !ma && !mc {
+                continue;
+            }
+            out.push(Choice { slots: [*a, *c] });
+        }
+    }
+    if out.is_empty() {
+        out = b.legal_choices(side, false);
+    }
+    out
+}
+
+/// Replacements after faints (or a mid-turn switch request): each side picks the maximin choice by the
+/// evaluation of the position right after the switch.
+pub fn replacement(b: &Battle, cx: &mut Ctx) -> [Choice; 2] {
+    let c0 = b.legal_choices(0, false);
+    let c1 = b.legal_choices(1, false);
+    if c0.len() == 1 && c1.len() == 1 {
+        return [c0[0], c1[0]];
+    }
+    let mut v = vec![0f32; c0.len() * c1.len()];
+    for i in 0..c0.len() {
+        for j in 0..c1.len() {
+            let mut t = *b;
+            t.choose(cx, [c0[i], c1[j]]);
+            v[i * c1.len() + j] = eval::evaluate(&t);
+        }
+    }
+    let best0 = (0..c0.len())
+        .max_by(|&a, &b2| {
+            let ma = (0..c1.len()).map(|j| v[a * c1.len() + j]).fold(f32::MAX, f32::min);
+            let mb = (0..c1.len()).map(|j| v[b2 * c1.len() + j]).fold(f32::MAX, f32::min);
+            ma.partial_cmp(&mb).unwrap()
+        })
+        .unwrap();
+    let best1 = (0..c1.len())
+        .min_by(|&a, &b2| {
+            let ma = (0..c0.len()).map(|i| v[i * c1.len() + a]).fold(f32::MIN, f32::max);
+            let mb = (0..c0.len()).map(|i| v[i * c1.len() + b2]).fold(f32::MIN, f32::max);
+            ma.partial_cmp(&mb).unwrap()
+        })
+        .unwrap();
+    [c0[best0], c1[best1]]
+}
+
+/// Applies both choices and settles any switch requests that follow, until the next move request or the end.
+pub fn advance(b: &mut Battle, cx: &mut Ctx, ch: [Choice; 2]) {
+    b.choose(cx, ch);
+    let mut guard = 0;
+    while b.request == RequestKind::Switch && !b.ended && guard < 8 {
+        guard += 1;
+        let r = replacement(b, cx);
+        b.choose(cx, r);
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SearchParams {
+    pub time_ms: u64,
+    /// Fraction of the time spent on two-turn lookahead for the pairs that matter (0 = one turn only).
+    pub deep: f32,
+    pub threads: usize,
+    /// Stop after this many simulations (0: no limit).
+    pub max_sims: u64,
+    pub seed: u64,
+}
+
+impl Default for SearchParams {
+    fn default() -> Self {
+        SearchParams { time_ms: 1000, deep: 0.5, threads: 1, max_sims: 0, seed: 1 }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SearchResult {
+    pub choices: Vec<Choice>,
+    pub policy: Vec<f32>,
+    /// Expected win probability for the searching side.
+    pub value: f32,
+    pub opp_choices: Vec<Choice>,
+    pub opp_policy: Vec<f32>,
+    pub sims: u64,
+    pub ms: u64,
+}
+
+impl SearchResult {
+    /// The choice to play: a draw from the mixed strategy (dust below 3% removed).
+    pub fn pick(&self, rng: &mut dyn Rng) -> Choice {
+        let tot: f32 = self.policy.iter().filter(|&&p| p >= 0.03).sum();
+        if tot <= 0.0 {
+            return self.best();
+        }
+        let mut r = rng.random(1 << 24) as f32 / (1 << 24) as f32 * tot;
+        for (c, &p) in self.choices.iter().zip(&self.policy) {
+            if p < 0.03 {
+                continue;
+            }
+            if r < p {
+                return *c;
+            }
+            r -= p;
+        }
+        self.best()
+    }
+    pub fn best(&self) -> Choice {
+        let i = (0..self.policy.len()).max_by(|&a, &b| self.policy[a].partial_cmp(&self.policy[b]).unwrap()).unwrap();
+        self.choices[i]
+    }
+}
+
+/// Value of the position for side 0 after one sample of (c0, c1); with `deep`, the next turn is searched too.
+fn sample_pair(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool) -> f32 {
+    let mut t = *b;
+    {
+        let mut cx = Ctx::new(rng);
+        advance(&mut t, &mut cx, [c0, c1]);
+    }
+    if deep {
+        nested_value(&t, rng)
+    } else {
+        eval::evaluate(&t)
+    }
+}
+
+/// A smaller candidate set for nested nodes: per slot the three most damaging attacks, every status move that
+/// isn't useless, and one switch.
+pub fn reduced_candidates(b: &Battle, side: usize) -> Vec<Choice> {
+    if b.request != RequestKind::Move {
+        return b.legal_choices(side, false);
+    }
+    let full = candidates(b, side);
+    let mut keep: [Vec<SlotChoice>; 2] = [vec![], vec![]];
+    for slot in 0..2 {
+        let p = Pos::new(side, slot);
+        let mut opts: Vec<SlotChoice> = vec![];
+        for c in &full {
+            if !opts.contains(&c.slots[slot]) {
+                opts.push(c.slots[slot]);
+            }
+        }
+        if !b.is_active_alive(p) {
+            keep[slot] = opts;
+            continue;
+        }
+        let mut attacks: Vec<(f32, SlotChoice)> = vec![];
+        let mut other: Vec<SlotChoice> = vec![];
+        let mut switched = false;
+        for o in opts {
+            match o {
+                SlotChoice::Move { slot: ms, .. } if ms < 4 && !dex().mv(b.m(p).moves[ms as usize]).is_status() => {
+                    attacks.push((player::greedy_slot_score(b, p, &o), o));
+                }
+                SlotChoice::Switch(_) => {
+                    if !switched {
+                        other.push(o);
+                        switched = true;
+                    }
+                }
+                _ => other.push(o),
+            }
+        }
+        attacks.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+        keep[slot] = attacks.into_iter().take(3).map(|x| x.1).chain(other).collect();
+    }
+    let out: Vec<Choice> = full.into_iter().filter(|c| keep[0].contains(&c.slots[0]) && keep[1].contains(&c.slots[1])).collect();
+    if out.is_empty() {
+        candidates(b, side)
+    } else {
+        out
+    }
+}
+
+/// The value (side 0) of a position by a one-sample matrix game over the next turn's reduced choices.
+pub fn nested_value(b: &Battle, rng: &mut Xoshiro) -> f32 {
+    if b.ended || b.request != RequestKind::Move {
+        return eval::evaluate(b);
+    }
+    let c0 = reduced_candidates(b, 0);
+    let c1 = reduced_candidates(b, 1);
+    let (r, c) = (c0.len(), c1.len());
+    let mut m = vec![0f32; r * c];
+    for i in 0..r {
+        for j in 0..c {
+            m[i * c + j] = sample_pair(b, c0[i], c1[j], rng, false);
+        }
+    }
+    nash::solve(&m, r, c, 200).value
+}
+
+pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
+    let t0 = Instant::now();
+    let mine = candidates(b, side);
+    let theirs = candidates(b, 1 - side);
+    let (rows, cols) = (mine.len(), theirs.len());
+    let n = rows * cols;
+    let mut sum = vec![0f64; n];
+    let mut cnt = vec![0u32; n];
+    let mut sims = 0u64;
+    let threads = p.threads.max(1);
+    let mut round = 0u64;
+    let pair = |idx: usize| -> (Choice, Choice) {
+        let (i, j) = (idx / cols, idx % cols);
+        if side == 0 {
+            (mine[i], theirs[j])
+        } else {
+            (theirs[j], mine[i])
+        }
+    };
+    let run = |work: &[usize], round: u64, deep: bool| -> Vec<(usize, f32)> {
+        if threads == 1 || (work.len() < 64 && !deep) {
+            let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15));
+            return work.iter().map(|&idx| {
+                let (a, c) = pair(idx);
+                (idx, sample_pair(b, a, c, &mut rng, deep))
+            }).collect();
+        }
+        let chunk = work.len().div_ceil(threads);
+        std::thread::scope(|s| {
+            let hs: Vec<_> = work
+                .chunks(chunk)
+                .enumerate()
+                .map(|(ti, w)| {
+                    let pair = &pair;
+                    s.spawn(move || {
+                        let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40));
+                        w.iter().map(|&idx| {
+                            let (a, c) = pair(idx);
+                            (idx, sample_pair(b, a, c, &mut rng, deep))
+                        }).collect::<Vec<_>>()
+                    })
+                })
+                .collect();
+            hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+        })
+    };
+    let mut dsum = vec![0f64; n];
+    let mut dcnt = vec![0u32; n];
+    let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32]| {
+        let m: Vec<f32> = (0..n)
+            .map(|i| {
+                let v = if dcnt[i] > 0 {
+                    (dsum[i] / dcnt[i] as f64) as f32
+                } else if cnt[i] > 0 {
+                    (sum[i] / cnt[i] as f64) as f32
+                } else {
+                    0.5
+                };
+                if side == 0 { v } else { 1.0 - v }
+            })
+            .collect();
+        let iters = if n > 4000 { 400 } else { 1000 };
+        (nash::solve(&m, rows, cols, iters), m)
+    };
+    // first pass: every pair twice
+    let all: Vec<usize> = (0..n).flat_map(|i| [i, i]).collect();
+    for (idx, v) in run(&all, round, false) {
+        sum[idx] += v as f64;
+        cnt[idx] += 1;
+    }
+    sims += all.len() as u64;
+    let (mut sol, _) = solve(&sum, &cnt, &dsum, &dcnt);
+    let budget = |sims: u64| (p.max_sims == 0 || sims < p.max_sims) && (t0.elapsed().as_millis() as u64) < p.time_ms;
+    let shallow_ms = ((1.0 - p.deep.clamp(0.0, 1.0)) * p.time_ms as f32) as u64;
+    while budget(sims) {
+        round += 1;
+        if p.deep > 0.0 && (t0.elapsed().as_millis() as u64) >= shallow_ms {
+            // two-turn lookahead on the pairs the equilibrium plays, fewest deep samples first
+            let mut pri: Vec<(f32, usize)> = (0..n)
+                .map(|idx| {
+                    let (i, j) = (idx / cols, idx % cols);
+                    let w = sol.row[i] * sol.col[j] + 1e-4 * (sol.row[i] + sol.col[j]);
+                    (w / (dcnt[idx] as f32 + 1.0), idx)
+                })
+                .collect();
+            let k = (threads * 2).min(n);
+            pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
+            let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
+            for (idx, v) in run(&work, round, true) {
+                dsum[idx] += v as f64;
+                dcnt[idx] += 1;
+            }
+            sims += work.len() as u64;
+            sol = solve(&sum, &cnt, &dsum, &dcnt).0;
+            continue;
+        }
+        // spend samples where the equilibrium (and near-equilibrium) play is
+        let er = 0.05 / rows as f32;
+        let ec = 0.05 / cols as f32;
+        let mut pri: Vec<(f32, usize)> = (0..n)
+            .map(|idx| {
+                let (i, j) = (idx / cols, idx % cols);
+                let w = (sol.row[i] + er) * (sol.col[j] + ec);
+                (w / (cnt[idx] as f32 + 1.0).sqrt(), idx)
+            })
+            .collect();
+        let k = (n / 6).max(128).min(n);
+        pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
+        let mut work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
+        // two samples each, to keep the thread overhead low
+        work = work.into_iter().flat_map(|i| [i, i]).collect();
+        for (idx, v) in run(&work, round, false) {
+            sum[idx] += v as f64;
+            cnt[idx] += 1;
+        }
+        sims += work.len() as u64;
+        sol = solve(&sum, &cnt, &dsum, &dcnt).0;
+    }
+    SearchResult {
+        choices: mine,
+        policy: sol.row,
+        value: sol.value,
+        opp_choices: theirs,
+        opp_policy: sol.col,
+        sims,
+        ms: t0.elapsed().as_millis() as u64,
+    }
+}

@@ -1,0 +1,366 @@
+//! Builds a battle from the engine state JSON (docs/ARCHITECTURE.md) that the harness sends. What the state
+//! leaves unknown about the opponent (stat points, nature, unseen items, abilities and moves, which unrevealed
+//! Pokémon were brought) is filled from usage statistics: the most likely value.
+
+use crate::dex::*;
+use crate::state::*;
+use crate::team::{calc_stats, PokemonSet};
+use crate::usage::{parse_spread, usage};
+use serde_json::Value;
+
+pub struct Position {
+    pub battle: Battle,
+    /// The side the engine plays.
+    pub side: usize,
+    /// For each side, the entry index in the state's `pokemon` list of each of the battle's team members.
+    pub source_index: [Vec<usize>; 2],
+}
+
+fn s<'a>(v: &'a Value, k: &str) -> &'a str {
+    v.get(k).and_then(|x| x.as_str()).unwrap_or("")
+}
+fn n(v: &Value, k: &str) -> i64 {
+    v.get(k).and_then(|x| x.as_i64()).unwrap_or(0)
+}
+
+const STATS: [&str; 6] = ["hp", "atk", "def", "spa", "spd", "spe"];
+const BOOSTS: [&str; 7] = ["atk", "def", "spa", "spd", "spe", "accuracy", "evasion"];
+
+/// The set for one entry, unknowns filled from usage.
+fn build_set(p: &Value) -> Result<PokemonSet, String> {
+    let d = dex();
+    let base = if s(p, "baseSpecies").is_empty() { s(p, "species") } else { s(p, "baseSpecies") };
+    let species = d.species_id(base).ok_or(format!("unknown species {base}"))?;
+    let u = usage().get_or_base(base);
+    let item = match s(p, "item") {
+        "?" => u
+            .and_then(|u| u.items.iter().find_map(|(i, _)| d.item_id(i)))
+            .unwrap_or(NO_ITEM),
+        "" => NO_ITEM,
+        i => d.item_id(i).ok_or(format!("unknown item {i}"))?,
+    };
+    let ability = match s(p, "ability") {
+        "" => u
+            .and_then(|u| u.abilities.iter().find_map(|(a, _)| d.ability_id(a)))
+            .or_else(|| d.sp(species).abilities.first().copied())
+            .unwrap_or(NO_ABILITY),
+        a => d.ability_id(a).ok_or(format!("unknown ability {a}"))?,
+    };
+    let mut moves: Vec<MoveId> = vec![];
+    for m in p.get("moves").and_then(|m| m.as_array()).into_iter().flatten() {
+        let m = m.as_str().unwrap_or("");
+        if let Some(id) = d.move_id(m) {
+            if !moves.contains(&id) {
+                moves.push(id);
+            }
+        }
+    }
+    if moves.len() < 4 {
+        // closed sheets: the likeliest moves not seen yet
+        if let Some(u) = u {
+            for (m, _) in &u.moves {
+                if moves.len() >= 4 {
+                    break;
+                }
+                if let Some(id) = d.move_id(m) {
+                    if !moves.contains(&id) && d.sp(species).learnset.contains(&id) {
+                        moves.push(id);
+                    }
+                }
+            }
+        }
+    }
+    moves.truncate(4);
+    if moves.is_empty() {
+        moves.push(d.move_id("struggle").unwrap_or(0));
+    }
+    let mut nature = d.nature_index(s(p, "nature")).unwrap_or(usize::MAX);
+    let mut sp = [0u8; 6];
+    let have_sp = p.get("sp").and_then(|x| x.as_object()).is_some();
+    if let Some(o) = p.get("sp").and_then(|x| x.as_object()) {
+        for (i, k) in STATS.iter().enumerate() {
+            sp[i] = o.get(*k).and_then(|x| x.as_u64()).unwrap_or(0).min(32) as u8;
+        }
+    }
+    if nature == usize::MAX || !have_sp {
+        let spread = u.and_then(|u| u.spreads.first()).and_then(|(sp, _)| parse_spread(sp));
+        match spread {
+            Some((nat, ssp)) => {
+                if nature == usize::MAX {
+                    nature = d.nature_index(&nat).unwrap_or(0);
+                }
+                if !have_sp {
+                    sp = ssp;
+                }
+            }
+            None => {
+                if nature == usize::MAX {
+                    nature = d.nature_index("Serious").unwrap_or(0);
+                }
+                if !have_sp {
+                    sp = [2, 32, 0, 0, 0, 32];
+                }
+            }
+        }
+    }
+    Ok(PokemonSet { species, item, ability, moves, nature, sp, level: 50, gender: ' ' })
+}
+
+/// Which entries of a side's list make up its team in this battle (4 after team preview).
+fn pick_entries(list: &[Value], request: &str, picked: usize) -> Vec<usize> {
+    if request == "teampreview" || list.len() <= picked {
+        return (0..list.len()).collect();
+    }
+    let mut idx: Vec<usize> = (0..list.len()).collect();
+    let score = |i: usize| {
+        let p = &list[i];
+        let revealed = p.get("revealed").and_then(|x| x.as_bool()).unwrap_or(true)
+            || p.get("active").map_or(false, |a| !a.is_null())
+            || p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false);
+        let brought = p.get("brought").and_then(|x| x.as_f64()).unwrap_or(if revealed { 1.0 } else { 0.5 });
+        let u = usage().get_or_base(s(p, "species")).map_or(0.0, |u| u.usage);
+        (if revealed { 2.0 } else { 0.0 }) + brought + u * 0.01
+    };
+    idx.sort_by(|&a, &b| score(b).partial_cmp(&score(a)).unwrap());
+    let mut chosen: Vec<usize> = idx.into_iter().take(picked).collect();
+    chosen.sort();
+    chosen
+}
+
+fn apply_volatile(m: &mut Mon, v: &str) {
+    let d = dex();
+    let mut parts = v.split(':');
+    let key = parts.next().unwrap_or("");
+    let a = parts.next();
+    let b = parts.next();
+    let num = |x: Option<&str>| x.and_then(|x| x.parse::<i64>().ok()).unwrap_or(0);
+    match key {
+        "protect_count" => {
+            let c = num(a).clamp(0, 6) as u32;
+            m.vol.stall_counter = 3u16.pow(c).min(729);
+        }
+        "fakeoutused" => m.move_actions = m.move_actions.max(1),
+        "choicelock" => m.vol.choice_lock = a.and_then(|x| d.move_id(x)),
+        "encore" => {
+            m.vol.encore_turns = num(a).max(1) as u8;
+            if let Some(id) = b.and_then(|x| d.move_id(x)) {
+                m.last_move = Some(id);
+                if let Some(slot) = m.move_slot(id) {
+                    m.vol.encore_move = slot as u8;
+                } else {
+                    m.vol.encore_turns = 0;
+                }
+            }
+        }
+        "disable" => {
+            m.vol.disable_turns = num(a).max(1) as u8;
+            m.vol.disable_move = b.and_then(|x| d.move_id(x)).unwrap_or(0);
+        }
+        "substitute" => m.vol.substitute = if a.is_some() { num(a).max(1) as u16 } else { (m.maxhp / 4).max(1) },
+        "perishsong" => m.vol.perish = num(a).max(1) as u8,
+        "confusion" => m.vol.confusion = num(a).max(2) as u8,
+        "taunt" => m.vol.taunt_turns = num(a).max(1) as u8,
+        "yawn" => m.vol.yawn = num(a).max(1) as u8,
+        "throatchop" => m.vol.throat_chop = num(a).max(1) as u8,
+        "healblock" => m.vol.heal_block = num(a).max(1) as u8,
+        "saltcure" => m.vol.salt_cure = true,
+        "leechseed" => m.vol.leech_seed = None,
+        "focusenergy" => m.vol.focus_energy = true,
+        "substitute_hp" => m.vol.substitute = num(a) as u16,
+        "partiallytrapped" => m.vol.partial_trap = num(a).max(1) as u8,
+        "aquaring" => m.vol.aqua_ring = true,
+        "ingrain" => m.vol.ingrain = true,
+        "torment" => m.vol.torment = true,
+        "imprison" => m.vol.imprison = true,
+        "mustrecharge" => m.vol.recharge = true,
+        "syrupbomb" => m.vol.syrup_bomb = num(a).max(1) as u8,
+        "charge" => m.vol.charge = true,
+        "tarshot" => m.vol.tar_shot = true,
+        "smackdown" => m.vol.smack_down = true,
+        "glaiverush" => m.vol.glaive_rush = 1,
+        "flashfire" => m.vol.flash_fire = true,
+        "lastmove" => m.last_move = a.and_then(|x| d.move_id(x)),
+        _ => {}
+    }
+}
+
+pub fn from_json(v: &Value) -> Result<Position, String> {
+    let d = dex();
+    let request = s(v, "request");
+    let side = n(v, "side").clamp(0, 1) as usize;
+    let sides = v.get("sides").and_then(|x| x.as_array()).ok_or("no sides")?;
+    if sides.len() != 2 {
+        return Err("need two sides".into());
+    }
+    let mut sets: [Vec<PokemonSet>; 2] = [vec![], vec![]];
+    let mut src: [Vec<usize>; 2] = [vec![], vec![]];
+    for si in 0..2 {
+        let list = sides[si].get("pokemon").and_then(|x| x.as_array()).ok_or("no pokemon")?;
+        // our own list after team preview is exactly the brought team; the opponent's may hold all six
+        let picked = if si == side { list.len().min(if request == "teampreview" { 6 } else { 4 }) } else { 4 };
+        let chosen = pick_entries(list, request, picked);
+        for &i in &chosen {
+            sets[si].push(build_set(&list[i]).map_err(|e| format!("p{} #{}: {}", si + 1, i + 1, e))?);
+        }
+        src[si] = chosen;
+    }
+    let mut b = Battle::new([&sets[0], &sets[1]]);
+    b.turn = n(v, "turn").max(0) as u16;
+    let f = v.get("field").cloned().unwrap_or(Value::Null);
+    b.field.weather = Weather::parse(s(&f, "weather"));
+    b.field.weather_turns = if b.field.weather == Weather::None { 0 } else { n(&f, "weatherTurns").clamp(1, 8) as u8 };
+    b.field.terrain = Terrain::parse(s(&f, "terrain"));
+    b.field.terrain_turns = if b.field.terrain == Terrain::None { 0 } else { n(&f, "terrainTurns").clamp(1, 8) as u8 };
+    b.field.trick_room = n(&f, "trickRoom").clamp(0, 5) as u8;
+    b.field.gravity = n(&f, "gravity").clamp(0, 5) as u8;
+    for si in 0..2 {
+        let sv = &sides[si];
+        let list = sv.get("pokemon").and_then(|x| x.as_array()).unwrap();
+        let c = sv.get("conditions").cloned().unwrap_or(Value::Null);
+        let side_ref = &mut b.sides[si];
+        side_ref.cond.tailwind = n(&c, "tailwind").clamp(0, 4) as u8;
+        side_ref.cond.reflect = n(&c, "reflect").clamp(0, 8) as u8;
+        side_ref.cond.light_screen = n(&c, "lightscreen").clamp(0, 8) as u8;
+        side_ref.cond.aurora_veil = n(&c, "auroraveil").clamp(0, 8) as u8;
+        side_ref.cond.safeguard = n(&c, "safeguard").clamp(0, 5) as u8;
+        side_ref.mega_used = sv.get("megaUsed").and_then(|x| x.as_bool()).unwrap_or(false);
+        side_ref.active = [NONE, NONE];
+        for (ti, &li) in src[si].iter().enumerate() {
+            let p = &list[li];
+            let m = &mut side_ref.mons[ti];
+            // current forme (a Mega Evolution already done)
+            let cur = s(p, "species");
+            if let Some(cid) = d.species_id(cur) {
+                if cid != m.species && d.sp(cid).is_mega {
+                    let sp = d.sp(cid);
+                    m.species = cid;
+                    m.types = sp.types;
+                    let st = calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
+                    m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+                    let ab = d.ability_id(s(p, "ability")).filter(|&a| a != NO_ABILITY).or(sp.abilities.first().copied());
+                    if let Some(ab) = ab {
+                        m.ability = ab;
+                        m.base_ability = ab;
+                    }
+                    m.weight_hg = sp.weight_hg;
+                    m.can_mega = None;
+                }
+            }
+            if side_ref.mega_used {
+                m.can_mega = None;
+            }
+            if p.get("maxhp").and_then(|x| x.as_u64()).is_some() && si == side {
+                m.maxhp = n(p, "maxhp").max(1) as u16;
+            }
+            if let Some(hp) = p.get("hp").and_then(|x| x.as_i64()).filter(|_| p.get("hpPercent").is_none()) {
+                m.hp = hp.clamp(0, m.maxhp as i64) as u16;
+            } else if let Some(pct) = p.get("hpPercent").and_then(|x| x.as_f64()) {
+                let hp = (pct / 100.0 * m.maxhp as f64).round() as i64;
+                m.hp = if pct > 0.0 { hp.clamp(1, m.maxhp as i64) as u16 } else { 0 };
+            }
+            m.fainted = p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false) || m.hp == 0;
+            if m.fainted {
+                m.hp = 0;
+            }
+            m.status = match s(p, "status") {
+                "brn" => Status::Brn,
+                "par" => Status::Par,
+                "slp" => Status::Slp,
+                "frz" => Status::Frz,
+                "psn" => Status::Psn,
+                "tox" => Status::Tox,
+                _ => Status::None,
+            };
+            let st_turns = n(p, "statusTurns").max(0) as u8;
+            m.status_turns = match m.status {
+                // Champions sleep lasts 2 or 3 turns: what's left after `st_turns` turns asleep
+                Status::Slp => 3u8.saturating_sub(st_turns).max(1),
+                Status::Frz => 3u8.saturating_sub(st_turns).max(1),
+                Status::Tox => st_turns,
+                _ => 0,
+            };
+            if let Some(o) = p.get("boosts").and_then(|x| x.as_object()) {
+                for (i, k) in BOOSTS.iter().enumerate() {
+                    m.boosts[i] = o.get(*k).and_then(|x| x.as_i64()).unwrap_or(0).clamp(-6, 6) as i8;
+                }
+            }
+            // PP
+            if let Some(pp) = p.get("pp").and_then(|x| x.as_array()) {
+                for (i, x) in pp.iter().enumerate().take(m.nmoves as usize) {
+                    m.pp[i] = x.as_u64().unwrap_or(m.pp[i] as u64).min(64) as u8;
+                }
+            } else if let Some(o) = p.get("ppUsed").and_then(|x| x.as_object()) {
+                for (mv, used) in o {
+                    if let Some(id) = d.move_id(mv) {
+                        if let Some(slot) = m.move_slot(id) {
+                            m.pp[slot] = m.pp[slot].saturating_sub(used.as_u64().unwrap_or(0).min(64) as u8);
+                        }
+                    }
+                }
+            }
+            if let Some(a) = p.get("active").and_then(|x| x.as_u64()) {
+                if a < 2 && !m.fainted {
+                    side_ref.active[a as usize] = ti as u8;
+                    m.active = true;
+                    m.active_turns = 1;
+                    m.started = true;
+                } else if a < 2 {
+                    // fainted, still in its slot until replaced
+                    side_ref.active[a as usize] = ti as u8;
+                }
+            }
+            for x in p.get("volatiles").and_then(|x| x.as_array()).into_iter().flatten() {
+                if let Some(vs) = x.as_str() {
+                    apply_volatile(m, vs);
+                }
+            }
+        }
+        side_ref.fainted_total = side_ref.mons[..side_ref.n as usize].iter().filter(|m| m.fainted).count() as u8;
+        // Showdown numbers its Pokémon with the actives first; our team indices follow the state's order
+        side_ref.order = [0, 1, 2, 3, 4, 5];
+    }
+    b.request = match request {
+        "teampreview" => RequestKind::TeamPreview,
+        "switch" => RequestKind::Switch,
+        _ => RequestKind::Move,
+    };
+    if b.request == RequestKind::Switch {
+        let force = v.get("forceSwitch").and_then(|x| x.as_array());
+        let mid = v.get("midTurn").and_then(|x| x.as_bool()).unwrap_or(false);
+        for si in 0..2 {
+            let mut mask = 0u8;
+            let mut bench = b.switchable(si).count();
+            for slot in 0..2 {
+                let wanted = if si == side {
+                    force.and_then(|f| f.get(slot)).and_then(|x| x.as_bool()).unwrap_or(false)
+                } else if mid {
+                    false
+                } else {
+                    let i = b.sides[si].active[slot];
+                    i == NONE || b.sides[si].mons[i as usize].fainted
+                };
+                if wanted && bench > 0 {
+                    mask |= 1 << slot;
+                    bench -= 1;
+                }
+                if wanted && si == side && slot < 2 {
+                    // a U-turn user switching out is still alive: flag it
+                    let i = b.sides[si].active[slot];
+                    if i != NONE && !b.sides[si].mons[i as usize].fainted {
+                        b.sides[si].mons[i as usize].switch_flag = true;
+                    }
+                }
+            }
+            b.switch_mask[si] = mask;
+        }
+        b.mid_turn = mid;
+    }
+    Ok(Position { battle: b, side, source_index: src })
+}
+
+/// Maps a choice made on the battle (team indices) to the state's numbering. Our side's battle team is the
+/// state's own list in order, so a choice string from `Battle::choice_string` already matches Showdown's.
+pub fn team_choice_string(pos: &Position, picks: &[u8; 4]) -> String {
+    let idx = &pos.source_index[pos.side];
+    format!("team {}", picks.iter().map(|&i| (idx[i as usize] + 1).to_string()).collect::<String>())
+}
