@@ -41,13 +41,13 @@ fn main() {
         let mut last_turn = u32::MAX;
         for line in text.lines() {
             let v: Vec<&str> = line.split(',').collect();
-            if v.len() < N + 2 {
+            if v.len() != N + 2 && v.len() != 2 * N + 2 {
                 continue;
             }
             let y: f64 = v[0].parse().unwrap();
             let turn: u32 = v[1].parse().unwrap();
             let mut x = [0f64; N];
-            let paired = v.len() >= 2 * N + 2;
+            let paired = v.len() == 2 * N + 2;
             for i in 0..N {
                 x[i] = v[2 + i].parse().unwrap();
                 if paired {

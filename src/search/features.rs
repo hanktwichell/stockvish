@@ -8,10 +8,11 @@ use crate::sim::damage::ActiveMove;
 use crate::sim::Ctx;
 use crate::state::*;
 
-pub const NAMES: [&str; 20] = [
+pub const NAMES: [&str; 28] = [
     "alive", "hp", "hp_active", "bench_hp", "burned_phys", "paralyzed", "asleep", "poisoned", "boost_off", "boost_spe",
     "boost_def", "tailwind", "screens", "trick_room_good", "faster_pairs", "pressure", "ko_threats", "fast_ko_threats",
-    "mega_left", "fake_out",
+    "mega_left", "fake_out", "actives_alive", "sash", "redirect", "intimidate_back", "protect_ready", "speed_ctrl",
+    "item_lost", "priority",
 ];
 pub const N: usize = NAMES.len();
 
@@ -129,8 +130,42 @@ fn side_features(b: &Battle, s: usize, scratch: &mut Battle, out: &mut [f32; N])
         if m.can_mega.is_some() && !side.mega_used {
             out[18] = 1.0;
         }
-        if m.active && m.move_actions == 0 && m.moves[..m.nmoves as usize].contains(&ids().m_fakeout) {
+        let k = ids();
+        let moves = &m.moves[..m.nmoves as usize];
+        if m.active && m.move_actions == 0 && moves.contains(&k.m_fakeout) {
             out[19] += 1.0;
+        }
+        if m.active {
+            out[20] += 1.0;
+        }
+        if m.item == k.i_focussash && m.hp == m.maxhp {
+            out[21] += 1.0;
+        }
+        if moves.contains(&k.m_followme) || moves.contains(&k.m_ragepowder) {
+            out[22] += 1.0;
+        }
+        if !m.active && m.ability == k.a_intimidate {
+            out[23] += 1.0;
+        }
+        if m.active {
+            let prot = [k.m_protect, k.m_detect, k.m_spikyshield, k.m_kingsshield, k.m_banefulbunker, k.m_silktrap, k.m_burningbulwark];
+            if moves.iter().any(|x| prot.contains(x) && m.last_move != Some(*x)) {
+                out[24] += 1.0;
+            }
+        }
+        if (side.cond.tailwind == 0 && moves.contains(&k.m_tailwind))
+            || (b.field.trick_room == 0 && moves.contains(&k.m_trickroom))
+            || moves.contains(&k.m_icywind)
+            || moves.contains(&k.m_electroweb)
+        {
+            out[25] += 1.0;
+        }
+        if m.item_lost || (m.item == NO_ITEM && m.last_item != NO_ITEM) {
+            out[26] += 1.0;
+        }
+        let d = dex();
+        if moves.iter().any(|&x| x != k.m_fakeout && d.mv(x).priority > 0 && !d.mv(x).is_status()) {
+            out[27] += 1.0;
         }
     }
     out[11] = side.cond.tailwind as f32 / 4.0;

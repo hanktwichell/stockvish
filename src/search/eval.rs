@@ -99,7 +99,8 @@ pub fn load_model(path: &str) -> Option<&'static Learned> {
     let l = if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
         Learned::Net(super::mlp::Mlp::from_json(&v)?)
     } else {
-        let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
+        let mut w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
+        w.resize(super::features::N, 0.0);
         Learned::Linear(w)
     };
     Some(Box::leak(Box::new(l)))
@@ -123,7 +124,12 @@ pub fn learned() -> Option<&'static Learned> {
             return super::mlp::Mlp::from_json(&v).map(Learned::Net);
         }
         let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
-        (w.len() == super::features::N).then_some(Learned::Linear(w))
+        // older weights lack the newer features (listed last): they count for nothing
+        let mut w = w;
+        (w.len() <= super::features::N).then(|| {
+            w.resize(super::features::N, 0.0);
+            Learned::Linear(w)
+        })
     })
     .as_ref()
 }

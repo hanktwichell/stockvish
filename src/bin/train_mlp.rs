@@ -24,7 +24,7 @@ fn main() {
         let mut last = u32::MAX;
         for line in text.lines() {
             let v: Vec<&str> = line.split(',').collect();
-            if v.len() < 2 * N + 2 {
+            if v.len() != 2 * N + 2 {
                 continue;
             }
             let y: f32 = v[0].parse().unwrap();
