@@ -310,9 +310,8 @@ fn main() {
                 next_pop.push(child);
             }
         }
-        if gen + 1 < gens {
-            pop = next_pop;
-        } else {
+        // the best teams so far, written every generation so a run cut short still leaves its results
+        {
             let mut out = String::new();
             for (rank, &i) in order.iter().enumerate().take(10) {
                 let r = record[&key(&pop[i])];
@@ -325,6 +324,10 @@ fn main() {
                 ));
             }
             std::fs::write(&args[3], out).unwrap();
+        }
+        if gen + 1 < gens {
+            pop = next_pop;
+        } else {
             eprintln!("wrote {}", &args[3]);
         }
     }
