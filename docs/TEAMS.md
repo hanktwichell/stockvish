@@ -179,7 +179,9 @@ The quick player that scored teams in runs 1-3 overrated them; runs 4 and 5 scor
 
 Run 6 (Dec 17: the value-network engine as the fitness player, 14 generations from runs 3-5) settled on team A
 with Volcarona (Flame Body, Quiver Dance, Rage Powder or Chople Berry) in Indeedee-F's place; on the same 600 games
-its best scored 79% against A's 78%, a tie, so A stays.
+its best scored 79% against A's 78%, a tie, so A stays. Run 7, from random teams with the same fitness, found
+A's core (Kingambit, Basculegion, Sneasler, Mega Dragonite) by itself, with Incineroar and Latias; its best scored
+73% against A's 79% on the same games.
 
 Variants tried and rejected: Sneasler on Psychic Seed (Unburden off Indeedee's terrain) instead of Life Orb, 64%
 against 70% for team B on the same games (search 20 ms).

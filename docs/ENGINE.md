@@ -288,3 +288,7 @@ See the log at the end of this file.
   Room, each weather and terrain, Tailwind on one side or both, screens) the log loss and mean prediction track the
   results, with no condition off by more than two points. Turn 1 is a little overconfident (positions above 0.8 won
   82.3% against 86.2% predicted). Nothing points at a missing feature.
+- Dec 17, team build run 7 (`teams/built/run7.txt`): the same fitness as run 6 but from a random population, 12
+  generations (stopped once the population had settled). From scratch it found team A's core again (Kingambit,
+  Basculegion, Sneasler, Mega Dragonite) with Incineroar and Latias or Pelipper around it. On the 600-game check:
+  its best 0.728, team A 0.793. Two runs, one seeded and one not, land on A's core and neither beats A.
