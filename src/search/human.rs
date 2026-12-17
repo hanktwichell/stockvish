@@ -4,7 +4,7 @@
 
 use crate::dex::*;
 use crate::ids::ids;
-use crate::sim::choice::{Choice, SlotChoice};
+use crate::sim::choice::{Choice, SlotChoice, TeamChoice};
 use std::collections::HashMap;
 use std::sync::OnceLock;
 use crate::state::*;
@@ -21,6 +21,43 @@ pub const NAMES: [&str; 40] = [
 ];
 pub const N: usize = NAMES.len();
 
+/// Features of a side's two options together (humans coordinate their two Pokémon).
+pub const PAIR_NAMES: [&str; 9] = [
+    "double_target", "double_ko", "both_protect", "both_switch", "fakeout_support", "hh_attack", "redirect_support",
+    "spread_ally_protect", "split_target",
+];
+pub const PN: usize = PAIR_NAMES.len();
+
+/// Pair features of options `o` (slot 0) and `q` (slot 1), with their option features `f` and `g`.
+pub fn pair_features(o: &SlotChoice, q: &SlotChoice, f: &[f32; N], g: &[f32; N]) -> [f32; PN] {
+    let i = |n: &str| idx(n);
+    let mut out = [0f32; PN];
+    let single = |c: &SlotChoice, x: &[f32; N]| match *c {
+        SlotChoice::Move { target, .. } if x[i("damage")] > 0.0 && x[i("spread")] == 0.0 && target > 0 => Some(target),
+        _ => None,
+    };
+    let (t1, t2) = (single(o, f), single(q, g));
+    if let (Some(a), Some(b)) = (t1, t2) {
+        if a == b {
+            out[0] = 1.0;
+            if f[i("ko")] == 0.0 && g[i("ko")] == 0.0 && f[i("damage")] + g[i("damage")] >= 1.0 {
+                out[1] = 1.0;
+            }
+        } else {
+            out[8] = 1.0;
+        }
+    }
+    out[2] = (f[i("protect")] > 0.0 && g[i("protect")] > 0.0) as u8 as f32;
+    out[3] = (f[i("switch")] > 0.0 && g[i("switch")] > 0.0) as u8 as f32;
+    let support = |x: &[f32; N]| x[i("tailwind_set")] > 0.0 || x[i("trickroom_good")] > 0.0 || x[i("setup")] > 0.0;
+    let either = |a: &dyn Fn(&[f32; N]) -> bool, b: &dyn Fn(&[f32; N]) -> bool| (a(f) && b(g)) || (a(g) && b(f));
+    out[4] = either(&|x| x[i("fakeout_ok")] > 0.0, &support) as u8 as f32;
+    out[5] = either(&|x| x[i("helping_hand")] > 0.0, &|x| x[i("damage")] > 0.0) as u8 as f32;
+    out[6] = either(&|x| x[i("redirect")] > 0.0, &support) as u8 as f32;
+    out[7] = either(&|x| x[i("hits_ally")] > 0.0, &|x| x[i("protect")] > 0.0) as u8 as f32;
+    out
+}
+
 fn idx(name: &str) -> usize {
     NAMES.iter().position(|n| *n == name).unwrap()
 }
@@ -34,6 +71,10 @@ pub struct HumanModel {
     pub base_rate: f32,
     pub rates: HashMap<(SpeciesId, i32), f32>,
     pub move_rates: HashMap<i32, f32>,
+    /// Weights of the pair features (`w_pair`; zeros: the two slots choose independently).
+    pub w_pair: [f32; PN],
+    /// Team preview: per base species, log rates of [lead, back, left out] (`preview`).
+    pub preview: HashMap<SpeciesId, [f32; 3]>,
 }
 
 fn move_key(name: &str) -> Option<i32> {
@@ -84,7 +125,24 @@ impl HumanModel {
                 move_rates.insert(mv, x.as_f64().unwrap_or(0.0) as f32);
             }
         }
+        let mut w_pair = [0f32; PN];
+        if let Some(a) = v.get("w_pair").and_then(|x| x.as_array()) {
+            for (k, x) in a.iter().enumerate().take(PN) {
+                w_pair[k] = x.as_f64().unwrap_or(0.0) as f32;
+            }
+        }
+        let mut preview = HashMap::new();
+        for (k, x) in v.get("preview").and_then(|r| r.as_object()).into_iter().flatten() {
+            if let (Some(sp), Some(a)) = (d.species_id(k), x.as_array()) {
+                if a.len() == 3 {
+                    let r = |i: usize| a[i].as_f64().unwrap_or(-1.1) as f32;
+                    preview.insert(sp, [r(0), r(1), r(2)]);
+                }
+            }
+        }
         Some(HumanModel {
+            preview,
+            w_pair,
             w,
             w_rate: v.get("w_rate").and_then(|x| x.as_f64()).unwrap_or(0.0) as f32,
             base_rate: v.get("base_rate").and_then(|x| x.as_f64()).unwrap_or(-1.5) as f32,
@@ -102,6 +160,10 @@ impl HumanModel {
 
     /// The model's probabilities of each of `opts` (the slot's options, in order).
     pub fn probs(&self, b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<f32> {
+        self.probs_and_features(b, p, opts).0
+    }
+
+    pub fn probs_and_features(&self, b: &Battle, p: Pos, opts: &[SlotChoice]) -> (Vec<f32>, Vec<[f32; N]>) {
         let f = option_features(b, p, opts);
         let m = b.m(p);
         let s: Vec<f32> = f
@@ -120,13 +182,37 @@ impl HumanModel {
         let mx = s.iter().cloned().fold(f32::MIN, f32::max);
         let e: Vec<f32> = s.iter().map(|x| (x - mx).exp()).collect();
         let z: f32 = e.iter().sum();
+        (e.iter().map(|x| x / z).collect(), f)
+    }
+
+    /// The model's probability of each team preview choice of `side` (which two lead, which two follow).
+    pub fn preview_probs(&self, b: &Battle, side: usize, options: &[TeamChoice]) -> Vec<f32> {
+        let sd = &b.sides[side];
+        let n = sd.n as usize;
+        let r: Vec<[f32; 3]> =
+            (0..n).map(|i| self.preview.get(&sd.mons[i].base_species).copied().unwrap_or([-1.0986; 3])).collect();
+        let s: Vec<f32> = options
+            .iter()
+            .map(|o| {
+                (0..n)
+                    .map(|i| match o.0.iter().position(|&x| x as usize == i) {
+                        Some(0) | Some(1) => r[i][0],
+                        Some(_) => r[i][1],
+                        None => r[i][2],
+                    })
+                    .sum()
+            })
+            .collect();
+        let mx = s.iter().cloned().fold(f32::MIN, f32::max);
+        let e: Vec<f32> = s.iter().map(|x| (x - mx).exp()).collect();
+        let z: f32 = e.iter().sum();
         e.iter().map(|x| x / z).collect()
     }
 
     /// The model's probability of each of a side's joint `choices` (a product over the two slots, renormalized
     /// over the list). Choices outside the model's options get a small floor.
     pub fn joint_probs(&self, b: &Battle, side: usize, choices: &[Choice]) -> Vec<f32> {
-        let mut per: [HashMap<SlotChoice, f32>; 2] = [HashMap::new(), HashMap::new()];
+        let mut per: [HashMap<SlotChoice, (f32, [f32; N])>; 2] = [HashMap::new(), HashMap::new()];
         for slot in 0..2 {
             let p = Pos::new(side, slot);
             if !b.is_active_alive(p) {
@@ -136,16 +222,25 @@ impl HumanModel {
             if opts.len() < 2 {
                 continue;
             }
-            for (o, q) in opts.iter().zip(self.probs(b, p, &opts)) {
-                per[slot].insert(*o, q);
+            let (q, f) = self.probs_and_features(b, p, &opts);
+            for ((o, q), f) in opts.iter().zip(q).zip(f) {
+                per[slot].insert(*o, (q, f));
             }
         }
+        let pairs = !per[0].is_empty() && !per[1].is_empty() && self.w_pair.iter().any(|&x| x != 0.0);
         let mut out: Vec<f32> = choices
             .iter()
             .map(|c| {
-                (0..2)
-                    .map(|k| if per[k].is_empty() { 1.0 } else { per[k].get(&c.slots[k]).copied().unwrap_or(0.0).max(1e-4) })
-                    .product()
+                let mut x: f32 = (0..2)
+                    .map(|k| if per[k].is_empty() { 1.0 } else { per[k].get(&c.slots[k]).map_or(0.0, |e| e.0).max(1e-4) })
+                    .product();
+                if pairs {
+                    if let (Some(a), Some(bb)) = (per[0].get(&c.slots[0]), per[1].get(&c.slots[1])) {
+                        let g = pair_features(&c.slots[0], &c.slots[1], &a.1, &bb.1);
+                        x *= g.iter().zip(&self.w_pair).map(|(u, v)| u * v).sum::<f32>().exp();
+                    }
+                }
+                x
             })
             .collect();
         let z: f32 = out.iter().sum();
@@ -257,7 +352,7 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<[f32; N]>
                 let mid = m.moves[slot as usize];
                 let mv = d.mv(mid);
                 if !mv.is_status() {
-                    let mut hit = |t: Pos, mult: f32, r: &mut (f32, f32, f32, f32)| {
+                    let hit = |t: Pos, mult: f32, r: &mut (f32, f32, f32, f32)| {
                         let f = damage_frac(b, p, mid, t);
                         let ko = f > 1.0;
                         let f = f.min(1.0) * mult;

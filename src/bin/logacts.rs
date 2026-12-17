@@ -1,16 +1,20 @@
 //! Training data for the human policy (`search::human`): for each choice a Pokémon made in the logged human games
 //! (`tools/logs/ingest.js` records), the features of every legal option of that slot and which one was chosen.
 //!
-//!   logacts IN.jsonl OUT_PREFIX [KEEP_ONE_IN] [MIN_RATING]
+//!   logacts IN.jsonl OUT_PREFIX [KEEP_ONE_IN] [MIN_RATING] [--pairs]
 //!
 //! Writes OUT_PREFIX.x (f32 rows of `human::N` features, little-endian) and OUT_PREFIX.g (per row, two i32: the
 //! decision's number and 1 if chosen) and OUT_PREFIX.id (per row, two i32: the Pokémon's base species and the
 //! option's move, -1 a switch, -2 pass, -3 Struggle). A choice whose option can't be told (an unknown move, an ambiguous target)
 //! is left out.
+//!
+//! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
+//! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
+//! probability of each, summed, then `human::PN` pair features) and OUT_PREFIX.pg (decision number, chosen).
 use std::io::{BufRead, Write};
 use vgc::dex::dex;
 use vgc::position::from_json;
-use vgc::search::human::{option_features, N};
+use vgc::search::human::{model, option_features, pair_features, N, PN};
 use vgc::sim::choice::SlotChoice;
 use vgc::state::Pos;
 
@@ -27,13 +31,25 @@ fn fnv(s: &str) -> u64 {
 }
 
 fn main() {
-    let a: Vec<String> = std::env::args().collect();
+    let mut a: Vec<String> = std::env::args().collect();
+    let pairs = a.iter().any(|x| x == "--pairs");
+    a.retain(|x| x != "--pairs");
+    let hm = if pairs { model() } else { None };
     let keep: u64 = a.get(3).and_then(|s| s.parse().ok()).unwrap_or(1).max(1);
     let min_rating: Option<i64> = a.get(4).and_then(|s| s.parse().ok());
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
     let mut ox = std::io::BufWriter::new(std::fs::File::create(format!("{}.x", a[2])).unwrap());
     let mut og = std::io::BufWriter::new(std::fs::File::create(format!("{}.g", a[2])).unwrap());
     let mut oi = std::io::BufWriter::new(std::fs::File::create(format!("{}.id", a[2])).unwrap());
+    let (mut opx, mut opg) = if pairs {
+        (
+            Some(std::io::BufWriter::new(std::fs::File::create(format!("{}.px", a[2])).unwrap())),
+            Some(std::io::BufWriter::new(std::fs::File::create(format!("{}.pg", a[2])).unwrap())),
+        )
+    } else {
+        (None, None)
+    };
+    let mut pair_decisions = 0i32;
     let d = dex();
     let (mut decisions, mut rows, mut unmatched, mut bad) = (0i32, 0u64, 0u64, 0u64);
     let mut miss: std::collections::BTreeMap<&'static str, u64> = Default::default();
@@ -69,6 +85,7 @@ fn main() {
             continue;
         }
         for s in 0..2usize {
+            let mut matched: Vec<(usize, Vec<SlotChoice>, usize)> = vec![];
             for k in 0..2usize {
                 let act = &v["acts"][s][k];
                 if act.is_null() {
@@ -133,6 +150,10 @@ fn main() {
                     *miss.entry(if act["switchTo"].is_string() { "switch" } else { "move" }).or_default() += 1;
                     continue;
                 };
+                if pairs {
+                    matched.push((k, opts, c));
+                    continue;
+                }
                 let f = option_features(b, p, &opts);
                 for (i, row) in f.iter().enumerate() {
                     for x in row {
@@ -152,7 +173,33 @@ fn main() {
                 }
                 decisions += 1;
             }
+            if let (true, Some(hm), Some(px), Some(pg)) = (matched.len() == 2, hm, opx.as_mut(), opg.as_mut()) {
+                let (q0, f0) = hm.probs_and_features(b, Pos::new(s, 0), &matched[0].1);
+                let (q1, f1) = hm.probs_and_features(b, Pos::new(s, 1), &matched[1].1);
+                for i in 0..matched[0].1.len() {
+                    for j in 0..matched[1].1.len() {
+                        let (o, q) = (matched[0].1[i], matched[1].1[j]);
+                        match (o, q) {
+                            (SlotChoice::Switch(x), SlotChoice::Switch(y)) if x == y => continue,
+                            (SlotChoice::Move { mega: true, .. }, SlotChoice::Move { mega: true, .. }) => continue,
+                            _ => {}
+                        }
+                        let base = q0[i].max(1e-6).ln() + q1[j].max(1e-6).ln();
+                        px.write_all(&base.to_le_bytes()).unwrap();
+                        for x in pair_features(&o, &q, &f0[i], &f1[j]) {
+                            px.write_all(&x.to_le_bytes()).unwrap();
+                        }
+                        pg.write_all(&pair_decisions.to_le_bytes()).unwrap();
+                        let chosen = i == matched[0].2 && j == matched[1].2;
+                        pg.write_all(&(chosen as i32).to_le_bytes()).unwrap();
+                    }
+                }
+                pair_decisions += 1;
+            }
         }
+    }
+    if pairs {
+        eprintln!("{}: {pair_decisions} pair decisions ({PN} pair features)", a[1]);
     }
     eprintln!("{}: {decisions} decisions, {rows} rows ({N} features), {unmatched} unmatched {miss:?}, {bad} bad", a[1]);
 }

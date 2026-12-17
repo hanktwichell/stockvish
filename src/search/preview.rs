@@ -93,11 +93,18 @@ impl PreviewResult {
 }
 
 /// `horizon`: turns a playout runs before the evaluation scores it (30: in effect to the end).
-pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64, horizon: u16) -> PreviewResult {
+/// With `human` > 0, the opponent brings and leads as human players do (`human::HumanModel::preview_probs`) with that
+/// probability, and plays its best otherwise (a restricted Nash response, as in the turn search).
+pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64, horizon: u16, human: f32) -> PreviewResult {
     let t0 = Instant::now();
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
     let (rows, cols) = (mine.len(), theirs.len());
+    let q_human: Vec<f32> = match super::human::model() {
+        Some(hm) if human > 0.0 => hm.preview_probs(b, 1 - side, &theirs),
+        _ => vec![],
+    };
+    let lam = if q_human.is_empty() { 0.0 } else { human.min(1.0) };
     let n = rows * cols;
     let mut sum = vec![0f64; n];
     let mut cnt = vec![0u32; n];
@@ -113,7 +120,8 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
             let mut pri: Vec<(f32, usize)> = (0..n)
                 .map(|idx| {
                     let (i, j) = (idx / cols, idx % cols);
-                    let w = (sol.row[i] + 0.1 / rows as f32) * (sol.col[j] + 0.1 / cols as f32);
+                    let cj = if lam > 0.0 { lam * q_human[j] + (1.0 - lam) * sol.col[j] } else { sol.col[j] };
+                    let w = (sol.row[i] + 0.1 / rows as f32) * (cj + 0.1 / cols as f32);
                     (w / (cnt[idx] as f32 + 1.0).sqrt(), idx)
                 })
                 .collect();
@@ -150,7 +158,16 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
         }
         playouts += work.len() as u64;
         round += 1;
-        let m: Vec<f32> = (0..n).map(|i| if cnt[i] > 0 { (sum[i] / cnt[i] as f64) as f32 } else { 0.5 }).collect();
+        let mut m: Vec<f32> = (0..n).map(|i| if cnt[i] > 0 { (sum[i] / cnt[i] as f64) as f32 } else { 0.5 }).collect();
+        if lam > 0.0 {
+            for i in 0..rows {
+                let r = &mut m[i * cols..(i + 1) * cols];
+                let v: f32 = r.iter().zip(&q_human).map(|(a, q)| a * q).sum();
+                for x in r.iter_mut() {
+                    *x = lam * v + (1.0 - lam) * *x;
+                }
+            }
+        }
         sol = nash::solve(&m, rows, cols, 600);
         if t0.elapsed().as_millis() as u64 >= time_ms {
             break;

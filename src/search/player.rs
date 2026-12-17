@@ -268,7 +268,7 @@ impl Player for SearchPlayer {
     }
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
         if self.preview_ms > 0 {
-            let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon);
+            let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
             return r.pick(&mut self.rng);
         }
         super::preview::heuristic_preview(b, side, &mut self.rng)

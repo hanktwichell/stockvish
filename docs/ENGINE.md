@@ -42,6 +42,15 @@ information the search plays against (default 4 with `"cts": true`, 2 with open 
   moves, stat points and which Pokémon were brought are drawn from usage statistics (or the harness's inferred
   sets); the opponent may play differently in each guess, we play one strategy against all of them (a Bayesian
   matrix game, `nash::solve_blocks`).
+- **Human players' habits** (`src/search/human.rs`, `data/human_policy.json`): a model of how ladder players
+  choose, fitted on ~70,000 open-sheet Champions games (Reg M-A and M-B, VGC-Bench's logs): for each active
+  Pokémon, a conditional logit over its legal options (Protect and its repeats, Fake Out, Tailwind and Trick Room,
+  redirection, damage and KOs, targets, switch-in matchups, how often that species clicks that move), pair features
+  for the two Pokémon together (double targets, Fake Out plus Tailwind, Helping Hand plus an attack), and at team
+  preview how often each species leads, comes in the back or stays home. With `hp=X` (players) or `go ... human X`
+  (engine) the search assumes the opponent plays that model with probability X and its best otherwise (a restricted
+  Nash response: each cell's value becomes X x the row's value against the model + (1-X) x the cell's), and
+  samples where the model plays.
 - **Team preview**: a 90 x 90 matrix game over (lead pair, back pair) choices scored by fast greedy playouts
   (`src/search/preview.rs`).
 - **Evaluation** (`src/search/eval.rs`): a hand-made win probability (Pokémon left, HP, status, boosts, Tailwind,
@@ -55,7 +64,8 @@ information the search plays against (default 4 with `"cts": true`, 2 with open 
 reduced choices, N samples a cell: ~30 games/s a thread), `search:MS[:dF][:max][:sN][:h][:m=PATH][:p=MS]`
 (d: share of the time for the two-turn phase; max: play the likeliest choice; sN: simulation cap; h: hand-made
 evaluation; m=: another evaluation model; p=: team preview by the playout matrix game instead of the matchup
-heuristic).
+heuristic; hp=X: the human policy's weight in the opponent's play), `human[:max]` (plays the human policy: a draw
+from it, or its likeliest choice; a stand-in for ladder players).
 
 ## Team building
 

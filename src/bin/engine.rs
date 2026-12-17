@@ -1,4 +1,5 @@
-//! The engine's command loop (docs/ARCHITECTURE.md): `vgc`, `position <json>`, `go movetime N [threads N]`,
+//! The engine's command loop (docs/ARCHITECTURE.md): `vgc`, `position <json>`, `go movetime N [threads N] [dets N]
+//! [human X]`,
 //! `teampreview <json> [movetime N]`, `isready`, `quit`.
 use serde_json::Value;
 use std::io::{BufRead, Write};
@@ -18,6 +19,8 @@ fn main() {
     let mut pos: Option<Position> = None;
     let mut state: Value = Value::Null;
     let mut rng = Xoshiro::new(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
+    let default_human: f32 =
+        std::env::var("VGC_HUMAN_WEIGHT").ok().and_then(|x| x.parse().ok()).unwrap_or(DEFAULT_HUMAN_WEIGHT);
     let default_threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
@@ -47,7 +50,8 @@ fn main() {
                 }
                 if cmd == "teampreview" {
                     let words: Vec<&str> = tail.split_whitespace().collect();
-                    go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), &mut rng);
+                    let human = arg(&words, "human", default_human);
+                    go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
                 }
                 state = parsed.unwrap_or(Value::Null);
             }
@@ -56,7 +60,8 @@ fn main() {
                 // guesses at the opponent's hidden sets: more with closed sheets
                 let cts = state.get("cts").and_then(|x| x.as_bool()).unwrap_or(false);
                 let dets = arg(&words, "dets", if cts { 4 } else { 2 });
-                go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), &mut rng);
+                let human = arg(&words, "human", default_human);
+                go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), human, &mut rng);
             }
             "quit" => break,
             "" => {}
@@ -68,14 +73,18 @@ fn main() {
     }
 }
 
-fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, ms: u64, threads: usize, rng: &mut Xoshiro) {
+/// Weight of the human policy in the opponent's play when `go` doesn't give one (`go ... human X`; docs/ENGINE.md,
+/// "Human players' habits"): `$VGC_HUMAN_WEIGHT`, else this.
+const DEFAULT_HUMAN_WEIGHT: f32 = 0.9;
+
+fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, ms: u64, threads: usize, human: f32, rng: &mut Xoshiro) {
     let Some(p) = pos else {
         writeln!(out, "bestmove default").ok();
         return;
     };
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
-        let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3);
+        let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3, human);
         let pick = r.pick(rng);
         writeln!(out, "info playouts {} value {:.3}", r.playouts, r.value).ok();
         let mut pol: Vec<(f32, String)> =
@@ -100,7 +109,7 @@ fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, m
             }
         }
     }
-    let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human: 0.0 });
+    let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human });
     let pick = r.pick(rng);
     writeln!(out, "info sims {} rows {} cols {} dets {} value {:.3} time {}", r.sims, r.choices.len(), r.opp_choices.len(), boards.len(), r.value, r.ms).ok();
     writeln!(out, "bestmove {}", b.choice_string(p.side, &pick)).ok();
