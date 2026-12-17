@@ -240,6 +240,12 @@ def main():
         for l in out:
             if l.startswith('info error'):
                 print(' ', l)
+            if l.startswith('info oppbring '):
+                ob = json.loads(l[len('info oppbring '):])
+                print('  they likely lead: ' + ', '.join(f'{" + ".join(e["lead"])} {e["p"] * 100:.0f}%' for e in ob['leads'][:3]))
+                ms = sorted(ob['mons'], key=lambda m: -m['bring'])
+                print('  they likely bring: ' + ', '.join(f'{m["name"]} {m["bring"] * 100:.0f}%' for m in ms))
+                continue
             if l.startswith('info'):
                 m = re.search(r'value ([\d.]+)', l)
                 if m:

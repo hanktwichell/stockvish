@@ -119,6 +119,164 @@ impl OptionMlp {
 /// The human policy's weights (`data/human_policy.json`): `w` for the features, and how often each Pokémon picks
 /// each move when it can (`rates`, "species|move", log rate; `move_rates` per move; switching is the move "switch"),
 /// weighted by `w_rate`.
+/// The team preview model (`preview_net`, tools/train/fit_preview.py): scores each bring and lead from both teams'
+/// species and the side's items, with lead-pair and brought-pair terms.
+pub struct PreviewNet {
+    d: usize,
+    e: HashMap<SpeciesId, (Vec<f32>, Vec<f32>, f32, f32)>,
+    unk: (Vec<f32>, Vec<f32>, f32, f32),
+    items: HashMap<ItemId, Vec<f32>>,
+    no_item: Vec<f32>,
+    a_w: Vec<f32>, // d x 4d, row-major
+    a_b: Vec<f32>,
+    wl: Vec<f32>,
+    wb: Vec<f32>,
+    p: Vec<f32>, // d x d
+    r: Vec<f32>,
+}
+
+thread_local! {
+    /// Set: the preview search (`preview::preview_search`) reads `preview_net` too; otherwise it reads the
+    /// per-species rates, which played as well (docs/ENGINE.md, Dec 17).
+    pub static PREVIEW_NET_IN_SEARCH: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// The species the logs file a Pokémon under: the dex's base species (Floette for Floette-Eternal).
+fn log_species(sp: SpeciesId) -> SpeciesId {
+    let d = dex();
+    let b = &d.sp(sp).base_species;
+    if b.is_empty() {
+        sp
+    } else {
+        d.species_id(b).unwrap_or(sp)
+    }
+}
+
+fn fvec(v: &serde_json::Value) -> Option<Vec<f32>> {
+    v.as_array()?.iter().map(|x| x.as_f64().map(|y| y as f32)).collect()
+}
+
+fn fmat(v: &serde_json::Value) -> Option<Vec<f32>> {
+    let mut out = vec![];
+    for row in v.as_array()? {
+        out.extend(fvec(row)?);
+    }
+    Some(out)
+}
+
+impl PreviewNet {
+    pub fn from_json(v: &serde_json::Value) -> Option<PreviewNet> {
+        let d = v.get("dim")?.as_u64()? as usize;
+        let ent = |x: &serde_json::Value| -> Option<(Vec<f32>, Vec<f32>, f32, f32)> {
+            Some((fvec(x.get("e")?)?, fvec(x.get("f")?)?, x.get("bl")?.as_f64()? as f32, x.get("bb")?.as_f64()? as f32))
+        };
+        let dx = dex();
+        let mut e = HashMap::new();
+        for (k, x) in v.get("species")?.as_object()? {
+            if let Some(sp) = dx.species_id(k) {
+                e.insert(sp, ent(x)?);
+            }
+        }
+        let mut items = HashMap::new();
+        let mut no_item = vec![0.0; d];
+        for (k, x) in v.get("items")?.as_object()? {
+            if k.is_empty() {
+                no_item = fvec(x)?;
+            } else if let Some(it) = dx.item_id(k) {
+                items.insert(it, fvec(x)?);
+            }
+        }
+        let net = PreviewNet {
+            d,
+            e,
+            unk: ent(v.get("unknown")?)?,
+            items,
+            no_item,
+            a_w: fmat(v.get("A")?)?,
+            a_b: fvec(v.get("a")?)?,
+            wl: fvec(v.get("wl")?)?,
+            wb: fvec(v.get("wb")?)?,
+            p: fmat(v.get("P")?)?,
+            r: fmat(v.get("R")?)?,
+        };
+        (net.a_w.len() == 4 * d * d && net.p.len() == d * d && net.r.len() == d * d).then_some(net)
+    }
+
+    /// Scores of `options` for `side`'s preview (None unless both sides have six).
+    pub fn scores(&self, b: &Battle, side: usize, options: &[TeamChoice]) -> Option<Vec<f32>> {
+        let (me, them) = (&b.sides[side], &b.sides[1 - side]);
+        if me.n != 6 || them.n != 6 {
+            return None;
+        }
+        let d = self.d;
+        let get = |sp: SpeciesId| self.e.get(&log_species(sp)).unwrap_or(&self.unk);
+        let mut c = vec![0f32; d];
+        let mut t = vec![0f32; d];
+        for i in 0..6 {
+            let (_, f, _, _) = get(them.mons[i].base_species);
+            let (e, _, _, _) = get(me.mons[i].base_species);
+            for k in 0..d {
+                c[k] += f[k] / 6.0;
+                t[k] += e[k] / 6.0;
+            }
+        }
+        let mut h = vec![vec![0f32; d]; 6];
+        let mut ul = [0f32; 6];
+        let mut ub = [0f32; 6];
+        for i in 0..6 {
+            let m = &me.mons[i];
+            let (e, _, bl, bb) = get(m.base_species);
+            let g = if m.item == NO_ITEM { &self.no_item } else { self.items.get(&m.item).unwrap_or(&self.no_item) };
+            for o in 0..d {
+                let row = &self.a_w[o * 4 * d..(o + 1) * 4 * d];
+                let mut z = self.a_b[o];
+                for k in 0..d {
+                    z += row[k] * e[k] + row[d + k] * g[k] + row[2 * d + k] * c[k] + row[3 * d + k] * t[k];
+                }
+                h[i][o] = z.tanh();
+            }
+            ul[i] = bl + (0..d).map(|k| self.wl[k] * h[i][k]).sum::<f32>();
+            ub[i] = bb + (0..d).map(|k| self.wb[k] * h[i][k]).sum::<f32>();
+        }
+        let quad = |m: &[f32], x: &[f32], y: &[f32]| -> f32 {
+            let mut s = 0.0;
+            for i in 0..d {
+                let mut r = 0.0;
+                for j in 0..d {
+                    r += m[i * d + j] * y[j];
+                }
+                s += x[i] * r;
+            }
+            s
+        };
+        let mut pp = [[0f32; 6]; 6];
+        let mut rr = [[0f32; 6]; 6];
+        for i in 0..6 {
+            for j in i + 1..6 {
+                pp[i][j] = 0.5 * (quad(&self.p, &h[i], &h[j]) + quad(&self.p, &h[j], &h[i]));
+                rr[i][j] = 0.5 * (quad(&self.r, &h[i], &h[j]) + quad(&self.r, &h[j], &h[i]));
+                pp[j][i] = pp[i][j];
+                rr[j][i] = rr[i][j];
+            }
+        }
+        Some(
+            options
+                .iter()
+                .map(|o| {
+                    let x = o.0.map(|v| v as usize);
+                    let mut s = ul[x[0]] + ul[x[1]] + ub[x[2]] + ub[x[3]] + pp[x[0]][x[1]];
+                    for a in 0..4 {
+                        for bq in a + 1..4 {
+                            s += rr[x[a]][x[bq]];
+                        }
+                    }
+                    s
+                })
+                .collect(),
+        )
+    }
+}
+
 pub struct HumanModel {
     pub w: [f32; N],
     pub w_rate: f32,
@@ -131,6 +289,8 @@ pub struct HumanModel {
     pub preview: HashMap<SpeciesId, [f32; 3]>,
     /// When present (`mlp`), scores the options in place of `w` and `w_rate`.
     pub mlp: Option<OptionMlp>,
+    /// When present (`preview_net`), the team preview model in place of `preview`'s rates.
+    pub preview_net: Option<PreviewNet>,
 }
 
 fn move_key(name: &str) -> Option<i32> {
@@ -198,6 +358,7 @@ impl HumanModel {
         }
         Some(HumanModel {
             mlp: v.get("mlp").and_then(OptionMlp::from_json),
+            preview_net: v.get("preview_net").and_then(PreviewNet::from_json),
             preview,
             w_pair,
             w,
@@ -248,10 +409,26 @@ impl HumanModel {
 
     /// The model's probability of each team preview choice of `side` (which two lead, which two follow).
     pub fn preview_probs(&self, b: &Battle, side: usize, options: &[TeamChoice]) -> Vec<f32> {
+        self.preview_probs_with(b, side, options, true)
+    }
+
+    /// The preview search's view of the opponent's bring: `preview_net` only with `PREVIEW_NET_IN_SEARCH` set.
+    pub fn preview_probs_search(&self, b: &Battle, side: usize, options: &[TeamChoice]) -> Vec<f32> {
+        self.preview_probs_with(b, side, options, PREVIEW_NET_IN_SEARCH.with(|f| f.get()))
+    }
+
+    fn preview_probs_with(&self, b: &Battle, side: usize, options: &[TeamChoice], use_net: bool) -> Vec<f32> {
+        let net = if use_net { self.preview_net.as_ref() } else { None };
+        if let Some(s) = net.and_then(|n| n.scores(b, side, options)) {
+            let mx = s.iter().cloned().fold(f32::MIN, f32::max);
+            let e: Vec<f32> = s.iter().map(|x| (x - mx).exp()).collect();
+            let z: f32 = e.iter().sum();
+            return e.iter().map(|x| x / z).collect();
+        }
         let sd = &b.sides[side];
         let n = sd.n as usize;
         let r: Vec<[f32; 3]> =
-            (0..n).map(|i| self.preview.get(&sd.mons[i].base_species).copied().unwrap_or([-1.0986; 3])).collect();
+            (0..n).map(|i| self.preview.get(&log_species(sd.mons[i].base_species)).copied().unwrap_or([-1.0986; 3])).collect();
         let s: Vec<f32> = options
             .iter()
             .map(|o| {

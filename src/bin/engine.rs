@@ -90,6 +90,33 @@ fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, m
         let mut pol: Vec<(f32, String)> =
             r.options.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(o, &q)| (q, team_choice_string(p, &o.0))).collect();
         pol.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+        // what human players would bring and lead with the opponent's team against ours
+        if let Some(hm) = vgc::search::human::model() {
+            let o = 1 - p.side;
+            let opts = vgc::search::preview::preview_options(b.sides[o].n as usize);
+            let q = hm.preview_probs(b, o, &opts);
+            let name = |i: u8| vgc::dex::dex().sp(b.sides[o].mons[i as usize].species).name.clone();
+            let n = b.sides[o].n as usize;
+            let (mut lead, mut bring) = (vec![0f32; n], vec![0f32; n]);
+            let mut pairs: std::collections::HashMap<(u8, u8), f32> = Default::default();
+            for (c, &x) in opts.iter().zip(&q) {
+                for (k, &i) in c.0.iter().enumerate() {
+                    bring[i as usize] += x;
+                    if k < 2 {
+                        lead[i as usize] += x;
+                    }
+                }
+                *pairs.entry((c.0[0].min(c.0[1]), c.0[0].max(c.0[1]))).or_default() += x;
+            }
+            let mut pv: Vec<((u8, u8), f32)> = pairs.into_iter().collect();
+            pv.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+            let mons: Vec<String> = (0..n)
+                .map(|i| format!("{{\"name\":{:?},\"lead\":{:.3},\"bring\":{:.3}}}", name(i as u8), lead[i], bring[i]))
+                .collect();
+            let lp: Vec<String> =
+                pv.iter().take(5).map(|((a, c), x)| format!("{{\"lead\":[{:?},{:?}],\"p\":{:.3}}}", name(*a), name(*c), x)).collect();
+            writeln!(out, "info oppbring {{\"mons\":[{}],\"leads\":[{}]}}", mons.join(","), lp.join(",")).ok();
+        }
         writeln!(out, "bestmove {}", team_choice_string(p, &pick.0)).ok();
         let js: Vec<String> = pol.iter().map(|(q, c)| format!("{{\"choice\":\"{c}\",\"p\":{q:.3}}}")).collect();
         writeln!(out, "policy [{}]", js.join(",")).ok();

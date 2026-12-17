@@ -29,7 +29,8 @@ engine guesses their sets from usage and the tournament teams, and narrows the g
 
 A turn:
 
-1. `preview`: which four to bring and who leads. Bring them in the game.
+1. `preview`: which four to bring and who leads. Bring them in the game. It also shows what the opponent will
+   likely lead and bring, from 95,000 human team previews against teams like yours.
 2. `bring A B C D` (yours, leads first), `lead X Y` (theirs, once you see them).
 3. Press Enter (or `go`): the engine's choice for both your Pokémon, with how often it would play each option.
    Where it gives a mix (for example Protect 60%, attack 40%), roll for it: the mix is what keeps a good opponent

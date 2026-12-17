@@ -101,7 +101,7 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
     let theirs = preview_options(b.sides[1 - side].n as usize);
     let (rows, cols) = (mine.len(), theirs.len());
     let q_human: Vec<f32> = match super::human::model() {
-        Some(hm) if human > 0.0 => hm.preview_probs(b, 1 - side, &theirs),
+        Some(hm) if human > 0.0 => hm.preview_probs_search(b, 1 - side, &theirs),
         _ => vec![],
     };
     let lam = if q_human.is_empty() { 0.0 } else { human.min(1.0) };

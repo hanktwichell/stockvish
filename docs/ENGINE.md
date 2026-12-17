@@ -292,3 +292,15 @@ See the log at the end of this file.
   generations (stopped once the population had settled). From scratch it found team A's core again (Kingambit,
   Basculegion, Sneasler, Mega Dragonite) with Incineroar and Latias or Pelipper around it. On the 600-game check:
   its best 0.728, team A 0.793. Two runs, one seeded and one not, land on A's core and neither beats A.
+- Dec 17, team preview of human players (`tools/train/preview_data.py`, `fit_preview.py`; `preview_net` in
+  `data/human_policy.json`, `search::human::PreviewNet`). 94,784 previews from the logs (both sheets, the four
+  brought, the two leads). A model of each of the 90 choices from both teams: per Pokémon a 32-unit vector from its
+  species, item, the opponent's six and its own team, per-species lead and back terms, and lead-pair and
+  brought-pair terms (5% of species and items read as unknown in training, so newer species get an average).
+  Held-out matchups (9,872): log loss 3.898 per preview, against 4.272 for the per-species rates and 4.500 for a
+  uniform guess; Rust and Python agree to the fourth decimal (`previewcheck`). It drives the human bots' previews
+  (`human`, and `search:...:pv=h`) and the advisor's new line on what the opponent will likely lead and bring.
+  It doesn't improve the engine's own preview: against `search:40:hp=0.9:pv=h` (engine play, human-like preview),
+  the preview search reading it scored 578-422 at 300 ms and 560-440 at 1,500 ms, reading the rates 581-419 and
+  577-423, so the search keeps the rates (`pn=1` reads the network). The preview search itself is worth about
+  +50 Elo there: the quick heuristic preview scored 510-490.

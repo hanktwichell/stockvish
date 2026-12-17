@@ -138,8 +138,29 @@ impl Player for GreedyPlayer {
     }
 }
 
+/// A team preview as the human preview model predicts (`human::HumanModel::preview_probs`): a draw, or with
+/// `greedy` the likeliest. None without the model.
+pub fn human_preview_pick(b: &Battle, side: usize, rng: &mut Xoshiro, greedy: bool) -> Option<TeamChoice> {
+    let hm = super::human::model()?;
+    let opts = super::preview::preview_options(b.sides[side].n as usize);
+    let p = hm.preview_probs(b, side, &opts);
+    if greedy {
+        let i = (0..p.len()).max_by(|&a, &c| p[a].partial_cmp(&p[c]).unwrap())?;
+        return Some(opts[i]);
+    }
+    let mut u = rng.random(1_000_000) as f32 / 1e6;
+    for (o, q) in opts.iter().zip(&p) {
+        if u < *q {
+            return Some(*o);
+        }
+        u -= q;
+    }
+    opts.last().copied()
+}
+
 /// Plays as the human policy (`human::model()`) predicts a ladder player would: each turn a draw from its
-/// probabilities over the legal choices (with `max`, the likeliest). Team preview as the heuristic's.
+/// probabilities over the legal choices (with `max`, the likeliest). Team preview from the human preview model
+/// the same way.
 pub struct HumanPlayer {
     pub rng: Xoshiro,
     pub greedy_pick: bool,
@@ -150,7 +171,8 @@ impl Player for HumanPlayer {
         "human".into()
     }
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
-        super::preview::heuristic_preview(b, side, &mut self.rng)
+        let g = self.greedy_pick;
+        human_preview_pick(b, side, &mut self.rng, g).unwrap_or_else(|| super::preview::heuristic_preview(b, side, &mut self.rng))
     }
     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
         let c = b.legal_choices(side, false);
@@ -264,6 +286,10 @@ pub struct SearchPlayer {
     pub preview_horizon: u16,
     /// Choices below this share are left out of the draw (spec `cut=X`, default 0.03).
     pub cut: f32,
+    /// Bring and lead as the human players do: a draw from the human preview model (spec `pv=h`).
+    pub human_preview: bool,
+    /// The preview search reads the human preview network, not only its per-species rates (spec `pn=1`).
+    pub preview_net: bool,
 }
 
 impl Player for SearchPlayer {
@@ -271,8 +297,15 @@ impl Player for SearchPlayer {
         format!("search{}ms/d{}", self.params.time_ms, self.params.deep)
     }
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        if self.human_preview {
+            if let Some(t) = human_preview_pick(b, side, &mut self.rng, false) {
+                return t;
+            }
+        }
         if self.preview_ms > 0 {
+            super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(self.preview_net));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
+            super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(false));
             return r.pick(&mut self.rng);
         }
         super::preview::heuristic_preview(b, side, &mut self.rng)
@@ -390,6 +423,8 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 preview_ms: parts.iter().find_map(|p| p.strip_prefix("p=").and_then(|x| x.parse().ok())).unwrap_or(0),
                 cut: parts.iter().find_map(|p| p.strip_prefix("cut=").and_then(|x| x.parse().ok())).unwrap_or(0.03),
                 preview_horizon: parts.iter().find_map(|p| p.strip_prefix("ph=").and_then(|x| x.parse().ok())).unwrap_or(3),
+                human_preview: parts.contains(&"pv=h"),
+                preview_net: parts.contains(&"pn=1"),
             })
         }
         _ => panic!("unknown player {spec}"),
