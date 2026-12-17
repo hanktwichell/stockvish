@@ -8,7 +8,7 @@ regularly (`docs/agent2/STATUS.md`).
 | Goal | Where | State |
 |---|---|---|
 | Simulator | `src/sim/` | Matches Showdown's Champions mod game for game in differential tests (`docs/SIM_FIDELITY.md`), Commander included (`teams/test/commander.txt`). ~9,000 self-play games a second. |
-| Open team sheets: best action | `engine` (`go`), `src/search/` | Simultaneous-move matrix game per turn (Nash by regret matching), two-turn lookahead on the pairs that matter, learned linear evaluation. |
+| Open team sheets: best action | `engine` (`go`), `src/search/` | Simultaneous-move matrix game per turn (Nash by regret matching, opponent leaning on the human-habits model), two-turn lookahead on the pairs that matter, value network evaluation (`src/search/vnet.rs`). |
 | Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 61 real Reg M-D tournament teams), narrowed by what was revealed; one strategy against several determinizations. |
 | Team preview | `src/search/preview.rs` | 90 x 90 matrix game over (leads, back) scored by 3-turn playouts. |
 | Human players' habits | `src/search/human.rs`, `data/human_policy.json` | A model of how ladder players choose (moves, targets, switches, pairs, team preview), fitted on ~70,000 logged Champions games; the search assumes the opponent plays it 90% of the time and its best otherwise. |
@@ -20,8 +20,8 @@ regularly (`docs/agent2/STATUS.md`).
 
 - Against agent 2's heuristic player (damage calc, Fake Out, Protect, speed control, switching), 300 ms a turn:
   open sheets 46-14 (77%), closed 44-16 (73%); a larger closed-sheet run, 136-64 (68%, +131 Elo, 200 games).
-- With the human-habits prior (Dec 17, 360 paired games over two seeds, 300 ms): 309-51 (85.8%) against
-  273-87 (75.8%) without it.
+- Dec 17, same 360 paired games (two seeds, 300 ms, real teams): the original engine 273-87 (75.8%); with the
+  human-habits prior 309-51 (85.8%); with the prior and the value network (now the default) 333-27 (92.5%).
 - More time barely helps (1,000 ms against 250 ms: 30-30); the search settings are flat (lookahead share,
   rollouts, purifying the mix: all within +-30 Elo). The evaluation looks saturated on its 28 features.
 - The engine has not played people. Agent 2's ladder client (`harness/ladder.js`) is ready but has only run against
@@ -42,8 +42,8 @@ regularly (`docs/agent2/STATUS.md`).
 
 1. Live games against people (Showdown ladder through `harness/ladder.js`, or the owner on Champions with
    `advise.py`) to measure what the simulator can't: how the engine does against human play.
-2. A stronger evaluation: more expressive features or a value network trained on positions from real-team games
-   (self-play on `teams/real`), since search settings no longer move the needle.
+2. More value network generations: self-play with the network engine (`vgen` with search players), retrained
+   with the human positions, gated in the arena and in Showdown.
 3. The remaining real-team differences (above), found with `difftrace` on `teams/real/*.txt`.
 4. Team building with a stronger fitness player (search instead of quick) over more generations, and new sets
    for the pool as the Reg M-D meta settles (rerun `tools/real_pool.py` and `tools/blend_real.py` when
