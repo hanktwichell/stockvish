@@ -76,6 +76,17 @@ Basculegion and Mega Dragonite hit hard under either. Found by run 5, which scor
 Its game plan against each real team (what to bring and lead, and how often it wins playing that way):
 [`docs/plans/team-a.md`](plans/team-a.md).
 
+## A-Volcarona: Volcarona / Farigiraf / Kingambit / Basculegion / Mega Dragonite / Sneasler
+
+Run 6's best (`teams/recommended.txt`, third team): team A with Volcarona (Flame Body, Rocky Helmet: Rage Powder,
+Quiver Dance, Struggle Bug, Protect) for Indeedee-F, and Sneasler on Psychic Seed with no terrain of its own, so its
+Unburden fires off the opponent's Indeedee-F. Overall it ties team A (71.9% against 71.3% in the same 40-game
+plans, 79% against 78% in the 600-game check), but its matchups differ: it beats the Indeedee-F / Armarouge /
+Gardevoir teams team A loses (41st Las Vegas: 62% against 15%) and does worse against Kingambit / Garchomp teams
+(27th Las Vegas: 20% against 92%). The ladder takes one team, so pick by the meta: A in general, A-Volcarona if
+Psychic Terrain teams are what you meet most. Its sets come from the evolution as they are (Volcarona has no Fire
+move): read them as a matchup answer, not a polished team.
+
 ## B: Milotic / Indeedee-F / Mega Dragonite / Basculegion / Rillaboom / Sneasler
 
 ```
