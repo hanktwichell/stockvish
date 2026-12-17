@@ -283,3 +283,8 @@ See the log at the end of this file.
 - Dec 17, closed sheets in Showdown against agent 2's heuristic player (300 ms, real teams, seed 73, 200 paired
   games): the engine now (value network, human prior 0.9) 172-28 (86%); the same games with the linear evaluation
   and no prior (`VGC_EVAL=linear VGC_HUMAN_WEIGHT=0`) 139-61 (69.5%).
+- Dec 17, the second-generation network's calibration on the gen 3 self-play it never saw (232,000 positions): in
+  every tenth of predicted chance the result matches (0.8-0.9: won 84.5%; 0.9-1: 96.9%), and by condition (Trick
+  Room, each weather and terrain, Tailwind on one side or both, screens) the log loss and mean prediction track the
+  results, with no condition off by more than two points. Turn 1 is a little overconfident (positions above 0.8 won
+  82.3% against 86.2% predicted). Nothing points at a missing feature.
