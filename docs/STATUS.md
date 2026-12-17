@@ -43,9 +43,9 @@ regularly (`docs/agent2/STATUS.md`).
 
 1. Live games against people (Showdown ladder through `harness/ladder.js`, or the owner on Champions with
    `advise.py`) to measure what the simulator can't: how the engine does against human play.
-2. Team building with the network engine as the fitness player (run 6, under way): self-play strength has
-   flattened (more time, deeper lookahead, a third network generation and a wider network all measure even), so
-   the team and play against people are where the gains are now.
+2. Self-play strength has flattened (more time, deeper lookahead, a third network generation, a wider network and
+   team build run 6 all measure even with what we have), so play against people is where the next gains will
+   show: live games, then the human policy refitted on them.
 3. The remaining real-team differences (above), found with `difftrace` on `teams/real/*.txt`.
 4. New sets for the pool as the Reg M-D meta settles (rerun `tools/real_pool.py` and `tools/blend_real.py` when
    `teams/real` grows).

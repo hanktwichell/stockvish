@@ -243,7 +243,7 @@ def main():
             if l.startswith('info'):
                 m = re.search(r'value ([\d.]+)', l)
                 if m:
-                    print(f'  win chance (engine): {float(m.group(1)) * 100:.0f}%')
+                    print(f'  win chance against a typical player: {float(m.group(1)) * 100:.0f}%')
             if l.startswith('policy'):
                 pol = json.loads(l[7:])
                 for e in pol[:5]:

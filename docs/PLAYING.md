@@ -39,6 +39,10 @@ A turn:
    revealed, `boost`, `status`, `mega opp`, and the field (`tw`, `tr`, `screens`, `weather`, `terrain`). Then
    `turn` and Enter for the next advice. `state` shows what the engine believes, `undo` takes a line back.
 
+The win chance is against a typical ladder player: the engine expects the opponent to play like the human games
+it learned from most of the time (`VGC_HUMAN_WEIGHT`, default 0.9; 0 gives the chance against best play, which is
+lower, often by 10-20 points early in a game). Its advice leans the same way: it punishes the usual habits.
+
 More time gives better advice (`go 5000` for 5 s); 2-3 s a turn is enough to keep up with Champions' turn timer.
 
 ## How strong is it
@@ -51,5 +55,6 @@ when threatened, speed control, matchup switching), 300 ms a turn:
 |---|---|---|
 | Open team sheets | 46-14 | 77% (about +200 Elo) |
 | Closed team sheets | 44-16, then 136-64 over 200 games | 73%, 68% (about +130 Elo) |
+| Open sheets, with the human-habits prior and the value network (Dec 17) | 333-27 over 360 games | 92.5% |
 
 The engine has not played people yet. The full log of results is at the end of `docs/ENGINE.md`.
