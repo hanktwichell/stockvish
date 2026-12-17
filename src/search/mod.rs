@@ -7,6 +7,7 @@ pub mod eval;
 pub mod mcts;
 pub mod features;
 pub mod human;
+pub mod vnet;
 pub mod mlp;
 pub mod nash;
 pub mod player;

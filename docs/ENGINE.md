@@ -221,3 +221,19 @@ See the log at the end of this file.
   see), not the search, limits play. `bench_search` times the pieces of a visit (real teams, contended machine):
   full candidates 2.2 us, reduced candidates 12.8 us (damage calcs), one turn 11.3 us, evaluation 1.4 us; the tree
   keys nodes by the cheap full lists and computes the reduced ones once per node.
+- Dec 17, human games. VGC-Bench's open-sheet Champions logs (Reg M-A, M-A Bo3, M-B, M-B Bo3: 88,905 battles,
+  MIT; `tools/logs/split.py`, `ingest.js`) give ~70,000 usable games and 517,000 turn positions with both sides'
+  sets and what each Pokémon did. (openVGCengine's released network, the forum bot mentioned as a starting point,
+  sits in GitHub Releases, which this environment can't download; it is also a policy network for a different
+  engine's encoding, so it would have needed a port anyway.)
+  - Evaluation weights fitted on the human games' outcomes (`logfeat`, alone or mixed with self-play) score better
+    on human positions but play the same: 508-492 and 488-512 against the self-play weights over 1,000 games each.
+  - The human policy (`search::human`, above): held-out Reg M-B choices, log loss 1.721 per Pokémon's choice
+    (uniform 2.249; the linear logit 1.758); per side and turn with the pair weights 3.436. A bot that plays it
+    (`human:max`) beats `greedy` 222-178.
+  - Searching with it (`hp=X`, real teams): against the human bot (likeliest choice), plain search:40 wins 66.5%,
+    hp=0.5 81%, hp=0.9 86%; against plain search at 40 ms hp=0.9 wins 1,055-945 over 2,000 games (it averages
+    over the columns the model plays, so two samples a cell are less noisy), 200-200 at 150 ms; hp=1 519-481.
+    In Showdown against agent 2's heuristic player (300 ms, real teams, 360 paired games over two seeds):
+    309-51 (85.8%) with hp=0.9 against 273-87 (75.8%) without. The engine now uses 0.9 by default
+    (`VGC_HUMAN_WEIGHT` or `go ... human X` to change it).

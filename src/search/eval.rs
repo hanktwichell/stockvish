@@ -91,6 +91,8 @@ fn mean_speed(b: &Battle, s: usize) -> f32 {
 pub enum Learned {
     Linear(Vec<f32>),
     Net(super::mlp::Mlp),
+    /// The value network (`{"kind": "vnet", ...}`, `search::vnet`).
+    VNet(super::vnet::VNet),
 }
 
 /// Loads a model file (for a player that brings its own evaluation); leaked, as players live for the process.
@@ -98,6 +100,8 @@ pub fn load_model(path: &str) -> Option<&'static Learned> {
     let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()?;
     let l = if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
         Learned::Net(super::mlp::Mlp::from_json(&v)?)
+    } else if v.get("kind").and_then(|k| k.as_str()) == Some("vnet") {
+        Learned::VNet(super::vnet::VNet::from_json(&v)?)
     } else {
         let mut w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
         w.resize(super::features::N, 0.0);
@@ -122,6 +126,9 @@ pub fn learned() -> Option<&'static Learned> {
         let v: serde_json::Value = serde_json::from_str(&text).ok()?;
         if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
             return super::mlp::Mlp::from_json(&v).map(Learned::Net);
+        }
+        if v.get("kind").and_then(|k| k.as_str()) == Some("vnet") {
+            return super::vnet::VNet::from_json(&v).map(Learned::VNet);
         }
         let w: Vec<f32> = v.get("w")?.as_array()?.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect();
         // older weights lack the newer features (listed last): they count for nothing
@@ -153,6 +160,7 @@ pub fn evaluate(b: &Battle) -> f32 {
                 let (a, c) = super::features::side_pair(b);
                 net.logit(&a, &c)
             }
+            Learned::VNet(net) => return net.value(b),
         };
         return 1.0 / (1.0 + (-z).exp());
     }
