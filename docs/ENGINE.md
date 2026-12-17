@@ -200,3 +200,13 @@ See the log at the end of this file.
   when its source has fainted or left; Synchronize passes the same status back (Toxic stays Toxic), allies included,
   but not Toxic Spikes'. The harness's tracker reads Showdown's Skill Swap line (`|-activate|A|Skill Swap|B's|A's|[of]
   B`). Real teams: 11,998 of 12,000 games identical (four seeds, three RNG values), against 372-379 of 400 before.
+- Dec 17, search depth and time. A persistent SM-MCTS tree with regret matching (`src/search/mcts.rs`, open-loop:
+  nodes by joint-choice path and the shape of the next turn's options, chance re-sampled each visit): pure from the
+  root (`mcts:MS`) it gets ~3,000 iterations a move at 150 ms and the 68 x 75 root leaves nearly every visit on a
+  new child (20-20 against search:150, 40 games). As the lookahead below the root's matrix game (`search:MS:t=N`,
+  replacing the one-sample nested matrix game): 56-44 at 150 ms (t=3, 100 games), 45-55 at 600 ms, and 489-511 at
+  40 ms over 1,000 games. Time itself: search:160 against search:40, 504-496 over 1,000 games (+3 Elo, +-21); the
+  tree at 600 ms against 150 ms 48-52. So more search buys nothing measurable: the evaluation (and what it can
+  see), not the search, limits play. `bench_search` times the pieces of a visit (real teams, contended machine):
+  full candidates 2.2 us, reduced candidates 12.8 us (damage calcs), one turn 11.3 us, evaluation 1.4 us; the tree
+  keys nodes by the cheap full lists and computes the reduced ones once per node.

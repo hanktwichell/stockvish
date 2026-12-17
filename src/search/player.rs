@@ -254,6 +254,42 @@ impl Player for SearchPlayer {
     }
 }
 
+/// SM-MCTS (`mcts::search_mcts`): spec `mcts:MS[:dN][:gX][:f][:max][:cut=X][:sN]`.
+pub struct MctsPlayer {
+    pub time_ms: u64,
+    pub max_iters: u64,
+    pub params: super::mcts::MctsParams,
+    pub rng: Xoshiro,
+    pub greedy_pick: bool,
+    pub cut: f32,
+    pub last: Option<SearchResult>,
+}
+
+impl Player for MctsPlayer {
+    fn name(&self) -> String {
+        format!("mcts{}ms/d{}", self.time_ms, self.params.depth)
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        if b.request != RequestKind::Move {
+            return super::replacement_for(b, side, &mut self.rng);
+        }
+        let c = b.legal_choices(side, false);
+        if c.len() == 1 {
+            return c[0];
+        }
+        let r = super::mcts::search_mcts(std::slice::from_ref(b), side, self.time_ms, self.max_iters, self.rng.next_u64(), &self.params);
+        let ch = if self.greedy_pick { r.best() } else { r.pick_cut(&mut self.rng, self.cut) };
+        self.last = Some(r);
+        ch
+    }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        super::preview::heuristic_preview(b, side, &mut self.rng)
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
+    }
+}
+
 /// A player from a spec: `random`, `greedy`, `search:MS[:dF][:max]` (dF: fraction of time on two-turn lookahead,
 /// default 0.5; max: play the most likely choice instead of sampling the mix).
 pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
@@ -264,6 +300,26 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
         "greedy" => Box::new(GreedyPlayer { rng }),
         "quick" => Box::new(QuickPlayer { rng, samples: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1) }),
         "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),
+        "mcts" => {
+            let num = |pre: &str| parts.iter().skip(2).find_map(|p| p.strip_prefix(pre).and_then(|x| x.parse::<f32>().ok()));
+            let mut params = super::mcts::MctsParams::default();
+            if let Some(d) = num("d") {
+                params.depth = d as u8;
+            }
+            if let Some(g) = num("g") {
+                params.gamma = g;
+            }
+            params.full_below = parts.contains(&"f");
+            Box::new(MctsPlayer {
+                time_ms: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(200),
+                max_iters: num("s").map(|x| x as u64).unwrap_or(0),
+                params,
+                rng,
+                greedy_pick: parts.contains(&"max"),
+                cut: num("cut=").unwrap_or(0.03),
+                last: None,
+            })
+        }
         "search" => {
             let ms = parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(200);
             let deep = parts.iter().find_map(|p| p.strip_prefix('d').and_then(|x| x.parse().ok())).unwrap_or(0.5);
@@ -277,6 +333,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                     max_sims: parts.iter().find_map(|p| p.strip_prefix('s').and_then(|x| x.parse().ok())).unwrap_or(0),
                     seed,
                     rollout: parts.iter().find_map(|p| p.strip_prefix("r=").and_then(|x| x.parse().ok())).unwrap_or(0),
+                    tree_depth: parts.iter().find_map(|p| p.strip_prefix("t=").and_then(|x| x.parse().ok())).unwrap_or(0),
                 },
                 rng,
                 last: None,

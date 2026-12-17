@@ -4,6 +4,7 @@
 //! weight.
 
 pub mod eval;
+pub mod mcts;
 pub mod features;
 pub mod mlp;
 pub mod nash;
@@ -238,11 +239,14 @@ pub struct SearchParams {
     /// The lookahead phase plays this many turns greedily after the pair instead of solving the next turn's matrix
     /// game (0: the matrix game).
     pub rollout: u16,
+    /// The lookahead phase visits a persistent SM-MCTS tree below each pair, this many turns deep (0: a fresh
+    /// one-sample matrix game per lookahead sample).
+    pub tree_depth: u8,
 }
 
 impl Default for SearchParams {
     fn default() -> Self {
-        SearchParams { time_ms: 1000, deep: 0.5, threads: 1, max_sims: 0, seed: 1, rollout: 0 }
+        SearchParams { time_ms: 1000, deep: 0.5, threads: 1, max_sims: 0, seed: 1, rollout: 0, tree_depth: 0 }
     }
 }
 
@@ -469,6 +473,44 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
     };
     let mut dsum = vec![0f64; n];
     let mut dcnt = vec![0u32; n];
+    // persistent lookahead trees, one per thread; a pair always goes to the same tree
+    let trees: Vec<std::sync::Mutex<mcts::Tree>> = (0..if p.tree_depth > 0 { threads } else { 0 })
+        .map(|_| std::sync::Mutex::new(mcts::Tree::new(mcts::MctsParams { depth: p.tree_depth, ..Default::default() })))
+        .collect();
+    let run_tree = |work: &[usize], round: u64| -> Vec<(usize, f32)> {
+        let one = |ti: usize, w: Vec<usize>| -> Vec<(usize, f32)> {
+            let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40) ^ 0x5EED);
+            let mut tree = trees[ti].lock().unwrap();
+            let before = tree.sims;
+            let out = w
+                .iter()
+                .map(|&idx| {
+                    let (d, a, c) = pair(idx);
+                    let mut t = *d;
+                    {
+                        let mut cx = Ctx::new(&mut rng);
+                        advance(&mut t, &mut cx, [a, c]);
+                    }
+                    (idx, tree.visit(idx as u64 ^ 0xA11CE, &t, p.tree_depth, &mut rng))
+                })
+                .collect();
+            cost.fetch_add(tree.sims - before + w.len() as u64, std::sync::atomic::Ordering::Relaxed);
+            out
+        };
+        if threads == 1 {
+            return one(0, work.to_vec());
+        }
+        std::thread::scope(|s| {
+            let hs: Vec<_> = (0..threads)
+                .map(|ti| {
+                    let w: Vec<usize> = work.iter().copied().filter(|i| i % threads == ti).collect();
+                    let one = &one;
+                    s.spawn(move || one(ti, w))
+                })
+                .collect();
+            hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+        })
+    };
     let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32]| {
         let m: Vec<f32> = (0..n)
             .map(|i| {
@@ -512,10 +554,17 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
                 })
                 .collect();
             // a nested matrix game is ~100 turns; a rollout a few, so it takes bigger batches between solves
-            let k = if p.rollout > 0 { (threads * 48).min(n) } else { (threads * 2).min(n) };
+            let k = if p.tree_depth > 0 {
+                (threads * 64).min(n)
+            } else if p.rollout > 0 {
+                (threads * 48).min(n)
+            } else {
+                (threads * 2).min(n)
+            };
             pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
             let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
-            for (idx, v) in run(&work, round, true) {
+            let res = if p.tree_depth > 0 { run_tree(&work, round) } else { run(&work, round, true) };
+            for (idx, v) in res {
                 dsum[idx] += v as f64;
                 dcnt[idx] += 1;
             }
