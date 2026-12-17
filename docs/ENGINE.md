@@ -44,7 +44,8 @@ information the search plays against (default 4 with `"cts": true`, 2 with open 
   matrix game, `nash::solve_blocks`).
 - **Human players' habits** (`src/search/human.rs`, `data/human_policy.json`): a model of how ladder players
   choose, fitted on ~70,000 open-sheet Champions games (Reg M-A and M-B, VGC-Bench's logs): for each active
-  Pokémon, a conditional logit over its legal options (Protect and its repeats, Fake Out, Tailwind and Trick Room,
+  Pokémon, a softmax over its legal options scored by a small network (32 hidden units, `fit_human_mlp.py`; a
+  linear logit with `fit_human.py`) on features of each option (Protect and its repeats, Fake Out, Tailwind and Trick Room,
   redirection, damage and KOs, targets, switch-in matchups, how often that species clicks that move), pair features
   for the two Pokémon together (double targets, Fake Out plus Tailwind, Helping Hand plus an attack), and at team
   preview how often each species leads, comes in the back or stays home. With `hp=X` (players) or `go ... human X`

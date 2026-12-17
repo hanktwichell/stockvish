@@ -62,6 +62,60 @@ fn idx(name: &str) -> usize {
     NAMES.iter().position(|n| *n == name).unwrap()
 }
 
+/// A small network for the option scores (`fit_human_mlp.py`): score = u . z + v . tanh(W z + b), z the option's
+/// features and its move rate, standardized.
+pub struct OptionMlp {
+    pub mean: Vec<f32>,
+    pub std: Vec<f32>,
+    pub u: Vec<f32>,
+    /// inputs x hidden, row-major (numpy's W)
+    pub w: Vec<f32>,
+    pub b: Vec<f32>,
+    pub v: Vec<f32>,
+}
+
+impl OptionMlp {
+    fn from_json(v: &serde_json::Value) -> Option<OptionMlp> {
+        let f = |k: &str| -> Option<Vec<f32>> {
+            let a = v.get(k)?.as_array()?;
+            let mut out = vec![];
+            for x in a {
+                match x.as_array() {
+                    Some(row) => out.extend(row.iter().map(|y| y.as_f64().unwrap_or(0.0) as f32)),
+                    None => out.push(x.as_f64()? as f32),
+                }
+            }
+            Some(out)
+        };
+        let m = OptionMlp { mean: f("mean")?, std: f("std")?, u: f("u")?, w: f("W")?, b: f("b")?, v: f("v")? };
+        let d = N + 1;
+        (m.mean.len() == d && m.std.len() == d && m.u.len() == d && m.w.len() == d * m.b.len() && m.v.len() == m.b.len())
+            .then_some(m)
+    }
+
+    fn score(&self, x: &[f32; N], rate: f32) -> f32 {
+        let h = self.b.len();
+        let mut z = [0f32; N + 1];
+        for i in 0..N {
+            z[i] = (x[i] - self.mean[i]) / self.std[i];
+        }
+        z[N] = (rate - self.mean[N]) / self.std[N];
+        let mut acc = self.b.clone();
+        let mut lin = 0f32;
+        for (i, &zi) in z.iter().enumerate() {
+            if zi == 0.0 {
+                continue;
+            }
+            lin += self.u[i] * zi;
+            let row = &self.w[i * h..(i + 1) * h];
+            for k in 0..h {
+                acc[k] += row[k] * zi;
+            }
+        }
+        lin + acc.iter().zip(&self.v).map(|(a, v)| a.tanh() * v).sum::<f32>()
+    }
+}
+
 /// The human policy's weights (`data/human_policy.json`): `w` for the features, and how often each Pokémon picks
 /// each move when it can (`rates`, "species|move", log rate; `move_rates` per move; switching is the move "switch"),
 /// weighted by `w_rate`.
@@ -75,6 +129,8 @@ pub struct HumanModel {
     pub w_pair: [f32; PN],
     /// Team preview: per base species, log rates of [lead, back, left out] (`preview`).
     pub preview: HashMap<SpeciesId, [f32; 3]>,
+    /// When present (`mlp`), scores the options in place of `w` and `w_rate`.
+    pub mlp: Option<OptionMlp>,
 }
 
 fn move_key(name: &str) -> Option<i32> {
@@ -141,6 +197,7 @@ impl HumanModel {
             }
         }
         Some(HumanModel {
+            mlp: v.get("mlp").and_then(OptionMlp::from_json),
             preview,
             w_pair,
             w,
@@ -176,7 +233,11 @@ impl HumanModel {
                     SlotChoice::Switch(_) => -1,
                     SlotChoice::Pass => -2,
                 };
-                x.iter().zip(self.w.iter()).map(|(a, b)| a * b).sum::<f32>() + self.w_rate * self.rate(m.base_species, mv)
+                let rate = self.rate(m.base_species, mv);
+                match &self.mlp {
+                    Some(n) => n.score(x, rate),
+                    None => x.iter().zip(self.w.iter()).map(|(a, b)| a * b).sum::<f32>() + self.w_rate * rate,
+                }
             })
             .collect();
         let mx = s.iter().cloned().fold(f32::MIN, f32::max);

@@ -8,6 +8,7 @@
 //! option's move, -1 a switch, -2 pass, -3 Struggle). A choice whose option can't be told (an unknown move, an ambiguous target)
 //! is left out.
 //!
+//! With --score, only the current model's log loss on the choices.
 //! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
 //! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
 //! probability of each, summed, then `human::PN` pair features) and OUT_PREFIX.pg (decision number, chosen).
@@ -33,8 +34,10 @@ fn fnv(s: &str) -> u64 {
 fn main() {
     let mut a: Vec<String> = std::env::args().collect();
     let pairs = a.iter().any(|x| x == "--pairs");
-    a.retain(|x| x != "--pairs");
-    let hm = if pairs { model() } else { None };
+    let score = a.iter().any(|x| x == "--score");
+    a.retain(|x| x != "--pairs" && x != "--score");
+    let hm = if pairs || score { model() } else { None };
+    let (mut ll_sum, mut ll_n) = (0f64, 0u64);
     let keep: u64 = a.get(3).and_then(|s| s.parse().ok()).unwrap_or(1).max(1);
     let min_rating: Option<i64> = a.get(4).and_then(|s| s.parse().ok());
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
@@ -150,6 +153,12 @@ fn main() {
                     *miss.entry(if act["switchTo"].is_string() { "switch" } else { "move" }).or_default() += 1;
                     continue;
                 };
+                if score {
+                    let q = hm.expect("data/human_policy.json").probs(b, p, &opts);
+                    ll_sum -= (q[c].max(1e-12) as f64).ln();
+                    ll_n += 1;
+                    continue;
+                }
                 if pairs {
                     matched.push((k, opts, c));
                     continue;
@@ -197,6 +206,9 @@ fn main() {
                 pair_decisions += 1;
             }
         }
+    }
+    if score {
+        eprintln!("{}: log loss {:.4} over {ll_n} choices", a[1], ll_sum / ll_n.max(1) as f64);
     }
     if pairs {
         eprintln!("{}: {pair_decisions} pair decisions ({PN} pair features)", a[1]);
