@@ -129,8 +129,10 @@ function actions(evs, activeAtStart) {
   const megas = new Set();
   for (const e of evs) if (e.type === 'mega') megas.add(`${e.side}:${e.mon}`);
   for (const e of evs) {
-    if (!['move', 'switch', 'cant'].includes(e.type)) continue;
     const key = `${e.side}:${e.mon}`;
+    // a Pokémon that faints before acting chose nothing we saw; its replacement isn't a choice
+    if (e.type === 'faint') done.add(key);
+    if (!['move', 'switch', 'cant'].includes(e.type)) continue;
     if (e.type === 'switch') {
       // a switch action replaces the Pokémon that was in that slot at the turn's start
       const slot = e.slot === 'a' ? 0 : e.slot === 'b' ? 1 : e.slot;

@@ -6,6 +6,7 @@
 pub mod eval;
 pub mod mcts;
 pub mod features;
+pub mod human;
 pub mod mlp;
 pub mod nash;
 pub mod player;
@@ -242,11 +243,14 @@ pub struct SearchParams {
     /// The lookahead phase visits a persistent SM-MCTS tree below each pair, this many turns deep (0: a fresh
     /// one-sample matrix game per lookahead sample).
     pub tree_depth: u8,
+    /// Weight of the human policy (`human::model()`) in the opponent's play: the opponent plays it with this
+    /// probability and its best strategy otherwise (a restricted Nash response; 0: plain Nash).
+    pub human: f32,
 }
 
 impl Default for SearchParams {
     fn default() -> Self {
-        SearchParams { time_ms: 1000, deep: 0.5, threads: 1, max_sims: 0, seed: 1, rollout: 0, tree_depth: 0 }
+        SearchParams { time_ms: 1000, deep: 0.5, threads: 1, max_sims: 0, seed: 1, rollout: 0, tree_depth: 0, human: 0.0 }
     }
 }
 
@@ -421,6 +425,13 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
     }
     let theirs = theirs_k[0].clone();
     let (rows, cols) = (mine.len(), col_of.len());
+    // the human policy's play, per guess (block)
+    let lam = if p.human > 0.0 { p.human.min(1.0) } else { 0.0 };
+    let q_human: Vec<f32> = match human::model() {
+        Some(hm) if lam > 0.0 => dets.iter().zip(&theirs_k).flat_map(|(d, t)| hm.joint_probs(d, 1 - side, t)).collect(),
+        _ => vec![],
+    };
+    let lam = if q_human.is_empty() { 0.0 } else { lam };
     let n = rows * cols;
     let mut sum = vec![0f64; n];
     let mut cnt = vec![0u32; n];
@@ -524,6 +535,20 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
                 if side == 0 { v } else { 1.0 - v }
             })
             .collect();
+        let mut m = m;
+        if lam > 0.0 {
+            // the opponent plays the human policy with probability lam: each cell gets lam of that row's value
+            // against it
+            for &(start, len, _) in blocks.iter() {
+                for i in 0..rows {
+                    let r = &mut m[i * cols + start..i * cols + start + len];
+                    let v: f32 = r.iter().zip(&q_human[start..start + len]).map(|(a, q)| a * q).sum();
+                    for x in r.iter_mut() {
+                        *x = lam * v + (1.0 - lam) * *x;
+                    }
+                }
+            }
+        }
         let iters = if n > 4000 { 400 } else { 1000 };
         (nash::solve_blocks(&m, rows, &blocks, iters), m)
     };
@@ -549,7 +574,8 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
             let mut pri: Vec<(f32, usize)> = (0..n)
                 .map(|idx| {
                     let (i, j) = (idx / cols, idx % cols);
-                    let w = sol.row[i] * sol.col[j] + 1e-4 * (sol.row[i] + sol.col[j]);
+                    let cj = if lam > 0.0 { lam * q_human[j] + (1.0 - lam) * sol.col[j] } else { sol.col[j] };
+                    let w = sol.row[i] * cj + 1e-4 * (sol.row[i] + cj);
                     (w / (dcnt[idx] as f32 + 1.0), idx)
                 })
                 .collect();
@@ -578,7 +604,8 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
         let mut pri: Vec<(f32, usize)> = (0..n)
             .map(|idx| {
                 let (i, j) = (idx / cols, idx % cols);
-                let w = (sol.row[i] + er) * (sol.col[j] + ec);
+                let cj = if lam > 0.0 { lam * q_human[j] + (1.0 - lam) * sol.col[j] } else { sol.col[j] };
+                let w = (sol.row[i] + er) * (cj + ec);
                 (w / (cnt[idx] as f32 + 1.0).sqrt(), idx)
             })
             .collect();

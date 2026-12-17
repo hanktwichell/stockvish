@@ -134,6 +134,45 @@ impl Player for GreedyPlayer {
     }
 }
 
+/// Plays as the human policy (`human::model()`) predicts a ladder player would: each turn a draw from its
+/// probabilities over the legal choices (with `max`, the likeliest). Team preview as the heuristic's.
+pub struct HumanPlayer {
+    pub rng: Xoshiro,
+    pub greedy_pick: bool,
+}
+
+impl Player for HumanPlayer {
+    fn name(&self) -> String {
+        "human".into()
+    }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        super::preview::heuristic_preview(b, side, &mut self.rng)
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        let c = b.legal_choices(side, false);
+        if b.request != RequestKind::Move || c.len() < 2 {
+            return c[self.rng.random(c.len() as u32) as usize];
+        }
+        let hm = super::human::model().expect("data/human_policy.json");
+        let q = hm.joint_probs(b, side, &c);
+        if self.greedy_pick {
+            let i = (0..q.len()).max_by(|&a, &b| q[a].partial_cmp(&q[b]).unwrap()).unwrap();
+            return c[i];
+        }
+        let mut r = self.rng.random(1 << 24) as f32 / (1 << 24) as f32;
+        for (i, &x) in q.iter().enumerate() {
+            if r < x {
+                return c[i];
+            }
+            r -= x;
+        }
+        c[c.len() - 1]
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
+    }
+}
+
 /// Greedy play with a random team preview (to measure the preview heuristic).
 pub struct GreedyRandomPreview(pub GreedyPlayer);
 
@@ -299,6 +338,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
         "random" => Box::new(RandomPlayer { rng }),
         "greedy" => Box::new(GreedyPlayer { rng }),
         "quick" => Box::new(QuickPlayer { rng, samples: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1) }),
+        "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max") }),
         "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),
         "mcts" => {
             let num = |pre: &str| parts.iter().skip(2).find_map(|p| p.strip_prefix(pre).and_then(|x| x.parse::<f32>().ok()));
@@ -334,6 +374,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                     seed,
                     rollout: parts.iter().find_map(|p| p.strip_prefix("r=").and_then(|x| x.parse().ok())).unwrap_or(0),
                     tree_depth: parts.iter().find_map(|p| p.strip_prefix("t=").and_then(|x| x.parse().ok())).unwrap_or(0),
+                    human: parts.iter().find_map(|p| p.strip_prefix("hp=").and_then(|x| x.parse().ok())).unwrap_or(0.0),
                 },
                 rng,
                 last: None,

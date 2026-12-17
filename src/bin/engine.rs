@@ -100,7 +100,7 @@ fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, m
             }
         }
     }
-    let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0 });
+    let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human: 0.0 });
     let pick = r.pick(rng);
     writeln!(out, "info sims {} rows {} cols {} dets {} value {:.3} time {}", r.sims, r.choices.len(), r.opp_choices.len(), boards.len(), r.value, r.ms).ok();
     writeln!(out, "bestmove {}", b.choice_string(p.side, &pick)).ok();
