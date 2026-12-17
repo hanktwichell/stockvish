@@ -2,7 +2,8 @@
 //! `vgen OUT GAMES THREADS SPEC_A SPEC_B [EPS] [SEED] [TEAMS]`.
 //! Writes, per move request, little-endian f32s: the result for side 0 (1, 0, 0.5), the turn, then `vnet::ROW`
 //! encoded features. With EPS, each side plays a random legal choice that often. TEAMS: a team file, or several
-//! separated by commas.
+//! separated by commas. With `VGEN_VALUES=1`, also `OUT.v`: per row, side 0's expected result by the players' own
+//! searches at that position (the mean of both sides' where both searched; NaN where neither did).
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -32,7 +33,11 @@ fn main() {
     if teams.len() < before {
         eprintln!("skipped {} teams of fewer than 4 Pokémon", before - teams.len());
     }
-    let w = Mutex::new(std::io::BufWriter::new(std::fs::File::create(&out).unwrap()));
+    let values = std::env::var("VGEN_VALUES").is_ok();
+    let w = Mutex::new((
+        std::io::BufWriter::new(std::fs::File::create(&out).unwrap()),
+        values.then(|| std::io::BufWriter::new(std::fs::File::create(format!("{out}.v")).unwrap())),
+    ));
     let next = AtomicUsize::new(0);
     let positions = AtomicUsize::new(0);
     std::thread::scope(|s| {
@@ -57,6 +62,7 @@ fn main() {
                     b.team_preview(&mut cx, picks);
                 }
                 let mut rows: Vec<f32> = vec![];
+                let mut vals: Vec<f32> = vec![];
                 let mut steps = 0;
                 let mut x = [0f32; ROW];
                 while !b.ended && steps < 300 {
@@ -68,6 +74,15 @@ fn main() {
                         rows.extend_from_slice(&x);
                     }
                     let mut ch = [p[0].choose(&b, 0), p[1].choose(&b, 1)];
+                    if b.request == RequestKind::Move {
+                        let v = match (p[0].last_value(), p[1].last_value()) {
+                            (Some(a), Some(c)) => 0.5 * (a + 1.0 - c),
+                            (Some(a), None) => a,
+                            (None, Some(c)) => 1.0 - c,
+                            (None, None) => f32::NAN,
+                        };
+                        vals.push(v);
+                    }
                     for s in 0..2 {
                         if (r.random(1_000_000) as f64) < eps * 1e6 {
                             let l = b.legal_choices(s, false);
@@ -95,7 +110,12 @@ fn main() {
                 }
                 let bytes: Vec<u8> = rows.iter().flat_map(|v| v.to_le_bytes()).collect();
                 positions.fetch_add(rows.len() / (ROW + 2), Ordering::Relaxed);
-                w.lock().unwrap().write_all(&bytes).unwrap();
+                let mut g = w.lock().unwrap();
+                g.0.write_all(&bytes).unwrap();
+                if let Some(f) = g.1.as_mut() {
+                    let vb: Vec<u8> = vals.iter().flat_map(|v| v.to_le_bytes()).collect();
+                    f.write_all(&vb).unwrap();
+                }
             });
         }
     });

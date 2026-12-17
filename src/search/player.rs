@@ -16,6 +16,10 @@ pub trait Player: Send {
         random_preview(b.sides[side].n as usize, self.rng())
     }
     fn rng(&mut self) -> &mut Xoshiro;
+    /// The searching side's expected result from its last `choose`, when it searched (self-play value targets).
+    fn last_value(&self) -> Option<f32> {
+        None
+    }
 }
 
 pub fn random_preview(n: usize, rng: &mut Xoshiro) -> TeamChoice {
@@ -276,6 +280,7 @@ impl Player for SearchPlayer {
     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
         let c = b.legal_choices(side, false);
         if c.len() == 1 {
+            self.last = None;
             return c[0];
         }
         self.params.seed = self.rng.next_u64();
@@ -290,6 +295,9 @@ impl Player for SearchPlayer {
     }
     fn rng(&mut self) -> &mut Xoshiro {
         &mut self.rng
+    }
+    fn last_value(&self) -> Option<f32> {
+        self.last.as_ref().map(|r| r.value)
     }
 }
 

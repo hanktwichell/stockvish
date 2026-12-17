@@ -9,6 +9,7 @@ Each DATA.bin row: result for side 0, turn, then the encoded position (vnet::ROW
 file is held out. Reports held-out log loss beside the linear evaluation's (data/eval_weights.json) on the same rows.
 """
 import json
+import os
 import re
 import sys
 
@@ -24,15 +25,24 @@ FG = int(re.search(r'pub const FG: usize = (\d+);', SRC).group(1))
 ROW = 8 * MF + 2 * SG + FG
 
 
-def load(paths, test_frac):
-    tr, te = [], []
+def load(paths, test_frac, vblend=0.0):
+    """Train and test rows, and the train targets: the game result, blended with the searches' own values
+    (`vgen` with VGEN_VALUES, the file beside the data's `.v`) by `vblend` where there is one. Test is on results."""
+    tr, te, tt = [], [], []
     for p in paths:
         a = np.fromfile(p, dtype='<f4')
         a = a[: len(a) // (ROW + 2) * (ROW + 2)].reshape(-1, ROW + 2)
         k = int(len(a) * (1 - test_frac))
+        t = a[:k, 0].copy()
+        if vblend > 0 and os.path.exists(p + '.v'):
+            v = np.fromfile(p + '.v', dtype='<f4')[:len(a)][:k]
+            ok = np.isfinite(v)
+            t[ok] = (1 - vblend) * t[ok] + vblend * np.clip(v[ok], 0, 1)
+            print(f'{p}: {ok.sum()} of {k} targets blended with search values', file=sys.stderr)
         tr.append(a[:k])
         te.append(a[k:])
-    return np.concatenate(tr), np.concatenate(te)
+        tt.append(t)
+    return np.concatenate(tr), np.concatenate(te), np.concatenate(tt)
 
 
 class Net(nn.Module):
@@ -95,7 +105,7 @@ def linear_ll(rows):
 
 
 def evaluate(wpath, paths):
-    rows, _ = load(paths, 0.0)
+    rows, _, _ = load(paths, 0.0)
     net = load_net(wpath)
     with torch.no_grad():
         x = torch.from_numpy(rows[:, 2:].copy())
@@ -111,7 +121,7 @@ def main():
     if a[0] == '--eval':
         return evaluate(a[1], a[2:])
     out = a[0]
-    opts = {'h1': 32, 'h2': 64, 'epochs': 6, 'test-frac': 0.05, 'init': None, 'lr': 2e-3}
+    opts = {'h1': 32, 'h2': 64, 'epochs': 6, 'test-frac': 0.05, 'init': None, 'lr': 2e-3, 'vblend': 0.0}
     paths = []
     i = 1
     while i < len(a):
@@ -123,7 +133,7 @@ def main():
             paths.append(a[i])
             i += 1
     torch.manual_seed(1)
-    tr, te = load(paths, opts['test-frac'])
+    tr, te, ttr = load(paths, opts['test-frac'], opts['vblend'])
     print(f'{len(tr)} train, {len(te)} test positions', file=sys.stderr)
     mean, std = stats(tr[:, 2:])
     net = Net(opts['h1'], opts['h2'], mean, std)
@@ -136,7 +146,7 @@ def main():
             net.head.bias.copy_(torch.tensor(w['b2']))
             net.v.weight.copy_(torch.tensor(w['v']).unsqueeze(0))
     xtr = torch.from_numpy(tr[:, 2:].copy())
-    ytr = torch.from_numpy(tr[:, 0].copy())
+    ytr = torch.from_numpy(ttr)
     xte = torch.from_numpy(te[:, 2:].copy())
     yte = torch.from_numpy(te[:, 0].copy())
     lw = np.array(json.load(open('data/eval_weights.json'))['w'], dtype=np.float32)
