@@ -1,0 +1,14 @@
+{
+  "name": "vgc-engine",
+  "version": "0.1.0",
+  "description": "Pokémon Champions (VGC Reg M-D) damage calculator, team validator and team-building analysis",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "extract": "node scripts/extract-data.mjs",
+    "test": "node --test test/*.test.mjs",
+    "validate": "node scripts/validate.mjs teams/*.txt",
+    "analyze": "node scripts/analyze.mjs"
+  }
+}
