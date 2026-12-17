@@ -84,8 +84,9 @@ Unburden fires off the opponent's Indeedee-F. Overall it ties team A (71.9% agai
 plans, 79% against 78% in the 600-game check), but its matchups differ: it beats the Indeedee-F / Armarouge /
 Gardevoir teams team A loses (41st Las Vegas: 62% against 15%) and does worse against Kingambit / Garchomp teams
 (27th Las Vegas: 20% against 92%). The ladder takes one team, so pick by the meta: A in general, A-Volcarona if
-Psychic Terrain teams are what you meet most. Its sets come from the evolution as they are (Volcarona has no Fire
-move): read them as a matchup answer, not a polished team.
+Psychic Terrain teams are what you meet most. Volcarona carries no Fire move on purpose: with Heat Wave for Struggle
+Bug the team scored 73% against 78.5% on the same 600 games, and with Heat Wave and Giga Drain for Rage Powder 71%
+(Dragonite already has Heat Wave; Struggle Bug's spread Sp. Atk drop and Rage Powder do more).
 
 ## B: Milotic / Indeedee-F / Mega Dragonite / Basculegion / Rillaboom / Sneasler
 
