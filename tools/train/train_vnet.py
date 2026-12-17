@@ -3,6 +3,7 @@
 
     train_vnet.py OUT.json DATA.bin [DATA.bin ...] [--h1 32] [--h2 64] [--epochs 6] [--test-frac 0.05]
                   [--init W.json]
+    train_vnet.py --eval W.json DATA.bin [...]   (log loss of trained weights on all rows, beside the linear one's)
 
 Each DATA.bin row: result for side 0, turn, then the encoded position (vnet::ROW floats). The last test-frac of each
 file is held out. Reports held-out log loss beside the linear evaluation's (data/eval_weights.json) on the same rows.
@@ -73,8 +74,42 @@ def stats(x):
     return mean, std
 
 
+def load_net(path):
+    w = json.load(open(path))
+    net = Net(w['h1'], w['h2'], np.array(w['mean'], np.float32), np.array(w['std'], np.float32))
+    with torch.no_grad():
+        net.enc.weight.copy_(torch.tensor(w['w1']).T)
+        net.enc.bias.copy_(torch.tensor(w['b1']))
+        net.head.weight.copy_(torch.tensor(w['w2']).T)
+        net.head.bias.copy_(torch.tensor(w['b2']))
+        net.v.weight.copy_(torch.tensor(w['v']).unsqueeze(0))
+    return net
+
+
+def linear_ll(rows):
+    lw = np.array(json.load(open('data/eval_weights.json'))['w'], dtype=np.float32)
+    lin = rows[:, 2 + 8 * MF + 6: 2 + 8 * MF + 6 + LIN_N] - rows[:, 2 + 8 * MF + SG + 6: 2 + 8 * MF + SG + 6 + LIN_N]
+    p = 1 / (1 + np.exp(-(lin @ lw)))
+    y = rows[:, 0]
+    return float(-np.mean(y * np.log(np.clip(p, 1e-7, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-7, 1))))
+
+
+def evaluate(wpath, paths):
+    rows, _ = load(paths, 0.0)
+    net = load_net(wpath)
+    with torch.no_grad():
+        x = torch.from_numpy(rows[:, 2:].copy())
+        p = torch.sigmoid(torch.cat([net.logit(x[k:k + 8192]) for k in range(0, len(x), 8192)])).numpy()
+    y = rows[:, 0]
+    ll = float(-np.mean(y * np.log(np.clip(p, 1e-7, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-7, 1))))
+    print(json.dumps({'rows': len(rows), 'vnet_logloss': ll, 'linear_logloss': linear_ll(rows),
+                      'vnet_acc': float(((p > 0.5) == (y > 0.5)).mean())}))
+
+
 def main():
     a = sys.argv[1:]
+    if a[0] == '--eval':
+        return evaluate(a[1], a[2:])
     out = a[0]
     opts = {'h1': 32, 'h2': 64, 'epochs': 6, 'test-frac': 0.05, 'init': None, 'lr': 2e-3}
     paths = []

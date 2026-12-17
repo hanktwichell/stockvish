@@ -237,3 +237,15 @@ See the log at the end of this file.
     In Showdown against agent 2's heuristic player (300 ms, real teams, 360 paired games over two seeds):
     309-51 (85.8%) with hp=0.9 against 273-87 (75.8%) without. The engine now uses 0.9 by default
     (`VGC_HUMAN_WEIGHT` or `go ... human X` to change it).
+- Dec 17, value network (`search::vnet`, `data/vnet_weights.json`, now the default evaluation; `VGC_EVAL=linear`
+  for the old one). Per-Pokémon features (64: HP, status, boosts, stats, types, item and role flags, rough damage
+  dealt to and taken from each foe, speed against the foes on the field) through a shared 32-unit layer, summed per
+  side (all, and those on the field); a 64-unit head over both sides' sums, each side's conditions and the 28 linear
+  features, and the field; antisymmetric. Data: `vgen` (self-play, `quick` against `quick` with 10% random choices,
+  150,000 games, 522,000 positions) and the human games (`logfeat --vnet`, 490,000 positions); `train_vnet.py`
+  (torch, CPU, under a minute an epoch). Held-out log loss: on self-play positions 0.389 against the linear
+  evaluation's 0.453; on Reg M-B human games 0.523 against 0.559. About 8 us an evaluation against 1.5 us.
+  Arena, real teams, 40 ms, human prior on both sides: against the linear evaluation 558-442 (+40 Elo, 1,000
+  games); against the human-policy bot 873-127 (linear 861-139). Networks trained on one source only: self-play
+  only 503-497 against linear and 898-102 against the bot (it does no better than linear on human positions,
+  0.560); human only 889-111 against the bot. The mixed and self-play networks tie, 500-500.

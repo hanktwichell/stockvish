@@ -86,7 +86,8 @@ fn eff_speed(b: &Battle, s: usize, m: &Mon) -> f32 {
     }
 }
 
-fn mon_features(b: &Battle, s: usize, i: usize, out: &mut [f32]) {
+/// `hit[s][i][j]`: `rough_hit` of side s's Pokémon i on the other side's j.
+fn mon_features(b: &Battle, s: usize, i: usize, hit: &[[[f32; 4]; 4]; 2], out: &mut [f32]) {
     let k = ids();
     let d = dex();
     let side = &b.sides[s];
@@ -116,17 +117,25 @@ fn mon_features(b: &Battle, s: usize, i: usize, out: &mut [f32]) {
     }
     let my_speed = eff_speed(b, s, m);
     out[18] = my_speed / 200.0;
-    let foes: Vec<&Mon> = b.sides[o].mons[..b.sides[o].n as usize].iter().filter(|f| f.alive()).collect();
-    let foe_active: Vec<&Mon> = foes.iter().copied().filter(|f| f.active).collect();
-    out[19] = foe_active.iter().filter(|f| my_speed > eff_speed(b, o, f)).count() as f32 / 2.0;
+    let on = b.sides[o].n as usize;
+    let mut foe_alive = 0f32;
+    let mut faster = 0f32;
     let mut dealt_act = 0f32;
     let mut dealt_sum = 0f32;
     let mut kos = 0f32;
     let mut taken_all = 0f32;
     let mut taken_act = 0f32;
     let mut threats = 0f32;
-    for f in &foes {
-        let x = rough_hit(m, f);
+    for j in 0..on.min(4) {
+        let f = &b.sides[o].mons[j];
+        if !f.alive() {
+            continue;
+        }
+        foe_alive += 1.0;
+        if f.active && my_speed > eff_speed(b, o, f) {
+            faster += 1.0;
+        }
+        let x = hit[s][i][j];
         dealt_sum += x;
         if x >= 1.0 {
             kos += 1.0;
@@ -134,7 +143,7 @@ fn mon_features(b: &Battle, s: usize, i: usize, out: &mut [f32]) {
         if f.active {
             dealt_act = dealt_act.max(x);
         }
-        let y = rough_hit(f, m);
+        let y = hit[o][j][i];
         taken_all = taken_all.max(y);
         if f.active {
             taken_act = taken_act.max(y);
@@ -143,8 +152,9 @@ fn mon_features(b: &Battle, s: usize, i: usize, out: &mut [f32]) {
             threats += 1.0;
         }
     }
+    out[19] = faster / 2.0;
     out[20] = dealt_act;
-    out[21] = if foes.is_empty() { 0.0 } else { dealt_sum / foes.len() as f32 };
+    out[21] = if foe_alive == 0.0 { 0.0 } else { dealt_sum / foe_alive };
     out[22] = kos / 4.0;
     out[23] = taken_all;
     out[24] = taken_act;
@@ -192,10 +202,25 @@ fn side_global(b: &Battle, s: usize, lin: &[f32; LIN_N], out: &mut [f32]) {
 /// The position as the network reads it (`ROW` floats, see `ROW`).
 pub fn encode(b: &Battle, out: &mut [f32]) {
     out[..ROW].fill(0.0);
+    let mut hit = [[[0f32; 4]; 4]; 2];
+    for s in 0..2 {
+        for i in 0..(b.sides[s].n as usize).min(4) {
+            let m = &b.sides[s].mons[i];
+            if !m.alive() {
+                continue;
+            }
+            for j in 0..(b.sides[1 - s].n as usize).min(4) {
+                let f = &b.sides[1 - s].mons[j];
+                if f.alive() {
+                    hit[s][i][j] = rough_hit(m, f);
+                }
+            }
+        }
+    }
     for s in 0..2 {
         for i in 0..(b.sides[s].n as usize).min(4) {
             let at = (s * 4 + i) * MF;
-            mon_features(b, s, i, &mut out[at..at + MF]);
+            mon_features(b, s, i, &hit, &mut out[at..at + MF]);
         }
     }
     let (la, lc) = side_pair(b);

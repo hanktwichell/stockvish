@@ -1,12 +1,15 @@
 //! Features of positions from human games (`tools/logs/ingest.js` records) in `selfgen`'s CSV format, so the
 //! evaluation trainers can fit on them: `logfeat IN.jsonl OUT.csv [MIN_RATING]`.
 //! With MIN_RATING, only battles where both players' ratings are known and at least that are kept.
+//! With --vnet, OUT gets the value network's rows instead (`vgen`'s binary format).
 use std::io::{BufRead, Write};
 use vgc::position::from_json;
 use vgc::search::features::side_pair;
 
 fn main() {
-    let a: Vec<String> = std::env::args().collect();
+    let mut a: Vec<String> = std::env::args().collect();
+    let vnet = a.iter().any(|x| x == "--vnet");
+    a.retain(|x| x != "--vnet");
     let min_rating: Option<i64> = a.get(3).and_then(|s| s.parse().ok());
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
     let mut out = std::io::BufWriter::new(std::fs::File::create(&a[2]).unwrap());
@@ -39,6 +42,17 @@ fn main() {
         let b = &pos.battle;
         if b.ended || (0..2).any(|s| !(0..2).any(|k| b.is_active_alive(vgc::state::Pos::new(s, k)))) {
             skipped += 1;
+            continue;
+        }
+        if vnet {
+            let mut x = [0f32; vgc::search::vnet::ROW];
+            vgc::search::vnet::encode(b, &mut x);
+            let y: f32 = if v["winner"].as_i64() == Some(0) { 1.0 } else { 0.0 };
+            let t = v["turn"].as_i64().unwrap_or(0) as f32;
+            for f in [y, t].iter().chain(x.iter()) {
+                out.write_all(&f.to_le_bytes()).unwrap();
+            }
+            rows += 1;
             continue;
         }
         let (fa, fc) = side_pair(b);

@@ -87,7 +87,8 @@ fn mean_speed(b: &Battle, s: usize) -> f32 {
 }
 
 /// The learned evaluation: a linear model (`{"w": [...]}`) or the network (`{"kind": "mlp", ...}`), from
-/// data/eval_weights.json (built in); VGC_EVAL_WEIGHTS=path overrides it, VGC_EVAL=heuristic turns it off.
+/// data/vnet_weights.json (the value network, built in; VGC_EVAL=linear: the linear weights in
+/// data/eval_weights.json); VGC_EVAL_WEIGHTS=path overrides it, VGC_EVAL=heuristic turns it off.
 pub enum Learned {
     Linear(Vec<f32>),
     Net(super::mlp::Mlp),
@@ -121,7 +122,10 @@ pub fn learned() -> Option<&'static Learned> {
         }
         let text = match std::env::var("VGC_EVAL_WEIGHTS") {
             Ok(path) => std::fs::read_to_string(path).ok()?,
-            Err(_) => include_str!("../../data/eval_weights.json").to_string(),
+            Err(_) if std::env::var("VGC_EVAL").map_or(false, |v| v == "linear") => {
+                include_str!("../../data/eval_weights.json").to_string()
+            }
+            Err(_) => include_str!("../../data/vnet_weights.json").to_string(),
         };
         let v: serde_json::Value = serde_json::from_str(&text).ok()?;
         if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
