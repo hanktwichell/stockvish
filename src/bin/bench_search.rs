@@ -47,6 +47,12 @@ fn main() {
     time("reduced_candidates x2", &mut |b| reduced_candidates(b, 0).len() + reduced_candidates(b, 1).len());
     time("legal_choices x2", &mut |b| b.legal_choices(0, false).len() + b.legal_choices(1, false).len());
     time("evaluate", &mut |b| (eval::evaluate(b) > 0.5) as usize);
+    let mut x = [0f32; vgc::search::vnet::ROW];
+    time("vnet encode", &mut |b| {
+        vgc::search::vnet::encode(b, &mut x);
+        (x[0] > 0.5) as usize
+    });
+    time("linear features", &mut |b| (vgc::search::features::side_pair(b).0[0] > 0.5) as usize);
     let mut r = Xoshiro::new(9);
     time("one turn (random)", &mut |b| {
         let c0 = b.legal_choices(0, false);

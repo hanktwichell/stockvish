@@ -436,7 +436,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
     let n = rows * cols;
     let mut sum = vec![0f64; n];
     let mut cnt = vec![0u32; n];
-    let mut sims = 0u64;
+    let mut sims: u64;
     let threads = p.threads.max(1);
     let mut round = 0u64;
     let pair = |idx: usize| -> (&Battle, Choice, Choice) {

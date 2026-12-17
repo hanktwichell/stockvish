@@ -220,8 +220,17 @@ pub fn encode(b: &Battle, out: &mut [f32]) {
     f[9] = (b.turn as f32 / 20.0).min(1.5);
 }
 
+/// Hidden sizes (the trainer's defaults; other sizes are refused).
+pub const H1: usize = 32;
+pub const H2: usize = 64;
+
 /// The network's weights (`train_vnet.py`'s JSON).
 pub struct VNet {
+    w1c: Vec<[f32; H1]>,
+    b1c: [f32; H1],
+    w2c: Vec<[f32; H2]>,
+    b2c: [f32; H2],
+    vc: [f32; H2],
     h1: usize,
     h2: usize,
     mean: Vec<f32>,
@@ -248,6 +257,11 @@ impl VNet {
             Some(out)
         };
         let n = VNet {
+            w1c: vec![],
+            b1c: [0.0; H1],
+            w2c: vec![],
+            b2c: [0.0; H2],
+            vc: [0.0; H2],
             h1: v.get("h1")?.as_u64()? as usize,
             h2: v.get("h2")?.as_u64()? as usize,
             mean: f("mean")?,
@@ -265,37 +279,81 @@ impl VNet {
             && n.w2.len() == (4 * n.h1 + 2 * SG + FG) * n.h2
             && n.b2.len() == n.h2
             && n.v.len() == n.h2;
-        ok.then_some(n)
+        if !ok || n.h1 != H1 || n.h2 != H2 {
+            return None;
+        }
+        Some(n.folded())
     }
 
-    /// Per side: [sum of the encoded Pokémon, sum of the encoded active ones], 2 h1 each.
-    fn sides(&self, x: &[f32]) -> [Vec<f32>; 2] {
-        let h1 = self.h1;
-        let mut out = [vec![0f32; 2 * h1], vec![0f32; 2 * h1]];
-        let mut hid = vec![0f32; h1];
+    /// Folds the input standardization into the first layers, so inputs are read raw and zeros can be skipped:
+    /// w' = w / std, b' = b - sum(w * mean / std). Afterwards mean = 0 and std = 1.
+    fn folded(mut self) -> VNet {
+        let (h1, h2) = (self.h1, self.h2);
+        for j in 0..MF {
+            let (m, sd) = (self.mean[j], self.std[j]);
+            for k in 0..h1 {
+                let w = self.w1[j * h1 + k] / sd;
+                self.w1[j * h1 + k] = w;
+                self.b1[k] -= w * m;
+            }
+        }
+        // head rows: 4 h1 side sums (raw), then side 0's SG, side 1's SG (side 0's statistics), then FG
+        let stat_of_row = |r: usize| -> Option<usize> {
+            if r < 4 * h1 {
+                None
+            } else if r < 4 * h1 + 2 * SG {
+                Some(8 * MF + (r - 4 * h1) % SG)
+            } else {
+                Some(8 * MF + 2 * SG + (r - 4 * h1 - 2 * SG))
+            }
+        };
+        for r in 0..4 * h1 + 2 * SG + FG {
+            if let Some(at) = stat_of_row(r) {
+                let (m, sd) = (self.mean[at], self.std[at]);
+                for k in 0..h2 {
+                    let w = self.w2[r * h2 + k] / sd;
+                    self.w2[r * h2 + k] = w;
+                    self.b2[k] -= w * m;
+                }
+            }
+        }
+        self.mean.iter_mut().for_each(|x| *x = 0.0);
+        self.std.iter_mut().for_each(|x| *x = 1.0);
+        self.w1c = self.w1.chunks(H1).map(|c| c.try_into().unwrap()).collect();
+        self.b1c = self.b1[..].try_into().unwrap();
+        self.w2c = self.w2.chunks(H2).map(|c| c.try_into().unwrap()).collect();
+        self.b2c = self.b2[..].try_into().unwrap();
+        self.vc = self.v[..].try_into().unwrap();
+        self
+    }
+
+    /// Per side: [sum of the encoded Pokémon, sum of the encoded active ones], 2 H1 each.
+    fn sides(&self, x: &[f32]) -> [[f32; 2 * H1]; 2] {
+        let mut out = [[0f32; 2 * H1]; 2];
         for s in 0..2 {
             for i in 0..4 {
                 let at = (s * 4 + i) * MF;
                 if x[at] == 0.0 {
                     continue; // fainted or absent: encodes as nothing
                 }
-                hid.copy_from_slice(&self.b1);
+                let mut hid = self.b1c;
                 for j in 0..MF {
-                    let z = (x[at + j] - self.mean[at + j]) / self.std[at + j];
+                    let z = x[at + j];
                     if z == 0.0 {
                         continue;
                     }
-                    let row = &self.w1[j * h1..(j + 1) * h1];
-                    for k in 0..h1 {
+                    let row = &self.w1c[j];
+                    for k in 0..H1 {
                         hid[k] += row[k] * z;
                     }
                 }
                 let active = x[at + 2] > 0.5;
-                for k in 0..h1 {
+                let o = &mut out[s];
+                for k in 0..H1 {
                     let r = hid[k].max(0.0);
-                    out[s][k] += r;
+                    o[k] += r;
                     if active {
-                        out[s][h1 + k] += r;
+                        o[H1 + k] += r;
                     }
                 }
             }
@@ -304,35 +362,22 @@ impl VNet {
     }
 
     fn head(&self, a: &[f32], c: &[f32], ga: &[f32], gc: &[f32], f: &[f32]) -> f32 {
-        let h2 = self.h2;
-        let mut acc = self.b2.clone();
-        let mut add = |z: f32, row: usize| {
+        let mut acc = self.b2c;
+        let mut row = 0;
+        for &z in a.iter().chain(c.iter()).chain(ga.iter()).chain(gc.iter()).chain(f.iter()) {
             if z != 0.0 {
-                let r = &self.w2[row * h2..(row + 1) * h2];
-                for k in 0..h2 {
+                let r = &self.w2c[row];
+                for k in 0..H2 {
                     acc[k] += r[k] * z;
                 }
             }
-        };
-        let mut row = 0;
-        for &z in a.iter().chain(c.iter()) {
-            add(z, row);
             row += 1;
         }
-        // both sides' features are standardized with the same statistics (stored in side 0's place), as in training
-        for blk in [ga, gc] {
-            for (j, &z) in blk.iter().enumerate() {
-                let at = 8 * MF + j;
-                add((z - self.mean[at]) / self.std[at], row);
-                row += 1;
-            }
+        let mut t = 0f32;
+        for k in 0..H2 {
+            t += acc[k].max(0.0) * self.vc[k];
         }
-        for (j, &z) in f.iter().enumerate() {
-            let at = 8 * MF + 2 * SG + j;
-            add((z - self.mean[at]) / self.std[at], row);
-            row += 1;
-        }
-        acc.iter().zip(&self.v).map(|(a, v)| a.max(0.0) * v).sum()
+        t
     }
 
     /// Win probability for side 0 of an encoded position.
