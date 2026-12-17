@@ -274,3 +274,9 @@ See the log at the end of this file.
   log loss per choice, M-A Bo3 part 0, unrated 1.719, under 1150 1.716, 1150-1300 1.718, 1300-1450 1.696, 1450 and
   up 1.694 (2,149 choices). Higher-rated players are a little more predictable, not less, and there are too few of
   their choices for a model of their own: the one model stays.
+- Dec 17, team build run 6 (`teams/built/run6.txt`): the value-network engine with the human prior as the fitness
+  player (`search:10:hp=0.9` both sides), 14 generations, population 24, 160 games a team, from runs 3-5, against
+  the real teams (twice) and agent 2's usage-v2 teams. It keeps team A's core and tries Volcarona for Indeedee-F.
+  Checked on 600 new games against the real teams (`search:20:hp=0.9` both sides): run 6's best five 0.70-0.79,
+  team A 0.78, team B 0.71. No better team than A; the fitness's 160 games pick winners by luck as much as by
+  strength (its top team scored 0.70 on the check).

@@ -159,10 +159,15 @@ Within one row the teams met the same opponents with the same seeds.
 | Showdown, the engine on both sides, all three runs above (300 games) | 60% | 52% | |
 | Showdown, agent 2's heuristic player on both sides (400 games) | | 66% | 68% |
 | Against agent 2's 100 usage-v2 teams (not in the build's gauntlet), quick (200 games) | | 83% | 75% |
+| Our simulator, the value-network engine with the human prior (search 20 ms) on both sides (600 games, Dec 17) | 78% | 71% | |
 
 Against good play expect these teams to be modest favourites against the published tournament teams (55-65% in
 Showdown with the engine on both sides), not crushing ones: the stronger the players, the smaller a team's edge.
 The quick player that scored teams in runs 1-3 overrated them; runs 4 and 5 scored with a search player.
+
+Run 6 (Dec 17: the value-network engine as the fitness player, 14 generations from runs 3-5) settled on team A
+with Volcarona (Flame Body, Quiver Dance, Rage Powder or Chople Berry) in Indeedee-F's place; on the same 600 games
+its best scored 79% against A's 78%, a tie, so A stays.
 
 Variants tried and rejected: Sneasler on Psychic Seed (Unburden off Indeedee's terrain) instead of Life Orb, 64%
 against 70% for team B on the same games (search 20 ms).
