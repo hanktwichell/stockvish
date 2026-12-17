@@ -270,3 +270,7 @@ See the log at the end of this file.
   (`t=3`) at 160 ms against none 298-302 (600 games). A better evaluation didn't make more search pay: between two
   players this close to the turn's equilibrium, the dice and the team matchup decide what's left. Strength now
   shows against players who aren't at equilibrium (the human-policy bot, agent 2's heuristic player, people).
+- Dec 17, the human policy by rating (`LOGACTS_SIDE_RATING=LO:HI logacts ... --score`, the player's own rating):
+  log loss per choice, M-A Bo3 part 0, unrated 1.719, under 1150 1.716, 1150-1300 1.718, 1300-1450 1.696, 1450 and
+  up 1.694 (2,149 choices). Higher-rated players are a little more predictable, not less, and there are too few of
+  their choices for a model of their own: the one model stays.

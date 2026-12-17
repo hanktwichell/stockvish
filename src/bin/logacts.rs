@@ -8,6 +8,8 @@
 //! option's move, -1 a switch, -2 pass, -3 Struggle). A choice whose option can't be told (an unknown move, an ambiguous target)
 //! is left out.
 //!
+//! With LOGACTS_SIDE_RATING=LO[:HI] set, only the choices of a side whose own rating is in [LO, HI) (0 for an
+//! unrated player).
 //! With --score, only the current model's log loss on the choices.
 //! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
 //! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
@@ -40,6 +42,10 @@ fn main() {
     let (mut ll_sum, mut ll_n) = (0f64, 0u64);
     let keep: u64 = a.get(3).and_then(|s| s.parse().ok()).unwrap_or(1).max(1);
     let min_rating: Option<i64> = a.get(4).and_then(|s| s.parse().ok());
+    let side_rating: Option<(i64, i64)> = std::env::var("LOGACTS_SIDE_RATING").ok().map(|x| {
+        let mut it = x.split(':').map(|y| y.parse::<i64>().unwrap());
+        (it.next().unwrap(), it.next().unwrap_or(i64::MAX))
+    });
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
     let mut ox = std::io::BufWriter::new(std::fs::File::create(format!("{}.x", a[2])).unwrap());
     let mut og = std::io::BufWriter::new(std::fs::File::create(format!("{}.g", a[2])).unwrap());
@@ -88,6 +94,12 @@ fn main() {
             continue;
         }
         for s in 0..2usize {
+            if let Some((lo, hi)) = side_rating {
+                let r = v["rating"].get(s).and_then(|x| x.as_i64()).unwrap_or(0);
+                if r < lo || r >= hi {
+                    continue;
+                }
+            }
             let mut matched: Vec<(usize, Vec<SlotChoice>, usize)> = vec![];
             for k in 0..2usize {
                 let act = &v["acts"][s][k];
