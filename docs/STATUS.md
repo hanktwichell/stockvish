@@ -21,7 +21,8 @@ regularly (`docs/agent2/STATUS.md`).
 - Against agent 2's heuristic player (damage calc, Fake Out, Protect, speed control, switching), 300 ms a turn:
   open sheets 46-14 (77%), closed 44-16 (73%); a larger closed-sheet run, 136-64 (68%, +131 Elo, 200 games).
 - Dec 17, same 360 paired games (two seeds, 300 ms, real teams): the original engine 273-87 (75.8%); with the
-  human-habits prior 309-51 (85.8%); with the prior and the value network (now the default) 333-27 (92.5%).
+  human-habits prior 309-51 (85.8%); with the prior and the value network 333-27 (92.5%). The value network's second generation (clean
+  self-play, Dec 17) beats the first 1,044-956 at 40 ms and 226-174 at 150 ms in the arena.
 - More time barely helps (1,000 ms against 250 ms: 30-30); the search settings are flat (lookahead share,
   rollouts, purifying the mix: all within +-30 Elo). The evaluation looks saturated on its 28 features.
 - The engine has not played people. Agent 2's ladder client (`harness/ladder.js`) is ready but has only run against

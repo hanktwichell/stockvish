@@ -252,3 +252,9 @@ See the log at the end of this file.
   A flaw in that data: `teams/pool/pool_real.txt` is a set pool (one Pokémon a line), and `vgen` read it as 377
   one-Pokémon teams, so part of the self-play games were one-on-one or lopsided. `vgen` now skips teams of fewer than
   four (`VGEN_DEBUG=1` prints each game's length and result); the next generation is trained on clean games.
+- Dec 17, value network, second generation (now `data/vnet_weights.json`): the same network trained on clean
+  self-play (`quick` against `quick`, 10% random, 120,000 games, 873,000 positions, every team of four or more from
+  `teams/real`, `teams/generated`, `teams/sample` and `teams/built`) and the human games. Reg M-B human positions:
+  log loss 0.507 (first generation 0.523, linear 0.559). Arena, real teams, human prior on both sides, against the
+  first generation: 1,044-956 at 40 ms (2,000 games, two seeds), 226-174 at 150 ms (+45 Elo); against the
+  human-policy bot 895-105.
