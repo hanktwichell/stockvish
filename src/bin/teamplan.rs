@@ -1,7 +1,8 @@
 //! A game plan for one team against each team of a gauntlet: `teamplan TEAMS GAUNTLET [team=N] [games=40]
-//! [threads=4] [ms=1500] [player=quick] [seed=1]`. For each opponent: what to bring and lead (the team preview
-//! matrix game, `ms` of playouts), and the win rate when the team previews that way and `player` plays both sides.
-//! Prints a Markdown table, worst matchups first.
+//! [threads=4] [ms=1500] [player=quick] [seed=1] [human=0.9]`. `human`: the weight of the human players' preview
+//! habits in the opponent's preview, as the engine's own (`engine`'s default). For each opponent: what to bring and
+//! lead (the team preview matrix game, `ms` of playouts), and the win rate when the team previews that way and
+//! `player` plays both sides. Prints a Markdown table, worst matchups first.
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -56,6 +57,7 @@ fn main() {
     let ms: u64 = get("ms", "1500").parse().unwrap();
     let player = get("player", "quick");
     let seed: u64 = get("seed", "1").parse().unwrap();
+    let human: f32 = get("human", "0.9").parse().unwrap();
     let teams = parse_team_file(&std::fs::read_to_string(&args[1]).unwrap()).unwrap();
     let (tname, ours) = &teams[get("team", "0").parse::<usize>().unwrap()];
     let gauntlet = parse_team_file(&std::fs::read_to_string(&args[2]).unwrap()).unwrap();
@@ -70,7 +72,7 @@ fn main() {
                 }
                 let theirs = &gauntlet[k].1;
                 let b = Battle::new([ours.as_slice(), theirs.as_slice()]);
-                let plan = preview_search(&b, 0, ms, 1, seed ^ k as u64, 3, 0.0);
+                let plan = preview_search(&b, 0, ms, 1, seed ^ k as u64, 3, human);
                 let mut r = Xoshiro::new(seed.wrapping_mul(0x9E3779B97F4A7C15) ^ k as u64);
                 let score: f32 = (0..games).map(|_| play(&player, ours, theirs, &plan, r.next_u64())).sum();
                 let mut order: Vec<usize> = (0..plan.options.len()).collect();
