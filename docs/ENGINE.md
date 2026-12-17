@@ -258,3 +258,15 @@ See the log at the end of this file.
   log loss 0.507 (first generation 0.523, linear 0.559). Arena, real teams, human prior on both sides, against the
   first generation: 1,044-956 at 40 ms (2,000 games, two seeds), 226-174 at 150 ms (+45 Elo); against the
   human-policy bot 895-105.
+- Dec 17, value network, third generation (not adopted). Self-play by the search player with the second
+  generation (`search:20` both sides, 10% random, 33,600 games, 232,000 positions; `VGEN_VALUES=1` also records
+  each search's own value, and `train_vnet.py --vblend X` mixes it into the targets), trained with the clean
+  `quick` games and the human games. Against the second generation: results only, 528-472 at 40 ms and 191-209 at
+  150 ms; results blended half with the search values, 493-507 and 210-190. Both within noise, so the second stays.
+  A network twice as wide (64 and 128 units) predicts no better (held-out log loss 0.4281 against 0.4285, Reg M-B
+  0.518 against 0.512): what is left of the error is the dice, or what the features don't show, not capacity.
+  In Showdown against agent 2's heuristic player (300 ms, seed 71, 160 games): 144-16 (the first generation 146-14).
+- Dec 17, time with the value network: search:160 against search:40 502-498 (1,000 games), the tree lookahead
+  (`t=3`) at 160 ms against none 298-302 (600 games). A better evaluation didn't make more search pay: between two
+  players this close to the turn's equilibrium, the dice and the team matchup decide what's left. Strength now
+  shows against players who aren't at equilibrium (the human-policy bot, agent 2's heuristic player, people).

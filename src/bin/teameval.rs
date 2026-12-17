@@ -1,5 +1,6 @@
 //! Scores each team of a file against a gauntlet: `teameval TEAMS GAUNTLET [games=200] [threads=4] [player=quick]
-//! [seed=1]`. Every team meets the same opponents with the same seeds, on both sides in turn; prints the score with
+//! [seed=1] [opp=SPEC]`. `opp` plays the gauntlet's side (default: `player`), e.g. `human` for opponents who play
+//! like the human games. Every team meets the same opponents with the same seeds, on both sides in turn; prints the score with
 //! a 95% interval, best first.
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -38,6 +39,7 @@ fn main() {
     let games: usize = get("games", "200").parse().unwrap();
     let threads: usize = get("threads", "4").parse().unwrap();
     let player = get("player", "quick");
+    let opp = get("opp", &player);
     let seed: u64 = get("seed", "1").parse().unwrap();
     let teams = parse_team_file(&std::fs::read_to_string(&args[1]).unwrap()).unwrap();
     let gauntlet = parse_team_file(&std::fs::read_to_string(&args[2]).unwrap()).unwrap();
@@ -56,7 +58,7 @@ fn main() {
                 let o = r.random(gauntlet.len() as u32) as usize;
                 let sd = r.next_u64();
                 let mut pa = from_spec(&player, sd ^ 0x55);
-                let mut pb = from_spec(&player, sd ^ 0xAA);
+                let mut pb = from_spec(&opp, sd ^ 0xAA);
                 let v = if g % 2 == 0 {
                     play(pa.as_mut(), pb.as_mut(), &teams[t].1, &gauntlet[o].1, sd)
                 } else {
