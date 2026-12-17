@@ -56,5 +56,6 @@ when threatened, speed control, matchup switching), 300 ms a turn:
 | Open team sheets | 46-14 | 77% (about +200 Elo) |
 | Closed team sheets | 44-16, then 136-64 over 200 games | 73%, 68% (about +130 Elo) |
 | Open sheets, with the human-habits prior and the value network (Dec 17) | 333-27 over 360 games | 92.5% |
+| Closed sheets, the same (Dec 17) | 172-28 over 200 games (139-61 without them) | 86% |
 
 The engine has not played people yet. The full log of results is at the end of `docs/ENGINE.md`.

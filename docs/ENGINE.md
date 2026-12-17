@@ -280,3 +280,6 @@ See the log at the end of this file.
   Checked on 600 new games against the real teams (`search:20:hp=0.9` both sides): run 6's best five 0.70-0.79,
   team A 0.78, team B 0.71. No better team than A; the fitness's 160 games pick winners by luck as much as by
   strength (its top team scored 0.70 on the check).
+- Dec 17, closed sheets in Showdown against agent 2's heuristic player (300 ms, real teams, seed 73, 200 paired
+  games): the engine now (value network, human prior 0.9) 172-28 (86%); the same games with the linear evaluation
+  and no prior (`VGC_EVAL=linear VGC_HUMAN_WEIGHT=0`) 139-61 (69.5%).
