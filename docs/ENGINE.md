@@ -249,3 +249,6 @@ See the log at the end of this file.
   games); against the human-policy bot 873-127 (linear 861-139). Networks trained on one source only: self-play
   only 503-497 against linear and 898-102 against the bot (it does no better than linear on human positions,
   0.560); human only 889-111 against the bot. The mixed and self-play networks tie, 500-500.
+  A flaw in that data: `teams/pool/pool_real.txt` is a set pool (one Pokémon a line), and `vgen` read it as 377
+  one-Pokémon teams, so part of the self-play games were one-on-one or lopsided. `vgen` now skips teams of fewer than
+  four (`VGEN_DEBUG=1` prints each game's length and result); the next generation is trained on clean games.

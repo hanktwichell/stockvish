@@ -26,6 +26,12 @@ fn main() {
     for f in files.split(',') {
         teams.extend(parse_team_file(&std::fs::read_to_string(f).unwrap()).unwrap());
     }
+    // a set pool (teams/pool) parses as one-Pokémon teams: only real teams make real games
+    let before = teams.len();
+    teams.retain(|t| t.1.len() >= 4);
+    if teams.len() < before {
+        eprintln!("skipped {} teams of fewer than 4 Pokémon", before - teams.len());
+    }
     let w = Mutex::new(std::io::BufWriter::new(std::fs::File::create(&out).unwrap()));
     let next = AtomicUsize::new(0);
     let positions = AtomicUsize::new(0);
@@ -70,6 +76,11 @@ fn main() {
                     }
                     let mut cx = Ctx::new(&mut rng);
                     b.choose(&mut cx, ch);
+                }
+                if std::env::var("VGEN_DEBUG").is_ok() {
+                    let alive = |s: usize| b.sides[s].mons[..b.sides[s].n as usize].iter().filter(|m| m.alive()).count();
+                    eprintln!("game {g}: steps {steps} turn {} ended {} winner {:?} alive {} {} n {} {} req {:?}",
+                        b.turn, b.ended, b.winner, alive(0), alive(1), b.sides[0].n, b.sides[1].n, b.request);
                 }
                 if !b.ended {
                     continue;
