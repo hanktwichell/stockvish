@@ -1,6 +1,6 @@
 //! Players for self-play and testing: random, greedy (most damage now), and the search engine.
 
-use super::{candidates, search, SearchParams, SearchResult};
+use super::{candidates, search, SearchParams, SearchResult, OPP_PRIOR};
 use crate::dex::*;
 use crate::rng::{FixedRng, Rng, Xoshiro};
 use crate::sim::choice::{Choice, SlotChoice, TeamChoice};
@@ -20,6 +20,9 @@ pub trait Player: Send {
     fn last_value(&self) -> Option<f32> {
         None
     }
+    /// What the opponent chose in the position `b` that `choose` was just asked about (players that learn about
+    /// their opponent during a game).
+    fn observe(&mut self, _b: &Battle, _side: usize, _opp: Choice) {}
 }
 
 pub fn random_preview(n: usize, rng: &mut Xoshiro) -> TeamChoice {
@@ -257,6 +260,8 @@ impl Player for QuickPlayer {
             value: sol.value,
             opp_choices: theirs,
             opp_policy: sol.col,
+            opp_eq: vec![],
+            opp_human: vec![],
             sims: (r * c) as u64,
             ms: 0,
         };
@@ -290,6 +295,13 @@ pub struct SearchPlayer {
     pub human_preview: bool,
     /// The preview search reads the human preview network, not only its per-species rates (spec `pn=1`).
     pub preview_net: bool,
+    /// Adapt the human prior to the opponent (spec `ad[=P]`): the prior's weight is `hp` times the belief that this
+    /// opponent plays like the human games rather than the equilibrium, which starts at P (default 0.8) and is
+    /// updated each turn by how likely its choice was under each (`observe`).
+    pub adapt: Option<f32>,
+    /// That belief, as log odds.
+    pub human_log_odds: f32,
+    pub base_human: f32,
 }
 
 impl Player for SearchPlayer {
@@ -317,6 +329,9 @@ impl Player for SearchPlayer {
             return c[0];
         }
         self.params.seed = self.rng.next_u64();
+        if self.adapt.is_some() {
+            self.params.human = self.base_human / (1.0 + (-self.human_log_odds).exp());
+        }
         super::eval::FORCE_HEURISTIC.with(|f| f.set(self.heuristic));
         super::eval::MODEL.with(|m| m.set(self.model));
         let r = search(b, side, &self.params);
@@ -331,6 +346,83 @@ impl Player for SearchPlayer {
     }
     fn last_value(&self) -> Option<f32> {
         self.last.as_ref().map(|r| r.value)
+    }
+    fn observe(&mut self, b: &Battle, side: usize, opp: Choice) {
+        if self.adapt.is_none() {
+            return;
+        }
+        let Some(r) = self.last.take() else { return };
+        let Some(j) = r.opp_choices.iter().position(|c| *c == opp) else { return };
+        let n = r.opp_choices.len() as f32;
+        let human = if r.opp_human.len() == r.opp_choices.len() {
+            r.opp_human.clone()
+        } else {
+            match super::human::model() {
+                Some(hm) => hm.joint_probs(b, 1 - side, &r.opp_choices),
+                None => return,
+            }
+        };
+        if r.opp_eq.len() != r.opp_choices.len() {
+            return;
+        }
+        let ph = 0.8 * human[j] + 0.2 / n;
+        let pe = 0.8 * r.opp_eq[j] + 0.2 / n;
+        self.human_log_odds = (self.human_log_odds + (ph / pe).ln()).clamp(-8.0, 8.0);
+        if std::env::var_os("VGC_ADAPT_DEBUG").is_some() {
+            eprintln!("adapt turn {} ph {:.3} pe {:.3} belief {:.3}", b.turn, ph, pe, 1.0 / (1.0 + (-self.human_log_odds).exp()));
+        }
+    }
+}
+
+/// The engine's exploiter (spec `x:MS:OPP_MS[:hp=X]`): it knows how the engine (`search:OPP_MS:hp=X`) plays, runs
+/// the engine's own search from the opponent's side to get the mix it will draw from (dust under 3% removed, as the
+/// engine does), and best-responds to that mix with a search of MS (the matrix game with the opponent's columns
+/// fixed to the mix). A measure of how exploitable the engine's turn-by-turn play is.
+pub struct ExploitPlayer {
+    pub ms: u64,
+    pub opp: SearchParams,
+    pub rng: Xoshiro,
+}
+
+impl Player for ExploitPlayer {
+    fn name(&self) -> String {
+        format!("exploit{}ms/{}ms", self.ms, self.opp.time_ms)
+    }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        super::preview::heuristic_preview(b, side, &mut self.rng)
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        let c = b.legal_choices(side, false);
+        if c.len() == 1 {
+            return c[0];
+        }
+        let o = 1 - side;
+        let oc = b.legal_choices(o, false);
+        let mut prior: Vec<(Choice, f32)> = if oc.len() == 1 {
+            vec![(oc[0], 1.0)]
+        } else {
+            let mut op = self.opp.clone();
+            op.seed = self.rng.next_u64();
+            let r = search(b, o, &op);
+            let tot: f32 = r.policy.iter().filter(|&&q| q >= 0.03).sum();
+            if tot > 0.0 {
+                r.choices.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.03).map(|(c, &q)| (*c, q / tot)).collect()
+            } else {
+                vec![(r.best(), 1.0)]
+            }
+        };
+        prior.retain(|x| x.1 > 0.0);
+        let mut p = self.opp.clone();
+        p.time_ms = self.ms;
+        p.human = 1.0;
+        p.seed = self.rng.next_u64();
+        OPP_PRIOR.with(|x| *x.borrow_mut() = Some(prior));
+        let r = search(b, side, &p);
+        OPP_PRIOR.with(|x| *x.borrow_mut() = None);
+        r.best()
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
     }
 }
 
@@ -425,6 +517,28 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 preview_horizon: parts.iter().find_map(|p| p.strip_prefix("ph=").and_then(|x| x.parse().ok())).unwrap_or(3),
                 human_preview: parts.contains(&"pv=h"),
                 preview_net: parts.contains(&"pn=1"),
+                adapt: parts.iter().find_map(|p| {
+                    if *p == "ad" {
+                        Some(0.8)
+                    } else {
+                        p.strip_prefix("ad=").and_then(|x| x.parse().ok())
+                    }
+                }),
+                human_log_odds: {
+                    let p0: f32 = parts.iter().find_map(|p| p.strip_prefix("ad=").and_then(|x| x.parse().ok())).unwrap_or(0.8);
+                    (p0 / (1.0 - p0)).ln()
+                },
+                base_human: parts.iter().find_map(|p| p.strip_prefix("hp=").and_then(|x| x.parse().ok())).unwrap_or(0.0),
+            })
+        }
+        "x" => {
+            let ms = parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(40);
+            let oms = parts.get(2).and_then(|s| s.parse().ok()).unwrap_or(40);
+            let hp = parts.iter().find_map(|p| p.strip_prefix("hp=").and_then(|x| x.parse().ok())).unwrap_or(0.9);
+            Box::new(ExploitPlayer {
+                ms,
+                opp: SearchParams { time_ms: oms, deep: 0.5, threads: 1, max_sims: 0, seed, rollout: 0, tree_depth: 0, human: hp },
+                rng,
             })
         }
         _ => panic!("unknown player {spec}"),

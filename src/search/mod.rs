@@ -229,6 +229,12 @@ pub fn advance(b: &mut Battle, cx: &mut Ctx, ch: [Choice; 2]) {
     }
 }
 
+thread_local! {
+    /// The opponent's play as given (choice, probability), in place of the human policy for `SearchParams::human`'s
+    /// share: with human 1, the search best-responds to it (the exploiter, `player::ExploitPlayer`).
+    pub static OPP_PRIOR: std::cell::RefCell<Option<Vec<(Choice, f32)>>> = const { std::cell::RefCell::new(None) };
+}
+
 #[derive(Clone, Debug)]
 pub struct SearchParams {
     pub time_ms: u64,
@@ -263,6 +269,10 @@ pub struct SearchResult {
     pub value: f32,
     pub opp_choices: Vec<Choice>,
     pub opp_policy: Vec<f32>,
+    /// The opponent's equilibrium mix in the game without the human prior (block 0; `opp_policy` when the prior is
+    /// off; may be empty), and the human policy's probabilities of its choices (empty when not computed).
+    pub opp_eq: Vec<f32>,
+    pub opp_human: Vec<f32>,
     pub sims: u64,
     pub ms: u64,
 }
@@ -426,10 +436,19 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
     }
     let theirs = theirs_k[0].clone();
     let (rows, cols) = (mine.len(), col_of.len());
-    // the human policy's play, per guess (block)
+    // the human policy's play, per guess (block); or, with OPP_PRIOR set, that given play
     let lam = if p.human > 0.0 { p.human.min(1.0) } else { 0.0 };
-    let q_human: Vec<f32> = match human::model() {
-        Some(hm) if lam > 0.0 => dets.iter().zip(&theirs_k).flat_map(|(d, t)| hm.joint_probs(d, 1 - side, t)).collect(),
+    let prior = OPP_PRIOR.with(|o| o.borrow().clone());
+    let q_human: Vec<f32> = match (&prior, human::model()) {
+        (Some(pr), _) if lam > 0.0 => theirs_k
+            .iter()
+            .flat_map(|t| {
+                let q: Vec<f32> = t.iter().map(|c| pr.iter().find(|x| x.0 == *c).map_or(0.0, |x| x.1)).collect();
+                let z: f32 = q.iter().sum();
+                q.into_iter().map(move |x| if z > 0.0 { x / z } else { 1.0 / t.len() as f32 })
+            })
+            .collect(),
+        (None, Some(hm)) if lam > 0.0 => dets.iter().zip(&theirs_k).flat_map(|(d, t)| hm.joint_probs(d, 1 - side, t)).collect(),
         _ => vec![],
     };
     let lam = if q_human.is_empty() { 0.0 } else { lam };
@@ -523,7 +542,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
             hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
         })
     };
-    let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32]| {
+    let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
         let m: Vec<f32> = (0..n)
             .map(|i| {
                 let v = if dcnt[i] > 0 {
@@ -560,7 +579,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
         cnt[idx] += 1;
     }
     sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-    let (mut sol, _) = solve(&sum, &cnt, &dsum, &dcnt);
+    let (mut sol, _) = solve(&sum, &cnt, &dsum, &dcnt, lam);
     let budget = |sims: u64| (p.max_sims == 0 || sims < p.max_sims) && (t0.elapsed().as_millis() as u64) < p.time_ms;
     let shallow_ms = ((1.0 - p.deep.clamp(0.0, 1.0)) * p.time_ms as f32) as u64;
     while budget(sims) {
@@ -596,7 +615,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
                 dcnt[idx] += 1;
             }
             sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-            sol = solve(&sum, &cnt, &dsum, &dcnt).0;
+            sol = solve(&sum, &cnt, &dsum, &dcnt, lam).0;
             continue;
         }
         // spend samples where the equilibrium (and near-equilibrium) play is
@@ -620,15 +639,19 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
             cnt[idx] += 1;
         }
         sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-        sol = solve(&sum, &cnt, &dsum, &dcnt).0;
+        sol = solve(&sum, &cnt, &dsum, &dcnt, lam).0;
     }
     let opp_policy = sol.col[..theirs.len()].to_vec();
+    let opp_eq = if lam > 0.0 { solve(&sum, &cnt, &dsum, &dcnt, 0.0).0.col[..theirs.len()].to_vec() } else { opp_policy.clone() };
+    let opp_human = if q_human.len() >= theirs.len() { q_human[..theirs.len()].to_vec() } else { vec![] };
     SearchResult {
         choices: mine,
         policy: sol.row,
         value: sol.value,
         opp_choices: theirs,
         opp_policy,
+        opp_eq,
+        opp_human,
         sims,
         ms: t0.elapsed().as_millis() as u64,
     }

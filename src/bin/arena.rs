@@ -19,6 +19,8 @@ fn play(a: &mut dyn Player, b: &mut dyn Player, t0: &[vgc::team::PokemonSet], t1
         steps += 1;
         let c0 = a.choose(&battle, 0);
         let c1 = b.choose(&battle, 1);
+        a.observe(&battle, 0, c1);
+        b.observe(&battle, 1, c0);
         battle.choose(&mut cx, [c0, c1]);
     }
     (battle.winner, battle.turn)
