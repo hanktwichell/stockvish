@@ -58,6 +58,7 @@ export const TEAMS = [
 				},
 			},
 			{
+				tune: true,
 				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
 				notes: 'Grassy Seed fires on our own Rillaboom\'s terrain: +1 Def and Unburden doubles Speed (378) from turn 1.',
@@ -72,6 +73,7 @@ export const TEAMS = [
 				notes: 'Only 24 Spe is needed: Jolly Scarf 201 clears Mega Raichu-Y (200), Sneasler (189), Mega Froslass (189) and Whimsicott (184); the spare points go to HP.',
 			},
 			{
+				tune: true,
 				set: { species: 'Garchomp', item: 'Garchompite Z', ability: 'Rough Skin', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Draco Meteor', 'Earth Power', 'Power Gem', 'Protect'] },
 				notes: 'Mega Garchomp-Z (Dragon, Levitate, 223 Speed) is the second Mega option for Heatran/Raichu/Floette-mirror-heavy teams.',
@@ -85,11 +87,13 @@ export const TEAMS = [
 		summary: 'Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, Heatran/Rillaboom/Gholdengo core.',
 		members: [
 			{
+				tune: true,
 				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Fake Out', 'Zap Cannon', 'Focus Blast', 'Protect'] },
 				notes: 'No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss. Lightning Rod before Mega-evolving draws Regieleki\'s Electric attacks.',
 			},
 			{
+				tune: true,
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
 			},
@@ -119,11 +123,13 @@ export const TEAMS = [
 				},
 			},
 			{
+				tune: true,
 				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
 				notes: 'White Herb restores Close Combat drops and triggers Unburden.',
 			},
 			{
+				tune: true,
 				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
 					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
 				notes: 'Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively.',
@@ -145,10 +151,12 @@ export const TEAMS = [
 		summary: 'Indeedee-F Psychic Terrain shuts off Fake Out and Grassy Glide; Whimsicott Tailwind; Mega Charizard-Y or Mega Metagross + Regidrago Dragon Energy.',
 		members: [
 			{
+				tune: true,
 				set: { species: 'Charizard', item: 'Charizardite Y', ability: 'Blaze', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Heat Wave', 'Weather Ball', 'Solar Beam', 'Protect'] },
 			},
 			{
+				tune: true,
 				set: { species: 'Metagross', item: 'Metagrossite', ability: 'Clear Body', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Psychic Fangs', 'Iron Head', 'Stomping Tantrum', 'Protect'] },
 			},
@@ -177,11 +185,13 @@ export const TEAMS = [
 				notes: 'Psychic Terrain blocks priority into our grounded Pokémon: Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster Encore all fail.',
 			},
 			{
+				tune: { prefer: 'bulk' },
 				set: { species: 'Whimsicott', item: 'Focus Sash', ability: 'Prankster', nature: 'Timid',
 					sps: { hp: 32, def: 2, spe: 32 }, moves: ['Tailwind', 'Moonblast', 'Encore', 'Protect'] },
 				notes: 'Encore is itself blocked by our own Psychic Terrain against grounded targets; use it on turns without terrain or into Flying/Levitate foes.',
 			},
 			{
+				tune: true,
 				set: { species: 'Sneasler', item: 'Psychic Seed', ability: 'Unburden', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
 				notes: 'Psychic Seed on Indeedee\'s terrain: +1 SpD and Unburden from turn 1.',
@@ -207,10 +217,12 @@ export const TEAMS = [
 				},
 			},
 			{
+				tune: { minSpe: 139 },  // Sand Rush: 2x Speed must beat Regieleki (277)
 				set: { species: 'Excadrill', item: 'Focus Sash', ability: 'Sand Rush', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['High Horsepower', 'Iron Head', 'Rock Slide', 'Protect'] },
 			},
 			{
+				tune: true,
 				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
 					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
 				optimize: {
@@ -245,6 +257,7 @@ export const TEAMS = [
 				},
 			},
 			{
+				tune: true,
 				set: { species: 'Staraptor', item: 'Staraptite', ability: 'Intimidate', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Brave Bird', 'Close Combat', 'Tailwind', 'Protect'] },
 				notes: 'Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them.',
@@ -258,19 +271,23 @@ export const TEAMS = [
 		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners.',
 		members: [
 			{
+				tune: true,
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
 			},
 			{
+				tune: true,
 				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Fake Out', 'Close Combat', 'Dire Claw', 'Rock Slide'] },
 				notes: 'The Fake Out user: White Herb resets Close Combat drops and activates Unburden.',
 			},
 			{
+				tune: true,
 				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Fake Out', 'Zap Cannon', 'Focus Blast', 'Protect'] },
 			},
 			{
+				tune: true,
 				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Flare Blitz', 'Extreme Speed', 'Head Smash', 'Protect'] },
 				notes: 'Rock Head removes Head Smash and Flare Blitz recoil; Sash guarantees a hit.',
@@ -343,15 +360,18 @@ export const TEAMS = [
 				},
 			},
 			{
+				tune: true,
 				set: { species: 'Talonflame', item: 'Sharp Beak', ability: 'Gale Wings', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Tailwind', 'Flare Blitz', 'Brave Bird', 'Protect'] },
 				notes: 'Gale Wings priority Tailwind / Brave Bird at full HP: the fast mode when Trick Room is not wanted.',
 			},
 			{
+				tune: true,
 				set: { species: 'Terrakion', item: 'Expert Belt', ability: 'Justified', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Rock Slide', 'Close Combat', 'High Horsepower', 'Protect'] },
 			},
 			{
+				tune: true,
 				set: { species: 'Gengar', item: 'Gengarite', ability: 'Cursed Body', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Shadow Ball', 'Sludge Bomb', 'Icy Wind', 'Protect'] },
 				notes: 'Second Mega option: Shadow Tag traps the opposing pair.',

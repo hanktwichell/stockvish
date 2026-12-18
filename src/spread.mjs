@@ -13,7 +13,7 @@ import { Dex } from './dex.mjs';
 
 const STEP = 1;
 
-function meets(set, sps, nature, benches) {
+export function meets(set, sps, nature, benches) {
 	const mon = makePokemon({ ...set, sps, nature, mega: set.mega ?? !!Dex.item(set.item)?.megaStone });
 	for (const b of benches) {
 		if (b.survive) {

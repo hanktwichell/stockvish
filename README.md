@@ -13,12 +13,13 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `data/` | Champions species / moves / items / abilities / learnsets / type chart, extracted from Pokémon Showdown's `champions` mod (commit in `data/SOURCE.json`) |
 | `src/damage.mjs` | Gen 9 damage calculator with Champions rules (SP stat formula, Showdown's modifier order and 4096-based rounding, spread, weather, terrain, screens, Megas, abilities/items common in the format) |
 | `src/spread.mjs` | Exhaustive SP spread optimizer: max an objective subject to survive / KO / outspeed benchmarks |
+| `src/tune.mjs` | Spread tuner for sets without benchmarks: keeps every Speed relation, OHKO and 2HKO against the meta and moves the rest into surviving more meta attacks (`tune` in `teams/specs.mjs`) |
 | `src/team.mjs` | Showdown paste import/export and Reg M-D legality checks (roster, learnsets, items, Species/Item Clause, 32/66 SP limits) |
 | `src/analysis.mjs` | Team-vs-meta matchup matrix (a damage/coverage profile, not a win-rate model) |
 | `meta/threats.txt` | Top-25 Reg M-D threats with usage %, sets from Pikalytics tournament data (6,240 lists, 16 Dec 2026) |
 | `teams/specs.mjs` | Team definitions plus the benchmarks each spread is optimized for |
 | `src/battle.mjs` | Doubles battle simulator (team preview, Megas, speed/priority, Trick Room, Tailwind, Protect, Fake Out, redirection, weather/terrain, items, Champions status rules) |
-| `src/ai.mjs` | Pilots for the simulator: `HeuristicAI` (greedy) and `SearchAI` (1-turn lookahead) |
+| `src/ai.mjs` | Pilots for the simulator: `HeuristicAI` (greedy), `SearchAI` (1-turn lookahead) and a pool of six play styles built from them (`PILOTS`: greedy, lookahead, aggressive, cautious, minimax, erratic) |
 | `scripts/site.mjs`, `site/` | Builds the web page from the tournament results (`site/template.html` + data) |
 | `src/prep.mjs` | Matchup preparation: solves the bring / lead / Mega choice for a pairing as a zero-sum game, so team preview mixes its picks |
 | `src/tournament.mjs`, `scripts/tournament.mjs` | Parallel round-robin tournaments with Wilson confidence intervals |
@@ -32,10 +33,10 @@ Requires Node ≥ 20 and has no dependencies.
 ```bash
 npm test                                   # engine tests
 npm run validate                           # legality-check every team in teams/
-node scripts/build-teams.mjs               # re-optimize spreads → teams/*.txt + *.benchmarks.md
+node scripts/build-teams.mjs               # re-optimize / re-tune spreads → teams/*.txt + *.benchmarks.md
 node scripts/analyze.mjs teams/*.txt       # matchup tables vs meta/threats.txt
 node scripts/calc.mjs teams/floette-goodstuff.txt:Floette-Eternal meta/threats.txt:Sneasler "Moonblast"
-node scripts/tournament.mjs --ai search --games 100   # our teams vs the gauntlet (about 5 min on 4 cores)
+node scripts/tournament.mjs --games 72     # our teams vs the gauntlet, all six pilot styles (--pilots greedy,lookahead,... for a subset)
 node scripts/report.mjs                    # rebuild docs/RESULTS.md from results/*.json
 SHOWDOWN_PATH=../pokemon-showdown npm run extract   # refresh data/ from a Showdown checkout
 ```

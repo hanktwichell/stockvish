@@ -7,6 +7,7 @@ import { calcStat } from '../src/stats.mjs';
 import { makePokemon, calcDamage, getSpeed } from '../src/damage.mjs';
 import { parseTeam, validateTeam, exportTeam } from '../src/team.mjs';
 import { optimizeSpread } from '../src/spread.mjs';
+import { tuneSpread } from '../src/tune.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -86,6 +87,22 @@ test('spread optimizer meets benchmarks', () => {
 	assert.ok(total <= 66);
 	const floette = makePokemon({ species: 'Floette-Eternal', item: 'Floettite', mega: true, nature: r.nature, sps: r.sps });
 	assert.ok(calcDamage(sneasler, floette, 'Dire Claw').max < floette.stats.hp);
+});
+
+test('spread tuner keeps speed relations and KOs, and never loses survivals', () => {
+	const meta = parseTeam(fs.readFileSync(new URL('../meta/threats.txt', import.meta.url), 'utf8'));
+	const set = { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest', level: 50,
+		sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] };
+	const r = tuneSpread(set, meta);
+	assert.ok(r);
+	assert.ok(Object.values(r.sps).reduce((a, b) => a + b, 0) <= 66 && Object.values(r.sps).every(v => v <= 32));
+	assert.ok(r.info.survivedAfter >= r.info.survivedBefore);
+	const before = makePokemon(set), after = makePokemon({ ...set, sps: r.sps });
+	for (const foe of meta.map(s => makePokemon({ ...s, mega: !!Dex.item(s.item)?.megaStone }))) {
+		const v = getSpeed(before), w = getSpeed(foe), u = getSpeed(after);
+		assert.equal(Math.sign(u - w), Math.sign(v - w), `speed relation vs ${foe.species.name}`);
+		for (const m of set.moves.slice(0, 3)) if (calcDamage(before, foe, m).koChance >= 0.5) assert.ok(calcDamage(after, foe, m).koChance >= 0.5, `${m} KO on ${foe.species.name}`);
+	}
 });
 
 test('all shipped teams are legal', () => {

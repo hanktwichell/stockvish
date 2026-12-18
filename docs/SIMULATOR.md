@@ -2,7 +2,7 @@
 
 `src/battle.mjs` is a doubles battle simulator for Pokémon Champions Reg M-D, built
 on this engine's damage calculator (`src/damage.mjs`, which follows Showdown's Gen 9
-formula and modifier order). `src/ai.mjs` has the two pilots that play it, and
+formula and modifier order). `src/ai.mjs` has the pilots that play it (six play styles), and
 `scripts/tournament.mjs` runs round-robin tournaments in parallel worker threads.
 
 It is a model written for this project, **not** a port of Pokémon Showdown.
@@ -72,7 +72,18 @@ evidence from a model, with the limits listed below.
 
 ## The pilots
 
-Both sides of every game always use the same pilot, so differences come from the teams.
+Tournaments use a **pool of six play styles** (`PILOTS` in `src/ai.mjs`). Every pairing's games are split evenly over all 36 combinations of styles, and each combination is played from both sides of the board. Both teams draw from the same pool, so differences come from the teams. A team's rating is its win rate across the whole pool; [RESULTS.md](RESULTS.md) also shows its win rate when each style pilots it, so a team that only works when played one way stands out.
+
+| Style | Built from | What it does differently |
+|---|---|---|
+| **greedy** | HeuristicAI | The plain heuristic below: best-scoring pair of actions, 8% exploration. |
+| **lookahead** | SearchAI | Simulates each of its best 8 options against the opponent's 3 likeliest replies (below). |
+| **aggressive** | HeuristicAI | Damage ×1.3, Protect ×0.35, other support ×0.75, setup ×1.4, switching −30; a bonus for both actives hitting one target that neither KOs alone. |
+| **cautious** | HeuristicAI | Damage ×0.9, Protect ×1.6, support ×1.3, setup ×0.7, switching +15. |
+| **minimax** | SearchAI | Same lookahead, but scores each option by its worst case over the opponent's 4 likeliest replies. |
+| **erratic** | HeuristicAI | No fixed choice: samples from the top 8 action pairs with probability ∝ exp(score / 12), like an average ladder player who sees the good options but doesn't always pick the best. |
+
+The style knobs (`style` option of HeuristicAI) are multipliers on the scores of damaging, Protect, support and setup moves, a bias added to switch scores, a focus-fire bonus and a sampling temperature. Team preview and matchup preparation are the same for every style. What each style actually does in the tournament (Protect and switch rates, double-targeting, game length, and its record against each other style) is in [RESULTS.md](RESULTS.md#the-pilots).
 
 **HeuristicAI** (greedy, about 4 ms per game)
 
@@ -96,7 +107,7 @@ In battle, it scores every move, target and switch option with:
 
 It then picks the best pair of actions, with synergy terms (Helping Hand, overkill, Follow Me + Protect). 8% of the time it makes an exploratory choice.
 
-**Matchup preparation** (both pilots, `src/prep.mjs`)
+**Matchup preparation** (all pilots, `src/prep.mjs`)
 
 A single preview pick is predictable, and in a fixed pairing it can be met every game by the one opposing pick that beats it.
 
@@ -137,7 +148,9 @@ The pilots now agree with each other much more, but still not with real results.
 
 With the current version (Mega-split candidates and the best-response step), pairings more lopsided than 90–10 fall further, to 0.0% / 0.6%. Agreement between the two pilots is back down to r = 0.56, and correlation with real win rates is Spearman −0.24 / −0.26. Tournaments use it by default; pass `--prep 0` for the old single pick.
 
-**Trick Room plan** (both pilots)
+**Noise from preparation.** Because the prepared mix is re-solved for every pairing, even a 2-point spread change can move the mix, and with it a single matchup by up to 20 points. Testing spread changes on all six of our teams (template vs tuned, same seeds, 3 greedy-pilot seeds and 2 pool seeds of 1,224–2,720 games each), a team's whole-gauntlet win rate moved by ±2–3 points from seed to seed. Differences smaller than about 3 points between two versions of a team need several preparation seeds before they mean anything.
+
+**Trick Room plan** (all pilots)
 
 Team preview:
 - Teams with a Trick Room setter get a second candidate plan, valued with the speed order reversed so slow Pokémon move first.
@@ -182,15 +195,14 @@ The four Trick Room teams are Camerupt, Mega Heatran, Gardevoir/Gengar and ours.
 tournament win rates. Read that comparison with these points in mind:
 
 - **Selection bias.** Real win rates on Pikalytics depend on the players as much as on the team. The high-WR lists in the gauntlet were picked *because* they had a high WR in small samples, so they are biased upwards. The most-used lists are piloted by many average players and sit near 47–48%.
-- **Pilot skill.** Both simulated pilots are far weaker than good human players. They don't predict the opponent and they don't play around Protect. Teams that need precise sequencing (double weather, Shadow Tag and, to a lesser degree since the Trick Room plan was added, Trick Room) are likely to be under-rated. Straightforward spread-damage teams are likely to be over-rated.
-- **Robustness check.** Results are reported under both pilots. A team that does well under both is more convincing than one that only does well under one.
+- **Pilot skill.** All the simulated pilots are far weaker than good human players. They don't predict the opponent and they don't play around Protect. Teams that need precise sequencing (double weather, Shadow Tag and, to a lesser degree since the Trick Room plan was added, Trick Room) are likely to be under-rated. Straightforward spread-damage teams are likely to be over-rated.
+- **Robustness check.** Results are reported for each pilot style as well as pooled. A team that does well under every style is more convincing than one that only does well under one.
 
 Reproduce:
 
 ```bash
 node scripts/build-gauntlet.mjs
 node scripts/make-ablation.mjs
-node scripts/tournament.mjs --ai heuristic --games 300 --teams teams,results/ablation --ours-vs-ours 1 --out results/tournament-heuristic.json
-node scripts/tournament.mjs --ai search --games 100 --teams teams,results/ablation --ours-vs-ours 1 --out results/tournament-search.json
+node scripts/tournament.mjs --pilots pool --games 216 --teams teams,results/ablation --ours-vs-ours 1 --out results/tournament-pool.json
 node scripts/report.mjs
 ```

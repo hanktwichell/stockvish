@@ -10,9 +10,15 @@ import { optimizeSpread } from '../src/spread.mjs';
 import { exportSet, validateTeam } from '../src/team.mjs';
 import { makePokemon, calcDamage, getSpeed } from '../src/damage.mjs';
 import { Dex } from '../src/dex.mjs';
+import { tuneSpread } from '../src/tune.mjs';
+import { loadSets } from '../src/analysis.mjs';
 
 const OUT = path.resolve(import.meta.dirname, '../teams');
 const only = process.argv.slice(2);
+// What `tune` members are tuned against: the threat library plus every gauntlet list.
+const META = [path.resolve(import.meta.dirname, '../meta/threats.txt'),
+	...fs.readdirSync(path.resolve(import.meta.dirname, '../meta/gauntlet')).sort().map(f => path.resolve(import.meta.dirname, '../meta/gauntlet', f))]
+	.flatMap(f => loadSets(f));
 
 function describeBench(mon, b) {
 	if (b.survive) {
@@ -48,12 +54,22 @@ for (const team of TEAMS) {
 			}
 			sps = r.sps; nature = r.nature;
 		}
+		let tuned = null;
+		if (m.tune) {
+			tuned = tuneSpread({ ...m.set, sps, nature }, META, { ...(m.tune === true ? {} : m.tune), benches: m.optimize?.benches });
+			if (!tuned) throw new Error(`${team.id}/${m.set.species}: tuning found no spread`);
+			sps = tuned.sps;
+		}
 		const set = { ...m.set, sps, nature };
 		sets.push(set);
 		const mon = makePokemon({ ...set, mega: !!Dex.item(set.item)?.megaStone });
 		const s = mon.stats;
 		log.push(`## ${set.species} @ ${set.item}`, '', `${nature} — ${Object.entries(sps).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(' / ')} → ${s.hp}/${s.atk}/${s.def}/${s.spa}/${s.spd}/${s.spe}${mon.species.isMega ? ` (as ${mon.species.name})` : ''}`, '');
 		for (const b of m.optimize?.benches || []) log.push(`- ${describeBench(mon, b)}`);
+		if (tuned) {
+			const t = tuned.info;
+			log.push(`- tuned against ${t.foes} distinct meta sets: Speed ≥ ${t.needSpe} (keeps every speed relation, ties included), keeps ${t.kos} OHKOs and ${t.twohkos} 2HKOs, survives the strongest attack of ${t.survivedAfter}/${t.threats} meta sets (was ${t.survivedBefore}/${t.threats} before tuning)`);
+		}
 		if (m.notes) log.push('', m.notes);
 		log.push('');
 	}

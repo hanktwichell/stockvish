@@ -1,5 +1,6 @@
-// Heuristic doubles AI. Both sides of every simulated game use this same policy,
-// so differences in results come from the teams, not the pilot.
+// Heuristic doubles AI, plus a pool of play styles built from it (PILOTS, below).
+// Tournaments pilot both sides with the same pool, so differences in results come from
+// the teams, not the pilot, and a team that only works for one way of playing shows it.
 //
 // Each turn it scores every (move, target) / switch option for both active
 // Pokémon using damage calcs (expected damage, KO chances, who moves first,
@@ -29,9 +30,17 @@ const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
 const TR_TURN_VALUE = 0.5; // position value of one turn of Trick Room fully in our favour
 
 export class HeuristicAI {
-	constructor({ epsilon = 0.08, previewNoise = 6 } = {}) {
+	constructor({ epsilon = 0.08, previewNoise = 6, style = {} } = {}) {
 		this.epsilon = epsilon;
 		this.previewNoise = previewNoise;
+		// Play-style knobs (1 / 0 = the plain heuristic):
+		//   attack, protect, support, setup: multipliers on the scores of damaging moves,
+		//     Protect-type moves, other status moves, and stat-boosting moves;
+		//   switchBias: added to every switch score (negative = stays in);
+		//   focus: bonus share for both actives hitting the same single target;
+		//   temperature: > 0 samples among the best pairs (softmax over score / temperature)
+		//     instead of always taking the best.
+		this.style = { attack: 1, protect: 1, support: 1, setup: 1, switchBias: 0, focus: 0, temperature: 0, ...style };
 	}
 
 	// ----------------------------------------------------------------------------------
@@ -182,7 +191,13 @@ export class HeuristicAI {
 		const pairs = this.rankPairs(battle, sideIdx);
 		if (!pairs.length) return [null, null];
 		let pick = pairs[0];
-		if (pairs.length > 1 && battle.rng.next() < this.epsilon) pick = pairs[1 + battle.rng.int(Math.min(2, pairs.length - 1))];
+		const T = this.style.temperature;
+		if (T > 0 && pairs.length > 1) {
+			const top = pairs.slice(0, 8), ws = top.map(p => Math.exp((p.score - top[0].score) / T));
+			let r = battle.rng.next() * ws.reduce((a, b) => a + b, 0);
+			pick = top[top.length - 1];
+			for (let i = 0; i < top.length; i++) if ((r -= ws[i]) <= 0) { pick = top[i]; break; }
+		} else if (pairs.length > 1 && battle.rng.next() < this.epsilon) pick = pairs[1 + battle.rng.int(Math.min(2, pairs.length - 1))];
 		return pick.acts;
 	}
 
@@ -226,6 +241,9 @@ export class HeuristicAI {
 		// overkill: both attacking the same single target that one of them already KOs
 		if (a.kind === 'move' && b.kind === 'move' && a.target && b.target && !a.spread && !b.spread &&
 			a.target.side === b.target.side && a.target.slot === b.target.slot && a.ko && b.ko) s -= 0.4 * Math.min(a.damageValue, b.damageValue);
+		// focus fire (style): both actives on one target that neither KOs alone
+		if (this.style.focus && a.kind === 'move' && b.kind === 'move' && a.target && b.target && !a.spread && !b.spread &&
+			a.target.side === b.target.side && a.target.slot === b.target.slot && !(a.ko || b.ko)) s += this.style.focus * Math.min(a.damageValue, b.damageValue) / 2;
 		// follow me is pointless if partner protects
 		if ((a.move === 'followme' || a.move === 'ragepowder') && PROTECT.has(b.move)) s -= 20;
 		// Trick Room support: cover the setter with Fake Out or redirection; never set it twice
@@ -275,9 +293,18 @@ export class HeuristicAI {
 					// under our own room, bring in Pokémon that are slow enough to use it
 					if (battle.field.trickRoom >= 2 && battle.field.trickRoomBy === side.id &&
 						ctx.foes.every(f => battle.speed(b) < battle.speed(f))) score += 10;
+					score += this.style.switchBias;
 					if (score > 0) out.push({ kind: 'switch', to: b, score });
 				}
 			}
+		}
+		const st = this.style;
+		for (const o of out) {
+			if (o.kind !== 'move' || o.score <= 0) continue;
+			const id = o.move, mv = Dex.move(id);
+			const k = PROTECT.has(id) ? st.protect : SETUP.has(id) ? st.setup : mv?.category === 'Status' ? st.support : st.attack;
+			o.score *= k;
+			if (o.damageValue) o.damageValue *= k;
 		}
 		if (!out.length) {
 			const id = moves[0] || m.moves[0];
@@ -544,9 +571,11 @@ function bestExpected(att, def, field) {
 // turn for each against the opponent's M most likely replies (as predicted by the
 // heuristic), and picks the action with the best resulting position.
 export class SearchAI extends HeuristicAI {
-	constructor({ k = 8, m = 3, samples = 2, ...rest } = {}) {
+	// blend: weight of the expected value over the opponent's likely replies; the rest goes
+	// to the worst case (blend 0 = minimax against the opponent's top m replies).
+	constructor({ k = 8, m = 3, samples = 2, blend = 0.7, ...rest } = {}) {
 		super({ epsilon: 0, ...rest });
-		this.k = k; this.m = m; this.samples = samples;
+		this.k = k; this.m = m; this.samples = samples; this.blend = blend;
 		this.base = new HeuristicAI({ epsilon: 0 });
 	}
 
@@ -571,7 +600,7 @@ export class SearchAI extends HeuristicAI {
 				v += (weights[o] ?? 1) * ev; wsum += weights[o] ?? 1;
 				worst = Math.min(worst, ev);
 			}
-			const score = 0.7 * (v / wsum) + 0.3 * worst;
+			const score = this.blend * (v / wsum) + (1 - this.blend) * worst;
 			if (score > bestV) { bestV = score; best = cand; }
 		}
 		return best.acts;
@@ -595,6 +624,24 @@ export class SearchAI extends HeuristicAI {
 		return evaluate(b, sideIdx);
 	}
 }
+
+// The pilot pool. Every entry makes a fresh AI; `opts` (e.g. previewNoise) pass through.
+export const PILOTS = {
+	// The plain heuristic: best-scoring pair of actions, 8% exploration.
+	greedy: opts => new HeuristicAI(opts),
+	// One-turn lookahead (two when Trick Room is at stake) against the opponent's likely replies.
+	lookahead: opts => new SearchAI(opts),
+	// Hyper offense: hits harder, rarely Protects, almost never switches, doubles into one
+	// target, sets up more readily.
+	aggressive: opts => new HeuristicAI({ ...opts, style: { attack: 1.3, protect: 0.35, support: 0.75, setup: 1.4, switchBias: -30, focus: 0.35 } }),
+	// Careful: Protects and switches out of bad matchups more, leans on support moves.
+	cautious: opts => new HeuristicAI({ ...opts, style: { attack: 0.9, protect: 1.6, support: 1.3, setup: 0.7, switchBias: 15 } }),
+	// Lookahead that assumes the opponent finds its best reply (worst case of its top four).
+	minimax: opts => new SearchAI({ ...opts, m: 4, blend: 0 }),
+	// An average ladder player: picks among the good options in proportion to how good they look.
+	erratic: opts => new HeuristicAI({ ...opts, epsilon: 0, style: { temperature: 12 } }),
+};
+export const POOL = Object.keys(PILOTS);
 
 // Position value from sideIdx's point of view (roughly "Pokémon-equivalents ahead").
 export function evaluate(b, sideIdx) {

@@ -30,19 +30,22 @@ Quiet — 2 def / 32 spa / 32 spd → 275/120/72/167/102/90
 
 ## Talonflame @ Sharp Beak
 
-Jolly — 2 hp / 32 atk / 32 spe → 155/133/91/84/89/195
+Jolly — 32 atk / 2 def / 32 spe → 153/133/93/84/89/195
 
+- tuned against 47 distinct meta sets: Speed ≥ 195 (keeps every speed relation, ties included), keeps 12 OHKOs and 41 2HKOs, survives the strongest attack of 24/47 meta sets (was 24/47 before tuning)
 
 Gale Wings priority Tailwind / Brave Bird at full HP: the fast mode when Trick Room is not wanted.
 
 ## Terrakion @ Expert Belt
 
-Jolly — 2 hp / 32 atk / 32 spe → 168/181/110/82/110/176
+Jolly — 32 atk / 2 def / 32 spe → 166/181/112/82/110/176
 
+- tuned against 47 distinct meta sets: Speed ≥ 176 (keeps every speed relation, ties included), keeps 21 OHKOs and 33 2HKOs, survives the strongest attack of 20/47 meta sets (was 19/47 before tuning)
 
 ## Gengar @ Gengarite
 
-Timid — 2 hp / 32 spa / 32 spe → 137/76/100/222/115/200 (as Gengar-Mega)
+Timid — 31 spa / 3 spd / 32 spe → 135/76/100/221/118/200 (as Gengar-Mega)
 
+- tuned against 47 distinct meta sets: Speed ≥ 200 (keeps every speed relation, ties included), keeps 12 OHKOs and 41 2HKOs, survives the strongest attack of 21/47 meta sets (was 19/47 before tuning)
 
 Second Mega option: Shadow Tag traps the opposing pair.

@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-12-18",
+  "text": "Six pilot styles instead of two. Every pairing is now played under all 36 combinations of greedy, lookahead, aggressive, cautious, minimax and erratic pilots, and each team is rated across all of them (87,696 games). Floette and Raichu beat the field under every style; Sun and the Trick Room teams gain most from careful play."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "No more template spreads. The 2/32/32 and 32/32/2 sets were re-tuned: keep every Speed relation and every OHKO/2HKO against the meta, move the rest into surviving more meta attacks. Most fast attackers stay at 32/32 (every point there is a speed tie or a KO); Excadrill, both Gholdengo, Metagross, Gengar and Whimsicott changed. In five A/B runs the tuned teams were level with the old ones (mean −0.4 points, within noise)."
+ },
+ {
+  "date": "2026-12-18",
   "text": "Mega Raichu-Y / Mega Salamence: Gholdengo replaces Primarina. Against the Froslass / Sneasler veil list it went from 34% to 60% (greedy) and 48% to 65% (lookahead) on fresh seeds, and against the whole gauntlet from 50% to 58% / 59% to 60%."
  },
  {

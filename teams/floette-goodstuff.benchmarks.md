@@ -28,8 +28,9 @@ Adamant — 29 hp / 32 atk / 5 def → 204/194/115/72/90/105
 
 ## Sneasler @ Grassy Seed
 
-Jolly — 2 hp / 32 atk / 32 spe → 157/182/80/54/100/189
+Jolly — 32 atk / 2 def / 32 spe → 155/182/82/54/100/189
 
+- tuned against 47 distinct meta sets: Speed ≥ 189 (keeps every speed relation, ties included), keeps 16 OHKOs and 29 2HKOs, survives the strongest attack of 18/47 meta sets (was 18/47 before tuning)
 
 Grassy Seed fires on our own Rillaboom's terrain: +1 Def and Unburden doubles Speed (378) from turn 1.
 
@@ -43,7 +44,8 @@ Only 24 Spe is needed: Jolly Scarf 201 clears Mega Raichu-Y (200), Sneasler (189
 
 ## Garchomp @ Garchompite Z
 
-Timid — 2 hp / 32 spa / 32 spe → 185/135/105/193/105/223 (as Garchomp-Mega-Z)
+Timid — 1 def / 32 spa / 1 spd / 32 spe → 183/135/106/193/106/223 (as Garchomp-Mega-Z)
 
+- tuned against 47 distinct meta sets: Speed ≥ 223 (keeps every speed relation, ties included), keeps 15 OHKOs and 43 2HKOs, survives the strongest attack of 36/47 meta sets (was 36/47 before tuning)
 
 Mega Garchomp-Z (Dragon, Levitate, 223 Speed) is the second Mega option for Heatran/Raichu/Floette-mirror-heavy teams.

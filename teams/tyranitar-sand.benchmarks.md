@@ -12,15 +12,17 @@ Jolly — 3 hp / 32 atk / 31 spe → 178/216/170/103/140/134 (as Tyranitar-Mega)
 
 ## Excadrill @ Focus Sash
 
-Jolly — 2 hp / 32 atk / 32 spe → 187/187/80/63/85/154
+Jolly — 32 atk / 4 def / 11 spd / 19 spe → 185/187/84/63/96/139
 
+- tuned against 47 distinct meta sets: Speed ≥ 139 (keeps every speed relation, ties included), keeps 18 OHKOs and 31 2HKOs, survives the strongest attack of 26/46 meta sets (was 22/46 before tuning)
 
 ## Gholdengo @ Choice Specs
 
-Modest — 32 hp / 32 spa / 2 spe → 194/72/115/203/111/106
+Modest — 21 hp / 8 def / 32 spa / 3 spd / 2 spe → 183/72/123/203/114/106
 
-- survives 32 SP Shuca Berry Heatran Heat Wave (spread) vs. 32 HP / 0 SP Choice Specs Gholdengo: 146-174 (75.3 - 89.7%) -- 100.0% to 2HKO
+- survives 32 SP Shuca Berry Heatran Heat Wave (spread) vs. 21 HP / 3 SP Choice Specs Gholdengo: 140-168 (76.5 - 91.8%) -- 100.0% to 2HKO
 - outspeeds uninvested Adamant Rillaboom (106 > 105)
+- tuned against 47 distinct meta sets: Speed ≥ 106 (keeps every speed relation, ties included), keeps 30 OHKOs and 58 2HKOs, survives the strongest attack of 37/46 meta sets (was 36/46 before tuning)
 
 ## Milotic @ Leftovers
 
@@ -39,7 +41,8 @@ Calm — 31 hp / 3 def / 32 spd → 177/72/129/141/145/90
 
 ## Staraptor @ Staraptite
 
-Jolly — 2 hp / 32 atk / 32 spe → 162/192/120/72/110/178 (as Staraptor-Mega)
+Jolly — 32 atk / 2 def / 32 spe → 160/192/122/72/110/178 (as Staraptor-Mega)
 
+- tuned against 47 distinct meta sets: Speed ≥ 178 (keeps every speed relation, ties included), keeps 19 OHKOs and 42 2HKOs, survives the strongest attack of 31/47 meta sets (was 30/47 before tuning)
 
 Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them.
