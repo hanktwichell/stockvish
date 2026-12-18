@@ -26,6 +26,7 @@ fn snapshot(b: &Battle) -> Value {
                         "fainted": m.fainted || m.hp == 0,
                         "active": slot,
                         "boosts": m.boosts,
+                        "pp": &m.pp[..m.nmoves as usize],
                         "item": if m.item == 0 { "" } else { d.item(m.item).name.as_str() },
                         "set": d.sp(m.base_species).name,
                     })

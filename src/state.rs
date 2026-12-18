@@ -120,6 +120,8 @@ pub struct Volatiles {
     pub lock_used: bool,
     /// Counter / Mirror Coat chosen this turn (their beforeTurnCallback volatiles).
     pub counter_chosen: bool,
+    /// Supreme Overlord's fallen allies at switch-in (0-5).
+    pub fallen: u8,
     pub mirror_coat_chosen: bool,
     /// This turn's last physical / special hit from a foe: (its slot, the HP lost).
     pub counter_hit: Option<(Pos, u16)>,
@@ -227,6 +229,7 @@ impl Default for Volatiles {
             locked_move: None,
             lock_used: false,
             counter_chosen: false,
+            fallen: 0,
             mirror_coat_chosen: false,
             counter_hit: None,
             mirror_coat_hit: None,
@@ -641,6 +644,8 @@ pub struct Battle {
     pub move_not_fail: bool,
     /// Transient: the next use_move is a move bounced by Magic Bounce / Magic Coat.
     pub bouncing: bool,
+    /// Transient: the next use_move is called by this move (Sleep Talk, Copycat...): Pressure takes the caller's PP.
+    pub pp_caller: Option<MoveId>,
     /// Transient: the Destiny Bond being used had one still up (its onPrepareHit then fails).
     pub destiny_bond_repeat: bool,
     /// Transient: the status being set comes from Toxic Spikes (Synchronize ignores it).

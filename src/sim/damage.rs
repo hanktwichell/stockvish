@@ -290,6 +290,10 @@ impl Battle {
         if sa == k.a_rivalry && matches!(s.gender, 'M' | 'F') && matches!(t.gender, 'M' | 'F') {
             m = chain(m, if s.gender == t.gender { modv(1.25) } else { modv(0.75) });
         }
+        // Supreme Overlord (BasePower priority 21)
+        if sa == k.a_supremeoverlord && s.vol.fallen > 0 {
+            m = chain(m, [4096, 4506, 4915, 5325, 5734, 6144][s.vol.fallen.min(5) as usize]);
+        }
         if sa == k.a_toughclaws && am.has(flags::CONTACT) && self.item(src) != k.i_protectivepads {
             m = chain(m, 5325);
         }
@@ -522,6 +526,9 @@ impl Battle {
         if it == k.i_leek && dex().sp(s.species).base_species == "farfetchd" {
             crit_ratio += 2;
         }
+        if sa == k.a_merciless && matches!(t.status, Status::Psn | Status::Tox) {
+            crit_ratio = 5;
+        }
         let crit_ratio = crit_ratio.clamp(0, 4) as usize;
         let mut crit = am.will_crit || s.vol.laser_focus > 0;
         if !crit && crit_ratio > 0 {
@@ -563,6 +570,10 @@ impl Battle {
         // ModifyAtk / ModifySpA (attacker's, then target's onSourceModify*)
         let mut am_ = M1;
         let atk_is_physical = physical; // Showdown re-maps attackStat to atk/spa by category for the event
+        // Stakeout: x2 against a target that came in this turn
+        if sa == k.a_stakeout && t.active_turns == 0 {
+            am_ = chain(am_, 2 * M1);
+        }
         if atk_is_physical {
             if sa == k.a_slowstart && s.vol.slow_start > 0 {
                 am_ = chain(am_, modv(0.5));

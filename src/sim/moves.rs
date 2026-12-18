@@ -54,6 +54,10 @@ impl Battle {
             target_loc = loc;
             locked = true;
         }
+        // Uproar's onLockMove
+        if m.vol.uproar > 0 && mid == k.m_uproar {
+            locked = true;
+        }
         let charging_now = m.vol.charging;
         if let Some((cm, loc)) = charging_now {
             mid = cm;
@@ -194,6 +198,12 @@ impl Battle {
             return;
         }
         // ---- PP, last move, choice lock
+        if !locked && ms < 4 && self.m(p).pp[ms as usize] == 0 {
+            // Pressure or Spite emptied the move after it was chosen
+            cx.add(|| format!("|cant|{}|nopp", self.ident(p)));
+            self.mm(p).move_this_turn_failed = true;
+            return;
+        }
         if !locked && ms < 4 {
             let mm = self.mm(p);
             mm.vol.moves_used |= 1 << ms;
@@ -463,9 +473,13 @@ impl Battle {
         let mut am = ActiveMove::new(mid);
         am.priority = priority;
         am.bounced = std::mem::take(&mut self.bouncing);
+        let pp_caller = self.pp_caller.take();
         // setActiveMove: whatever is active when the action ends becomes battle.lastMove
         self.active_move = Some(mid);
         let sa = self.ability(p);
+        if sa == k.a_longreach {
+            am.flags &= !flags::CONTACT;
+        }
         if sa == k.a_prankster && mv.is_status() && !am.bounced {
             am.prankster = true;
         }
@@ -522,6 +536,25 @@ impl Battle {
             target = if self.is_active_alive(q) { q } else { self.get_target(cx, p, &am, 0).unwrap_or(q) };
         }
         let mut targets = self.get_move_targets(p, &mut am, target);
+        // Pressure (useMoveInner's DeductPP): one more PP for each foe with Pressure among the move's targets
+        {
+            let must = mid == k.m_spikes || mid == k.m_stealthrock || mid == k.m_toxicspikes || mid == k.m_imprison || mid == k.m_snatch;
+            let pt: Vec<Pos> = if must || am.target == Target::All {
+                self.foes_alive(p).collect()
+            } else if matches!(am.target, Target::FoeSide | Target::AllySide | Target::AllyTeam) {
+                vec![]
+            } else {
+                targets.iter().copied().filter(|q| q.side != p.side).collect()
+            };
+            let extra = pt.iter().filter(|&&q| self.ability(q) == k.a_pressure).count() as u8;
+            if extra > 0 && !locked {
+                let pid = pp_caller.unwrap_or(mid);
+                let mm = self.mm(p);
+                if let Some(j) = (0..mm.nmoves as usize).find(|&j| mm.moves[j] == pid) {
+                    mm.pp[j] = mm.pp[j].saturating_sub(extra);
+                }
+            }
+        }
 
         // TryMove (the user's checks): Armor Tail and co., charge turns, Fake Out, Sucker Punch
         // useMoveInner: `if (targets.length) target = targets[targets.length - 1]` (after redirection) before TryMove
@@ -550,7 +583,7 @@ impl Battle {
             if mid == k.m_steelbeam {
                 let d = (self.m(p).maxhp as f64 / 2.0).round() as u32;
                 self.damage(cx, p, d.max(1), Cause::Other);
-            } else if mid == k.m_highjumpkick || mid == k.m_jumpkick {
+            } else if mid == k.m_highjumpkick || mid == k.m_jumpkick || mid == k.m_supercellslam {
                 let d = self.m(p).maxhp as u32 / 2;
                 self.damage(cx, p, d.max(1), Cause::Other);
             }
@@ -588,6 +621,9 @@ impl Battle {
             if sa == k.a_megasol {
                 am.typ = Type::Fire;
             }
+        }
+        if am.id == k.m_aurawheel && self.m(p).species == k.s_morpekohangry {
+            am.typ = Type::Dark;
         }
         if am.id == k.m_ragingbull {
             match dex().sp(self.m(p).species).id.as_str() {
@@ -1711,6 +1747,13 @@ impl Battle {
                 if !did[j] || !self.is_active_alive(t) || t == p || am.category == Category::Status {
                     continue;
                 }
+                // Color Change: the target takes the move's type
+                if self.ability(t) == k.a_colorchange && am.typ != Type::Typeless && !self.m(t).has_type(am.typ) {
+                    let mm = self.mm(t);
+                    mm.types = [am.typ, Type::Typeless];
+                    mm.added_type = Type::Typeless;
+                    cx.add(|| format!("|-start|{}|typechange|{:?}|[from] ability: Color Change", self.ident(t), am.typ));
+                }
                 // Berserk / Anger Shell (onAfterMoveSecondary; Champions runs it under Sheer Force too)
                 let ta = self.ability(t);
                 if ta == k.a_berserk || ta == k.a_angershell {
@@ -1915,7 +1958,7 @@ impl Battle {
                                 }
                                 if let Some((n, dd)) = mv.drain {
                                     let h = (dmg * n as u32).div_ceil(dd as u32);
-                                    self.heal(cx, p, h);
+                                    self.drain_heal(cx, p, t, h);
                                 }
                             }
                             res[j] = Some(0);
@@ -1942,12 +1985,7 @@ impl Battle {
                         if let Some((n, dd)) = mv.drain {
                             if dealt > 0 && self.is_active_alive(p) {
                                 let h = (dealt as f64 * n as f64 / dd as f64).round() as u32;
-                                if self.item(p) == k.i_bigroot {
-                                    let h2 = apply_mod(h, 5324);
-                                    self.heal(cx, p, h2);
-                                } else {
-                                    self.heal(cx, p, h);
-                                }
+                                self.drain_heal(cx, p, t, h);
                             }
                         }
                     }
@@ -2012,6 +2050,10 @@ impl Battle {
         let kings_rock = am.category != Category::Status
             && self.item(p) == k.i_kingsrock
             && (am.sheer_force || !mv.secondaries.iter().any(|s| s.volatile.as_deref() == Some("flinch")));
+        // Stench: a 10% flinch, as King's Rock (one of them only)
+        let kings_rock = kings_rock
+            || (am.category != Category::Status && self.ability(p) == k.a_stench
+                && (am.sheer_force || !mv.secondaries.iter().any(|s| s.volatile.as_deref() == Some("flinch"))));
         let fling_fd = (am.fling != NO_ITEM).then(|| dex().item(am.fling)).filter(|fd| fd.fling_status.is_some() || fd.fling_flinch);
         let extra;
         let secondaries: &[Secondary] = if kings_rock || fling_fd.is_some() {
@@ -2680,6 +2722,7 @@ impl Battle {
             if dex().mv(last).flags & flags::FAILCOPYCAT != 0 {
                 return Some(false);
             }
+            self.pp_caller = Some(mid);
             self.use_move(cx, p, last, 0, am.priority, false);
             return Some(true);
         }
@@ -2698,6 +2741,7 @@ impl Battle {
                 return Some(false);
             }
             let called = opts[cx.random(n as u32) as usize];
+            self.pp_caller = Some(mid);
             self.use_move(cx, p, called, 0, am.priority, false);
             return Some(true);
         }
@@ -2770,7 +2814,7 @@ impl Battle {
             }
             let atk = Battle::boost_mult(m.stats[ATK] as u32, m.boosts[B_ATK]);
             let lowered = self.boost(cx, t, &[-1, 0, 0, 0, 0, 0, 0], Some(p), Some(mid), false);
-            let h = self.heal(cx, p, atk);
+            let h = self.drain_heal(cx, p, t, atk);
             return Some(lowered || h > 0);
         }
         if mid == k.m_painsplit {
@@ -2812,6 +2856,19 @@ impl Battle {
             let mm = self.mm(p);
             mm.hp = mm.hp.saturating_sub(cost);
             cx.add(|| format!("|-damage|{}|{}", self.ident(p), self.hp_str(p)));
+            return Some(true);
+        }
+        if mid == k.m_recycle {
+            let m = self.m(p);
+            let li = m.last_item;
+            if m.item != NO_ITEM || li == NO_ITEM {
+                return Some(false);
+            }
+            let mm = self.mm(p);
+            mm.last_item = NO_ITEM;
+            mm.item = li;
+            mm.item_lost = false;
+            cx.add(|| format!("|-item|{}|{}|[from] move: Recycle", self.ident(p), dex().item(li).name));
             return Some(true);
         }
         if mid == k.m_trick || mid == k.m_switcheroo {
@@ -3028,6 +3085,19 @@ impl Battle {
             }
             return Some(true);
         }
+        if mid == k.m_spite {
+            let Some(last) = self.m(t).last_move else { return Some(false) };
+            let Some(s) = self.m(t).move_slot(last) else { return Some(false) };
+            let had = self.m(t).pp[s];
+            if had == 0 {
+                return Some(false);
+            }
+            let mm = self.mm(t);
+            mm.pp[s] = had.saturating_sub(4);
+            let n = had - mm.pp[s];
+            cx.add(|| format!("|-activate|{}|move: Spite|{}|{}", self.ident(t), dex().mv(last).name, n));
+            return Some(true);
+        }
         if mid == k.m_instruct {
             // the repeat is not modelled
             return Some(self.queued_move(t).is_some());
@@ -3124,7 +3194,6 @@ impl Battle {
     /// DamagingHit: the target's abilities and items that react to a damaging hit, and the attacker's.
     fn on_damaging_hit(&mut self, cx: &mut Ctx, p: Pos, t: Pos, am: &ActiveMove, dealt: u32, type_mod: i8, crit: bool) {
         let k = ids();
-        let _ = dealt;
         let contact = am.has(flags::CONTACT) && self.mon(p).is_some() && self.item(p) != k.i_protectivepads
             && !(self.item(p) == k.i_punchingglove && am.has(flags::PUNCH));
         let t_alive = self.is_active_alive(t);
@@ -3142,6 +3211,20 @@ impl Battle {
             {
                 let d = (self.m(p).maxhp as u32 / 4).max(1);
                 self.damage(cx, p, d, Cause::Ability(t));
+            }
+            // Innards Out: knocked out, it deals the damage it took back to the attacker
+            if ta == k.a_innardsout && self.m(t).hp == 0 && dealt > 0 && self.is_active_alive(p) {
+                self.damage(cx, p, dealt, Cause::Ability(t));
+            }
+            // Mummy: a contact attacker's ability becomes Mummy
+            if contact && ta == k.a_mummy && self.mon(p).is_some() {
+                let sab = self.m(p).ability;
+                if sab != k.a_mummy && !dex().ability(sab).cant_suppress {
+                    cx.add(|| format!("|-activate|{}|ability: Mummy|{}|[of] {}", self.ident(t), dex().ability(sab).name, self.ident(p)));
+                    let mm = self.mm(p);
+                    mm.ability = k.a_mummy;
+                    mm.vol.fallen = 0;
+                }
             }
             if contact && (ta == k.a_roughskin || ta == k.a_ironbarbs) && self.is_active_alive(p) {
                 let d = (self.m(p).maxhp as u32 / 8).max(1);

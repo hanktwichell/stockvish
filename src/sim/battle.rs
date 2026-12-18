@@ -71,6 +71,7 @@ impl Battle {
             faint_counter: 0,
             move_not_fail: false,
             bouncing: false,
+            pp_caller: None,
             destiny_bond_repeat: false,
             status_from_hazard: false,
             ability_order: 0,
@@ -787,6 +788,9 @@ impl Battle {
         if self.sides[s].mons[i].species == ids().s_aegislashblade {
             self.set_species(s, i, ids().s_aegislash);
         }
+        if self.sides[s].mons[i].species == ids().s_morpekohangry {
+            self.set_species(s, i, ids().s_morpeko);
+        }
         if [ids().s_castformsunny, ids().s_castformrainy, ids().s_castformsnowy].contains(&self.sides[s].mons[i].species) {
             self.set_species(s, i, ids().s_castform);
         }
@@ -976,6 +980,47 @@ impl Battle {
         if ab == k.a_slowstart {
             cx.add(|| format!("|-start|{}|ability: Slow Start", self.ident(p)));
             self.mm(p).vol.slow_start = 5;
+        }
+        if ab == k.a_supremeoverlord {
+            let sd = &self.sides[p.side as usize];
+            let fallen = sd.mons[..sd.n as usize].iter().filter(|m| m.fainted).count().min(5) as u8;
+            if fallen > 0 {
+                cx.add(|| format!("|-activate|{}|ability: Supreme Overlord", self.ident(p)));
+                self.mm(p).vol.fallen = fallen;
+            }
+        }
+        if ab == k.a_costar {
+            let a = Pos::new(p.side as usize, 1 - p.slot as usize);
+            if self.is_active_alive(a) {
+                let tb = self.m(a).boosts;
+                let (fe, dc, lf) = (self.m(a).vol.focus_energy, self.m(a).vol.dragon_cheer, self.m(a).vol.laser_focus > 0);
+                let sm = self.mm(p);
+                sm.boosts = tb;
+                sm.vol.focus_energy = fe;
+                sm.vol.dragon_cheer = dc;
+                sm.vol.laser_focus = if lf { 2 } else { 0 };
+                cx.add(|| format!("|-copyboost|{}|{}|[from] ability: Costar", self.ident(p), self.ident(a)));
+            }
+        }
+        if ab == k.a_screencleaner {
+            let mut any = false;
+            for s in [p.side as usize, p.foe_side()] {
+                let c = &mut self.sides[s].cond;
+                any |= c.reflect > 0 || c.light_screen > 0 || c.aurora_veil > 0;
+                c.reflect = 0;
+                c.light_screen = 0;
+                c.aurora_veil = 0;
+            }
+            if any {
+                cx.add(|| format!("|-activate|{}|ability: Screen Cleaner", self.ident(p)));
+            }
+        }
+        if ab == k.a_curiousmedicine {
+            let a = p.ally();
+            if self.is_active_alive(a) {
+                self.mm(a).boosts = [0; 7];
+                cx.add(|| format!("|-clearboost|{}|[from] ability: Curious Medicine", self.ident(a)));
+            }
         }
         if ab == k.a_intimidate {
             cx.add(|| format!("|-ability|{}|Intimidate|boost", self.ident(p)));
@@ -1667,7 +1712,7 @@ impl Battle {
                 let i = self.item(p);
                 i == k.i_flameorb || i == k.i_toxicorb
             }
-            (29, _) => self.item(p) == k.i_whiteherb || self.item(p) == k.i_mirrorherb || self.ability(p) == k.a_opportunist,
+            (29, _) => (self.ability(p) == k.a_hungerswitch && (m.species == k.s_morpeko || m.species == k.s_morpekohangry)) || self.item(p) == k.i_whiteherb || self.item(p) == k.i_mirrorherb || self.ability(p) == k.a_opportunist,
             _ => false,
         }
     }
@@ -1727,7 +1772,7 @@ impl Battle {
                     // nothing to leech into: no drain at all
                     let d = if self.is_active_alive(src) { self.damage(cx, p, (maxhp / 8).max(1), Cause::Other) } else { 0 };
                     if self.is_active_alive(src) && d > 0 {
-                        self.heal(cx, src, d);
+                        self.drain_heal(cx, src, p, d);
                     }
                 }
             }
@@ -1921,6 +1966,14 @@ impl Battle {
                 }
             }
             (29, _) => {
+                // Hunger Switch flips Morpeko's forme every turn
+                let sp = self.m(p).species;
+                if self.ability(p) == k.a_hungerswitch && (sp == k.s_morpeko || sp == k.s_morpekohangry) {
+                    let want = if sp == k.s_morpeko { k.s_morpekohangry } else { k.s_morpeko };
+                    let (s, i) = (p.side as usize, self.sides[p.side as usize].active[p.slot as usize] as usize);
+                    self.set_species(s, i, want);
+                    cx.add(|| format!("|-formechange|{}|{}|", self.ident(p), dex().sp(want).name));
+                }
                 self.white_herb(cx, p);
                 self.mirror_herb(cx, p);
             }

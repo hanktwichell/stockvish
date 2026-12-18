@@ -38,7 +38,7 @@ impl Battle {
         if m.has_type(Type::Ghost) || self.item(p) == k.i_shedshell {
             return true;
         }
-        if m.vol.trapped || m.vol.partial_trap > 0 {
+        if m.vol.trapped || m.vol.partial_trap > 0 || m.vol.ingrain {
             return false;
         }
         // Shadow Tag on an adjacent foe (unless it also has Shadow Tag)
@@ -138,7 +138,13 @@ impl Battle {
     /// Target locations the player may pick for a move from `p` (Showdown's validTargetLoc). Moves without a
     /// choice get 0. `allow_ally` adds ally targets for moves that can hit an ally.
     pub fn move_targets(&self, p: Pos, mv: MoveId, allow_ally: bool) -> Vec<i8> {
-        let t = dex().mv(mv).target;
+        let mut t = dex().mv(mv).target;
+        // Showdown's request: a non-Ghost's Curse targets itself; Heal Block keeps Pollen Puff off the ally
+        if mv == ids().m_curse && !self.m(p).has_type(Type::Ghost) {
+            t = Target::User;
+        } else if mv == ids().m_pollenpuff && self.m(p).vol.heal_block > 0 {
+            t = Target::AdjacentFoe;
+        }
         let ally_alive = self.ally_alive(p).is_some();
         match t {
             Target::Normal | Target::Any | Target::AdjacentFoe => {

@@ -202,6 +202,9 @@ impl Battle {
         if ab == k.a_slushrush && w == Weather::Snow {
             md = chain(md, 2 * M1);
         }
+        if ab == k.a_surgesurfer && self.field.terrain == Terrain::Electric {
+            md = chain(md, 2 * M1);
+        }
         if ab == k.a_unburden && m.item_lost && m.item == NO_ITEM {
             md = chain(md, 2 * M1);
         }
@@ -321,6 +324,21 @@ impl Battle {
             self.faint_queue_push(p);
         }
         lost
+    }
+
+    /// A drain's heal (drain moves, Leech Seed, Strength Sap): Big Root's 1.3x, then the source's Liquid Ooze
+    /// turns it into damage. Returns the HP healed.
+    pub fn drain_heal(&mut self, cx: &mut Ctx, p: Pos, from: Pos, amount: u32) -> u32 {
+        let k = ids();
+        if !self.is_active_alive(p) || self.m(p).vol.heal_block > 0 {
+            return 0;
+        }
+        let h = if self.item(p) == k.i_bigroot { apply_mod(amount, 5324) } else { amount };
+        if self.mon(from).is_some() && self.ability(from) == k.a_liquidooze {
+            self.damage(cx, p, h, Cause::Ability(from));
+            return 0;
+        }
+        self.heal(cx, p, h)
     }
 
     pub fn heal(&mut self, cx: &mut Ctx, p: Pos, amount: u32) -> u32 {
@@ -502,6 +520,11 @@ impl Battle {
         let k = ids();
         let mult = if self.ability(p) == k.a_ripen { 2 } else { 1 };
         self.mm(p).ate_berry = true;
+        // Cheek Pouch (onEatItem; order against the berry's own heal doesn't change the result)
+        if self.ability(p) == k.a_cheekpouch {
+            let h = self.m(p).maxhp as u32 / 3;
+            self.heal(cx, p, h);
+        }
         let m = *self.m(p);
         let cure = (it == k.i_lumberry && m.status != Status::None)
             || (it == k.i_cheriberry && m.status == Status::Par)
@@ -984,9 +1007,9 @@ impl Battle {
                 return false;
             }
         }
-        // Safeguard against foes' moves
+        // Safeguard against anyone else's moves and abilities (an ally's too; a foe's Infiltrator gets through)
         if let Some(s) = src {
-            if s.side != p.side && self.sides[p.side as usize].cond.safeguard > 0 && self.ability(s) != k.a_infiltrator {
+            if s != p && self.sides[p.side as usize].cond.safeguard > 0 && !(s.side != p.side && self.ability(s) == k.a_infiltrator) {
                 return false;
             }
         }
@@ -1054,7 +1077,7 @@ impl Battle {
             return false;
         }
         if let Some(s) = src {
-            if s.side != p.side && self.sides[p.side as usize].cond.safeguard > 0 {
+            if s != p && self.sides[p.side as usize].cond.safeguard > 0 && !(s.side != p.side && self.ability(s) == k.a_infiltrator) {
                 return false;
             }
         }

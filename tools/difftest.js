@@ -50,6 +50,7 @@ function sdState(battle) {
         active: p.isActive && !p.fainted ? p.position : null,
         boosts: ['atk', 'def', 'spa', 'spd', 'spe', 'accuracy', 'evasion'].map(b => p.boosts[b]),
         item: p.item ? sim.Dex.items.get(p.item).name : '',
+        pp: p.moveSlots.map(ms => ms.pp),
       })),
     })),
   };
@@ -70,7 +71,8 @@ function compare(mine, sd) {
     for (const m of mine.sides[s].mons) {
       const o = sd.sides[s].mons.find(x => sim.toID(x.set) === sim.toID(m.set) || sim.toID(x.species) === sim.toID(m.species));
       if (!o) { diffs.push(`p${s + 1}: ${m.species} missing in Showdown`); continue; }
-      for (const k of ['species', 'hp', 'maxhp', 'status', 'fainted', 'active', 'boosts', 'item']) {
+      for (const k of ['species', 'hp', 'maxhp', 'status', 'fainted', 'active', 'boosts', 'item', 'pp']) {
+        if (k === 'pp' && (m.pp === undefined || m.fainted)) continue;
         if (k === 'active' && m.fainted) continue;
         if (k === 'status' && m.fainted) continue;
         if (JSON.stringify(m[k]) !== JSON.stringify(o[k])) {

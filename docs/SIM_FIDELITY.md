@@ -27,6 +27,7 @@ value f.
 | batch 9 | 1 | 200 | 200 | 200 |
 | batch 10 | 2, 3 | 200 | 200 | 200 |
 | batch 11 | 7 | 200 | 200 | 200 |
+| batch 12 | 12 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -141,6 +142,18 @@ value f.
   Attract ending when its source leaves; Forecast; Pickpocket; Uproar (three turns, wakes and keeps everyone awake);
   Role Play / Entrainment / Worry Seed / Simple Beam failing on the abilities they can't copy or replace; a win by
   Future Sight's hit; Thief taking an item only when its user holds none (not just one Klutz or Magic Room hides).
+- Batch 12, the fuzz again, now with each move's PP in the compared state: 184 / 173 / 175 of 200 at seed 1 (from
+  154 / 134 / 173 without the PP check), the real teams 300/300/300 at seeds 1111 and 1212, the generated sample
+  200/200/200 at seeds 11 and 12, the Outrage teams 100/100/100 at seeds 6 and 7. Fixed, among them some that real
+  teams meet: Pressure was missing (one more PP for each foe with Pressure among the move's targets; foes for
+  field moves and Spikes / Stealth Rock / Toxic Spikes / Imprison / Snatch, none for a foe-side move, none on a
+  locked turn of Outrage, Uproar or a charge move; a move called by Sleep Talk or Copycat takes it from the caller),
+  a move left at 0 PP after being chosen gives `cant nopp`, Ingrain traps its user, Safeguard also blocks an ally's
+  status moves, Liquid Ooze and Big Root apply to every drain (moves, Strength Sap, Leech Seed), a non-Ghost's Curse
+  takes no target in the request (and Heal Block keeps Pollen Puff off the ally). And the rare ones: Spite (4 PP);
+  Recycle; Costar; Hunger Switch (Morpeko's forme each turn, Aura Wheel Dark when Hangry); Supercell Slam's crash;
+  Color Change; Surge Surfer; Supreme Overlord; Screen Cleaner; Curious Medicine; Merciless; Stakeout; Long Reach;
+  Stench; Innards Out; Mummy; Cheek Pouch.
 
 ## Known remaining mismatches
 
@@ -148,7 +161,7 @@ None show up in the 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion; Battle Bond; recharge turns
-  after Hyper Beam / Giga Impact in some orders; Curious Medicine; Mummy; Frisk; Chilly Reception; Rising Voltage
+  after Hyper Beam / Giga Impact in some orders; Frisk; Chilly Reception; Rising Voltage
   and Expanding Force corner cases; Counter called through another move (Showdown needs it chosen); a locked
   Electro Shot with no foe left (Showdown retargets it to the ally, where Lightning Rod can draw it; the sim fails
   it).
