@@ -29,11 +29,10 @@ Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntle
 
 ## Arcanine-Hisui @ Focus Sash
 
-Jolly — 32 atk / 1 def / 1 spd / 32 spe → 170/167/101/103/101/156
+Adamant — 32 hp / 32 atk / 2 def → 202/183/102/103/100/110
 
-- tuned against 47 distinct meta sets: Speed ≥ 156 (keeps every speed relation, ties included), keeps 22 OHKOs and 35 2HKOs, survives the strongest attack of 24/47 meta sets (was 24/47 before tuning)
 
-Rock Head removes Head Smash and Flare Blitz recoil; Sash guarantees a hit.
+Rock Head removes Head Smash and Flare Blitz recoil; Sash guarantees a hit. Adamant 32 HP / 32 Atk over Jolly max Speed by simulation (Dec 2026 spread search, results/spreads/salamence-kingambit-arcanine.md): +2.1 on the screen, +1.6 on confirmation and +1.1 in a whole-team test on fresh seeds. Small but positive every time: its job is Extreme Speed and Head Smash, which want power, and the extra HP keeps it healthier after Sash breaks.
 
 ## Kingambit @ Life Orb
 

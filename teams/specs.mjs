@@ -42,8 +42,8 @@ export const TEAMS = [
 			},
 			{
 				set: { species: 'Incineroar', item: 'Sitrus Berry', ability: 'Intimidate', nature: 'Adamant',
-					sps: { hp: 32, atk: 32, def: 2 }, moves: ['Fake Out', 'Flare Blitz', 'Parting Shot', 'Throat Chop'] },
-				notes: 'Attacking spread chosen by simulation (docs/RESULTS.md): the earlier benchmark spread (Impish 19 HP/31 Def/16 SpD, built to survive Sneasler Close Combat) won 55% vs the gauntlet; Adamant 32 HP/32 Atk won 66% (lookahead AI) and 68% vs 66% (greedy AI). 183 Atk Flare Blitz OHKOs AV Rillaboom, Gholdengo and Mega Raichu-Y (100%) and Sneasler (88%); Throat Chop OHKOs Latios and Mega Gengar. Throat Chop over Darkest Lariat: it silences Liquid Voice Primarina and Aerilate Salamence.',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Fake Out', 'Flare Blitz', 'Parting Shot', 'Throat Chop'] },
+				notes: 'Fast spread chosen by simulation (Dec 2026 spread search, results/spreads/floette-goodstuff.md): with Speed 112 it outspeeds uninvested Rillaboom (105), Heatran, Primarina and Kingambit, so its Fake Out goes first in Fake Out wars against them, and Parting Shot lands before their attacks. Whole team, three fresh seeds, pilot pool (with the bulky Sneasler below): 60.4% → 64.3% against the strongest half of the gauntlet and 63.1% → 67.5% against the weakest. The standard bulky build (Careful 32 HP / 17 Def / 17 SpD) was the worst tested (55.4% / 61.1%), and the old Adamant 32 HP / 32 Atk sits between. 183 Atk Flare Blitz OHKOs AV Rillaboom, Gholdengo and Mega Raichu-Y; Throat Chop over Darkest Lariat silences Liquid Voice Primarina and Aerilate Salamence.'
 			},
 			{
 				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',
@@ -58,10 +58,9 @@ export const TEAMS = [
 				},
 			},
 			{
-				tune: true,
-				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
-				notes: 'Grassy Seed fires on our own Rillaboom\'s terrain: +1 Def and Unburden doubles Speed (378) from turn 1.',
+				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
+				notes: 'Grassy Seed fires on our own Rillaboom\'s terrain: +1 Def and Unburden doubles Speed from turn 1. With Unburden, uninvested Speed (140 → 280) still outspeeds the whole meta, so the Speed points go to HP and Adamant (Dec 2026 spread search: +2.2 for the team on its own, +3.9 against the strongest half together with the fast Incineroar). Without the seed it is slow (140): lead it with Rillaboom.',
 			},
 			{
 				set: { species: 'Basculegion', item: 'Choice Scarf', ability: 'Adaptability',
@@ -151,14 +150,13 @@ export const TEAMS = [
 		summary: 'Indeedee-F Psychic Terrain shuts off Fake Out and Grassy Glide; Whimsicott Tailwind; Mega Charizard-Y or Mega Metagross + Regidrago Dragon Energy.',
 		members: [
 			{
-				tune: true,
-				set: { species: 'Charizard', item: 'Charizardite Y', ability: 'Blaze', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Heat Wave', 'Weather Ball', 'Solar Beam', 'Protect'] },
+				set: { species: 'Charizard', item: 'Charizardite Y', ability: 'Blaze', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Heat Wave', 'Weather Ball', 'Solar Beam', 'Protect'] },
+				notes: 'Modest 32 HP / 32 SpA over Timid max Speed: on a Tailwind team Speed points are wasted once Tailwind is up, and Modest sun Heat Wave hits much harder. +3.3 for the team on its own, the biggest single gain in the Dec 2026 spread search (results/spreads/sun-psyterrain-tailwind.md); with the other three bulky changes the team went from 42.4% to 48.3% against the strongest half of the gauntlet and from 53.4% to 60.1% against the weakest (whole-team test, three fresh seeds, pilot pool).',
 			},
 			{
-				tune: true,
-				set: { species: 'Metagross', item: 'Metagrossite', ability: 'Clear Body', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Psychic Fangs', 'Iron Head', 'Stomping Tantrum', 'Protect'] },
+				set: { species: 'Metagross', item: 'Metagrossite', ability: 'Clear Body', nature: 'Adamant',
+					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Psychic Fangs', 'Iron Head', 'Stomping Tantrum', 'Protect'] },
 			},
 			{
 				set: { species: 'Regidrago', item: 'Life Orb', ability: "Dragon's Maw",
@@ -185,16 +183,14 @@ export const TEAMS = [
 				notes: 'Psychic Terrain blocks priority into our grounded Pokémon: Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster Encore all fail.',
 			},
 			{
-				tune: { prefer: 'bulk' },
-				set: { species: 'Whimsicott', item: 'Focus Sash', ability: 'Prankster', nature: 'Timid',
-					sps: { hp: 32, def: 2, spe: 32 }, moves: ['Tailwind', 'Moonblast', 'Encore', 'Protect'] },
-				notes: 'Encore is itself blocked by our own Psychic Terrain against grounded targets; use it on turns without terrain or into Flying/Levitate foes.',
+				set: { species: 'Whimsicott', item: 'Focus Sash', ability: 'Prankster', nature: 'Calm',
+					sps: { hp: 32, def: 17, spd: 17 }, moves: ['Tailwind', 'Moonblast', 'Encore', 'Protect'] },
+				notes: 'Encore is itself blocked by our own Psychic Terrain against grounded targets; use it on turns without terrain or into Flying/Levitate foes. No Speed: Prankster Tailwind goes first anyway, so the points go to bulk (Calm 32 HP / 17 Def / 17 SpD, Dec 2026 spread search (results/spreads/sun-psyterrain-tailwind.md); with the other three bulky changes the team went from 42.4% to 48.3% against the strongest half of the gauntlet and from 53.4% to 60.1% against the weakest (whole-team test, three fresh seeds, pilot pool).)',
 			},
 			{
-				tune: true,
-				set: { species: 'Sneasler', item: 'Psychic Seed', ability: 'Unburden', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
-				notes: 'Psychic Seed on Indeedee\'s terrain: +1 SpD and Unburden from turn 1.',
+				set: { species: 'Sneasler', item: 'Psychic Seed', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, def: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
+				notes: 'Psychic Seed on Indeedee\'s terrain: +1 SpD and Unburden from turn 1, so uninvested Speed (140 → 280) is enough and the points go to HP with an Adamant nature (Dec 2026 spread search (results/spreads/sun-psyterrain-tailwind.md); with the other three bulky changes the team went from 42.4% to 48.3% against the strongest half of the gauntlet and from 53.4% to 60.1% against the weakest (whole-team test, three fresh seeds, pilot pool).)',
 			},
 		],
 	},
@@ -202,7 +198,7 @@ export const TEAMS = [
 	{
 		id: 'tyranitar-sand',
 		name: 'Mega Tyranitar Sand',
-		summary: 'Mega Tyranitar sand + Sand Rush Excadrill, Mega Staraptor Tailwind, Sinistcha redirection, Milotic punishes Intimidate.',
+		summary: 'Mega Tyranitar sand + Sand Rush Excadrill, Mega Staraptor Tailwind, Fake Out Sneasler and Life Orb Dragapult (Will-O-Wisp) against the physical attackers that wall sand.',
 		members: [
 			{
 				set: { species: 'Tyranitar', item: 'Tyranitarite', ability: 'Sand Stream',
@@ -234,33 +230,19 @@ export const TEAMS = [
 				},
 			},
 			{
-				set: { species: 'Milotic', item: 'Leftovers', ability: 'Competitive',
-					moves: ['Scald', 'Ice Beam', 'Icy Wind', 'Protect'] },
-				optimize: {
-					natures: ['Bold', 'Modest'], vary: ['hp', 'def', 'spa', 'spd'], objective: bulk,
-					benches: [
-						{ survive: { attacker: T('Rillaboom'), move: 'Grassy Glide', field: GRASSY } },
-						{ survive: { attacker: T('Raichu'), move: 'Zap Cannon' } },
-					],
-				},
+				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Fake Out', 'Close Combat', 'Dire Claw', 'Protect'] },
+				notes: 'Replaced Milotic (Dec 2026), together with Dragapult over Sinistcha: against the eight strongest gauntlet lists the team went from 44.5% / 43.1% to 58.2% / 57.8% (two independent pairs of seeds, pilot pool). Fake Out and Close Combat answer the Rillaboom, Heatran and Kingambit that walled the old team; White Herb resets the Close Combat drops and fires Unburden. Spread: Adamant 32 HP / 32 Def by simulation (see Staraptor): it lives to Fake Out and Close Combat more than once, and after White Herb fires Unburden doubles its uninvested 140 Speed.',
 			},
 			{
-				set: { species: 'Sinistcha', item: 'Sitrus Berry', ability: 'Hospitality',
-					moves: ['Matcha Gotcha', 'Rage Powder', 'Life Dew', 'Protect'] },
-				optimize: {
-					natures: ['Bold', 'Calm'], vary: ['hp', 'def', 'spd'], objective: bulk,
-					benches: [
-						{ survive: { attacker: T('Heatran'), move: 'Heat Wave', opts: { spreadHit: false } } },
-						{ survive: { attacker: T('Froslass'), move: 'Shadow Ball' } },
-						{ survive: { attacker: T('Salamence'), move: 'Hyper Voice' } },
-					],
-				},
+				set: { species: 'Dragapult', item: 'Life Orb', ability: 'Clear Body', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Shadow Ball', 'Draco Meteor', 'Will-O-Wisp', 'Protect'] },
+				notes: 'Replaced Sinistcha (Dec 2026, see Sneasler). Immune to Fake Out and Close Combat, burns the physical attackers (Sneasler, Rillaboom, Kingambit, Arcanine) that beat Tyranitar and Excadrill, and outspeeds the meta at 213.',
 			},
 			{
-				tune: true,
-				set: { species: 'Staraptor', item: 'Staraptite', ability: 'Intimidate', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Brave Bird', 'Close Combat', 'Tailwind', 'Protect'] },
-				notes: 'Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them.',
+				set: { species: 'Staraptor', item: 'Staraptite', ability: 'Intimidate', nature: 'Adamant',
+					sps: { hp: 32, def: 17, spd: 17 }, moves: ['Brave Bird', 'Close Combat', 'Tailwind', 'Protect'] },
+				notes: 'Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them, so bulk compounds. Adamant 32 HP / 17 Def / 17 SpD over Jolly max offense by simulation (Dec 2026 spread search, results/spreads/tyranitar-sand.md): every bulky spread scored +2.5 to +3.0 for the team; with the bulky Sneasler the team went from 59.7% to 62.5% against the strongest half of the gauntlet and from 59.1% to 62.0% against the weakest (whole-team test, three fresh seeds, pilot pool). It sets Tailwind, so its own Speed matters less.',
 			},
 		],
 	},
@@ -296,10 +278,9 @@ export const TEAMS = [
 				},
 			},
 			{
-				tune: true,
-				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Flare Blitz', 'Extreme Speed', 'Head Smash', 'Protect'] },
-				notes: 'Rock Head removes Head Smash and Flare Blitz recoil; Sash guarantees a hit.',
+				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, def: 2 }, moves: ['Flare Blitz', 'Extreme Speed', 'Head Smash', 'Protect'] },
+				notes: 'Rock Head removes Head Smash and Flare Blitz recoil; Sash guarantees a hit. Adamant 32 HP / 32 Atk over Jolly max Speed by simulation (Dec 2026 spread search, results/spreads/salamence-kingambit-arcanine.md): +2.1 on the screen, +1.6 on confirmation and +1.1 in a whole-team test on fresh seeds. Small but positive every time: its job is Extreme Speed and Head Smash, which want power, and the extra HP keeps it healthier after Sash breaks.',
 			},
 			{
 				set: { species: 'Kingambit', item: 'Life Orb', ability: 'Defiant',

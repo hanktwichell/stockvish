@@ -13,10 +13,10 @@ Modest — 24 hp / 10 def / 32 spa → 173/94/117/227/168/122 (as Floette-Mega)
 
 ## Incineroar @ Sitrus Berry
 
-Adamant — 32 hp / 32 atk / 2 def → 202/183/112/90/110/80
+Adamant — 2 hp / 32 atk / 32 spe → 172/183/110/90/110/112
 
 
-Attacking spread chosen by simulation (docs/RESULTS.md): the earlier benchmark spread (Impish 19 HP/31 Def/16 SpD, built to survive Sneasler Close Combat) won 55% vs the gauntlet; Adamant 32 HP/32 Atk won 66% (lookahead AI) and 68% vs 66% (greedy AI). 183 Atk Flare Blitz OHKOs AV Rillaboom, Gholdengo and Mega Raichu-Y (100%) and Sneasler (88%); Throat Chop OHKOs Latios and Mega Gengar. Throat Chop over Darkest Lariat: it silences Liquid Voice Primarina and Aerilate Salamence.
+Fast spread chosen by simulation (Dec 2026 spread search, results/spreads/floette-goodstuff.md): with Speed 112 it outspeeds uninvested Rillaboom (105), Heatran, Primarina and Kingambit, so its Fake Out goes first in Fake Out wars against them, and Parting Shot lands before their attacks. Whole team, three fresh seeds, pilot pool (with the bulky Sneasler below): 60.4% → 64.3% against the strongest half of the gauntlet and 63.1% → 67.5% against the weakest. The standard bulky build (Careful 32 HP / 17 Def / 17 SpD) was the worst tested (55.4% / 61.1%), and the old Adamant 32 HP / 32 Atk sits between. 183 Atk Flare Blitz OHKOs AV Rillaboom, Gholdengo and Mega Raichu-Y; Throat Chop over Darkest Lariat silences Liquid Voice Primarina and Aerilate Salamence.
 
 ## Rillaboom @ Assault Vest
 
@@ -28,11 +28,10 @@ Adamant — 29 hp / 32 atk / 5 def → 204/194/115/72/90/105
 
 ## Sneasler @ Grassy Seed
 
-Jolly — 32 atk / 2 def / 32 spe → 155/182/82/54/100/189
+Adamant — 32 hp / 32 atk / 2 spd → 187/200/80/54/102/140
 
-- tuned against 47 distinct meta sets: Speed ≥ 189 (keeps every speed relation, ties included), keeps 16 OHKOs and 29 2HKOs, survives the strongest attack of 18/47 meta sets (was 18/47 before tuning)
 
-Grassy Seed fires on our own Rillaboom's terrain: +1 Def and Unburden doubles Speed (378) from turn 1.
+Grassy Seed fires on our own Rillaboom's terrain: +1 Def and Unburden doubles Speed from turn 1. With Unburden, uninvested Speed (140 → 280) still outspeeds the whole meta, so the Speed points go to HP and Adamant (Dec 2026 spread search: +2.2 for the team on its own, +3.9 against the strongest half together with the fast Incineroar). Without the seed it is slow (140): lead it with Rillaboom.
 
 ## Basculegion @ Choice Scarf
 

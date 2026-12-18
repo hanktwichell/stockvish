@@ -24,25 +24,23 @@ Modest — 21 hp / 8 def / 32 spa / 3 spd / 2 spe → 183/72/123/203/114/106
 - outspeeds uninvested Adamant Rillaboom (106 > 105)
 - tuned against 47 distinct meta sets: Speed ≥ 106 (keeps every speed relation, ties included), keeps 30 OHKOs and 58 2HKOs, survives the strongest attack of 37/46 meta sets (was 36/46 before tuning)
 
-## Milotic @ Leftovers
+## Sneasler @ White Herb
 
-Bold — 25 hp / 11 def / 30 spd → 195/72/121/120/175/101
+Adamant — 32 hp / 32 def / 2 spd → 187/165/112/54/102/140
 
-- survives 32 SP Assault Vest Rillaboom Grassy Glide vs. 25 HP / 11 SP Leftovers Milotic on grassy terrain: 132-156 (67.7 - 80%) -- 100.0% to 2HKO
-- survives 32 SP Raichunite Y Raichu-Mega-Y Zap Cannon vs. 25 HP / 30 SP Leftovers Milotic: 164-194 (84.1 - 99.5%) -- 100.0% to 2HKO
 
-## Sinistcha @ Sitrus Berry
+Replaced Milotic (Dec 2026), together with Dragapult over Sinistcha: against the eight strongest gauntlet lists the team went from 44.5% / 43.1% to 58.2% / 57.8% (two independent pairs of seeds, pilot pool). Fake Out and Close Combat answer the Rillaboom, Heatran and Kingambit that walled the old team; White Herb resets the Close Combat drops and fires Unburden. Spread: Adamant 32 HP / 32 Def by simulation (see Staraptor): it lives to Fake Out and Close Combat more than once, and after White Herb fires Unburden doubles its uninvested 140 Speed.
 
-Calm — 31 hp / 3 def / 32 spd → 177/72/129/141/145/90
+## Dragapult @ Life Orb
 
-- survives 32 SP Shuca Berry Heatran Heat Wave vs. 31 HP / 32 SP Sitrus Berry Sinistcha: 150-176 (84.7 - 99.4%) -- 100.0% to 2HKO
-- survives 32 SP Froslassite Froslass-Mega Shadow Ball vs. 31 HP / 32 SP Sitrus Berry Sinistcha: 120-144 (67.8 - 81.4%) -- 100.0% to 2HKO
-- survives 32 SP Salamencite Salamence-Mega Hyper Voice (spread) vs. 31 HP / 32 SP Sitrus Berry Sinistcha: 108-128 (61 - 72.3%) -- 93.8% to 2HKO
+Timid — 2 hp / 32 spa / 32 spe → 165/126/95/152/95/213
+
+
+Replaced Sinistcha (Dec 2026, see Sneasler). Immune to Fake Out and Close Combat, burns the physical attackers (Sneasler, Rillaboom, Kingambit, Arcanine) that beat Tyranitar and Excadrill, and outspeeds the meta at 213.
 
 ## Staraptor @ Staraptite
 
-Jolly — 32 atk / 2 def / 32 spe → 160/192/122/72/110/178 (as Staraptor-Mega)
+Adamant — 32 hp / 17 def / 17 spd → 192/176/137/72/127/130 (as Staraptor-Mega)
 
-- tuned against 47 distinct meta sets: Speed ≥ 178 (keeps every speed relation, ties included), keeps 19 OHKOs and 42 2HKOs, survives the strongest attack of 31/47 meta sets (was 30/47 before tuning)
 
-Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them.
+Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them, so bulk compounds. Adamant 32 HP / 17 Def / 17 SpD over Jolly max offense by simulation (Dec 2026 spread search, results/spreads/tyranitar-sand.md): every bulky spread scored +2.5 to +3.0 for the team; with the bulky Sneasler the team went from 59.7% to 62.5% against the strongest half of the gauntlet and from 59.1% to 62.0% against the weakest (whole-team test, three fresh seeds, pilot pool). It sets Tailwind, so its own Speed matters less.

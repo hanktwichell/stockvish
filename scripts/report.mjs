@@ -115,6 +115,42 @@ for (const id of ours) {
 	L('</details>');
 	L('');
 }
+// Spread search (scripts/spread-search.mjs) and the whole-team tests of its winners.
+const SPD = path.join(ROOT, 'results/spreads');
+if (fs.existsSync(SPD)) {
+	const fmtSps = sps => ['hp', 'atk', 'def', 'spa', 'spd', 'spe'].filter(k => sps[k]).map(k => `${sps[k]} ${{ hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }[k]}`).join(' / ');
+	const tests = fs.existsSync(path.join(SPD, 'team-tests.json')) ? JSON.parse(fs.readFileSync(path.join(SPD, 'team-tests.json'), 'utf8')) : {};
+	L('## Spread search: which spread wins games');
+	L('');
+	L('Every set of every team was tried with the classic spread shapes (max offense + Speed with a Speed or an offense nature; HP + offense; full HP/Def, HP/SpD and split bulk with an offense or a bulk nature; HP + Speed for support; Trick Room sets keep a minus-Speed nature), one set at a time, against the 17 gauntlet lists under the pilot pool (`scripts/spread-search.mjs`). Preparation is solved once per opponent and reused with the same battle seeds for every candidate, so candidates differ only by their spread. Every candidate is screened (612 games); the best three per set and the current build are replayed on three new seeds (1,836 games). A change is adopted only if it is positive on both, and the changes for a team must then win a whole-team test on fresh seeds with normal preparation (3,672 games per build). Single-set differences under about 2 points are noise.');
+	L('');
+	for (const f of fs.readdirSync(SPD).filter(f => f.endsWith('.json') && f !== 'team-tests.json').sort()) {
+		const r = JSON.parse(fs.readFileSync(path.join(SPD, f), 'utf8'));
+		const now = fs.existsSync(path.join(ROOT, 'teams', `${r.team}.txt`)) ? loadTeamFile(path.join(ROOT, 'teams', `${r.team}.txt`)).sets : [];
+		L(`### ${r.team}`);
+		L('');
+		L(`Searched build: ${pct(r.base.confirm)}% on confirmation. Δ = change in the team's win rate with only that set's spread changed.`);
+		L('');
+		L('| Set | Searched build | Best three on confirmation (Δ) | Now |');
+		L('|---|---|---|---|');
+		for (const s of r.sets) {
+			const cur = now.find(x => x.species === s.species);
+			const nowLabel = cur ? `${cur.nature} ${fmtSps(cur.sps)}` : 'not on the team any more';
+			const same = nowLabel === s.current;
+			L(`| ${s.species} | ${s.current} | ${s.confirmed.map(c => `${c.build} (${c.delta > 0 ? '+' : ''}${c.delta})`).join('; ')} | ${same ? 'kept' : `**${nowLabel}**`} |`);
+		}
+		L('');
+		const t = tests[r.team];
+		if (t) {
+			L(`Whole-team test (${t.games} games per build, fresh seeds, normal preparation):`);
+			L('');
+			L('| Build | vs strongest half | vs weakest half | Overall |');
+			L('|---|---|---|---|');
+			for (const b of t.builds) L(`| ${b.adopted ? `**${b.name}** (adopted)` : b.name} | ${pct(b.strong)} | ${pct(b.weak)} | ${pct((b.strong * 8 + b.weak * 9) / 17)} |`);
+			L('');
+		}
+	}
+}
 L('## Spread ablation: do the Stat Point spreads matter?');
 L('');
 L('Each of our teams was copied with identical Pokémon, items, moves and natures but "standard" spreads (`scripts/make-ablation.mjs`: 2/32/32 attackers, 32 HP + attack for slow Pokémon, 32 HP/32 SpD for support). Both versions play the same gauntlet, and also play each other directly.');
