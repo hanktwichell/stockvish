@@ -206,6 +206,9 @@ impl Battle {
         if ab == k.a_quickfeet && m.status != Status::None {
             md = chain(md, modv(1.5));
         }
+        if ab == k.a_slowstart && m.vol.slow_start > 0 {
+            md = chain(md, modv(0.5));
+        }
         let it = self.item(p);
         if it == k.i_choicescarf {
             md = chain(md, modv(1.5));
@@ -474,6 +477,32 @@ impl Battle {
             mm.vol.disable_turns = 0;
             mm.vol.torment = false;
             mm.vol.heal_block = 0;
+        }
+    }
+
+    /// A berry's Eat effect on `p` (Bug Bite / Pluck: no pinch check; resist berries do nothing).
+    pub fn eat_berry_effect(&mut self, cx: &mut Ctx, p: Pos, it: ItemId) {
+        let k = ids();
+        let mult = if self.ability(p) == k.a_ripen { 2 } else { 1 };
+        let m = *self.m(p);
+        let cure = (it == k.i_lumberry && m.status != Status::None)
+            || (it == k.i_cheriberry && m.status == Status::Par)
+            || (it == k.i_chestoberry && m.status == Status::Slp)
+            || (it == k.i_pechaberry && matches!(m.status, Status::Psn | Status::Tox))
+            || (it == k.i_rawstberry && m.status == Status::Brn)
+            || (it == k.i_aspearberry && m.status == Status::Frz);
+        if it == k.i_sitrusberry {
+            self.heal(cx, p, (m.maxhp as u32 / 4) * mult);
+        } else if it == k.i_oranberry {
+            self.heal(cx, p, 10 * mult);
+        } else if cure {
+            let mm = self.mm(p);
+            mm.status = Status::None;
+            mm.status_turns = 0;
+            cx.add(|| format!("|-curestatus|{}|[msg]", self.ident(p)));
+        }
+        if (it == k.i_lumberry || it == k.i_persimberry) && self.m(p).vol.confusion > 0 {
+            self.mm(p).vol.confusion = 0;
         }
     }
 

@@ -34,6 +34,8 @@ pub struct ActiveMove {
     pub always_hit: bool,
     /// Fling: the item thrown (set at PrepareHit; NO_ITEM otherwise).
     pub fling: ItemId,
+    /// Beat Up: the base power of each hit (one per healthy party member, Showdown's side order).
+    pub beat_up: [u8; 6],
 }
 
 impl ActiveMove {
@@ -61,6 +63,7 @@ impl ActiveMove {
             bounced: false,
             always_hit: false,
             fling: NO_ITEM,
+            beat_up: [0; 6],
         }
     }
     pub fn data(&self) -> &'static MoveData {
@@ -148,6 +151,9 @@ impl Battle {
         if !dex().mv(id).bp_callback && id != k.m_weatherball && id != k.m_terrainpulse {
             return bp;
         }
+        if id == k.m_beatup {
+            return am.beat_up[(am.hit.max(1) - 1).min(5) as usize].max(1) as u32;
+        }
         if id == k.m_lastrespects {
             return 50 + 50 * (self.sides[src.side as usize].fainted_total as u32).min(100);
         }
@@ -180,14 +186,8 @@ impl Battle {
         if id == k.m_hex {
             return if t.status != Status::None { bp * 2 } else { bp };
         }
-        if id == k.m_venoshock {
-            return if matches!(t.status, Status::Psn | Status::Tox) { bp * 2 } else { bp };
-        }
         if id == k.m_brine {
             return if t.hp as u32 * 2 <= t.maxhp as u32 { bp * 2 } else { bp };
-        }
-        if id == k.m_facade {
-            return if s.status != Status::None { bp * 2 } else { bp };
         }
         if id == k.m_storedpower || id == k.m_powertrip {
             let pos: u32 = s.boosts.iter().filter(|&&b| b > 0).map(|&b| b as u32).sum();
@@ -211,11 +211,11 @@ impl Battle {
                 _ => 150,
             };
         }
-        if id == k.m_crushgrip || id == k.m_wringout {
-            return (120 * 100 * t.hp as u32 / t.maxhp as u32 / 100).max(1);
-        }
-        if id == k.m_hardpress {
-            return (100 * 100 * t.hp as u32 / t.maxhp as u32 / 100).max(1);
+        if id == k.m_crushgrip || id == k.m_wringout || id == k.m_hardpress {
+            // Showdown: floor(floor((max * (100 * floor(hp * 4096 / maxhp)) + 2047) / 4096) / 100) || 1
+            let max: u64 = if id == k.m_hardpress { 100 } else { 120 };
+            let r = (t.hp as u64 * 4096) / (t.maxhp as u64).max(1);
+            return (((max * 100 * r + 2047) / 4096) / 100).max(1) as u32;
         }
         if id == k.m_boltbeak || id == k.m_fishiousrend {
             return if t.move_this_turn.is_none() || t.newly_switched { bp * 2 } else { bp };
@@ -353,6 +353,16 @@ impl Battle {
             m = chain(m, 2 * M1);
         }
         // move-specific
+        // the move's own onBasePower: Facade (not asleep), Venoshock, Lash Out
+        if am.id == k.m_facade && s.status != Status::None && s.status != Status::Slp {
+            m = chain(m, 2 * M1);
+        }
+        if am.id == k.m_venoshock && matches!(t.status, Status::Psn | Status::Tox) {
+            m = chain(m, 2 * M1);
+        }
+        if am.id == k.m_lashout && s.stats_lowered_this_turn {
+            m = chain(m, 2 * M1);
+        }
         if am.id == k.m_knockoff && self.item_removable(target) {
             m = chain(m, modv(1.5));
         }
@@ -521,6 +531,9 @@ impl Battle {
         let mut am_ = M1;
         let atk_is_physical = physical; // Showdown re-maps attackStat to atk/spa by category for the event
         if atk_is_physical {
+            if sa == k.a_slowstart && s.vol.slow_start > 0 {
+                am_ = chain(am_, modv(0.5));
+            }
             if sa == k.a_hugepower || sa == k.a_purepower {
                 am_ = chain(am_, 2 * M1);
             }

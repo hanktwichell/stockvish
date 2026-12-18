@@ -270,7 +270,25 @@ impl Battle {
                     let m = self.mon(p);
                     let forced = m.map_or(false, |m| m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge);
                     if ms == 4 || forced {
-                        parts.push("move 1".to_string());
+                        // Imprison disables 'hidden': the request still lists the moves, so the choice names one
+                        // with its target and Showdown turns it into Struggle
+                        let hidden = !forced
+                            && m.map_or(false, |m| {
+                                (0..m.nmoves as usize).any(|i| {
+                                    m.pp[i] > 0 && self.foes_alive(p).any(|q| self.m(q).vol.imprison && self.m(q).moves.contains(&m.moves[i]))
+                                })
+                            });
+                        let tgt = if hidden {
+                            match dex().mv(m.unwrap().moves[0]).target {
+                                Target::Normal | Target::Any | Target::AdjacentFoe => " 1".to_string(),
+                                Target::AdjacentAlly => format!(" -{}", 2 - slot),
+                                Target::AdjacentAllyOrSelf => format!(" -{}", slot + 1),
+                                _ => String::new(),
+                            }
+                        } else {
+                            String::new()
+                        };
+                        parts.push(format!("move 1{}", tgt));
                         continue;
                     }
                     let mut s = format!("move {}", ms + 1);

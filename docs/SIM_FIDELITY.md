@@ -24,6 +24,7 @@ value f.
 | batch 8 | 1-8 (each) | 200 | 200 | 200 |
 | batch 8, 1000 games | 10 | 1000 | 1000 | 1000 |
 | batch 8, 1000 games | 11 | 1000 | 1000 | 1000 |
+| batch 9 | 1 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -88,6 +89,19 @@ value f.
   a protection (Phantom Force, Feint) ends the stall counter; the switch-in effects of a switch made beside a passing,
   still-flagged slot wait for that slot's switch (one SwitchIn event, as Showdown's queued runSwitch). Cost: about 67.7k
   instructions per random-play turn against the baseline's 65.7k (callgrind, `selfplay ... 1000 7`).
+
+- Batch 9 (the 84 real teams of `teams/real/`, `difftrace TEAMFILE N SEED F` and `tools/difftest.js`): first run on
+  the 23 Dec 16-17 teams 246/230/229 of 300 games identical, now 300/300/300 (seed 11), and 400/400/400 on all 84
+  teams at seeds 101 and 202 (300/300/300 on `online-2026-12.txt` seed 21, on the Las Vegas teams and on
+  `teams/recommended.txt`). Fixed: Facade's doubling (it never applied: the move has an onBasePower, not a power
+  callback, and the power function returned early), Venoshock's likewise, and Lash Out's; Beat Up (one hit per
+  healthy party member in side order, power 5 + base Attack / 10 of each, the set's species); Double Shock and Burn
+  Up (fail without the type, the type becomes '???' after); Tri Attack's 20% burn / paralysis / freeze; Bug Bite and
+  Pluck steal and eat the target's berry; Stone Axe and Ceaseless Edge set their hazard on the user's foes' side
+  whoever was hit, also when the hit knocks the target out (onAfterHit); Leech Seed drains nothing when the seeder's
+  slot is empty; Crush Grip / Wring Out / Hard Press's power formula (4096ths, rounded); Palafin's Zero to Hero;
+  Moody; Pain Split; Beak Blast (its charge at priority 107 burns contact attackers); Slow Start; a Struggle forced
+  by Imprison names a move with its target (Imprison disables 'hidden', so Showdown's request still lists the moves).
 
 ## Known remaining mismatches
 

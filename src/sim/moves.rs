@@ -638,7 +638,8 @@ impl Battle {
         if mid == k.m_steelroller && self.field.terrain == Terrain::None {
             return false;
         }
-        if mid == k.m_burnup && !self.m(p).has_type(Type::Fire) {
+        if (mid == k.m_burnup && !self.m(p).has_type(Type::Fire)) || (mid == k.m_doubleshock && !self.m(p).has_type(Type::Electric)) {
+            cx.add(|| format!("|-fail|{}|move: {}", self.ident(p), dex().mv(mid).name));
             return false;
         }
         if (mid == k.m_auroraveil) && self.weather() != Weather::Snow {
@@ -1414,6 +1415,23 @@ impl Battle {
                 hits = cx.rng.range(lo as u32, hi as u32 + 1) as u8;
             }
         }
+        if mid == k.m_beatup {
+            // onModifyMove: the user and every party member not fainted and without a status, in side order
+            let sd = &self.sides[p.side as usize];
+            let me = self.m(p).team_index;
+            let mut n = 0usize;
+            for &ti in sd.order.iter().take(sd.n as usize) {
+                let m = &sd.mons[ti as usize];
+                if ti == me || (!m.fainted && m.hp > 0 && m.status == Status::None) {
+                    // set.species: Palafin-Hero's set is Palafin's
+                    let sp = if m.base_species == k.s_palafinhero { k.s_palafin } else { m.base_species };
+                    let atk = dex().sp(sp).base[1];
+                    am.beat_up[n] = (5 + atk / 10) as u8;
+                    n += 1;
+                }
+            }
+            hits = n as u8;
+        }
         let smart = mid == k.m_dragondarts && targets.len() == 2;
         if smart {
             hits = 2;
@@ -1477,7 +1495,7 @@ impl Battle {
         if self.ended {
             return true;
         }
-        if mv.multihit.is_some() {
+        if mv.multihit.is_some() || mid == k.m_beatup {
             let n = hit - 1;
             cx.add(|| format!("|-hitcount|{}|{}", "?", n));
         }
@@ -1734,6 +1752,14 @@ impl Battle {
             if !ok && am.category == Category::Status {
                 res[j] = None;
             }
+            // the 'Hit' event: a target heating up for Beak Blast burns whoever touches it
+            if self.mon(t).map_or(false, |m| m.vol.beak_blast) && self.is_active_alive(p) {
+                let contact = am.has(flags::CONTACT) && self.item(p) != k.i_protectivepads
+                    && !(self.item(p) == k.i_punchingglove && am.has(flags::PUNCH));
+                if contact {
+                    self.try_set_status(cx, p, Status::Brn, Some(t), None);
+                }
+            }
         }
         // self effects (once)
         let any_ok = res.iter().any(|r| r.is_some());
@@ -1746,6 +1772,17 @@ impl Battle {
             }
             if let Some(v) = mv.self_volatile.as_deref() {
                 self.add_self_volatile(cx, p, v, mid);
+            }
+            // Burn Up / Double Shock: the user loses its Fire / Electric type ('???' in its place)
+            if mid == k.m_burnup || mid == k.m_doubleshock {
+                let lose = if mid == k.m_burnup { Type::Fire } else { Type::Electric };
+                let m = self.mm(p);
+                for ty in m.types.iter_mut() {
+                    if *ty == lose {
+                        *ty = Type::Typeless;
+                    }
+                }
+                cx.add(|| format!("|-start|{}|typechange|{:?}|[from] move: {}", self.ident(p), self.m(p).types, dex().mv(mid).name));
             }
         }
         // secondaries
@@ -1871,6 +1908,17 @@ impl Battle {
             self.field.terrain = Terrain::None;
             self.field.terrain_turns = 0;
             cx.add(|| "|-fieldend|terrain".to_string());
+        }
+        // Bug Bite / Pluck's onHit: the user steals the target's berry and eats it
+        if (mid == k.m_bugbite || mid == k.m_pluck) && self.is_active_alive(p) && self.mon(t).is_some() && t != p {
+            let it = self.m(t).item;
+            if it != NO_ITEM && dex().item(it).is_berry {
+                self.take_item(t);
+                self.mm(t).last_item = it;
+                cx.add(|| format!("|-enditem|{}|{}|[from] stealeat|[move] {}|[of] {}", self.ident(t), dex().item(it).name, mv.name, self.ident(p)));
+                self.eat_berry_effect(cx, p, it);
+                self.mm(p).ate_berry = true;
+            }
         }
         if !self.is_active_alive(t) {
             return ok;
@@ -2069,6 +2117,7 @@ impl Battle {
                     return false;
                 }
                 self.mm(t).vol.leech_seed = Some((p.side, p.slot));
+                cx.add(|| format!("|-start|{}|move: Leech Seed", self.ident(t)));
                 true
             }
             "partiallytrapped" => {
@@ -2187,7 +2236,10 @@ impl Battle {
     /// Secondary effects that are code in Showdown rather than data.
     fn secondary_special(&mut self, cx: &mut Ctx, p: Pos, t: Pos, mid: MoveId) {
         let k = ids();
-        if mid == k.m_direclaw {
+        if mid == k.m_triattack {
+            let st = [Status::Brn, Status::Par, Status::Frz][cx.random(3) as usize];
+            self.try_set_status(cx, t, st, Some(p), Some(mid));
+        } else if mid == k.m_direclaw {
             let st = [Status::Psn, Status::Par, Status::Slp][cx.random(3) as usize];
             self.try_set_status(cx, t, st, Some(p), Some(mid));
         } else if mid == k.m_throatchop {
@@ -2214,13 +2266,6 @@ impl Battle {
                     mm.pp[s] = mm.pp[s].saturating_sub(3);
                 }
             }
-        } else if mid == k.m_ceaselessedge {
-            let s = t.side as usize;
-            if self.sides[s].cond.spikes < 3 {
-                self.sides[s].cond.spikes += 1;
-            }
-        } else if mid == k.m_stoneaxe {
-            self.sides[t.side as usize].cond.stealth_rock = true;
         }
     }
 
@@ -2312,6 +2357,19 @@ impl Battle {
             let lowered = self.boost(cx, t, &[-1, 0, 0, 0, 0, 0, 0], Some(p), Some(mid), false);
             let h = self.heal(cx, p, atk);
             return Some(lowered || h > 0);
+        }
+        if mid == k.m_painsplit {
+            // Showdown: both go to floor((target hp + user hp) / 2) (at least 1), each capped at its own max HP
+            let (th, uh) = (self.m(t).hp as u32, self.m(p).hp as u32);
+            debug_assert!(th > 0);
+            let avg = ((th + uh) / 2).max(1);
+            let tm = self.mm(t);
+            tm.hp = avg.min(tm.maxhp as u32) as u16;
+            cx.add(|| format!("|-sethp|{}|{}|[from] move: Pain Split|[silent]", self.ident(t), self.hp_str(t)));
+            let um = self.mm(p);
+            um.hp = avg.min(um.maxhp as u32) as u16;
+            cx.add(|| format!("|-sethp|{}|{}|[from] move: Pain Split", self.ident(p), self.hp_str(p)));
+            return Some(true);
         }
         if mid == k.m_bellydrum {
             let m = self.m(p);
@@ -2498,6 +2556,16 @@ impl Battle {
         }
         if !self.is_active_alive(p) {
             return;
+        }
+        // Ceaseless Edge / Stone Axe's onAfterHit (not under Sheer Force): the user's foes' side, whoever was hit,
+        // even a target the hit knocked out
+        if !am.sheer_force && (am.id == k.m_ceaselessedge || am.id == k.m_stoneaxe) {
+            let c = &mut self.sides[1 - p.side as usize].cond;
+            if am.id == k.m_stoneaxe {
+                c.stealth_rock = true;
+            } else if c.spikes < 3 {
+                c.spikes += 1;
+            }
         }
         if (am.id == k.m_rapidspin || am.id == k.m_mortalspin) && self.is_active_alive(p) {
             let c = &mut self.sides[p.side as usize].cond;

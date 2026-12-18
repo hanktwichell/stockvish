@@ -144,6 +144,8 @@ pub struct Volatiles {
     pub electrified: bool,
     pub quash: bool,
     pub beak_blast: bool,
+    /// Slow Start's turns left (the ability's counter; 0 = over).
+    pub slow_start: u8,
     pub focus_punch: bool,
     pub dragon_cheer: bool,
     pub tar_shot: bool,
@@ -217,6 +219,7 @@ impl Default for Volatiles {
             electrified: false,
             quash: false,
             beak_blast: false,
+            slow_start: 0,
             focus_punch: false,
             dragon_cheer: false,
             tar_shot: false,
@@ -505,6 +508,8 @@ impl Pos {
 pub enum ActionKind {
     Switch,
     Mega,
+    /// Showdown's priorityChargeMove (Beak Blast heats up before anyone moves).
+    Charge,
     Move,
     Residual,
 }

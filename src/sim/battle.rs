@@ -11,6 +11,7 @@ use crate::team::PokemonSet;
 pub const ORDER_INSTASWITCH: u16 = 3;
 pub const ORDER_SWITCH: u16 = 103;
 pub const ORDER_MEGA: u16 = 104;
+pub const ORDER_CHARGE: u16 = 107;
 pub const ORDER_MOVE: u16 = 200;
 pub const ORDER_RESIDUAL: u16 = 300;
 
@@ -273,6 +274,22 @@ impl Battle {
                         let m = self.m(p);
                         if m.vol.encore_turns > 0 && ms != 4 {
                             ms = m.vol.encore_move;
+                        }
+                        if ms < 4 && self.m(p).moves[ms as usize] == ids().m_beakblast {
+                            self.push_action(Action {
+                                kind: ActionKind::Charge,
+                                order: ORDER_CHARGE,
+                                priority: 0,
+                                frac_priority: 0,
+                                speed: 0,
+                                side: s as u8,
+                                slot: slot as u8,
+                                mon,
+                                arg: ms,
+                                target_loc: 0,
+                                tiebreak: tbv,
+                                mega: false,
+                            });
                         }
                         self.push_action(Action {
                             kind: ActionKind::Move,
@@ -565,11 +582,22 @@ impl Battle {
                 }
                 self.mega_evolve(cx, p);
             }
+            ActionKind::Charge => {
+                if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
+                    return true;
+                }
+                self.mm(p).vol.beak_blast = true;
+                cx.add(|| format!("|-singleturn|{}|move: Beak Blast", self.ident(p)));
+            }
             ActionKind::Move => {
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
                     return false;
                 }
                 self.run_move(cx, p, a.arg, a.target_loc, a.priority);
+                // Beak Blast's heat ends once it has moved (onAfterMove; also when it couldn't: it moves last)
+                if let Some(m) = self.mon_mut(p) {
+                    m.vol.beak_blast = false;
+                }
             }
             ActionKind::Residual => {
                 let mut hp0 = [0u16; 4];
@@ -653,6 +681,15 @@ impl Battle {
                 if ab == k.a_naturalcure {
                     m.status = Status::None;
                     m.status_turns = 0;
+                }
+                // Zero to Hero (can't be suppressed): Palafin leaves as Palafin-Hero, for good
+                if om.ability == k.a_zerotohero && om.species == k.s_palafin {
+                    self.set_species(s, old as usize, k.s_palafinhero);
+                    self.sides[s].mons[old as usize].base_species = k.s_palafinhero;
+                    if cx.logging() {
+                        let id = self.ident(p);
+                        cx.add(|| format!("|detailschange|{}|Palafin-Hero", id));
+                    }
                 }
                 // Champions: Toxic counter resets on switch (Showdown: tox stage resets on switch-in)
             }
@@ -883,6 +920,10 @@ impl Battle {
         let ab = self.ability(p);
         if ab == NO_ABILITY {
             return;
+        }
+        if ab == k.a_slowstart {
+            cx.add(|| format!("|-start|{}|ability: Slow Start", self.ident(p)));
+            self.mm(p).vol.slow_start = 5;
         }
         if ab == k.a_intimidate {
             cx.add(|| format!("|-ability|{}|Intimidate|boost", self.ident(p)));
@@ -1155,6 +1196,7 @@ impl Battle {
                 m.vol.follow_me = false;
                 m.vol.rage_powder = false;
                 m.vol.endure = false;
+                m.vol.beak_blast = false;
                 m.vol.magic_coat = false;
                 m.vol.charge = m.vol.charge && false;
                 m.vol.quash = false;
@@ -1357,7 +1399,10 @@ impl Battle {
             (22, _) => m.vol.throat_chop > 0,
             (23, _) => m.vol.yawn > 0,
             (24, _) => m.vol.perish > 0,
-            (28, 2) => self.ability(p) == k.a_speedboost,
+            (28, 2) => {
+                let a = self.ability(p);
+                a == k.a_speedboost || a == k.a_moody || (a == k.a_slowstart && m.vol.slow_start > 0)
+            }
             (28, 3) => {
                 let i = self.item(p);
                 i == k.i_flameorb || i == k.i_toxicorb
@@ -1419,7 +1464,8 @@ impl Battle {
             (8, _) => {
                 if let Some((ss, sslot)) = m.vol.leech_seed {
                     let src = Pos { side: ss, slot: sslot };
-                    let d = self.damage(cx, p, (maxhp / 8).max(1), Cause::Other);
+                    // nothing to leech into: no drain at all
+                    let d = if self.is_active_alive(src) { self.damage(cx, p, (maxhp / 8).max(1), Cause::Other) } else { 0 };
                     if self.is_active_alive(src) && d > 0 {
                         self.heal(cx, src, d);
                     }
@@ -1536,6 +1582,30 @@ impl Battle {
             (28, 2) => {
                 if self.ability(p) == k.a_speedboost && m.active_turns > 0 {
                     self.boost(cx, p, &[0, 0, 0, 0, 1, 0, 0], Some(p), None, false);
+                }
+                if self.ability(p) == k.a_slowstart && m.active_turns > 0 && self.m(p).vol.slow_start > 0 {
+                    let left = self.m(p).vol.slow_start - 1;
+                    self.mm(p).vol.slow_start = left;
+                    if left == 0 {
+                        cx.add(|| format!("|-end|{}|Slow Start", self.ident(p)));
+                    }
+                }
+                if self.ability(p) == k.a_moody {
+                    // Showdown's Moody: +2 to a random stat below +6, then -1 to another above -6 (no accuracy or
+                    // evasion)
+                    let bs = self.m(p).boosts;
+                    let up: Vec<usize> = (0..5).filter(|&i| bs[i] < 6).collect();
+                    let plus = if up.is_empty() { None } else { Some(up[cx.random(up.len() as u32) as usize]) };
+                    let down: Vec<usize> = (0..5).filter(|&i| bs[i] > -6 && Some(i) != plus).collect();
+                    let minus = if down.is_empty() { None } else { Some(down[cx.random(down.len() as u32) as usize]) };
+                    let mut b = [0i8; 7];
+                    if let Some(i) = plus {
+                        b[i] = 2;
+                    }
+                    if let Some(i) = minus {
+                        b[i] = -1;
+                    }
+                    self.boost(cx, p, &b, Some(p), None, false);
                 }
             }
             (28, 3) => {
