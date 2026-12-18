@@ -12,6 +12,7 @@ pub enum BoostEffect {
     Intimidate,
     MirrorArmor,
     Item,
+    MirrorHerb,
     Other,
 }
 
@@ -370,10 +371,15 @@ impl Battle {
 
     /// Uses up the held item (berries, sashes, gems, herbs, balloons...).
     pub fn consume_item(&mut self, _cx: &mut Ctx, p: Pos) {
+        let cud = self.ability(p) == ids().a_cudchew;
+        let counter = if self.qlen == 0 { 1 } else { 2 };
         let m = self.mm(p);
         m.last_item = m.item;
         if dex().item(m.item).is_berry {
             m.ate_berry = true;
+            if cud {
+                m.vol.cud_chew = Some((m.item, counter));
+            }
         }
         m.item = NO_ITEM;
         m.item_lost = true;
@@ -484,6 +490,7 @@ impl Battle {
     pub fn eat_berry_effect(&mut self, cx: &mut Ctx, p: Pos, it: ItemId) {
         let k = ids();
         let mult = if self.ability(p) == k.a_ripen { 2 } else { 1 };
+        self.mm(p).ate_berry = true;
         let m = *self.m(p);
         let cure = (it == k.i_lumberry && m.status != Status::None)
             || (it == k.i_cheriberry && m.status == Status::Par)
@@ -493,6 +500,8 @@ impl Battle {
             || (it == k.i_aspearberry && m.status == Status::Frz);
         if it == k.i_sitrusberry {
             self.heal(cx, p, (m.maxhp as u32 / 4) * mult);
+        } else if [k.i_figyberry, k.i_aguavberry, k.i_iapapaberry, k.i_magoberry, k.i_wikiberry].contains(&it) {
+            self.heal(cx, p, (m.maxhp as u32 / 3) * mult);
         } else if it == k.i_oranberry {
             self.heal(cx, p, 10 * mult);
         } else if cure {
@@ -519,6 +528,37 @@ impl Battle {
             }
         }
         cx.add(|| format!("|-enditem|{}|White Herb", self.ident(p)));
+    }
+
+    /// Mirror Herb's use once it has copied a raise (onAnySwitchIn, onAnyAfterMega, onAnyAfterMove, residual 29).
+    pub fn mirror_herb(&mut self, cx: &mut Ctx, p: Pos) {
+        if !self.is_active_alive(p) || self.item(p) != ids().i_mirrorherb || !self.m(p).vol.mirror_herb.iter().any(|&b| b > 0) {
+            return;
+        }
+        let b = std::mem::take(&mut self.mm(p).vol.mirror_herb);
+        cx.add(|| format!("|-enditem|{}|Mirror Herb", self.ident(p)));
+        self.consume_item(cx, p);
+        self.boost_ex(cx, p, &b, Some(p), BoostEffect::MirrorHerb, false);
+    }
+
+    pub fn mirror_herb_all(&mut self, cx: &mut Ctx) {
+        let k = ids();
+        let mut hs = [(0i32, Pos::new(0, 0)); 4];
+        let mut n = 0;
+        for p in Battle::all_positions() {
+            if self.is_active_alive(p) && self.item(p) == k.i_mirrorherb && self.m(p).vol.mirror_herb.iter().any(|&b| b > 0) {
+                hs[n] = (self.action_speed(p), p);
+                n += 1;
+            }
+        }
+        if n == 0 {
+            return;
+        }
+        let hs = &mut hs[..n];
+        super::speed_sort(cx, hs, |a, b| b.0.cmp(&a.0));
+        for &(_, p) in hs.iter() {
+            self.mirror_herb(cx, p);
+        }
     }
 
     /// White Herb's onAny* handlers: every holder on the field, fastest first.
@@ -823,6 +863,19 @@ impl Battle {
                 self.boost_ex(cx, p, &[0, 0, 0, 0, 1, 0, 0], Some(p), BoostEffect::Item, false);
             }
         }
+        // Mirror Herb's onFoeAfterBoost: a foe's holder notes the raises
+        if eff != BoostEffect::MirrorHerb && (0..7).any(|i| present[i] && b[i] > 0) {
+            for q in [Pos::new(p.foe_side(), 0), Pos::new(p.foe_side(), 1)] {
+                if self.is_active_alive(q) && self.item(q) == k.i_mirrorherb {
+                    let mm = self.mm(q);
+                    for i in 0..7 {
+                        if present[i] && b[i] > 0 {
+                            mm.vol.mirror_herb[i] += b[i];
+                        }
+                    }
+                }
+            }
+        }
         if success {
             let m = self.mm(p);
             if (0..7).any(|i| present[i] && b[i] > 0) {
@@ -906,7 +959,7 @@ impl Battle {
         true
     }
 
-    fn ally_has(&self, p: Pos, a: AbilityId) -> bool {
+    pub fn ally_has(&self, p: Pos, a: AbilityId) -> bool {
         self.ally_alive(p).map_or(false, |q| self.ability(q) == a)
     }
 

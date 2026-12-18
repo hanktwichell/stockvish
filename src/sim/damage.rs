@@ -16,6 +16,8 @@ pub struct ActiveMove {
     pub target: Target,
     pub flags: u32,
     pub spread_hit: bool,
+    /// Parental Bond made it hit twice (the second hit at a quarter).
+    pub parental_bond: bool,
     pub hit: u8,
     /// Set by -ate abilities (Pixilate etc.): x1.2 power.
     pub type_changer: bool,
@@ -50,6 +52,7 @@ impl ActiveMove {
             target: m.target,
             flags: m.flags,
             spread_hit: false,
+            parental_bond: false,
             hit: 1,
             type_changer: false,
             prankster: false,
@@ -131,6 +134,9 @@ impl Battle {
             }
             let e = dex().type_mod(am.typ, t).unwrap_or(0);
             total += e;
+            if am.id == k.m_flyingpress {
+                total += dex().type_mod(Type::Flying, t).unwrap_or(0);
+            }
             if am.id == k.m_freezedry && t == Type::Water {
                 total += 2; // -1 (resisted) becomes +1
             }
@@ -150,6 +156,9 @@ impl Battle {
         let bp = am.base_power as u32;
         if !dex().mv(id).bp_callback && id != k.m_weatherball && id != k.m_terrainpulse {
             return bp;
+        }
+        if id == k.m_round {
+            return if s.vol.round_boost { bp * 2 } else { bp };
         }
         if id == k.m_beatup {
             return am.beat_up[(am.hit.max(1) - 1).min(5) as usize].max(1) as u32;
@@ -221,7 +230,10 @@ impl Battle {
             return if t.move_this_turn.is_none() || t.newly_switched { bp * 2 } else { bp };
         }
         if id == k.m_payback {
-            return if t.move_this_turn.is_some() { bp * 2 } else { bp };
+            return if t.newly_switched || self.queued_move(target).is_some() { bp } else { bp * 2 };
+        }
+        if id == k.m_spitup {
+            return s.vol.stockpile as u32 * 100;
         }
         if id == k.m_avalanche || id == k.m_revenge {
             // damaged by this target this turn (Showdown's attackedBy)
@@ -357,7 +369,7 @@ impl Battle {
         if am.id == k.m_facade && s.status != Status::None && s.status != Status::Slp {
             m = chain(m, 2 * M1);
         }
-        if am.id == k.m_venoshock && matches!(t.status, Status::Psn | Status::Tox) {
+        if (am.id == k.m_venoshock || am.id == k.m_barbbarrage) && matches!(t.status, Status::Psn | Status::Tox) {
             m = chain(m, 2 * M1);
         }
         if am.id == k.m_lashout && s.stats_lowered_this_turn {
@@ -455,7 +467,10 @@ impl Battle {
             return Some(DamageResult { damage: (self.m(target).hp as u32 / 2).max(1), crit: false, type_mod: 0 });
         }
         if am.id == k.m_finalgambit {
-            return Some(DamageResult { damage: self.m(src).hp as u32, crit: false, type_mod: 0 });
+            // damageCallback: the user faints first (it is queued before the target), dealing its HP
+            let d = self.m(src).hp as u32;
+            self.faint_queue_push(src);
+            return Some(DamageResult { damage: d, crit: false, type_mod: 0 });
         }
         if am.id == k.m_endeavor {
             let (sh, th) = (self.m(src).hp as u32, self.m(target).hp as u32);
@@ -639,6 +654,8 @@ impl Battle {
         let mut dmg = base + 2;
         if am.spread_hit {
             dmg = apply_mod(dmg, 3072);
+        } else if am.parental_bond && am.hit > 1 {
+            dmg = apply_mod(dmg, 1024);
         }
         // weather (Mega Sol: the user's moves act as in sun)
         let sa = self.ability(src);

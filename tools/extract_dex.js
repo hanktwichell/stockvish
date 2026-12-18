@@ -81,7 +81,9 @@ const outItems = items.map(i => ({
 
 const abIds = new Set();
 for (const s of species) for (const a of Object.values(s.abilities)) abIds.add(dex.toID(a));
-const outAbilities = [...abIds].sort().map(id => {
+// Abilities only a move can give (Simple Beam's Simple) go after the sorted list, so no other ability's index moves.
+const MOVE_GIVEN_ABILITIES = ['simple'];
+const outAbilities = [...[...abIds].sort(), ...MOVE_GIVEN_ABILITIES.filter(id => !abIds.has(id))].map(id => {
   const a = dex.abilities.get(id);
   return {id: a.id, name: a.name, num: a.num, flags: a.flags, handlers: handlers(a), isNonstandard: a.isNonstandard || null};
 });

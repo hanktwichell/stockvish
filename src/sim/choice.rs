@@ -78,6 +78,12 @@ impl Battle {
             if m.pp[i] == 0 {
                 continue;
             }
+            // Champions' Last Resort: disabled until every other move has been used since switching in
+            if id == k.m_lastresort
+                && (m.nmoves < 2 || (0..m.nmoves as usize).any(|j| j != i && m.vol.moves_used & (1 << j) == 0))
+            {
+                continue;
+            }
             if m.vol.encore_turns > 0 && i as u8 != m.vol.encore_move {
                 continue;
             }
@@ -270,25 +276,7 @@ impl Battle {
                     let m = self.mon(p);
                     let forced = m.map_or(false, |m| m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge);
                     if ms == 4 || forced {
-                        // Imprison disables 'hidden': the request still lists the moves, so the choice names one
-                        // with its target and Showdown turns it into Struggle
-                        let hidden = !forced
-                            && m.map_or(false, |m| {
-                                (0..m.nmoves as usize).any(|i| {
-                                    m.pp[i] > 0 && self.foes_alive(p).any(|q| self.m(q).vol.imprison && self.m(q).moves.contains(&m.moves[i]))
-                                })
-                            });
-                        let tgt = if hidden {
-                            match dex().mv(m.unwrap().moves[0]).target {
-                                Target::Normal | Target::Any | Target::AdjacentFoe => " 1".to_string(),
-                                Target::AdjacentAlly => format!(" -{}", 2 - slot),
-                                Target::AdjacentAllyOrSelf => format!(" -{}", slot + 1),
-                                _ => String::new(),
-                            }
-                        } else {
-                            String::new()
-                        };
-                        parts.push(format!("move 1{}", tgt));
+                        parts.push("move 1".to_string());
                         continue;
                     }
                     let mut s = format!("move {}", ms + 1);

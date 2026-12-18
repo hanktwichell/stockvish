@@ -25,6 +25,7 @@ value f.
 | batch 8, 1000 games | 10 | 1000 | 1000 | 1000 |
 | batch 8, 1000 games | 11 | 1000 | 1000 | 1000 |
 | batch 9 | 1 | 200 | 200 | 200 |
+| batch 10 | 2, 3 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -100,14 +101,36 @@ value f.
   Pluck steal and eat the target's berry; Stone Axe and Ceaseless Edge set their hazard on the user's foes' side
   whoever was hit, also when the hit knocks the target out (onAfterHit); Leech Seed drains nothing when the seeder's
   slot is empty; Crush Grip / Wring Out / Hard Press's power formula (4096ths, rounded); Palafin's Zero to Hero;
-  Moody; Pain Split; Beak Blast (its charge at priority 107 burns contact attackers); Slow Start; a Struggle forced
-  by Imprison names a move with its target (Imprison disables 'hidden', so Showdown's request still lists the moves).
+  Moody; Pain Split; Beak Blast (its charge at priority 107 burns contact attackers); Slow Start.
+
+- Batch 10, from a coverage fuzzer (`tools/fuzz_teams.py N SEED`: random legal teams weighted towards the moves,
+  abilities and items no team file uses; `difftrace` now writes each Pokémon's gender, which Attract needs). On 200
+  fuzzed games at seed 1, games identical to Showdown went from 35 / 18 / 7 (f = 0 / 0.5 / 0.999) to 141 / 127 / 112,
+  with the real teams still at 300/300/300 (`teams/real/*.txt`, seeds 303 to 707) and the generated sample at
+  200/200/200. Fixed: Simple (only reachable through Simple Beam) was missing from the dex and crashed the sim;
+  Future Sight (its slot condition, the hit two turns later at residual order 3, also from a benched or fainted user,
+  whose ability and item are then ignored); Round (the first other Round moves up and doubles); Upper Hand; Snore,
+  Sleep Talk (a random usable move) and Rest; Copycat (the battle's last move, set at the end of each action); Soak,
+  Corrosive Gas, Defog, Worry Seed curing sleep; Skill Swap / Role Play / Entrainment starting the new ability;
+  Thief and Covet; Attract (Showdown's 50% before paralysis, gender, Oblivious / Aroma Veil); Flying Press; Final
+  Gambit's faint order; Raging Bull's type per Tauros forme; Last Resort's condition; Dig / Dive under sandstorm;
+  Focus Punch (its charge at priority 107, lost to a damaging hit, no flinch); Belch (selectable in Champions, fails
+  without a berry eaten); Barb Barrage; Cud Chew; Parental Bond (Mega Kangaskhan: a second hit at a quarter, not for
+  spread hits); Mirror Herb (copies foes' raises, used after the move, a switch-in, a Mega Evolution or at residual
+  29); Imposter / Transform (species, stats, types, moves at 5 PP, boosts, crit volatiles, the copied ability's
+  start, all undone on switching out); Power Split, Guard Split, Speed Swap, Power Swap, Guard Swap, Heart Swap and
+  Power Trick (stored stats, recalculated on switching out); Payback (doubles unless the target will still move or
+  just switched in); Stockpile's raises and their removal, Spit Up and Swallow; Acupressure.
 
 ## Known remaining mismatches
 
 None show up in the 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
+- From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion; Opportunist; Supersweet Syrup;
+  Battle Bond; Normal Gem; recharge turns after Hyper Beam / Giga Impact in some orders; Trailblaze, Steel Beam,
+  Ice Spinner, Counter / Metal Burst corner cases; a locked Electro Shot with no foe left (Showdown retargets it to
+  the ally, where Lightning Rod can draw it; the sim fails it).
 - Instruct isn't modelled (the move does nothing).
 - Emergency Exit after a switch-in's hazard damage (Showdown's runSwitch EmergencyExit) isn't implemented.
 - Magician isn't implemented (its holders always carry an item in these teams); Frisk only logs.

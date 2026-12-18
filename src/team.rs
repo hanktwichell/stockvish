@@ -49,6 +49,9 @@ impl PokemonSet {
     pub fn to_paste(&self) -> String {
         let d = dex();
         let mut s = d.sp(self.species).name.clone();
+        if self.gender == 'M' || self.gender == 'F' {
+            s += &format!(" ({})", self.gender);
+        }
         if self.item != NO_ITEM {
             s += &format!(" @ {}", d.item(self.item).name);
         }

@@ -149,6 +149,7 @@ pub mod flags {
     pub const MUSTPRESSURE: u32 = 1 << 28;
     pub const NOPARENTALBOND: u32 = 1 << 29;
     pub const PLEDGECOMBO: u32 = 1 << 30;
+    pub const FAILCOPYCAT: u32 = 1 << 31;
 
     pub fn parse(name: &str) -> u32 {
         match name {
@@ -183,6 +184,7 @@ pub mod flags {
             "mustpressure" => MUSTPRESSURE,
             "noparentalbond" => NOPARENTALBOND,
             "pledgecombo" => PLEDGECOMBO,
+            "failcopycat" => FAILCOPYCAT,
             _ => 0,
         }
     }

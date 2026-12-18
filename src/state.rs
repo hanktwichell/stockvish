@@ -146,10 +146,28 @@ pub struct Volatiles {
     pub beak_blast: bool,
     /// Slow Start's turns left (the ability's counter; 0 = over).
     pub slow_start: u8,
+    /// Attract: the (side, team index) of the Pokémon it is infatuated with.
+    pub attract: Option<(u8, u8)>,
+    /// Round moved this Pokémon's Round up (its sourceEffect): double power.
+    pub round_boost: bool,
+    /// Move slots used since switching in (Showdown's moveSlot.used; Last Resort).
+    pub moves_used: u8,
     pub focus_punch: bool,
+    /// Focus Punch's lostFocus: hit by a damaging move while tightening its focus.
+    pub focus_lost: bool,
+    /// Cud Chew's berry to eat again and its counter.
+    pub cud_chew: Option<(ItemId, u8)>,
+    /// Mirror Herb's stored copies of foes' raises.
+    pub mirror_herb: [i8; 7],
+    /// Stored stats changed in battle (Power Split and co.): recalculated on switching out.
+    pub stats_changed: bool,
+    pub power_trick: bool,
     pub dragon_cheer: bool,
     pub tar_shot: bool,
     pub stockpile: u8,
+    /// Stockpile's def / spd raises that took effect (as negatives, Showdown's effectState).
+    pub stockpile_def: i8,
+    pub stockpile_spd: i8,
     pub mustrecharge_set: bool,
     /// Commander: this Tatsugiri is inside its ally Dondozo (can't act, be hit, switch or be dragged out).
     pub commanding: bool,
@@ -220,10 +238,20 @@ impl Default for Volatiles {
             quash: false,
             beak_blast: false,
             slow_start: 0,
+            attract: None,
+            round_boost: false,
+            moves_used: 0,
             focus_punch: false,
+            focus_lost: false,
+            cud_chew: None,
+            mirror_herb: [0; 7],
+            stats_changed: false,
+            power_trick: false,
             dragon_cheer: false,
             tar_shot: false,
             stockpile: 0,
+            stockpile_def: 0,
+            stockpile_spd: 0,
             mustrecharge_set: false,
             commanding: false,
             commanded: None,
@@ -231,6 +259,16 @@ impl Default for Volatiles {
             protean_used: false,
         }
     }
+}
+
+/// What Transform replaced, restored on switching out (Showdown's baseMoveSlots and baseSpecies).
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub struct PreTransform {
+    pub species: SpeciesId,
+    pub moves: [MoveId; 4],
+    pub pp: [u8; 4],
+    pub nmoves: u8,
+    pub weight_hg: u32,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -297,6 +335,8 @@ pub struct Mon {
     pub gender: char,
     pub used_item_this_turn: bool,
     pub ate_berry: bool,
+    /// Transformed (Imposter / Transform): what to restore.
+    pub transformed: Option<PreTransform>,
     /// Place in the faint queue (0: not queued).
     pub faint_seq: u16,
 }
@@ -361,6 +401,7 @@ impl Mon {
             gender: set.gender,
             used_item_this_turn: false,
             ate_berry: false,
+            transformed: None,
             faint_seq: 0,
         }
     }
@@ -558,8 +599,10 @@ pub struct Battle {
     pub mid_turn: bool,
     pub winner: Option<u8>,
     pub ended: bool,
-    /// Last move used successfully this turn (Copycat etc.) — unused for now.
-    pub last_move_this_turn: Option<MoveId>,
+    /// The battle's last move used (Showdown's battle.lastMove, read by Copycat).
+    pub last_move: Option<MoveId>,
+    /// Transient: the move most recently started by useMove during the current action.
+    pub active_move: Option<MoveId>,
     pub pick: u8,
     /// Counter for the faint queue's order.
     pub faint_counter: u16,

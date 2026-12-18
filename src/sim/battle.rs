@@ -65,7 +65,8 @@ impl Battle {
             mid_turn: false,
             winner: None,
             ended: false,
-            last_move_this_turn: None,
+            last_move: None,
+            active_move: None,
             pick: 4,
             faint_counter: 0,
             move_not_fail: false,
@@ -275,7 +276,7 @@ impl Battle {
                         if m.vol.encore_turns > 0 && ms != 4 {
                             ms = m.vol.encore_move;
                         }
-                        if ms < 4 && self.m(p).moves[ms as usize] == ids().m_beakblast {
+                        if ms < 4 && (self.m(p).moves[ms as usize] == ids().m_beakblast || self.m(p).moves[ms as usize] == ids().m_focuspunch) {
                             self.push_action(Action {
                                 kind: ActionKind::Charge,
                                 order: ORDER_CHARGE,
@@ -586,14 +587,25 @@ impl Battle {
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
                     return true;
                 }
-                self.mm(p).vol.beak_blast = true;
-                cx.add(|| format!("|-singleturn|{}|move: Beak Blast", self.ident(p)));
+                if a.arg < 4 && self.m(p).moves[a.arg as usize] == ids().m_focuspunch {
+                    self.mm(p).vol.focus_punch = true;
+                    self.mm(p).vol.focus_lost = false;
+                    cx.add(|| format!("|-singleturn|{}|move: Focus Punch", self.ident(p)));
+                } else {
+                    self.mm(p).vol.beak_blast = true;
+                    cx.add(|| format!("|-singleturn|{}|move: Beak Blast", self.ident(p)));
+                }
             }
             ActionKind::Move => {
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
                     return false;
                 }
+                self.active_move = None;
                 self.run_move(cx, p, a.arg, a.target_loc, a.priority);
+                // clearActiveMove at the action's end
+                if let Some(am) = self.active_move.take() {
+                    self.last_move = Some(am);
+                }
                 // Beak Blast's heat ends once it has moved (onAfterMove; also when it couldn't: it moves last)
                 if let Some(m) = self.mon_mut(p) {
                     m.vol.beak_blast = false;
@@ -766,6 +778,16 @@ impl Battle {
         if self.sides[s].mons[i].species == ids().s_aegislashblade {
             self.set_species(s, i, ids().s_aegislash);
         }
+        if let Some(pt) = self.sides[s].mons[i].transformed.take() {
+            let m = &mut self.sides[s].mons[i];
+            m.moves = pt.moves;
+            m.pp = pt.pp;
+            m.nmoves = pt.nmoves;
+            self.set_species(s, i, pt.species);
+        } else if self.sides[s].mons[i].vol.stats_changed {
+            let sp = self.sides[s].mons[i].species;
+            self.set_species(s, i, sp);
+        }
         let m = &mut self.sides[s].mons[i];
         m.boosts = [0; 7];
         m.vol = Volatiles::default();
@@ -852,7 +874,14 @@ impl Battle {
                 hs.push((-2, rank, 10, q));
             }
         }
-        let so = |x: u8| if x == 10 { 7 } else { x };
+        // Mirror Herb's onAnySwitchIn (priority -3)
+        for &(_, q) in &all {
+            if self.item(q) == k.i_mirrorherb {
+                let rank = all.iter().position(|x| x.1 == q).unwrap_or(9);
+                hs.push((-3, rank, 11, q));
+            }
+        }
+        let so = |x: u8| if x == 10 { 7 } else if x == 11 { 9 } else { x };
         hs.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(so(a.2).cmp(&so(b.2))));
         for &(_, _, sub, p) in &hs {
             if !self.is_active_alive(p) {
@@ -860,8 +889,14 @@ impl Battle {
             }
             match sub {
                 4 => self.entry_hazards(cx, p),
+                7 if self.ability(p) == k.a_imposter => {
+                    // Imposter's onSwitchIn: the foe across
+                    let t = Pos::new(p.foe_side(), 1 - p.slot as usize);
+                    self.transform_into(cx, p, t, true);
+                }
                 7 => self.ability_on_start(cx, p),
                 9 => self.white_herb(cx, p),
+                11 => self.mirror_herb(cx, p),
                 10 => self.commander_update(cx, p),
                 _ => {
                     self.item_on_start(cx, p);
@@ -1081,6 +1116,57 @@ impl Battle {
         m.weight_hg = sp.weight_hg;
     }
 
+    /// Showdown's transformInto.
+    pub fn transform_into(&mut self, cx: &mut Ctx, p: Pos, t: Pos, imposter: bool) -> bool {
+        if !self.is_active_alive(p) || !self.is_active_alive(t) || p == t {
+            return false;
+        }
+        let tm = *self.m(t);
+        if tm.vol.substitute > 0 || tm.transformed.is_some() || self.m(p).transformed.is_some() {
+            return false;
+        }
+        let d = dex();
+        let (s, i) = (p.side as usize, self.sides[p.side as usize].active[p.slot as usize] as usize);
+        {
+            let m = &mut self.sides[s].mons[i];
+            m.transformed = Some(PreTransform { species: m.species, moves: m.moves, pp: m.pp, nmoves: m.nmoves, weight_hg: m.weight_hg });
+            m.species = tm.species;
+            m.weight_hg = tm.weight_hg;
+            m.types = tm.types;
+            for st in 1..6 {
+                m.stats[st] = tm.stats[st];
+            }
+            m.times_attacked = tm.times_attacked;
+            m.moves = tm.moves;
+            m.nmoves = tm.nmoves;
+            for j in 0..4 {
+                m.pp[j] = if j < tm.nmoves as usize { max_pp(d.mv(tm.moves[j])).min(5) } else { 0 };
+            }
+            m.boosts = tm.boosts;
+            m.vol.moves_used = 0;
+            m.vol.dragon_cheer = tm.vol.dragon_cheer;
+            m.vol.focus_energy = tm.vol.focus_energy;
+            m.vol.laser_focus = tm.vol.laser_focus;
+            m.vol.stats_changed = true;
+        }
+        if imposter {
+            cx.add(|| format!("|-transform|{}|{}|[from] ability: Imposter", self.ident(p), self.ident(t)));
+        } else {
+            cx.add(|| format!("|-transform|{}|{}", self.ident(p), self.ident(t)));
+        }
+        // setAbility(isTransform): cantsuppress abilities aren't copied; the new one starts
+        let old = self.m(p).ability;
+        let na = tm.ability;
+        if !d.ability(na).cant_suppress && !d.ability(old).cant_suppress {
+            self.mm(p).ability = na;
+            self.new_ability_state(p);
+            if old != na {
+                self.ability_on_start(cx, p);
+            }
+        }
+        true
+    }
+
     // ------------------------------------------------------------------ Mega Evolution
 
     pub fn mega_evolve(&mut self, cx: &mut Ctx, p: Pos) {
@@ -1113,8 +1199,9 @@ impl Battle {
         cx.add(|| format!("|-mega|{}|{}", self.ident(p), d.sp(forme).name));
         self.ability_on_start(cx, p);
         self.update_all(cx);
-        // AfterMega: White Herb's onAnyAfterMega
+        // AfterMega: White Herb's and Mirror Herb's onAnyAfterMega
         self.white_herb_all(cx);
+        self.mirror_herb_all(cx);
     }
 
     // ------------------------------------------------------------------ fainting
@@ -1197,9 +1284,12 @@ impl Battle {
                 m.vol.rage_powder = false;
                 m.vol.endure = false;
                 m.vol.beak_blast = false;
+                m.vol.focus_punch = false;
+                m.vol.focus_lost = false;
                 m.vol.magic_coat = false;
                 m.vol.charge = m.vol.charge && false;
                 m.vol.quash = false;
+                m.vol.round_boost = false;
                 if !m.vol.stall_active {
                     m.vol.stall_counter = 1;
                 }
@@ -1243,6 +1333,23 @@ impl Battle {
             self.resolve_faints(cx);
             if self.ended {
                 return;
+            }
+        }
+        // order 3: future attacks (Future Sight) land at the end of the turn after next
+        for s in 0..2 {
+            for slot in 0..2 {
+                let (t, src, mv) = self.sides[s].future[slot];
+                if t == 0 {
+                    continue;
+                }
+                self.sides[s].future[slot].0 = t - 1;
+                if t == 1 {
+                    self.future_hit(cx, Pos::new(s, slot), (src >> 4) as usize, src & 15, mv);
+                    self.resolve_faints(cx);
+                    if self.ended {
+                        return;
+                    }
+                }
             }
         }
         // order 4: Wish
@@ -1343,7 +1450,9 @@ impl Battle {
                 || ab == k.a_sandforce
                 || ab == k.a_overcoat
                 || ab == k.a_magicguard
-                || self.item(p) == k.i_safetygoggles;
+                || self.item(p) == k.i_safetygoggles
+                // Dig / Dive's onImmunity: underground or underwater
+                || matches!(m.vol.charging, Some((mv, _)) if mv == k.m_dig || mv == k.m_dive);
             if !immune {
                 self.damage(cx, p, (maxhp / 16).max(1), Cause::Weather);
             }
@@ -1370,6 +1479,62 @@ impl Battle {
     }
 
     /// Whether the Pokémon at `p` has the residual handler (order, sub) at all (Showdown sorts only those).
+    /// A future attack's onEnd: the source hits the Pokémon now in the slot (not itself), with its own stats even
+    /// from the bench: the source is put in a field slot of its side for the hit (not the target's).
+    fn future_hit(&mut self, cx: &mut Ctx, t: Pos, src_side: usize, src_ti: u8, mv: MoveId) {
+        if !self.is_active_alive(t) {
+            return;
+        }
+        let sd = &self.sides[src_side];
+        let fainted = sd.mons[src_ti as usize].fainted || sd.mons[src_ti as usize].hp == 0;
+        let (src, swapped) = match sd.active.iter().position(|&x| x == src_ti) {
+            Some(slot) => (Pos::new(src_side, slot), None),
+            None => {
+                let slot = if src_side == t.side as usize { 1 - t.slot as usize } else { 0 };
+                let old = self.sides[src_side].active[slot];
+                self.sides[src_side].active[slot] = src_ti;
+                (Pos::new(src_side, slot), Some(old))
+            }
+        };
+        if src == t {
+            if let Some(old) = swapped {
+                self.sides[src_side].active[src.slot as usize] = old;
+            }
+            return;
+        }
+        // a source that isn't active (benched or fainted) has its ability and item ignored; a fainted one still hits
+        let inactive = swapped.is_some() || fainted;
+        let saved = *self.m(src);
+        if inactive {
+            let m = self.mm(src);
+            m.ability = NO_ABILITY;
+            m.item = NO_ITEM;
+            if fainted {
+                m.hp = 1;
+                m.fainted = false;
+            }
+        }
+        cx.add(|| format!("|-end|{}|move: {}", self.ident(t), dex().mv(mv).name));
+        let mut am = crate::sim::damage::ActiveMove::new(mv);
+        self.last_move = Some(mv);
+        am.ignore_immunity = false;
+        if self.ability(src) == ids().a_infiltrator {
+            am.infiltrates = true;
+        }
+        let mut targets = vec![t];
+        self.try_spread_move_hit(cx, src, &mut am, &mut targets);
+        if inactive {
+            let m = self.mm(src);
+            m.ability = saved.ability;
+            m.item = saved.item;
+            m.hp = saved.hp;
+            m.fainted = saved.fainted;
+        }
+        if let Some(old) = swapped {
+            self.sides[src_side].active[src.slot as usize] = old;
+        }
+    }
+
     fn residual_applies(&self, p: Pos, order: u8, sub: u8) -> bool {
         let k = ids();
         let m = self.m(p);
@@ -1402,12 +1567,13 @@ impl Battle {
             (28, 2) => {
                 let a = self.ability(p);
                 a == k.a_speedboost || a == k.a_moody || (a == k.a_slowstart && m.vol.slow_start > 0)
+                    || (a == k.a_cudchew && m.vol.cud_chew.is_some())
             }
             (28, 3) => {
                 let i = self.item(p);
                 i == k.i_flameorb || i == k.i_toxicorb
             }
-            (29, _) => self.item(p) == k.i_whiteherb,
+            (29, _) => self.item(p) == k.i_whiteherb || self.item(p) == k.i_mirrorherb,
             _ => false,
         }
     }
@@ -1590,6 +1756,18 @@ impl Battle {
                         cx.add(|| format!("|-end|{}|Slow Start", self.ident(p)));
                     }
                 }
+                if self.ability(p) == k.a_cudchew {
+                    if let Some((berry, c)) = self.m(p).vol.cud_chew {
+                        if c <= 1 {
+                            self.mm(p).vol.cud_chew = None;
+                            cx.add(|| format!("|-activate|{}|ability: Cud Chew", self.ident(p)));
+                            cx.add(|| format!("|-enditem|{}|{}|[eat]", self.ident(p), dex().item(berry).name));
+                            self.eat_berry_effect(cx, p, berry);
+                        } else {
+                            self.mm(p).vol.cud_chew = Some((berry, c - 1));
+                        }
+                    }
+                }
                 if self.ability(p) == k.a_moody {
                     // Showdown's Moody: +2 to a random stat below +6, then -1 to another above -6 (no accuracy or
                     // evasion)
@@ -1616,7 +1794,10 @@ impl Battle {
                     self.try_set_status(cx, p, Status::Tox, None, None);
                 }
             }
-            (29, _) => self.white_herb(cx, p),
+            (29, _) => {
+                self.white_herb(cx, p);
+                self.mirror_herb(cx, p);
+            }
             _ => {}
         }
     }
