@@ -792,7 +792,8 @@ impl Battle {
             m = chain(m, 4915);
         }
         if it == k.i_metronome {
-            // consecutive use counter not modelled
+            const MODS: [u32; 6] = [4096, 4915, 5734, 6553, 7372, 8192];
+            m = chain(m, MODS[self.m(src).vol.metro_n.min(5) as usize]);
         }
         // resist berries
         let tit = self.item(target);

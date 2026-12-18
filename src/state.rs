@@ -181,6 +181,10 @@ pub struct Volatiles {
     /// Magnet Rise's turns left.
     pub magnet_rise: u8,
     pub dragon_cheer: bool,
+    /// The Metronome item's volatile: the last move and how many times in a row.
+    pub metro_last: MoveId,
+    pub metro_n: u8,
+    pub no_retreat: bool,
     pub tar_shot: bool,
     pub stockpile: u8,
     /// Stockpile's def / spd raises that took effect (as negatives, Showdown's effectState).
@@ -276,6 +280,9 @@ impl Default for Volatiles {
             uproar: 0,
             magnet_rise: 0,
             dragon_cheer: false,
+            metro_last: 0,
+            metro_n: 0,
+            no_retreat: false,
             tar_shot: false,
             stockpile: 0,
             stockpile_def: 0,
@@ -349,6 +356,9 @@ pub struct Mon {
     /// Result of the last move used: true success, false fail (Stomping Tantrum).
     pub move_last_turn_failed: bool,
     pub move_this_turn_failed: bool,
+    /// Showdown's moveThisTurnResult / moveLastTurnResult was true (the move worked).
+    pub move_this_turn_ok: bool,
+    pub move_last_turn_ok: bool,
     pub stats_raised_this_turn: bool,
     pub stats_lowered_this_turn: bool,
     pub switch_flag: bool,
@@ -363,6 +373,8 @@ pub struct Mon {
     pub gender: char,
     pub used_item_this_turn: bool,
     pub ate_berry: bool,
+    /// Battle Bond has fired (once per battle).
+    pub bond_triggered: bool,
     /// Transformed (Imposter / Transform): what to restore.
     pub transformed: Option<PreTransform>,
     /// Supersweet Syrup works once a battle.
@@ -423,6 +435,8 @@ impl Mon {
             move_this_turn: None,
             move_last_turn_failed: false,
             move_this_turn_failed: false,
+            move_this_turn_ok: false,
+            move_last_turn_ok: false,
             stats_raised_this_turn: false,
             stats_lowered_this_turn: false,
             switch_flag: false,
@@ -433,6 +447,7 @@ impl Mon {
             gender: set.gender,
             used_item_this_turn: false,
             ate_berry: false,
+            bond_triggered: false,
             transformed: None,
             syrup_triggered: false,
             added_type: Type::Typeless,

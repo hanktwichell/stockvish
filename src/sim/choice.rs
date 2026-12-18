@@ -89,6 +89,10 @@ impl Battle {
             {
                 continue;
             }
+            // Stuff Cheeks' onDisableMove: only while holding a berry
+            if id == k.m_stuffcheeks && (m.item == NO_ITEM || !d.item(m.item).is_berry) {
+                continue;
+            }
             if m.vol.encore_turns > 0 && i as u8 != m.vol.encore_move {
                 continue;
             }

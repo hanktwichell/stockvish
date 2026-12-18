@@ -81,7 +81,7 @@ impl Battle {
         if m.vol.recharge {
             self.mm(p).vol.recharge = false;
             cx.add(|| format!("|cant|{}|recharge", self.ident(p)));
-            self.mm(p).move_this_turn_failed = true;
+            // mustrecharge's onBeforeMove returns null: moveThisTurnResult stays null (Stomping Tantrum doesn't double)
             return;
         }
         if m.status == Status::Slp {
@@ -229,6 +229,9 @@ impl Battle {
         let ok = self.use_move(cx, p, mid, target_loc, priority, locked);
         let nf = self.move_not_fail;
         self.mm_opt_failed(p, !ok && !nf);
+        if let Some(m) = self.mon_mut(p) {
+            m.move_this_turn_ok = ok;
+        }
         // Spit Up's onAfterMove
         if mid == k.m_spitup && self.is_active_alive(p) {
             self.end_stockpile(cx, p);
@@ -583,7 +586,7 @@ impl Battle {
             if mid == k.m_steelbeam {
                 let d = (self.m(p).maxhp as f64 / 2.0).round() as u32;
                 self.damage(cx, p, d.max(1), Cause::Other);
-            } else if mid == k.m_highjumpkick || mid == k.m_jumpkick || mid == k.m_supercellslam {
+            } else if mid == k.m_highjumpkick || mid == k.m_jumpkick || mid == k.m_supercellslam || mid == k.m_axekick {
                 let d = self.m(p).maxhp as u32 / 2;
                 self.damage(cx, p, d.max(1), Cause::Other);
             }
@@ -675,6 +678,7 @@ impl Battle {
     fn try_move(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, targets: &[Pos], target: Pos, locked: bool, loc: i8) -> bool {
         let k = ids();
         let mid = am.id;
+        let turn2 = two_turn(mid).is_some() && self.m(p).vol.charging.is_some();
         // charging turn
         if let Some(semi) = two_turn(mid) {
             let charged = self.m(p).vol.charging.is_some();
@@ -714,6 +718,26 @@ impl Battle {
                     }
                 }
             }
+        }
+        // the Metronome item's onTryMove (priority -2): count consecutive uses
+        if self.item(p) == k.i_metronome {
+            if mid != k.m_sleeptalk && mid != k.m_copycat {
+                let m = self.m(p);
+                let n = if m.vol.metro_last == mid && m.move_last_turn_ok {
+                    m.vol.metro_n.saturating_add(1)
+                } else if turn2 {
+                    if m.vol.metro_last != mid { 1 } else { m.vol.metro_n.saturating_add(1) }
+                } else {
+                    0
+                };
+                let mm = self.mm(p);
+                mm.vol.metro_n = n;
+                mm.vol.metro_last = mid;
+            }
+        } else {
+            let mm = self.mm(p);
+            mm.vol.metro_n = 0;
+            mm.vol.metro_last = 0;
         }
         if (mid == k.m_fakeout || mid == k.m_firstimpression) && self.m(p).move_actions > 1 {
             cx.add(|| "|-fail|".into());
@@ -812,6 +836,11 @@ impl Battle {
         }
         // Spit Up / Swallow need a Stockpile
         if (mid == k.m_spitup || mid == k.m_swallow) && self.m(p).vol.stockpile == 0 {
+            cx.add(|| format!("|-fail|{}", self.ident(p)));
+            return false;
+        }
+        // No Retreat's onTry: only once
+        if mid == k.m_noretreat && self.m(p).vol.no_retreat {
             cx.add(|| format!("|-fail|{}", self.ident(p)));
             return false;
         }
@@ -1075,6 +1104,14 @@ impl Battle {
             // unmodelled field move: treat as a no-op success
             true
         };
+        // a field move that switches its user out (Chilly Reception): it goes even when the weather fails
+        let mut ok = ok;
+        if mv.self_switch && self.is_active_alive(p) && self.m(p).vol.commanded.is_none() && self.can_switch(side) {
+            ok = true;
+            let m = self.mm(p);
+            m.switch_flag = true;
+            m.switch_by_move = true;
+        }
         if !ok {
             cx.add(|| format!("|-fail|{}", self.ident(p)));
         }
@@ -2172,9 +2209,7 @@ impl Battle {
         let mut did_something = false;
         // Steel Roller's onHit (runs on a target the hit knocked out too)
         if mid == k.m_steelroller && self.field.terrain != Terrain::None {
-            self.field.terrain = Terrain::None;
-            self.field.terrain_turns = 0;
-            cx.add(|| "|-fieldend|terrain".to_string());
+            self.clear_terrain(cx);
         }
         // Bug Bite / Pluck's onHit: the user steals the target's berry and eats it
         if (mid == k.m_bugbite || mid == k.m_pluck) && self.is_active_alive(p) && self.mon(t).is_some() && t != p {
@@ -2433,6 +2468,18 @@ impl Battle {
                 let mm = self.mm(t);
                 mm.vol.partial_trap = turns;
                 mm.vol.trap_source = Some((p.side, me));
+                true
+            }
+            "noretreat" => {
+                // onStart: addVolatile('trapped') must work (not already trapped, not a Ghost)
+                let m = self.m(t);
+                if m.vol.no_retreat || m.vol.trapped || m.has_type(Type::Ghost) {
+                    return false;
+                }
+                let mm = self.mm(t);
+                mm.vol.trapped = true;
+                mm.vol.no_retreat = true;
+                cx.add(|| format!("|-start|{}|move: No Retreat", self.ident(t)));
                 true
             }
             "saltcure" => {
@@ -2968,9 +3015,7 @@ impl Battle {
                 }
             }
             if self.field.terrain != Terrain::None {
-                self.field.terrain = Terrain::None;
-                self.field.terrain_turns = 0;
-                cx.add(|| "|-fieldend|terrain".to_string());
+                self.clear_terrain(cx);
             }
             return Some(success);
         }
@@ -2985,6 +3030,35 @@ impl Battle {
             return Some(true);
         }
         // Soak: the target becomes pure Water
+        if mid == k.m_transform {
+            return Some(self.transform_into(cx, p, t, false));
+        }
+        // Stuff Cheeks' onTry: eat the held berry, then +2 Defense
+        if mid == k.m_stuffcheeks {
+            let it = self.item(p);
+            if it == NO_ITEM || !dex().item(it).is_berry {
+                return Some(false);
+            }
+            self.eat_item_forced(cx, p);
+            self.boost(cx, p, &[0, 2, 0, 0, 0, 0, 0], Some(p), Some(mid), false);
+            return Some(true);
+        }
+        if mid == k.m_reflecttype {
+            let tt = self.m(t).cur_types();
+            let mut nt: Vec<Type> = tt[..2].iter().copied().filter(|&x| x != Type::Typeless).collect();
+            if nt.is_empty() {
+                if tt[2] != Type::Typeless {
+                    nt.push(Type::Normal);
+                } else {
+                    return Some(false);
+                }
+            }
+            cx.add(|| format!("|-start|{}|typechange|[from] move: Reflect Type|[of] {}", self.ident(p), self.ident(t)));
+            let mm = self.mm(p);
+            mm.types = [nt[0], if nt.len() > 1 { nt[1] } else { Type::Typeless }];
+            mm.added_type = tt[2];
+            return Some(true);
+        }
         if mid == k.m_soak {
             let tm = self.m(t);
             if tm.types == [Type::Water, Type::Typeless] || tm.types == [Type::Water, Type::Water] {
@@ -3146,9 +3220,7 @@ impl Battle {
         }
         // Ice Spinner's onAfterHit: clears the terrain
         if am.id == k.m_icespinner && self.field.terrain != Terrain::None {
-            self.field.terrain = Terrain::None;
-            self.field.terrain_turns = 0;
-            cx.add(|| "|-fieldend|terrain".to_string());
+            self.clear_terrain(cx);
         }
         if !self.is_active_alive(p) {
             return;
@@ -3184,6 +3256,13 @@ impl Battle {
             }
         }
         if am.id == k.m_smackdown || am.id == k.m_thousandarrows {
+            // smackdown's onStart / onRestart: a Pokémon in the air from Fly or Bounce is pulled down
+            let flying = self.mon(t).map_or(false, |m| matches!(m.vol.charging, Some((c, _)) if c == k.m_fly || c == k.m_bounce));
+            if flying {
+                self.mm(t).vol.charging = None;
+                self.cancel_action(t);
+                cx.add(|| format!("|-start|{}|Smack Down", self.ident(t)));
+            }
             if let Some(m) = self.mon_mut(t) {
                 m.vol.smack_down = true;
                 m.vol.magnet_rise = 0;
@@ -3390,6 +3469,13 @@ impl Battle {
             let sa = self.ability(p);
             if sa == k.a_moxie || sa == k.a_chillingneigh {
                 self.boost(cx, p, &[1, 0, 0, 0, 0, 0, 0], Some(p), None, false);
+            } else if sa == k.a_battlebond {
+                let m = self.m(p);
+                if !m.bond_triggered && m.species == k.s_greninjabond && m.transformed.is_none() {
+                    self.boost(cx, p, &[1, 0, 1, 0, 1, 0, 0], Some(p), None, false);
+                    cx.add(|| format!("|-activate|{}|ability: Battle Bond", self.ident(p)));
+                    self.mm(p).bond_triggered = true;
+                }
             } else if sa == k.a_grimneigh {
                 self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), None, false);
             } else if sa == k.a_beastboost || sa == k.a_eelevate {

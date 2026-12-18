@@ -28,6 +28,7 @@ value f.
 | batch 10 | 2, 3 | 200 | 200 | 200 |
 | batch 11 | 7 | 200 | 200 | 200 |
 | batch 12 | 12 | 200 | 200 | 200 |
+| batch 13 | 13, 14 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -154,13 +155,23 @@ value f.
   Recycle; Costar; Hunger Switch (Morpeko's forme each turn, Aura Wheel Dark when Hangry); Supercell Slam's crash;
   Color Change; Surge Surfer; Supreme Overlord; Screen Cleaner; Curious Medicine; Merciless; Stakeout; Long Reach;
   Stench; Innards Out; Mummy; Cheek Pouch.
+- Batch 13, the fuzz again: 184 / 173 / 175 to 193 / 192 / 185 of 200 at seed 1, the real teams 300/300/300 at
+  seeds 1313 and 1414, the generated sample 200/200/200 at seeds 13 and 14, the Outrage teams 100/100/100 at seed 8.
+  Fixed, among them some that real teams meet: a move stopped before it runs (a confusion self-hit, paralysis,
+  flinch) now gets the action's closing Update, so a Sitrus Berry eats at once (it waited for the next action); a
+  Smack Down or Thousand Arrows hit pulls down a Pokémon in the air from Fly or Bounce and cancels its attack; Chilly
+  Reception switches its user out (also when the snow is already up); No Retreat traps its user and fails when used
+  again; Stomping Tantrum and Temper Flare don't double after a recharge turn (`cant recharge` leaves Showdown's
+  moveThisTurnResult null). And the rare ones: the Metronome item's consecutive-use boost; Mimicry (the terrain's
+  type, back to the species' with no terrain); Reflect Type; Transform as a move; Stuff Cheeks (eats the berry, +2
+  Defense, unusable without a berry); Battle Bond (+1 Attack, Sp. Atk and Speed once, after a KO); Axe Kick's crash.
 
 ## Known remaining mismatches
 
 None show up in the 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
-- From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion; Battle Bond; recharge turns
+- From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion; recharge turns
   after Hyper Beam / Giga Impact in some orders; Frisk; Chilly Reception; Rising Voltage
   and Expanding Force corner cases; Counter called through another move (Showdown needs it chosen); a locked
   Electro Shot with no foe left (Showdown retargets it to the ally, where Lightning Rod can draw it; the sim fails

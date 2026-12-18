@@ -616,6 +616,10 @@ impl Battle {
                 if let Some(am) = self.active_move.take() {
                     self.last_move = Some(am);
                 }
+                // runAction's closing Update (a move stopped early, e.g. by a confusion self-hit, skips run_move's)
+                if !self.ended {
+                    self.update_all(cx);
+                }
                 // Beak Blast's heat ends once it has moved (onAfterMove; also when it couldn't: it moves last)
                 if let Some(m) = self.mon_mut(p) {
                     m.vol.beak_blast = false;
@@ -989,6 +993,9 @@ impl Battle {
                 self.mm(p).vol.fallen = fallen;
             }
         }
+        if ab == k.a_mimicry {
+            self.mimicry(cx, p);
+        }
         if ab == k.a_costar {
             let a = Pos::new(p.side as usize, 1 - p.slot as usize);
             if self.is_active_alive(a) {
@@ -1208,9 +1215,54 @@ impl Battle {
         let mut ps: Vec<(u32, Pos)> = self.active_alive().map(|p| (self.speed(p), p)).collect();
         ps.sort_by(|a, b| b.0.cmp(&a.0));
         for (_, p) in ps {
+            self.mimicry(cx, p);
             self.terrain_seed(cx, p);
         }
         true
+    }
+
+    /// Ends the terrain early (Steel Roller, Ice Spinner, Defog) or at its last turn; Mimicry reacts.
+    pub fn clear_terrain(&mut self, cx: &mut Ctx) {
+        self.field.terrain = Terrain::None;
+        self.field.terrain_turns = 0;
+        cx.add(|| "|-fieldend|terrain".to_string());
+        let mut ps: Vec<(u32, Pos)> = self.active_alive().map(|p| (self.speed(p), p)).collect();
+        ps.sort_by(|a, b| b.0.cmp(&a.0));
+        for (_, p) in ps {
+            self.mimicry(cx, p);
+        }
+    }
+
+    /// Mimicry's onTerrainChange: the terrain's type, or the species' own types with no terrain.
+    pub fn mimicry(&mut self, cx: &mut Ctx, p: Pos) {
+        if !self.is_active_alive(p) || self.ability(p) != ids().a_mimicry {
+            return;
+        }
+        let d = dex();
+        let m = self.m(p);
+        let want = match self.field.terrain {
+            Terrain::Electric => [Type::Electric, Type::Typeless],
+            Terrain::Grassy => [Type::Grass, Type::Typeless],
+            Terrain::Misty => [Type::Fairy, Type::Typeless],
+            Terrain::Psychic => [Type::Psychic, Type::Typeless],
+            Terrain::None => d.sp(if m.transformed.is_some() { m.base_species } else { m.species }).types,
+        };
+        let cur = m.cur_types();
+        let norm = |t: [Type; 2]| if t[1] == t[0] { [t[0], Type::Typeless] } else { t };
+        if norm([cur[0], cur[1]]) == norm(want) && cur[2] == Type::Typeless {
+            return;
+        }
+        let transformed = m.transformed.is_some();
+        let mm = self.mm(p);
+        mm.types = want;
+        mm.added_type = Type::Typeless;
+        if self.field.terrain != Terrain::None || transformed {
+            let names = if want[1] == Type::Typeless || want[1] == want[0] { want[0].name().to_string() } else { format!("{}/{}", want[0].name(), want[1].name()) };
+            cx.add(|| format!("|-start|{}|typechange|{}|[from] ability: Mimicry", self.ident(p), names));
+        } else {
+            cx.add(|| format!("|-activate|{}|ability: Mimicry", self.ident(p)));
+            cx.add(|| format!("|-end|{}|typechange|[silent]", self.ident(p)));
+        }
     }
 
     /// Showdown's setSpecies: species, types, weight and stats other than HP (a non-permanent forme change).
@@ -2030,8 +2082,7 @@ impl Battle {
         if self.field.terrain != Terrain::None {
             self.field.terrain_turns = self.field.terrain_turns.saturating_sub(1);
             if self.field.terrain_turns == 0 {
-                self.field.terrain = Terrain::None;
-                cx.add(|| "|-fieldend|terrain".to_string());
+                self.clear_terrain(cx);
             } else {
                 self.resolve_faints(cx);
             }
@@ -2057,6 +2108,8 @@ impl Battle {
                 m.newly_switched = false;
                 m.move_last_turn_failed = m.move_this_turn_failed;
                 m.move_this_turn_failed = false;
+                m.move_last_turn_ok = m.move_this_turn_ok;
+                m.move_this_turn_ok = false;
                 if t != 1 {
                     m.used_item_this_turn = false;
                     m.stats_raised_this_turn = false;

@@ -415,6 +415,14 @@ impl Battle {
         m.used_item_this_turn = true;
     }
 
+    /// eatItem(true): eats the held berry whatever the HP (Stuff Cheeks).
+    pub fn eat_item_forced(&mut self, cx: &mut Ctx, p: Pos) {
+        let it = self.m(p).item;
+        cx.add(|| format!("|-enditem|{}|{}|[eat]", self.ident(p), dex().item(it).name));
+        self.consume_item(cx, p);
+        self.eat_berry_effect(cx, p, it);
+    }
+
     /// Removes the item without "using" it (Knock Off, Trick).
     pub fn take_item(&mut self, p: Pos) -> ItemId {
         let m = self.mm(p);
