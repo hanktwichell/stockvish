@@ -9,6 +9,7 @@ use crate::state::*;
 use crate::team::PokemonSet;
 
 pub const ORDER_INSTASWITCH: u16 = 3;
+pub const ORDER_BEFORE_TURN_MOVE: u16 = 5;
 pub const ORDER_SWITCH: u16 = 103;
 pub const ORDER_MEGA: u16 = 104;
 pub const ORDER_CHARGE: u16 = 107;
@@ -73,6 +74,8 @@ impl Battle {
             move_not_fail: false,
             bouncing: false,
             pp_caller: None,
+            sleep_talk_call: false,
+            residual_terrain: Terrain::None,
             last_am: None,
             destiny_bond_repeat: false,
             status_from_hazard: false,
@@ -255,6 +258,29 @@ impl Battle {
                         });
                     }
                     SlotChoice::Move { slot: ms, target, mega } => {
+                        // Showdown's resolveAction unshifts the extra actions: [priorityChargeMove, megaEvo,
+                        // beforeTurnMove, move], and that order matters to the selection sort's swaps
+                        let ms0 = {
+                            let m = self.m(p);
+                            if m.vol.encore_turns > 0 && ms != 4 { m.vol.encore_move } else { ms }
+                        };
+                        if ms0 < 4 && (self.m(p).moves[ms0 as usize] == ids().m_beakblast || self.m(p).moves[ms0 as usize] == ids().m_focuspunch) {
+                            let tbv = tb(cx, idx);
+                            self.push_action(Action {
+                                kind: ActionKind::Charge,
+                                order: ORDER_CHARGE,
+                                priority: 0,
+                                frac_priority: 0,
+                                speed: 0,
+                                side: s as u8,
+                                slot: slot as u8,
+                                mon,
+                                arg: ms0,
+                                target_loc: 0,
+                                tiebreak: tbv,
+                                mega: false,
+                            });
+                        }
                         if mega && self.m(p).can_mega.is_some() && !self.sides[s].mega_used {
                             let tbv = tb(cx, idx);
                             self.push_action(Action {
@@ -288,10 +314,10 @@ impl Battle {
                                 self.mm(p).vol.mirror_coat_chosen = true;
                             }
                         }
-                        if ms < 4 && (self.m(p).moves[ms as usize] == ids().m_beakblast || self.m(p).moves[ms as usize] == ids().m_focuspunch) {
+                        if ms < 4 && matches!(self.m(p).moves[ms as usize], x if x == ids().m_counter || x == ids().m_mirrorcoat) {
                             self.push_action(Action {
-                                kind: ActionKind::Charge,
-                                order: ORDER_CHARGE,
+                                kind: ActionKind::BeforeTurnMove,
+                                order: ORDER_BEFORE_TURN_MOVE,
                                 priority: 0,
                                 frac_priority: 0,
                                 speed: 0,
@@ -610,6 +636,12 @@ impl Battle {
                 }
                 self.mega_evolve(cx, p);
             }
+            ActionKind::BeforeTurnMove => {
+                // (the Counter / Mirror Coat flag is set as the choice is read)
+                if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
+                    return false;
+                }
+            }
             ActionKind::Charge => {
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
                     return true;
@@ -706,10 +738,14 @@ impl Battle {
         let s = p.side as usize;
         let old = self.sides[s].active[p.slot as usize];
         let mut passed: Option<Mon> = None;
+        let mut shed_sub = 0;
         if old != NONE {
             let om = self.sides[s].mons[old as usize];
             if om.alive() && om.vol.baton_pass {
                 passed = Some(om);
+            }
+            if om.alive() && om.vol.shed_tail {
+                shed_sub = om.vol.substitute;
             }
             if om.alive() {
                 // Showdown's switchIn: a Pokémon forced out (Whirlwind, Eject Button...) loses its queued actions,
@@ -769,6 +805,15 @@ impl Battle {
         }
         if let Some(om) = passed {
             Self::copy_volatiles(m, &om);
+        }
+        if shed_sub > 0 {
+            m.vol.substitute = shed_sub;
+        }
+        // Illusion's onBeforeSwitchIn: disguised as the last standing Pokémon after it in side.pokemon
+        if self.sides[s].mons[t as usize].ability == ids().a_illusion {
+            let sd = &self.sides[s];
+            let disguise = (p.slot as usize + 1..sd.n as usize).rev().any(|i| !sd.mons[sd.order[i] as usize].fainted);
+            self.sides[s].mons[t as usize].vol.illusion = disguise;
         }
         if cx.logging() {
             let line = format!("|switch|{}|{}", self.ident(p), self.hp_str(p));
@@ -833,6 +878,10 @@ impl Battle {
         m.added_type = Type::Typeless;
         m.last_move = None;
         m.move_this_turn = None;
+        m.move_last_turn_failed = false;
+        m.move_this_turn_failed = false;
+        m.move_last_turn_ok = false;
+        m.move_this_turn_ok = false;
         m.times_attacked = 0;
         m.hurt_this_turn = false;
         m.hurt_by = 0;
@@ -896,6 +945,10 @@ impl Battle {
             };
             hs.push((apri, rank, 7, p));
             let it = self.item(p);
+            // the Metronome item's Start adds its volatile; with the item ignored (Magic Room, Klutz) it never comes
+            if it != k.i_metronome && self.m(p).item == k.i_metronome {
+                self.mm(p).vol.metro_off = 1;
+            }
             let ipri: i8 = if it == k.i_boosterenergy {
                 -2
             } else if it == k.i_electricseed || it == k.i_grassyseed || it == k.i_mistyseed || it == k.i_psychicseed || it == k.i_roomservice {
@@ -1141,8 +1194,11 @@ impl Battle {
             let (mut def, mut spd) = (0u32, 0u32);
             for q in self.foes_alive(p).collect::<Vec<_>>() {
                 let m = self.m(q);
-                def += Battle::boost_mult(m.stats[DEF] as u32, m.boosts[B_DEF]);
-                spd += Battle::boost_mult(m.stats[SPD] as u32, m.boosts[B_SPD]);
+                // getStat(stat, false, true): under Wonder Room the stored stat with the other stat's boosts
+                let wr = self.field.wonder_room > 0;
+                let (bd, bs) = if wr { (m.boosts[B_SPD], m.boosts[B_DEF]) } else { (m.boosts[B_DEF], m.boosts[B_SPD]) };
+                def += Battle::boost_mult(m.stats[DEF] as u32, bd);
+                spd += Battle::boost_mult(m.stats[SPD] as u32, bs);
             }
             if def > 0 || spd > 0 {
                 if spd <= def {
@@ -1351,6 +1407,11 @@ impl Battle {
         if tm.vol.substitute > 0 || tm.transformed.is_some() || self.m(p).transformed.is_some() {
             return false;
         }
+        // neither may be disguised by Illusion
+        let disguised = |b: &Battle, q: Pos| b.m(q).vol.illusion && b.ability(q) == ids().a_illusion;
+        if disguised(self, p) || disguised(self, t) {
+            return false;
+        }
         let d = dex();
         let (s, i) = (p.side as usize, self.sides[p.side as usize].active[p.slot as usize] as usize);
         {
@@ -1514,12 +1575,12 @@ impl Battle {
 
     /// End-of-turn effects in Showdown's residual order.
     fn residual(&mut self, cx: &mut Ctx) {
+        self.residual_terrain = self.field.terrain;
         // per-turn volatiles end (duration 1 effects)
         for p in Battle::all_positions() {
             if let Some(m) = self.mon_mut(p) {
                 m.vol.protect = ProtectKind::None;
                 m.vol.flinch = false;
-                m.vol.helping_hand = 0;
                 m.vol.follow_me = false;
                 m.vol.rage_powder = false;
                 m.vol.beak_blast = false;
@@ -1537,6 +1598,10 @@ impl Battle {
                 m.vol.stall_active = false;
                 if m.vol.laser_focus > 0 {
                     m.vol.laser_focus -= 1;
+                }
+                m.vol.electrify = false;
+                if let Some((ls, li, n)) = m.vol.lock_on {
+                    m.vol.lock_on = if n > 1 { Some((ls, li, n - 1)) } else { None };
                 }
             }
         }
@@ -1596,10 +1661,12 @@ impl Battle {
             }
         }
         // Endure (a duration-1 volatile with no residual order) ends after everything else: it still holds
-        // against a Future Sight landing this turn
+        // against a Future Sight landing this turn; so does Helping Hand, which boosts a Future Sight its holder
+        // lands this turn
         for p in Battle::all_positions() {
             if let Some(m) = self.mon_mut(p) {
                 m.vol.endure = false;
+                m.vol.helping_hand = 0;
             }
         }
         // order 4: Wish
@@ -1808,7 +1875,7 @@ impl Battle {
         let k = ids();
         let m = self.m(p);
         match (order, sub) {
-            (5, 2) => self.field.terrain == Terrain::Grassy,
+            (5, 2) => self.field.terrain == Terrain::Grassy && self.residual_terrain == Terrain::Grassy,
             (5, 3) => {
                 let a = self.ability(p);
                 a == k.a_shedskin || a == k.a_hydration || a == k.a_healer
@@ -1856,7 +1923,7 @@ impl Battle {
         match (order, sub) {
             (5, 2) => {
                 let semi = matches!(m.vol.charging, Some((mv, _)) if super::moves::two_turn(mv) == Some(true));
-                if self.field.terrain == Terrain::Grassy && self.field.terrain_turns > 0 && self.is_grounded(p) && !semi && m.hp < m.maxhp {
+                if self.field.terrain == Terrain::Grassy && self.residual_terrain == Terrain::Grassy && self.field.terrain_turns > 0 && self.is_grounded(p) && !semi && m.hp < m.maxhp {
                     self.heal(cx, p, (maxhp / 16).max(1));
                 }
             }
@@ -2163,7 +2230,7 @@ impl Battle {
                 }
             }
         }
-        if self.field.terrain != Terrain::None {
+        if self.field.terrain != Terrain::None && self.field.terrain == self.residual_terrain {
             self.field.terrain_turns = self.field.terrain_turns.saturating_sub(1);
             if self.field.terrain_turns == 0 {
                 self.clear_terrain(cx);

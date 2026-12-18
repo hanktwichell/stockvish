@@ -95,7 +95,8 @@ impl Battle {
         }
     }
 
-    pub fn is_grounded(&self, p: Pos) -> bool {
+    /// Showdown's isGrounded (Fly doesn't count: a Ground move's immunity check ignores it).
+    pub fn is_grounded_raw(&self, p: Pos) -> bool {
         let m = self.m(p);
         let k = ids();
         if self.field.gravity > 0 || m.vol.smack_down || m.vol.ingrain {
@@ -113,15 +114,19 @@ impl Battle {
         if self.item(p) == k.i_airballoon || m.vol.magnet_rise > 0 {
             return false;
         }
-        if m.vol.charging.map_or(false, |(mv, _)| mv == k.m_fly || mv == k.m_bounce) {
-            return false;
-        }
         true
+    }
+
+    /// Grounded for field effects: a Pokémon in the air from Fly or Bounce is also out of reach (Showdown checks
+    /// isSemiInvulnerable beside isGrounded there).
+    pub fn is_grounded(&self, p: Pos) -> bool {
+        let k = ids();
+        self.is_grounded_raw(p) && !self.m(p).vol.charging.map_or(false, |(mv, _)| mv == k.m_fly || mv == k.m_bounce)
     }
 
     /// Grounded for a move that might ignore Levitate (Mold Breaker attacker).
     pub fn is_grounded_vs(&self, p: Pos, src: Pos, mv: MoveId) -> bool {
-        if self.is_grounded(p) {
+        if self.is_grounded_raw(p) {
             return true;
         }
         let m = self.m(p);
@@ -147,6 +152,14 @@ impl Battle {
     }
 
     /// Weather as it affects this Pokémon (Utility Umbrella ignores sun and rain).
+    /// Pokemon.effectiveWeather() during `user`'s move: Mega Sol makes it sun for the user's moves.
+    pub fn move_weather(&self, user: Pos, p: Pos) -> Weather {
+        if self.mon(user).is_some() && self.ability(user) == ids().a_megasol {
+            return Weather::Sun;
+        }
+        self.weather_for(p)
+    }
+
     pub fn weather_for(&self, p: Pos) -> Weather {
         let w = self.weather();
         if matches!(w, Weather::Sun | Weather::Rain) && self.has_item(p, ids().i_utilityumbrella) {
@@ -189,6 +202,10 @@ impl Battle {
         let w = self.weather();
         if self.sides[p.side as usize].cond.tailwind > 0 {
             md = chain(md, 2 * M1);
+        }
+        // a fainted Pokémon (its action still queued) is no longer active: its ability and item are ignored
+        if m.fainted {
+            return apply_mod(s, md).min(10000);
         }
         if ab == k.a_swiftswim && w == Weather::Rain && !self.has_item(p, k.i_utilityumbrella) {
             md = chain(md, 2 * M1);
@@ -410,9 +427,31 @@ impl Battle {
                 m.vol.cud_chew = Some((m.item, counter));
             }
         }
+        let berry = dex().item(m.item).is_berry;
         m.item = NO_ITEM;
         m.item_lost = true;
         m.used_item_this_turn = true;
+        // Cheek Pouch's onEatItem (a third of its HP on top of the berry's own effect)
+        if berry && self.ability(p) == ids().a_cheekpouch && self.m(p).hp > 0 {
+            let h = self.m(p).maxhp as u32 / 3;
+            self.heal(_cx, p, h);
+        }
+        self.symbiosis(_cx, p);
+    }
+
+    /// Symbiosis's onAllyAfterUseItem: the holder passes its item to the ally that just used one up.
+    pub fn symbiosis(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        let Some(a) = self.ally_alive(p) else { return };
+        if self.ability(a) != k.a_symbiosis || self.m(p).switch_flag || !self.item_removable(a) {
+            return;
+        }
+        if self.m(p).hp == 0 || self.m(p).item != NO_ITEM {
+            return;
+        }
+        let it = self.take_item(a);
+        self.mm(p).item = it;
+        cx.add(|| format!("|-activate|{}|ability: Symbiosis|{}|[of] {}", self.ident(a), dex().item(it).name, self.ident(p)));
     }
 
     /// eatItem(true): eats the held berry whatever the HP (Stuff Cheeks).
@@ -420,7 +459,7 @@ impl Battle {
         let it = self.m(p).item;
         cx.add(|| format!("|-enditem|{}|{}|[eat]", self.ident(p), dex().item(it).name));
         self.consume_item(cx, p);
-        self.eat_berry_effect(cx, p, it);
+        self.eat_berry_effect_ex(cx, p, it, false);
     }
 
     /// Removes the item without "using" it (Knock Off, Trick).
@@ -516,9 +555,10 @@ impl Battle {
         } else if it == k.i_persimberry && m.vol.confusion > 0 {
             self.consume_item(cx, p);
             self.mm(p).vol.confusion = 0;
-        } else if it == k.i_mentalherb && (m.vol.taunt_turns > 0 || m.vol.encore_turns > 0 || m.vol.disable_turns > 0 || m.vol.torment || m.vol.heal_block > 0) {
+        } else if it == k.i_mentalherb && (m.vol.attract.is_some() || m.vol.taunt_turns > 0 || m.vol.encore_turns > 0 || m.vol.disable_turns > 0 || m.vol.torment || m.vol.heal_block > 0) {
             self.consume_item(cx, p);
             let mm = self.mm(p);
+            mm.vol.attract = None;
             mm.vol.taunt_turns = 0;
             mm.vol.encore_turns = 0;
             mm.vol.disable_turns = 0;
@@ -543,11 +583,16 @@ impl Battle {
 
     /// A berry's Eat effect on `p` (Bug Bite / Pluck: no pinch check; resist berries do nothing).
     pub fn eat_berry_effect(&mut self, cx: &mut Ctx, p: Pos, it: ItemId) {
+        self.eat_berry_effect_ex(cx, p, it, true);
+    }
+
+    /// `pouch`: run Cheek Pouch here (consume_item already did for the holder's own berry).
+    pub fn eat_berry_effect_ex(&mut self, cx: &mut Ctx, p: Pos, it: ItemId, pouch: bool) {
         let k = ids();
         let mult = if self.ability(p) == k.a_ripen { 2 } else { 1 };
         self.mm(p).ate_berry = true;
         // Cheek Pouch (onEatItem; order against the berry's own heal doesn't change the result)
-        if self.ability(p) == k.a_cheekpouch {
+        if pouch && self.ability(p) == k.a_cheekpouch {
             let h = self.m(p).maxhp as u32 / 3;
             self.heal(cx, p, h);
         }
@@ -669,8 +714,50 @@ impl Battle {
                 self.disguise_bust(cx, p);
             }
             self.trace_update(cx, p);
+            self.ability_cure_update(cx, p);
             self.commander_update(cx, p);
             self.update_items(cx, p);
+        }
+    }
+
+    /// The status-immunity abilities' onUpdate: a Pokémon that has the status anyway (it came with the ability from
+    /// Skill Swap, Trace, Receiver...) is cured.
+    pub fn ability_cure_update(&mut self, cx: &mut Ctx, p: Pos) {
+        if !self.is_active_alive(p) {
+            return;
+        }
+        let k = ids();
+        let ab = self.ability(p);
+        if ab == NO_ABILITY {
+            return;
+        }
+        let st = self.m(p).status;
+        let cures = match st {
+            Status::Slp => ab == k.a_insomnia || ab == k.a_vitalspirit,
+            Status::Par => ab == k.a_limber,
+            Status::Brn => ab == k.a_waterveil || ab == k.a_waterbubble || ab == k.a_thermalexchange,
+            Status::Psn | Status::Tox => ab == k.a_immunity || ab == k.a_pastelveil,
+            Status::Frz => ab == k.a_magmaarmor,
+            Status::None => false,
+        };
+        if cures {
+            cx.add(|| format!("|-activate|{}|ability: {}", self.ident(p), dex().ability(ab).name));
+            self.cure_status(cx, p);
+        }
+        if ab == k.a_owntempo && self.m(p).vol.confusion > 0 {
+            cx.add(|| format!("|-activate|{}|ability: Own Tempo", self.ident(p)));
+            self.mm(p).vol.confusion = 0;
+            cx.add(|| format!("|-end|{}|confusion", self.ident(p)));
+        }
+        if ab == k.a_oblivious {
+            if self.m(p).vol.attract.is_some() {
+                cx.add(|| format!("|-activate|{}|ability: Oblivious", self.ident(p)));
+                self.mm(p).vol.attract = None;
+                cx.add(|| format!("|-end|{}|move: Attract|[from] ability: Oblivious", self.ident(p)));
+            }
+            if self.m(p).vol.taunt_turns > 0 {
+                self.mm(p).vol.taunt_turns = 0;
+            }
         }
     }
 
@@ -719,6 +806,7 @@ impl Battle {
         m.item_lost = true;
         m.used_item_this_turn = true;
         cx.add(|| format!("|-enditem|{}|{}|[from] move: Fling", self.ident(p), dex().item(it).name));
+        self.symbiosis(cx, p);
     }
 
     /// Showdown's queue.cancelAction: every queued action of the Pokémon at `p` goes.
@@ -1023,8 +1111,9 @@ impl Battle {
             Status::None => false,
         } || ab == k.a_purifyingsalt
             || (ab == k.a_leafguard && self.weather_for(p) == Weather::Sun)
-            || (ab == k.a_flowerveil && (m.has_type(Type::Grass)))
-            || (self.ally_has(p, k.a_flowerveil) && m.has_type(Type::Grass));
+            // Flower Veil: only against a status from another Pokémon (not Rest, not Yawn's sleep)
+            || (matches!(src, Some(q) if q != p) && mv != Some(k.m_yawn) && m.has_type(Type::Grass)
+                && (ab == k.a_flowerveil || self.ally_has(p, k.a_flowerveil)));
         if blocked {
             return false;
         }

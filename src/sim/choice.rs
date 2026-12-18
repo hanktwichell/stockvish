@@ -71,9 +71,8 @@ impl Battle {
             return vec![4];
         }
         if m.vol.uproar > 0 {
-            if let Some(i) = m.move_slot(k.m_uproar) {
-                return vec![i as u8];
-            }
+            // the uproar goes on whichever slot is picked (one called by Copycat has none of its own)
+            return vec![m.move_slot(k.m_uproar).unwrap_or(0) as u8];
         }
         let item = self.item(p);
         let foes_imprison: Vec<&Mon> = self.foes_alive(p).map(|q| self.m(q)).filter(|f| f.vol.imprison).collect();

@@ -145,6 +145,12 @@ impl Battle {
                 total += 2; // -1 (resisted) becomes +1
             }
         }
+        // Iron Ball's onEffectiveness: a Ground move is neutral on a Flying type it grounds (every type's 0)
+        if am.typ == Type::Ground && m.has_type(Type::Flying) && self.item(target) == k.i_ironball
+            && !(m.vol.ingrain || m.vol.smack_down || self.field.gravity > 0)
+        {
+            total = 0;
+        }
         if m.vol.tar_shot && am.typ == Type::Fire {
             total += 1;
         }
@@ -196,8 +202,8 @@ impl Battle {
         if id == k.m_triplekick {
             return 10 * am.hit as u32;
         }
-        if id == k.m_hex {
-            return if t.status != Status::None { bp * 2 } else { bp };
+        if id == k.m_hex || id == k.m_infernalparade {
+            return if t.status != Status::None || t.ability == k.a_comatose { bp * 2 } else { bp };
         }
         if id == k.m_brine {
             return if t.hp as u32 * 2 <= t.maxhp as u32 { bp * 2 } else { bp };
@@ -248,7 +254,7 @@ impl Battle {
             return if t.hurt_this_turn { bp * 2 } else { bp };
         }
         if id == k.m_weatherball {
-            return if self.weather_for(src) != Weather::None { 100 } else { bp };
+            return if self.move_weather(src, src) != Weather::None { 100 } else { bp };
         }
         if id == k.m_terrainpulse {
             return if self.field.terrain != Terrain::None && self.is_grounded(src) { 100 } else { bp };
@@ -276,7 +282,7 @@ impl Battle {
     }
 
     /// Showdown's BasePower event modifiers, chained.
-    fn base_power_mod(&self, src: Pos, target: Pos, am: &ActiveMove, bp: u32) -> u32 {
+    fn base_power_mod(&self, src: Pos, target: Pos, am: &ActiveMove, bp: u32, all_out: bool) -> u32 {
         let k = ids();
         let d = dex();
         let mv = d.mv(am.id);
@@ -284,6 +290,10 @@ impl Battle {
         let t = self.m(target);
         let sa = self.ability(src);
         let mut m = M1;
+        // the move's own onBasePower comes first: Fickle Beam's 30% "All Out"
+        if all_out {
+            m = chain(m, 2 * M1);
+        }
         // Champions Toxic Boost: physical x2 while poisoned.
         if sa == k.a_technician && bp <= 60 {
             m = chain(m, modv(1.5));
@@ -395,7 +405,7 @@ impl Battle {
         if am.id == k.m_mistyexplosion && self.field.terrain == Terrain::Misty && self.is_grounded(src) {
             m = chain(m, modv(1.5));
         }
-        if (am.id == k.m_solarbeam || am.id == k.m_solarblade) && matches!(self.weather_for(src), Weather::Rain | Weather::Sand | Weather::Snow) {
+        if (am.id == k.m_solarbeam || am.id == k.m_solarblade) && matches!(self.move_weather(src, src), Weather::Rain | Weather::Sand | Weather::Snow) {
             m = chain(m, modv(0.5));
         }
         if (am.id == k.m_collisioncourse || am.id == k.m_electrodrift) && self.effectiveness(target, am) > 0 {
@@ -550,7 +560,11 @@ impl Battle {
                 crit = false;
             }
         }
-        bp = self.base_power_mod(src, target, am, bp).max(1);
+        let all_out = am.id == k.m_ficklebeam && cx.chance(3, 10);
+        if all_out {
+            cx.add(|| format!("|-activate|{}|move: Fickle Beam", self.ident(src)));
+        }
+        bp = self.base_power_mod(src, target, am, bp, all_out).max(1);
 
         // stats
         let physical = am.category == Category::Physical;

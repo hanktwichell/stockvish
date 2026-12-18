@@ -90,6 +90,16 @@ pub struct Volatiles {
     pub berserk_hold: bool,
     /// Set by Baton Pass: the replacement copies boosts and volatiles (Showdown's copyvolatile).
     pub baton_pass: bool,
+    /// Shed Tail's self-switch: the replacement gets the substitute only.
+    pub shed_tail: bool,
+    /// Showdown's lastMoveUsed's type (after ModifyType), for Conversion 2.
+    pub last_used_type: Option<crate::dex::Type>,
+    /// Lock-On: (the target's side, its team index, turns left); its moves at that Pokémon can't miss.
+    pub lock_on: Option<(u8, u8, u8)>,
+    /// Electrify: its moves this turn are Electric.
+    pub electrify: bool,
+    /// Illusion's disguise is up (set as it switches in when a Pokémon after it in the party is standing).
+    pub illusion: bool,
     /// Showdown's `stall` volatile: counter for consecutive Protect-likes (1 = none active).
     pub stall_counter: u16,
     pub stall_active: bool,
@@ -214,6 +224,11 @@ impl Default for Volatiles {
             berserk_hold: false,
             curse: false,
             baton_pass: false,
+            shed_tail: false,
+            last_used_type: None,
+            lock_on: None,
+            electrify: false,
+            illusion: false,
             stall_counter: 1,
             stall_active: false,
             ally_switch: 0,
@@ -609,6 +624,9 @@ pub enum ActionKind {
     Mega,
     /// Showdown's priorityChargeMove (Beak Blast heats up before anyone moves).
     Charge,
+    /// Showdown's beforeTurnMove (Counter, Mirror Coat): it does nothing here, but its place in the queue moves
+    /// the other actions about in Showdown's selection sort.
+    BeforeTurnMove,
     Move,
     Residual,
 }
@@ -670,6 +688,11 @@ pub struct Battle {
     pub bouncing: bool,
     /// Transient: the next use_move is called by this move (Sleep Talk, Copycat...): Pressure takes the caller's PP.
     pub pp_caller: Option<MoveId>,
+    /// Transient: the move running was called by Sleep Talk (a multi-hit move keeps hitting while asleep).
+    pub sleep_talk_call: bool,
+    /// Transient: the terrain as the residual began (Showdown collects the residual handlers first: a terrain set
+    /// during the residual, Seed Sower hit by Future Sight, neither heals nor counts down that turn).
+    pub residual_terrain: Terrain,
     /// The last active move's id and type after ModifyType (what AfterMove sees: a called move's).
     pub last_am: Option<(MoveId, Type)>,
     /// Transient: the Destiny Bond being used had one still up (its onPrepareHit then fails).

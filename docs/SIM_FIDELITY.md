@@ -31,6 +31,9 @@ value f.
 | batch 13 | 13, 14 | 200 | 200 | 200 |
 | batch 14 | 15 | 200 | 200 | 200 |
 | batch 15 | 16, 17 | 200 | 200 | 200 |
+| batch 16 | 18 | 200 | 200 | 200 |
+| batch 17 | 18 | 200 | 200 | 200 |
+| batch 18 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -191,20 +194,65 @@ value f.
   Veil, Plus and Minus. The test driver now finds the original Pokémon by its set before its species (a Ditto
   transformed into a teammate's species was compared with it), and gives a target to a Struggle forced by Imprison's
   hidden disable (Showdown asks for one before it makes the Pokémon Struggle).
+- Batch 16: a second coverage-fuzz seed (fuzz seed 2: 200 random sets of rarely played moves, abilities and items)
+  from 187 / 183 / 189 to 200 / 200 / 200 of 200. Added: Symbiosis (also after a popped Air Balloon and a Fling),
+  Conversion 2 (a random type, in type-chart order, that resists the target's last move as it was used), Lock-On (its
+  user's moves at the target can't miss next turn, even into Fly or Dig), Tangled Feet, Cheek Pouch on every berry
+  its holder eats (it ran only for Bug Bite), Magnetic Flux and Gear Up, Shed Tail, Tidy Up, Fickle Beam's double
+  power, Shell Side Arm's physical / special choice, Cute Charm, Champions' Stalwart getting past a Substitute.
+  Fixed: Insomnia, Vital Spirit, Limber, Water Veil, Immunity, Magma Armor and the other curing abilities clear their
+  status on any Update (after Skill Swap, Trace, Receiver...), Own Tempo clears confusion and Oblivious Attract and
+  Taunt; Mega Sol makes its holder's moves act in sun everywhere Showdown asks the move's weather (Weather Ball's
+  power, Solar Beam, Thunder and Hurricane accuracy, Growth, Synthesis, Leaf Guard), not just Weather Ball's type and
+  the damage modifier; Smack Down and Thousand Arrows only ground a Pokémon in the air (a grounded one could still use
+  Magnet Rise after it); Substitute and Shed Tail end partial trapping; Skill Swap fails on abilities that can't be
+  swapped (Hunger Switch...) and against Ability Shield; a charged two-turn move aimed at its user's own position
+  after an Ally Switch goes at a random foe (it failed); confusion self-hits under Wonder Room use Sp. Def; Download
+  under Wonder Room; Round's own check runs after the no-target check; an Iron Ball makes a Ground move neutral on a
+  Flying type; a status move whose boosts fail still applies its status or volatile (Swagger whose confusion fails
+  still counts); a Receiver that knocks out its own ally gets Moxie's boost from the ability it takes over; a
+  fainted Pokémon whose action is still queued is sorted by its speed with only Tailwind (its item, ability and
+  paralysis no longer count).
+- Batch 17: a third coverage-fuzz seed (fuzz seed 3) brought to 200 / 200 / 200 of 200, with fuzz seeds
+  1 and 2, the real teams at seeds 2020 and 2121, the Outrage teams and the generated sample at seed 18 still all
+  identical. Added: Magician (steals from the hit targets in speed order after the move; Sticky Hold stops it),
+  Jaw Lock (traps both while the other stays), Magic Powder, Electrify, Infernal Parade's double power on a statused
+  target (Hex's too against Comatose). Fixed: Anger Point is a real +12 boost (Mirror Herb copies it); Mental Herb
+  cures Attract; Rapid Spin and Mortal Spin end Leech Seed and partial trapping (not under Sheer Force); Moxie and
+  Battle Bond count only foes still standing after the faint; a Ground move hits a Pokémon in Fly through No Guard or
+  Lock-On (Showdown's isGrounded ignores Fly); Sticky Hold keeps the berry from Bug Bite and Pluck; Flower Veil stops
+  only status from another Pokémon (not Rest, not Yawn's sleep); switching out resets the last move's result
+  (Stomping Tantrum, Temper Flare); Helping Hand lasts until after Future Sight lands, so it boosts a Future Sight its
+  holder lands that turn; an uproar goes on whichever move is chosen (also one Copycat called) and takes no PP; a
+  second Minimize adds nothing, so Minimize at +6 evasion fails (Temper Flare doubles next turn); a multi-hit move
+  called by Sleep Talk keeps hitting while its user sleeps; a Metronome item that comes in under Magic Room or Klutz
+  never starts counting.
+- Batch 18: a fourth coverage-fuzz seed (fuzz seed 4) from 198 / 196 / 197 to 200 / 200 / 200 of 200; fuzz seeds 1
+  to 3, the real teams, the Outrage teams and the generated sample stay identical. Added: Illusion as far as the
+  rules go (the disguise comes up on switching in when a Pokémon after it in the party stands, drops on a damaging
+  hit; Transform and Imposter fail against or from a disguised Pokémon); Counter and Mirror Coat take their place in
+  the queue as Showdown's beforeTurnMove action, and a move's extra actions are queued in Showdown's order (Focus
+  Punch's charge, Mega Evolution, then the move), which matters to the selection sort's swaps in speed ties. Fixed:
+  Anger Point acts in the Hit event, before the move's secondaries (Chilling Water's drop comes after the +6);
+  Moxie and the other KO boosts check the user's foe side, also after knocking out an ally; a terrain set during the
+  residual (Seed Sower hit by a Future Sight) neither heals nor counts down that turn; Counter and Mirror Coat fail
+  when the Pokémon that hurt the user fainted in its slot (no random target); Mold Breaker's moves aren't drawn by
+  Storm Drain or Lightning Rod; Thief and Covet don't steal after a Gem powered the move.
 
 ## Known remaining mismatches
 
 None show up in the 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
-- From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion; recharge turns
+- From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform
+  (what the opponent is shown); recharge turns
   after Hyper Beam / Giga Impact in some orders; Frisk; Chilly Reception; Rising Voltage
   and Expanding Force corner cases; Counter called through another move (Showdown needs it chosen); a locked
   Electro Shot with no foe left (Showdown retargets it to the ally, where Lightning Rod can draw it; the sim fails
   it).
 - Instruct isn't modelled (the move does nothing).
 - Emergency Exit after a switch-in's hazard damage (Showdown's runSwitch EmergencyExit) isn't implemented.
-- Magician isn't implemented (its holders always carry an item in these teams); Frisk only logs.
+- Frisk only logs.
 - Steel Roller hitting a Substitute (onAfterSubDamage clearing the terrain) isn't handled.
 - A chosen switch by a Pokémon that fainted earlier in the turn, and Mega Evolution of a fainted Pokémon, follow
   the simple path, not Showdown's exact action skipping.
