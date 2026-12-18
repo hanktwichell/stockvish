@@ -213,6 +213,8 @@ pub fn human_preview_pick(b: &Battle, side: usize, rng: &mut Xoshiro, greedy: bo
 pub struct HumanPlayer {
     pub rng: Xoshiro,
     pub greedy_pick: bool,
+    /// The human model without its embedding scores (spec `human:old`).
+    pub old: bool,
 }
 
 impl Player for HumanPlayer {
@@ -229,6 +231,7 @@ impl Player for HumanPlayer {
             return c[self.rng.random(c.len() as u32) as usize];
         }
         let hm = super::human::model().expect("data/human_policy.json");
+        super::human::EMB_OFF.with(|f| f.set(self.old));
         let q = hm.joint_probs(b, side, &c);
         if self.greedy_pick {
             let i = (0..q.len()).max_by(|&a, &b| q[a].partial_cmp(&q[b]).unwrap()).unwrap();
@@ -345,6 +348,8 @@ pub struct SearchPlayer {
     /// opponent plays like the human games rather than the equilibrium, which starts at P (default 0.8) and is
     /// updated each turn by how likely its choice was under each (`observe`).
     pub adapt: Option<f32>,
+    /// The human model without its embedding scores (spec `he=0`).
+    pub human_old: bool,
     /// That belief, as log odds.
     pub human_log_odds: f32,
     pub base_human: f32,
@@ -379,6 +384,7 @@ impl Player for SearchPlayer {
             self.params.human = self.base_human / (1.0 + (-self.human_log_odds).exp());
         }
         super::eval::FORCE_HEURISTIC.with(|f| f.set(self.heuristic));
+        super::human::EMB_OFF.with(|f| f.set(self.human_old));
         super::eval::MODEL.with(|m| m.set(self.model));
         let r = search(b, side, &self.params);
         super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
@@ -525,7 +531,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
         "random" => Box::new(RandomPlayer { rng }),
         "greedy" => Box::new(GreedyPlayer { rng }),
         "quick" => Box::new(QuickPlayer { rng, samples: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1) }),
-        "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max") }),
+        "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max"), old: parts.contains(&"old") }),
         "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),
         "mcts" => {
             let num = |pre: &str| parts.iter().skip(2).find_map(|p| p.strip_prefix(pre).and_then(|x| x.parse::<f32>().ok()));
@@ -571,6 +577,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 preview_horizon: parts.iter().find_map(|p| p.strip_prefix("ph=").and_then(|x| x.parse().ok())).unwrap_or(3),
                 human_preview: parts.contains(&"pv=h"),
                 preview_net: parts.contains(&"pn=1"),
+                human_old: parts.contains(&"he=0"),
                 adapt: parts.iter().find_map(|p| {
                     if *p == "ad" {
                         Some(0.8)

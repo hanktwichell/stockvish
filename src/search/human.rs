@@ -62,6 +62,87 @@ fn idx(name: &str) -> usize {
     NAMES.iter().position(|n| *n == name).unwrap()
 }
 
+/// The option scores with learned species and move embeddings beside the features (`fit_human_emb.py`): score =
+/// u . z + v . tanh(W [z, e_move, e_species] + b) + e_species . e'_move. Species and moves past the tables' ends get
+/// zero vectors.
+pub struct OptionEmb {
+    pub mean: Vec<f32>,
+    pub std: Vec<f32>,
+    pub u: Vec<f32>,
+    /// (N + 1 + 2 dim) x hidden, row-major
+    pub w: Vec<f32>,
+    pub b: Vec<f32>,
+    pub v: Vec<f32>,
+    pub dim: usize,
+    pub species: Vec<f32>,
+    pub moves: Vec<f32>,
+    pub moves2: Vec<f32>,
+}
+
+impl OptionEmb {
+    fn from_json(v: &serde_json::Value) -> Option<OptionEmb> {
+        let dim = v.get("dim")?.as_u64()? as usize;
+        let m = OptionEmb {
+            mean: fvec(v.get("mean")?)?,
+            std: fvec(v.get("std")?)?,
+            u: fvec(v.get("u")?)?,
+            w: fmat(v.get("W")?)?,
+            b: fvec(v.get("b")?)?,
+            v: fvec(v.get("v")?)?,
+            dim,
+            species: fmat(v.get("species")?)?,
+            moves: fmat(v.get("moves")?)?,
+            moves2: fmat(v.get("moves2")?)?,
+        };
+        let d = N + 1;
+        let h = m.b.len();
+        (m.mean.len() == d && m.std.len() == d && m.u.len() == d && m.w.len() == (d + 2 * dim) * h && m.v.len() == h)
+            .then_some(m)
+    }
+
+    fn row<'a>(t: &'a [f32], i: usize, dim: usize) -> Option<&'a [f32]> {
+        t.get(i * dim..(i + 1) * dim)
+    }
+
+    fn score(&self, x: &[f32; N], rate: f32, sp: SpeciesId, mv: i32) -> f32 {
+        let h = self.b.len();
+        let d = N + 1;
+        let mut z = vec![0f32; d + 2 * self.dim];
+        for i in 0..N {
+            z[i] = (x[i] - self.mean[i]) / self.std[i];
+        }
+        z[N] = (rate - self.mean[N]) / self.std[N];
+        let mi = (mv + 8).max(0) as usize;
+        let em = Self::row(&self.moves, mi, self.dim);
+        let es = Self::row(&self.species, sp as usize, self.dim);
+        if let Some(e) = em {
+            z[d..d + self.dim].copy_from_slice(e);
+        }
+        if let Some(e) = es {
+            z[d + self.dim..].copy_from_slice(e);
+        }
+        let mut acc = self.b.clone();
+        let mut lin = 0f32;
+        for (i, &zi) in z.iter().enumerate() {
+            if zi == 0.0 {
+                continue;
+            }
+            if i < d {
+                lin += self.u[i] * zi;
+            }
+            let row = &self.w[i * h..(i + 1) * h];
+            for k in 0..h {
+                acc[k] += row[k] * zi;
+            }
+        }
+        let mut out = lin + acc.iter().zip(&self.v).map(|(a, v)| a.tanh() * v).sum::<f32>();
+        if let (Some(es), Some(e2)) = (es, Self::row(&self.moves2, mi, self.dim)) {
+            out += es.iter().zip(e2).map(|(a, b)| a * b).sum::<f32>();
+        }
+        out
+    }
+}
+
 /// A small network for the option scores (`fit_human_mlp.py`): score = u . z + v . tanh(W z + b), z the option's
 /// features and its move rate, standardized.
 pub struct OptionMlp {
@@ -139,6 +220,8 @@ thread_local! {
     /// Set: the preview search (`preview::preview_search`) reads `preview_net` too; otherwise it reads the
     /// per-species rates, which played as well (docs/ENGINE.md, Dec 17).
     pub static PREVIEW_NET_IN_SEARCH: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Set by a player that wants the option scores without `emb` in this thread (A/B tests in one process).
+    pub static EMB_OFF: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 /// The species the logs file a Pokémon under: the dex's base species (Floette for Floette-Eternal).
@@ -289,6 +372,8 @@ pub struct HumanModel {
     pub preview: HashMap<SpeciesId, [f32; 3]>,
     /// When present (`mlp`), scores the options in place of `w` and `w_rate`.
     pub mlp: Option<OptionMlp>,
+    /// When present (`emb`), scores the options in place of `mlp` (`$VGC_HUMAN_EMB=0` ignores it).
+    pub emb: Option<OptionEmb>,
     /// When present (`preview_net`), the team preview model in place of `preview`'s rates.
     pub preview_net: Option<PreviewNet>,
 }
@@ -358,6 +443,10 @@ impl HumanModel {
         }
         Some(HumanModel {
             mlp: v.get("mlp").and_then(OptionMlp::from_json),
+            emb: v
+                .get("emb")
+                .filter(|_| std::env::var("VGC_HUMAN_EMB").map_or(true, |x| x != "0"))
+                .and_then(OptionEmb::from_json),
             preview_net: v.get("preview_net").and_then(PreviewNet::from_json),
             preview,
             w_pair,
@@ -395,6 +484,9 @@ impl HumanModel {
                     SlotChoice::Pass => -2,
                 };
                 let rate = self.rate(m.base_species, mv);
+                if let Some(e) = self.emb.as_ref().filter(|_| !EMB_OFF.with(|f| f.get())) {
+                    return e.score(x, rate, m.base_species, mv);
+                }
                 match &self.mlp {
                     Some(n) => n.score(x, rate),
                     None => x.iter().zip(self.w.iter()).map(|(a, b)| a * b).sum::<f32>() + self.w_rate * rate,

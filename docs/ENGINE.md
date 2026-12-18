@@ -366,3 +366,10 @@ See the log at the end of this file.
     (gen 3 is closer to the truth and no stronger). The best target we can make today, the search's own values, is
     0.012-0.014 closer than the network: worth about +30 Elo if a network learned it exactly. That is the largest
     measured headroom left in self-play; the opening (turns 0-1) is where the evaluation knows least.
+  - **Is the network too small?** A version that also reads every pairing of one side's Pokémon with the other's
+    (a shared 24-unit layer over both Pokémon's features, summed over the 16 pairs, beside the per-Pokémon sums;
+    `VNET_PAIR=24` in an experimental copy of `train_vnet.py`) fits the training positions better (0.370 against
+    0.375) and the held-out ones exactly as well (log loss 0.3904 both, 1.05M quick and search self-play positions).
+    Earlier, a network twice as wide measured the same (0.4281 against 0.4285). Size and shape aren't what limits
+    the evaluation; single-game results as targets are (a game's result is the truth plus a coin flip of variance
+    about 0.09 per position), and gen 3, trained on the search's own games and closer to the truth, was no stronger.

@@ -4,6 +4,10 @@
 standardized features and the move-rate column. Softmax over each slot's options; reports held-out log loss.
 
     fit_human_emb.py OUT.json --train PREFIX [...] --test PREFIX [...] [--hidden 32] [--dim 8] [--epochs 4]
+
+OUT.json is `emb` in data/human_policy.json (search::human::OptionEmb): the standardization, u, W (inputs x hidden:
+the features and move rate, then the move's and the species' embeddings), b, v, and the embedding tables (species
+by dex id, moves by move id + 8: switch 7, pass 6, Struggle 5).
 """
 import json
 import re
@@ -111,8 +115,11 @@ def main():
         print(f'epoch {ep}: test ll {ll_on(xt, yt, stt, idt):.4f}', file=sys.stderr)
     res = {'test_ll': ll_on(xt, yt, stt, idt), 'hidden': hidden, 'dim': dim}
     print(res)
-    torch.save(net.state_dict(), out + '.pt')
-    json.dump({'mean': mean.tolist(), 'std': std.tolist(), 'metrics': res}, open(out, 'w'))
+    r = lambda t: [float('%.6g' % x) for x in t.detach().flatten().tolist()]
+    rows = lambda t: [r(row) for row in t.detach()]
+    json.dump({'mean': r(torch.tensor(mean)), 'std': r(torch.tensor(std)), 'u': r(net.u.weight), 'W': rows(net.W.weight.T),
+               'b': r(net.W.bias), 'v': r(net.v.weight), 'dim': dim, 'species': rows(net.es.weight),
+               'moves': rows(net.em.weight), 'moves2': rows(net.em2.weight), 'metrics': res}, open(out, 'w'))
 
 
 if __name__ == '__main__':
