@@ -40,6 +40,13 @@ export class HeuristicAI {
 	// a Trick Room plan valued with the speed order reversed (slow Pokémon move
 	// first). The higher-scoring plan is used, and the battle AI plays to it.
 	preview(battle, sideIdx) {
+		// A prepared pick (see prep.mjs): one choice, or a mixed strategy to sample from.
+		if (this.prepared) {
+			const cs = [].concat(this.prepared);
+			let r = battle.rng.next() * cs.reduce((s, c) => s + (c.w ?? 1), 0), c = cs[cs.length - 1];
+			for (const x of cs) if ((r -= x.w ?? 1) <= 0) { c = x; break; }
+			return { bring: c.bring, mega: c.mega == null ? null : battle.teams[sideIdx][c.mega], plan: c.plan ?? 'normal' };
+		}
 		const rng = battle.rng;
 		const ours = battle.teams[sideIdx], theirs = battle.teams[1 - sideIdx];
 		const asMega = (s, mega) => makePokemon({ ...s, mega: mega && !!Dex.item(s.item)?.megaStone });

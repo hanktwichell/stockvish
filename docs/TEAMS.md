@@ -14,12 +14,15 @@ Pastes import directly into Pokémon Showdown's `[Gen 9 Champions] VGC 2026 Reg 
    - 162,000+ games in total, 100–300 games per pairing.
 5. **Legality.** Every set is checked against the Champions learnsets, legal-item list and SP limits extracted from Showdown's `champions` mod (`npm run validate`).
 
-**How much to trust the simulation.** The simulator's win rates for the gauntlet lists do **not** correlate with those lists' real tournament win rates (Spearman ρ = −0.02 / −0.18, Pearson r = −0.10 / −0.41 for the lookahead / greedy pilots). There are three reasons:
+**How much to trust the simulation.** The simulator's win rates for the gauntlet lists do **not** correlate with those lists' real tournament win rates (Spearman ρ = −0.14 / −0.21, Pearson r = −0.18 / −0.29 for the lookahead / greedy pilots). There are three reasons:
 - the high-WR lists were selected *for* their WR in small samples;
 - real WR reflects pilots as much as teams;
-- the AI pilots are weak at double-weather and redirection teams (the Archaludon sun/rain and Charizard/Metagross/Indeedee lists simulate at #22–23 despite 61–63% real WRs).
+- the AI pilots are weak at double weather, redirection and Trick Room. The Archaludon sun/rain and Charizard/Metagross/Indeedee lists simulate at #23 and #21 despite 61–63% real WRs. The Trick Room lists sit at #13, #19 and #22, even with the AI's dedicated Trick Room plan.
 
-The pilots used to be weak at Trick Room too: the Farigiraf Trick Room lists simulated at #21–22. The AI now has a dedicated Trick Room plan (see [SIMULATOR.md](SIMULATOR.md)). The three Trick Room gauntlet lists now rank #2, #6 and #14, and every non-Trick-Room team's number moved as a result. The greedy pilot may now *over*-rate Trick Room: Camerupt goes 63% under it vs 40% under the lookahead pilot.
+**Matchup numbers since matchup preparation.** Both pilots now prepare each pairing like players reading an open team sheet: they solve the bring / lead game and vary their picks (see [SIMULATOR.md](SIMULATOR.md)).
+- Before this, team preview made one predictable pick, and a fixed pick on one side often hard-countered the other side's. 10–13% of all pairings ended more lopsided than 90–10. Now about 2.5% do.
+- The two pilots also agree more on how strong each team is (correlation 0.55 → 0.76).
+- Many individual matchups moved by 20–40 points. Floette vs Mega Heatran Trick Room went from 7% to 50% / 65%. Matchup numbers from before this change were partly a preview lottery.
 
 So read the simulation as a stress test under equal, mediocre piloting, not a forecast. It is most useful for:
 - finding bad matchups;
@@ -34,14 +37,14 @@ The static matchup score from `npm run analyze` is a coverage/damage profile, **
 
 | # | Team | Real-world evidence | Simulation vs the 17-list gauntlet (lookahead / greedy AI) |
 |---|---|---|---|
-| 1 | **Mega Floette Goodstuff** | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **59.2% / 64.5% (#3 of 23 overall, best of ours)**; highest worse-of-two-pilots score of our teams. One bad matchup: Mega Heatran Trick Room (7% / 9%) |
-| 2 | **Mega Salamence / Kingambit / Arcanine-H** *(new)* | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players) | 64.5% / 44.1% (#9); beats its source list (61.9% / 42.2%) under both pilots. Strong under the lookahead AI, weak under the greedy AI |
-| 3 | **Mega Raichu-Y / Mega Salamence** | This exact list went 12-0 and 7-0; the Basculegion version is 90-52 (63%) | 67.1% / 49.7% (#5); highest lookahead-AI score on the leaderboard, weaker under the greedy AI |
-| 4 | **Mega Tyranitar Sand** | Exact list went 11-0, 5-0, 5-1 and 7-2 | 53.9% / 46.5% (#16): fine overall, but loses badly to Froslass veil, Raichu/Regirock and Mega Salamence |
-| 5 | **Charizard-Y / Metagross Psychic Terrain** | Exact list 114-72 (61%, 33 players); 12-0, 11-0, 11-1 runs | 41.4% / 33.8% (#20). The AI under-uses Follow Me and terrain, and the near-identical real list (g14) simulates the same despite 61% real. **Lower confidence.** |
-| 6 | **Mega Gardevoir Trick Room** *(new)* | Core of a 13-1 top-cut list (AdityaKS) | 51.3% / 53.4% (#12). Mid-table now that the AI can pilot Trick Room, but well behind the original list (64.1% / 60.7%) and only 2% against it. **Experimental.** |
+| 1 | **Mega Floette Goodstuff** | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **58.7% / 63.0% (#3 of 23 overall, best of ours)**; highest worse-of-two-pilots score of our teams, and no matchup below 34% |
+| 2 | **Mega Salamence / Kingambit / Arcanine-H** *(new)* | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players) | 60.1% / 52.3% (#8); level with its source list (61.2% / 54.7%) |
+| 3 | **Mega Raichu-Y / Mega Salamence** | This exact list went 12-0 and 7-0; the Basculegion version is 90-52 (63%) | 62.4% / 58.0% (#4); highest lookahead-AI score on the leaderboard. One very bad matchup: Froslass / Sneasler veil (8% / 8%) |
+| 4 | **Mega Tyranitar Sand** | Exact list went 11-0, 5-0, 5-1 and 7-2 | 59.1% / 47.8% (#11): fine overall, but weak to Froslass veil (24% / 36%) and Mega Salamence / Arcanine (42% / 30%) |
+| 5 | **Charizard-Y / Metagross Psychic Terrain** | Exact list 114-72 (61%, 33 players); 12-0, 11-0, 11-1 runs | 49.2% / 43.9% (#17). The AI under-uses Follow Me and terrain, and the near-identical real list (g14) simulates lower still despite 61% real. **Lower confidence.** |
+| 6 | **Mega Gardevoir Trick Room** *(new)* | Core of a 13-1 top-cut list (AdityaKS) | 52.6% / 42.5% (#16). Ahead of the original list (49.2% / 37.1%) and wins 57% / 59% against it. Weak to Tailwind teams. **Experimental.** |
 
-The ranking leans on real results first. On simulation alone, the Gardevoir Trick Room team now edges out Kingambit and Sand on its worse-of-two-pilots score (51.3% vs 44.1% / 46.5%). The two pilots disagree about Kingambit by 20 points, so neither number settles it.
+The ranking leans on real results first. Simulation supports the top three as a group (56–61% average) ahead of Sand, Sun and Gardevoir Trick Room (47–53%).
 
 **Change made because of the simulation:** Floette's Incineroar went from a pure-bulk benchmark spread (Impish 19 HP / 31 Def / 16 SpD) to **Adamant 32 HP / 32 Atk**.
 - The bulky spread was the main drag on the team: 55% → 66% vs the gauntlet under the lookahead AI, and 66% → 68% under the greedy AI (measured before the Trick Room pilot update). Both AIs agree, and it is the best of four tested spreads.
@@ -49,10 +52,11 @@ The ranking leans on real results first. On simulation alone, the Gardevoir Tric
 - Caveat: the spread was picked using this same gauntlet, so its final score is slightly optimistic.
 
 **What the spread ablation shows.** The ablation in [RESULTS.md](RESULTS.md) copied every team with standard 2/32/32-style spreads.
-- With the current pilots, the benchmark-optimized spreads score higher against the gauntlet for all six teams under both AIs. The pooled gain is +4.7 / +4.0 points, largest for Sand (+11 / +9).
-- Head-to-head, optimized beats naive only 54% / 51% of the time.
+- With the current pilots, the benchmark-optimized spreads score higher against the gauntlet for five of six teams under both AIs. The pooled gain is +4.6 / +4.2 points. The Sun team is the exception (+0.1 / −2.6).
+- This has held across the last two pilot versions.
+- Head-to-head, optimized beats naive only 53% / 49% of the time.
 
-Treat the per-team numbers as fragile. Before the Trick Room pilot update, the same ablation gave Floette +4.6 / +4.4, Kingambit ≈0 and Raichu −4.4 / −6.3, and pooled to no measurable difference. A 2,550-game re-run then put the two Raichu versions level. Spread effects of a few points are within what a change of opposing pilot can move.
+Treat the per-team numbers as fragile. With the first version of the pilots, the same ablation gave Floette +4.6 / +4.4, Kingambit ≈0 and Raichu −4.4 / −6.3, and pooled to no measurable difference. A 2,550-game re-run then put the two Raichu versions level. Spread effects of a few points are within what a change of opposing pilot can move.
 
 ---
 
@@ -78,11 +82,12 @@ Choice Scarf Basculegion closes games with Last Respects.
 - *Vs Charizard-Y / Heatran / Raichu-Y:* bring **Garchomp** as the Mega instead of Floette.
 
 **Watch out for**
-- **Mega Heatran / Farigiraf Trick Room (simulation: the worst matchup by far, 7% / 9%):**
-  - Armor Tail blocks both Fake Outs, and once the room is up Mega Heatran's spread Heat Wave outspeeds everything.
-  - Lead Incineroar + Sneasler and put Close Combat + Throat Chop into Farigiraf on turn 1. If the room goes up anyway, Protect / switch to stall its turns.
-  - Mega Gardevoir / Gengar Trick Room is the next worst (24% / 17%).
-- **Mega Salamence / Arcanine / Kingambit (34% / 72%):** lead Incineroar + Rillaboom for double Fake Out and Intimidate, and keep Floette's Dazzling Gleam for Salamence.
+- **Mega Heatran / Farigiraf Trick Room (simulation: 50% / 65%):** this was 7% / 9% while the AI made the same predictable preview pick every game. Their Helping Hand Wood Hammer from Rillaboom OHKOs Mega Floette on turn 1, Mega Staraptor's Brave Bird OHKOs Sneasler, and Grassy Glide OHKOs Basculegion.
+  - **Bring Floette, Incineroar, Sneasler and Rillaboom; leave Garchomp and Basculegion home.**
+  - **Lead Incineroar + Sneasler or Floette + Sneasler** (78–80% against the list's prepared mix of leads, lookahead AI, 40 games each). Intimidate blunts Rillaboom and Staraptor, and Sneasler's Close Combat goes into Farigiraf (Armor Tail blocks Fake Out).
+  - Avoid leading Floette + Rillaboom with Sneasler + Basculegion behind, the AI's old default (28%).
+- **Rain / Mega Golisopod (simulation: the worst matchup now, 35% / 34%; the full bring/lead game gives about 44% under the greedy AI).** Pelipper's Tailwind and rain Weather Ball, plus Archaludon's one-turn Electro Shot in rain. This one isn't diagnosed yet.
+- **Mega Salamence / Arcanine / Kingambit (45% / 60%):** lead Incineroar + Rillaboom for double Fake Out and Intimidate, and keep Floette's Dazzling Gleam for Salamence.
 - **Kingambit:** LO Iron Head OHKOs Floette (118–141%). Don't Intimidate into Defiant; Sneasler CC OHKOs it.
 - **Specs Gholdengo:** Make It Rain OHKOs Floette, and Good as Gold blocks Parting Shot. Incineroar's Flare Blitz OHKOs it (112–133%), or use Basculegion.
 - **Sun:** Weather Ball beats Rillaboom. Garchomp-Z's Power Gem is the out.
@@ -110,7 +115,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 - *Vs Psychic Terrain:* lead Salamence (Flying, so it isn't grounded) and Arcanine. Your priority moves into grounded foes are blocked.
 
 **Watch out for**
-- **Trick Room** (simulation: Mega Heatran TR 31% / 24%, the worst matchup; Mega Gardevoir / Gengar TR 56% / 9%). Shadow Tag traps your pair, and Trick Room turns your speed against you. Bring Kingambit and Rillaboom, and focus the setter on turn 1.
+- **Trick Room** (simulation: Mega Heatran TR 50% / 48%; Mega Gardevoir / Gengar TR 56% / 73%). Shadow Tag traps your pair, and Trick Room turns your speed against you. Bring Kingambit and Rillaboom, and focus the setter on turn 1.
 - Froslass Blizzard (4× on Salamence) and Close Combat on Kingambit (OHKO).
 
 ---
@@ -133,7 +138,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 - *Default:* **Raichu + Rillaboom**. Fake Out the more threatening foe, Mega-evolve, Zap Cannon. Salamence (Tailwind) and Heatran in the back.
 - *Vs Floette/Incineroar balance:* **Salamence + Raichu**. Double Intimidate, Tailwind, then Focus Blast/Zap Cannon.
 
-**Watch out for:** Psychic Terrain teams (your Fake Outs are dead), Mega Froslass Blizzard (OHKOs Salamence), Specs Gholdengo.
+**Watch out for:** Psychic Terrain teams (your Fake Outs are dead), Mega Froslass Blizzard (OHKOs Salamence), Specs Gholdengo. The Froslass / Regieleki / Sneasler veil list is the worst matchup in simulation by far (8% / 8%, the same under both pilots).
 
 ---
 
@@ -186,9 +191,9 @@ Choice Scarf Basculegion closes games with Last Respects.
 ## 6. Mega Gardevoir Trick Room — `teams/gardevoir-trickroom.txt` *(new, experimental)*
 
 **Where it comes from:** the core of AdityaKS's 13-1 top-cut list (Regidrago, Indeedee-F, Mega Gardevoir, Talonflame, Terrakion, Mega Gengar), rebuilt with Trick Room spreads.
-- In simulation it is mid-table: 51% / 53%, up from 48% / 43% before the AI learned to plan around Trick Room.
-- The original list scores clearly better (64% / 61%), and our version wins only 2% / 24% against it. Mega Gengar's Shadow Tag in the original is doing real work.
-- Its other bad matchups are Archaludon sun/rain (12% / 9%) and Whimsicott/Floette/Zard Tailwind (17% / 33%).
+- In simulation it is below the top group: 52.6% / 42.5%.
+- It scores ahead of the original list (49.2% / 37.1%) and beats it 57% / 59% head-to-head. Before matchup preparation it lost that pairing 2% / 24%.
+- Its bad matchups are the Tailwind teams: Whimsicott / Floette / Zard (31% / 5%) and most-used Zard / Whimsicott (33%).
 - Treat it as an option for players comfortable with Trick Room, not a proven pick.
 
 **Identity:**

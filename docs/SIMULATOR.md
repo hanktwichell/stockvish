@@ -96,6 +96,44 @@ In battle, it scores every move, target and switch option with:
 
 It then picks the best pair of actions, with synergy terms (Helping Hand, overkill, Follow Me + Protect). 8% of the time it makes an exploratory choice.
 
+**Matchup preparation** (both pilots, `src/prep.mjs`)
+
+A single preview pick is predictable, and in a fixed pairing it can be met every game by the one opposing pick that beats it.
+
+Example: Floette vs Mega Heatran Trick Room.
+- With one fixed pick per side, Floette won 7% (lookahead) / 9% (greedy).
+- Brute-forcing all 126 × 126 bring / lead / Mega combinations with the greedy pilot gave single cells of 0% and 100%.
+- Solving that matrix as a game gives Floette about 58%.
+
+The first number was decided at team preview by which fixed pick happened to counter the other, not by the teams.
+
+So before each pairing, both teams prepare, as players do with open team sheets:
+1. Each side samples its own preview 60 times with extra noise. It keeps the 4 most frequent choices of four Pokémon (with Mega and plan), each with all 6 lead pairs, giving 24 candidates. Leads must be enumerated: the preview's own lead choice barely varies, and with only its picks Floette never considered leading Floette or Incineroar, which the full equilibrium mostly does.
+2. Every pair of candidates (24 × 24) is played twice with the greedy pilot, once from each side.
+3. The resulting zero-sum game is solved by multiplicative weights.
+4. At team preview in each game, each side samples its choice from its equilibrium mix.
+
+Checked against the full 126 × 126 matrix for three Floette matchups (greedy pilot, realised win rate over 200 games for each of four preparation seeds):
+
+| Floette vs | One fixed pick | Prepared (4 seeds) | Full-matrix game value |
+|---|---|---|---|
+| Mega Heatran TR (g10) | 9% | 53–67% | 58% |
+| Mega Camerupt TR (g05) | 36% | 60–72% | 70% |
+| Rain / Golisopod (g17) | 88% | 32–57% | 44% |
+
+Preparation removes most of the preview lottery, but a single pairing still moves by about ±8 points between preparation seeds. This costs about 2.5 s per pairing.
+
+Effect across the whole tournament (23 teams + ablation copies vs the 17-list gauntlet):
+
+| | Without preparation | With preparation |
+|---|---|---|
+| Pairings more lopsided than 90–10 (lookahead / greedy) | 9.7% / 13.2% | 2.5% / 2.7% |
+| Mean distance of a pairing from 50% | 20.3 / 23.3 points | 14.8 / 14.8 points |
+| Agreement of the two pilots on team win rates (Pearson r) | 0.55 | 0.76 |
+| Correlation with real win rates (Spearman, lookahead / greedy) | −0.02 / −0.18 | −0.14 / −0.21 |
+
+The pilots now agree with each other much more, but still not with real results. Tournaments use it by default; pass `--prep 0` for the old single pick.
+
 **Trick Room plan** (both pilots)
 
 Team preview:
@@ -123,7 +161,7 @@ Opponents focus a setter whose room isn't up yet, and use Fake Out to stop it. S
 - When Trick Room is up, or a side playing for it has a setter on the field, it simulates two turns: the candidate turn, then one turn of the heuristic policy for both sides. This is because the room only pays off on the turns after it goes up.
 - In mirror matches on the gauntlet teams it beats the heuristic pilot about 66% of the time.
 
-**Effect of the Trick Room plan.** Every pair of the 23 teams was played twice: once with team A on the new pilot and team B on the previous (committed) pilot, and once with the pilots swapped. Seeds were the same in both versions. The previous pilot playing both sides gives the baseline.
+**Effect of the Trick Room plan** (measured before matchup preparation was added). Every pair of the 23 teams was played twice: once with team A on the new pilot and team B on the previous (committed) pilot, and once with the pilots swapped. Seeds were the same in both versions. The previous pilot playing both sides gives the baseline.
 
 | | Trick Room teams | Other teams | All games |
 |---|---|---|---|

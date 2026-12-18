@@ -33,14 +33,16 @@ export const spearman = (x, y) => pearson(ranks(x), ranks(y));
  * Play `games` games for each [i, j] pair (indices into `teams`), sides alternating.
  * Returns Map "i,j" -> { wins: [wi, wj], ties, games, turns }.
  * Both sides use the same AI: 'search' (SearchAI, default) or 'heuristic'.
+ * With `prep` (default), each pairing is prepared first (src/prep.mjs): team preview then
+ * samples from each team's mixed strategy instead of making one predictable pick.
  */
-export async function playPairs(teams, pairs, games, { seed = 1, workers = os.cpus().length, ai = 'search', aiOptions = {} } = {}) {
+export async function playPairs(teams, pairs, games, { seed = 1, workers = os.cpus().length, ai = 'search', aiOptions = {}, prep = true } = {}) {
 	const jobs = pairs.map(([i, j], k) => ({ k, i, j, a: teams[i].sets, b: teams[j].sets, games, seed: seed * 1_000_003 + k * 7919 }));
 	const results = new Map();
 	const queue = [...jobs];
 	const url = new URL('./tournament-worker.mjs', import.meta.url);
 	await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, () => new Promise((resolve, reject) => {
-		const w = new Worker(url, { workerData: { ai, aiOptions } });
+		const w = new Worker(url, { workerData: { ai, aiOptions, prep } });
 		const next = () => {
 			const job = queue.shift();
 			if (!job) { w.terminate(); resolve(); return; }

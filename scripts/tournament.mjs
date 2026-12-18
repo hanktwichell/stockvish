@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Round-robin tournament: our teams (teams/*.txt) and the gauntlet of real
 // tournament teams (meta/gauntlet/*.txt) all play each other.
-//   node scripts/tournament.mjs [--games 200] [--seed 1] [--ai search|heuristic] [--out results/tournament.json] [--teams dir,...]
+//   node scripts/tournament.mjs [--games 200] [--seed 1] [--ai search|heuristic] [--out results/tournament.json] [--teams dir,...] [--prep 1|0]
 // Every team is scored by its win rate against the gauntlet teams only (excluding
 // itself), so all teams face the same opposition.
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ for (let i = 0; i < teams.length; i++) for (let j = i + 1; j < teams.length; j++
 	pairs.push([i, j]);
 }
 const t0 = Date.now();
-const res = await playPairs(teams, pairs, GAMES, { seed: SEED, ai: args.ai ?? 'search' });
+const res = await playPairs(teams, pairs, GAMES, { seed: SEED, ai: args.ai ?? 'search', prep: args.prep !== '0' });
 const secs = (Date.now() - t0) / 1000;
 
 const matrix = teams.map(() => teams.map(() => null));
@@ -51,7 +51,7 @@ const validation = {
 	pearson: +pearson(val.map(s => s.realWR), val.map(s => s.simWR)).toFixed(3),
 	spearman: +spearman(val.map(s => s.realWR), val.map(s => s.simWR)).toFixed(3),
 };
-const out = { generated: new Date().toISOString(), gamesPerPair: GAMES, seed: SEED, ai: args.ai ?? 'search', seconds: secs, totalGames: [...res.values()].reduce((a, r) => a + r.games, 0), teams: teams.map(t => ({ id: t.id, group: t.group, file: path.relative(ROOT, t.file) })), summary, validation, matrix: matrix.map(r => r.map(c => c && [c.w, c.l, c.t])) };
+const out = { generated: new Date().toISOString(), gamesPerPair: GAMES, seed: SEED, ai: args.ai ?? 'search', prep: args.prep !== '0', seconds: secs, totalGames: [...res.values()].reduce((a, r) => a + r.games, 0), teams: teams.map(t => ({ id: t.id, group: t.group, file: path.relative(ROOT, t.file) })), summary, validation, matrix: matrix.map(r => r.map(c => c && [c.w, c.l, c.t])) };
 const outFile = path.resolve(ROOT, args.out ?? 'results/tournament.json');
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, JSON.stringify(out, null, 1));

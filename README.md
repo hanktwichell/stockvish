@@ -18,6 +18,7 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `teams/specs.mjs` | Team definitions plus the benchmarks each spread is optimized for |
 | `src/battle.mjs` | Doubles battle simulator (team preview, Megas, speed/priority, Trick Room, Tailwind, Protect, Fake Out, redirection, weather/terrain, items, Champions status rules) |
 | `src/ai.mjs` | Pilots for the simulator: `HeuristicAI` (greedy) and `SearchAI` (1-turn lookahead) |
+| `src/prep.mjs` | Matchup preparation: solves the bring / lead / Mega choice for a pairing as a zero-sum game, so team preview mixes its picks |
 | `src/tournament.mjs`, `scripts/tournament.mjs` | Parallel round-robin tournaments with Wilson confidence intervals |
 | `meta/gauntlet.mjs`, `meta/gauntlet/` | 17 real tournament lists with their real win rates (`scripts/build-gauntlet.mjs`) |
 | `results/` | Raw tournament output (JSON) and the naive-spread ablation teams |

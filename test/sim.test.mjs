@@ -6,6 +6,7 @@ import { Battle } from '../src/battle.mjs';
 import { HeuristicAI, SearchAI } from '../src/ai.mjs';
 import { wilson, pearson, spearman } from '../src/tournament.mjs';
 import { Dex } from '../src/dex.mjs';
+import { prepareMatchup, solveGame, withPick } from '../src/prep.mjs';
 
 const team = f => parseTeam(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const FLOETTE = team('teams/floette-goodstuff.txt');
@@ -152,4 +153,30 @@ test('the opponent focuses an unset Trick Room setter', () => {
 	assert.ok(i >= 0, 'some attack damages the setter');
 	const down = before[i], up = after[i];
 	assert.ok(down > up * 1.2, `attack on the setter: ${down.toFixed(0)} before the room vs ${up.toFixed(0)} after`);
+});
+
+test('solveGame finds the mixed equilibrium of rock-paper-scissors', () => {
+	const { p, q, value } = solveGame([[0.5, 0, 1], [1, 0.5, 0], [0, 1, 0.5]]);
+	assert.ok(Math.abs(value - 0.5) < 0.01);
+	for (const x of [...p, ...q]) assert.ok(Math.abs(x - 1 / 3) < 0.03);
+});
+
+test('matchup preparation gives each side a valid mixed strategy that preview follows', () => {
+	const G10 = team('meta/gauntlet/g10-heatran-mega-tr.txt');
+	const { mixes, value } = prepareMatchup(FLOETTE, G10, { brings: 1, samples: 20, games: 1, seed: 3 });
+	assert.ok(value >= 0 && value <= 1);
+	mixes.forEach((mix, s) => {
+		const sets = [FLOETTE, G10][s];
+		assert.ok(Math.abs(mix.reduce((a, c) => a + c.w, 0) - 1) < 0.05);
+		for (const c of mix) {
+			assert.equal(new Set(c.bring).size, 4);
+			assert.ok(c.bring.every(i => i >= 0 && i < sets.length));
+			assert.ok(c.mega == null || c.bring.includes(c.mega));
+		}
+	});
+	const pick = mixes[0][0];
+	const b = new Battle([FLOETTE, G10], [withPick(new HeuristicAI(), pick), new HeuristicAI()], { seed: 1 });
+	b.start();
+	assert.deepEqual(b.sides[0].mons.map(m => m.set), pick.bring.map(i => FLOETTE[i]));
+	assert.equal(b.sides[0].plannedMega, pick.mega == null ? null : FLOETTE[pick.mega]);
 });
