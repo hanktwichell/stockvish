@@ -4,11 +4,15 @@
   "description": "Pokémon Champions (VGC Reg M-D) damage calculator, team validator and team-building analysis",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "extract": "node scripts/extract-data.mjs",
     "test": "node --test test/*.test.mjs",
     "validate": "node scripts/validate.mjs teams/*.txt",
-    "analyze": "node scripts/analyze.mjs"
+    "analyze": "node scripts/analyze.mjs",
+    "tournament": "node scripts/tournament.mjs --teams teams,results/ablation --ours-vs-ours 1",
+    "report": "node scripts/report.mjs"
   }
 }

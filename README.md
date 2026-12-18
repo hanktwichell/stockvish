@@ -3,6 +3,7 @@
 Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles, level 50, Stat Points, Megas).
 
 **The teams are in [`docs/TEAMS.md`](docs/TEAMS.md)** (ranked, with game plans and key calcs). The importable pastes are in [`teams/`](teams).
+**How they were tested:** [`docs/RESULTS.md`](docs/RESULTS.md) has the simulated tournament against 17 real Reg M-D tournament lists, the spread ablation and the validation against real win rates. [`docs/SIMULATOR.md`](docs/SIMULATOR.md) explains what the simulator does and doesn't model.
 
 ## What's here
 
@@ -15,6 +16,11 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `src/analysis.mjs` | Team-vs-meta matchup matrix (a damage/coverage profile, not a win-rate model) |
 | `meta/threats.txt` | Top-25 Reg M-D threats with usage %, sets from Pikalytics tournament data (6,240 lists, 16 Dec 2026) |
 | `teams/specs.mjs` | Team definitions plus the benchmarks each spread is optimized for |
+| `src/battle.mjs` | Doubles battle simulator (team preview, Megas, speed/priority, Trick Room, Tailwind, Protect, Fake Out, redirection, weather/terrain, items, Champions status rules) |
+| `src/ai.mjs` | Pilots for the simulator: `HeuristicAI` (greedy) and `SearchAI` (1-turn lookahead) |
+| `src/tournament.mjs`, `scripts/tournament.mjs` | Parallel round-robin tournaments with Wilson confidence intervals |
+| `meta/gauntlet.mjs`, `meta/gauntlet/` | 17 real tournament lists with their real win rates (`scripts/build-gauntlet.mjs`) |
+| `results/` | Raw tournament output (JSON) and the naive-spread ablation teams |
 
 ## Usage
 
@@ -26,6 +32,8 @@ npm run validate                           # legality-check every team in teams/
 node scripts/build-teams.mjs               # re-optimize spreads → teams/*.txt + *.benchmarks.md
 node scripts/analyze.mjs teams/*.txt       # matchup tables vs meta/threats.txt
 node scripts/calc.mjs teams/floette-goodstuff.txt:Floette-Eternal meta/threats.txt:Sneasler "Moonblast"
+node scripts/tournament.mjs --ai search --games 100   # our teams vs the gauntlet (about 5 min on 4 cores)
+node scripts/report.mjs                    # rebuild docs/RESULTS.md from results/*.json
 SHOWDOWN_PATH=../pokemon-showdown npm run extract   # refresh data/ from a Showdown checkout
 ```
 
@@ -39,5 +47,5 @@ SHOWDOWN_PATH=../pokemon-showdown npm run extract   # refresh data/ from a Showd
 
 ## Limitations
 
-- No battle simulation: analysis is calc-based, and meta spreads are assumed (no public SP data exists).
+- The battle simulator is a model, not Showdown's engine, and its pilots are much weaker than strong players. Its win rates do **not** correlate with real tournament win rates (see `docs/RESULTS.md`), so treat them as one piece of evidence. Meta spreads are assumed, since no public SP data exists.
 - Effects not modeled in the calc: Supreme Overlord, Stakeout, Water Compaction, Stamina, Berserk and similar on-hit boosts. Multi-turn effects come only from passing `boosts` or `opts`.

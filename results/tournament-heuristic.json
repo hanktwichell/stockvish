@@ -1,0 +1,5570 @@
+{
+ "generated": "2026-12-18T01:41:29.788Z",
+ "gamesPerPair": 300,
+ "seed": 1,
+ "ai": "heuristic",
+ "seconds": 170.89,
+ "totalGames": 121800,
+ "teams": [
+  {
+   "id": "floette-goodstuff",
+   "group": "ours",
+   "file": "teams/floette-goodstuff.txt"
+  },
+  {
+   "id": "gardevoir-trickroom",
+   "group": "ours",
+   "file": "teams/gardevoir-trickroom.txt"
+  },
+  {
+   "id": "raichu-salamence-offense",
+   "group": "ours",
+   "file": "teams/raichu-salamence-offense.txt"
+  },
+  {
+   "id": "salamence-kingambit-arcanine",
+   "group": "ours",
+   "file": "teams/salamence-kingambit-arcanine.txt"
+  },
+  {
+   "id": "sun-psyterrain-tailwind",
+   "group": "ours",
+   "file": "teams/sun-psyterrain-tailwind.txt"
+  },
+  {
+   "id": "tyranitar-sand",
+   "group": "ours",
+   "file": "teams/tyranitar-sand.txt"
+  },
+  {
+   "id": "floette-goodstuff-naive",
+   "group": "ours",
+   "file": "results/ablation/floette-goodstuff-naive.txt"
+  },
+  {
+   "id": "gardevoir-trickroom-naive",
+   "group": "ours",
+   "file": "results/ablation/gardevoir-trickroom-naive.txt"
+  },
+  {
+   "id": "raichu-salamence-offense-naive",
+   "group": "ours",
+   "file": "results/ablation/raichu-salamence-offense-naive.txt"
+  },
+  {
+   "id": "salamence-kingambit-arcanine-naive",
+   "group": "ours",
+   "file": "results/ablation/salamence-kingambit-arcanine-naive.txt"
+  },
+  {
+   "id": "sun-psyterrain-tailwind-naive",
+   "group": "ours",
+   "file": "results/ablation/sun-psyterrain-tailwind-naive.txt"
+  },
+  {
+   "id": "tyranitar-sand-naive",
+   "group": "ours",
+   "file": "results/ablation/tyranitar-sand-naive.txt"
+  },
+  {
+   "id": "g01-zard-whimsicott",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g01-zard-whimsicott.txt"
+  },
+  {
+   "id": "g02-froslass-eleki-chomp",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g02-froslass-eleki-chomp.txt"
+  },
+  {
+   "id": "g03-froslass-eleki-sneasler",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g03-froslass-eleki-sneasler.txt"
+  },
+  {
+   "id": "g04-raichu-salamence",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g04-raichu-salamence.txt"
+  },
+  {
+   "id": "g05-camerupt-tr",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g05-camerupt-tr.txt"
+  },
+  {
+   "id": "g06-salamence-arcanine",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g06-salamence-arcanine.txt"
+  },
+  {
+   "id": "g07-floette-chomp-mega",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g07-floette-chomp-mega.txt"
+  },
+  {
+   "id": "g08-floette-basculegion",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g08-floette-basculegion.txt"
+  },
+  {
+   "id": "g09-whimsi-floette-zard",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g09-whimsi-floette-zard.txt"
+  },
+  {
+   "id": "g10-heatran-mega-tr",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g10-heatran-mega-tr.txt"
+  },
+  {
+   "id": "g11-salamence-basculegion",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g11-salamence-basculegion.txt"
+  },
+  {
+   "id": "g12-latios-ape-veil",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g12-latios-ape-veil.txt"
+  },
+  {
+   "id": "g13-sun-rain-swampert",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g13-sun-rain-swampert.txt"
+  },
+  {
+   "id": "g14-zard-metagross-indeedee",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g14-zard-metagross-indeedee.txt"
+  },
+  {
+   "id": "g15-raichu-regirock",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g15-raichu-regirock.txt"
+  },
+  {
+   "id": "g16-gardevoir-gengar-tr",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g16-gardevoir-gengar-tr.txt"
+  },
+  {
+   "id": "g17-rain-golisopod",
+   "group": "gauntlet",
+   "file": "meta/gauntlet/g17-rain-golisopod.txt"
+  }
+ ],
+ "summary": [
+  {
+   "id": "floette-goodstuff",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 67.64,
+   "ci": [
+    66.3,
+    68.9
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 31.3,
+    "g02-froslass-eleki-chomp": 52.7,
+    "g03-froslass-eleki-sneasler": 53.7,
+    "g04-raichu-salamence": 91,
+    "g05-camerupt-tr": 69.7,
+    "g06-salamence-arcanine": 12.5,
+    "g07-floette-chomp-mega": 50.3,
+    "g08-floette-basculegion": 69,
+    "g09-whimsi-floette-zard": 92.3,
+    "g10-heatran-mega-tr": 95.3,
+    "g11-salamence-basculegion": 75.7,
+    "g12-latios-ape-veil": 86.7,
+    "g13-sun-rain-swampert": 94.3,
+    "g14-zard-metagross-indeedee": 97.7,
+    "g15-raichu-regirock": 62.2,
+    "g16-gardevoir-gengar-tr": 50.8,
+    "g17-rain-golisopod": 64.7
+   },
+   "worst": [
+    [
+     "g06-salamence-arcanine",
+     12.5
+    ],
+    [
+     "g01-zard-whimsicott",
+     31.3
+    ],
+    [
+     "g07-floette-chomp-mega",
+     50.3
+    ]
+   ]
+  },
+  {
+   "id": "gardevoir-trickroom",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 42.83,
+   "ci": [
+    41.5,
+    44.2
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 26,
+    "g02-froslass-eleki-chomp": 46.8,
+    "g03-froslass-eleki-sneasler": 66.8,
+    "g04-raichu-salamence": 5.8,
+    "g05-camerupt-tr": 90.3,
+    "g06-salamence-arcanine": 17,
+    "g07-floette-chomp-mega": 50.7,
+    "g08-floette-basculegion": 5.3,
+    "g09-whimsi-floette-zard": 2,
+    "g10-heatran-mega-tr": 57.3,
+    "g11-salamence-basculegion": 1.7,
+    "g12-latios-ape-veil": 34.7,
+    "g13-sun-rain-swampert": 95.3,
+    "g14-zard-metagross-indeedee": 54.5,
+    "g15-raichu-regirock": 61,
+    "g16-gardevoir-gengar-tr": 56.2,
+    "g17-rain-golisopod": 56.7
+   },
+   "worst": [
+    [
+     "g11-salamence-basculegion",
+     1.7
+    ],
+    [
+     "g09-whimsi-floette-zard",
+     2
+    ],
+    [
+     "g08-floette-basculegion",
+     5.3
+    ]
+   ]
+  },
+  {
+   "id": "raichu-salamence-offense",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 53.34,
+   "ci": [
+    52,
+    54.7
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 75.7,
+    "g02-froslass-eleki-chomp": 10.3,
+    "g03-froslass-eleki-sneasler": 30,
+    "g04-raichu-salamence": 40.3,
+    "g05-camerupt-tr": 95.3,
+    "g06-salamence-arcanine": 41.3,
+    "g07-floette-chomp-mega": 63.2,
+    "g08-floette-basculegion": 21.5,
+    "g09-whimsi-floette-zard": 80.3,
+    "g10-heatran-mega-tr": 96.7,
+    "g11-salamence-basculegion": 29,
+    "g12-latios-ape-veil": 44.7,
+    "g13-sun-rain-swampert": 88.8,
+    "g14-zard-metagross-indeedee": 86.3,
+    "g15-raichu-regirock": 21,
+    "g16-gardevoir-gengar-tr": 24.3,
+    "g17-rain-golisopod": 58
+   },
+   "worst": [
+    [
+     "g02-froslass-eleki-chomp",
+     10.3
+    ],
+    [
+     "g15-raichu-regirock",
+     21
+    ],
+    [
+     "g08-floette-basculegion",
+     21.5
+    ]
+   ]
+  },
+  {
+   "id": "salamence-kingambit-arcanine",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 59.35,
+   "ci": [
+    58,
+    60.7
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 79.2,
+    "g02-froslass-eleki-chomp": 50,
+    "g03-froslass-eleki-sneasler": 48.8,
+    "g04-raichu-salamence": 70,
+    "g05-camerupt-tr": 97,
+    "g06-salamence-arcanine": 47.5,
+    "g07-floette-chomp-mega": 82.3,
+    "g08-floette-basculegion": 57,
+    "g09-whimsi-floette-zard": 74,
+    "g10-heatran-mega-tr": 84,
+    "g11-salamence-basculegion": 34.3,
+    "g12-latios-ape-veil": 60.8,
+    "g13-sun-rain-swampert": 53.2,
+    "g14-zard-metagross-indeedee": 71.3,
+    "g15-raichu-regirock": 25,
+    "g16-gardevoir-gengar-tr": 56.5,
+    "g17-rain-golisopod": 18
+   },
+   "worst": [
+    [
+     "g17-rain-golisopod",
+     18
+    ],
+    [
+     "g15-raichu-regirock",
+     25
+    ],
+    [
+     "g11-salamence-basculegion",
+     34.3
+    ]
+   ]
+  },
+  {
+   "id": "sun-psyterrain-tailwind",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 37.49,
+   "ci": [
+    36.2,
+    38.8
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 57.8,
+    "g02-froslass-eleki-chomp": 19.5,
+    "g03-froslass-eleki-sneasler": 34.7,
+    "g04-raichu-salamence": 37,
+    "g05-camerupt-tr": 55.5,
+    "g06-salamence-arcanine": 21.7,
+    "g07-floette-chomp-mega": 77.2,
+    "g08-floette-basculegion": 7.3,
+    "g09-whimsi-floette-zard": 39.7,
+    "g10-heatran-mega-tr": 80.7,
+    "g11-salamence-basculegion": 5,
+    "g12-latios-ape-veil": 41.3,
+    "g13-sun-rain-swampert": 49,
+    "g14-zard-metagross-indeedee": 59,
+    "g15-raichu-regirock": 4,
+    "g16-gardevoir-gengar-tr": 6,
+    "g17-rain-golisopod": 42
+   },
+   "worst": [
+    [
+     "g15-raichu-regirock",
+     4
+    ],
+    [
+     "g11-salamence-basculegion",
+     5
+    ],
+    [
+     "g16-gardevoir-gengar-tr",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "tyranitar-sand",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 48.45,
+   "ci": [
+    47.1,
+    49.8
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 32,
+    "g02-froslass-eleki-chomp": 4,
+    "g03-froslass-eleki-sneasler": 48,
+    "g04-raichu-salamence": 41.3,
+    "g05-camerupt-tr": 86,
+    "g06-salamence-arcanine": 14.7,
+    "g07-floette-chomp-mega": 63.7,
+    "g08-floette-basculegion": 45.3,
+    "g09-whimsi-floette-zard": 16,
+    "g10-heatran-mega-tr": 21.7,
+    "g11-salamence-basculegion": 18.5,
+    "g12-latios-ape-veil": 92.7,
+    "g13-sun-rain-swampert": 89.3,
+    "g14-zard-metagross-indeedee": 54.5,
+    "g15-raichu-regirock": 26,
+    "g16-gardevoir-gengar-tr": 88.7,
+    "g17-rain-golisopod": 81.3
+   },
+   "worst": [
+    [
+     "g02-froslass-eleki-chomp",
+     4
+    ],
+    [
+     "g06-salamence-arcanine",
+     14.7
+    ],
+    [
+     "g09-whimsi-floette-zard",
+     16
+    ]
+   ]
+  },
+  {
+   "id": "floette-goodstuff-naive",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 63.26,
+   "ci": [
+    61.9,
+    64.6
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 82.7,
+    "g02-froslass-eleki-chomp": 33.7,
+    "g03-froslass-eleki-sneasler": 31.5,
+    "g04-raichu-salamence": 38.3,
+    "g05-camerupt-tr": 69.2,
+    "g06-salamence-arcanine": 11.5,
+    "g07-floette-chomp-mega": 63.3,
+    "g08-floette-basculegion": 72.3,
+    "g09-whimsi-floette-zard": 95,
+    "g10-heatran-mega-tr": 32.8,
+    "g11-salamence-basculegion": 78,
+    "g12-latios-ape-veil": 78,
+    "g13-sun-rain-swampert": 90,
+    "g14-zard-metagross-indeedee": 91.3,
+    "g15-raichu-regirock": 70,
+    "g16-gardevoir-gengar-tr": 91.3,
+    "g17-rain-golisopod": 46.5
+   },
+   "worst": [
+    [
+     "g06-salamence-arcanine",
+     11.5
+    ],
+    [
+     "g03-froslass-eleki-sneasler",
+     31.5
+    ],
+    [
+     "g10-heatran-mega-tr",
+     32.8
+    ]
+   ]
+  },
+  {
+   "id": "gardevoir-trickroom-naive",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 48.01,
+   "ci": [
+    46.6,
+    49.4
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 14.2,
+    "g02-froslass-eleki-chomp": 35,
+    "g03-froslass-eleki-sneasler": 73,
+    "g04-raichu-salamence": 52.3,
+    "g05-camerupt-tr": 89.5,
+    "g06-salamence-arcanine": 49,
+    "g07-floette-chomp-mega": 88,
+    "g08-floette-basculegion": 10.3,
+    "g09-whimsi-floette-zard": 39.7,
+    "g10-heatran-mega-tr": 22.3,
+    "g11-salamence-basculegion": 15.3,
+    "g12-latios-ape-veil": 5.8,
+    "g13-sun-rain-swampert": 73.3,
+    "g14-zard-metagross-indeedee": 63,
+    "g15-raichu-regirock": 74.3,
+    "g16-gardevoir-gengar-tr": 58,
+    "g17-rain-golisopod": 53
+   },
+   "worst": [
+    [
+     "g12-latios-ape-veil",
+     5.8
+    ],
+    [
+     "g08-floette-basculegion",
+     10.3
+    ],
+    [
+     "g01-zard-whimsicott",
+     14.2
+    ]
+   ]
+  },
+  {
+   "id": "raichu-salamence-offense-naive",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 59.68,
+   "ci": [
+    58.3,
+    61
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 94.2,
+    "g02-froslass-eleki-chomp": 5.7,
+    "g03-froslass-eleki-sneasler": 28.7,
+    "g04-raichu-salamence": 53.3,
+    "g05-camerupt-tr": 91.5,
+    "g06-salamence-arcanine": 20.3,
+    "g07-floette-chomp-mega": 83.7,
+    "g08-floette-basculegion": 65.3,
+    "g09-whimsi-floette-zard": 90.3,
+    "g10-heatran-mega-tr": 96,
+    "g11-salamence-basculegion": 48,
+    "g12-latios-ape-veil": 51.7,
+    "g13-sun-rain-swampert": 43.3,
+    "g14-zard-metagross-indeedee": 95.3,
+    "g15-raichu-regirock": 23.3,
+    "g16-gardevoir-gengar-tr": 72.5,
+    "g17-rain-golisopod": 51.3
+   },
+   "worst": [
+    [
+     "g02-froslass-eleki-chomp",
+     5.7
+    ],
+    [
+     "g06-salamence-arcanine",
+     20.3
+    ],
+    [
+     "g15-raichu-regirock",
+     23.3
+    ]
+   ]
+  },
+  {
+   "id": "salamence-kingambit-arcanine-naive",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 57.52,
+   "ci": [
+    56.2,
+    58.9
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 62.2,
+    "g02-froslass-eleki-chomp": 47.7,
+    "g03-froslass-eleki-sneasler": 34.7,
+    "g04-raichu-salamence": 50.5,
+    "g05-camerupt-tr": 91.7,
+    "g06-salamence-arcanine": 53,
+    "g07-floette-chomp-mega": 83.7,
+    "g08-floette-basculegion": 70.7,
+    "g09-whimsi-floette-zard": 83.2,
+    "g10-heatran-mega-tr": 84,
+    "g11-salamence-basculegion": 49.3,
+    "g12-latios-ape-veil": 54.3,
+    "g13-sun-rain-swampert": 26.5,
+    "g14-zard-metagross-indeedee": 76.5,
+    "g15-raichu-regirock": 53.3,
+    "g16-gardevoir-gengar-tr": 44.5,
+    "g17-rain-golisopod": 12.2
+   },
+   "worst": [
+    [
+     "g17-rain-golisopod",
+     12.2
+    ],
+    [
+     "g13-sun-rain-swampert",
+     26.5
+    ],
+    [
+     "g03-froslass-eleki-sneasler",
+     34.7
+    ]
+   ]
+  },
+  {
+   "id": "sun-psyterrain-tailwind-naive",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 38.68,
+   "ci": [
+    37.3,
+    40
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 88.5,
+    "g02-froslass-eleki-chomp": 12.8,
+    "g03-froslass-eleki-sneasler": 33.7,
+    "g04-raichu-salamence": 16.8,
+    "g05-camerupt-tr": 56.2,
+    "g06-salamence-arcanine": 16.7,
+    "g07-floette-chomp-mega": 55.2,
+    "g08-floette-basculegion": 38.2,
+    "g09-whimsi-floette-zard": 49.3,
+    "g10-heatran-mega-tr": 61,
+    "g11-salamence-basculegion": 5.3,
+    "g12-latios-ape-veil": 16.5,
+    "g13-sun-rain-swampert": 50.7,
+    "g14-zard-metagross-indeedee": 60,
+    "g15-raichu-regirock": 35.3,
+    "g16-gardevoir-gengar-tr": 6.7,
+    "g17-rain-golisopod": 54.7
+   },
+   "worst": [
+    [
+     "g11-salamence-basculegion",
+     5.3
+    ],
+    [
+     "g16-gardevoir-gengar-tr",
+     6.7
+    ],
+    [
+     "g02-froslass-eleki-chomp",
+     12.8
+    ]
+   ]
+  },
+  {
+   "id": "tyranitar-sand-naive",
+   "group": "ours",
+   "realWR": null,
+   "simWR": 43.11,
+   "ci": [
+    41.8,
+    44.5
+   ],
+   "games": 5100,
+   "vs": {
+    "g01-zard-whimsicott": 14.7,
+    "g02-froslass-eleki-chomp": 0.7,
+    "g03-froslass-eleki-sneasler": 30,
+    "g04-raichu-salamence": 49,
+    "g05-camerupt-tr": 66.5,
+    "g06-salamence-arcanine": 12.7,
+    "g07-floette-chomp-mega": 59.3,
+    "g08-floette-basculegion": 64.8,
+    "g09-whimsi-floette-zard": 20.7,
+    "g10-heatran-mega-tr": 21.3,
+    "g11-salamence-basculegion": 19.8,
+    "g12-latios-ape-veil": 78.5,
+    "g13-sun-rain-swampert": 88.7,
+    "g14-zard-metagross-indeedee": 33.2,
+    "g15-raichu-regirock": 11.7,
+    "g16-gardevoir-gengar-tr": 79,
+    "g17-rain-golisopod": 82.3
+   },
+   "worst": [
+    [
+     "g02-froslass-eleki-chomp",
+     0.7
+    ],
+    [
+     "g15-raichu-regirock",
+     11.7
+    ],
+    [
+     "g06-salamence-arcanine",
+     12.7
+    ]
+   ]
+  },
+  {
+   "id": "g01-zard-whimsicott",
+   "group": "gauntlet",
+   "realWR": 47.88,
+   "simWR": 50.63,
+   "ci": [
+    49.2,
+    52
+   ],
+   "games": 4800,
+   "vs": {
+    "g02-froslass-eleki-chomp": 84.7,
+    "g03-froslass-eleki-sneasler": 83.7,
+    "g04-raichu-salamence": 26.3,
+    "g05-camerupt-tr": 68.8,
+    "g06-salamence-arcanine": 21.8,
+    "g07-floette-chomp-mega": 38.3,
+    "g08-floette-basculegion": 52,
+    "g09-whimsi-floette-zard": 32.3,
+    "g10-heatran-mega-tr": 66.3,
+    "g11-salamence-basculegion": 19,
+    "g12-latios-ape-veil": 70.2,
+    "g13-sun-rain-swampert": 49.7,
+    "g14-zard-metagross-indeedee": 40,
+    "g15-raichu-regirock": 46.8,
+    "g16-gardevoir-gengar-tr": 70,
+    "g17-rain-golisopod": 40
+   },
+   "worst": [
+    [
+     "g11-salamence-basculegion",
+     19
+    ],
+    [
+     "g06-salamence-arcanine",
+     21.8
+    ],
+    [
+     "g04-raichu-salamence",
+     26.3
+    ]
+   ]
+  },
+  {
+   "id": "g02-froslass-eleki-chomp",
+   "group": "gauntlet",
+   "realWR": 46.77,
+   "simWR": 68.24,
+   "ci": [
+    66.9,
+    69.5
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 15.3,
+    "g03-froslass-eleki-sneasler": 38.2,
+    "g04-raichu-salamence": 91.7,
+    "g05-camerupt-tr": 55.2,
+    "g06-salamence-arcanine": 53.5,
+    "g07-floette-chomp-mega": 80.3,
+    "g08-floette-basculegion": 39.8,
+    "g09-whimsi-floette-zard": 89,
+    "g10-heatran-mega-tr": 94.3,
+    "g11-salamence-basculegion": 88,
+    "g12-latios-ape-veil": 72.8,
+    "g13-sun-rain-swampert": 96.3,
+    "g14-zard-metagross-indeedee": 74.5,
+    "g15-raichu-regirock": 32.7,
+    "g16-gardevoir-gengar-tr": 75.7,
+    "g17-rain-golisopod": 94.5
+   },
+   "worst": [
+    [
+     "g01-zard-whimsicott",
+     15.3
+    ],
+    [
+     "g15-raichu-regirock",
+     32.7
+    ],
+    [
+     "g03-froslass-eleki-sneasler",
+     38.2
+    ]
+   ]
+  },
+  {
+   "id": "g03-froslass-eleki-sneasler",
+   "group": "gauntlet",
+   "realWR": 47.81,
+   "simWR": 67.35,
+   "ci": [
+    66,
+    68.7
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 16.3,
+    "g02-froslass-eleki-chomp": 61.8,
+    "g04-raichu-salamence": 62.7,
+    "g05-camerupt-tr": 54.3,
+    "g06-salamence-arcanine": 58.7,
+    "g07-floette-chomp-mega": 67,
+    "g08-floette-basculegion": 50.8,
+    "g09-whimsi-floette-zard": 35.7,
+    "g10-heatran-mega-tr": 98,
+    "g11-salamence-basculegion": 51.3,
+    "g12-latios-ape-veil": 70,
+    "g13-sun-rain-swampert": 94.2,
+    "g14-zard-metagross-indeedee": 83.7,
+    "g15-raichu-regirock": 81.8,
+    "g16-gardevoir-gengar-tr": 94.3,
+    "g17-rain-golisopod": 97
+   },
+   "worst": [
+    [
+     "g01-zard-whimsicott",
+     16.3
+    ],
+    [
+     "g09-whimsi-floette-zard",
+     35.7
+    ],
+    [
+     "g08-floette-basculegion",
+     50.8
+    ]
+   ]
+  },
+  {
+   "id": "g04-raichu-salamence",
+   "group": "gauntlet",
+   "realWR": 48.35,
+   "simWR": 54.56,
+   "ci": [
+    53.2,
+    56
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 73.7,
+    "g02-froslass-eleki-chomp": 8.3,
+    "g03-froslass-eleki-sneasler": 37.3,
+    "g05-camerupt-tr": 96.3,
+    "g06-salamence-arcanine": 46.8,
+    "g07-floette-chomp-mega": 64.7,
+    "g08-floette-basculegion": 29.2,
+    "g09-whimsi-floette-zard": 55.3,
+    "g10-heatran-mega-tr": 97.3,
+    "g11-salamence-basculegion": 28.7,
+    "g12-latios-ape-veil": 50,
+    "g13-sun-rain-swampert": 84.8,
+    "g14-zard-metagross-indeedee": 71.5,
+    "g15-raichu-regirock": 20.7,
+    "g16-gardevoir-gengar-tr": 51.3,
+    "g17-rain-golisopod": 57
+   },
+   "worst": [
+    [
+     "g02-froslass-eleki-chomp",
+     8.3
+    ],
+    [
+     "g15-raichu-regirock",
+     20.7
+    ],
+    [
+     "g11-salamence-basculegion",
+     28.7
+    ]
+   ]
+  },
+  {
+   "id": "g05-camerupt-tr",
+   "group": "gauntlet",
+   "realWR": 52.45,
+   "simWR": 25.41,
+   "ci": [
+    24.2,
+    26.7
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 31.2,
+    "g02-froslass-eleki-chomp": 44.8,
+    "g03-froslass-eleki-sneasler": 45.7,
+    "g04-raichu-salamence": 3.7,
+    "g06-salamence-arcanine": 5,
+    "g07-floette-chomp-mega": 23.5,
+    "g08-floette-basculegion": 45.7,
+    "g09-whimsi-floette-zard": 8.3,
+    "g10-heatran-mega-tr": 8.7,
+    "g11-salamence-basculegion": 16.3,
+    "g12-latios-ape-veil": 31.3,
+    "g13-sun-rain-swampert": 40.5,
+    "g14-zard-metagross-indeedee": 44.2,
+    "g15-raichu-regirock": 6.3,
+    "g16-gardevoir-gengar-tr": 12.7,
+    "g17-rain-golisopod": 38.7
+   },
+   "worst": [
+    [
+     "g04-raichu-salamence",
+     3.7
+    ],
+    [
+     "g06-salamence-arcanine",
+     5
+    ],
+    [
+     "g15-raichu-regirock",
+     6.3
+    ]
+   ]
+  },
+  {
+   "id": "g06-salamence-arcanine",
+   "group": "gauntlet",
+   "realWR": 75.36,
+   "simWR": 58.02,
+   "ci": [
+    56.6,
+    59.4
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 78.2,
+    "g02-froslass-eleki-chomp": 46.5,
+    "g03-froslass-eleki-sneasler": 41.3,
+    "g04-raichu-salamence": 53.2,
+    "g05-camerupt-tr": 95,
+    "g07-floette-chomp-mega": 82.8,
+    "g08-floette-basculegion": 54,
+    "g09-whimsi-floette-zard": 73,
+    "g10-heatran-mega-tr": 84.7,
+    "g11-salamence-basculegion": 48.8,
+    "g12-latios-ape-veil": 55.7,
+    "g13-sun-rain-swampert": 46.3,
+    "g14-zard-metagross-indeedee": 69,
+    "g15-raichu-regirock": 26,
+    "g16-gardevoir-gengar-tr": 52.8,
+    "g17-rain-golisopod": 21
+   },
+   "worst": [
+    [
+     "g17-rain-golisopod",
+     21
+    ],
+    [
+     "g15-raichu-regirock",
+     26
+    ],
+    [
+     "g03-froslass-eleki-sneasler",
+     41.3
+    ]
+   ]
+  },
+  {
+   "id": "g07-floette-chomp-mega",
+   "group": "gauntlet",
+   "realWR": 68.33,
+   "simWR": 38.95,
+   "ci": [
+    37.6,
+    40.3
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 61.7,
+    "g02-froslass-eleki-chomp": 19.7,
+    "g03-froslass-eleki-sneasler": 33,
+    "g04-raichu-salamence": 35.3,
+    "g05-camerupt-tr": 76.5,
+    "g06-salamence-arcanine": 17.2,
+    "g08-floette-basculegion": 36.8,
+    "g09-whimsi-floette-zard": 23.5,
+    "g10-heatran-mega-tr": 13,
+    "g11-salamence-basculegion": 18.2,
+    "g12-latios-ape-veil": 54.8,
+    "g13-sun-rain-swampert": 91.8,
+    "g14-zard-metagross-indeedee": 20.7,
+    "g15-raichu-regirock": 37,
+    "g16-gardevoir-gengar-tr": 73.7,
+    "g17-rain-golisopod": 10.3
+   },
+   "worst": [
+    [
+     "g17-rain-golisopod",
+     10.3
+    ],
+    [
+     "g10-heatran-mega-tr",
+     13
+    ],
+    [
+     "g06-salamence-arcanine",
+     17.2
+    ]
+   ]
+  },
+  {
+   "id": "g08-floette-basculegion",
+   "group": "gauntlet",
+   "realWR": 67,
+   "simWR": 58.97,
+   "ci": [
+    57.6,
+    60.4
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 48,
+    "g02-froslass-eleki-chomp": 60.2,
+    "g03-froslass-eleki-sneasler": 49.2,
+    "g04-raichu-salamence": 70.8,
+    "g05-camerupt-tr": 54.3,
+    "g06-salamence-arcanine": 46,
+    "g07-floette-chomp-mega": 63.2,
+    "g09-whimsi-floette-zard": 94.7,
+    "g10-heatran-mega-tr": 21.7,
+    "g11-salamence-basculegion": 39.7,
+    "g12-latios-ape-veil": 67.3,
+    "g13-sun-rain-swampert": 93.2,
+    "g14-zard-metagross-indeedee": 96.2,
+    "g15-raichu-regirock": 25,
+    "g16-gardevoir-gengar-tr": 71,
+    "g17-rain-golisopod": 43.2
+   },
+   "worst": [
+    [
+     "g10-heatran-mega-tr",
+     21.7
+    ],
+    [
+     "g15-raichu-regirock",
+     25
+    ],
+    [
+     "g11-salamence-basculegion",
+     39.7
+    ]
+   ]
+  },
+  {
+   "id": "g09-whimsi-floette-zard",
+   "group": "gauntlet",
+   "realWR": 65,
+   "simWR": 47.39,
+   "ci": [
+    46,
+    48.8
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 67.7,
+    "g02-froslass-eleki-chomp": 11,
+    "g03-froslass-eleki-sneasler": 64.3,
+    "g04-raichu-salamence": 44.7,
+    "g05-camerupt-tr": 91.7,
+    "g06-salamence-arcanine": 27,
+    "g07-floette-chomp-mega": 76.5,
+    "g08-floette-basculegion": 5.3,
+    "g10-heatran-mega-tr": 72.7,
+    "g11-salamence-basculegion": 9,
+    "g12-latios-ape-veil": 18,
+    "g13-sun-rain-swampert": 55,
+    "g14-zard-metagross-indeedee": 58.8,
+    "g15-raichu-regirock": 25.8,
+    "g16-gardevoir-gengar-tr": 46.3,
+    "g17-rain-golisopod": 84.3
+   },
+   "worst": [
+    [
+     "g08-floette-basculegion",
+     5.3
+    ],
+    [
+     "g11-salamence-basculegion",
+     9
+    ],
+    [
+     "g02-froslass-eleki-chomp",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "g10-heatran-mega-tr",
+   "group": "gauntlet",
+   "realWR": 63.64,
+   "simWR": 44.54,
+   "ci": [
+    43.1,
+    46
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 33.7,
+    "g02-froslass-eleki-chomp": 5.7,
+    "g03-froslass-eleki-sneasler": 2,
+    "g04-raichu-salamence": 2.7,
+    "g05-camerupt-tr": 91.3,
+    "g06-salamence-arcanine": 15.3,
+    "g07-floette-chomp-mega": 87,
+    "g08-floette-basculegion": 78.3,
+    "g09-whimsi-floette-zard": 27.3,
+    "g11-salamence-basculegion": 22.5,
+    "g12-latios-ape-veil": 73,
+    "g13-sun-rain-swampert": 73.3,
+    "g14-zard-metagross-indeedee": 38.3,
+    "g15-raichu-regirock": 72.2,
+    "g16-gardevoir-gengar-tr": 45.3,
+    "g17-rain-golisopod": 44.7
+   },
+   "worst": [
+    [
+     "g03-froslass-eleki-sneasler",
+     2
+    ],
+    [
+     "g04-raichu-salamence",
+     2.7
+    ],
+    [
+     "g02-froslass-eleki-chomp",
+     5.7
+    ]
+   ]
+  },
+  {
+   "id": "g11-salamence-basculegion",
+   "group": "gauntlet",
+   "realWR": 63.38,
+   "simWR": 63.16,
+   "ci": [
+    61.8,
+    64.5
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 81,
+    "g02-froslass-eleki-chomp": 12,
+    "g03-froslass-eleki-sneasler": 48.7,
+    "g04-raichu-salamence": 71.3,
+    "g05-camerupt-tr": 83.7,
+    "g06-salamence-arcanine": 51.2,
+    "g07-floette-chomp-mega": 81.8,
+    "g08-floette-basculegion": 60.3,
+    "g09-whimsi-floette-zard": 91,
+    "g10-heatran-mega-tr": 77.5,
+    "g12-latios-ape-veil": 70.7,
+    "g13-sun-rain-swampert": 74,
+    "g14-zard-metagross-indeedee": 96.3,
+    "g15-raichu-regirock": 25.7,
+    "g16-gardevoir-gengar-tr": 32,
+    "g17-rain-golisopod": 53.3
+   },
+   "worst": [
+    [
+     "g02-froslass-eleki-chomp",
+     12
+    ],
+    [
+     "g15-raichu-regirock",
+     25.7
+    ],
+    [
+     "g16-gardevoir-gengar-tr",
+     32
+    ]
+   ]
+  },
+  {
+   "id": "g12-latios-ape-veil",
+   "group": "gauntlet",
+   "realWR": 63.27,
+   "simWR": 43.99,
+   "ci": [
+    42.6,
+    45.4
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 29.8,
+    "g02-froslass-eleki-chomp": 27.2,
+    "g03-froslass-eleki-sneasler": 30,
+    "g04-raichu-salamence": 50,
+    "g05-camerupt-tr": 68.7,
+    "g06-salamence-arcanine": 44.3,
+    "g07-floette-chomp-mega": 45.2,
+    "g08-floette-basculegion": 32.7,
+    "g09-whimsi-floette-zard": 82,
+    "g10-heatran-mega-tr": 27,
+    "g11-salamence-basculegion": 29.3,
+    "g13-sun-rain-swampert": 74,
+    "g14-zard-metagross-indeedee": 53,
+    "g15-raichu-regirock": 38,
+    "g16-gardevoir-gengar-tr": 58.7,
+    "g17-rain-golisopod": 14
+   },
+   "worst": [
+    [
+     "g17-rain-golisopod",
+     14
+    ],
+    [
+     "g10-heatran-mega-tr",
+     27
+    ],
+    [
+     "g02-froslass-eleki-chomp",
+     27.2
+    ]
+   ]
+  },
+  {
+   "id": "g13-sun-rain-swampert",
+   "group": "gauntlet",
+   "realWR": 63.2,
+   "simWR": 30.09,
+   "ci": [
+    28.8,
+    31.4
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 50.3,
+    "g02-froslass-eleki-chomp": 3.7,
+    "g03-froslass-eleki-sneasler": 5.8,
+    "g04-raichu-salamence": 15.2,
+    "g05-camerupt-tr": 59.5,
+    "g06-salamence-arcanine": 53.7,
+    "g07-floette-chomp-mega": 8.2,
+    "g08-floette-basculegion": 6.8,
+    "g09-whimsi-floette-zard": 45,
+    "g10-heatran-mega-tr": 26.7,
+    "g11-salamence-basculegion": 26,
+    "g12-latios-ape-veil": 26,
+    "g14-zard-metagross-indeedee": 28,
+    "g15-raichu-regirock": 6,
+    "g16-gardevoir-gengar-tr": 26.3,
+    "g17-rain-golisopod": 94.3
+   },
+   "worst": [
+    [
+     "g02-froslass-eleki-chomp",
+     3.7
+    ],
+    [
+     "g03-froslass-eleki-sneasler",
+     5.8
+    ],
+    [
+     "g15-raichu-regirock",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "g14-zard-metagross-indeedee",
+   "group": "gauntlet",
+   "realWR": 61.29,
+   "simWR": 37.73,
+   "ci": [
+    36.4,
+    39.1
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 60,
+    "g02-froslass-eleki-chomp": 25.5,
+    "g03-froslass-eleki-sneasler": 16.3,
+    "g04-raichu-salamence": 28.5,
+    "g05-camerupt-tr": 55.8,
+    "g06-salamence-arcanine": 31,
+    "g07-floette-chomp-mega": 79.3,
+    "g08-floette-basculegion": 3.8,
+    "g09-whimsi-floette-zard": 41.2,
+    "g10-heatran-mega-tr": 61.7,
+    "g11-salamence-basculegion": 3.7,
+    "g12-latios-ape-veil": 47,
+    "g13-sun-rain-swampert": 72,
+    "g15-raichu-regirock": 7.8,
+    "g16-gardevoir-gengar-tr": 7.7,
+    "g17-rain-golisopod": 62.3
+   },
+   "worst": [
+    [
+     "g11-salamence-basculegion",
+     3.7
+    ],
+    [
+     "g08-floette-basculegion",
+     3.8
+    ],
+    [
+     "g16-gardevoir-gengar-tr",
+     7.7
+    ]
+   ]
+  },
+  {
+   "id": "g15-raichu-regirock",
+   "group": "gauntlet",
+   "realWR": 60.94,
+   "simWR": 64.8,
+   "ci": [
+    63.4,
+    66.1
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 53.2,
+    "g02-froslass-eleki-chomp": 67.3,
+    "g03-froslass-eleki-sneasler": 18.2,
+    "g04-raichu-salamence": 79.3,
+    "g05-camerupt-tr": 93.7,
+    "g06-salamence-arcanine": 74,
+    "g07-floette-chomp-mega": 63,
+    "g08-floette-basculegion": 75,
+    "g09-whimsi-floette-zard": 74.2,
+    "g10-heatran-mega-tr": 27.8,
+    "g11-salamence-basculegion": 74.3,
+    "g12-latios-ape-veil": 62,
+    "g13-sun-rain-swampert": 94,
+    "g14-zard-metagross-indeedee": 92.2,
+    "g16-gardevoir-gengar-tr": 27,
+    "g17-rain-golisopod": 61.7
+   },
+   "worst": [
+    [
+     "g03-froslass-eleki-sneasler",
+     18.2
+    ],
+    [
+     "g16-gardevoir-gengar-tr",
+     27
+    ],
+    [
+     "g10-heatran-mega-tr",
+     27.8
+    ]
+   ]
+  },
+  {
+   "id": "g16-gardevoir-gengar-tr",
+   "group": "gauntlet",
+   "realWR": null,
+   "simWR": 49.91,
+   "ci": [
+    48.5,
+    51.3
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 30,
+    "g02-froslass-eleki-chomp": 24.3,
+    "g03-froslass-eleki-sneasler": 5.7,
+    "g04-raichu-salamence": 48.7,
+    "g05-camerupt-tr": 87.3,
+    "g06-salamence-arcanine": 47.2,
+    "g07-floette-chomp-mega": 26.3,
+    "g08-floette-basculegion": 29,
+    "g09-whimsi-floette-zard": 53.7,
+    "g10-heatran-mega-tr": 54.7,
+    "g11-salamence-basculegion": 68,
+    "g12-latios-ape-veil": 41.3,
+    "g13-sun-rain-swampert": 73.7,
+    "g14-zard-metagross-indeedee": 92.3,
+    "g15-raichu-regirock": 73,
+    "g17-rain-golisopod": 43.3
+   },
+   "worst": [
+    [
+     "g03-froslass-eleki-sneasler",
+     5.7
+    ],
+    [
+     "g02-froslass-eleki-chomp",
+     24.3
+    ],
+    [
+     "g07-floette-chomp-mega",
+     26.3
+    ]
+   ]
+  },
+  {
+   "id": "g17-rain-golisopod",
+   "group": "gauntlet",
+   "realWR": null,
+   "simWR": 46.27,
+   "ci": [
+    44.9,
+    47.7
+   ],
+   "games": 4800,
+   "vs": {
+    "g01-zard-whimsicott": 60,
+    "g02-froslass-eleki-chomp": 5.5,
+    "g03-froslass-eleki-sneasler": 3,
+    "g04-raichu-salamence": 43,
+    "g05-camerupt-tr": 61.3,
+    "g06-salamence-arcanine": 79,
+    "g07-floette-chomp-mega": 89.7,
+    "g08-floette-basculegion": 56.8,
+    "g09-whimsi-floette-zard": 15.7,
+    "g10-heatran-mega-tr": 55.3,
+    "g11-salamence-basculegion": 46.7,
+    "g12-latios-ape-veil": 86,
+    "g13-sun-rain-swampert": 5.7,
+    "g14-zard-metagross-indeedee": 37.7,
+    "g15-raichu-regirock": 38.3,
+    "g16-gardevoir-gengar-tr": 56.7
+   },
+   "worst": [
+    [
+     "g03-froslass-eleki-sneasler",
+     3
+    ],
+    [
+     "g02-froslass-eleki-chomp",
+     5.5
+    ],
+    [
+     "g13-sun-rain-swampert",
+     5.7
+    ]
+   ]
+  }
+ ],
+ "validation": {
+  "n": 15,
+  "pearson": -0.184,
+  "spearman": -0.261
+ },
+ "matrix": [
+  [
+   null,
+   [
+    203,
+    96,
+    1
+   ],
+   [
+    274,
+    26,
+    0
+   ],
+   [
+    40,
+    252,
+    8
+   ],
+   [
+    286,
+    14,
+    0
+   ],
+   [
+    178,
+    122,
+    0
+   ],
+   [
+    55,
+    244,
+    1
+   ],
+   [
+    214,
+    86,
+    0
+   ],
+   [
+    213,
+    87,
+    0
+   ],
+   [
+    28,
+    272,
+    0
+   ],
+   [
+    192,
+    108,
+    0
+   ],
+   [
+    222,
+    77,
+    1
+   ],
+   [
+    91,
+    203,
+    6
+   ],
+   [
+    158,
+    142,
+    0
+   ],
+   [
+    161,
+    139,
+    0
+   ],
+   [
+    273,
+    27,
+    0
+   ],
+   [
+    209,
+    91,
+    0
+   ],
+   [
+    37,
+    262,
+    1
+   ],
+   [
+    150,
+    148,
+    2
+   ],
+   [
+    207,
+    93,
+    0
+   ],
+   [
+    277,
+    23,
+    0
+   ],
+   [
+    286,
+    14,
+    0
+   ],
+   [
+    227,
+    73,
+    0
+   ],
+   [
+    259,
+    39,
+    2
+   ],
+   [
+    283,
+    17,
+    0
+   ],
+   [
+    293,
+    7,
+    0
+   ],
+   [
+    186,
+    113,
+    1
+   ],
+   [
+    152,
+    147,
+    1
+   ],
+   [
+    192,
+    104,
+    4
+   ]
+  ],
+  [
+   [
+    96,
+    203,
+    1
+   ],
+   null,
+   [
+    24,
+    276,
+    0
+   ],
+   [
+    119,
+    180,
+    1
+   ],
+   [
+    148,
+    152,
+    0
+   ],
+   [
+    37,
+    263,
+    0
+   ],
+   [
+    33,
+    265,
+    2
+   ],
+   [
+    161,
+    139,
+    0
+   ],
+   [
+    29,
+    270,
+    1
+   ],
+   [
+    105,
+    194,
+    1
+   ],
+   [
+    119,
+    181,
+    0
+   ],
+   [
+    20,
+    280,
+    0
+   ],
+   [
+    76,
+    220,
+    4
+   ],
+   [
+    140,
+    159,
+    1
+   ],
+   [
+    200,
+    99,
+    1
+   ],
+   [
+    17,
+    282,
+    1
+   ],
+   [
+    271,
+    29,
+    0
+   ],
+   [
+    51,
+    249,
+    0
+   ],
+   [
+    152,
+    148,
+    0
+   ],
+   [
+    16,
+    284,
+    0
+   ],
+   [
+    6,
+    294,
+    0
+   ],
+   [
+    172,
+    128,
+    0
+   ],
+   [
+    5,
+    295,
+    0
+   ],
+   [
+    104,
+    196,
+    0
+   ],
+   [
+    286,
+    14,
+    0
+   ],
+   [
+    163,
+    136,
+    1
+   ],
+   [
+    183,
+    117,
+    0
+   ],
+   [
+    167,
+    130,
+    3
+   ],
+   [
+    170,
+    130,
+    0
+   ]
+  ],
+  [
+   [
+    26,
+    274,
+    0
+   ],
+   [
+    276,
+    24,
+    0
+   ],
+   null,
+   [
+    67,
+    232,
+    1
+   ],
+   [
+    233,
+    67,
+    0
+   ],
+   [
+    199,
+    101,
+    0
+   ],
+   [
+    56,
+    244,
+    0
+   ],
+   [
+    149,
+    150,
+    1
+   ],
+   [
+    115,
+    185,
+    0
+   ],
+   [
+    148,
+    146,
+    6
+   ],
+   [
+    277,
+    23,
+    0
+   ],
+   [
+    174,
+    125,
+    1
+   ],
+   [
+    225,
+    71,
+    4
+   ],
+   [
+    31,
+    269,
+    0
+   ],
+   [
+    90,
+    210,
+    0
+   ],
+   [
+    121,
+    179,
+    0
+   ],
+   [
+    286,
+    14,
+    0
+   ],
+   [
+    124,
+    176,
+    0
+   ],
+   [
+    189,
+    110,
+    1
+   ],
+   [
+    64,
+    235,
+    1
+   ],
+   [
+    241,
+    59,
+    0
+   ],
+   [
+    290,
+    10,
+    0
+   ],
+   [
+    87,
+    213,
+    0
+   ],
+   [
+    134,
+    166,
+    0
+   ],
+   [
+    266,
+    33,
+    1
+   ],
+   [
+    259,
+    41,
+    0
+   ],
+   [
+    63,
+    237,
+    0
+   ],
+   [
+    73,
+    227,
+    0
+   ],
+   [
+    174,
+    126,
+    0
+   ]
+  ],
+  [
+   [
+    252,
+    40,
+    8
+   ],
+   [
+    180,
+    119,
+    1
+   ],
+   [
+    232,
+    67,
+    1
+   ],
+   null,
+   [
+    226,
+    72,
+    2
+   ],
+   [
+    254,
+    46,
+    0
+   ],
+   [
+    247,
+    48,
+    5
+   ],
+   [
+    153,
+    145,
+    2
+   ],
+   [
+    245,
+    53,
+    2
+   ],
+   [
+    140,
+    156,
+    4
+   ],
+   [
+    234,
+    62,
+    4
+   ],
+   [
+    256,
+    43,
+    1
+   ],
+   [
+    236,
+    61,
+    3
+   ],
+   [
+    148,
+    148,
+    4
+   ],
+   [
+    142,
+    149,
+    9
+   ],
+   [
+    208,
+    88,
+    4
+   ],
+   [
+    291,
+    9,
+    0
+   ],
+   [
+    140,
+    155,
+    5
+   ],
+   [
+    246,
+    52,
+    2
+   ],
+   [
+    170,
+    128,
+    2
+   ],
+   [
+    222,
+    78,
+    0
+   ],
+   [
+    252,
+    48,
+    0
+   ],
+   [
+    103,
+    197,
+    0
+   ],
+   [
+    182,
+    117,
+    1
+   ],
+   [
+    158,
+    139,
+    3
+   ],
+   [
+    211,
+    83,
+    6
+   ],
+   [
+    75,
+    225,
+    0
+   ],
+   [
+    166,
+    127,
+    7
+   ],
+   [
+    52,
+    244,
+    4
+   ]
+  ],
+  [
+   [
+    14,
+    286,
+    0
+   ],
+   [
+    152,
+    148,
+    0
+   ],
+   [
+    67,
+    233,
+    0
+   ],
+   [
+    72,
+    226,
+    2
+   ],
+   null,
+   [
+    112,
+    184,
+    4
+   ],
+   [
+    9,
+    291,
+    0
+   ],
+   [
+    68,
+    231,
+    1
+   ],
+   [
+    16,
+    284,
+    0
+   ],
+   [
+    76,
+    223,
+    1
+   ],
+   [
+    103,
+    197,
+    0
+   ],
+   [
+    142,
+    151,
+    7
+   ],
+   [
+    173,
+    126,
+    1
+   ],
+   [
+    58,
+    241,
+    1
+   ],
+   [
+    104,
+    196,
+    0
+   ],
+   [
+    110,
+    188,
+    2
+   ],
+   [
+    166,
+    133,
+    1
+   ],
+   [
+    64,
+    234,
+    2
+   ],
+   [
+    231,
+    68,
+    1
+   ],
+   [
+    22,
+    278,
+    0
+   ],
+   [
+    119,
+    181,
+    0
+   ],
+   [
+    242,
+    58,
+    0
+   ],
+   [
+    15,
+    285,
+    0
+   ],
+   [
+    124,
+    176,
+    0
+   ],
+   [
+    147,
+    153,
+    0
+   ],
+   [
+    177,
+    123,
+    0
+   ],
+   [
+    12,
+    288,
+    0
+   ],
+   [
+    18,
+    282,
+    0
+   ],
+   [
+    126,
+    174,
+    0
+   ]
+  ],
+  [
+   [
+    122,
+    178,
+    0
+   ],
+   [
+    263,
+    37,
+    0
+   ],
+   [
+    101,
+    199,
+    0
+   ],
+   [
+    46,
+    254,
+    0
+   ],
+   [
+    184,
+    112,
+    4
+   ],
+   null,
+   [
+    74,
+    225,
+    1
+   ],
+   [
+    259,
+    41,
+    0
+   ],
+   [
+    125,
+    173,
+    2
+   ],
+   [
+    57,
+    243,
+    0
+   ],
+   [
+    114,
+    183,
+    3
+   ],
+   [
+    157,
+    143,
+    0
+   ],
+   [
+    96,
+    204,
+    0
+   ],
+   [
+    12,
+    288,
+    0
+   ],
+   [
+    143,
+    155,
+    2
+   ],
+   [
+    124,
+    176,
+    0
+   ],
+   [
+    258,
+    42,
+    0
+   ],
+   [
+    44,
+    256,
+    0
+   ],
+   [
+    190,
+    108,
+    2
+   ],
+   [
+    134,
+    162,
+    4
+   ],
+   [
+    48,
+    252,
+    0
+   ],
+   [
+    64,
+    234,
+    2
+   ],
+   [
+    55,
+    244,
+    1
+   ],
+   [
+    278,
+    22,
+    0
+   ],
+   [
+    268,
+    32,
+    0
+   ],
+   [
+    162,
+    135,
+    3
+   ],
+   [
+    73,
+    217,
+    10
+   ],
+   [
+    266,
+    34,
+    0
+   ],
+   [
+    244,
+    56,
+    0
+   ]
+  ],
+  [
+   [
+    244,
+    55,
+    1
+   ],
+   [
+    265,
+    33,
+    2
+   ],
+   [
+    244,
+    56,
+    0
+   ],
+   [
+    48,
+    247,
+    5
+   ],
+   [
+    291,
+    9,
+    0
+   ],
+   [
+    225,
+    74,
+    1
+   ],
+   null,
+   [
+    286,
+    14,
+    0
+   ],
+   [
+    92,
+    208,
+    0
+   ],
+   [
+    53,
+    247,
+    0
+   ],
+   [
+    289,
+    11,
+    0
+   ],
+   [
+    218,
+    82,
+    0
+   ],
+   [
+    248,
+    52,
+    0
+   ],
+   [
+    100,
+    198,
+    2
+   ],
+   [
+    94,
+    205,
+    1
+   ],
+   [
+    113,
+    183,
+    4
+   ],
+   [
+    207,
+    92,
+    1
+   ],
+   [
+    33,
+    264,
+    3
+   ],
+   [
+    189,
+    109,
+    2
+   ],
+   [
+    217,
+    83,
+    0
+   ],
+   [
+    285,
+    15,
+    0
+   ],
+   [
+    98,
+    201,
+    1
+   ],
+   [
+    234,
+    66,
+    0
+   ],
+   [
+    234,
+    66,
+    0
+   ],
+   [
+    270,
+    30,
+    0
+   ],
+   [
+    274,
+    26,
+    0
+   ],
+   [
+    210,
+    90,
+    0
+   ],
+   [
+    274,
+    26,
+    0
+   ],
+   [
+    138,
+    159,
+    3
+   ]
+  ],
+  [
+   [
+    86,
+    214,
+    0
+   ],
+   [
+    139,
+    161,
+    0
+   ],
+   [
+    150,
+    149,
+    1
+   ],
+   [
+    145,
+    153,
+    2
+   ],
+   [
+    231,
+    68,
+    1
+   ],
+   [
+    41,
+    259,
+    0
+   ],
+   [
+    14,
+    286,
+    0
+   ],
+   null,
+   [
+    25,
+    275,
+    0
+   ],
+   [
+    102,
+    198,
+    0
+   ],
+   [
+    258,
+    42,
+    0
+   ],
+   [
+    7,
+    293,
+    0
+   ],
+   [
+    42,
+    257,
+    1
+   ],
+   [
+    103,
+    193,
+    4
+   ],
+   [
+    219,
+    81,
+    0
+   ],
+   [
+    157,
+    143,
+    0
+   ],
+   [
+    268,
+    31,
+    1
+   ],
+   [
+    147,
+    153,
+    0
+   ],
+   [
+    264,
+    36,
+    0
+   ],
+   [
+    31,
+    269,
+    0
+   ],
+   [
+    119,
+    181,
+    0
+   ],
+   [
+    67,
+    233,
+    0
+   ],
+   [
+    46,
+    254,
+    0
+   ],
+   [
+    17,
+    282,
+    1
+   ],
+   [
+    220,
+    80,
+    0
+   ],
+   [
+    189,
+    111,
+    0
+   ],
+   [
+    223,
+    77,
+    0
+   ],
+   [
+    174,
+    126,
+    0
+   ],
+   [
+    159,
+    141,
+    0
+   ]
+  ],
+  [
+   [
+    87,
+    213,
+    0
+   ],
+   [
+    270,
+    29,
+    1
+   ],
+   [
+    185,
+    115,
+    0
+   ],
+   [
+    53,
+    245,
+    2
+   ],
+   [
+    284,
+    16,
+    0
+   ],
+   [
+    173,
+    125,
+    2
+   ],
+   [
+    208,
+    92,
+    0
+   ],
+   [
+    275,
+    25,
+    0
+   ],
+   null,
+   [
+    92,
+    200,
+    8
+   ],
+   [
+    278,
+    22,
+    0
+   ],
+   [
+    148,
+    152,
+    0
+   ],
+   [
+    282,
+    17,
+    1
+   ],
+   [
+    17,
+    283,
+    0
+   ],
+   [
+    86,
+    214,
+    0
+   ],
+   [
+    160,
+    140,
+    0
+   ],
+   [
+    274,
+    25,
+    1
+   ],
+   [
+    60,
+    238,
+    2
+   ],
+   [
+    251,
+    49,
+    0
+   ],
+   [
+    196,
+    104,
+    0
+   ],
+   [
+    271,
+    29,
+    0
+   ],
+   [
+    288,
+    12,
+    0
+   ],
+   [
+    144,
+    156,
+    0
+   ],
+   [
+    154,
+    144,
+    2
+   ],
+   [
+    130,
+    170,
+    0
+   ],
+   [
+    286,
+    14,
+    0
+   ],
+   [
+    70,
+    230,
+    0
+   ],
+   [
+    217,
+    82,
+    1
+   ],
+   [
+    154,
+    146,
+    0
+   ]
+  ],
+  [
+   [
+    272,
+    28,
+    0
+   ],
+   [
+    194,
+    105,
+    1
+   ],
+   [
+    146,
+    148,
+    6
+   ],
+   [
+    156,
+    140,
+    4
+   ],
+   [
+    223,
+    76,
+    1
+   ],
+   [
+    243,
+    57,
+    0
+   ],
+   [
+    247,
+    53,
+    0
+   ],
+   [
+    198,
+    102,
+    0
+   ],
+   [
+    200,
+    92,
+    8
+   ],
+   null,
+   [
+    253,
+    45,
+    2
+   ],
+   [
+    264,
+    35,
+    1
+   ],
+   [
+    186,
+    113,
+    1
+   ],
+   [
+    140,
+    154,
+    6
+   ],
+   [
+    101,
+    193,
+    6
+   ],
+   [
+    151,
+    148,
+    1
+   ],
+   [
+    275,
+    25,
+    0
+   ],
+   [
+    156,
+    138,
+    6
+   ],
+   [
+    249,
+    47,
+    4
+   ],
+   [
+    212,
+    88,
+    0
+   ],
+   [
+    249,
+    50,
+    1
+   ],
+   [
+    252,
+    48,
+    0
+   ],
+   [
+    147,
+    151,
+    2
+   ],
+   [
+    163,
+    137,
+    0
+   ],
+   [
+    79,
+    220,
+    1
+   ],
+   [
+    226,
+    67,
+    7
+   ],
+   [
+    160,
+    140,
+    0
+   ],
+   [
+    132,
+    165,
+    3
+   ],
+   [
+    34,
+    261,
+    5
+   ]
+  ],
+  [
+   [
+    108,
+    192,
+    0
+   ],
+   [
+    181,
+    119,
+    0
+   ],
+   [
+    23,
+    277,
+    0
+   ],
+   [
+    62,
+    234,
+    4
+   ],
+   [
+    197,
+    103,
+    0
+   ],
+   [
+    183,
+    114,
+    3
+   ],
+   [
+    11,
+    289,
+    0
+   ],
+   [
+    42,
+    258,
+    0
+   ],
+   [
+    22,
+    278,
+    0
+   ],
+   [
+    45,
+    253,
+    2
+   ],
+   null,
+   [
+    228,
+    68,
+    4
+   ],
+   [
+    264,
+    33,
+    3
+   ],
+   [
+    37,
+    260,
+    3
+   ],
+   [
+    101,
+    199,
+    0
+   ],
+   [
+    50,
+    249,
+    1
+   ],
+   [
+    168,
+    131,
+    1
+   ],
+   [
+    49,
+    249,
+    2
+   ],
+   [
+    163,
+    132,
+    5
+   ],
+   [
+    114,
+    185,
+    1
+   ],
+   [
+    148,
+    152,
+    0
+   ],
+   [
+    182,
+    116,
+    2
+   ],
+   [
+    16,
+    284,
+    0
+   ],
+   [
+    49,
+    250,
+    1
+   ],
+   [
+    152,
+    148,
+    0
+   ],
+   [
+    180,
+    120,
+    0
+   ],
+   [
+    105,
+    193,
+    2
+   ],
+   [
+    20,
+    280,
+    0
+   ],
+   [
+    164,
+    136,
+    0
+   ]
+  ],
+  [
+   [
+    77,
+    222,
+    1
+   ],
+   [
+    280,
+    20,
+    0
+   ],
+   [
+    125,
+    174,
+    1
+   ],
+   [
+    43,
+    256,
+    1
+   ],
+   [
+    151,
+    142,
+    7
+   ],
+   [
+    143,
+    157,
+    0
+   ],
+   [
+    82,
+    218,
+    0
+   ],
+   [
+    293,
+    7,
+    0
+   ],
+   [
+    152,
+    148,
+    0
+   ],
+   [
+    35,
+    264,
+    1
+   ],
+   [
+    68,
+    228,
+    4
+   ],
+   null,
+   [
+    44,
+    256,
+    0
+   ],
+   [
+    2,
+    298,
+    0
+   ],
+   [
+    90,
+    210,
+    0
+   ],
+   [
+    147,
+    153,
+    0
+   ],
+   [
+    199,
+    100,
+    1
+   ],
+   [
+    37,
+    261,
+    2
+   ],
+   [
+    176,
+    120,
+    4
+   ],
+   [
+    193,
+    104,
+    3
+   ],
+   [
+    62,
+    238,
+    0
+   ],
+   [
+    64,
+    236,
+    0
+   ],
+   [
+    59,
+    240,
+    1
+   ],
+   [
+    234,
+    63,
+    3
+   ],
+   [
+    266,
+    34,
+    0
+   ],
+   [
+    97,
+    198,
+    5
+   ],
+   [
+    35,
+    265,
+    0
+   ],
+   [
+    237,
+    63,
+    0
+   ],
+   [
+    247,
+    53,
+    0
+   ]
+  ],
+  [
+   [
+    203,
+    91,
+    6
+   ],
+   [
+    220,
+    76,
+    4
+   ],
+   [
+    71,
+    225,
+    4
+   ],
+   [
+    61,
+    236,
+    3
+   ],
+   [
+    126,
+    173,
+    1
+   ],
+   [
+    204,
+    96,
+    0
+   ],
+   [
+    52,
+    248,
+    0
+   ],
+   [
+    257,
+    42,
+    1
+   ],
+   [
+    17,
+    282,
+    1
+   ],
+   [
+    113,
+    186,
+    1
+   ],
+   [
+    33,
+    264,
+    3
+   ],
+   [
+    256,
+    44,
+    0
+   ],
+   null,
+   [
+    253,
+    45,
+    2
+   ],
+   [
+    251,
+    49,
+    0
+   ],
+   [
+    78,
+    220,
+    2
+   ],
+   [
+    206,
+    93,
+    1
+   ],
+   [
+    65,
+    234,
+    1
+   ],
+   [
+    113,
+    183,
+    4
+   ],
+   [
+    153,
+    141,
+    6
+   ],
+   [
+    97,
+    203,
+    0
+   ],
+   [
+    197,
+    99,
+    4
+   ],
+   [
+    55,
+    241,
+    4
+   ],
+   [
+    210,
+    89,
+    1
+   ],
+   [
+    149,
+    151,
+    0
+   ],
+   [
+    119,
+    179,
+    2
+   ],
+   [
+    137,
+    156,
+    7
+   ],
+   [
+    207,
+    87,
+    6
+   ],
+   [
+    120,
+    180,
+    0
+   ]
+  ],
+  [
+   [
+    142,
+    158,
+    0
+   ],
+   [
+    159,
+    140,
+    1
+   ],
+   [
+    269,
+    31,
+    0
+   ],
+   [
+    148,
+    148,
+    4
+   ],
+   [
+    241,
+    58,
+    1
+   ],
+   [
+    288,
+    12,
+    0
+   ],
+   [
+    198,
+    100,
+    2
+   ],
+   [
+    193,
+    103,
+    4
+   ],
+   [
+    283,
+    17,
+    0
+   ],
+   [
+    154,
+    140,
+    6
+   ],
+   [
+    260,
+    37,
+    3
+   ],
+   [
+    298,
+    2,
+    0
+   ],
+   [
+    45,
+    253,
+    2
+   ],
+   null,
+   [
+    113,
+    184,
+    3
+   ],
+   [
+    275,
+    25,
+    0
+   ],
+   [
+    165,
+    134,
+    1
+   ],
+   [
+    157,
+    136,
+    7
+   ],
+   [
+    240,
+    58,
+    2
+   ],
+   [
+    119,
+    180,
+    1
+   ],
+   [
+    267,
+    33,
+    0
+   ],
+   [
+    283,
+    17,
+    0
+   ],
+   [
+    264,
+    36,
+    0
+   ],
+   [
+    218,
+    81,
+    1
+   ],
+   [
+    289,
+    11,
+    0
+   ],
+   [
+    220,
+    73,
+    7
+   ],
+   [
+    98,
+    202,
+    0
+   ],
+   [
+    227,
+    73,
+    0
+   ],
+   [
+    283,
+    16,
+    1
+   ]
+  ],
+  [
+   [
+    139,
+    161,
+    0
+   ],
+   [
+    99,
+    200,
+    1
+   ],
+   [
+    210,
+    90,
+    0
+   ],
+   [
+    149,
+    142,
+    9
+   ],
+   [
+    196,
+    104,
+    0
+   ],
+   [
+    155,
+    143,
+    2
+   ],
+   [
+    205,
+    94,
+    1
+   ],
+   [
+    81,
+    219,
+    0
+   ],
+   [
+    214,
+    86,
+    0
+   ],
+   [
+    193,
+    101,
+    6
+   ],
+   [
+    199,
+    101,
+    0
+   ],
+   [
+    210,
+    90,
+    0
+   ],
+   [
+    49,
+    251,
+    0
+   ],
+   [
+    184,
+    113,
+    3
+   ],
+   null,
+   [
+    188,
+    112,
+    0
+   ],
+   [
+    163,
+    137,
+    0
+   ],
+   [
+    172,
+    120,
+    8
+   ],
+   [
+    198,
+    96,
+    6
+   ],
+   [
+    152,
+    147,
+    1
+   ],
+   [
+    107,
+    193,
+    0
+   ],
+   [
+    294,
+    6,
+    0
+   ],
+   [
+    154,
+    146,
+    0
+   ],
+   [
+    210,
+    90,
+    0
+   ],
+   [
+    282,
+    17,
+    1
+   ],
+   [
+    250,
+    48,
+    2
+   ],
+   [
+    244,
+    53,
+    3
+   ],
+   [
+    283,
+    17,
+    0
+   ],
+   [
+    291,
+    9,
+    0
+   ]
+  ],
+  [
+   [
+    27,
+    273,
+    0
+   ],
+   [
+    282,
+    17,
+    1
+   ],
+   [
+    179,
+    121,
+    0
+   ],
+   [
+    88,
+    208,
+    4
+   ],
+   [
+    188,
+    110,
+    2
+   ],
+   [
+    176,
+    124,
+    0
+   ],
+   [
+    183,
+    113,
+    4
+   ],
+   [
+    143,
+    157,
+    0
+   ],
+   [
+    140,
+    160,
+    0
+   ],
+   [
+    148,
+    151,
+    1
+   ],
+   [
+    249,
+    50,
+    1
+   ],
+   [
+    153,
+    147,
+    0
+   ],
+   [
+    220,
+    78,
+    2
+   ],
+   [
+    25,
+    275,
+    0
+   ],
+   [
+    112,
+    188,
+    0
+   ],
+   null,
+   [
+    289,
+    11,
+    0
+   ],
+   [
+    138,
+    157,
+    5
+   ],
+   [
+    194,
+    106,
+    0
+   ],
+   [
+    86,
+    211,
+    3
+   ],
+   [
+    166,
+    134,
+    0
+   ],
+   [
+    292,
+    8,
+    0
+   ],
+   [
+    86,
+    214,
+    0
+   ],
+   [
+    150,
+    150,
+    0
+   ],
+   [
+    254,
+    45,
+    1
+   ],
+   [
+    214,
+    85,
+    1
+   ],
+   [
+    61,
+    237,
+    2
+   ],
+   [
+    154,
+    146,
+    0
+   ],
+   [
+    171,
+    129,
+    0
+   ]
+  ],
+  [
+   [
+    91,
+    209,
+    0
+   ],
+   [
+    29,
+    271,
+    0
+   ],
+   [
+    14,
+    286,
+    0
+   ],
+   [
+    9,
+    291,
+    0
+   ],
+   [
+    133,
+    166,
+    1
+   ],
+   [
+    42,
+    258,
+    0
+   ],
+   [
+    92,
+    207,
+    1
+   ],
+   [
+    31,
+    268,
+    1
+   ],
+   [
+    25,
+    274,
+    1
+   ],
+   [
+    25,
+    275,
+    0
+   ],
+   [
+    131,
+    168,
+    1
+   ],
+   [
+    100,
+    199,
+    1
+   ],
+   [
+    93,
+    206,
+    1
+   ],
+   [
+    134,
+    165,
+    1
+   ],
+   [
+    137,
+    163,
+    0
+   ],
+   [
+    11,
+    289,
+    0
+   ],
+   null,
+   [
+    15,
+    285,
+    0
+   ],
+   [
+    70,
+    229,
+    1
+   ],
+   [
+    137,
+    163,
+    0
+   ],
+   [
+    25,
+    275,
+    0
+   ],
+   [
+    26,
+    274,
+    0
+   ],
+   [
+    49,
+    251,
+    0
+   ],
+   [
+    94,
+    206,
+    0
+   ],
+   [
+    121,
+    178,
+    1
+   ],
+   [
+    132,
+    167,
+    1
+   ],
+   [
+    19,
+    281,
+    0
+   ],
+   [
+    38,
+    262,
+    0
+   ],
+   [
+    116,
+    184,
+    0
+   ]
+  ],
+  [
+   [
+    262,
+    37,
+    1
+   ],
+   [
+    249,
+    51,
+    0
+   ],
+   [
+    176,
+    124,
+    0
+   ],
+   [
+    155,
+    140,
+    5
+   ],
+   [
+    234,
+    64,
+    2
+   ],
+   [
+    256,
+    44,
+    0
+   ],
+   [
+    264,
+    33,
+    3
+   ],
+   [
+    153,
+    147,
+    0
+   ],
+   [
+    238,
+    60,
+    2
+   ],
+   [
+    138,
+    156,
+    6
+   ],
+   [
+    249,
+    49,
+    2
+   ],
+   [
+    261,
+    37,
+    2
+   ],
+   [
+    234,
+    65,
+    1
+   ],
+   [
+    136,
+    157,
+    7
+   ],
+   [
+    120,
+    172,
+    8
+   ],
+   [
+    157,
+    138,
+    5
+   ],
+   [
+    285,
+    15,
+    0
+   ],
+   null,
+   [
+    248,
+    51,
+    1
+   ],
+   [
+    161,
+    137,
+    2
+   ],
+   [
+    218,
+    80,
+    2
+   ],
+   [
+    254,
+    46,
+    0
+   ],
+   [
+    145,
+    152,
+    3
+   ],
+   [
+    167,
+    133,
+    0
+   ],
+   [
+    139,
+    161,
+    0
+   ],
+   [
+    205,
+    91,
+    4
+   ],
+   [
+    78,
+    222,
+    0
+   ],
+   [
+    154,
+    137,
+    9
+   ],
+   [
+    63,
+    237,
+    0
+   ]
+  ],
+  [
+   [
+    148,
+    150,
+    2
+   ],
+   [
+    148,
+    152,
+    0
+   ],
+   [
+    110,
+    189,
+    1
+   ],
+   [
+    52,
+    246,
+    2
+   ],
+   [
+    68,
+    231,
+    1
+   ],
+   [
+    108,
+    190,
+    2
+   ],
+   [
+    109,
+    189,
+    2
+   ],
+   [
+    36,
+    264,
+    0
+   ],
+   [
+    49,
+    251,
+    0
+   ],
+   [
+    47,
+    249,
+    4
+   ],
+   [
+    132,
+    163,
+    5
+   ],
+   [
+    120,
+    176,
+    4
+   ],
+   [
+    183,
+    113,
+    4
+   ],
+   [
+    58,
+    240,
+    2
+   ],
+   [
+    96,
+    198,
+    6
+   ],
+   [
+    106,
+    194,
+    0
+   ],
+   [
+    229,
+    70,
+    1
+   ],
+   [
+    51,
+    248,
+    1
+   ],
+   null,
+   [
+    110,
+    189,
+    1
+   ],
+   [
+    68,
+    227,
+    5
+   ],
+   [
+    38,
+    260,
+    2
+   ],
+   [
+    54,
+    245,
+    1
+   ],
+   [
+    162,
+    133,
+    5
+   ],
+   [
+    275,
+    24,
+    1
+   ],
+   [
+    59,
+    235,
+    6
+   ],
+   [
+    110,
+    188,
+    2
+   ],
+   [
+    221,
+    79,
+    0
+   ],
+   [
+    31,
+    269,
+    0
+   ]
+  ],
+  [
+   [
+    93,
+    207,
+    0
+   ],
+   [
+    284,
+    16,
+    0
+   ],
+   [
+    235,
+    64,
+    1
+   ],
+   [
+    128,
+    170,
+    2
+   ],
+   [
+    278,
+    22,
+    0
+   ],
+   [
+    162,
+    134,
+    4
+   ],
+   [
+    83,
+    217,
+    0
+   ],
+   [
+    269,
+    31,
+    0
+   ],
+   [
+    104,
+    196,
+    0
+   ],
+   [
+    88,
+    212,
+    0
+   ],
+   [
+    185,
+    114,
+    1
+   ],
+   [
+    104,
+    193,
+    3
+   ],
+   [
+    141,
+    153,
+    6
+   ],
+   [
+    180,
+    119,
+    1
+   ],
+   [
+    147,
+    152,
+    1
+   ],
+   [
+    211,
+    86,
+    3
+   ],
+   [
+    163,
+    137,
+    0
+   ],
+   [
+    137,
+    161,
+    2
+   ],
+   [
+    189,
+    110,
+    1
+   ],
+   null,
+   [
+    284,
+    16,
+    0
+   ],
+   [
+    64,
+    234,
+    2
+   ],
+   [
+    119,
+    181,
+    0
+   ],
+   [
+    202,
+    98,
+    0
+   ],
+   [
+    279,
+    20,
+    1
+   ],
+   [
+    288,
+    11,
+    1
+   ],
+   [
+    74,
+    224,
+    2
+   ],
+   [
+    213,
+    87,
+    0
+   ],
+   [
+    127,
+    168,
+    5
+   ]
+  ],
+  [
+   [
+    23,
+    277,
+    0
+   ],
+   [
+    294,
+    6,
+    0
+   ],
+   [
+    59,
+    241,
+    0
+   ],
+   [
+    78,
+    222,
+    0
+   ],
+   [
+    181,
+    119,
+    0
+   ],
+   [
+    252,
+    48,
+    0
+   ],
+   [
+    15,
+    285,
+    0
+   ],
+   [
+    181,
+    119,
+    0
+   ],
+   [
+    29,
+    271,
+    0
+   ],
+   [
+    50,
+    249,
+    1
+   ],
+   [
+    152,
+    148,
+    0
+   ],
+   [
+    238,
+    62,
+    0
+   ],
+   [
+    203,
+    97,
+    0
+   ],
+   [
+    33,
+    267,
+    0
+   ],
+   [
+    193,
+    107,
+    0
+   ],
+   [
+    134,
+    166,
+    0
+   ],
+   [
+    275,
+    25,
+    0
+   ],
+   [
+    80,
+    218,
+    2
+   ],
+   [
+    227,
+    68,
+    5
+   ],
+   [
+    16,
+    284,
+    0
+   ],
+   null,
+   [
+    218,
+    82,
+    0
+   ],
+   [
+    27,
+    273,
+    0
+   ],
+   [
+    54,
+    246,
+    0
+   ],
+   [
+    165,
+    135,
+    0
+   ],
+   [
+    175,
+    122,
+    3
+   ],
+   [
+    77,
+    222,
+    1
+   ],
+   [
+    138,
+    160,
+    2
+   ],
+   [
+    253,
+    47,
+    0
+   ]
+  ],
+  [
+   [
+    14,
+    286,
+    0
+   ],
+   [
+    128,
+    172,
+    0
+   ],
+   [
+    10,
+    290,
+    0
+   ],
+   [
+    48,
+    252,
+    0
+   ],
+   [
+    58,
+    242,
+    0
+   ],
+   [
+    234,
+    64,
+    2
+   ],
+   [
+    201,
+    98,
+    1
+   ],
+   [
+    233,
+    67,
+    0
+   ],
+   [
+    12,
+    288,
+    0
+   ],
+   [
+    48,
+    252,
+    0
+   ],
+   [
+    116,
+    182,
+    2
+   ],
+   [
+    236,
+    64,
+    0
+   ],
+   [
+    99,
+    197,
+    4
+   ],
+   [
+    17,
+    283,
+    0
+   ],
+   [
+    6,
+    294,
+    0
+   ],
+   [
+    8,
+    292,
+    0
+   ],
+   [
+    274,
+    26,
+    0
+   ],
+   [
+    46,
+    254,
+    0
+   ],
+   [
+    260,
+    38,
+    2
+   ],
+   [
+    234,
+    64,
+    2
+   ],
+   [
+    82,
+    218,
+    0
+   ],
+   null,
+   [
+    67,
+    232,
+    1
+   ],
+   [
+    219,
+    81,
+    0
+   ],
+   [
+    220,
+    80,
+    0
+   ],
+   [
+    115,
+    185,
+    0
+   ],
+   [
+    216,
+    83,
+    1
+   ],
+   [
+    136,
+    164,
+    0
+   ],
+   [
+    134,
+    166,
+    0
+   ]
+  ],
+  [
+   [
+    73,
+    227,
+    0
+   ],
+   [
+    295,
+    5,
+    0
+   ],
+   [
+    213,
+    87,
+    0
+   ],
+   [
+    197,
+    103,
+    0
+   ],
+   [
+    285,
+    15,
+    0
+   ],
+   [
+    244,
+    55,
+    1
+   ],
+   [
+    66,
+    234,
+    0
+   ],
+   [
+    254,
+    46,
+    0
+   ],
+   [
+    156,
+    144,
+    0
+   ],
+   [
+    151,
+    147,
+    2
+   ],
+   [
+    284,
+    16,
+    0
+   ],
+   [
+    240,
+    59,
+    1
+   ],
+   [
+    241,
+    55,
+    4
+   ],
+   [
+    36,
+    264,
+    0
+   ],
+   [
+    146,
+    154,
+    0
+   ],
+   [
+    214,
+    86,
+    0
+   ],
+   [
+    251,
+    49,
+    0
+   ],
+   [
+    152,
+    145,
+    3
+   ],
+   [
+    245,
+    54,
+    1
+   ],
+   [
+    181,
+    119,
+    0
+   ],
+   [
+    273,
+    27,
+    0
+   ],
+   [
+    232,
+    67,
+    1
+   ],
+   null,
+   [
+    212,
+    88,
+    0
+   ],
+   [
+    222,
+    78,
+    0
+   ],
+   [
+    289,
+    11,
+    0
+   ],
+   [
+    77,
+    223,
+    0
+   ],
+   [
+    96,
+    204,
+    0
+   ],
+   [
+    160,
+    140,
+    0
+   ]
+  ],
+  [
+   [
+    39,
+    259,
+    2
+   ],
+   [
+    196,
+    104,
+    0
+   ],
+   [
+    166,
+    134,
+    0
+   ],
+   [
+    117,
+    182,
+    1
+   ],
+   [
+    176,
+    124,
+    0
+   ],
+   [
+    22,
+    278,
+    0
+   ],
+   [
+    66,
+    234,
+    0
+   ],
+   [
+    282,
+    17,
+    1
+   ],
+   [
+    144,
+    154,
+    2
+   ],
+   [
+    137,
+    163,
+    0
+   ],
+   [
+    250,
+    49,
+    1
+   ],
+   [
+    63,
+    234,
+    3
+   ],
+   [
+    89,
+    210,
+    1
+   ],
+   [
+    81,
+    218,
+    1
+   ],
+   [
+    90,
+    210,
+    0
+   ],
+   [
+    150,
+    150,
+    0
+   ],
+   [
+    206,
+    94,
+    0
+   ],
+   [
+    133,
+    167,
+    0
+   ],
+   [
+    133,
+    162,
+    5
+   ],
+   [
+    98,
+    202,
+    0
+   ],
+   [
+    246,
+    54,
+    0
+   ],
+   [
+    81,
+    219,
+    0
+   ],
+   [
+    88,
+    212,
+    0
+   ],
+   null,
+   [
+    222,
+    78,
+    0
+   ],
+   [
+    159,
+    141,
+    0
+   ],
+   [
+    114,
+    186,
+    0
+   ],
+   [
+    176,
+    124,
+    0
+   ],
+   [
+    42,
+    258,
+    0
+   ]
+  ],
+  [
+   [
+    17,
+    283,
+    0
+   ],
+   [
+    14,
+    286,
+    0
+   ],
+   [
+    33,
+    266,
+    1
+   ],
+   [
+    139,
+    158,
+    3
+   ],
+   [
+    153,
+    147,
+    0
+   ],
+   [
+    32,
+    268,
+    0
+   ],
+   [
+    30,
+    270,
+    0
+   ],
+   [
+    80,
+    220,
+    0
+   ],
+   [
+    170,
+    130,
+    0
+   ],
+   [
+    220,
+    79,
+    1
+   ],
+   [
+    148,
+    152,
+    0
+   ],
+   [
+    34,
+    266,
+    0
+   ],
+   [
+    151,
+    149,
+    0
+   ],
+   [
+    11,
+    289,
+    0
+   ],
+   [
+    17,
+    282,
+    1
+   ],
+   [
+    45,
+    254,
+    1
+   ],
+   [
+    178,
+    121,
+    1
+   ],
+   [
+    161,
+    139,
+    0
+   ],
+   [
+    24,
+    275,
+    1
+   ],
+   [
+    20,
+    279,
+    1
+   ],
+   [
+    135,
+    165,
+    0
+   ],
+   [
+    80,
+    220,
+    0
+   ],
+   [
+    78,
+    222,
+    0
+   ],
+   [
+    78,
+    222,
+    0
+   ],
+   null,
+   [
+    83,
+    215,
+    2
+   ],
+   [
+    18,
+    282,
+    0
+   ],
+   [
+    79,
+    221,
+    0
+   ],
+   [
+    283,
+    17,
+    0
+   ]
+  ],
+  [
+   [
+    7,
+    293,
+    0
+   ],
+   [
+    136,
+    163,
+    1
+   ],
+   [
+    41,
+    259,
+    0
+   ],
+   [
+    83,
+    211,
+    6
+   ],
+   [
+    123,
+    177,
+    0
+   ],
+   [
+    135,
+    162,
+    3
+   ],
+   [
+    26,
+    274,
+    0
+   ],
+   [
+    111,
+    189,
+    0
+   ],
+   [
+    14,
+    286,
+    0
+   ],
+   [
+    67,
+    226,
+    7
+   ],
+   [
+    120,
+    180,
+    0
+   ],
+   [
+    198,
+    97,
+    5
+   ],
+   [
+    179,
+    119,
+    2
+   ],
+   [
+    73,
+    220,
+    7
+   ],
+   [
+    48,
+    250,
+    2
+   ],
+   [
+    85,
+    214,
+    1
+   ],
+   [
+    167,
+    132,
+    1
+   ],
+   [
+    91,
+    205,
+    4
+   ],
+   [
+    235,
+    59,
+    6
+   ],
+   [
+    11,
+    288,
+    1
+   ],
+   [
+    122,
+    175,
+    3
+   ],
+   [
+    185,
+    115,
+    0
+   ],
+   [
+    11,
+    289,
+    0
+   ],
+   [
+    141,
+    159,
+    0
+   ],
+   [
+    215,
+    83,
+    2
+   ],
+   null,
+   [
+    23,
+    276,
+    1
+   ],
+   [
+    23,
+    277,
+    0
+   ],
+   [
+    187,
+    113,
+    0
+   ]
+  ],
+  [
+   [
+    113,
+    186,
+    1
+   ],
+   [
+    117,
+    183,
+    0
+   ],
+   [
+    237,
+    63,
+    0
+   ],
+   [
+    225,
+    75,
+    0
+   ],
+   [
+    288,
+    12,
+    0
+   ],
+   [
+    217,
+    73,
+    10
+   ],
+   [
+    90,
+    210,
+    0
+   ],
+   [
+    77,
+    223,
+    0
+   ],
+   [
+    230,
+    70,
+    0
+   ],
+   [
+    140,
+    160,
+    0
+   ],
+   [
+    193,
+    105,
+    2
+   ],
+   [
+    265,
+    35,
+    0
+   ],
+   [
+    156,
+    137,
+    7
+   ],
+   [
+    202,
+    98,
+    0
+   ],
+   [
+    53,
+    244,
+    3
+   ],
+   [
+    237,
+    61,
+    2
+   ],
+   [
+    281,
+    19,
+    0
+   ],
+   [
+    222,
+    78,
+    0
+   ],
+   [
+    188,
+    110,
+    2
+   ],
+   [
+    224,
+    74,
+    2
+   ],
+   [
+    222,
+    77,
+    1
+   ],
+   [
+    83,
+    216,
+    1
+   ],
+   [
+    223,
+    77,
+    0
+   ],
+   [
+    186,
+    114,
+    0
+   ],
+   [
+    282,
+    18,
+    0
+   ],
+   [
+    276,
+    23,
+    1
+   ],
+   null,
+   [
+    81,
+    219,
+    0
+   ],
+   [
+    185,
+    115,
+    0
+   ]
+  ],
+  [
+   [
+    147,
+    152,
+    1
+   ],
+   [
+    130,
+    167,
+    3
+   ],
+   [
+    227,
+    73,
+    0
+   ],
+   [
+    127,
+    166,
+    7
+   ],
+   [
+    282,
+    18,
+    0
+   ],
+   [
+    34,
+    266,
+    0
+   ],
+   [
+    26,
+    274,
+    0
+   ],
+   [
+    126,
+    174,
+    0
+   ],
+   [
+    82,
+    217,
+    1
+   ],
+   [
+    165,
+    132,
+    3
+   ],
+   [
+    280,
+    20,
+    0
+   ],
+   [
+    63,
+    237,
+    0
+   ],
+   [
+    87,
+    207,
+    6
+   ],
+   [
+    73,
+    227,
+    0
+   ],
+   [
+    17,
+    283,
+    0
+   ],
+   [
+    146,
+    154,
+    0
+   ],
+   [
+    262,
+    38,
+    0
+   ],
+   [
+    137,
+    154,
+    9
+   ],
+   [
+    79,
+    221,
+    0
+   ],
+   [
+    87,
+    213,
+    0
+   ],
+   [
+    160,
+    138,
+    2
+   ],
+   [
+    164,
+    136,
+    0
+   ],
+   [
+    204,
+    96,
+    0
+   ],
+   [
+    124,
+    176,
+    0
+   ],
+   [
+    221,
+    79,
+    0
+   ],
+   [
+    277,
+    23,
+    0
+   ],
+   [
+    219,
+    81,
+    0
+   ],
+   null,
+   [
+    130,
+    170,
+    0
+   ]
+  ],
+  [
+   [
+    104,
+    192,
+    4
+   ],
+   [
+    130,
+    170,
+    0
+   ],
+   [
+    126,
+    174,
+    0
+   ],
+   [
+    244,
+    52,
+    4
+   ],
+   [
+    174,
+    126,
+    0
+   ],
+   [
+    56,
+    244,
+    0
+   ],
+   [
+    159,
+    138,
+    3
+   ],
+   [
+    141,
+    159,
+    0
+   ],
+   [
+    146,
+    154,
+    0
+   ],
+   [
+    261,
+    34,
+    5
+   ],
+   [
+    136,
+    164,
+    0
+   ],
+   [
+    53,
+    247,
+    0
+   ],
+   [
+    180,
+    120,
+    0
+   ],
+   [
+    16,
+    283,
+    1
+   ],
+   [
+    9,
+    291,
+    0
+   ],
+   [
+    129,
+    171,
+    0
+   ],
+   [
+    184,
+    116,
+    0
+   ],
+   [
+    237,
+    63,
+    0
+   ],
+   [
+    269,
+    31,
+    0
+   ],
+   [
+    168,
+    127,
+    5
+   ],
+   [
+    47,
+    253,
+    0
+   ],
+   [
+    166,
+    134,
+    0
+   ],
+   [
+    140,
+    160,
+    0
+   ],
+   [
+    258,
+    42,
+    0
+   ],
+   [
+    17,
+    283,
+    0
+   ],
+   [
+    113,
+    187,
+    0
+   ],
+   [
+    115,
+    185,
+    0
+   ],
+   [
+    170,
+    130,
+    0
+   ],
+   null
+  ]
+ ]
+}

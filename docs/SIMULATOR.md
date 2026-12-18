@@ -1,0 +1,126 @@
+# Battle simulator
+
+`src/battle.mjs` is a doubles battle simulator for Pokémon Champions Reg M-D, built
+on this engine's damage calculator (`src/damage.mjs`, which follows Showdown's Gen 9
+formula and modifier order). `src/ai.mjs` has the two pilots that play it, and
+`scripts/tournament.mjs` runs round-robin tournaments in parallel worker threads.
+
+It is a model written for this project, **not** a port of Pokémon Showdown.
+Showdown's engine could not be built or run in this environment. Treat results as
+evidence from a model, with the limits listed below.
+
+## What is modeled
+
+**Turn structure**
+- Team preview: bring 6, pick 4, choose two leads and the planned Mega.
+- One Mega Evolution per side. It happens before moves; the Mega's ability triggers on evolving.
+- Switching (with Shadow Tag trapping), pivots (U-turn, Volt Switch, Flip Turn, Parting Shot) and replacements after a faint.
+- Move order is decided dynamically each action: priority first, then current Speed.
+  - Speed accounts for Tailwind, paralysis, Choice Scarf, weather speed abilities and Unburden.
+  - Trick Room reverses the Speed order.
+  - Speed ties are broken at random.
+- Priority changes: Grassy Glide in Grassy Terrain, Prankster, Gale Wings at full HP, Triage.
+- A 40-turn cap. If it is reached, the side with more remaining HP wins.
+
+**Damage**
+- Every hit goes through `calcDamage`: STAB, type chart, spread ×0.75, weather, terrain, crits (with crit stages), random rolls, burn.
+- Items: Life Orb, Choice items, type boosters, Expert Belt, resist berries, Assault Vest.
+- Abilities: -ate abilities, Adaptability, Tough Claws, Sheer Force, Sand Force, Supreme Overlord, Dragon's Maw, Transistor, Liquid Voice, and others.
+- Screens, Aurora Veil, Helping Hand, Friend Guard and Fairy Aura.
+- Variable-power moves: Last Respects, Rage Fist, Expanding Force (spread in Psychic Terrain), Body Press, Weather Ball.
+
+**Protection and redirection**
+- Protect and its variants, with the 1/3ⁿ success chance on repeated use, failing when used last.
+- Wide Guard.
+- Follow Me and Rage Powder (Grass-types ignore Rage Powder).
+- Lightning Rod and Storm Drain.
+- Psychic Terrain blocking priority moves into grounded targets.
+- Armor Tail, Queenly Majesty and Dazzling.
+- Prankster moves fail against Dark-types. Good as Gold blocks status moves.
+
+**Field**
+- Weather from abilities, Mega abilities and moves; lasts 5 turns, or 8 with the matching rock. Sand chip damage.
+- Terrains: Grassy healing, Psychic, Electric and Misty status immunity; terrain seeds.
+- Tailwind lasts 4 turns. Trick Room lasts 5 turns and toggles off if used again.
+- Reflect, Light Screen and Aurora Veil (Veil only works in snow; Light Clay extends all three).
+
+**On-hit and switch-in effects**
+- Intimidate, plus the abilities and items that counter it: Defiant, Competitive, Guard Dog, Rattled, Clear Body, Inner Focus, White Herb, Mirror Herb, Adrenaline Orb.
+- Focus Sash and Sturdy.
+- Sitrus Berry, Leftovers, Rocky Helmet, Rough Skin and contact-status abilities.
+- Weakness Policy, Stamina, Justified, Berserk, Cursed Body (disables the move).
+- Knock Off item removal.
+
+**Status (Champions rules)**
+- Full paralysis 1/8 of the time.
+- Sleep lasts 1–2 turns; the Pokémon wakes on its 2nd or 3rd move attempt.
+- Freeze lasts at most 3 turns, with a 25% thaw chance each turn.
+- Burn, poison and toxic damage. Type and terrain status immunities.
+
+**Moves with special handling**
+- Fake Out works only on the first turn out. Sucker Punch fails if the target isn't attacking.
+- Charge moves: Solar Beam fires immediately in sun; Electro Shot fires immediately in rain.
+- Recoil (none with Rock Head), drain, Choice lock, Encore, Taunt, Throat Chop, Trick, Substitute.
+- Haze, Strength Sap, Life Dew and other healing moves, setup moves, stat-drop moves, secondary effects.
+
+## What is not modeled (known gaps)
+
+- **Missing moves:** Perish Song, Commander, Ally Switch, Instruct, Quick Guard, Feint's Protect-breaking. Gauntlet sets avoid these moves.
+- **Missing abilities:** Trace before Mega Evolution, Emergency Exit, Illusion, Imposter, Unaware, and several rarely used abilities. An ability that isn't modeled does nothing.
+- **Accuracy and evasion:** accuracy is the move's base value plus No Guard and weather exceptions only. Accuracy and evasion stat stages are ignored.
+- **Players:** hidden information is ignored. Both pilots can see the opponent's full sets, just as team preview plus open team lists does in practice. Neither pilot models what the opponent is thinking or reads them across turns.
+
+## The pilots
+
+Both sides of every game always use the same pilot, so differences come from the teams.
+
+**HeuristicAI** (greedy, about 4 ms per game)
+
+Team preview:
+- Scores each Pokémon by its expected damage against the opposing six minus the damage it takes.
+- Credits the weather or terrain setter for how much the field helps the rest of the team.
+- Adds bonuses for support moves:
+  - Fake Out, Follow Me and Rage Powder.
+  - Tailwind and Trick Room, scaled by how many Speed matchups each one flips.
+  - Aurora Veil when the team sets snow.
+- Brings the top four and picks leads that set the field.
+
+In battle, it scores every move, target and switch option with:
+- expected damage, KO bonuses and accuracy;
+- a penalty when the user is likely to be knocked out before it moves;
+- Fake Out value;
+- Protect, scaled by incoming damage;
+- Tailwind and Trick Room, scaled by Speed matchups flipped;
+- screens, scaled by incoming damage;
+- redirection, setup, Encore, Trick and status moves.
+
+It then picks the best pair of actions, with synergy terms (Helping Hand, overkill, Follow Me + Protect). 8% of the time it makes an exploratory choice.
+
+**SearchAI** (1-turn lookahead, about 35 ms per game)
+- Takes the heuristic's best 8 action pairs.
+- For each pair, simulates the coming turn twice against each of the opponent's 3 most likely replies (weights 0.5 / 0.3 / 0.2).
+- Scores each resulting position by:
+  - remaining Pokémon, weighted by HP and status;
+  - boosts, Tailwind and screen turns, and Trick Room turns times how much the room favours each side;
+  - whether the Mega is still unused.
+- Picks the pair with the best 0.7 × expected + 0.3 × worst-case score.
+- In mirror matches on the gauntlet teams it beats the heuristic pilot about 66% of the time.
+
+## Validation and limits
+
+`docs/RESULTS.md` compares simulated win rates of the gauntlet teams with their real
+tournament win rates. Read that comparison with these points in mind:
+
+- **Selection bias.** Real win rates on Pikalytics depend on the players as much as on the team. The high-WR lists in the gauntlet were picked *because* they had a high WR in small samples, so they are biased upwards. The most-used lists are piloted by many average players and sit near 47–48%.
+- **Pilot skill.** Both simulated pilots are far weaker than good human players. They don't predict the opponent and they don't play around Protect. Teams that need precise sequencing (Trick Room, double weather, Shadow Tag) are likely to be under-rated. Straightforward spread-damage teams are likely to be over-rated.
+- **Robustness check.** Results are reported under both pilots. A team that does well under both is more convincing than one that only does well under one.
+
+Reproduce:
+
+```bash
+node scripts/build-gauntlet.mjs
+node scripts/make-ablation.mjs
+node scripts/tournament.mjs --ai heuristic --games 300 --teams teams,results/ablation --ours-vs-ours 1 --out results/tournament-heuristic.json
+node scripts/tournament.mjs --ai search --games 100 --teams teams,results/ablation --ours-vs-ours 1 --out results/tournament-search.json
+node scripts/report.mjs
+```

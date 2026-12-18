@@ -4,23 +4,53 @@ _Season M-9 / Regulation M-D (2 Dec 2026 – 3 Mar 2027). Bring 6, pick 4, level
 
 Pastes import directly into Pokémon Showdown's `[Gen 9 Champions] VGC 2026 Reg M-D`. The `EVs:` line holds **Stat Points** (max 32 per stat, 66 in total), which is how Showdown stores SP for Champions. Every spread was produced by `scripts/build-teams.mjs` from the benchmarks in `teams/specs.mjs`. The benchmark log for each team, with exact damage rolls, is in `teams/<team>.benchmarks.md`.
 
-## How these were chosen
+## How these were chosen and tested
 
-1. **Meta data:** Pikalytics Champions tournament usage for Reg M-D: 6,240 team lists, updated 16 Dec 2026. I pulled moves, items and abilities for the top 25 threats (`meta/threats.txt`), plus win rates and recent undefeated / top-cut team lists.
-2. **Archetype selection by results.** Each team below is built on an archetype that has repeatedly won or gone undefeated in Reg M-D events. Rows that match an archetype's exact six count as **the exact list**; otherwise the evidence is the archetype's core.
-3. **Spreads by calculation.** Champions has no public SP data, so every defensive spread is the *maximum-offense* allocation that still survives named meta attacks. The optimizer exhaustively checks every legal SP split and nature against a damage calculator that mirrors Showdown's Champions formula. These are worst-case max rolls with no crit.
-4. **Legality.** Every set is checked against the Champions learnsets, legal-item list and SP limits extracted from Showdown's `champions` mod (`npm run validate`).
+1. **Meta data.** Pikalytics Champions tournament usage for Reg M-D: 6,240 team lists, updated 16–17 Dec 2026. I pulled moves, items and abilities for the meta threats (`meta/threats.txt`, `meta/sets-extra.txt`), plus win rates and undefeated or top-cut team lists.
+2. **Archetype selection by real results.** Every team is built on an archetype that has repeatedly won or gone undefeated in Reg M-D events. This is the strongest evidence available, because it comes from real games between real players.
+3. **Spreads by calculation.** Champions has no public SP data. Each spread is the *maximum-offense* allocation that still survives named meta attacks. The optimizer exhaustively checks every legal SP split and nature against a damage calculator that mirrors Showdown's Champions formula, using worst-case max rolls with no crit.
+4. **Simulated tournament** ([RESULTS.md](RESULTS.md)). A purpose-built doubles simulator ([SIMULATOR.md](SIMULATOR.md)) played each team against a **gauntlet of 17 real tournament lists**, run under two different AI pilots:
+   - the gauntlet includes the four most-used lists, the highest-win-rate lists, Trick Room, rain, sun and veil;
+   - 162,000+ games in total, 100–300 games per pairing.
+5. **Legality.** Every set is checked against the Champions learnsets, legal-item list and SP limits extracted from Showdown's `champions` mod (`npm run validate`).
 
-The static matchup score from `npm run analyze` is a **coverage/damage profile, not a win-rate predictor**. The most-used meta team scores 73.4 on it while winning only 47.9%. Use it to compare variants of one team, not different archetypes.
+**How much to trust the simulation.** The simulator's win rates for the gauntlet lists do **not** correlate with those lists' real tournament win rates (Spearman ρ = −0.05 / −0.26, Pearson r = −0.13 / −0.18 for the two pilots). There are three reasons:
+- the high-WR lists were selected *for* their WR in small samples;
+- real WR reflects pilots as much as teams;
+- the AI pilots are weak at Trick Room, double-weather and redirection teams. The two Farigiraf Trick Room lists simulate at #21–22 of 23 despite 52–64% real WRs.
+
+So read the simulation as a stress test under equal, mediocre piloting, not a forecast. It is most useful for:
+- finding bad matchups;
+- comparing variants of the *same* team (e.g. the Incineroar spread below);
+- checking that a team holds up under both pilots.
+
+Real tournament results stay the primary evidence.
+
+The static matchup score from `npm run analyze` is a coverage/damage profile, **not** a win-rate predictor.
 
 ## Ranking
 
-| # | Team | Why it's here | Evidence |
+| # | Team | Real-world evidence | Simulation vs the 17-list gauntlet (lookahead / greedy AI) |
 |---|---|---|---|
-| 1 | **Mega Floette Goodstuff** | Best results of any archetype with a real sample; flexible two-Mega build | Exact list 67-33 (67%, 19 players) incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68%; ~10 runs at 0–1 losses across the core |
-| 2 | **Charizard-Y / Metagross Psychic Terrain** | Hard-counters the format's defining Pokémon (Rillaboom 61%, Fake Out everywhere) | Exact list 114-72 (61%, 33 players); 12-0, 11-0 and 11-1 runs with this core |
-| 3 | **Mega Raichu-Y / Mega Salamence** | Highest raw pressure, the meta's best Mega at its best | This exact list (Primarina) went 12-0 and 7-0; the Basculegion version is 90-52 (63%, 23 players) |
-| 4 | **Mega Tyranitar Sand** | Anti-meta pick: beats Rillaboom/Fake Out teams through sand speed and redirection | Exact list went 11-0, 5-0, 5-1 and 7-2 (no aggregate win rate published) |
+| 1 | **Mega Floette Goodstuff** | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **64.8% / 67.6% — #1 of 23 teams overall**, ahead of every real list |
+| 2 | **Mega Salamence / Kingambit / Arcanine-H** *(new)* | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players) | 63.4% / 59.4% (#4 overall); matches or beats its source list (62.5% / 58.0%) |
+| 3 | **Mega Raichu-Y / Mega Salamence** | This exact list went 12-0 and 7-0; the Basculegion version is 90-52 (63%) | 67.3% / 53.3% (#6); highest lookahead-AI score on the leaderboard, weaker under the greedy AI |
+| 4 | **Mega Tyranitar Sand** | Exact list went 11-0, 5-0, 5-1 and 7-2 | 59.6% / 48.5% (#13): fine overall, but loses badly to Mega Salamence and Froslass veil |
+| 5 | **Charizard-Y / Metagross Psychic Terrain** | Exact list 114-72 (61%, 33 players); 12-0, 11-0, 11-1 runs | 45.3% / 37.5% (#19). The AI under-uses Follow Me and terrain, and the near-identical real list (g14) simulates the same despite 61% real. **Lower confidence.** |
+| 6 | **Mega Gardevoir Trick Room** *(new)* | Core of a 13-1 top-cut list (AdityaKS) | 48.2% / 42.8% (#15). Trick Room is the simulator's weakest area. **Experimental.** |
+
+**Change made because of the simulation:** Floette's Incineroar went from a pure-bulk benchmark spread (Impish 19 HP / 31 Def / 16 SpD) to **Adamant 32 HP / 32 Atk**.
+- The bulky spread was the main drag on the team: 55% → 66% vs the gauntlet under the lookahead AI, and 66% → 68% under the greedy AI. Both AIs agree, and it is the best of four tested spreads.
+- With 183 Atk, Flare Blitz OHKOs AV Rillaboom, Gholdengo and Mega Raichu-Y (100%) and Sneasler (88%). Throat Chop OHKOs Latios and Mega Gengar.
+- Caveat: the spread was picked using this same gauntlet, so its final score is slightly optimistic.
+
+**What the simulation did *not* confirm.** The ablation in [RESULTS.md](RESULTS.md) copied every team with standard 2/32/32-style spreads. The benchmark-optimized spreads were:
+- better for Floette (+4.6 / +4.4) and Sand (+3.2 / +5.3);
+- neutral for Kingambit;
+- worse for the Raichu team (−4.4 / −6.3), where full-Speed Heatran and Rillaboom did better;
+- mixed elsewhere.
+
+Pooled across teams, spread choice made no measurable difference. And for Raichu, a re-run under the lookahead AI with 2,550 games per variant put the two versions level (68.4% vs 68.5%).
 
 ---
 
@@ -36,6 +66,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 - Floette Dazzling Gleam (spread) **OHKOs** Mega Salamence, Mega Staraptor and Life Orb Garchomp; Moonblast OHKOs Sneasler, Regidrago and Mega Raichu-Y (and would OHKO Regieleki/Whimsicott but for their Focus Sash).
 - Floette survives Sneasler Dire Claw (81–97%) and Grassy-Terrain Wood Hammer from AV Rillaboom (84–99%) with **no SpA sacrificed** (24 HP / 10 Def / 32 SpA).
 - Sneasler (Grassy Seed → +1 Def, Unburden 378 Speed from turn 1) Close Combat **OHKOs** Shuca Heatran and Life Orb Kingambit.
+- Adamant 32 HP / 32 Atk Incineroar: Flare Blitz OHKOs AV Rillaboom (108–129%), Gholdengo, Mega Raichu-Y and usually Sneasler (88%). It no longer survives Sneasler Close Combat (108–129%); Intimidate and Fake Out are what keep it safe.
 - Jolly Scarf Basculegion needs only 24 Spe (201) to clear Mega Raichu-Y (200), Sneasler, Mega Froslass and Whimsicott. Last Respects at one faint OHKOs Mega Raichu-Y, and Wave Crash OHKOs Shuca Heatran.
 - Mega Garchomp-Z Power Gem OHKOs Mega Charizard-Y; Draco Meteor OHKOs Regidrago; Earth Power OHKOs Mega Raichu-Y 75% of the time.
 
@@ -45,32 +76,36 @@ Choice Scarf Basculegion closes games with Last Respects.
 - *Vs Charizard-Y / Heatran / Raichu-Y:* bring **Garchomp** as the Mega instead of Floette.
 
 **Watch out for**
+- **Mega Salamence / Arcanine / Kingambit (simulation: the worst matchup, 28%):** lead Incineroar + Rillaboom for double Fake Out and Intimidate, and keep Floette's Dazzling Gleam for Salamence.
 - **Kingambit:** LO Iron Head OHKOs Floette (118–141%). Don't Intimidate into Defiant; Sneasler CC OHKOs it.
-- **Specs Gholdengo:** Make It Rain OHKOs Floette, and Good as Gold blocks Parting Shot. Answer it with Incineroar's Flare Blitz (81–97%) or Basculegion.
+- **Specs Gholdengo:** Make It Rain OHKOs Floette, and Good as Gold blocks Parting Shot. Incineroar's Flare Blitz OHKOs it (112–133%), or use Basculegion.
 - **Sun:** Weather Ball beats Rillaboom. Garchomp-Z's Power Gem is the out.
 
 ---
 
-## 2. Charizard-Y / Metagross Psychic Terrain — `teams/sun-psyterrain-tailwind.txt`
+## 2. Mega Salamence / Kingambit / Arcanine-Hisui — `teams/salamence-kingambit-arcanine.txt` *(new)*
 
-**Identity:** Indeedee-F's Psychic Terrain makes **opposing Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster moves fail against our grounded Pokémon**. That's Rillaboom (61% usage), Sneasler/Raichu/Incineroar Fake Out, Kingambit Sucker Punch and Basculegion Aqua Jet. Whimsicott sets Tailwind. Follow Me + Rocky Helmet absorb attacks. The Mega is Charizard-Y (sun) or Metagross (terrain-boosted Psychic Fangs), backed by Life Orb Regidrago.
+**Where it comes from:** this is the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real WR is inflated by selection. But under both simulator pilots it is a top-tier team, and with our Kingambit and Rillaboom spreads it scores at least as well as the source list.
+
+**Identity:**
+- Two Megas: **Mega Salamence** (Aerilate Hyper Voice + Tailwind) and **Mega Raichu-Y** (No Guard Zap Cannon / Focus Blast).
+- Fake Out from Sneasler, Raichu and Rillaboom.
+- Two priority cleaners: **Kingambit** (Sucker Punch, Defiant) and **Arcanine-Hisui** (Extreme Speed, Rock Head Head Smash).
 
 **Key numbers**
-- Mega Metagross Psychic Fangs in terrain OHKOs Sneasler with a huge margin (5–6×). Iron Head OHKOs Mega Floette.
-- Mega Charizard-Y Heat Wave in sun OHKOs LO Kingambit (spread) and does 90–105% to AV Rillaboom. Weather Ball OHKOs Rillaboom and Mega Froslass and breaks Focus Sash on Whimsicott/Regieleki.
-- Regidrago (32 SpA / 32 SpD / 2 Def — HP investment is inefficient on base-200 HP) survives Sneasler Close Combat (62–74%). Its spread Dragon Energy 2HKOs both AV Rillaboom and bulky Incineroar.
-- Psychic Seed Sneasler: +1 SpD and Unburden in our terrain; Close Combat OHKOs Heatran.
-- Indeedee-F (9 HP / 32 Def / 25 SpD Calm) survives Sneasler CC, Incineroar Throat Chop and sun Charizard Heat Wave.
+- Mega Salamence Hyper Voice (spread) OHKOs Whimsicott (100%) and Sneasler (94%).
+- Arcanine-H Head Smash (no recoil with Rock Head) OHKOs Mega Charizard-Y, Mega Froslass, Mega Raichu-Y and Incineroar, and does 81–95% to Primarina.
+- Kingambit (Adamant 32 HP / 32 Atk, Life Orb) survives Shuca Heatran's Heat Wave (73–87%) and LO Garchomp's Stomping Tantrum. Kowtow Cleave OHKOs Gholdengo, Mega Raichu-Y and Indeedee-F, and beats Mega Metagross 81% of the time. Sucker Punch OHKOs Mega Froslass.
+- Rillaboom uses the same benchmark spread as the Floette team: it survives Heatran Heat Wave, Mega Salamence Hyper Voice and Sneasler Dire Claw.
 
 **Leads**
-- *Default:* **Indeedee-F + Whimsicott**. Tailwind plus Follow Me. Pivot into Charizard or Metagross with Regidrago.
-- *Vs Rillaboom/Fake Out-heavy:* **Indeedee-F + Sneasler** (Seed activates immediately; their Fake Out does nothing to our grounded side).
-- *Vs Trick Room:* Whimsicott + Sneasler; Encore the setter (without terrain up) or double into it.
+- *Default:* **Sneasler + Salamence**. Fake Out plus Tailwind turn 1, then spread Hyper Voice.
+- *Vs Trick Room:* **Sneasler + Kingambit**. Fake Out the setter and Kowtow Cleave or Sucker Punch it.
+- *Vs Psychic Terrain:* lead Salamence (Flying, so it isn't grounded) and Arcanine. Your priority moves into grounded foes are blocked.
 
-**Caveats**
-- Our own terrain also blocks **our** Prankster Encore and Fake Out into grounded foes. Use Encore before Indeedee comes in, or into Flying/Levitate targets.
-- Charizard is Flying-type, so it isn't grounded: Fake Out still hits it.
-- Kingambit's Kowtow Cleave OHKOs Indeedee-F no matter the spread. Keep Indeedee out of its line or Protect.
+**Watch out for**
+- **Mega Gardevoir / Gengar Trick Room** (simulation: 13%, the worst matchup). Shadow Tag traps your pair, and Trick Room turns your speed against you. Bring Kingambit and Rillaboom.
+- Froslass Blizzard (4× on Salamence) and Close Combat on Kingambit (OHKO).
 
 ---
 
@@ -118,6 +153,50 @@ Choice Scarf Basculegion closes games with Last Respects.
 **Watch out for:** Sneasler and Mega Staraptor Close Combat (4× on Tyranitar), and Rillaboom Wood Hammer on Excadrill once the Sash is broken.
 
 ---
+
+## 5. Charizard-Y / Metagross Psychic Terrain — `teams/sun-psyterrain-tailwind.txt`
+
+**Identity:** Indeedee-F's Psychic Terrain makes **opposing Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster moves fail against our grounded Pokémon**. That's Rillaboom (61% usage), Sneasler/Raichu/Incineroar Fake Out, Kingambit Sucker Punch and Basculegion Aqua Jet. Whimsicott sets Tailwind. Follow Me + Rocky Helmet absorb attacks. The Mega is Charizard-Y (sun) or Metagross (terrain-boosted Psychic Fangs), backed by Life Orb Regidrago.
+
+**Key numbers**
+- Mega Metagross Psychic Fangs in terrain OHKOs Sneasler with a huge margin (5–6×). Iron Head OHKOs Mega Floette.
+- Mega Charizard-Y Heat Wave in sun OHKOs LO Kingambit (spread) and does 90–105% to AV Rillaboom. Weather Ball OHKOs Rillaboom and Mega Froslass and breaks Focus Sash on Whimsicott/Regieleki.
+- Regidrago (32 SpA / 32 SpD / 2 Def — HP investment is inefficient on base-200 HP) survives Sneasler Close Combat (62–74%). Its spread Dragon Energy 2HKOs both AV Rillaboom and bulky Incineroar.
+- Psychic Seed Sneasler: +1 SpD and Unburden in our terrain; Close Combat OHKOs Heatran.
+- Indeedee-F (9 HP / 32 Def / 25 SpD Calm) survives Sneasler CC, Incineroar Throat Chop and sun Charizard Heat Wave.
+
+**Leads**
+- *Default:* **Indeedee-F + Whimsicott**. Tailwind plus Follow Me. Pivot into Charizard or Metagross with Regidrago.
+- *Vs Rillaboom/Fake Out-heavy:* **Indeedee-F + Sneasler** (Seed activates immediately; their Fake Out does nothing to our grounded side).
+- *Vs Trick Room:* Whimsicott + Sneasler; Encore the setter (without terrain up) or double into it.
+
+**Caveats**
+- Our own terrain also blocks **our** Prankster Encore and Fake Out into grounded foes. Use Encore before Indeedee comes in, or into Flying/Levitate targets.
+- Charizard is Flying-type, so it isn't grounded: Fake Out still hits it.
+- Kingambit's Kowtow Cleave OHKOs Indeedee-F no matter the spread. Keep Indeedee out of its line or Protect.
+
+---
+
+## 6. Mega Gardevoir Trick Room — `teams/gardevoir-trickroom.txt` *(new, experimental)*
+
+**Where it comes from:** the core of AdityaKS's 13-1 top-cut list (Regidrago, Indeedee-F, Mega Gardevoir, Talonflame, Terrakion, Mega Gengar), rebuilt with Trick Room spreads.
+- In simulation it is below average: 48% / 43%. The simulator is weakest at piloting Trick Room, and the original list scores only a little better (59% / 50%).
+- Treat it as an option for players comfortable with Trick Room, not a proven pick.
+
+**Identity:**
+- Indeedee-F sets Psychic Terrain, which blocks Fake Out and other priority moves into our grounded Pokémon. It uses Follow Me, and either Indeedee or Gardevoir sets Trick Room.
+- **Mega Gardevoir** (Quiet, 0 Spe) gets Pixilate on Hyper Voice. Expanding Force becomes a 120 BP spread move in terrain.
+- Talonflame (Gale Wings Tailwind) and Mega Gengar (Shadow Tag) are the fast mode.
+
+**Key numbers**
+- Mega Gardevoir (28 HP / 30 Def / 8 SpA Quiet) survives Sneasler Dire Claw (84–99%) and Shuca Heatran Flash Cannon (68–82%).
+  - Hyper Voice (spread) OHKOs LO Garchomp.
+  - Terrain Expanding Force (spread) OHKOs Sneasler and Mega Raichu-Y.
+- Indeedee-F (Sassy 9 HP / 32 Def / 25 SpD) survives LO Kingambit Iron Head, Sneasler Dire Claw and a single-target Heat Wave.
+  - It does **not** survive Kowtow Cleave (142–169%).
+  - It is in Wood Hammer KO range in Grassy Terrain (69% chance).
+
+**Leads:** Indeedee-F + Gardevoir (Follow Me + Trick Room, or double Trick Room through Fake Out-less leads). Into Tailwind teams, Talonflame + Terrakion.
 
 ## Meta notes for Reg M-D (from the data)
 

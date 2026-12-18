@@ -207,7 +207,9 @@ export function calcDamage(attacker, defender, moveName, field = {}, opts = {}) 
 	);
 	if (eff === 0 || abilityImmune) {
 		res.effectiveness = 0;
-		res.desc = describe(attacker, defender, mv, res, field, opts);
+		res.immuneAbility = abilityImmune ? defAb : null;
+		res.type = mv.type;
+		if (!opts.fast) res.desc = describe(attacker, defender, mv, res, field, opts);
 		return res;
 	}
 	res.effectiveness = eff;
@@ -381,6 +383,7 @@ export function calcDamage(attacker, defender, moveName, field = {}, opts = {}) 
 	res.type = mv.type;
 	res.bp = bp;
 	res.koChance = finalRolls.filter(d => d >= hp).length / 16;
+	if (opts.fast) return res;
 	res.nHKO = nHKO(finalRolls, hp, defender);
 	res.desc = describe(attacker, defender, mv, res, field, opts);
 	return res;

@@ -41,17 +41,9 @@ export const TEAMS = [
 				},
 			},
 			{
-				set: { species: 'Incineroar', item: 'Sitrus Berry', ability: 'Intimidate',
-					moves: ['Fake Out', 'Flare Blitz', 'Parting Shot', 'Throat Chop'] },
-				optimize: {
-					natures: ['Careful', 'Impish'], vary: ['hp', 'def', 'spd'], objective: bulk,
-					benches: [
-						{ survive: { attacker: T('Sneasler'), move: 'Close Combat' } },
-						{ survive: { attacker: T('Primarina'), move: 'Hyper Voice', opts: { spreadHit: false } } },
-						{ survive: { attacker: T('Garchomp-MegaZ'), move: 'Earth Power' } },
-					],
-				},
-				notes: 'Throat Chop over Darkest Lariat: it silences Liquid Voice Primarina and Aerilate Salamence, two of the most common spread attackers.',
+				set: { species: 'Incineroar', item: 'Sitrus Berry', ability: 'Intimidate', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, def: 2 }, moves: ['Fake Out', 'Flare Blitz', 'Parting Shot', 'Throat Chop'] },
+				notes: 'Attacking spread chosen by simulation (docs/RESULTS.md): the earlier benchmark spread (Impish 19 HP/31 Def/16 SpD, built to survive Sneasler Close Combat) won 55% vs the gauntlet; Adamant 32 HP/32 Atk won 66% (lookahead AI) and 68% vs 66% (greedy AI). 183 Atk Flare Blitz OHKOs AV Rillaboom, Gholdengo and Mega Raichu-Y (100%) and Sneasler (88%); Throat Chop OHKOs Latios and Mega Gengar. Throat Chop over Darkest Lariat: it silences Liquid Voice Primarina and Aerilate Salamence.',
 			},
 			{
 				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',
@@ -255,6 +247,113 @@ export const TEAMS = [
 				set: { species: 'Staraptor', item: 'Staraptite', ability: 'Intimidate', nature: 'Jolly',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Brave Bird', 'Close Combat', 'Tailwind', 'Protect'] },
 				notes: 'Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them.',
+			},
+		],
+	},
+// ---------------------------------------------------------------------------------
+	{
+		id: 'salamence-kingambit-arcanine',
+		name: 'Mega Salamence / Kingambit / Arcanine-Hisui',
+		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners.',
+		members: [
+			{
+				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+			},
+			{
+				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Fake Out', 'Close Combat', 'Dire Claw', 'Rock Slide'] },
+				notes: 'The Fake Out user: White Herb resets Close Combat drops and activates Unburden.',
+			},
+			{
+				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Fake Out', 'Zap Cannon', 'Focus Blast', 'Protect'] },
+			},
+			{
+				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Flare Blitz', 'Extreme Speed', 'Head Smash', 'Protect'] },
+				notes: 'Rock Head removes Head Smash and Flare Blitz recoil; Sash guarantees a hit.',
+			},
+			{
+				set: { species: 'Kingambit', item: 'Life Orb', ability: 'Defiant',
+					moves: ['Kowtow Cleave', 'Sucker Punch', 'Iron Head', 'Protect'] },
+				optimize: {
+					natures: ['Adamant'], vary: ['hp', 'atk', 'def', 'spd'], objective: 'atk',
+					benches: [
+						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
+						{ survive: { attacker: T('Garchomp'), move: 'Stomping Tantrum' } },
+						{ ko: { defender: T('Froslass'), move: 'Sucker Punch', minChance: 0.5 } },
+					],
+				},
+				notes: 'Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers.',
+			},
+			{
+				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',
+					moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
+				optimize: {
+					natures: ['Adamant'], vary: ['hp', 'atk', 'def', 'spe'], objective: 'atk',
+					benches: [
+						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
+						{ survive: { attacker: T('Salamence'), move: 'Hyper Voice' } },
+						{ survive: { attacker: T('Sneasler'), move: 'Dire Claw' } },
+					],
+				},
+			},
+		],
+	},
+	// ---------------------------------------------------------------------------------
+	{
+		id: 'gardevoir-trickroom',
+		name: 'Mega Gardevoir / Indeedee Trick Room',
+		summary: 'Based on AdityaKS\'s 13-1 list: Indeedee-F Follow Me + Trick Room under Psychic Terrain, Mega Gardevoir Pixilate Hyper Voice / Expanding Force, Talonflame Gale Wings Tailwind as the fast mode.',
+		members: [
+			{
+				set: { species: 'Gardevoir', item: 'Gardevoirite', ability: 'Trace',
+					moves: ['Hyper Voice', 'Expanding Force', 'Trick Room', 'Protect'] },
+				optimize: {
+					natures: ['Quiet'], vary: ['hp', 'def', 'spa', 'spd'], objective: 'spa',
+					benches: [
+						{ survive: { attacker: T('Sneasler'), move: 'Dire Claw' } },
+						{ survive: { attacker: T('Heatran'), move: 'Flash Cannon' } },
+						{ ko: { defender: T('Garchomp'), move: 'Hyper Voice', opts: { spreadHit: true } } },
+					],
+				},
+				notes: 'Quiet 0 Spe: moves first under Trick Room. Pixilate Hyper Voice hits both foes; Expanding Force becomes a 120 BP spread move in Psychic Terrain.',
+			},
+			{
+				set: { species: 'Indeedee-F', item: 'Rocky Helmet', ability: 'Psychic Surge',
+					moves: ['Follow Me', 'Helping Hand', 'Trick Room', 'Protect'] },
+				optimize: {
+					natures: ['Relaxed', 'Sassy'], vary: ['hp', 'def', 'spd'], objective: bulk,
+					benches: [
+						{ survive: { attacker: T('Kingambit'), move: 'Iron Head' } },
+						{ survive: { attacker: T('Sneasler'), move: 'Dire Claw' } },
+						{ survive: { attacker: T('Heatran'), move: 'Heat Wave', opts: { spreadHit: false } } },
+					],
+				},
+				notes: 'Second Trick Room setter plus Follow Me. Psychic Terrain blocks Fake Out on the grounded Gardevoir.',
+			},
+			{
+				set: { species: 'Regidrago', item: 'Life Orb', ability: "Dragon's Maw",
+					moves: ['Dragon Energy', 'Draco Meteor', 'Earth Power', 'Protect'] },
+				optimize: {
+					natures: ['Quiet', 'Modest'], vary: ['hp', 'def', 'spa', 'spd'], objective: 'spa',
+					benches: [{ survive: { attacker: T('Primarina'), move: 'Moonblast' } }],
+				},
+			},
+			{
+				set: { species: 'Talonflame', item: 'Sharp Beak', ability: 'Gale Wings', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Tailwind', 'Flare Blitz', 'Brave Bird', 'Protect'] },
+				notes: 'Gale Wings priority Tailwind / Brave Bird at full HP: the fast mode when Trick Room is not wanted.',
+			},
+			{
+				set: { species: 'Terrakion', item: 'Expert Belt', ability: 'Justified', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Rock Slide', 'Close Combat', 'High Horsepower', 'Protect'] },
+			},
+			{
+				set: { species: 'Gengar', item: 'Gengarite', ability: 'Cursed Body', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Shadow Ball', 'Sludge Bomb', 'Icy Wind', 'Protect'] },
+				notes: 'Second Mega option: Shadow Tag traps the opposing pair.',
 			},
 		],
 	},

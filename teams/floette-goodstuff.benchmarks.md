@@ -13,13 +13,10 @@ Modest — 24 hp / 10 def / 32 spa → 173/94/117/227/168/122 (as Floette-Mega)
 
 ## Incineroar @ Sitrus Berry
 
-Impish — 19 hp / 31 def / 16 spd → 189/135/155/90/126/80
+Adamant — 32 hp / 32 atk / 2 def → 202/183/112/90/110/80
 
-- survives 32 SP White Herb Sneasler Close Combat vs. 19 HP / 31 SP Sitrus Berry Incineroar: 158-188 (83.6 - 99.5%) -- 100.0% to 2HKO
-- survives 32 SP Leftovers Primarina Hyper Voice vs. 19 HP / 16 SP Sitrus Berry Incineroar: 158-188 (83.6 - 99.5%) -- 100.0% to 2HKO
-- survives 32 SP Garchompite Z Garchomp-MegaZ Earth Power vs. 19 HP / 16 SP Sitrus Berry Incineroar: 104-124 (55 - 65.6%) -- 19.9% to 2HKO
 
-Throat Chop over Darkest Lariat: it silences Liquid Voice Primarina and Aerilate Salamence, two of the most common spread attackers.
+Attacking spread chosen by simulation (docs/RESULTS.md): the earlier benchmark spread (Impish 19 HP/31 Def/16 SpD, built to survive Sneasler Close Combat) won 55% vs the gauntlet; Adamant 32 HP/32 Atk won 66% (lookahead AI) and 68% vs 66% (greedy AI). 183 Atk Flare Blitz OHKOs AV Rillaboom, Gholdengo and Mega Raichu-Y (100%) and Sneasler (88%); Throat Chop OHKOs Latios and Mega Gengar. Throat Chop over Darkest Lariat: it silences Liquid Voice Primarina and Aerilate Salamence.
 
 ## Rillaboom @ Assault Vest
 
