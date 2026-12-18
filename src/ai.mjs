@@ -6,6 +6,12 @@
 // incoming threat) plus support-move heuristics (Fake Out, Protect, Tailwind,
 // Trick Room, redirection, setup, Encore, ...), then picks the best pair of
 // actions with an overkill penalty. A small exploration rate adds variety.
+//
+// Trick Room: team preview builds a separate Trick Room plan (setter + Pokémon that
+// are good when the slow side moves first) and uses it when it scores clearly better.
+// A side on that plan leads its setter, covers it with Fake Out / Follow Me, sets the
+// room and never cancels its own; opponents focus an unset setter. SearchAI looks two
+// turns ahead whenever Trick Room is at stake.
 import { Dex, toID } from './dex.mjs';
 import { makePokemon, calcDamage, isGrounded } from './damage.mjs';
 
@@ -20,6 +26,7 @@ const TERRAIN_OF = { grassysurge: 'grassy', electricsurge: 'electric', psychicsu
 const TERRAIN_MOVES = { grassyterrain: 'grassy', electricterrain: 'electric', psychicterrain: 'psychic', mistyterrain: 'misty' };
 
 const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+const TR_TURN_VALUE = 0.5; // position value of one turn of Trick Room fully in our favour
 
 export class HeuristicAI {
 	constructor({ epsilon = 0.08, previewNoise = 6 } = {}) {
@@ -28,7 +35,10 @@ export class HeuristicAI {
 	}
 
 	// ----------------------------------------------------------------------------------
-	// Team preview: bring 4, pick leads, plan which Mega to use.
+	// Team preview: bring 4, pick leads, plan which Mega to use, and choose a game
+	// plan. Teams with a Trick Room setter get two candidate plans: the normal one and
+	// a Trick Room plan valued with the speed order reversed (slow Pokémon move
+	// first). The higher-scoring plan is used, and the battle AI plays to it.
 	preview(battle, sideIdx) {
 		const rng = battle.rng;
 		const ours = battle.teams[sideIdx], theirs = battle.teams[1 - sideIdx];
@@ -53,58 +63,75 @@ export class HeuristicAI {
 		// Fraction of (our mon, their mon) speed pairs that Tailwind flips in our favour.
 		const spe = sets => sets.map(st => Math.max(asMega(st, false).stats.spe, asMega(st, true).stats.spe));
 		const os = spe(ours), ts = spe(theirs);
-		let flips = 0, trNet = 0;
-		for (const a of os) for (const b of ts) { if (a <= b && 2 * a > b) flips++; trNet += a < b ? 1 : a > b ? -1 : 0; }
+		let flips = 0;
+		for (const a of os) for (const b of ts) if (a <= b && 2 * a > b) flips++;
 		const twPairs = flips / (os.length * ts.length);
-		const trPairs = trNet / (os.length * ts.length); // >0: Trick Room favours us
 		const foes = theirs.map(s => asMega(s, true));
-		const value = (mon, set, fld) => {
+		const isSetter = i => ours[i].moves.map(toID).includes('trickroom');
+		// Value of one Pokémon against the opposing six. Who moves first matters: a hit
+		// that lands first is worth more, and one taken first hurts more.
+		const value = (mon, set, fld, tr) => {
 			let v = 0;
 			for (const f of foes) {
-				const off = bestExpected(mon, f, fld).pct;
-				const def = bestExpected(f, mon, fld).pct;
-				v += Math.min(off, 100) - 0.8 * Math.min(def, 100);
+				const off = Math.min(bestExpected(mon, f, fld).pct, 100);
+				const def = Math.min(bestExpected(f, mon, fld).pct, 100);
+				const d = mon.stats.spe - f.stats.spe;
+				const first = d === 0 ? 0.5 : (d > 0) !== tr ? 1 : 0;
+				v += off * (0.7 + 0.3 * first) - 0.8 * def * (1 - 0.3 * first);
 			}
 			v /= foes.length;
 			const mv = set.moves.map(toID);
 			if (mv.includes('fakeout')) v += 12;
-			if (mv.includes('tailwind')) v += 6 + 60 * twPairs;
-			if (mv.includes('followme') || mv.includes('ragepowder')) v += 14;
+			if (mv.includes('tailwind')) v += tr ? 0 : 6 + 60 * twPairs;
+			if (mv.includes('followme') || mv.includes('ragepowder')) v += tr ? 20 : 14;
 			if (mv.includes('helpinghand')) v += 3;
 			if (mv.includes('auroraveil') && field.weather === 'snow') v += 18;
 			if (mv.includes('wideguard')) v += 4;
 			if (toID(set.ability) === 'intimidate') v += foes.some(f => ['defiant', 'competitive'].includes(f.ability)) ? 2 : 8;
-			if (mv.includes('trickroom')) v += 70 * trPairs;
+			if (tr && mv.includes('trickroom')) v += 30;
 			return v;
 		};
-		// How much does our weather/terrain help the team as a whole? Credit it to the setter.
-		const fieldGain = ours.reduce((a, s, i) => a + value(asMega(s, true), s, field) - value(asMega(s, true), s, plain), 0);
-		let planned = null, plannedVal = -Infinity;
-		for (const i of megaIdx) {
-			const v = value(asMega(ours[i], true), ours[i], field) + 10;
-			if (v > plannedVal) { plannedVal = v; planned = i; }
-		}
-		const vals = ours.map((s, i) => (i === planned ? plannedVal : value(asMega(s, false), s, field)) + (rng.next() * 2 - 1) * this.previewNoise);
-		for (const st of [wSet, tSet]) if (st && !st.move) vals[st.i] += Math.max(0, fieldGain / 3);
-		const order = ours.map((s, i) => i).sort((a, b) => vals[b] - vals[a]);
-		let bring = order.slice(0, 4);
-		if (planned !== null && !bring.includes(planned)) bring[3] = planned;
-		// leads
-		const leadScore = i => {
-			const s = ours[i], mv = s.moves.map(toID), ab = toID(s.ability);
-			let v = vals[i];
-			if (mv.includes('fakeout')) v += 15;
-			if (mv.includes('tailwind') || (mv.includes('trickroom') && trPairs > 0.1)) v += 12;
-			if (wSet?.i === i || tSet?.i === i) v += 12;
-			if (ab === 'intimidate') v += 5;
-			if (/seed$/.test(toID(s.item))) v += 8;
-			if (mv.includes('followme') || mv.includes('ragepowder')) v += 8;
-			return v + rng.next() * 4;
+		const fieldGain = ours.reduce((a, s) => a + value(asMega(s, true), s, field, false) - value(asMega(s, true), s, plain, false), 0);
+		const noise = ours.map(() => (rng.next() * 2 - 1) * this.previewNoise);
+
+		const makePlan = tr => {
+			let planned = null, plannedVal = -Infinity;
+			for (const i of megaIdx) {
+				const v = value(asMega(ours[i], true), ours[i], field, tr) + 10;
+				if (v > plannedVal) { plannedVal = v; planned = i; }
+			}
+			const vals = ours.map((s, i) => (i === planned ? plannedVal : value(asMega(s, false), s, field, tr)) + noise[i]);
+			for (const st of [wSet, tSet]) if (st && !st.move) vals[st.i] += Math.max(0, fieldGain / 3);
+			const order = ours.map((s, i) => i).sort((a, b) => vals[b] - vals[a]);
+			let bring = order.slice(0, 4);
+			if (planned !== null && !bring.includes(planned)) bring[3] = planned;
+			if (tr && !bring.some(isSetter)) {
+				const best = order.find(isSetter);
+				const drop = [...bring].reverse().find(i => i !== planned);
+				bring[bring.indexOf(drop)] = best;
+			}
+			const leadScore = i => {
+				const st = ours[i], mv = st.moves.map(toID), ab = toID(st.ability);
+				let v = vals[i];
+				if (mv.includes('fakeout')) v += 15;
+				if (!tr && mv.includes('tailwind')) v += 12;
+				if (tr && isSetter(i)) v += 60;
+				if (wSet?.i === i || tSet?.i === i) v += 12;
+				if (ab === 'intimidate') v += 5;
+				if (/seed$/.test(toID(st.item))) v += 8;
+				if (mv.includes('followme') || mv.includes('ragepowder')) v += tr ? 18 : 8;
+				return v + rng.next() * 4;
+			};
+			const leads = [...bring].sort((a, b) => leadScore(b) - leadScore(a)).slice(0, 2);
+			bring = [...leads, ...bring.filter(i => !leads.includes(i))];
+			const score = bring.reduce((a, i) => a + vals[i], 0);
+			return { bring, mega: planned !== null && bring.includes(planned) ? ours[planned] : null, plan: tr ? 'tr' : 'normal', score };
 		};
-		const leads = [...bring].sort((a, b) => leadScore(b) - leadScore(a)).slice(0, 2);
-		bring = [...leads, ...bring.filter(i => !leads.includes(i))];
-		const megaSet = planned !== null && bring.includes(planned) ? ours[planned] : null;
-		return { bring, mega: megaSet };
+		const normal = makePlan(false);
+		if (!ours.some((s, i) => isSetter(i))) return normal;
+		const trPlan = makePlan(true);
+		// Trick Room costs a turn to set and can be stopped, so it must clearly win.
+		return trPlan.score > normal.score + 15 ? trPlan : normal;
 	}
 
 	// ----------------------------------------------------------------------------------
@@ -193,6 +220,12 @@ export class HeuristicAI {
 			a.target.side === b.target.side && a.target.slot === b.target.slot && a.ko && b.ko) s -= 0.4 * Math.min(a.damageValue, b.damageValue);
 		// follow me is pointless if partner protects
 		if ((a.move === 'followme' || a.move === 'ragepowder') && PROTECT.has(b.move)) s -= 20;
+		// Trick Room support: cover the setter with Fake Out or redirection; never set it twice
+		// (the second use would end it).
+		if (a.move === 'trickroom') {
+			if (b.move === 'trickroom') s -= 500;
+			else if (b.move === 'fakeout' || b.move === 'followme' || b.move === 'ragepowder') s += 20;
+		}
 		return s;
 	}
 
@@ -229,7 +262,11 @@ export class HeuristicAI {
 				const cur = this.matchup(battle, m, ctx.foes);
 				for (const b of bench) {
 					const gain = this.matchup(battle, b, ctx.foes) - cur;
-					const score = gain - 25 + (willBeOutsped ? 10 : 0);
+					let score = gain - 25 + (willBeOutsped ? 10 : 0);
+					if (isSetterThreat(battle, m)) score -= 40; // don't abandon the Trick Room plan
+					// under our own room, bring in Pokémon that are slow enough to use it
+					if (battle.field.trickRoom >= 2 && battle.field.trickRoomBy === side.id &&
+						ctx.foes.every(f => battle.speed(b) < battle.speed(f))) score += 10;
 					if (score > 0) out.push({ kind: 'switch', to: b, score });
 				}
 			}
@@ -265,13 +302,23 @@ export class HeuristicAI {
 			const acc = accuracyOf(battle, m, v, mv, id);
 			const frac = Math.min(1, dmg / v.hp);
 			if (isAlly) { value -= frac * 120 + (dmg >= v.hp ? 80 : 0); continue; }
-			const weight = 1 + (ctx.foeThreat.get(v) || 0) / 200;
+			let weight = 1 + (ctx.foeThreat.get(v) || 0) / 200;
+			// Focus a Trick Room setter before it moves (Trick Room goes last).
+			if (isSetterThreat(battle, v)) weight += 0.5;
 			value += acc * (frac * 100 + (dmg >= v.hp ? 45 : 0)) * weight;
 		}
 		if (value === 0 && !spread) return null;
 		if (id === 'fakeout' || id === 'firstimpression') {
 			if (m.activeTurns > 1) return null;
-			if (id === 'fakeout' && t && !t.hasType('Ghost') && t.ability !== 'innerfocus' && value > 0) value += 30 + 0.4 * (ctx.foeThreat.get(t) || 0);
+			if (id === 'fakeout' && t && !t.hasType('Ghost') && t.ability !== 'innerfocus' && value > 0) {
+				value += 30 + 0.4 * (ctx.foeThreat.get(t) || 0);
+				// Cover our Trick Room setter: flinch whoever threatens it most.
+				if (ally && isSetterThreat(battle, ally)) {
+					const toSetter = bestExpected(t, ally, battle.calcField(t, ally)).dmg / ally.hp * 100;
+					value += 20 + 0.5 * Math.min(100, toSetter);
+				}
+			}
+			if (id === 'fakeout' && t && isSetterThreat(battle, t)) value += 25; // stop their room
 		}
 		if (pri <= 0 && willBeOutsped) value *= 0.45;
 		if (mv.self?.boosts && m.item !== 'whiteherb' && m.ability !== 'contrary') value -= 6;
@@ -315,7 +362,15 @@ export class HeuristicAI {
 				const sa = battle.speed(a), sb = battle.speed(b), w = (a.isActive ? 2 : 1) * (b.isActive ? 2 : 1);
 				net += (sa < sb ? w : sa > sb ? -w : 0) * (f.trickRoom ? -1 : 1);
 			}
-			if (f.trickRoom) return net > 0 ? { kind: 'move', move: id, score: 10 + Math.min(60, 5 * net) } : null; // undo the opponent's room
+			if (f.trickRoom) {
+				// Using it again ends the room: only to undo the opponent's.
+				if (side.plan === 'tr' || f.trickRoomBy === side.id) return null;
+				return net > 0 ? { kind: 'move', move: id, score: 10 + Math.min(60, 5 * net) } : null;
+			}
+			if (side.plan === 'tr') {
+				// The game plan: set it, unless the setter is about to be KO'd anyway (it moves last).
+				return { kind: 'move', move: id, score: 70 + Math.min(40, 3 * Math.max(0, net)) - (th.koBy.length ? 25 : 0) };
+			}
 			return net > 0 ? { kind: 'move', move: id, score: 15 + Math.min(80, 6 * net) } : null;
 		}
 		case 'auroraveil': case 'reflect': case 'lightscreen': {
@@ -330,7 +385,8 @@ export class HeuristicAI {
 		case 'followme': case 'ragepowder': {
 			if (!ally) return null;
 			const allyTh = ctx.threat.get(ally) || { max: 0, koBy: [] };
-			const s = Math.min(allyTh.max, 150) * 0.4 + (allyTh.koBy.length ? 20 : 0) - (th.koBy.length ? 25 : 0);
+			let s = Math.min(allyTh.max, 150) * 0.4 + (allyTh.koBy.length ? 20 : 0) - (th.koBy.length ? 25 : 0);
+			if (isSetterThreat(battle, ally)) s += 25; // redirect attacks away from our Trick Room setter
 			return { kind: 'move', move: id, score: s };
 		}
 		case 'helpinghand':
@@ -401,12 +457,16 @@ export class HeuristicAI {
 	}
 
 	// How well `mon` (at current HP) plays into the current foes: positive is good.
+	// Speed-aware: under Trick Room (with at least 2 turns left) the slower side moves first.
 	matchup(battle, mon, foes) {
 		if (!foes.length) return 0;
+		const tr = battle.field.trickRoom >= 2;
 		let off = 0, def = 0;
 		for (const f of foes) {
-			off = Math.max(off, Math.min(100, bestExpected(mon, f, battle.calcField(mon, f)).dmg / f.hp * 100));
-			def = Math.max(def, Math.min(100, bestExpected(f, mon, battle.calcField(f, mon)).dmg / mon.hp * 100));
+			const d = battle.speed(mon) - battle.speed(f);
+			const first = d === 0 ? 0.5 : (d > 0) !== tr ? 1 : 0;
+			off = Math.max(off, (0.75 + 0.25 * first) * Math.min(100, bestExpected(mon, f, battle.calcField(mon, f)).dmg / f.hp * 100));
+			def = Math.max(def, (1 - 0.25 * first) * Math.min(100, bestExpected(f, mon, battle.calcField(f, mon)).dmg / mon.hp * 100));
 		}
 		return off - 0.9 * def + (mon.hpPercent - 50) * 0.2;
 	}
@@ -427,6 +487,17 @@ export class HeuristicAI {
 
 // --------------------------------------------------------------------------------------
 const tgt = mon => ({ side: mon.side.id, slot: mon.slot });
+
+// Trick Room is up, or a side playing for it has a setter on the field.
+function trAtStake(battle) {
+	return battle.field.trickRoom > 0 || battle.allActive().some(m => isSetterThreat(battle, m));
+}
+
+// Is `mon` a Trick Room setter whose side is playing for Trick Room, with the room not up yet?
+function isSetterThreat(battle, mon) {
+	return !battle.field.trickRoom && mon.side.plan === 'tr' && mon.moves.includes('trickroom') &&
+		!mon.volatiles.taunt && mon.item !== 'assaultvest';
+}
 
 function accuracyOf(battle, m, t, mv, id) {
 	if (mv.accuracy === true || m.ability === 'noguard' || t.ability === 'noguard') return 1;
@@ -473,6 +544,9 @@ export class SearchAI extends HeuristicAI {
 
 	chooseActions(battle, sideIdx) {
 		const mine = this.rankPairs(battle, sideIdx).slice(0, this.k);
+		// Trick Room pays off on the turns after it goes up, so when it is at stake look two
+		// turns ahead (the second turn played by the heuristic policy for both sides).
+		const depth = trAtStake(battle) ? 2 : 1;
 		if (mine.length <= 1) return mine[0]?.acts ?? [null, null];
 		const theirs = this.base.rankPairs(battle, 1 - sideIdx).slice(0, this.m);
 		const weights = theirs.map((_, i) => [0.5, 0.3, 0.2, 0.1, 0.1][i] ?? 0.1);
@@ -483,7 +557,7 @@ export class SearchAI extends HeuristicAI {
 				let sum = 0;
 				for (let s = 0; s < this.samples; s++) {
 					const seed = (battle.rng.next() * 2 ** 32) >>> 0;
-					sum += this.rollout(battle, sideIdx, cand.acts, theirs[o]?.acts ?? [null, null], seed);
+					sum += this.rollout(battle, sideIdx, cand.acts, theirs[o]?.acts ?? [null, null], seed, depth);
 				}
 				const ev = sum / this.samples;
 				v += (weights[o] ?? 1) * ev; wsum += weights[o] ?? 1;
@@ -495,7 +569,7 @@ export class SearchAI extends HeuristicAI {
 		return best.acts;
 	}
 
-	rollout(battle, sideIdx, myActs, theirActs, seed) {
+	rollout(battle, sideIdx, myActs, theirActs, seed, depth = 1) {
 		const fixed = (acts, b) => acts.map(a => a && { ...a, mon: b.mirror(a.mon), to: a.to && b.mirror(a.to) });
 		const stub = (idx, acts) => ({
 			chooseActions: b => fixed(acts, b),
@@ -505,6 +579,11 @@ export class SearchAI extends HeuristicAI {
 		const b = battle.clone(seed, ais);
 		b.turn();
 		b.checkWin();
+		if (depth > 1 && b.winner === undefined) {
+			b.ais = [this.base, this.base];
+			b.turn();
+			b.checkWin();
+		}
 		return evaluate(b, sideIdx);
 	}
 }
@@ -536,13 +615,15 @@ export function evaluate(b, sideIdx) {
 		return v;
 	};
 	let v = sideValue(b.sides[sideIdx]) - sideValue(b.sides[1 - sideIdx]);
-	// Trick Room: worth its remaining turns times how much it favours us.
+	// Trick Room: worth its remaining turns times how much it favours us (share of
+	// speed matchups it wins for us; the Pokémon on the field count double).
 	if (b.field.trickRoom > 0) {
 		let net = 0, n = 0;
 		for (const a of b.sides[sideIdx].mons) if (a.alive) for (const c of b.sides[1 - sideIdx].mons) if (c.alive) {
-			const sa = b.speed(a), sc = b.speed(c); net += sa < sc ? 1 : sa > sc ? -1 : 0; n++;
+			const w = (a.isActive ? 2 : 1) * (c.isActive ? 2 : 1);
+			const sa = b.speed(a), sc = b.speed(c); net += w * (sa < sc ? 1 : sa > sc ? -1 : 0); n += w;
 		}
-		if (n) v += 0.06 * b.field.trickRoom * net / n * 4;
+		if (n) v += TR_TURN_VALUE * Math.min(4, b.field.trickRoom) * net / n;
 	}
 	return v;
 }

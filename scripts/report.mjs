@@ -98,7 +98,7 @@ for (const id of gauntlet.filter(id => S.search[id].realWR != null).sort((a, b) 
 L('');
 L('### Reading these results');
 L('');
-L('- **The simulator does not reproduce real win rates.** Real WRs mix team strength with pilot skill. The high-WR lists were also selected for their WR in small samples, while the most-used lists are piloted by many average players and sit near 47–48%. Both AI pilots are much weaker than good players, and weakest with Trick Room, double weather and redirection, which those lists rely on.');
+L('- **The simulator does not reproduce real win rates.** Real WRs mix team strength with pilot skill. The high-WR lists were also selected for their WR in small samples, while the most-used lists are piloted by many average players and sit near 47–48%. Both AI pilots are much weaker than good players, and weakest with double weather, redirection and (despite the dedicated Trick Room plan, see [SIMULATOR.md](SIMULATOR.md)) Trick Room, which those lists rely on.');
 L('- **What the simulation is good for:** comparing teams under identical piloting, finding lopsided matchups, and comparing variants of one team. A result counts as robust only if it holds under both AIs.');
 L('- **Real tournament records remain the primary evidence** for each archetype (see [TEAMS.md](TEAMS.md)).');
 L('');

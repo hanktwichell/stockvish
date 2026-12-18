@@ -5,6 +5,7 @@ import { parseTeam } from '../src/team.mjs';
 import { Battle } from '../src/battle.mjs';
 import { HeuristicAI, SearchAI } from '../src/ai.mjs';
 import { wilson, pearson, spearman } from '../src/tournament.mjs';
+import { Dex } from '../src/dex.mjs';
 
 const team = f => parseTeam(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const FLOETTE = team('teams/floette-goodstuff.txt');
@@ -97,4 +98,58 @@ test('statistics helpers', () => {
 	assert.ok(lo > 40 && lo < 41 && hi > 59 && hi < 60);
 	assert.ok(Math.abs(pearson([1, 2, 3], [2, 4, 6]) - 1) < 1e-12);
 	assert.equal(spearman([1, 2, 3, 4], [10, 30, 20, 40]), 0.8);
+});
+
+// ------------------------------------------------------------------------------
+// Trick Room piloting
+const CAMERUPT = team('meta/gauntlet/g05-camerupt-tr.txt');
+const GARDEVOIR = team('teams/gardevoir-trickroom.txt');
+const SALAMENCE = team('meta/gauntlet/g11-salamence-basculegion.txt');
+const started = (a, b, seed = 1) => { const bt = new Battle([a, b], [new HeuristicAI({ epsilon: 0 }), new HeuristicAI({ epsilon: 0 })], { seed }); bt.start(); return bt; };
+const actsOf = pair => pair.acts.filter(Boolean).map(a => a.move);
+
+test('team preview picks a Trick Room plan for a slow team and leads the setter', () => {
+	const b = started(CAMERUPT, SALAMENCE);
+	assert.equal(b.sides[0].plan, 'tr');
+	assert.ok(b.sides[0].active.some(m => m.moves.includes('trickroom')));
+	assert.equal(b.sides[1].plan, 'normal');
+	assert.equal(started(FLOETTE, ZARD).sides[0].plan, 'normal'); // no setter, no plan
+});
+
+test('a Trick Room side sets the room on turn 1, and never twice in one turn', () => {
+	let set = 0, n = 0;
+	for (let seed = 1; seed <= 20; seed++) {
+		const b = started(GARDEVOIR, SALAMENCE, seed);
+		if (b.sides[0].plan !== 'tr') continue;
+		n++;
+		const best = new HeuristicAI({ epsilon: 0 }).rankPairs(b, 0)[0];
+		const moves = actsOf(best);
+		assert.ok(moves.filter(m => m === 'trickroom').length <= 1);
+		if (moves.includes('trickroom')) set++;
+	}
+	assert.ok(n > 0 && set === n, `set Trick Room in ${set} of ${n} Trick Room-plan games`);
+});
+
+test('a side never cancels its own Trick Room', () => {
+	const b = started(CAMERUPT, SALAMENCE);
+	b.field.trickRoom = 4; b.field.trickRoomBy = 0;
+	const pairs = new HeuristicAI({ epsilon: 0 }).rankPairs(b, 0);
+	assert.ok(pairs.every(p => !actsOf(p).includes('trickroom')));
+});
+
+test('the opponent focuses an unset Trick Room setter', () => {
+	const b = started(SALAMENCE, CAMERUPT);
+	const setter = b.sides[1].active.find(m => m.moves.includes('trickroom'));
+	assert.ok(setter, 'Camerupt team leads its setter');
+	const ai = new HeuristicAI({ epsilon: 0 });
+	const options = b.sides[0].active.flatMap(m => m.moves.filter(x => Dex.move(x).category !== 'Status' && x !== 'fakeout')
+		.map(x => [m, x]));
+	const scores = () => options.map(([m, x]) => ai.attackValue(b, m, Dex.move(x), x, setter, ai.context(b, b.sides[0]), false)?.score ?? 0);
+	const before = scores();
+	b.field.trickRoom = 4; b.field.trickRoomBy = 1;
+	const after = scores();
+	const i = before.findIndex(v => v > 0);
+	assert.ok(i >= 0, 'some attack damages the setter');
+	const down = before[i], up = after[i];
+	assert.ok(down > up * 1.2, `attack on the setter: ${down.toFixed(0)} before the room vs ${up.toFixed(0)} after`);
 });

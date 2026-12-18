@@ -96,7 +96,23 @@ In battle, it scores every move, target and switch option with:
 
 It then picks the best pair of actions, with synergy terms (Helping Hand, overkill, Follow Me + Protect). 8% of the time it makes an exploratory choice.
 
-**SearchAI** (1-turn lookahead, about 35 ms per game)
+**Trick Room plan** (both pilots)
+
+Team preview:
+- Teams with a Trick Room setter get a second candidate plan, valued with the speed order reversed so slow Pokémon move first.
+- The team uses that plan when it scores clearly better than the normal plan (by a margin of 15).
+- On the plan, the team brings a setter and leads with it.
+
+In battle, a side on the plan:
+- sets the room on turn 1;
+- covers the setter: the partner's Fake Out goes to whoever threatens the setter most, and Follow Me / Rage Powder get a bonus;
+- never sets the room twice in one turn and never cancels its own room;
+- doesn't switch the setter out before the room is up;
+- favours Pokémon that are slower than the foes when switching in under its own room.
+
+Opponents focus a setter whose room isn't up yet, and use Fake Out to stop it. Switching and replacement scores are speed-aware: under Trick Room the slower Pokémon is treated as moving first.
+
+**SearchAI** (1-turn lookahead, about 35 ms per game; 2 turns when Trick Room is at stake)
 - Takes the heuristic's best 8 action pairs.
 - For each pair, simulates the coming turn twice against each of the opponent's 3 most likely replies (weights 0.5 / 0.3 / 0.2).
 - Scores each resulting position by:
@@ -104,7 +120,20 @@ It then picks the best pair of actions, with synergy terms (Helping Hand, overki
   - boosts, Tailwind and screen turns, and Trick Room turns times how much the room favours each side;
   - whether the Mega is still unused.
 - Picks the pair with the best 0.7 × expected + 0.3 × worst-case score.
+- When Trick Room is up, or a side playing for it has a setter on the field, it simulates two turns: the candidate turn, then one turn of the heuristic policy for both sides. This is because the room only pays off on the turns after it goes up.
 - In mirror matches on the gauntlet teams it beats the heuristic pilot about 66% of the time.
+
+**Effect of the Trick Room plan.** Every pair of the 23 teams was played twice: once with team A on the new pilot and team B on the previous (committed) pilot, and once with the pilots swapped. Seeds were the same in both versions. The previous pilot playing both sides gives the baseline.
+
+| | Trick Room teams | Other teams | All games |
+|---|---|---|---|
+| Greedy pilot, old → new | 38.1% → **56.3%** | 52.2% → 50.7% | 49.8% → 51.6% |
+| Lookahead pilot, old → new | 40.2% → **44.2%** | 50.5% → 50.0% | 48.7% → 49.0% |
+
+The four Trick Room teams are Camerupt, Mega Heatran, Gardevoir/Gengar and ours.
+- With the greedy pilot the gain is large. Camerupt goes from 19% to 62% against the old pilot. Before the change, Trick Room teams set the room in 1–40% of games; now it's 43–87%.
+- The lookahead pilot gains less. Its opponents also look ahead and focus the setter. A rule forcing it to always set the room made it worse (38.6%), so it decides case by case.
+- Changes for the other teams are within noise.
 
 ## Validation and limits
 
@@ -112,7 +141,7 @@ It then picks the best pair of actions, with synergy terms (Helping Hand, overki
 tournament win rates. Read that comparison with these points in mind:
 
 - **Selection bias.** Real win rates on Pikalytics depend on the players as much as on the team. The high-WR lists in the gauntlet were picked *because* they had a high WR in small samples, so they are biased upwards. The most-used lists are piloted by many average players and sit near 47–48%.
-- **Pilot skill.** Both simulated pilots are far weaker than good human players. They don't predict the opponent and they don't play around Protect. Teams that need precise sequencing (Trick Room, double weather, Shadow Tag) are likely to be under-rated. Straightforward spread-damage teams are likely to be over-rated.
+- **Pilot skill.** Both simulated pilots are far weaker than good human players. They don't predict the opponent and they don't play around Protect. Teams that need precise sequencing (double weather, Shadow Tag and, to a lesser degree since the Trick Room plan was added, Trick Room) are likely to be under-rated. Straightforward spread-damage teams are likely to be over-rated.
 - **Robustness check.** Results are reported under both pilots. A team that does well under both is more convincing than one that only does well under one.
 
 Reproduce:

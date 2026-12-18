@@ -104,12 +104,12 @@ export class Battle {
 		this.logging = log;
 		this.lines = [];
 		this.turnNum = 0;
-		this.field = { weather: null, weatherTurns: 0, terrain: null, terrainTurns: 0, trickRoom: 0 };
+		this.field = { weather: null, weatherTurns: 0, terrain: null, terrainTurns: 0, trickRoom: 0, trickRoomBy: null };
 		this.teams = teams;
 		this.sides = [0, 1].map(i => ({
 			id: i, mons: [], active: [null, null], megaUsed: false, fainted: 0,
 			cond: { tailwind: 0, auroraVeil: 0, reflect: 0, lightScreen: 0 },
-			wideGuard: false, plannedMega: null,
+			wideGuard: false, plannedMega: null, plan: 'normal',
 		}));
 		this.winner = undefined;
 		this.stats = { [0]: { megaTurn: null }, [1]: { megaTurn: null } };
@@ -183,6 +183,7 @@ export class Battle {
 			const side = this.sides[i];
 			side.mons = pick.bring.map((ti, k) => new Mon(this.teams[i][ti], side, k));
 			side.plannedMega = pick.mega ?? null;
+			side.plan = pick.plan ?? 'normal';
 		}
 		const entering = [];
 		for (const side of this.sides) {
@@ -781,6 +782,7 @@ export class Battle {
 		}
 		if (mv.pseudoWeather === 'trickroom') {
 			this.field.trickRoom = this.field.trickRoom ? 0 : 5;
+			this.field.trickRoomBy = this.field.trickRoom ? mon.side.id : null;
 			this.log(`  Trick Room ${this.field.trickRoom ? 'twisted the dimensions' : 'ended'}`);
 			return;
 		}
