@@ -373,3 +373,34 @@ See the log at the end of this file.
     Earlier, a network twice as wide measured the same (0.4281 against 0.4285). Size and shape aren't what limits
     the evaluation; single-game results as targets are (a game's result is the truth plus a coin flip of variance
     about 0.09 per position), and gen 3, trained on the search's own games and closer to the truth, was no stronger.
+  - **Training data for the evaluation** (scored on 981 ground-truth positions from `vtruth`, two seeds, with
+    `vtruth_score.py`, and on held-out Reg M-B human positions, `h_regmb`, 2,131 rows):
+
+    | Network (trained on) | Squared error vs truth | Turns 0-1 R^2 | Human M-B log loss |
+    |---|---|---|---|
+    | gen 2, the default (quick self-play + human games) | 0.0457 | 0.26 | 0.507 |
+    | quick + search self-play, no human games | 0.0421 | 0.30 | 0.534 |
+    | the same, targets half search values / all search values | 0.0426 / 0.0427 | 0.29 / 0.31 | |
+    | quick + search self-play + human games | 0.0442 | 0.32 | 0.513 |
+
+    The data mix trades self-play accuracy against human-game accuracy, and the search's values as targets don't
+    beat results. The self-play-only network in the arena: +14 Elo at 40 ms (520-480, CI -8 to +35) and 200-200 at
+    150 ms, as the error fit predicted (about +8). The default stays: the engine's opponents are people.
+  - **The human model.** Species and move embeddings beside the option features (`fit_human_emb.py`,
+    `search::human::OptionEmb`, the `emb` entry of a policy file) predict held-out choices better: Reg M-B 1.6876
+    against 1.7208, M-B Bo3 1.7094 against 1.7432 (`logacts --score`). In play it changes nothing (800 games each,
+    seed 160, the policy with `emb` loaded; `he=0` and `human:old` switch it off for one player):
+
+    | Engine's prior | vs new bot | vs new bot (likeliest) | vs old bot | vs old bot (likeliest) |
+    |---|---|---|---|---|
+    | new model | 96.6% | 84.9% | 96.6% | 85.9% |
+    | old model | 96.8% | 85.6% | 98.0% | 87.0% |
+
+    A 2% better prediction of people's choices buys nothing measurable, even against a bot that plays the better
+    model; the prior's gain comes from the habits both models share. The default policy stays as it was.
+  - **Summary.** Every lever measured: search time (+14 Elo for 25 times the time), evaluation size and shape (no
+    gain), evaluation targets and data (at most +14 Elo in self-play, at a cost on human games; a perfect evaluation
+    about +100 by extrapolation), team preview (the human preview network: no gain), the human model (no gain in
+    play), team building (runs 6 and 7: no team beats A), the human prior's weight (more exploitation means more
+    exploitable; the adaptive version trades 2.5 points for safety). What is left is what self-play can't show:
+    how real players differ from the logged-play bots, which only games against people will measure.

@@ -49,10 +49,11 @@ regularly (`docs/agent2/STATUS.md`).
 
 1. Live games against people (Showdown ladder through `harness/ladder.js`, or the owner on Champions with
    `advise.py`) to measure what the simulator can't: how the engine does against human play.
-2. In self-play the measured headroom is in the evaluation, mostly the opening (turns 0-1): a network that sees
-   each pairing of Pokémon directly, trained toward the search's values and scored against `vtruth`'s ground truth
-   (`tools/train/vtruth_score.py`). Beyond that, play against people is where the gains will show: live games,
-   then the human policy refitted on them.
+2. Self-play headroom is measured, not assumed (`docs/ENGINE.md`, headroom audit, Dec 17-18): more time,
+   a pairwise or wider value network, search-value targets, other data mixes, a better-predicting human model and
+   the human preview network each measure within about +15 Elo of what we have, and a perfect evaluation would be
+   worth at most about +100 by extrapolation. Play against people is where the next gains will show: live games,
+   then the human policy and the value network refitted on them.
 3. The remaining real-team differences (above), found with `difftrace` on `teams/real/*.txt`.
 4. New sets for the pool as the Reg M-D meta settles (rerun `tools/real_pool.py` and `tools/blend_real.py` when
    `teams/real` grows).
