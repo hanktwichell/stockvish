@@ -177,11 +177,11 @@ impl Battle {
             return 50 + 50 * (self.sides[src.side as usize].fainted_total as u32).min(100);
         }
         if id == k.m_lowkick || id == k.m_grassknot {
-            let w = self.weight(target);
+            let w = self.weight_vs(target, Some((src, id)));
             return if w >= 2000 { 120 } else if w >= 1000 { 100 } else if w >= 500 { 80 } else if w >= 250 { 60 } else if w >= 100 { 40 } else { 20 };
         }
         if id == k.m_heatcrash || id == k.m_heavyslam {
-            let r = self.weight(src) / self.weight(target).max(1);
+            let r = self.weight(src) / self.weight_vs(target, Some((src, id))).max(1);
             return if r >= 5 { 120 } else if r >= 4 { 100 } else if r >= 3 { 80 } else if r >= 2 { 60 } else { 40 };
         }
         if id == k.m_eruption || id == k.m_waterspout || id == k.m_dragonenergy {
@@ -269,10 +269,18 @@ impl Battle {
     }
 
     pub fn weight(&self, p: Pos) -> u32 {
+        self.weight_vs(p, None)
+    }
+
+    /// getWeight during a move: the target's Heavy Metal / Light Metal (breakable) don't count against Mold Breaker.
+    pub fn weight_vs(&self, p: Pos, by: Option<(Pos, MoveId)>) -> u32 {
         let m = self.m(p);
         let k = ids();
         let mut w = m.weight_hg;
-        let a = self.ability(p);
+        let a = match by {
+            Some((src, mid)) if src != p => self.target_ability(p, src, mid),
+            _ => self.ability(p),
+        };
         if a == k.a_heavymetal {
             w *= 2;
         } else if a == k.a_lightmetal {
@@ -428,8 +436,8 @@ impl Battle {
                 m = chain(m, 4506);
             }
         }
-        // the 'gem' volatile (a Normal Gem used up by this move)
-        if am.gem {
+        // the 'gem' volatile (a Normal Gem used up this turn by this or an earlier move of the user)
+        if am.gem || (s.vol.gem && !self.future_src_inactive) {
             m = chain(m, 5325);
         }
         // terrain
@@ -539,7 +547,7 @@ impl Battle {
         if it == k.i_scopelens {
             crit_ratio += 1;
         }
-        if it == k.i_leek && dex().sp(s.species).base_species == "farfetchd" {
+        if it == k.i_leek && matches!(dex().sp(s.species).base_species.as_str(), "farfetchd" | "sirfetchd") {
             crit_ratio += 2;
         }
         if sa == k.a_merciless && matches!(t.status, Status::Psn | Status::Tox) {

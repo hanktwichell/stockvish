@@ -465,6 +465,7 @@ impl Battle {
         let it = self.take_item(a);
         self.mm(p).item = it;
         cx.add(|| format!("|-activate|{}|ability: Symbiosis|{}|[of] {}", self.ident(a), dex().item(it).name, self.ident(p)));
+        self.item_gained(cx, p);
     }
 
     /// eatItem(true): eats the held berry whatever the HP (Stuff Cheeks).
@@ -501,6 +502,10 @@ impl Battle {
     /// Unburden's onAfterUseItem/onTakeItem: the 'unburden' volatile is added only while the
     /// holder has Unburden (it ends with the ability)
     pub fn mark_item_lost(&mut self, p: Pos) {
+        // a held Metronome whose volatile was dropped (Magic Room) is gone: one held anew starts again (its Start)
+        if self.m(p).vol.metro_off == 1 {
+            self.mm(p).vol.metro_off = 2;
+        }
         if self.ability(p) == ids().a_unburden {
             self.mm(p).item_lost = true;
         }
@@ -658,6 +663,30 @@ impl Battle {
         }
         if it == k.i_leppaberry {
             self.leppa_restore(p, mult == 2);
+        }
+    }
+
+    /// setItem's Start event for a Pokémon that just got an item (Trick, Recycle, Thief, Symbiosis, Pickpocket,
+    /// Magician, Pickup). Start runs even with the item ignored (Magic Room, Klutz): White Herb is used then; the
+    /// terrain seeds check ignoringItem themselves.
+    pub fn item_gained(&mut self, cx: &mut Ctx, p: Pos) {
+        if !self.is_active_alive(p) {
+            return;
+        }
+        if self.m(p).item == ids().i_whiteherb {
+            if self.m(p).boosts.iter().any(|&b| b < 0) {
+                // useItem's Use event is suppressed with the item ignored: used up, the drops stay
+                let used = self.item(p) != NO_ITEM;
+                self.consume_item(cx, p);
+                for b in self.mm(p).boosts.iter_mut().filter(|_| used) {
+                    if *b < 0 {
+                        *b = 0;
+                    }
+                }
+                cx.add(|| format!("|-enditem|{}|White Herb", self.ident(p)));
+            }
+        } else {
+            self.terrain_seed(cx, p);
         }
     }
 

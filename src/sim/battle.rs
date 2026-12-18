@@ -30,6 +30,7 @@ fn empty_action() -> Action {
         target_loc: 0,
         tiebreak: 0,
         mega: false,
+        orig: 0xFF,
     }
 }
 
@@ -74,6 +75,8 @@ impl Battle {
             faint_counter: 0,
             move_not_fail: false,
             move_try_ok: false,
+            move_orig: 0xFF,
+            sub_blocked_all: false,
             bouncing: false,
             pp_caller: None,
             sleep_talk_call: false,
@@ -223,7 +226,27 @@ impl Battle {
         a.priority = pri;
         a.frac_priority = frac;
         a.speed = self.action_speed(p);
-        self.insert_action(cx, a);
+        // queue.changeAction resolves the new choice: Focus Punch and Beak Blast bring their priorityChargeMove
+        // action (order 107) first, and insertChoice places the actions together where the first one sorts (the
+        // move finds its place at the next re-sort)
+        let mv = self.m(p).moves[ms as usize];
+        if mv == ids().m_focuspunch || mv == ids().m_beakblast {
+            let c = Action { kind: ActionKind::Charge, order: ORDER_CHARGE, priority: 0, frac_priority: 0, mega: false, tiebreak: 0, ..a };
+            self.insert_action(cx, c);
+            let n = self.qlen as usize;
+            let at = (0..n).find(|&i| {
+                let q = &self.queue[i];
+                q.kind == ActionKind::Charge && q.side == p.side && q.slot == p.slot && q.mon == me
+            }).map_or(n, |i| i + 1);
+            assert!(n < MAX_QUEUE, "action queue full");
+            for i in (at..n).rev() {
+                self.queue[i + 1] = self.queue[i];
+            }
+            self.queue[at] = a;
+            self.qlen += 1;
+        } else {
+            self.insert_action(cx, a);
+        }
     }
 
     /// queue.prioritizeAction for a new action: it goes first.
@@ -251,6 +274,12 @@ impl Battle {
 
     fn start_turn(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
         self.qlen = 0;
+        // the 'gem' volatiles (duration 1) ended with the last turn's residuals
+        for s in 0..2 {
+            for i in 0..self.sides[s].mons.len() {
+                self.sides[s].mons[i].vol.gem = false;
+            }
+        }
         let mut idx = 0u32;
         for s in 0..2 {
             for slot in 0..2 {
@@ -276,6 +305,7 @@ impl Battle {
                             target_loc: 0,
                             tiebreak: tbv,
                             mega: false,
+                            orig: 0xFF,
                         });
                     }
                     SlotChoice::Move { slot: ms, target, mega } => {
@@ -300,6 +330,7 @@ impl Battle {
                                 target_loc: 0,
                                 tiebreak: tbv,
                                 mega: false,
+                                orig: 0xFF,
                             });
                         }
                         if mega && self.m(p).can_mega.is_some() && !self.sides[s].mega_used {
@@ -317,6 +348,7 @@ impl Battle {
                                 target_loc: 0,
                                 tiebreak: tbv,
                                 mega: true,
+                                orig: 0xFF,
                             });
                         }
                         let tbv = tb(cx, idx);
@@ -349,6 +381,7 @@ impl Battle {
                                 target_loc: 0,
                                 tiebreak: tbv,
                                 mega: false,
+                                orig: 0xFF,
                             });
                         }
                         self.push_action(Action {
@@ -364,6 +397,10 @@ impl Battle {
                             target_loc: target,
                             tiebreak: tbv,
                             mega: false,
+                            orig: p
+                                .from_loc(target)
+                                .and_then(|q| self.mon(q).map(|m| (q.side << 4) | m.team_index))
+                                .unwrap_or(0xFF),
                         });
                     }
                     SlotChoice::Pass => {}
@@ -765,7 +802,9 @@ impl Battle {
                     return false;
                 }
                 self.active_move = None;
+                self.move_orig = a.orig;
                 self.run_move(cx, p, a.arg, a.target_loc, a.priority);
+                self.move_orig = 0xFF;
                 // clearActiveMove at the action's end
                 if let Some(am) = self.active_move.take() {
                     self.last_move = Some(am);
@@ -2329,6 +2368,7 @@ impl Battle {
                         let mm = self.mm(p);
                         mm.item = it;
                         mm.item_lost = false;
+                        self.item_gained(cx, p);
                     }
                 }
                 // Harvest: in sun, or half the time, the last berry eaten grows back

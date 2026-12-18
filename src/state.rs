@@ -81,6 +81,9 @@ pub enum ProtectKind {
 #[derive(Copy, Clone, Debug)]
 pub struct Volatiles {
     pub protect: ProtectKind,
+    /// The 'gem' volatile (duration 1: a Gem used up this turn): every move of the user until the end of the turn
+    /// gets x1.3, a Future Sight landing at the end of it too; Thief and Magician take nothing meanwhile.
+    pub gem: bool,
     /// Disguise took a hit; Mimikyu changes forme on the next Update.
     pub disguise_busted: bool,
     /// Ghost-type Curse: a quarter of max HP each turn.
@@ -237,6 +240,7 @@ impl Default for Volatiles {
     fn default() -> Self {
         Volatiles {
             protect: ProtectKind::None,
+            gem: false,
             disguise_busted: false,
             berserk_hold: false,
             curse: false,
@@ -689,6 +693,9 @@ pub struct Action {
     /// Random tiebreak key (Showdown shuffles speed ties).
     pub tiebreak: u32,
     pub mega: bool,
+    /// Move: the Pokémon at the target location when the action was made (side << 4 | team index), or 0xFF
+    /// (Showdown's originalTarget, which Snipe Shot, Stalwart and Propeller Tail follow).
+    pub orig: u8,
 }
 
 pub const MAX_QUEUE: usize = 12;
@@ -726,6 +733,10 @@ pub struct Battle {
     /// Transient: the move being used was stopped without failing (Showdown's NOT_FAIL / moveThisTurnResult null).
     pub move_not_fail: bool,
     pub move_try_ok: bool,
+    /// The running move action's original target (Action::orig), taken by the first getTarget of its move.
+    pub move_orig: u8,
+    /// The last spreadMoveHit's targets were all stopped by substitutes (a status move): no runMoveEffects.
+    pub sub_blocked_all: bool,
     /// Transient: the next use_move is a move bounced by Magic Bounce / Magic Coat.
     pub bouncing: bool,
     /// Transient: the next use_move is called by this move (Sleep Talk, Copycat...): Pressure takes the caller's PP.

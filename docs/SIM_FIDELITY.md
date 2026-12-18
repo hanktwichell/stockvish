@@ -43,6 +43,7 @@ value f.
 | batch 25 | 18 | 200 | 200 | 200 |
 | batch 26 | 18 | 200 | 200 | 200 |
 | batch 27 | 18 | 200 | 200 | 200 |
+| batch 28 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -352,10 +353,34 @@ value f.
   (Spicy Spray against a Future Sight) does nothing until the next (Showdown collects the handlers first); and a
   fainted Pokémon left in its slot still has its ability, item and (with no replacement) status handlers in the
   end-of-turn sort, at its Speed when it fainted, which moves where speed ties land.
+- Batch 28: coverage-fuzz seeds 51 to 75 (52 from 200 / 199 / 200, 53 from 200 / 200 / 199, 55 from
+  199 / 200 / 200, 58 from 200 / 199 / 199, 60 from 199 / 200 / 199, 61 from 199 / 200 / 200, 63 from
+  199 / 200 / 200, 65 from 200 / 199 / 198, 68 from 200 / 200 / 199, 69 from 199 / 200 / 200, 70 from
+  200 / 200 / 199, 71 from 200 / 200 / 199, 72 from 200 / 199 / 200, 74 from 200 / 199 / 198, 75 from
+  200 / 199 / 200) to 200 / 200 / 200.
+  Fixed: Encore onto Focus Punch or Beak Blast adds the charge action before the move (queue.changeAction's
+  priorityChargeMove); a move at a fainted foe with no foe left is still drawn by Storm Drain or Lightning Rod
+  (getRandomTarget falls back to the first foe slot); Effect Spore is a powder (Grass, Overcoat, Safety Goggles);
+  the Metronome item starts again when a Pokémon gets it back (Magic Room, then Trick). Snipe Shot ignores
+  redirection, and Snipe Shot and any move of a Stalwart or Propeller Tail user follow the Pokémon first aimed at
+  through an Ally Switch (Showdown's originalTarget, kept on the move action). A status move stopped by a
+  Substitute logs '-fail' and still counts as a hit for 0 (the move didn't fail: Temper Flare and Stomping Tantrum
+  aren't doubled next turn); a Moonlight, Morning Sun, Synthesis or Shore Up at full HP is NOT_FAIL, not a
+  failure, for the same reason. A two-turn move called by another move (Copycat) keeps its first turn's target
+  for the second; and the Leek raises Sirfetch'd's critical-hit stage as well as Farfetch'd's. A Memento a
+  substitute stopped doesn't faint its user (selfdestruct 'ifHit' runs in runMoveEffects only). Topsy-Turvy on a
+  target with no stat changes fails (a failure for Stomping Tantrum). Throat Chop also stops a sound move Sleep
+  Talk calls (its onModifyMove). Grass Knot, Low Kick, Heat Crash and Heavy Slam ignore the target's Light Metal
+  or Heavy Metal against Mold Breaker. An item a Pokémon gets (Trick, Switcheroo, Recycle, Thief, Covet,
+  Symbiosis, Pickpocket, Magician, Pickup) runs its Start: a terrain seed is used at once in its terrain, and a
+  White Herb is used up even under Magic Room (where its Use is suppressed, so the drops stay). A Normal Gem's
+  boost is a volatile until the end of the turn: a Future Sight its user set lands with it that turn, and Thief
+  and Magician take nothing meanwhile. And a hit that wins the game still runs the end of the hit loop (an
+  Eject Button is used up).
 
 ## Known remaining mismatches
 
-None show up in the 200-game coverage-fuzz runs of seeds 1 to 50, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game coverage-fuzz runs of seeds 1 to 75, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform
