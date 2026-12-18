@@ -1,7 +1,7 @@
 # Recommended teams (Reg M-D, December 2026)
 
 Built by the engine's team builder (`teambuild`) against the 61 published Reg M-D tournament teams in `teams/real`
-(Las Vegas Regional and online events, collected by agent 2) and the ladder's usage, then checked with stronger
+(Las Vegas Regional and online events, collected by agent 2; 84 teams since the 23 of Dec 16-17 were added) and the ladder's usage, then checked with stronger
 players and in Showdown's own simulator. The pastes are in `teams/recommended.txt` (both pass Showdown's validator
 for `gen9championsvgc2026regmd`); the "EVs" are Champions' stat points.
 
@@ -172,6 +172,8 @@ Within one row the teams met the same opponents with the same seeds.
 | Showdown, agent 2's heuristic player on both sides (400 games) | | 66% | 68% |
 | Against agent 2's 100 usage-v2 teams (not in the build's gauntlet), quick (200 games) | | 83% | 75% |
 | Our simulator, the value-network engine with the human prior (search 20 ms) on both sides (600 games, Dec 17) | 78% | 71% | |
+| The same against the 61 teams, Dec 18 (600 games) | 76% (A-Volcarona 81%) | 68% | |
+| The same against the 23 newer teams of Dec 16-17 (`online-2026-12b.txt`), sim with the Dec 18 fixes (600 games) | 83% (A-Volcarona 83%) | 71% | |
 
 Against good play expect these teams to be modest favourites against the published tournament teams (55-65% in
 Showdown with the engine on both sides), not crushing ones: the stronger the players, the smaller a team's edge.
