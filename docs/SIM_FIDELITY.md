@@ -41,6 +41,7 @@ value f.
 | batch 23 | 18 | 200 | 200 | 200 |
 | batch 24 | 18 | 200 | 200 | 200 |
 | batch 25 | 18 | 200 | 200 | 200 |
+| batch 26 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -304,10 +305,34 @@ value f.
   Ghost-type Curse's cost are Showdown's directDamage (Magic Guard doesn't stop them, and Assurance doesn't count
   them as being hurt); a target dropped from the hit list (a substitute's, or an ally a Pollen Puff couldn't heal)
   gets no after-hit effects (Red Card, Eject Button, Color Change, Berserk), judged by the last hit.
+- Batch 26: coverage-fuzz seeds 18 to 30 (18 to 20 first, then 21 to 30: 21 from 199 / 200 / 200, 22 from
+  198 / 199 / 199, 23 from 200 / 200 / 199, 24 from 200 / 199 / 200, 25 from 198 / 200 / 200, 28 from
+  197 / 199 / 200, 29 from 200 / 198 / 200, 30 from 200 / 200 / 199) to 200 / 200 / 200. Fixed: a rampage lock
+  that didn't run this turn ends (confusing on its last turn) even when its user fell asleep; Binding Band's 1/6
+  is fixed when the trap starts; Soak fails on a pure Water type only without an added type; Healing Wish and
+  Lunar Dance waiting in a slot heal whoever Ally Switch moves into it; an Ally Switch user's end-of-move
+  bookkeeping follows it to its new slot (its partner's rampage lock was ticking twice); Mold Breaker gets past
+  Aroma Veil on Attract (Attract had a second, unbreakable check), and Aroma Veil blocks Cute Charm and Cursed
+  Body silently; Telepathy logs its block; a Round moved up by a Mold Breaker user's Round ignores abilities too
+  (Showdown copies the sourceEffect's ignoreAbility), and an Instructed Round isn't doubled again; Emergency Exit
+  reacts to entry hazards on switching in (runSwitch's EmergencyExit, for the switch action and the first of a
+  batch); a charge or rampage another move called (Copycat) is offered as the lone move and ordered by its own
+  priority, not the chosen slot's; a Choice-locked Pokémon fails a called charge or rampage that isn't its locked
+  move (choicelock's onBeforeMove, no PP); a Pollen Puff that can't heal its ally still breaks a Focus Punch;
+  Heal Bell spares active allies with Soundproof or Good as Gold and fails when it cures nobody; a Mold Breaker
+  move user ignores its target's ally's Sweet Veil, Pastel Veil and Flower Veil (Rest beside a Sweet Veil);
+  Ripen remembers a resist berry eaten outside the damage step (Teatime, Fling, Bug Bite) and halves the next hit;
+  Rocky Helmet (onDamagingHitOrder 2) comes before the unordered damaging-hit abilities, so Wandering Spirit can't
+  hand its holder Klutz first; Misty Terrain doesn't stop Yawn (only its sleep), Electric Terrain does; when the
+  last foe to damage a Pokémon leaves the field, Metal Burst and Comeuppance fall back to the last hit from a foe
+  still there (Showdown's attackedBy forgets attackers no longer active at the turn's start); a flung White Herb
+  clears the target's stat drops, and a flung Mental Herb its Attract, Taunt, Encore, Torment, Disable and Heal
+  Block (the items' fling.effect). difftest.js:
+  DIFF_EVAL="STEP:JS" prints a JavaScript expression evaluated on Showdown's battle before that step.
 
 ## Known remaining mismatches
 
-None show up in the 200-game coverage-fuzz runs of seeds 1 to 17, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game coverage-fuzz runs of seeds 1 to 30, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform
@@ -316,7 +341,11 @@ the random games to have shown a mismatch:
   and Expanding Force corner cases; Counter called through another move (Showdown needs it chosen); a locked
   Electro Shot with no foe left (Showdown retargets it to the ally, where Lightning Rod can draw it; the sim fails
   it).
-- Emergency Exit after a switch-in's hazard damage (Showdown's runSwitch EmergencyExit) isn't implemented.
+- Emergency Exit after hazard damage on a forced switch-in (Roar, Red Card: Showdown's dragIn runs no
+  EmergencyExit check either) and on switch-ins after the first of a batch (Showdown checks only the action's own
+  Pokémon) matches Showdown; at the end of a turn, an Emergency Exit from a replacement's hazard damage may not yet
+  ask for its slot.
+- An Instruct used by a Mold Breaker Pokémon doesn't pass ignoreAbility to the instructed move (Showdown does).
 - Frisk only logs.
 - A chosen switch by a Pokémon that fainted earlier in the turn, and Mega Evolution of a fainted Pokémon, follow
   the simple path, not Showdown's exact action skipping.

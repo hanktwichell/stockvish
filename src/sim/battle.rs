@@ -391,10 +391,24 @@ impl Battle {
 
     /// The priority part of Showdown's getActionSpeed (ModifyPriority: Prankster, Gale Wings, Triage, Grassy
     /// Glide), recomputed whenever the queue is re-sorted.
+    /// The move a move action will use: a charging or locked move (one Copycat or another caller picked has no
+    /// slot of its own) replaces the chosen slot, as Showdown's chooseMove does with getLockedMove.
+    pub fn action_move_id(&self, p: Pos, ms: u8) -> MoveId {
+        let k = ids();
+        let m = self.m(p);
+        if let Some((mv, _)) = m.vol.charging {
+            return mv;
+        }
+        if let Some((mv, _, _)) = m.vol.locked_move {
+            return mv;
+        }
+        if ms == 4 { k.m_struggle } else { m.moves[ms as usize] }
+    }
+
     pub fn move_base_priority(&self, p: Pos, ms: u8) -> i8 {
         let k = ids();
         let m = self.m(p);
-        let id = if ms == 4 { k.m_struggle } else { m.moves[ms as usize] };
+        let id = self.action_move_id(p, ms);
         let mv = dex().mv(id);
         let mut pri = mv.priority;
         let ab = self.ability(p);
@@ -417,7 +431,7 @@ impl Battle {
     /// Triage; fractional priority from Quick Claw / Lagging Tail / Stall.
     pub fn move_priority(&self, p: Pos, ms: u8, cx: &mut Ctx) -> (i8, i8) {
         let k = ids();
-        let id = if ms == 4 { k.m_struggle } else { self.m(p).moves[ms as usize] };
+        let id = self.action_move_id(p, ms);
         let mv = dex().mv(id);
         let pri = self.move_base_priority(p, ms);
         let ab = self.ability(p);
@@ -608,10 +622,15 @@ impl Battle {
             all.extend_from_slice(&ins);
             ins = all;
         }
+        let hp0 = ins.first().map(|&p| self.m(p).hp as u32);
         self.run_switch_effects(cx, &ins);
         self.resolve_faints(cx);
         if self.ended {
             return;
+        }
+        // runAction's tail for the first runSwitch action of the batch: Emergency Exit (only for action.pokemon)
+        if let (Some(&p), Some(h)) = (ins.first(), hp0) {
+            self.emergency_exit(cx, p, h);
         }
         if self.mid_turn && self.request_flagged_switches() {
             return;
@@ -705,7 +724,13 @@ impl Battle {
                     return true;
                 }
                 self.switch_in(cx, p, a.arg, true);
+                let hp0 = self.m(p).hp as u32;
                 self.run_switch_effects(cx, &[p]);
+                // runAction's tail for the runSwitch action: faints, then Emergency Exit for the switcher (hazards)
+                self.resolve_faints(cx);
+                if !self.ended {
+                    self.emergency_exit(cx, p, hp0);
+                }
             }
             ActionKind::Mega => {
                 if self.mon(p).map_or(true, |m| m.team_index != a.mon || !m.alive()) {
@@ -809,6 +834,7 @@ impl Battle {
         let ao = self.ability_order;
         self.mm(p).ability_order = ao;
         self.mm(p).vol.protean_used = false;
+        self.mm(p).vol.berry_weaken = false;
         // Unburden's onEnd removes the 'unburden' volatile
         if self.m(p).ability != ids().a_unburden {
             self.mm(p).item_lost = false;
@@ -922,6 +948,7 @@ impl Battle {
         v.partial_trap = f.partial_trap;
         v.trap_source = f.trap_source;
         v.ptrap_source = f.ptrap_source;
+        v.ptrap_big = f.ptrap_big;
         v.charge = f.charge;
         v.throat_chop = f.throat_chop;
         v.tar_shot = f.tar_shot;
@@ -1095,7 +1122,7 @@ impl Battle {
     }
 
     /// Healing Wish / Lunar Dance's onSwap: heals the Pokémon coming in, if it needs it; otherwise the wish waits.
-    fn healing_wish_swap(&mut self, cx: &mut Ctx, p: Pos) {
+    pub(crate) fn healing_wish_swap(&mut self, cx: &mut Ctx, p: Pos) {
         let (s, sl) = (p.side as usize, p.slot as usize);
         let kind = self.sides[s].healing_wish[sl];
         let m = self.m(p);
@@ -1673,6 +1700,7 @@ impl Battle {
                 m.vol.magic_coat = false;
                 m.vol.quash = false;
                 m.vol.round_boost = false;
+                m.vol.round_ignore = false;
                 if !m.vol.stall_active {
                     m.vol.stall_counter = 1;
                 }
@@ -1822,21 +1850,22 @@ impl Battle {
             self.end_roost();
             self.residual_side_field(cx);
         }
-        // lockedmove's onResidual (no order: after the others) and its duration: a lock whose move didn't run this
-        // turn (flinch, paralysis...) ends, confusing on what was its last turn; sleep ends it without confusion
+        // lockedmove's duration and onResidual (no order: after the others): a lock whose move didn't run this
+        // turn (flinch, paralysis, sleep...) expires first, confusing on what was its last turn; one whose move ran
+        // ends without confusion if its user is asleep now
         for p in Battle::all_positions() {
             if !self.is_active_alive(p) {
                 continue;
             }
             let m = self.m(p);
             if let Some((_, left, _)) = m.vol.locked_move {
-                if m.status == Status::Slp {
-                    self.mm(p).vol.locked_move = None;
-                } else if !m.vol.lock_used {
+                if !m.vol.lock_used {
                     self.mm(p).vol.locked_move = None;
                     if left <= 1 {
                         self.try_confuse(cx, p, None, None);
                     }
+                } else if m.status == Status::Slp {
+                    self.mm(p).vol.locked_move = None;
                 }
             }
             self.mm(p).vol.lock_used = false;
@@ -2114,10 +2143,7 @@ impl Battle {
                     if left == 0 {
                         self.mm(p).vol.ptrap_source = None;
                     } else {
-                        let big = m.vol.ptrap_source.map_or(false, |(s, i)| {
-                            let sm = &self.sides[s as usize].mons[i as usize];
-                            sm.item == k.i_bindingband
-                        });
+                        let big = m.vol.ptrap_big;
                         self.damage(cx, p, (maxhp / if big { 6 } else { 8 }).max(1), Cause::Other);
                     }
                 }
@@ -2419,10 +2445,20 @@ impl Battle {
                 m.vol.counter_hit = None;
                 m.vol.mirror_coat_hit = None;
                 // (attackedBy: an attacker no longer on the field is forgotten at the turn's end)
+                for o in m.vol.older_foe_hits.iter_mut() {
+                    if o.map_or(false, |h| !src_on[h.0.side as usize][h.2 as usize]) {
+                        *o = None;
+                    }
+                }
+                if m.vol.older_foe_hits[0].is_none() {
+                    m.vol.older_foe_hits = [m.vol.older_foe_hits[1], None];
+                }
                 if let Some(h) = m.vol.last_foe_hit.as_mut() {
                     h.2 = false;
                     if !src_on[h.0.side as usize][h.3 as usize] {
-                        m.vol.last_foe_hit = None;
+                        // the latest hit from an attacker still on the field takes its place
+                        m.vol.last_foe_hit = m.vol.older_foe_hits[0].map(|o| (o.0, o.1, false, o.2));
+                        m.vol.older_foe_hits = [m.vol.older_foe_hits[1], None];
                     }
                 }
                 if !m.fainted {

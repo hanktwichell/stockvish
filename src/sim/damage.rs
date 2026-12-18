@@ -853,6 +853,11 @@ impl Battle {
                 }
             }
         }
+        // Ripen's onSourceModifyDamage (priority -1): a resist berry eaten earlier halves this hit
+        if src != target && self.m(target).vol.berry_weaken && self.ability(target) == k.a_ripen {
+            self.mm(target).vol.berry_weaken = false;
+            m = chain(m, 2048);
+        }
         if m != M1 {
             dmg = apply_mod(dmg, m);
         }

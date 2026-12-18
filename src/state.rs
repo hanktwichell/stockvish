@@ -138,12 +138,17 @@ pub struct Volatiles {
     pub mirror_coat_hit: Option<(Pos, u16)>,
     /// The last foe's move that damaged it since it came in (getLastDamagedBy(true)): slot, HP lost, this turn.
     pub last_foe_hit: Option<(Pos, u16, bool, u8)>,
+    /// Earlier foes' last damaging hits (most recent first, one per foe, not the current one's): Showdown's
+    /// attackedBy forgets an attacker that left the field, and getLastDamagedBy then falls back to these.
+    pub older_foe_hits: [Option<(Pos, u16, u8)>; 2],
     pub focus_energy: bool,
     pub leech_seed: Option<(u8, u8)>,
     pub partial_trap: u8,
     pub trap_source: Option<(u8, u8)>,
     /// The partial trap's source (Fire Spin, Whirlpool...), apart from a Block / Mean Look source.
     pub ptrap_source: Option<(u8, u8)>,
+    /// The partial trap's damage is a sixth (its source held Binding Band when it started: boundDivisor)
+    pub ptrap_big: bool,
     pub destiny_bond: bool,
     pub endure: bool,
     pub roost: bool,
@@ -178,6 +183,12 @@ pub struct Volatiles {
     pub attract: Option<(u8, u8)>,
     /// Round moved this Pokémon's Round up (its sourceEffect): double power.
     pub round_boost: bool,
+    /// The Round that moved this one up ignored abilities (Mold Breaker): Showdown copies the sourceEffect's
+    /// ignoreAbility onto this Round.
+    pub round_ignore: bool,
+    /// Ripen's abilityState.berryWeaken: it ate a resist berry (outside the damage step, e.g. through Teatime), so
+    /// the next damage it takes is halved.
+    pub berry_weaken: bool,
     /// Move slots used since switching in (Showdown's moveSlot.used; Last Resort).
     pub moves_used: u8,
     pub focus_punch: bool,
@@ -264,9 +275,11 @@ impl Default for Volatiles {
             counter_hit: None,
             mirror_coat_hit: None,
             last_foe_hit: None,
+            older_foe_hits: [None; 2],
             focus_energy: false,
             leech_seed: None,
             partial_trap: 0,
+            ptrap_big: false,
             trap_source: None,
             ptrap_source: None,
             destiny_bond: false,
@@ -298,6 +311,8 @@ impl Default for Volatiles {
             slow_start: 0,
             attract: None,
             round_boost: false,
+            round_ignore: false,
+            berry_weaken: false,
             moves_used: 0,
             focus_punch: false,
             focus_lost: false,

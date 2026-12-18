@@ -80,7 +80,7 @@ impl Battle {
             return true;
         }
         if let Some(m) = mv {
-            if dex().mv(m).ignore_ability {
+            if dex().mv(m).ignore_ability || (m == k.m_round && self.m(src).vol.round_ignore) {
                 return true;
             }
         }
@@ -315,6 +315,13 @@ impl Battle {
         }
         if let Cause::Move(s, mv) = cause {
             if s.side != p.side {
+                if let Some(prev) = m.vol.last_foe_hit {
+                    if (prev.0.side, prev.3) != (s.side, src_idx) {
+                        let o = &mut m.vol.older_foe_hits;
+                        let keep = o.iter().copied().flatten().find(|h| (h.0.side, h.2) != (prev.0.side, prev.3) && (h.0.side, h.2) != (s.side, src_idx));
+                        *o = [Some((prev.0, prev.1, prev.3)), keep];
+                    }
+                }
                 m.vol.last_foe_hit = Some((s, lost as u16, true, src_idx));
                 match dex().mv(mv).category {
                     Category::Physical => m.vol.counter_hit = Some((s, lost as u16)),
@@ -616,6 +623,10 @@ impl Battle {
         let k = ids();
         let mult = if self.ability(p) == k.a_ripen { 2 } else { 1 };
         self.mm(p).ate_berry = true;
+        // Ripen's onEatItem: a resist berry eaten here weakens the next hit
+        if self.ability(p) == k.a_ripen {
+            self.mm(p).vol.berry_weaken = super::damage::resist_berry(it).is_some();
+        }
         // Cheek Pouch (onEatItem; order against the berry's own heal doesn't change the result)
         if pouch && self.ability(p) == k.a_cheekpouch {
             let h = self.m(p).maxhp as u32 / 3;
@@ -1136,18 +1147,24 @@ impl Battle {
             (Some(s), Some(mvid)) => self.target_ability(p, s, mvid),
             _ => self.ability(p),
         };
+        // the ally's veil: a Mold Breaker move's user ignores it too (suppressingAbility: anyone but the user)
+        let aa = match self.ally_alive(p) {
+            Some(q) if mv.is_some() && self.ability_ignored(q, src, mv) => NO_ABILITY,
+            Some(q) => self.ability(q),
+            None => NO_ABILITY,
+        };
         let blocked = match st {
-            Status::Slp => ab == k.a_insomnia || ab == k.a_vitalspirit || ab == k.a_sweetveil || self.ally_has(p, k.a_sweetveil),
+            Status::Slp => ab == k.a_insomnia || ab == k.a_vitalspirit || ab == k.a_sweetveil || aa == k.a_sweetveil,
             Status::Par => ab == k.a_limber,
             Status::Brn => ab == k.a_waterveil || ab == k.a_waterbubble || ab == k.a_thermalexchange,
-            Status::Psn | Status::Tox => ab == k.a_immunity || ab == k.a_pastelveil || self.ally_has(p, k.a_pastelveil),
+            Status::Psn | Status::Tox => ab == k.a_immunity || ab == k.a_pastelveil || aa == k.a_pastelveil,
             Status::Frz => ab == k.a_magmaarmor,
             Status::None => false,
         } || ab == k.a_purifyingsalt
             || (ab == k.a_leafguard && self.weather_for(p) == Weather::Sun)
             // Flower Veil: only against a status from another Pokémon (not Rest, not Yawn's sleep)
             || (matches!(src, Some(q) if q != p) && mv != Some(k.m_yawn) && m.has_type(Type::Grass)
-                && (ab == k.a_flowerveil || self.ally_has(p, k.a_flowerveil)));
+                && (ab == k.a_flowerveil || aa == k.a_flowerveil));
         if blocked {
             return false;
         }

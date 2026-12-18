@@ -130,6 +130,10 @@ function runGame(g) {
   let firstFail = null, firstLog = 0;
   for (let i = 0; i < g.steps.length; i++) {
     const step = g.steps[i];
+    // DIFF_EVAL="i:js": evaluate js (with `battle` in scope) before step i, to inspect Showdown's state
+    if (process.env.DIFF_EVAL && +process.env.DIFF_EVAL.split(':')[0] === i) {
+      console.error(eval(process.env.DIFF_EVAL.slice(process.env.DIFF_EVAL.indexOf(':') + 1)));
+    }
     if (i > 0) {
       logPos = battle.log.length;
       // read both sides' requests before choosing: the last needed choice runs the turn on to the next request

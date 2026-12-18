@@ -200,6 +200,19 @@ impl Battle {
             return;
         }
 
+        // choicelock's onBeforeMove: a move other than the locked one (a charge or rampage another move called)
+        // fails without using PP
+        if let Some(lock) = self.m(p).vol.choice_lock {
+            if !d.item(self.m(p).item).is_choice {
+                self.mm(p).vol.choice_lock = None;
+            } else if d.item(self.item(p)).is_choice && mid != lock && mid != k.m_struggle {
+                cx.add(|| format!("|move|{}|{}", self.ident(p), mv.name));
+                cx.add(|| format!("|-fail|{}", self.ident(p)));
+                self.mm(p).move_this_turn_failed = true;
+                self.clear_lock_on_fail(p, mid);
+                return;
+            }
+        }
         // Focus Punch's beforeMoveCallback: it lost its focus
         if mid == k.m_focuspunch && self.m(p).vol.focus_lost {
             cx.add(|| format!("|cant|{}|Focus Punch|Focus Punch", self.ident(p)));
@@ -238,7 +251,16 @@ impl Battle {
         }
         self.move_not_fail = false;
         self.last_am = None;
+        let user_ti = self.m(p).team_index;
         let ok = self.use_move(cx, p, mid, target_loc, priority, locked);
+        // Ally Switch moved the user: the rest of runMove follows it to its new slot
+        let p = if self.mon(p).map_or(true, |m| m.team_index != user_ti)
+            && self.mon(p.ally()).map_or(false, |m| m.team_index == user_ti)
+        {
+            p.ally()
+        } else {
+            p
+        };
         let nf = self.move_not_fail;
         self.mm_opt_failed(p, !ok && !nf);
         if let Some(m) = self.mon_mut(p) {
@@ -920,7 +942,11 @@ impl Battle {
                     self.queue[j] = self.queue[j - 1];
                 }
                 self.queue[0] = a;
-                self.sides[a.side as usize].mons[a.mon as usize].vol.round_boost = true;
+                let sa = self.ability(p);
+                let ign = sa == k.a_moldbreaker || sa == k.a_teravolt || sa == k.a_turboblaze || self.m(p).vol.round_ignore;
+                let v = &mut self.sides[a.side as usize].mons[a.mon as usize].vol;
+                v.round_boost = true;
+                v.round_ignore = ign;
             }
         }
         // Upper Hand: the target must be about to use a damaging move of raised priority
@@ -1299,11 +1325,28 @@ impl Battle {
             }
             any
         } else if am.target == Target::AllyTeam {
-            // Heal Bell / Aromatherapy style: cure the team
+            // Heal Bell: cure the team; an active ally with Soundproof or Good as Gold is immune (a benched one's
+            // ability is ignored); it fails when nobody was cured
+            cx.add(|| format!("|-activate|{}|move: Heal Bell", self.ident(p)));
+            let mut any = false;
             for i in 0..self.sides[side].n as usize {
-                self.sides[side].mons[i].status = Status::None;
+                let q = (0..2).map(|sl| Pos::new(side, sl)).find(|&q| self.sides[side].active[q.slot as usize] == i as u8);
+                if let Some(q) = q {
+                    if q != p && self.sides[side].mons[i].alive() {
+                        let a = self.ability(q);
+                        if a == k.a_soundproof || a == k.a_goodasgold {
+                            continue;
+                        }
+                    }
+                }
+                let m = &mut self.sides[side].mons[i];
+                if m.status != Status::None && m.alive() {
+                    m.status = Status::None;
+                    m.status_turns = 0;
+                    any = true;
+                }
             }
-            true
+            any
         } else {
             // unmodelled field move: treat as a no-op success
             true
@@ -1708,6 +1751,7 @@ impl Battle {
                     return false;
                 }
                 if !foe && ta == k.a_telepathy && am.category != Category::Status {
+                    cx.add(|| format!("|-activate|{}|ability: Telepathy", self.ident(t)));
                     return false;
                 }
             }
@@ -1738,7 +1782,8 @@ impl Battle {
             if tm.status != Status::None || tm.vol.yawn > 0 {
                 return false;
             }
-            if self.is_grounded(t) && matches!(self.field.terrain, Terrain::Electric | Terrain::Misty) {
+            // Electric Terrain's onTryAddVolatile stops it; Misty Terrain only stops the sleep when it comes
+            if self.is_grounded(t) && self.field.terrain == Terrain::Electric && !self.is_semi_invulnerable(t, p) {
                 return false;
             }
         }
@@ -2291,6 +2336,14 @@ impl Battle {
         }
         // move effects
         for (j, &t) in targets.iter().enumerate() {
+            if res[j].is_some() && sub_hit[j] && mid == k.m_pollenpuff && t.side == p.side {
+                // a heal that did nothing (NOT_FAIL) still runs the 'Hit' event: a focusing ally loses its focus
+                if let Some(m) = self.mon_mut(t) {
+                    if m.vol.focus_punch {
+                        m.vol.focus_lost = true;
+                    }
+                }
+            }
             if res[j].is_none() || sub_hit[j] {
                 continue;
             }
@@ -2528,6 +2581,24 @@ impl Battle {
         if am.fling != NO_ITEM && dex().item(am.fling).is_berry && self.is_active_alive(t) {
             self.eat_berry_effect(cx, t, am.fling);
         }
+        // the item's fling.effect: White Herb clears the target's drops, Mental Herb its move-restricting
+        // volatiles
+        if am.fling == k.i_whiteherb && self.is_active_alive(t) {
+            for b in self.mm(t).boosts.iter_mut() {
+                if *b < 0 {
+                    *b = 0;
+                }
+            }
+            cx.add(|| format!("|-clearnegativeboost|{}|[silent]", self.ident(t)));
+        } else if am.fling == k.i_mentalherb && self.is_active_alive(t) {
+            let v = &mut self.mm(t).vol;
+            v.attract = None;
+            v.taunt_turns = 0;
+            v.encore_turns = 0;
+            v.disable_turns = 0;
+            v.torment = false;
+            v.heal_block = 0;
+        }
         if !self.is_active_alive(t) {
             return ok;
         }
@@ -2622,7 +2693,10 @@ impl Battle {
                 self.is_active_alive(q) && self.ability(q) == k.a_aromaveil && !self.ability_ignored(q, Some(p), Some(mid))
             });
             if let Some(h) = holder {
-                cx.add(|| format!("|-block|{}|ability: Aroma Veil|[of] {}", self.ident(t), self.ident(h)));
+                // the -block message only when a move adds it (Cute Charm and Cursed Body are blocked silently)
+                if !secondary {
+                    cx.add(|| format!("|-block|{}|ability: Aroma Veil|[of] {}", self.ident(t), self.ident(h)));
+                }
                 return false;
             }
         }
@@ -2767,7 +2841,7 @@ impl Battle {
                 let (g1, g2) = (self.m(t).gender, self.m(p).gender);
                 let ta = self.target_ability(t, p, mid);
                 if self.m(t).vol.attract.is_some() || !((g1 == 'M' && g2 == 'F') || (g1 == 'F' && g2 == 'M'))
-                    || ta == k.a_oblivious || ta == k.a_aromaveil || self.ally_has(t, k.a_aromaveil)
+                    || ta == k.a_oblivious
                 {
                     return false;
                 }
@@ -2791,9 +2865,11 @@ impl Battle {
                 // Showdown: durationCallback random(5, 7), Grip Claw 8 (the count includes the turn it ends)
                 let turns = if self.item(p) == k.i_gripclaw { 8 } else { 5 + cx.random(2) as u8 };
                 let me = self.m(p).team_index;
+                let big = self.item(p) == k.i_bindingband;
                 let mm = self.mm(t);
                 mm.vol.partial_trap = turns;
                 mm.vol.ptrap_source = Some((p.side, me));
+                mm.vol.ptrap_big = big;
                 true
             }
             "noretreat" => {
@@ -3332,6 +3408,13 @@ impl Battle {
             }
             let np = Pos::new(s, 1 - p.slot as usize);
             cx.add(|| format!("|swap|{}|{}", self.ident(np), np.slot));
+            // Showdown runs the Swap event on the ally, then the user: a waiting Healing Wish or Lunar Dance heals
+            // whoever is moved into its slot
+            for q in [p, np] {
+                if self.sides[s].healing_wish[q.slot as usize] != 0 && self.m(q).hp > 0 {
+                    self.healing_wish_swap(cx, q);
+                }
+            }
             return Some(true);
         }
         if mid == k.m_wish {
@@ -3498,7 +3581,8 @@ impl Battle {
         }
         if mid == k.m_soak {
             let tm = self.m(t);
-            if tm.types == [Type::Water, Type::Typeless] || tm.types == [Type::Water, Type::Water] {
+            // (getTypes includes a Trick-or-Treat / Forest's Curse type: Water plus Ghost isn't "Water")
+            if (tm.types == [Type::Water, Type::Typeless] || tm.types == [Type::Water, Type::Water]) && tm.added_type == Type::Typeless {
                 return Some(false);
             }
             self.mm(t).types = [Type::Water, Type::Typeless];
@@ -3708,6 +3792,12 @@ impl Battle {
                 mega: false,
             };
             self.push_front_action(a);
+            // the instructed move's sourceEffect is Instruct: a Round moved up earlier this turn isn't doubled again
+            if tm.move_this_turn.is_some() {
+                let v = &mut self.mm(t).vol;
+                v.round_boost = false;
+                v.round_ignore = false;
+            }
             return Some(true);
         }
         if mid == k.m_memento {
@@ -3943,6 +4033,18 @@ impl Battle {
             if ta == k.a_innardsout && self.m(t).hp == 0 && dealt > 0 && self.is_active_alive(p) {
                 self.damage(cx, p, dealt + am.total_damage, Cause::Ability(t));
             }
+            if contact && (ta == k.a_roughskin || ta == k.a_ironbarbs) && self.is_active_alive(p) {
+                let d = (self.m(p).maxhp as u32 / 8).max(1);
+                self.damage(cx, p, d, Cause::Ability(t));
+            }
+        }
+        // Rocky Helmet (onDamagingHitOrder 2): after the order-1 abilities above, before the unordered handlers
+        // (Wandering Spirit could otherwise hand the holder Klutz first)
+        if self.mon(t).is_some() && contact && self.item(t) == k.i_rockyhelmet && self.is_active_alive(p) {
+            let d = (self.m(p).maxhp as u32 / 6).max(1);
+            self.damage(cx, p, d, Cause::Item);
+        }
+        if self.mon(t).is_some() && !ignored {
             // Mummy: a contact attacker's ability becomes Mummy
             if contact && ta == k.a_mummy && self.mon(p).is_some() {
                 let sab = self.m(p).ability;
@@ -3953,10 +4055,6 @@ impl Battle {
                     mm.vol.fallen = 0;
                     mm.item_lost = false;
                 }
-            }
-            if contact && (ta == k.a_roughskin || ta == k.a_ironbarbs) && self.is_active_alive(p) {
-                let d = (self.m(p).maxhp as u32 / 8).max(1);
-                self.damage(cx, p, d, Cause::Ability(t));
             }
             if contact && ta == k.a_flamebody && self.is_active_alive(p) && cx.chance(3, 10) {
                 self.try_set_status(cx, p, Status::Brn, Some(t), None);
@@ -3988,7 +4086,9 @@ impl Battle {
                 self.add_target_volatile(cx, t, p, "attract", am.id, true);
             }
             // these four don't check the target's HP in Showdown
-            if ta == k.a_cursedbody && self.is_active_alive(p) && self.m(p).vol.disable_turns == 0 && am.id != k.m_struggle && cx.chance(3, 10) {
+            if ta == k.a_cursedbody && self.is_active_alive(p) && self.m(p).vol.disable_turns == 0 && am.id != k.m_struggle && cx.chance(3, 10)
+                && ![Some(p), self.ally_alive(p)].into_iter().flatten().any(|q| self.is_active_alive(q) && self.ability(q) == k.a_aromaveil)
+            {
                 self.mm(p).vol.disable_turns = 4;
                 self.mm(p).vol.disable_move = am.id;
             }
@@ -4085,10 +4185,6 @@ impl Battle {
                 self.consume_item(cx, t);
                 self.boost(cx, t, &[0, 0, 0, 1, 0, 0, 0], Some(t), None, false);
             }
-        }
-        if self.mon(t).is_some() && contact && self.item(t) == k.i_rockyhelmet && self.is_active_alive(p) {
-            let d = (self.m(p).maxhp as u32 / 6).max(1);
-            self.damage(cx, p, d, Cause::Item);
         }
         // the attacker's Poison Touch
         // (Shield Dust and Covert Cloak block it, though it isn't a secondary; it works from an attacker a Rocky

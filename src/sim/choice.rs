@@ -62,14 +62,11 @@ impl Battle {
         let mut out = vec![];
         // locked into a move (Outrage, charging turn, recharge): Showdown makes the choice for you
         if let Some((mv, _, _)) = m.vol.locked_move {
-            if let Some(i) = m.move_slot(mv) {
-                return vec![i as u8];
-            }
+            return vec![m.move_slot(mv).unwrap_or(0) as u8];
         }
         if let Some((mv, _)) = m.vol.charging {
-            if let Some(i) = m.move_slot(mv) {
-                return vec![i as u8];
-            }
+            // one called by Copycat or another caller has no slot: Showdown's request offers the lone locked move
+            return vec![m.move_slot(mv).unwrap_or(0) as u8];
         }
         if m.vol.recharge {
             return vec![4];
