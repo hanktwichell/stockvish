@@ -24,7 +24,8 @@ function struggleRetry(battle, s, c) {
   const opts = parts.map((part, k) => {
     const mon = side.active[k];
     if (/^move \d+$/.test(part) && mon && mon.getMoves().length === 0) {
-      return [1, 2, -1, -2].map(t => `${part} ${t}`);
+      // (a Pokémon whose request is plain Struggle, not hidden moves, takes no target)
+      return [part, ...[1, 2, -1, -2].map(t => `${part} ${t}`)];
     }
     return [part];
   });
@@ -126,6 +127,7 @@ function runGame(g) {
   for (let s = 0; s < 2; s++) {
     if (!battle.choose(`p${s + 1}`, g.preview[s])) return fail(0, `team preview rejected: ${battle.sides[s].choice.error}`);
   }
+  let firstFail = null, firstLog = 0;
   for (let i = 0; i < g.steps.length; i++) {
     const step = g.steps[i];
     if (i > 0) {
@@ -147,8 +149,14 @@ function runGame(g) {
     }
     const sd = sdState(battle);
     const diffs = compare(step.state, sd);
-    if (diffs.length) return fail(i, 'state differs', diffs);
+    if (diffs.length) {
+      // DIFF_CONTINUE=N: keep Showdown going N more steps past the first difference, for its log
+      if (!process.env.DIFF_CONTINUE) return fail(i, 'state differs', diffs);
+      if (!firstFail) { firstFail = fail(i, 'state differs', diffs); firstLog = logPos; }
+    }
+    if (firstFail && i - firstFail.step >= +process.env.DIFF_CONTINUE) break;
   }
+  if (firstFail) { firstFail.sdLog = publicLines(battle.log.slice(firstLog)); return firstFail; }
   return {ok: true, steps: g.steps.length};
 }
 

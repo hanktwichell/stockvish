@@ -50,6 +50,7 @@ impl Battle {
                 mega_used: false,
                 wish: [(0, 0); 2],
                 healing_wish: [0; 2],
+                revival: [false; 2],
                 future: [(0, 0, 0); 2],
                 fainted_total: 0,
                 fainted_last_turn: false,
@@ -76,6 +77,12 @@ impl Battle {
             pp_caller: None,
             sleep_talk_call: false,
             residual_terrain: Terrain::None,
+            defer_item_update: false,
+            pending_lock: None,
+            future_src_inactive: false,
+            struggle_sub_hit: false,
+            direct_damage_on: false,
+            no_after_mask: 0,
             last_am: None,
             destiny_bond_repeat: false,
             status_from_hazard: false,
@@ -214,6 +221,17 @@ impl Battle {
         a.frac_priority = frac;
         a.speed = self.action_speed(p);
         self.insert_action(cx, a);
+    }
+
+    /// queue.prioritizeAction for a new action: it goes first.
+    pub fn push_front_action(&mut self, a: Action) {
+        let n = self.qlen as usize;
+        assert!(n < MAX_QUEUE, "action queue full");
+        for i in (0..n).rev() {
+            self.queue[i + 1] = self.queue[i];
+        }
+        self.queue[0] = a;
+        self.qlen += 1;
     }
 
     fn pop_front(&mut self) -> Option<Action> {
@@ -524,6 +542,19 @@ impl Battle {
         super::speed_sort(cx, &mut list, |a, b| b.0.cmp(&a.0));
         self.switch_mask = [0, 0];
         let mut ins = vec![];
+        // Revival Blessing's choices (queue order 6, after the instaswitches): the fainted Pokémon comes back
+        // with half its HP; one still in a field slot (no one replaced it) switches straight back in
+        let mut revives = vec![];
+        list.retain(|&(_, _, p, t)| {
+            let s = p.side as usize;
+            let rev = self.sides[s].revival[p.slot as usize]
+                && self.mon(p).map_or(false, |m| m.alive() && m.switch_flag)
+                && self.sides[s].mons[t as usize].fainted;
+            if rev {
+                revives.push((p, t));
+            }
+            !rev
+        });
         for &(_, _, p, t) in &list {
             if let Some(m) = self.mon(p) {
                 if m.alive() {
@@ -536,10 +567,35 @@ impl Battle {
                 ins.push(p);
             }
         }
+        for (p, t) in revives {
+            let s = p.side as usize;
+            self.mm(p).switch_flag = false;
+            self.sides[s].revival[p.slot as usize] = false;
+            {
+                let m = &mut self.sides[s].mons[t as usize];
+                m.fainted = false;
+                m.status = Status::None;
+                m.status_turns = 0;
+                m.hp = (m.maxhp / 2).max(1);
+            }
+            if let Some(q) = (0..2).find(|&q| self.sides[s].active[q] == t) {
+                let qp = Pos::new(s, q);
+                cx.add(|| format!("|-heal|{}|{}|[from] move: Revival Blessing", self.ident(qp), self.hp_str(qp)));
+                self.sides[s].active[q] = NONE;
+                self.sides[s].mons[t as usize].active = false;
+                self.switch_in(cx, qp, t, true);
+                ins.push(qp);
+            } else {
+                cx.add(|| format!("|-heal|p{}: {}|[from] move: Revival Blessing", s + 1, dex().sp(self.sides[s].mons[t as usize].species).name));
+            }
+        }
         // a slot that passed keeps its switch flag (U-turn beside an Emergency Exit with one Pokémon left on the
         // bench): Showdown asks for it right after the switch action, before the rest of the queue, and the
         // switch-in effects (its queued runSwitch) wait to run with the next switch-ins
-        if self.mid_turn && self.request_flagged_switches() {
+        // at the end of the turn a fainted slot that passed (nobody left to send in) keeps its switch flag; once
+        // an Emergency Exit's or a self-switch's Pokémon is back on the bench, Showdown asks for that slot too,
+        // before the queued runSwitch
+        if (self.mid_turn && self.request_flagged_switches()) || (self.qlen == 0 && self.request_fainted_refill()) {
             for &p in &ins {
                 self.pending_switch_ins[self.n_pending_switch_ins as usize] = p;
                 self.n_pending_switch_ins += 1;
@@ -572,6 +628,27 @@ impl Battle {
         }
     }
 
+    /// End of turn, after the switch actions: a switch request for each fainted active slot whose side has a
+    /// Pokémon to send in again. True when a request was made.
+    fn request_fainted_refill(&mut self) -> bool {
+        let mut any = false;
+        for s in 0..2 {
+            let mut bench = self.switchable(s).count();
+            for slot in 0..2 {
+                let i = self.sides[s].active[slot];
+                if bench > 0 && i != NONE && !self.sides[s].mons[i as usize].alive() {
+                    self.switch_mask[s] |= 1 << slot;
+                    bench -= 1;
+                    any = true;
+                }
+            }
+        }
+        if any {
+            self.request = RequestKind::Switch;
+        }
+        any
+    }
+
     /// Showdown's switchFlag check at the end of runAction: a switch request for every active Pokémon whose
     /// switch flag is up (cleared where the side can't switch). True when a request was made.
     fn request_flagged_switches(&mut self) -> bool {
@@ -582,7 +659,7 @@ impl Battle {
                 let p = Pos::new(s, slot);
                 if let Some(m) = self.mon(p) {
                     if m.switch_flag {
-                        if self.can_switch(s) && m.alive() {
+                        if (self.can_switch(s) || self.sides[s].revival[slot]) && m.alive() {
                             mask |= 1 << slot;
                         } else {
                             self.mm(p).switch_flag = false;
@@ -665,8 +742,9 @@ impl Battle {
                 if let Some(am) = self.active_move.take() {
                     self.last_move = Some(am);
                 }
-                // runAction's closing Update (a move stopped early, e.g. by a confusion self-hit, skips run_move's)
-                if !self.ended {
+                // runAction's closing Update (a move stopped early, e.g. by a confusion self-hit, skips run_move's);
+                // runMove's checkWin has already ended a battle with a side out of Pokémon
+                if !self.ended && self.pokemon_left(0) > 0 && self.pokemon_left(1) > 0 {
                     self.update_all(cx);
                 }
                 // Beak Blast's heat ends once it has moved (onAfterMove; also when it couldn't: it moves last)
@@ -731,6 +809,10 @@ impl Battle {
         let ao = self.ability_order;
         self.mm(p).ability_order = ao;
         self.mm(p).vol.protean_used = false;
+        // Unburden's onEnd removes the 'unburden' volatile
+        if self.m(p).ability != ids().a_unburden {
+            self.mm(p).item_lost = false;
+        }
     }
 
     pub fn switch_in(&mut self, cx: &mut Ctx, p: Pos, t: u8, _effects: bool) {
@@ -839,6 +921,7 @@ impl Battle {
         v.dragon_cheer = f.dragon_cheer;
         v.partial_trap = f.partial_trap;
         v.trap_source = f.trap_source;
+        v.ptrap_source = f.ptrap_source;
         v.charge = f.charge;
         v.throat_chop = f.throat_chop;
         v.tar_shot = f.tar_shot;
@@ -898,9 +981,7 @@ impl Battle {
                     // a linked 'trapped' (Mean Look, Block) goes with its source; a partial trap stays until the
                     // residual ends it silently (another Sand Tomb can't bind it again meanwhile)
                     o.vol.trapped = false;
-                    if o.vol.partial_trap == 0 {
-                        o.vol.trap_source = None;
-                    }
+                    o.vol.trap_source = None;
                 }
                 // Attract's onUpdate: its source left
                 if o.vol.attract == Some((s as u8, i as u8)) {
@@ -1854,14 +1935,16 @@ impl Battle {
             }
         }
         cx.add(|| format!("|-end|{}|move: {}", self.ident(t), dex().mv(mv).name));
+        // (futuremove's onEnd sets activeMove to null after the hit, so it never becomes battle.lastMove)
         let mut am = crate::sim::damage::ActiveMove::new(mv);
-        self.last_move = Some(mv);
         am.ignore_immunity = false;
         if self.ability(src) == ids().a_infiltrator {
             am.infiltrates = true;
         }
         let mut targets = vec![t];
+        self.future_src_inactive = inactive;
         self.try_spread_move_hit(cx, src, &mut am, &mut targets);
+        self.future_src_inactive = false;
         if inactive {
             let m = self.mm(src);
             m.ability = saved.ability;
@@ -1883,8 +1966,10 @@ impl Battle {
                 let a = self.ability(p);
                 a == k.a_shedskin || a == k.a_hydration || a == k.a_healer
             }
+            // (items as held: Showdown collects the handlers from getItem() and checks Magic Room / Klutz as each
+            // runs, so an orb still acts the turn Magic Room ends)
             (5, 4) => {
-                let i = self.item(p);
+                let i = m.item;
                 i == k.i_leftovers || i == k.i_blacksludge
             }
             (6, _) => m.vol.aqua_ring,
@@ -1908,14 +1993,14 @@ impl Battle {
             (28, 1) => m.vol.uproar > 0,
             (28, 2) => {
                 let a = self.ability(p);
-                a == k.a_speedboost || a == k.a_moody || (a == k.a_slowstart && m.vol.slow_start > 0)
+                a == k.a_speedboost || a == k.a_moody || (a == k.a_slowstart && m.vol.slow_start > 0) || a == k.a_pickup
                     || (a == k.a_cudchew && m.vol.cud_chew.is_some()) || a == k.a_harvest
             }
             (28, 3) => {
-                let i = self.item(p);
+                let i = m.item;
                 i == k.i_flameorb || i == k.i_toxicorb
             }
-            (29, _) => (self.ability(p) == k.a_hungerswitch && (m.species == k.s_morpeko || m.species == k.s_morpekohangry)) || self.item(p) == k.i_whiteherb || self.item(p) == k.i_mirrorherb || self.ability(p) == k.a_opportunist,
+            (29, _) => (self.ability(p) == k.a_hungerswitch && (m.species == k.s_morpeko || m.species == k.s_morpekohangry)) || m.item == k.i_whiteherb || m.item == k.i_mirrorherb || self.ability(p) == k.a_opportunist,
             _ => false,
         }
     }
@@ -2014,7 +2099,7 @@ impl Battle {
             }
             (13, 0) => {
                 // Showdown: the trap ends silently once its source has fainted or left the field
-                let gone = m.vol.trap_source.map_or(false, |(s, i)| {
+                let gone = m.vol.ptrap_source.map_or(false, |(s, i)| {
                     let side = &self.sides[s as usize];
                     // (or came back in this turn: activeTurns 0)
                     side.mons[i as usize].hp == 0 || !side.mons[i as usize].active || side.mons[i as usize].active_turns == 0
@@ -2022,14 +2107,14 @@ impl Battle {
                 if m.vol.partial_trap > 0 && gone {
                     let v = &mut self.mm(p).vol;
                     v.partial_trap = 0;
-                    v.trap_source = None;
+                    v.ptrap_source = None;
                 } else if m.vol.partial_trap > 0 {
                     let left = m.vol.partial_trap - 1;
                     self.mm(p).vol.partial_trap = left;
                     if left == 0 {
-                        self.mm(p).vol.trap_source = None;
+                        self.mm(p).vol.ptrap_source = None;
                     } else {
-                        let big = m.vol.trap_source.map_or(false, |(s, i)| {
+                        let big = m.vol.ptrap_source.map_or(false, |(s, i)| {
                             let sm = &self.sides[s as usize].mons[i as usize];
                             sm.item == k.i_bindingband
                         });
@@ -2060,9 +2145,14 @@ impl Battle {
                 }
             }
             (14, _) => {
+                // duration 4: it ends (silently, no drop) at the residual that takes it to 0
                 if m.vol.syrup_bomb > 0 {
                     self.mm(p).vol.syrup_bomb -= 1;
-                    self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], None, None, true);
+                    if self.m(p).vol.syrup_bomb == 0 {
+                        self.mm(p).vol.syrup_source = None;
+                    } else {
+                        self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], None, None, true);
+                    }
                 }
             }
             (15, _) => {
@@ -2144,6 +2234,23 @@ impl Battle {
                         cx.add(|| format!("|-end|{}|Slow Start", self.ident(p)));
                     }
                 }
+                // Pickup: empty-handed, it takes an item another active Pokémon used up this turn
+                if self.ability(p) == k.a_pickup && self.m(p).item == NO_ITEM {
+                    let tg: Vec<Pos> = Battle::all_positions()
+                        .into_iter()
+                        .filter(|&q| q != p && self.is_active_alive(q))
+                        .filter(|&q| self.m(q).last_item != NO_ITEM && self.m(q).used_item_this_turn)
+                        .collect();
+                    if !tg.is_empty() {
+                        let q = tg[cx.random(tg.len() as u32) as usize];
+                        let it = self.m(q).last_item;
+                        self.mm(q).last_item = NO_ITEM;
+                        cx.add(|| format!("|-item|{}|{}|[from] ability: Pickup", self.ident(p), dex().item(it).name));
+                        let mm = self.mm(p);
+                        mm.item = it;
+                        mm.item_lost = false;
+                    }
+                }
                 // Harvest: in sun, or half the time, the last berry eaten grows back
                 if self.ability(p) == k.a_harvest && (self.weather() == Weather::Sun || cx.chance(1, 2)) {
                     let m = self.m(p);
@@ -2189,9 +2296,9 @@ impl Battle {
             (28, 3) => {
                 let it = self.item(p);
                 if it == k.i_flameorb {
-                    self.try_set_status(cx, p, Status::Brn, None, None);
+                    self.try_set_status(cx, p, Status::Brn, Some(p), None);
                 } else if it == k.i_toxicorb {
-                    self.try_set_status(cx, p, Status::Tox, None, None);
+                    self.try_set_status(cx, p, Status::Tox, Some(p), None);
                 }
             }
             (29, _) => {
@@ -2256,6 +2363,8 @@ impl Battle {
                 }
             }
         }
+        // Fairy Lock (no residual order: last, and it ends silently)
+        self.field.fairy_lock = self.field.fairy_lock.saturating_sub(1);
         if self.field.terrain != Terrain::None && self.field.terrain == self.residual_terrain {
             self.field.terrain_turns = self.field.terrain_turns.saturating_sub(1);
             if self.field.terrain_turns == 0 {
@@ -2270,8 +2379,18 @@ impl Battle {
 
     fn end_turn(&mut self, cx: &mut Ctx) {
         self.turn += 1;
+        for s in 0..2 {
+            self.sides[s].revival = [false; 2];
+        }
         let t = self.turn;
         self.mid_turn = false;
+        let mut src_on = [[false; 6]; 2];
+        for s in 0..2 {
+            for i in 0..6 {
+                let m = &self.sides[s].mons[i];
+                src_on[s][i] = m.active && !m.fainted && m.hp > 0;
+            }
+        }
         for s in 0..2 {
             self.sides[s].fainted_last_turn = self.sides[s].fainted_this_turn;
             self.sides[s].fainted_this_turn = false;
@@ -2299,8 +2418,12 @@ impl Battle {
                 m.vol.mirror_coat_chosen = false;
                 m.vol.counter_hit = None;
                 m.vol.mirror_coat_hit = None;
+                // (attackedBy: an attacker no longer on the field is forgotten at the turn's end)
                 if let Some(h) = m.vol.last_foe_hit.as_mut() {
                     h.2 = false;
+                    if !src_on[h.0.side as usize][h.3 as usize] {
+                        m.vol.last_foe_hit = None;
+                    }
                 }
                 if !m.fainted {
                     m.active_turns = m.active_turns.saturating_add(1);

@@ -38,7 +38,8 @@ impl Battle {
     #[inline]
     pub fn ability(&self, p: Pos) -> AbilityId {
         let m = self.m(p);
-        if m.vol.ability_suppressed {
+        // ignoringAbility: suppressed, or a notransform ability on a transformed Pokemon
+        if m.vol.ability_suppressed || (m.transformed.is_some() && dex().ability(m.ability).no_transform) {
             NO_ABILITY
         } else {
             m.ability
@@ -46,7 +47,7 @@ impl Battle {
     }
     #[inline]
     pub fn has_ability(&self, p: Pos, a: AbilityId) -> bool {
-        self.mon(p).map_or(false, |m| !m.vol.ability_suppressed && m.ability == a)
+        self.mon(p).is_some() && self.ability(p) == a
     }
     /// The held item that is in effect (Magic Room, Klutz).
     #[inline]
@@ -268,7 +269,7 @@ impl Battle {
         let is_move = matches!(cause, Cause::Move(..) | Cause::Confusion);
         let ab = self.ability(p);
         // Magic Guard: only move damage.
-        if !is_move && ab == k.a_magicguard {
+        if !is_move && ab == k.a_magicguard && !self.direct_damage_on {
             return 0;
         }
         if is_move {
@@ -295,6 +296,10 @@ impl Battle {
                 }
             }
         }
+        let src_idx = match cause {
+            Cause::Move(s, _) => self.mon(s).map_or(0, |src| src.team_index),
+            _ => 0,
+        };
         let src_bit = match cause {
             Cause::Move(s, _) => self.mon(s).map_or(0, |src| 1u16 << (s.side as u16 * 6 + src.team_index as u16)),
             _ => 0,
@@ -310,7 +315,7 @@ impl Battle {
         }
         if let Cause::Move(s, mv) = cause {
             if s.side != p.side {
-                m.vol.last_foe_hit = Some((s, lost as u16, true));
+                m.vol.last_foe_hit = Some((s, lost as u16, true, src_idx));
                 match dex().mv(mv).category {
                     Category::Physical => m.vol.counter_hit = Some((s, lost as u16)),
                     Category::Special => m.vol.mirror_coat_hit = Some((s, lost as u16)),
@@ -429,8 +434,8 @@ impl Battle {
         }
         let berry = dex().item(m.item).is_berry;
         m.item = NO_ITEM;
-        m.item_lost = true;
         m.used_item_this_turn = true;
+        self.mark_item_lost(p);
         // Cheek Pouch's onEatItem (a third of its HP on top of the berry's own effect)
         if berry && self.ability(p) == ids().a_cheekpouch && self.m(p).hp > 0 {
             let h = self.m(p).maxhp as u32 / 3;
@@ -463,14 +468,33 @@ impl Battle {
     }
 
     /// Removes the item without "using" it (Knock Off, Trick).
+    /// Showdown's directDamage (Struggle's recoil, Curse): no Damage event and no hurtThisTurn (Assurance)
+    pub fn direct_damage(&mut self, cx: &mut Ctx, p: Pos, d: u32) {
+        let h = self.m(p).hurt_this_turn;
+        self.direct_damage_on = true;
+        self.damage(cx, p, d, Cause::Other);
+        self.direct_damage_on = false;
+        if let Some(m) = self.mon_mut(p) {
+            m.hurt_this_turn = h;
+        }
+    }
+
     pub fn take_item(&mut self, p: Pos) -> ItemId {
         let m = self.mm(p);
         let it = m.item;
         m.item = NO_ITEM;
         if it != NO_ITEM {
-            m.item_lost = true;
+            self.mark_item_lost(p);
         }
         it
+    }
+
+    /// Unburden's onAfterUseItem/onTakeItem: the 'unburden' volatile is added only while the
+    /// holder has Unburden (it ends with the ability)
+    pub fn mark_item_lost(&mut self, p: Pos) {
+        if self.ability(p) == ids().a_unburden {
+            self.mm(p).item_lost = true;
+        }
     }
 
     /// Whether the item can be removed (Mega Stones of their holder can't).
@@ -522,11 +546,12 @@ impl Battle {
             cx.add(|| format!("|-enditem|{}|Sitrus Berry|[eat]", self.ident(p)));
             self.consume_item(cx, p);
             self.heal(cx, p, (m.maxhp as u32 / 4) * mult);
-        } else if it == k.i_oranberry && m.hp as u32 * 2 <= m.maxhp as u32 {
+        } else if it == k.i_oranberry && m.hp as u32 * 2 <= m.maxhp as u32 && m.vol.heal_block == 0 {
             self.consume_item(cx, p);
             self.heal(cx, p, 10 * mult);
         } else if [k.i_figyberry, k.i_aguavberry, k.i_iapapaberry, k.i_magoberry, k.i_wikiberry].contains(&it)
             && (m.hp as u32 * 4 <= m.maxhp as u32 || (gluttony && m.hp as u32 * 2 <= m.maxhp as u32))
+            && m.vol.heal_block == 0
         {
             self.consume_item(cx, p);
             self.heal(cx, p, (m.maxhp as u32 / 3) * mult);
@@ -713,6 +738,15 @@ impl Battle {
             if self.mon(p).map_or(false, |m| m.vol.disguise_busted) {
                 self.disguise_bust(cx, p);
             }
+            // Syrup Bomb's onUpdate: it ends once its source isn't active
+            if let Some((s, i)) = self.mon(p).filter(|m| m.vol.syrup_bomb > 0).and_then(|m| m.vol.syrup_source) {
+                let src = &self.sides[s as usize].mons[i as usize];
+                if !src.active || src.fainted || src.hp == 0 {
+                    let mm = self.mm(p);
+                    mm.vol.syrup_bomb = 0;
+                    mm.vol.syrup_source = None;
+                }
+            }
             self.trace_update(cx, p);
             self.ability_cure_update(cx, p);
             self.commander_update(cx, p);
@@ -803,8 +837,8 @@ impl Battle {
         }
         m.item = NO_ITEM;
         m.last_item = it;
-        m.item_lost = true;
         m.used_item_this_turn = true;
+        self.mark_item_lost(p);
         cx.add(|| format!("|-enditem|{}|{}|[from] move: Fling", self.ident(p), dex().item(it).name));
         self.symbiosis(cx, p);
     }
@@ -1169,7 +1203,11 @@ impl Battle {
                 self.try_set_status(cx, s, st, Some(p), None);
             }
         }
-        self.update_items(cx, p);
+        // (a status from DamagingHit, Flame Body's, waits for the hit's Update: Thief's AfterHit sees the berry;
+        // Lum Berry alone has onAfterSetStatus and is eaten at once)
+        if !self.defer_item_update || self.item(p) == k.i_lumberry {
+            self.update_items(cx, p);
+        }
     }
 
     pub fn cure_status(&mut self, cx: &mut Ctx, p: Pos) {
@@ -1205,7 +1243,7 @@ impl Battle {
         let t = cx.rng.range(min, 6) as u8;
         self.mm(p).vol.confusion = t;
         cx.add(|| format!("|-start|{}|confusion", self.ident(p)));
-        if self.item(p) == k.i_persimberry || self.item(p) == k.i_lumberry {
+        if !self.defer_item_update && (self.item(p) == k.i_persimberry || self.item(p) == k.i_lumberry) {
             self.update_items(cx, p);
         }
         true

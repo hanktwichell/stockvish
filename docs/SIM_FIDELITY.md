@@ -35,6 +35,12 @@ value f.
 | batch 17 | 18 | 200 | 200 | 200 |
 | batch 18 | 18 | 200 | 200 | 200 |
 | batch 19 | 18 | 200 | 200 | 200 |
+| batch 20 | 18 | 200 | 200 | 200 |
+| batch 21 | 18 | 200 | 200 | 200 |
+| batch 22 | 18 | 200 | 200 | 200 |
+| batch 23 | 18 | 200 | 200 | 200 |
+| batch 24 | 18 | 200 | 200 | 200 |
+| batch 25 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -246,10 +252,62 @@ value f.
   can't bind again meanwhile, and it ends too when its source came back in that turn (activeTurns 0); Big Root
   boosts Aqua Ring's and Ingrain's healing; Last Resort's own check runs when Sleep Talk calls it; Illuminate's moves
   ignore evasion.
+- Batch 20: a sixth coverage-fuzz seed (fuzz seed 6) from 198 / 198 / 199 to 200 / 200 / 200 of 200. Added: Teatime
+  (every active Pokémon holding a berry eats it, Unnerve or not); Minimize's double damage and sure hit for Body
+  Slam, Heavy Slam, Heat Crash, Stomp, Flying Press, Dragon Rush, Steamroller and Supercell Slam. Fixed: a partial
+  trap's source is kept apart from Block's and Mean Look's (a Block on a Pokémon bound by Fire Spin took over the
+  bind's source, which ended the bind when the Blocker left); a status berry waits for the hit's Update, after the
+  move's AfterHit (a Thief user burned by Flame Body still holds its Rawst Berry when Thief checks, so steals
+  nothing), except Lum Berry, whose onAfterSetStatus eats it at once (a Covet user poisoned by Poison Point
+  then has empty hands and steals); Magician checks the held item, not the item in effect (Magic Room).
+- Batch 21: coverage-fuzz seeds 7 and 8 (7 from 200 / 200 / 198, 8 from 199 / 193 / 195) to 200 / 200 / 200.
+  Added: Fairy Lock (no one can switch for two turns); Instruct (the target's last move again at once, at the
+  target it last aimed at, through Showdown's checks for moves it can't repeat); a flung berry is eaten by the
+  target. Fixed: who last hurt a Pokémon is forgotten at the end of a turn once that attacker has left the field
+  (Showdown's attackedBy), so Comeuppance and Metal Burst pick a random foe again; the end-of-turn item handlers
+  (Leftovers, Black Sludge, the orbs, White Herb, Mirror Herb) are collected from the held item and checked
+  against Magic Room as they run, so an orb still acts the turn Magic Room ends; Heal Block stops Oran Berry and
+  the pinch berries that heal a third.
+- Batch 22: coverage-fuzz seeds 9 and 10 (9 from 198 / 199 / 196, 10 from 198 / 198 / 197) to 200 / 200 / 200.
+  Added: Grav Apple's 1.5x power under Gravity; the moves with onAfterSubDamage (Ice Spinner, Steel Roller, Rapid
+  Spin, Mortal Spin, Stone Axe, Ceaseless Edge) work on a substitute hit too. Fixed: Toxic Orb and Flame Orb name
+  their holder as the source, so Corrosion poisons a Poison-type holder; a lock from Outrage or Petal Dance called
+  by Copycat; Acrobatics checks the held item, not the item in effect; Mega Sol: while its user moves every
+  weather check reads sun, so sand's Special Defense and snow's Defense boosts don't apply to its targets; Protean
+  and Libero change the type for the move Copycat, Sleep Talk or Metronome calls, not for the caller; Red Card
+  does nothing against a Future Sight whose user is benched or fainted; Innards Out adds the earlier hits of a
+  multi-hit move; Champions drops Stuff Cheeks' disable, so it can be chosen without a berry (and fails).
+  difftest's Imprison retry keeps the plain choice for a Pokémon whose request is Struggle.
+- Batch 23: coverage-fuzz seeds 11 and 12 (12 from 199 / 200 / 195) to 200 / 200 / 200, and one game of seed 3
+  that had started failing after batch 22. Added: Revival Blessing (a fainted Pokémon picked at the switch request
+  comes back at half HP, and switches straight in if its slot is still empty); Pickup takes an item another active
+  Pokémon used this turn; Doodle gives the target's ability to the user and its ally; Champions' noPPBoosts moves
+  keep their listed PP. Fixed: Syrup Bomb lasts four turns, drops Speed three times and ends when its user leaves;
+  Steel Beam's recoil on a substitute hit; Struggle's recoil on a substitute comes once, from the substitute;
+  Upper Hand reads the target's priority after Prankster and the like; Focus Energy and Dragon Cheer exclude each
+  other; Protean and Libero act on a two-turn move's charging turn; abilities Showdown marks notransform (Hunger
+  Switch, Disguise, Protosynthesis...) do nothing on a transformed Pokémon; Unburden only counts an item lost while
+  it holds Unburden, and forgets it when the ability goes; Healing Wish and Shed Tail failing for lack of a
+  Pokémon to switch to count as failures for Stomping Tantrum; Endeavor's immunity is checked before accuracy and
+  Normal Gem.
+- Batch 24: coverage-fuzz seeds 13, 14 and 15 (13 from 198 / 200 / 200, 14 from 199 / 200 / 197, 15 from
+  200 / 199 / 199) to 200 / 200 / 200. Added: Conversion. Fixed: Heatproof halves the attacker's Attack or Special
+  Attack (as Thick Fat does), not the move's power; Poison Touch still poisons on the hit where Wandering Spirit
+  swaps it away (Showdown collected the handler before the swap); at the end of a turn, when an Emergency Exit sends
+  a Pokémon to the bench beside a fainted slot that had passed, the side is asked for that slot as well before any
+  switch-in effect runs (hazards wait for both); a Future Sight hit doesn't become the last move Copycat copies;
+  Burn Up and Double Shock failing without their type don't count as failures for Temper Flare and Stomping
+  Tantrum; no item Update runs after a move that wins the battle (a Persim Berry stays uneaten after an Outrage
+  ends in confusion). difftest.js: DIFF_CONTINUE=N runs Showdown N steps past the first difference, for its log.
+- Batch 25: coverage-fuzz seeds 16 and 17 (16 from 200 / 200 / 199, 17 from 200 / 200 / 198) to 200 / 200 / 200.
+  Fixed: a Shed Tail or Baton Pass that fails passes nothing to a later ordinary switch; Struggle's recoil and the
+  Ghost-type Curse's cost are Showdown's directDamage (Magic Guard doesn't stop them, and Assurance doesn't count
+  them as being hurt); a target dropped from the hit list (a substitute's, or an ally a Pollen Puff couldn't heal)
+  gets no after-hit effects (Red Card, Eject Button, Color Change, Berserk), judged by the last hit.
 
 ## Known remaining mismatches
 
-None show up in the 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game coverage-fuzz runs of seeds 1 to 17, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform
@@ -258,10 +316,8 @@ the random games to have shown a mismatch:
   and Expanding Force corner cases; Counter called through another move (Showdown needs it chosen); a locked
   Electro Shot with no foe left (Showdown retargets it to the ally, where Lightning Rod can draw it; the sim fails
   it).
-- Instruct isn't modelled (the move does nothing).
 - Emergency Exit after a switch-in's hazard damage (Showdown's runSwitch EmergencyExit) isn't implemented.
 - Frisk only logs.
-- Steel Roller hitting a Substitute (onAfterSubDamage clearing the terrain) isn't handled.
 - A chosen switch by a Pokémon that fainted earlier in the turn, and Mega Evolution of a fainted Pokémon, follow
   the simple path, not Showdown's exact action skipping.
 - Ties in Ally Switch and side-condition ordering aren't shuffled the way Showdown does.

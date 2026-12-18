@@ -137,11 +137,13 @@ pub struct Volatiles {
     pub counter_hit: Option<(Pos, u16)>,
     pub mirror_coat_hit: Option<(Pos, u16)>,
     /// The last foe's move that damaged it since it came in (getLastDamagedBy(true)): slot, HP lost, this turn.
-    pub last_foe_hit: Option<(Pos, u16, bool)>,
+    pub last_foe_hit: Option<(Pos, u16, bool, u8)>,
     pub focus_energy: bool,
     pub leech_seed: Option<(u8, u8)>,
     pub partial_trap: u8,
     pub trap_source: Option<(u8, u8)>,
+    /// The partial trap's source (Fire Spin, Whirlpool...), apart from a Block / Mean Look source.
+    pub ptrap_source: Option<(u8, u8)>,
     pub destiny_bond: bool,
     pub endure: bool,
     pub roost: bool,
@@ -151,6 +153,8 @@ pub struct Volatiles {
     pub charge: bool,
     pub salt_cure: bool,
     pub syrup_bomb: u8,
+    /// Syrup Bomb's source (side, team index): the volatile ends at an Update once it isn't active.
+    pub syrup_source: Option<(u8, u8)>,
     /// Octolock: its source (side, team index); -1 Def and Sp. Def each residual while the source stays.
     pub octolock: Option<(u8, u8)>,
     pub laser_focus: u8,
@@ -264,6 +268,7 @@ impl Default for Volatiles {
             leech_seed: None,
             partial_trap: 0,
             trap_source: None,
+            ptrap_source: None,
             destiny_bond: false,
             endure: false,
             roost: false,
@@ -273,6 +278,7 @@ impl Default for Volatiles {
             charge: false,
             salt_cure: false,
             syrup_bomb: 0,
+            syrup_source: None,
             octolock: None,
             laser_focus: 0,
             magic_coat: false,
@@ -366,6 +372,8 @@ pub struct Mon {
     pub vol: Volatiles,
     pub can_mega: Option<SpeciesId>,
     pub last_move: Option<MoveId>,
+    /// Showdown's lastMoveTargetLoc (Instruct repeats the move at it).
+    pub last_move_loc: i8,
     /// Showdown's activeMoveActions: moves used since switching in (Fake Out works at 0).
     pub move_actions: u8,
     pub active_turns: u8,
@@ -449,6 +457,7 @@ impl Mon {
             vol: Volatiles::default(),
             can_mega,
             last_move: None,
+            last_move_loc: 0,
             move_actions: 0,
             active_turns: 0,
             newly_switched: false,
@@ -553,6 +562,8 @@ pub struct Side {
     pub wish: [(u8, u16); 2],
     /// Healing Wish (1) / Lunar Dance (2) waiting in a slot for a Pokémon it can help.
     pub healing_wish: [u8; 2],
+    /// Revival Blessing's slot condition: the next switch request for the slot revives a fainted Pokémon.
+    pub revival: [bool; 2],
     /// Future Sight-likes: (turns, source side, source team index, move) per slot.
     pub future: [(u8, u8, MoveId); 2],
     pub fainted_total: u8,
@@ -569,6 +580,8 @@ pub struct Field {
     pub trick_room: u8,
     pub gravity: u8,
     pub magic_room: u8,
+    /// Fairy Lock (duration 2): nobody may switch out next turn.
+    pub fairy_lock: u8,
     pub wonder_room: u8,
 }
 
@@ -582,6 +595,7 @@ impl Default for Field {
             trick_room: 0,
             gravity: 0,
             magic_room: 0,
+            fairy_lock: 0,
             wonder_room: 0,
         }
     }
@@ -696,6 +710,19 @@ pub struct Battle {
     /// Transient: the terrain as the residual began (Showdown collects the residual handlers first: a terrain set
     /// during the residual, Seed Sower hit by Future Sight, neither heals nor counts down that turn).
     pub residual_terrain: Terrain,
+    /// Transient: inside a hit's DamagingHit and AfterHit, where a status's berry waits for the hit's Update.
+    pub defer_item_update: bool,
+    /// A lockedmove self-volatile applied during this move (the move that locks).
+    pub pending_lock: Option<MoveId>,
+    /// A Future Sight from a benched or fainted user is landing (Red Card's source.isActive / source.hp fail).
+    pub future_src_inactive: bool,
+    /// Struggle hit a substitute this move (its recoil came from the substitute's applyRecoilDamage)
+    pub struggle_sub_hit: bool,
+    /// damage() is running for directDamage (no Damage event handlers: Magic Guard doesn't stop it)
+    pub direct_damage_on: bool,
+    /// Targets of this move dropped from the hit list (a substitute hit, Pollen Puff's failed heal): no
+    /// AfterMoveSecondary for them. Bit side*2+slot.
+    pub no_after_mask: u8,
     /// The last active move's id and type after ModifyType (what AfterMove sees: a called move's).
     pub last_am: Option<(MoveId, Type)>,
     /// Transient: the Destiny Bond being used had one still up (its onPrepareHit then fails).

@@ -188,7 +188,7 @@ impl Battle {
             return (bp * s.hp as u32 / s.maxhp as u32).max(1);
         }
         if id == k.m_acrobatics {
-            return if self.item(src) == NO_ITEM { bp * 2 } else { bp };
+            return if self.m(src).item == NO_ITEM { bp * 2 } else { bp };
         }
         if id == k.m_stompingtantrum || id == k.m_temperflare {
             return if s.move_last_turn_failed { bp * 2 } else { bp };
@@ -369,9 +369,6 @@ impl Battle {
         }
         // target's abilities that cut power
         let ta = self.target_ability(target, src, am.id);
-        if ta == k.a_heatproof && am.typ == Type::Fire {
-            m = chain(m, 2048);
-        }
         if ta == k.a_dryskin && am.typ == Type::Fire {
             m = chain(m, 5120);
         }
@@ -394,6 +391,9 @@ impl Battle {
             m = chain(m, 2 * M1);
         }
         if am.id == k.m_knockoff && self.item_removable(target) {
+            m = chain(m, modv(1.5));
+        }
+        if am.id == k.m_gravapple && self.field.gravity > 0 {
             m = chain(m, modv(1.5));
         }
         if am.id == k.m_expandingforce && self.field.terrain == Terrain::Psychic && self.is_grounded(src) {
@@ -670,6 +670,10 @@ impl Battle {
         if (ta == k.a_thickfat) && matches!(am.typ, Type::Fire | Type::Ice) {
             am_ = chain(am_, modv(0.5));
         }
+        // Heatproof: onSourceModifyAtk / SpA (not a base power modifier)
+        if ta == k.a_heatproof && am.typ == Type::Fire {
+            am_ = chain(am_, modv(0.5));
+        }
         if ta == k.a_waterbubble && am.typ == Type::Fire {
             am_ = chain(am_, modv(0.5));
         }
@@ -684,7 +688,8 @@ impl Battle {
         let tit = self.item(target);
         let def_is_physical = def_stat == DEF;
         if def_is_physical {
-            if self.weather() == Weather::Snow && t.has_type(Type::Ice) {
+            // (Mega Sol: while its user moves, every effectiveWeather() check reads sun)
+            if self.weather() == Weather::Snow && t.has_type(Type::Ice) && self.ability(src) != k.a_megasol {
                 dm = chain(dm, modv(1.5));
             }
             if ta == k.a_marvelscale && t.status != Status::None {
@@ -697,7 +702,7 @@ impl Battle {
                 dm = chain(dm, modv(1.5));
             }
         } else {
-            if self.weather() == Weather::Sand && t.has_type(Type::Rock) {
+            if self.weather() == Weather::Sand && t.has_type(Type::Rock) && self.ability(src) != k.a_megasol {
                 dm = chain(dm, modv(1.5));
             }
             if tit == k.i_assaultvest {
@@ -781,6 +786,10 @@ impl Battle {
             if (cm == k.m_dig && am.id == k.m_earthquake) || (cm == k.m_dive && (am.id == k.m_surf || am.id == k.m_whirlpool)) {
                 m = chain(m, 2 * M1);
             }
+        }
+        // Minimize's onSourceModifyDamage: moves with the minimize flag do double
+        if t.vol.minimize && minimize_flag(am.id) {
+            m = chain(m, 2 * M1);
         }
         if (ta == k.a_multiscale || ta == k.a_shadowshield) && t.hp == t.maxhp {
             m = chain(m, 2048);
@@ -914,4 +923,11 @@ pub fn resist_berry(it: ItemId) -> Option<Type> {
         (k.i_chilanberry, Type::Normal),
     ];
     table.iter().find(|(i, _)| *i == it).map(|(_, t)| *t)
+}
+
+/// Moves with Showdown's `minimize` flag: double damage and sure to hit against a Minimized target.
+pub fn minimize_flag(id: MoveId) -> bool {
+    let k = ids();
+    [k.m_bodyslam, k.m_dragonrush, k.m_flyingpress, k.m_heatcrash, k.m_heavyslam, k.m_steamroller, k.m_stomp, k.m_supercellslam]
+        .contains(&id)
 }

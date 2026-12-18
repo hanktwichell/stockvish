@@ -40,9 +40,9 @@ impl Battle {
         }
         // (partiallytrapped's onTrapPokemon: only while its source is on the field)
         let bound = m.vol.partial_trap > 0
-            && m.vol.trap_source.map_or(true, |(s, i)| self.sides[s as usize].mons[i as usize].active);
+            && m.vol.ptrap_source.map_or(true, |(s, i)| self.sides[s as usize].mons[i as usize].active);
         let octolocked = m.vol.octolock.map_or(false, |(s, i)| self.sides[s as usize].mons[i as usize].active);
-        if m.vol.trapped || bound || octolocked || m.vol.ingrain {
+        if m.vol.trapped || bound || octolocked || m.vol.ingrain || self.field.fairy_lock > 0 {
             return false;
         }
         // Shadow Tag on an adjacent foe (unless it also has Shadow Tag)
@@ -92,10 +92,7 @@ impl Battle {
             {
                 continue;
             }
-            // Stuff Cheeks' onDisableMove: only while holding a berry
-            if id == k.m_stuffcheeks && (m.item == NO_ITEM || !d.item(m.item).is_berry) {
-                continue;
-            }
+            // (Champions drops Stuff Cheeks' onDisableMove: without a berry it is chosen and fails)
             if m.vol.encore_turns > 0 && i as u8 != m.vol.encore_move {
                 continue;
             }
@@ -209,7 +206,34 @@ impl Battle {
                 let mask = self.switch_mask[side];
                 let bench: Vec<u8> = self.switchable(side).map(|i| i as u8).collect();
                 let need: Vec<usize> = (0..2).filter(|s| mask & (1 << s) != 0).collect();
-                if need.is_empty() {
+                // Revival Blessing's slot picks a fainted Pokémon instead
+                let reviving = |slot: usize| {
+                    self.sides[side].revival[slot] && self.mon(Pos::new(side, slot)).map_or(false, |m| m.alive() && m.switch_flag)
+                };
+                let fainted: Vec<u8> = (0..self.sides[side].n).filter(|&i| self.sides[side].mons[i as usize].fainted).collect();
+                if need.iter().any(|&s| reviving(s)) {
+                    let opts: Vec<Vec<SlotChoice>> = (0..2)
+                        .map(|s| {
+                            if mask & (1 << s) == 0 {
+                                vec![SlotChoice::Pass]
+                            } else if reviving(s) {
+                                fainted.iter().map(|&i| SlotChoice::Switch(i)).collect()
+                            } else {
+                                bench.iter().map(|&i| SlotChoice::Switch(i)).collect()
+                            }
+                        })
+                        .collect();
+                    for a in &opts[0] {
+                        for b in &opts[1] {
+                            if let (SlotChoice::Switch(x), SlotChoice::Switch(y)) = (a, b) {
+                                if x == y {
+                                    continue;
+                                }
+                            }
+                            out.push(Choice { slots: [*a, *b] });
+                        }
+                    }
+                } else if need.is_empty() {
                     out.push(Choice::PASS);
                 } else if need.len() == 1 {
                     for &b in &bench {

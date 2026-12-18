@@ -289,6 +289,8 @@ pub struct MoveData {
     /// None = never misses.
     pub accuracy: Option<u8>,
     pub pp: u8,
+    /// noPPBoosts (Revival Blessing): Champions keeps the move's own PP.
+    pub no_pp_boosts: bool,
     pub priority: i8,
     pub target: Target,
     pub flags: u32,
@@ -404,6 +406,8 @@ pub struct AbilityData {
     pub no_receiver: bool,
     /// Can't be copied by Trace.
     pub no_trace: bool,
+    /// Ignored while its holder is transformed (Hunger Switch, Disguise, Protosynthesis...).
+    pub no_transform: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -465,7 +469,7 @@ impl Dex {
         };
         // index 0 of items/abilities is "none"
         d.items.push(ItemData { id: String::new(), name: "(none)".into(), is_berry: false, is_choice: false, mega_stone: vec![], fling_bp: 0, fling_status: None, fling_flinch: false });
-        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false, fail_skill_swap: false, fail_role_play: false, no_entrain: false, no_receiver: false, no_trace: false });
+        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false, fail_skill_swap: false, fail_role_play: false, no_entrain: false, no_receiver: false, no_trace: false, no_transform: false });
         for it in v["items"].as_array().unwrap() {
             let id = it["id"].as_str().unwrap().to_string();
             let mut mega_stone = vec![];
@@ -499,6 +503,7 @@ impl Dex {
                 no_entrain: a["flags"]["noentrain"].as_u64().unwrap_or(0) != 0,
                 no_receiver: a["flags"]["noreceiver"].as_u64().unwrap_or(0) != 0,
                 no_trace: a["flags"]["notrace"].as_u64().unwrap_or(0) != 0,
+                no_transform: a["flags"]["notransform"].as_u64().unwrap_or(0) != 0,
             });
         }
         for m in v["moves"].as_array().unwrap() {
@@ -688,6 +693,7 @@ fn parse_move(m: &Value) -> MoveData {
             _ => None,
         },
         pp: pp_raw,
+        no_pp_boosts: m["noPPBoosts"].as_bool().unwrap_or(false),
         priority: m["priority"].as_i64().unwrap_or(0) as i8,
         target: Target::parse(m["target"].as_str().unwrap_or("normal")),
         flags,
@@ -738,6 +744,9 @@ fn parse_move(m: &Value) -> MoveData {
 
 /// Champions PP: moves above 20 PP are capped at 20; PP Ups then give (pp / 5 + 1) * 4.
 pub fn max_pp(m: &MoveData) -> u8 {
+    if m.no_pp_boosts {
+        return m.pp;
+    }
     let pp = m.pp.min(20) as u32;
     ((pp / 5 + 1) * 4).min(255) as u8
 }
