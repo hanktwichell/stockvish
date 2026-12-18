@@ -73,10 +73,13 @@ impl Battle {
             pick: 4,
             faint_counter: 0,
             move_not_fail: false,
+            move_try_ok: false,
             bouncing: false,
             pp_caller: None,
             sleep_talk_call: false,
+            inherit_prankster: None,
             residual_terrain: Terrain::None,
+            residual_status: [[(255, Status::None); 2]; 2],
             defer_item_update: false,
             pending_lock: None,
             future_src_inactive: false,
@@ -1645,7 +1648,10 @@ impl Battle {
                     self.ability_on_start(cx, a);
                 }
             }
+            let fsp = self.action_speed(p);
             let m = &mut self.sides[s].mons[i];
+            m.faint_speed = fsp;
+            m.faint_status = m.status;
             m.fainted = true;
             m.faint_seq = 0;
             m.status = Status::None;
@@ -1687,6 +1693,11 @@ impl Battle {
     /// End-of-turn effects in Showdown's residual order.
     fn residual(&mut self, cx: &mut Ctx) {
         self.residual_terrain = self.field.terrain;
+        // (fieldEvent collects the status handlers first; one whose status changed since is skipped)
+        for p in Battle::all_positions() {
+            self.residual_status[p.side as usize][p.slot as usize] =
+                self.mon(p).map_or((255, Status::None), |m| (m.team_index, m.status));
+        }
         // per-turn volatiles end (duration 1 effects)
         for p in Battle::all_positions() {
             if let Some(m) = self.mon_mut(p) {
@@ -1810,6 +1821,16 @@ impl Battle {
         let mut ne = 0;
         for p in Battle::all_positions() {
             if !self.is_active_alive(p) {
+                // a fainted Pokémon still in its slot: its handlers are sorted too (and skipped as they come up)
+                if let Some(m) = self.mon(p).filter(|m| m.fainted).copied() {
+                    let keep_status = !self.can_switch(p.side as usize);
+                    for &(order, sub) in &HANDLERS {
+                        if self.residual_applies_fainted(&m, keep_status, order, sub) {
+                            entries[ne] = (order, m.faint_speed, sub, p);
+                            ne += 1;
+                        }
+                    }
+                }
                 continue;
             }
             let sp = self.action_speed(p);
@@ -1974,6 +1995,11 @@ impl Battle {
         self.future_src_inactive = inactive;
         self.try_spread_move_hit(cx, src, &mut am, &mut targets);
         self.future_src_inactive = false;
+        // futuremove's onEnd: an active source's Life Orb takes its 1/10 whatever the hit did (gen 5+)
+        if !inactive && self.is_active_alive(src) && self.item(src) == ids().i_lifeorb && !self.m(src).force_switch {
+            let d = (self.m(src).maxhp as u32 / 10).max(1);
+            self.damage(cx, src, d, Cause::Item);
+        }
         if inactive {
             let m = self.mm(src);
             m.ability = saved.ability;
@@ -1983,6 +2009,30 @@ impl Battle {
         }
         if let Some(old) = swapped {
             self.sides[src_side].active[src.slot as usize] = old;
+        }
+    }
+
+    fn residual_status_kept(&self, p: Pos) -> bool {
+        let m = self.m(p);
+        self.residual_status[p.side as usize][p.slot as usize] == (m.team_index, m.status)
+    }
+
+    /// The handlers a fainted Pokémon left in its slot brings to the residual sort: its ability's and item's (the
+    /// volatiles are gone), its status's only while checkFainted hasn't made it 'fnt' (no replacement), and the
+    /// Grassy Terrain heal collected for each slot.
+    fn residual_applies_fainted(&self, m: &Mon, keep_status: bool, order: u8, sub: u8) -> bool {
+        let k = ids();
+        let (a, i) = (m.ability, m.item);
+        match (order, sub) {
+            (5, 2) => self.field.terrain == Terrain::Grassy && self.residual_terrain == Terrain::Grassy,
+            (5, 3) => a == k.a_shedskin || a == k.a_hydration || a == k.a_healer,
+            (5, 4) => i == k.i_leftovers || i == k.i_blacksludge,
+            (9, _) => keep_status && matches!(m.faint_status, Status::Psn | Status::Tox),
+            (10, _) => keep_status && m.faint_status == Status::Brn,
+            (28, 2) => a == k.a_speedboost || a == k.a_moody || a == k.a_pickup || a == k.a_harvest,
+            (28, 3) => i == k.i_flameorb || i == k.i_toxicorb,
+            (29, _) => a == k.a_hungerswitch || i == k.i_whiteherb || i == k.i_mirrorherb || a == k.a_opportunist,
+            _ => false,
         }
     }
 
@@ -2004,8 +2054,8 @@ impl Battle {
             (6, _) => m.vol.aqua_ring,
             (7, _) => m.vol.ingrain,
             (8, _) => m.vol.leech_seed.is_some(),
-            (9, _) => matches!(m.status, Status::Psn | Status::Tox),
-            (10, _) => m.status == Status::Brn,
+            (9, _) => matches!(m.status, Status::Psn | Status::Tox) && self.residual_status_kept(p),
+            (10, _) => m.status == Status::Brn && self.residual_status_kept(p),
             (12, _) => m.vol.curse,
             (13, 0) => m.vol.partial_trap > 0,
             (13, 1) => m.vol.salt_cure,
@@ -2177,7 +2227,11 @@ impl Battle {
                     if self.m(p).vol.syrup_bomb == 0 {
                         self.mm(p).vol.syrup_source = None;
                     } else {
-                        self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], None, None, true);
+                        // boost({spe: -1}, pokemon, effectState.source): a foe source sets off Defiant / Competitive
+                        let src = self.m(p).vol.syrup_source.and_then(|(s, i)| {
+                            self.sides[s as usize].active.iter().position(|&x| x == i).map(|slot| Pos::new(s as usize, slot))
+                        });
+                        self.boost(cx, p, &[0, 0, 0, 0, -1, 0, 0], src, None, true);
                     }
                 }
             }

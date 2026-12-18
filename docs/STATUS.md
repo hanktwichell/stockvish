@@ -40,8 +40,9 @@ regularly (`docs/agent2/STATUS.md`).
   each of the three fixed RNG values). The two left are one artifact: with two Pokémon at the same Speed, Showdown's
   end-of-turn list also holds duration-only volatiles (Protect's counter and the like), which changes how its tie
   shuffle lands under a fixed RNG; with real randomness both orders are equally likely in either simulator. The
-  generated and Commander teams match on every game tested. Fling with a berry does damage only (the berry's effect
-  isn't applied to the target).
+  generated and Commander teams match on every game tested. A coverage fuzz (`tools/fuzz_teams.py`: random legal
+  teams that use the rarely played moves, abilities and items) matches on all 200 games at each fixed RNG value
+  for seeds 1 to 50; docs/SIM_FIDELITY.md lists what each batch fixed and the mechanics still approximated.
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 

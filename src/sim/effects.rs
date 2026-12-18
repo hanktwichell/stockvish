@@ -309,6 +309,7 @@ impl Battle {
         m.hp -= lost as u16;
         if lost > 0 {
             m.hurt_this_turn = true;
+            m.hurt_hp = m.hp;
         }
         if lost > 0 {
             m.hurt_by |= src_bit;
@@ -477,12 +478,13 @@ impl Battle {
     /// Removes the item without "using" it (Knock Off, Trick).
     /// Showdown's directDamage (Struggle's recoil, Curse): no Damage event and no hurtThisTurn (Assurance)
     pub fn direct_damage(&mut self, cx: &mut Ctx, p: Pos, d: u32) {
-        let h = self.m(p).hurt_this_turn;
+        let (h, hh) = (self.m(p).hurt_this_turn, self.m(p).hurt_hp);
         self.direct_damage_on = true;
         self.damage(cx, p, d, Cause::Other);
         self.direct_damage_on = false;
         if let Some(m) = self.mon_mut(p) {
             m.hurt_this_turn = h;
+            m.hurt_hp = hh;
         }
     }
 

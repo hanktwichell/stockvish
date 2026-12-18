@@ -250,6 +250,7 @@ impl Battle {
             cx.add(|| format!("|-curestatus|{}|frz", self.ident(p)));
         }
         self.move_not_fail = false;
+        self.move_try_ok = false;
         self.last_am = None;
         let user_ti = self.m(p).team_index;
         let ok = self.use_move(cx, p, mid, target_loc, priority, locked);
@@ -263,8 +264,9 @@ impl Battle {
         };
         let nf = self.move_not_fail;
         self.mm_opt_failed(p, !ok && !nf);
+        let try_ok = self.move_try_ok;
         if let Some(m) = self.mon_mut(p) {
-            m.move_this_turn_ok = ok;
+            m.move_this_turn_ok = ok || try_ok;
         }
         // Charge's onAfterMove: ends after an Electric move (the last active one: a called move's type)
         if let Some((amid, at)) = self.last_am {
@@ -551,6 +553,12 @@ impl Battle {
         }
         if sa == k.a_prankster && mv.is_status() && !am.bounced {
             am.prankster = true;
+        }
+        // useMoveInner: a called move takes the active (calling) move's pranksterBoosted
+        if let Some(pb) = self.inherit_prankster.take() {
+            if !am.bounced {
+                am.prankster = pb;
+            }
         }
         // ModifyType
         self.modify_type(p, &mut am);
@@ -922,7 +930,9 @@ impl Battle {
             let src = (p.side << 4) | self.m(p).team_index;
             self.sides[ts].future[t.slot as usize] = (3, src, mid);
             cx.add(|| format!("|-start|{}|move: Future Sight", self.ident(p)));
+            // trySpreadMoveHit returns true for an onTry NOT_FAIL: the move counts as a success (Metronome's count)
             self.move_not_fail = true;
+            self.move_try_ok = true;
             return false;
         }
         // Round's onTry: the first queued Round (either side) moves up to go next, at double power
@@ -1016,6 +1026,11 @@ impl Battle {
             }
         }
         if mid == k.m_steelroller && self.field.terrain == Terrain::None {
+            return false;
+        }
+        // Aura Wheel's onTry: only a Morpeko (a called one fails for anyone else)
+        if mid == k.m_aurawheel && dex().sp(self.m(p).species).base_species != "morpeko" {
+            cx.add(|| format!("|-fail|{}|move: Aura Wheel", self.ident(p)));
             return false;
         }
         if (mid == k.m_burnup && !self.m(p).has_type(Type::Fire)) || (mid == k.m_doubleshock && !self.m(p).has_type(Type::Electric)) {
@@ -1587,7 +1602,7 @@ impl Battle {
         if t == src || !self.is_active_alive(t) {
             return false;
         }
-        if self.ability(src) == k.a_noguard || self.ability(t) == k.a_noguard {
+        if (self.ability(src) == k.a_noguard && self.m(src).hp > 0) || self.ability(t) == k.a_noguard {
             return false;
         }
         if self.locked_on(src, t) {
@@ -1800,7 +1815,8 @@ impl Battle {
     fn step_try_immunity(&self, p: Pos, am: &ActiveMove, t: Pos) -> bool {
         let k = ids();
         let mv = dex().mv(am.id);
-        if am.prankster && t.side != p.side && self.m(t).has_type(Type::Dark) && am.category == Category::Status && t != p {
+        // (any category: a damaging move Copycat called with Prankster's boost is stopped too)
+        if am.prankster && t.side != p.side && self.m(t).has_type(Type::Dark) && t != p && self.ability(p) == k.a_prankster {
             return false;
         }
         if am.has(flags::POWDER) && t != p {
@@ -1838,7 +1854,7 @@ impl Battle {
         if am.id == k.m_toxic && self.m(p).has_type(Type::Poison) {
             return true;
         }
-        if self.ability(p) == k.a_noguard || self.ability(t) == k.a_noguard {
+        if (self.ability(p) == k.a_noguard && self.m(p).hp > 0) || self.ability(t) == k.a_noguard {
             return true;
         }
         if self.m(t).vol.glaive_rush > 0 {
@@ -1979,10 +1995,6 @@ impl Battle {
         let mut damage_by_target: Vec<(Pos, u32)> = targets.iter().map(|&t| (t, 0u32)).collect();
         let mut hit = 1u8;
         let mut did = vec![false; targets.len()];
-        let mut hp_before = [0u16; 4];
-        for (j, &t) in targets.iter().enumerate().take(4) {
-            hp_before[j] = self.mon(t).map_or(0, |m| m.hp);
-        }
         while hit <= hits {
             if !self.is_active_alive(p) && hit > 1 {
                 break;
@@ -2106,6 +2118,7 @@ impl Battle {
                     cx.add(|| format!("|-item|{}|{}|[from] ability: Pickpocket|[of] {}", self.ident(t), dex().item(it).name, self.ident(p)));
                 }
                 if self.item(t) == k.i_ejectbutton
+                    && !mv.has(flags::FUTUREMOVE)
                     && self.can_switch(t.side as usize)
                     && !self.m(t).force_switch
                     && !self.m(t).vol.commanding
@@ -2122,10 +2135,16 @@ impl Battle {
                 }
             }
         }
-        // Emergency Exit on each damaged target (HP before the move's damage)
-        for (j, &(t, _)) in damage_by_target.iter().enumerate() {
-            if did[j] && t != p {
-                self.emergency_exit(cx, t, hp_before[j] as u32);
+        // Emergency Exit on every target still standing (the user too, for a self-targeted move): Showdown takes
+        // the HP before as hurtThisTurn (the HP after the last ordinary damage this turn, none counting as 0)
+        // plus the move's damage, so HP lost outside spreadDamage (a Substitute's cost) can set it off
+        let single = targets.len() == 1;
+        for &(t, dmg) in damage_by_target.iter() {
+            if self.is_active_alive(t) {
+                let m = self.m(t);
+                let base = if m.hurt_this_turn { m.hurt_hp as u32 } else { 0 };
+                let d = if single && !smart { total_damage } else { dmg };
+                self.emergency_exit(cx, t, base + d);
             }
         }
         true
@@ -2303,6 +2322,13 @@ impl Battle {
                                 }
                             }
                             self.after_sub_damage(cx, p, am);
+                            // runEvent('AfterSubDamage'): Air Balloon pops on a hit to the substitute
+                            if self.mon(t).is_some() && self.item(t) == k.i_airballoon {
+                                self.take_item(t);
+                                cx.add(|| format!("|-enditem|{}|Air Balloon", self.ident(t)));
+                                self.mm(t).used_item_this_turn = true;
+                                self.symbiosis(cx, t);
+                            }
                             res[j] = Some(0);
                             continue;
                         }
@@ -2873,14 +2899,16 @@ impl Battle {
                 true
             }
             "noretreat" => {
-                // onStart: addVolatile('trapped') must work (not already trapped, not a Ghost)
+                // onStart: addVolatile('trapped') must work (not already trapped; a Ghost gets it too, though it
+                // can still switch: trapped has no type immunity, only the trapping moves' onTryHit checks Ghosts)
                 let m = self.m(t);
-                if m.vol.no_retreat || m.vol.trapped || m.has_type(Type::Ghost) {
+                if m.vol.no_retreat || m.vol.trapped {
                     return false;
                 }
                 let mm = self.mm(t);
                 mm.vol.trapped = true;
                 mm.vol.no_retreat = true;
+                cx.add(|| format!("|-activate|{}|trapped", self.ident(t)));
                 cx.add(|| format!("|-start|{}|move: No Retreat", self.ident(t)));
                 true
             }
@@ -3090,9 +3118,13 @@ impl Battle {
                 self.try_confuse(cx, t, Some(p), Some(mid));
             }
         } else if mid == k.m_spiritshackle || mid == k.m_anchorshot {
-            self.mm(t).vol.trapped = true;
-            let me = self.m(p).team_index;
-            self.mm(t).vol.trap_source = Some((p.side, me));
+            // onHit: runTrappingImmunity (Ghosts) then addVolatile('trapped') (fails if already trapped)
+            if !self.m(t).has_type(Type::Ghost) && !self.m(t).vol.trapped && self.m(p).hp > 0 {
+                self.mm(t).vol.trapped = true;
+                let me = self.m(p).team_index;
+                self.mm(t).vol.trap_source = Some((p.side, me));
+                cx.add(|| format!("|-activate|{}|trapped", self.ident(t)));
+            }
         } else if mid == k.m_eeriespell {
             let m = self.m(t);
             if let Some(last) = m.last_move {
@@ -3218,6 +3250,7 @@ impl Battle {
                 return Some(false);
             }
             self.pp_caller = Some(mid);
+            self.inherit_prankster = Some(am.prankster);
             self.use_move(cx, p, last, 0, am.priority, false);
             return Some(true);
         }
@@ -3238,6 +3271,7 @@ impl Battle {
             let called = opts[cx.random(n as u32) as usize];
             self.pp_caller = Some(mid);
             self.sleep_talk_call = true;
+            self.inherit_prankster = Some(am.prankster);
             self.use_move(cx, p, called, 0, am.priority, false);
             self.sleep_talk_call = false;
             return Some(true);
@@ -3642,8 +3676,9 @@ impl Battle {
             self.mm(t).ability = a;
             self.new_ability_state(p);
             self.new_ability_state(t);
-            self.ability_on_start(cx, p);
+            // battle.skillSwap: the target's new ability starts first, then the user's
             self.ability_on_start(cx, t);
+            self.ability_on_start(cx, p);
             return Some(true);
         }
         if mid == k.m_doodle {
@@ -3776,6 +3811,16 @@ impl Battle {
             }
             let s = slot.unwrap() as u8;
             cx.add(|| format!("|-singleturn|{}|move: Instruct|[of] {}", self.ident(t), self.ident(p)));
+            // resolveAction(...)[0] is the beforeTurnMove action for Counter / Mirror Coat: only their
+            // beforeTurnCallback (the volatile) runs, never the move itself
+            if last == k.m_counter {
+                self.mm(t).vol.counter_chosen = true;
+                return Some(true);
+            }
+            if last == k.m_mirrorcoat {
+                self.mm(t).vol.mirror_coat_chosen = true;
+                return Some(true);
+            }
             let (pri, frac) = self.move_priority(t, s, cx);
             let a = Action {
                 kind: ActionKind::Move,
@@ -4075,7 +4120,7 @@ impl Battle {
                     self.try_set_status(cx, p, Status::Psn, Some(t), None);
                 }
             }
-            if ta == k.a_spicyspray && self.is_active_alive(p) {
+            if ta == k.a_spicyspray && self.is_active_alive(p) && !self.future_src_inactive {
                 self.try_set_status(cx, p, Status::Brn, Some(t), None);
             }
             if contact && (ta == k.a_gooey || ta == k.a_tanglinghair) && self.is_active_alive(p) {
@@ -4086,8 +4131,11 @@ impl Battle {
                 self.add_target_volatile(cx, t, p, "attract", am.id, true);
             }
             // these four don't check the target's HP in Showdown
-            if ta == k.a_cursedbody && self.is_active_alive(p) && self.m(p).vol.disable_turns == 0 && am.id != k.m_struggle && cx.chance(3, 10)
+            if ta == k.a_cursedbody && self.is_active_alive(p) && self.m(p).vol.disable_turns == 0 && am.id != k.m_struggle
+                && !dex().mv(am.id).has(flags::FUTUREMOVE) && cx.chance(3, 10)
                 && ![Some(p), self.ally_alive(p)].into_iter().flatten().any(|q| self.is_active_alive(q) && self.ability(q) == k.a_aromaveil)
+                // (disable's onStart fails if the move is out of PP)
+                && self.m(p).move_slot(am.id).map_or(true, |s| self.m(p).pp[s] > 0)
             {
                 self.mm(p).vol.disable_turns = 4;
                 self.mm(p).vol.disable_move = am.id;

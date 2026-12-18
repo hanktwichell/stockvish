@@ -42,6 +42,7 @@ value f.
 | batch 24 | 18 | 200 | 200 | 200 |
 | batch 25 | 18 | 200 | 200 | 200 |
 | batch 26 | 18 | 200 | 200 | 200 |
+| batch 27 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -329,10 +330,32 @@ value f.
   clears the target's stat drops, and a flung Mental Herb its Attract, Taunt, Encore, Torment, Disable and Heal
   Block (the items' fling.effect). difftest.js:
   DIFF_EVAL="STEP:JS" prints a JavaScript expression evaluated on Showdown's battle before that step.
+- Batch 27: coverage-fuzz seeds 31 to 50 (31 from 199 / 199 / 200, 33 from 200 / 198 / 200, 36 from
+  200 / 200 / 199, 37 from 200 / 200 / 199, 38 from 200 / 199 / 199, 39 from 200 / 199 / 199, 42 from
+  200 / 199 / 200, 43 from 199 / 200 / 199, 44 from 200 / 200 / 199, 46 from 200 / 199 / 199, 47 from
+  200 / 200 / 199) to 200 / 200 / 200.
+  Fixed: Skill Swap starts the target's new ability before the user's; a move Copycat or Sleep Talk calls keeps
+  the caller's Prankster (and a Dark target's immunity to it, whatever the category); a user that fainted itself
+  first (Self-Destruct, Explosion) loses its No Guard for the hits (Showdown skips the onAny handlers of a
+  Pokémon at 0 HP), so a Dig ally is missed; a Future Sight that is set counts as a success for the Metronome
+  item's streak (trySpreadMoveHit returns true for an onTry NOT_FAIL), and the hit uses that streak; No Retreat
+  traps a Ghost too (the trapped volatile has no type immunity; only the trapping moves check), and Spirit
+  Shackle doesn't trap a Ghost; Cursed Body can't disable a move out of PP (the last Bounce); Instruct on a
+  Counter or Mirror Coat runs only the move's beforeTurnCallback (resolveAction's first action), not the move;
+  Air Balloon pops when its holder's substitute takes a hit (onAfterSubDamage); Spicy Spray can't burn a Future
+  Sight user that has left the field (setStatus needs an active Pokémon). Emergency Exit is checked on every
+  target still standing after a move, the user too for a self-targeted one, from Showdown's hurtThisTurn (the HP
+  after the last ordinary damage this turn) plus the move's damage: a Substitute's cost after a hit earlier in the
+  turn sets it off. An active Future Sight user's Life Orb takes its tenth whatever the hit did; Eject Button and
+  Cursed Body ignore a Future Sight hit; Syrup Bomb's end-of-turn drop has its user as the source (Defiant,
+  Competitive); a Copycat-called Aura Wheel fails for anyone but Morpeko; a status gained during the end of turn
+  (Spicy Spray against a Future Sight) does nothing until the next (Showdown collects the handlers first); and a
+  fainted Pokémon left in its slot still has its ability, item and (with no replacement) status handlers in the
+  end-of-turn sort, at its Speed when it fainted, which moves where speed ties land.
 
 ## Known remaining mismatches
 
-None show up in the 200-game coverage-fuzz runs of seeds 1 to 30, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game coverage-fuzz runs of seeds 1 to 50, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform

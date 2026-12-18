@@ -396,6 +396,12 @@ pub struct Mon {
     pub item_lost: bool,
     pub times_attacked: u8,
     pub hurt_this_turn: bool,
+    /// HP after the last ordinary damage this turn (Showdown's hurtThisTurn; read only while hurt_this_turn)
+    pub hurt_hp: u16,
+    /// Speed and status when it fainted: a fainted Pokémon left in its slot still has its ability, item and
+    /// (on a side with no replacement) status handlers in Showdown's end-of-turn sort, at its last Speed
+    pub faint_speed: i32,
+    pub faint_status: Status,
     /// Pokémon whose moves hurt this one this turn (bit side * 6 + team index): Avalanche, Revenge.
     pub hurt_by: u16,
     /// Damage taken this turn from a foe's move, for Revenge-likes / Counter (unused now).
@@ -479,6 +485,9 @@ impl Mon {
             item_lost: false,
             times_attacked: 0,
             hurt_this_turn: false,
+            hurt_hp: 0,
+            faint_speed: 0,
+            faint_status: Status::None,
             hurt_by: 0,
             last_damage_taken: 0,
             move_this_turn: None,
@@ -716,15 +725,20 @@ pub struct Battle {
     pub faint_counter: u16,
     /// Transient: the move being used was stopped without failing (Showdown's NOT_FAIL / moveThisTurnResult null).
     pub move_not_fail: bool,
+    pub move_try_ok: bool,
     /// Transient: the next use_move is a move bounced by Magic Bounce / Magic Coat.
     pub bouncing: bool,
     /// Transient: the next use_move is called by this move (Sleep Talk, Copycat...): Pressure takes the caller's PP.
     pub pp_caller: Option<MoveId>,
     /// Transient: the move running was called by Sleep Talk (a multi-hit move keeps hitting while asleep).
     pub sleep_talk_call: bool,
+    /// A move another move calls (Copycat, Sleep Talk) takes the caller's pranksterBoosted.
+    pub inherit_prankster: Option<bool>,
     /// Transient: the terrain as the residual began (Showdown collects the residual handlers first: a terrain set
     /// during the residual, Seed Sower hit by Future Sight, neither heals nor counts down that turn).
     pub residual_terrain: Terrain,
+    /// each slot's (team index, status) as the residual starts: a status gained during it waits a turn
+    pub residual_status: [[(u8, Status); 2]; 2],
     /// Transient: inside a hit's DamagingHit and AfterHit, where a status's berry waits for the hit's Update.
     pub defer_item_update: bool,
     /// A lockedmove self-volatile applied during this move (the move that locks).
