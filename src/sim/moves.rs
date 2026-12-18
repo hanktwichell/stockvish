@@ -847,6 +847,18 @@ impl Battle {
             mm.vol.metro_last = 0;
             mm.vol.metro_off = if mm.item == k.i_metronome { 1 } else { 2 };
         }
+        // Last Resort's onTry (also when called by Sleep Talk): the user knows it and has used every other move
+        if mid == k.m_lastresort {
+            let m = self.m(p);
+            let slot = m.move_slot(k.m_lastresort);
+            let ok = m.nmoves >= 2
+                && slot.is_some()
+                && (0..m.nmoves as usize).all(|j| Some(j) == slot.map(|x| x as usize) || m.vol.moves_used & (1 << j) != 0);
+            if !ok {
+                cx.add(|| format!("|-fail|{}", self.ident(p)));
+                return false;
+            }
+        }
         if (mid == k.m_fakeout || mid == k.m_firstimpression) && self.m(p).move_actions > 1 {
             cx.add(|| "|-fail|".into());
             return false;
@@ -1784,7 +1796,7 @@ impl Battle {
         }
         // accuracy / evasion stages (Unaware on either side zeroes the other's stage)
         let mut boost = if ta == k.a_unaware { 0 } else { (self.m(p).boosts[B_ACC] as i32).clamp(-6, 6) };
-        if !mv.ignore_evasion && sa != k.a_mindseye && sa != k.a_keeneye {
+        if !mv.ignore_evasion && sa != k.a_mindseye && sa != k.a_keeneye && sa != k.a_illuminate {
             let eva = if sa == k.a_unaware { 0 } else { self.m(t).boosts[B_EVA] as i32 };
             boost -= eva;
         }
@@ -2812,7 +2824,21 @@ impl Battle {
                 self.mm(t).vol.ability_suppressed = true;
                 true
             }
-            "nightmare" | "curse" | "telekinesis" | "embargo" | "electrify" | "powder" | "spotlight" | "octolock" => {
+            "octolock" => {
+                // onTryImmunity: Ghosts can't be trapped; no onRestart
+                if self.m(t).has_type(Type::Ghost) {
+                    cx.add(|| format!("|-immune|{}", self.ident(t)));
+                    return false;
+                }
+                if self.m(t).vol.octolock.is_some() {
+                    return false;
+                }
+                let me = self.m(p).team_index;
+                self.mm(t).vol.octolock = Some((p.side, me));
+                cx.add(|| format!("|-start|{}|move: Octolock|[of] {}", self.ident(t), self.ident(p)));
+                true
+            }
+            "nightmare" | "curse" | "telekinesis" | "embargo" | "electrify" | "powder" | "spotlight" => {
                 let _ = secondary;
                 true
             }
@@ -3679,7 +3705,7 @@ impl Battle {
     }
 
     /// DamagingHit: the target's abilities and items that react to a damaging hit, and the attacker's.
-    fn on_damaging_hit(&mut self, cx: &mut Ctx, p: Pos, t: Pos, am: &ActiveMove, dealt: u32, type_mod: i8, crit: bool) {
+    fn on_damaging_hit(&mut self, cx: &mut Ctx, p: Pos, t: Pos, am: &ActiveMove, dealt: u32, type_mod: i8, _crit: bool) {
         let k = ids();
         let contact = am.has(flags::CONTACT) && self.mon(p).is_some() && self.item(p) != k.i_protectivepads
             && !(self.item(p) == k.i_punchingglove && am.has(flags::PUNCH));

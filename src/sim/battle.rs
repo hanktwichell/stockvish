@@ -895,9 +895,12 @@ impl Battle {
             for j in 0..self.sides[side].n as usize {
                 let o = &mut self.sides[side].mons[j];
                 if o.vol.trap_source == Some((s as u8, i as u8)) {
-                    o.vol.partial_trap = 0;
-                    o.vol.trap_source = None;
+                    // a linked 'trapped' (Mean Look, Block) goes with its source; a partial trap stays until the
+                    // residual ends it silently (another Sand Tomb can't bind it again meanwhile)
                     o.vol.trapped = false;
+                    if o.vol.partial_trap == 0 {
+                        o.vol.trap_source = None;
+                    }
                 }
                 // Attract's onUpdate: its source left
                 if o.vol.attract == Some((s as u8, i as u8)) {
@@ -1689,8 +1692,8 @@ impl Battle {
             return;
         }
         // per-Pokémon effects, by order then speed then sub-order
-        const HANDLERS: [(u8, u8); 24] = [
-            (5, 2), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (18, 0), (20, 0), (22, 0), (23, 0),
+        const HANDLERS: [(u8, u8); 25] = [
+            (5, 2), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (14, 1), (15, 0), (16, 0), (17, 0), (18, 0), (20, 0), (22, 0), (23, 0),
             (24, 0), (28, 1), (28, 2), (28, 3), (29, 0),
         ];
         // only handlers that apply take part in Showdown's sort (and its tie shuffles)
@@ -1892,7 +1895,8 @@ impl Battle {
             (12, _) => m.vol.curse,
             (13, 0) => m.vol.partial_trap > 0,
             (13, 1) => m.vol.salt_cure,
-            (14, _) => m.vol.syrup_bomb > 0,
+            (14, 0) => m.vol.syrup_bomb > 0,
+            (14, 1) => m.vol.octolock.is_some(),
             (15, _) => m.vol.taunt_turns > 0,
             (16, _) => m.vol.encore_turns > 0,
             (17, _) => m.vol.disable_turns > 0,
@@ -1955,14 +1959,19 @@ impl Battle {
                     }
                 }
             }
+            // Aqua Ring and Ingrain: Big Root's TryHeal takes 1.3x of them
             (6, _) => {
                 if m.vol.aqua_ring {
-                    self.heal(cx, p, (maxhp / 16).max(1));
+                    let h = (maxhp / 16).max(1);
+                    let h = if self.item(p) == k.i_bigroot { crate::sim::apply_mod(h, 5324) } else { h };
+                    self.heal(cx, p, h);
                 }
             }
             (7, _) => {
                 if m.vol.ingrain {
-                    self.heal(cx, p, (maxhp / 16).max(1));
+                    let h = (maxhp / 16).max(1);
+                    let h = if self.item(p) == k.i_bigroot { crate::sim::apply_mod(h, 5324) } else { h };
+                    self.heal(cx, p, h);
                 }
             }
             (8, _) => {
@@ -2007,7 +2016,8 @@ impl Battle {
                 // Showdown: the trap ends silently once its source has fainted or left the field
                 let gone = m.vol.trap_source.map_or(false, |(s, i)| {
                     let side = &self.sides[s as usize];
-                    side.mons[i as usize].hp == 0 || !side.mons[i as usize].active
+                    // (or came back in this turn: activeTurns 0)
+                    side.mons[i as usize].hp == 0 || !side.mons[i as usize].active || side.mons[i as usize].active_turns == 0
                 });
                 if m.vol.partial_trap > 0 && gone {
                     let v = &mut self.mm(p).vol;
@@ -2031,6 +2041,22 @@ impl Battle {
                 if m.vol.salt_cure {
                     let div = if m.has_type(Type::Water) || m.has_type(Type::Steel) { 8 } else { 16 };
                     self.damage(cx, p, (maxhp / div).max(1), Cause::Other);
+                }
+            }
+            (14, 1) => {
+                // Octolock's onResidual: ends silently once its source has left or fainted
+                if let Some((ss, si)) = m.vol.octolock {
+                    let side = &self.sides[ss as usize];
+                    let src = side.active.iter().position(|&x| x == si).map(|slot| Pos::new(ss as usize, slot));
+                    match src {
+                        Some(q) if side.mons[si as usize].hp > 0 && side.mons[si as usize].active_turns > 0 => {
+                            self.boost(cx, p, &[0, -1, 0, -1, 0, 0, 0], Some(q), Some(k.m_octolock), false);
+                        }
+                        _ => {
+                            self.mm(p).vol.octolock = None;
+                            cx.add(|| format!("|-end|{}|Octolock|[partiallytrapped]|[silent]", self.ident(p)));
+                        }
+                    }
                 }
             }
             (14, _) => {

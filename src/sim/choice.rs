@@ -38,7 +38,11 @@ impl Battle {
         if m.has_type(Type::Ghost) || self.item(p) == k.i_shedshell {
             return true;
         }
-        if m.vol.trapped || m.vol.partial_trap > 0 || m.vol.ingrain {
+        // (partiallytrapped's onTrapPokemon: only while its source is on the field)
+        let bound = m.vol.partial_trap > 0
+            && m.vol.trap_source.map_or(true, |(s, i)| self.sides[s as usize].mons[i as usize].active);
+        let octolocked = m.vol.octolock.map_or(false, |(s, i)| self.sides[s as usize].mons[i as usize].active);
+        if m.vol.trapped || bound || octolocked || m.vol.ingrain {
             return false;
         }
         // Shadow Tag on an adjacent foe (unless it also has Shadow Tag)

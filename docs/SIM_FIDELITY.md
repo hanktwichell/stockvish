@@ -34,6 +34,7 @@ value f.
 | batch 16 | 18 | 200 | 200 | 200 |
 | batch 17 | 18 | 200 | 200 | 200 |
 | batch 18 | 18 | 200 | 200 | 200 |
+| batch 19 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -238,6 +239,13 @@ value f.
   residual (Seed Sower hit by a Future Sight) neither heals nor counts down that turn; Counter and Mirror Coat fail
   when the Pokémon that hurt the user fainted in its slot (no random target); Mold Breaker's moves aren't drawn by
   Storm Drain or Lightning Rod; Thief and Covet don't steal after a Gem powered the move.
+- Batch 19: a fifth coverage-fuzz seed (fuzz seed 5) from 199 / 199 / 197 to 200 / 200 / 200 of 200 (seed 4
+  started with 9 mismatched games over the three runs, seed 5 with 5); seeds 1 to 4 and the regression set stay identical. Added: Octolock (Ghosts
+  immune; traps while its source stays; -1 Def and Sp. Def each residual, ending silently once its source has left).
+  Fixed: a partial trap outlives its source's switch-out until the residual ends it silently, so another binding move
+  can't bind again meanwhile, and it ends too when its source came back in that turn (activeTurns 0); Big Root
+  boosts Aqua Ring's and Ingrain's healing; Last Resort's own check runs when Sleep Talk calls it; Illuminate's moves
+  ignore evasion.
 
 ## Known remaining mismatches
 

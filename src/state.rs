@@ -151,6 +151,8 @@ pub struct Volatiles {
     pub charge: bool,
     pub salt_cure: bool,
     pub syrup_bomb: u8,
+    /// Octolock: its source (side, team index); -1 Def and Sp. Def each residual while the source stays.
+    pub octolock: Option<(u8, u8)>,
     pub laser_focus: u8,
     pub magic_coat: bool,
     pub ability_suppressed: bool,
@@ -271,6 +273,7 @@ impl Default for Volatiles {
             charge: false,
             salt_cure: false,
             syrup_bomb: 0,
+            octolock: None,
             laser_focus: 0,
             magic_coat: false,
             ability_suppressed: false,
