@@ -13,6 +13,7 @@ pub enum BoostEffect {
     MirrorArmor,
     Item,
     MirrorHerb,
+    Opportunist,
     Other,
 }
 
@@ -106,10 +107,10 @@ impl Battle {
         if m.has_type(Type::Flying) {
             return false;
         }
-        if self.ability(p) == k.a_levitate {
+        if self.ability(p) == k.a_levitate || self.ability(p) == k.a_eelevate {
             return false;
         }
-        if self.item(p) == k.i_airballoon {
+        if self.item(p) == k.i_airballoon || m.vol.magnet_rise > 0 {
             return false;
         }
         if m.vol.charging.map_or(false, |(mv, _)| mv == k.m_fly || mv == k.m_bounce) {
@@ -126,8 +127,8 @@ impl Battle {
         let m = self.m(p);
         let k = ids();
         // Levitate (breakable) is ignored by Mold Breaker; Flying type, Air Balloon are not.
-        if self.ability(p) == k.a_levitate && self.ability_ignored(p, Some(src), Some(mv)) {
-            return !m.has_type(Type::Flying) && self.item(p) != k.i_airballoon;
+        if (self.ability(p) == k.a_levitate || self.ability(p) == k.a_eelevate) && self.ability_ignored(p, Some(src), Some(mv)) {
+            return !m.has_type(Type::Flying) && self.item(p) != k.i_airballoon && m.vol.magnet_rise == 0;
         }
         false
     }
@@ -286,6 +287,16 @@ impl Battle {
         }
         if lost > 0 {
             m.hurt_by |= src_bit;
+        }
+        if let Cause::Move(s, mv) = cause {
+            if s.side != p.side {
+                m.vol.last_foe_hit = Some((s, lost as u16, true));
+                match dex().mv(mv).category {
+                    Category::Physical => m.vol.counter_hit = Some((s, lost as u16)),
+                    Category::Special => m.vol.mirror_coat_hit = Some((s, lost as u16)),
+                    _ => {}
+                }
+            }
         }
         if is_move {
             m.last_damage_taken = lost as u16;
@@ -531,7 +542,19 @@ impl Battle {
     }
 
     /// Mirror Herb's use once it has copied a raise (onAnySwitchIn, onAnyAfterMega, onAnyAfterMove, residual 29).
+    /// Mirror Herb's and Opportunist's handlers (the ability first) for one Pokémon.
     pub fn mirror_herb(&mut self, cx: &mut Ctx, p: Pos) {
+        if self.is_active_alive(p) && self.m(p).vol.opportunist.iter().any(|&b| b > 0) {
+            let b = std::mem::take(&mut self.mm(p).vol.opportunist);
+            if self.ability(p) == ids().a_opportunist {
+                cx.add(|| format!("|-ability|{}|Opportunist|boost", self.ident(p)));
+                self.boost_ex(cx, p, &b, Some(p), BoostEffect::Opportunist, false);
+            }
+        }
+        self.mirror_herb_item(cx, p);
+    }
+
+    fn mirror_herb_item(&mut self, cx: &mut Ctx, p: Pos) {
         if !self.is_active_alive(p) || self.item(p) != ids().i_mirrorherb || !self.m(p).vol.mirror_herb.iter().any(|&b| b > 0) {
             return;
         }
@@ -546,7 +569,10 @@ impl Battle {
         let mut hs = [(0i32, Pos::new(0, 0)); 4];
         let mut n = 0;
         for p in Battle::all_positions() {
-            if self.is_active_alive(p) && self.item(p) == k.i_mirrorherb && self.m(p).vol.mirror_herb.iter().any(|&b| b > 0) {
+            if self.is_active_alive(p)
+                && ((self.item(p) == k.i_mirrorherb && self.m(p).vol.mirror_herb.iter().any(|&b| b > 0))
+                    || self.m(p).vol.opportunist.iter().any(|&b| b > 0))
+            {
                 hs[n] = (self.action_speed(p), p);
                 n += 1;
             }
@@ -864,13 +890,21 @@ impl Battle {
             }
         }
         // Mirror Herb's onFoeAfterBoost: a foe's holder notes the raises
-        if eff != BoostEffect::MirrorHerb && (0..7).any(|i| present[i] && b[i] > 0) {
+        // (and Opportunist's)
+        if eff != BoostEffect::MirrorHerb && eff != BoostEffect::Opportunist && (0..7).any(|i| present[i] && b[i] > 0) {
             for q in [Pos::new(p.foe_side(), 0), Pos::new(p.foe_side(), 1)] {
-                if self.is_active_alive(q) && self.item(q) == k.i_mirrorherb {
-                    let mm = self.mm(q);
-                    for i in 0..7 {
-                        if present[i] && b[i] > 0 {
+                if !self.is_active_alive(q) {
+                    continue;
+                }
+                let (herb, opp) = (self.item(q) == k.i_mirrorherb, self.ability(q) == k.a_opportunist);
+                let mm = self.mm(q);
+                for i in 0..7 {
+                    if present[i] && b[i] > 0 {
+                        if herb {
                             mm.vol.mirror_herb[i] += b[i];
+                        }
+                        if opp {
+                            mm.vol.opportunist[i] += b[i];
                         }
                     }
                 }
@@ -901,6 +935,10 @@ impl Battle {
         }
         let m = *self.m(p);
         if m.status != Status::None {
+            return false;
+        }
+        // Uproar's onAnySetStatus
+        if st == Status::Slp && Battle::all_positions().iter().any(|&q| self.is_active_alive(q) && self.m(q).vol.uproar > 0) {
             return false;
         }
         // type immunities

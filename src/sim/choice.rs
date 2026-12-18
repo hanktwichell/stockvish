@@ -70,6 +70,11 @@ impl Battle {
         if m.vol.recharge {
             return vec![4];
         }
+        if m.vol.uproar > 0 {
+            if let Some(i) = m.move_slot(k.m_uproar) {
+                return vec![i as u8];
+            }
+        }
         let item = self.item(p);
         let foes_imprison: Vec<&Mon> = self.foes_alive(p).map(|q| self.m(q)).filter(|f| f.vol.imprison).collect();
         for i in 0..m.nmoves as usize {
@@ -233,7 +238,7 @@ impl Battle {
         }
         let mut v = vec![];
         let can_mega = m.can_mega.is_some() && !self.sides[side].mega_used;
-        let forced = m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge;
+        let forced = m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge || m.vol.uproar > 0;
         for ms in self.usable_moves(p) {
             let mid = if ms == 4 { ids().m_struggle } else { m.moves[ms as usize] };
             let dm = dex().mv(mid);
@@ -274,7 +279,7 @@ impl Battle {
                 SlotChoice::Move { slot: ms, target, mega } => {
                     // a locked move (charging, Outrage, recharge) or Struggle is the request's only move
                     let m = self.mon(p);
-                    let forced = m.map_or(false, |m| m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge);
+                    let forced = m.map_or(false, |m| m.vol.locked_move.is_some() || m.vol.charging.is_some() || m.vol.recharge || m.vol.uproar > 0);
                     if ms == 4 || forced {
                         parts.push("move 1".to_string());
                         continue;

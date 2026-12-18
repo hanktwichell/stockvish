@@ -116,6 +116,16 @@ pub struct Volatiles {
     pub recharge: bool,
     /// Outrage-like lock: (move, turns left, target loc).
     pub locked_move: Option<(MoveId, u8, i8)>,
+    /// The locked move ran this turn (otherwise the lock ends at the end of the turn).
+    pub lock_used: bool,
+    /// Counter / Mirror Coat chosen this turn (their beforeTurnCallback volatiles).
+    pub counter_chosen: bool,
+    pub mirror_coat_chosen: bool,
+    /// This turn's last physical / special hit from a foe: (its slot, the HP lost).
+    pub counter_hit: Option<(Pos, u16)>,
+    pub mirror_coat_hit: Option<(Pos, u16)>,
+    /// The last foe's move that damaged it since it came in (getLastDamagedBy(true)): slot, HP lost, this turn.
+    pub last_foe_hit: Option<(Pos, u16, bool)>,
     pub focus_energy: bool,
     pub leech_seed: Option<(u8, u8)>,
     pub partial_trap: u8,
@@ -159,9 +169,15 @@ pub struct Volatiles {
     pub cud_chew: Option<(ItemId, u8)>,
     /// Mirror Herb's stored copies of foes' raises.
     pub mirror_herb: [i8; 7],
+    /// Opportunist's stored copies of foes' raises.
+    pub opportunist: [i8; 7],
     /// Stored stats changed in battle (Power Split and co.): recalculated on switching out.
     pub stats_changed: bool,
     pub power_trick: bool,
+    /// Uproar's turns left (its volatile's duration; locks the move, stops sleep).
+    pub uproar: u8,
+    /// Magnet Rise's turns left.
+    pub magnet_rise: u8,
     pub dragon_cheer: bool,
     pub tar_shot: bool,
     pub stockpile: u8,
@@ -209,6 +225,12 @@ impl Default for Volatiles {
             charging: None,
             recharge: false,
             locked_move: None,
+            lock_used: false,
+            counter_chosen: false,
+            mirror_coat_chosen: false,
+            counter_hit: None,
+            mirror_coat_hit: None,
+            last_foe_hit: None,
             focus_energy: false,
             leech_seed: None,
             partial_trap: 0,
@@ -245,8 +267,11 @@ impl Default for Volatiles {
             focus_lost: false,
             cud_chew: None,
             mirror_herb: [0; 7],
+            opportunist: [0; 7],
             stats_changed: false,
             power_trick: false,
+            uproar: 0,
+            magnet_rise: 0,
             dragon_cheer: false,
             tar_shot: false,
             stockpile: 0,
@@ -337,6 +362,10 @@ pub struct Mon {
     pub ate_berry: bool,
     /// Transformed (Imposter / Transform): what to restore.
     pub transformed: Option<PreTransform>,
+    /// Supersweet Syrup works once a battle.
+    pub syrup_triggered: bool,
+    /// A type added by Trick-or-Treat / Forest's Curse (Showdown's addedType; any setType clears it).
+    pub added_type: Type,
     /// Place in the faint queue (0: not queued).
     pub faint_seq: u16,
 }
@@ -368,7 +397,7 @@ impl Mon {
             status_turns: 0,
             boosts: [0; 7],
             item: set.item,
-            last_item: set.item,
+            last_item: NO_ITEM,
             ability: set.ability,
             base_ability: set.ability,
             ability_order: 0,
@@ -402,6 +431,8 @@ impl Mon {
             used_item_this_turn: false,
             ate_berry: false,
             transformed: None,
+            syrup_triggered: false,
+            added_type: Type::Typeless,
             faint_seq: 0,
         }
     }
@@ -413,11 +444,11 @@ impl Mon {
         if t == Type::Flying && self.vol.roost {
             return false;
         }
-        self.types[0] == t || self.types[1] == t
+        self.types[0] == t || self.types[1] == t || (t != Type::Typeless && self.added_type == t)
     }
     /// Current types (Roost removes Flying).
-    pub fn cur_types(&self) -> [Type; 2] {
-        let mut t = self.types;
+    pub fn cur_types(&self) -> [Type; 3] {
+        let mut t = [self.types[0], self.types[1], self.added_type];
         if self.vol.roost {
             if t[0] == Type::Flying {
                 t[0] = if t[1] == Type::Typeless { Type::Normal } else { t[1] };

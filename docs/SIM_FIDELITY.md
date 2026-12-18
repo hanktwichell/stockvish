@@ -26,6 +26,7 @@ value f.
 | batch 8, 1000 games | 11 | 1000 | 1000 | 1000 |
 | batch 9 | 1 | 200 | 200 | 200 |
 | batch 10 | 2, 3 | 200 | 200 | 200 |
+| batch 11 | 7 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -121,16 +122,36 @@ value f.
   start, all undone on switching out); Power Split, Guard Split, Speed Swap, Power Swap, Guard Swap, Heart Swap and
   Power Trick (stored stats, recalculated on switching out); Payback (doubles unless the target will still move or
   just switched in); Stockpile's raises and their removal, Spit Up and Swallow; Acupressure.
+- Batch 11, the fuzz again: 141 / 127 / 112 to 154 / 134 / 173 of 200 at seed 1, the real teams 300/300/300 at seeds
+  808, 909 and 1010, the generated sample 200/200/200 at seed 7, and a new Outrage-lock team file
+  (`teams/test/outrage_locks.txt`) 100/100/100 at seed 5. Fixed, among them some that real teams meet: an
+  Outrage / Thrash / Raging Fury lock stopped by a flinch, paralysis, confusion or Protect now ends as Showdown's
+  `lockedmove` does (at the end of that turn, confusing only on what was its last turn; it used to end at once with
+  no confusion), Mega Eelektross's Eelevate gives Ground immunity like Levitate, Poison Touch is blocked by Shield
+  Dust and Covert Cloak and still works from an attacker that Rocky Helmet just brought to 0 HP, a hit on a
+  Substitute still rolls the move's secondaries and applies their self effects (Trailblaze's Speed), Shield Dust and
+  Covert Cloak drop the other secondaries before they are rolled, and Yawn is blocked by Sweet Veil (also an ally's),
+  Flower Veil, Insomnia, Vital Spirit, Purifying Salt, Leaf Guard in sun, Electric Terrain and Safeguard. And the
+  rare ones: Counter, Mirror Coat, Metal Burst and Comeuppance (twice / 1.5 times the last hit, at its user's slot);
+  one-hit KO moves (Sheer Cold, Horn Drill, Fissure, Guillotine: 30% (20% for a non-Ice Sheer Cold user), immune
+  Ice types and higher levels, Sturdy, damage = max HP); Trick-or-Treat and Forest's Curse (a third type, cleared by
+  any type change); Belly Drum as a +12 boost (Contrary, Simple and Mirror Herb see it); Opportunist; Harvest; Magnet
+  Rise (removed by Smack Down); Fell Stinger; Aftermath (not under Damp); Ice Spinner clearing the terrain; Normal
+  Gem; Block / Mean Look / Spider Web; Steel Beam's recoil and High Jump Kick's crash on a miss; Supersweet Syrup;
+  Attract ending when its source leaves; Forecast; Pickpocket; Uproar (three turns, wakes and keeps everyone awake);
+  Role Play / Entrainment / Worry Seed / Simple Beam failing on the abilities they can't copy or replace; a win by
+  Future Sight's hit; Thief taking an item only when its user holds none (not just one Klutz or Magic Room hides).
 
 ## Known remaining mismatches
 
 None show up in the 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
-- From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion; Opportunist; Supersweet Syrup;
-  Battle Bond; Normal Gem; recharge turns after Hyper Beam / Giga Impact in some orders; Trailblaze, Steel Beam,
-  Ice Spinner, Counter / Metal Burst corner cases; a locked Electro Shot with no foe left (Showdown retargets it to
-  the ally, where Lightning Rod can draw it; the sim fails it).
+- From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion; Battle Bond; recharge turns
+  after Hyper Beam / Giga Impact in some orders; Curious Medicine; Mummy; Frisk; Chilly Reception; Rising Voltage
+  and Expanding Force corner cases; Counter called through another move (Showdown needs it chosen); a locked
+  Electro Shot with no foe left (Showdown retargets it to the ally, where Lightning Rod can draw it; the sim fails
+  it).
 - Instruct isn't modelled (the move does nothing).
 - Emergency Exit after a switch-in's hazard damage (Showdown's runSwitch EmergencyExit) isn't implemented.
 - Magician isn't implemented (its holders always carry an item in these teams); Frisk only logs.

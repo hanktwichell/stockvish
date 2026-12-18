@@ -18,6 +18,8 @@ pub struct ActiveMove {
     pub spread_hit: bool,
     /// Parental Bond made it hit twice (the second hit at a quarter).
     pub parental_bond: bool,
+    /// A Normal Gem was used up for this move (the 'gem' volatile).
+    pub gem: bool,
     pub hit: u8,
     /// Set by -ate abilities (Pixilate etc.): x1.2 power.
     pub type_changer: bool,
@@ -53,6 +55,7 @@ impl ActiveMove {
             flags: m.flags,
             spread_hit: false,
             parental_bond: false,
+            gem: false,
             hit: 1,
             type_changer: false,
             prankster: false,
@@ -409,9 +412,10 @@ impl Battle {
             if it == k.i_punchingglove && am.has(flags::PUNCH) {
                 m = chain(m, 4506);
             }
-            if it == k.i_normalgem && am.typ == Type::Normal && am.category != Category::Status {
-                m = chain(m, 5325);
-            }
+        }
+        // the 'gem' volatile (a Normal Gem used up by this move)
+        if am.gem {
+            m = chain(m, 5325);
         }
         // terrain
         match self.field.terrain {
@@ -455,6 +459,20 @@ impl Battle {
         let mv = d.mv(am.id);
         if self.move_immune(src, target, am) {
             return None;
+        }
+        // Counter / Mirror Coat: twice the damage taken; Metal Burst / Comeuppance: 1.5 times (at least 1)
+        if am.id == k.m_counter || am.id == k.m_mirrorcoat {
+            let v = &self.m(src).vol;
+            let h = if am.id == k.m_counter { v.counter_hit } else { v.mirror_coat_hit };
+            let d = h.map_or(0, |h| 2 * h.1 as u32).max(1);
+            return Some(DamageResult { damage: d, crit: false, type_mod: 0 });
+        }
+        if am.id == k.m_metalburst || am.id == k.m_comeuppance {
+            let d = self.m(src).vol.last_foe_hit.map_or(0, |h| h.1 as u32 * 3 / 2).max(1);
+            return Some(DamageResult { damage: d, crit: false, type_mod: 0 });
+        }
+        if mv.ohko {
+            return Some(DamageResult { damage: self.m(target).maxhp as u32, crit: false, type_mod: 0 });
         }
         // fixed damage
         if mv.level_damage || am.id == k.m_seismictoss || am.id == k.m_nightshade {

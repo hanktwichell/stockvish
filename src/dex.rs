@@ -324,6 +324,8 @@ pub struct MoveData {
     pub ignore_evasion: bool,
     pub ignore_ability: bool,
     pub ohko: bool,
+    /// Sheer Cold: Ice types are immune, and only Ice-type users get 30% accuracy.
+    pub ohko_ice: bool,
     pub fixed_damage: Option<u16>,
     pub level_damage: bool,
     pub has_crash_damage: bool,
@@ -394,6 +396,10 @@ pub struct AbilityData {
     pub cant_suppress: bool,
     /// Can't be swapped (Skill Swap, Wandering Spirit): Commander, Disguise, Illusion...
     pub fail_skill_swap: bool,
+    /// Can't be copied by Role Play / Doodle.
+    pub fail_role_play: bool,
+    /// Can't be passed on by Entrainment.
+    pub no_entrain: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -455,7 +461,7 @@ impl Dex {
         };
         // index 0 of items/abilities is "none"
         d.items.push(ItemData { id: String::new(), name: "(none)".into(), is_berry: false, is_choice: false, mega_stone: vec![], fling_bp: 0, fling_status: None, fling_flinch: false });
-        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false, fail_skill_swap: false });
+        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false, fail_skill_swap: false, fail_role_play: false, no_entrain: false });
         for it in v["items"].as_array().unwrap() {
             let id = it["id"].as_str().unwrap().to_string();
             let mut mega_stone = vec![];
@@ -485,6 +491,8 @@ impl Dex {
                 breakable: a["flags"]["breakable"].as_u64().unwrap_or(0) != 0,
                 cant_suppress: a["flags"]["cantsuppress"].as_u64().unwrap_or(0) != 0,
                 fail_skill_swap: a["flags"]["failskillswap"].as_u64().unwrap_or(0) != 0,
+                fail_role_play: a["flags"]["failroleplay"].as_u64().unwrap_or(0) != 0,
+                no_entrain: a["flags"]["noentrain"].as_u64().unwrap_or(0) != 0,
             });
         }
         for m in v["moves"].as_array().unwrap() {
@@ -707,6 +715,7 @@ fn parse_move(m: &Value) -> MoveData {
         ignore_evasion: m["ignoreEvasion"].as_bool().unwrap_or(false),
         ignore_ability: m["ignoreAbility"].as_bool().unwrap_or(false),
         ohko: !m["ohko"].is_null(),
+        ohko_ice: m["ohko"] == "Ice",
         fixed_damage: m["damage"].as_u64().map(|x| x as u16),
         level_damage: m["damage"].as_str() == Some("level"),
         has_crash_damage: m["hasCrashDamage"].as_bool().unwrap_or(false),

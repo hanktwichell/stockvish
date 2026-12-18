@@ -276,6 +276,15 @@ impl Battle {
                         if m.vol.encore_turns > 0 && ms != 4 {
                             ms = m.vol.encore_move;
                         }
+                        if ms < 4 {
+                            // Counter / Mirror Coat's beforeTurnCallback
+                            let cm = self.m(p).moves[ms as usize];
+                            if cm == ids().m_counter {
+                                self.mm(p).vol.counter_chosen = true;
+                            } else if cm == ids().m_mirrorcoat {
+                                self.mm(p).vol.mirror_coat_chosen = true;
+                            }
+                        }
                         if ms < 4 && (self.m(p).moves[ms as usize] == ids().m_beakblast || self.m(p).moves[ms as usize] == ids().m_focuspunch) {
                             self.push_action(Action {
                                 kind: ActionKind::Charge,
@@ -778,6 +787,9 @@ impl Battle {
         if self.sides[s].mons[i].species == ids().s_aegislashblade {
             self.set_species(s, i, ids().s_aegislash);
         }
+        if [ids().s_castformsunny, ids().s_castformrainy, ids().s_castformsnowy].contains(&self.sides[s].mons[i].species) {
+            self.set_species(s, i, ids().s_castform);
+        }
         if let Some(pt) = self.sides[s].mons[i].transformed.take() {
             let m = &mut self.sides[s].mons[i];
             m.moves = pt.moves;
@@ -793,6 +805,7 @@ impl Battle {
         m.vol = Volatiles::default();
         m.ability = m.base_ability;
         m.types = dex().sp(m.species).types;
+        m.added_type = Type::Typeless;
         m.last_move = None;
         m.move_this_turn = None;
         m.times_attacked = 0;
@@ -811,6 +824,10 @@ impl Battle {
                     o.vol.partial_trap = 0;
                     o.vol.trap_source = None;
                     o.vol.trapped = false;
+                }
+                // Attract's onUpdate: its source left
+                if o.vol.attract == Some((s as u8, i as u8)) {
+                    o.vol.attract = None;
                 }
             }
         }
@@ -876,7 +893,7 @@ impl Battle {
         }
         // Mirror Herb's onAnySwitchIn (priority -3)
         for &(_, q) in &all {
-            if self.item(q) == k.i_mirrorherb {
+            if self.item(q) == k.i_mirrorherb || self.ability(q) == k.a_opportunist {
                 let rank = all.iter().position(|x| x.1 == q).unwrap_or(9);
                 hs.push((-3, rank, 11, q));
             }
@@ -972,6 +989,24 @@ impl Battle {
                     continue;
                 }
                 self.boost_ex(cx, q, &[-1, 0, 0, 0, 0, 0, 0], Some(p), super::effects::BoostEffect::Intimidate, true);
+            }
+        } else if ab == k.a_forecast {
+            self.forecast(cx, p);
+        } else if ab == k.a_supersweetsyrup {
+            if !self.m(p).syrup_triggered {
+                self.mm(p).syrup_triggered = true;
+                cx.add(|| format!("|-ability|{}|Supersweet Syrup", self.ident(p)));
+                let foes: Vec<Pos> = self.foes_alive(p).collect();
+                for q in foes {
+                    if !self.is_active_alive(q) {
+                        continue;
+                    }
+                    if self.m(q).vol.substitute > 0 {
+                        cx.add(|| format!("|-immune|{}", self.ident(q)));
+                        continue;
+                    }
+                    self.boost(cx, q, &[0, 0, 0, 0, 0, 0, -1], Some(p), None, true);
+                }
             }
         } else if ab == k.a_commander {
             self.commander_update(cx, p);
@@ -1077,7 +1112,37 @@ impl Battle {
         self.field.weather = w;
         self.field.weather_turns = turns;
         cx.add(|| format!("|-weather|{}", w.id()));
+        self.forecast_all(cx);
         true
+    }
+
+    /// Forecast's WeatherChange: Castform takes the forme of the weather it feels.
+    pub fn forecast(&mut self, cx: &mut Ctx, p: Pos) {
+        let k = ids();
+        if !self.is_active_alive(p) || self.ability(p) != k.a_forecast || self.m(p).transformed.is_some() {
+            return;
+        }
+        let sp = self.m(p).species;
+        if dex().sp(sp).base_species != "castform" {
+            return;
+        }
+        let want = match self.weather_for(p) {
+            Weather::Sun => k.s_castformsunny,
+            Weather::Rain => k.s_castformrainy,
+            Weather::Snow => k.s_castformsnowy,
+            _ => k.s_castform,
+        };
+        if want != sp {
+            let (s, i) = (p.side as usize, self.sides[p.side as usize].active[p.slot as usize] as usize);
+            self.set_species(s, i, want);
+            cx.add(|| format!("|-formechange|{}|{}|[msg]|[from] ability: Forecast", self.ident(p), dex().sp(want).name));
+        }
+    }
+
+    pub fn forecast_all(&mut self, cx: &mut Ctx) {
+        for p in Battle::all_positions() {
+            self.forecast(cx, p);
+        }
     }
 
     pub fn set_terrain(&mut self, cx: &mut Ctx, t: Terrain, src: Option<Pos>) -> bool {
@@ -1110,6 +1175,7 @@ impl Battle {
         let m = &mut self.sides[s].mons[i];
         m.species = forme;
         m.types = sp.types;
+        m.added_type = Type::Typeless;
         let nature = &d.natures[m.nature as usize];
         let st = crate::team::calc_stats(sp, &m.sp, nature);
         m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
@@ -1133,6 +1199,7 @@ impl Battle {
             m.species = tm.species;
             m.weight_hg = tm.weight_hg;
             m.types = tm.types;
+            m.added_type = tm.added_type;
             for st in 1..6 {
                 m.stats[st] = tm.stats[st];
             }
@@ -1181,6 +1248,7 @@ impl Battle {
             let m = self.mm(p);
             m.species = forme;
             m.types = sp.types;
+            m.added_type = Type::Typeless;
             let nature = &d.natures[m.nature as usize];
             let st = crate::team::calc_stats(sp, &m.sp, nature);
             // HP stays (Mega formes share their base HP)
@@ -1316,6 +1384,7 @@ impl Battle {
             if self.field.weather_turns == 0 {
                 cx.add(|| "|-weather|none".to_string());
                 self.field.weather = Weather::None;
+                self.forecast_all(cx);
             } else {
                 // the weather's Weather event on each active Pokémon, fastest first
                 let mut order: Vec<(i32, Pos)> =
@@ -1346,6 +1415,10 @@ impl Battle {
                 if t == 1 {
                     self.future_hit(cx, Pos::new(s, slot), (src >> 4) as usize, src & 15, mv);
                     self.resolve_faints(cx);
+                    // the future move's onEnd ends with checkWin
+                    if !self.ended {
+                        self.check_win(cx);
+                    }
                     if self.ended {
                         return;
                     }
@@ -1372,9 +1445,9 @@ impl Battle {
             return;
         }
         // per-Pokémon effects, by order then speed then sub-order
-        const HANDLERS: [(u8, u8); 22] = [
-            (5, 2), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (20, 0), (22, 0), (23, 0),
-            (24, 0), (28, 2), (28, 3), (29, 0),
+        const HANDLERS: [(u8, u8); 24] = [
+            (5, 2), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (15, 0), (16, 0), (17, 0), (18, 0), (20, 0), (22, 0), (23, 0),
+            (24, 0), (28, 1), (28, 2), (28, 3), (29, 0),
         ];
         // only handlers that apply take part in Showdown's sort (and its tie shuffles)
         let mut entries = [(0u8, 0i32, 0u8, Pos::new(0, 0)); 4 * HANDLERS.len()];
@@ -1420,6 +1493,25 @@ impl Battle {
         if !did_side_field {
             self.end_roost();
             self.residual_side_field(cx);
+        }
+        // lockedmove's onResidual (no order: after the others) and its duration: a lock whose move didn't run this
+        // turn (flinch, paralysis...) ends, confusing on what was its last turn; sleep ends it without confusion
+        for p in Battle::all_positions() {
+            if !self.is_active_alive(p) {
+                continue;
+            }
+            let m = self.m(p);
+            if let Some((_, left, _)) = m.vol.locked_move {
+                if m.status == Status::Slp {
+                    self.mm(p).vol.locked_move = None;
+                } else if !m.vol.lock_used {
+                    self.mm(p).vol.locked_move = None;
+                    if left <= 1 {
+                        self.try_confuse(cx, p, None, None);
+                    }
+                }
+            }
+            self.mm(p).vol.lock_used = false;
         }
         self.update_all(cx);
     }
@@ -1560,20 +1652,22 @@ impl Battle {
             (15, _) => m.vol.taunt_turns > 0,
             (16, _) => m.vol.encore_turns > 0,
             (17, _) => m.vol.disable_turns > 0,
+            (18, _) => m.vol.magnet_rise > 0,
             (20, _) => m.vol.heal_block > 0,
             (22, _) => m.vol.throat_chop > 0,
             (23, _) => m.vol.yawn > 0,
             (24, _) => m.vol.perish > 0,
+            (28, 1) => m.vol.uproar > 0,
             (28, 2) => {
                 let a = self.ability(p);
                 a == k.a_speedboost || a == k.a_moody || (a == k.a_slowstart && m.vol.slow_start > 0)
-                    || (a == k.a_cudchew && m.vol.cud_chew.is_some())
+                    || (a == k.a_cudchew && m.vol.cud_chew.is_some()) || a == k.a_harvest
             }
             (28, 3) => {
                 let i = self.item(p);
                 i == k.i_flameorb || i == k.i_toxicorb
             }
-            (29, _) => self.item(p) == k.i_whiteherb || self.item(p) == k.i_mirrorherb,
+            (29, _) => self.item(p) == k.i_whiteherb || self.item(p) == k.i_mirrorherb || self.ability(p) == k.a_opportunist,
             _ => false,
         }
     }
@@ -1717,6 +1811,14 @@ impl Battle {
                     self.mm(p).vol.disable_turns -= 1;
                 }
             }
+            (18, _) => {
+                if m.vol.magnet_rise > 0 {
+                    self.mm(p).vol.magnet_rise -= 1;
+                    if self.m(p).vol.magnet_rise == 0 {
+                        cx.add(|| format!("|-end|{}|Magnet Rise", self.ident(p)));
+                    }
+                }
+            }
             (20, _) => {
                 if m.vol.heal_block > 0 {
                     self.mm(p).vol.heal_block -= 1;
@@ -1745,6 +1847,18 @@ impl Battle {
                     }
                 }
             }
+            (28, 1) => {
+                let left = self.m(p).vol.uproar - 1;
+                self.mm(p).vol.uproar = left;
+                if left == 0 {
+                    cx.add(|| format!("|-end|{}|Uproar", self.ident(p)));
+                } else if self.m(p).vol.throat_chop > 0 {
+                    self.mm(p).vol.uproar = 0;
+                    cx.add(|| format!("|-end|{}|Uproar", self.ident(p)));
+                } else {
+                    cx.add(|| format!("|-start|{}|Uproar|[upkeep]", self.ident(p)));
+                }
+            }
             (28, 2) => {
                 if self.ability(p) == k.a_speedboost && m.active_turns > 0 {
                     self.boost(cx, p, &[0, 0, 0, 0, 1, 0, 0], Some(p), None, false);
@@ -1754,6 +1868,18 @@ impl Battle {
                     self.mm(p).vol.slow_start = left;
                     if left == 0 {
                         cx.add(|| format!("|-end|{}|Slow Start", self.ident(p)));
+                    }
+                }
+                // Harvest: in sun, or half the time, the last berry eaten grows back
+                if self.ability(p) == k.a_harvest && (self.weather() == Weather::Sun || cx.chance(1, 2)) {
+                    let m = self.m(p);
+                    let li = m.last_item;
+                    if m.hp > 0 && m.item == NO_ITEM && li != NO_ITEM && dex().item(li).is_berry {
+                        let mm = self.mm(p);
+                        mm.item = li;
+                        mm.last_item = NO_ITEM;
+                        mm.item_lost = false;
+                        cx.add(|| format!("|-item|{}|{}|[from] ability: Harvest", self.ident(p), dex().item(li).name));
                     }
                 }
                 if self.ability(p) == k.a_cudchew {
@@ -1886,6 +2012,13 @@ impl Battle {
                     m.hurt_by = 0;
                 }
                 m.last_damage_taken = 0;
+                m.vol.counter_chosen = false;
+                m.vol.mirror_coat_chosen = false;
+                m.vol.counter_hit = None;
+                m.vol.mirror_coat_hit = None;
+                if let Some(h) = m.vol.last_foe_hit.as_mut() {
+                    h.2 = false;
+                }
                 if !m.fainted {
                     m.active_turns = m.active_turns.saturating_add(1);
                 }
