@@ -400,6 +400,10 @@ pub struct AbilityData {
     pub fail_role_play: bool,
     /// Can't be passed on by Entrainment.
     pub no_entrain: bool,
+    /// Can't be taken over by Receiver / Power of Alchemy.
+    pub no_receiver: bool,
+    /// Can't be copied by Trace.
+    pub no_trace: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -461,7 +465,7 @@ impl Dex {
         };
         // index 0 of items/abilities is "none"
         d.items.push(ItemData { id: String::new(), name: "(none)".into(), is_berry: false, is_choice: false, mega_stone: vec![], fling_bp: 0, fling_status: None, fling_flinch: false });
-        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false, fail_skill_swap: false, fail_role_play: false, no_entrain: false });
+        d.abilities.push(AbilityData { id: String::new(), name: "(none)".into(), breakable: false, cant_suppress: false, fail_skill_swap: false, fail_role_play: false, no_entrain: false, no_receiver: false, no_trace: false });
         for it in v["items"].as_array().unwrap() {
             let id = it["id"].as_str().unwrap().to_string();
             let mut mega_stone = vec![];
@@ -493,6 +497,8 @@ impl Dex {
                 fail_skill_swap: a["flags"]["failskillswap"].as_u64().unwrap_or(0) != 0,
                 fail_role_play: a["flags"]["failroleplay"].as_u64().unwrap_or(0) != 0,
                 no_entrain: a["flags"]["noentrain"].as_u64().unwrap_or(0) != 0,
+                no_receiver: a["flags"]["noreceiver"].as_u64().unwrap_or(0) != 0,
+                no_trace: a["flags"]["notrace"].as_u64().unwrap_or(0) != 0,
             });
         }
         for m in v["moves"].as_array().unwrap() {

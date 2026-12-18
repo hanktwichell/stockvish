@@ -48,6 +48,7 @@ impl Battle {
                 cond: SideConditions::default(),
                 mega_used: false,
                 wish: [(0, 0); 2],
+                healing_wish: [0; 2],
                 future: [(0, 0, 0); 2],
                 fainted_total: 0,
                 fainted_last_turn: false,
@@ -565,6 +566,21 @@ impl Battle {
             self.switch_mask[s] = mask;
             any |= mask != 0;
         }
+        // at the end of the turn (nothing left in the queue) Showdown's checkFainted also flags the fainted
+        // Pokémon, so an Emergency Exit at the residual and the faint replacements make one switch request
+        if any && self.qlen == 0 {
+            for s in 0..2 {
+                if self.switchable(s).count() == 0 {
+                    continue;
+                }
+                for slot in 0..2 {
+                    let i = self.sides[s].active[slot];
+                    if i != NONE && !self.sides[s].mons[i as usize].alive() {
+                        self.switch_mask[s] |= 1 << slot;
+                    }
+                }
+            }
+        }
         if any {
             self.request = RequestKind::Switch;
             self.mid_turn = true;
@@ -863,6 +879,9 @@ impl Battle {
                 continue;
             }
             let rank = all.iter().position(|x| x.1 == p).unwrap_or(9);
+            if self.sides[p.side as usize].healing_wish[p.slot as usize] != 0 {
+                hs.push((0, rank, 3, p));
+            }
             hs.push((0, rank, 4, p));
             let ab = self.ability(p);
             let apri: i8 = if ab == k.a_unnerve || ab == k.a_klutz {
@@ -914,6 +933,7 @@ impl Battle {
             }
             match sub {
                 4 => self.entry_hazards(cx, p),
+                3 => self.healing_wish_swap(cx, p),
                 7 if self.ability(p) == k.a_imposter => {
                     // Imposter's onSwitchIn: the foe across
                     let t = Pos::new(p.foe_side(), 1 - p.slot as usize);
@@ -934,6 +954,29 @@ impl Battle {
             }
         }
         self.update_all(cx);
+    }
+
+    /// Healing Wish / Lunar Dance's onSwap: heals the Pokémon coming in, if it needs it; otherwise the wish waits.
+    fn healing_wish_swap(&mut self, cx: &mut Ctx, p: Pos) {
+        let (s, sl) = (p.side as usize, p.slot as usize);
+        let kind = self.sides[s].healing_wish[sl];
+        let m = self.m(p);
+        let d = dex();
+        let pp_low = (0..m.nmoves as usize).any(|j| m.pp[j] < crate::dex::max_pp(d.mv(m.moves[j])));
+        if m.hp < m.maxhp || m.status != Status::None || (kind == 2 && pp_low) {
+            let mm = self.mm(p);
+            mm.hp = mm.maxhp;
+            mm.status = Status::None;
+            mm.status_turns = 0;
+            if kind == 2 {
+                for j in 0..mm.nmoves as usize {
+                    mm.pp[j] = crate::dex::max_pp(d.mv(mm.moves[j]));
+                }
+            }
+            self.sides[s].healing_wish[sl] = 0;
+            let from = if kind == 2 { "Lunar Dance" } else { "Healing Wish" };
+            cx.add(|| format!("|-heal|{}|{}|[from] move: {}", self.ident(p), self.hp_str(p), from));
+        }
     }
 
     fn entry_hazards(&mut self, cx: &mut Ctx, p: Pos) {
@@ -1088,15 +1131,10 @@ impl Battle {
         } else if ab == k.a_specialorder {
             self.boost(cx, p, &[0, 0, 1, 0, 0, 0, 0], Some(p), None, false);
         } else if ab == k.a_trace {
-            let foes: Vec<Pos> = self.foes_alive(p).collect();
-            if !foes.is_empty() {
-                let q = foes[if foes.len() > 1 { cx.random(foes.len() as u32) as usize } else { 0 }];
-                let qa = self.ability(q);
-                if qa != NO_ABILITY && qa != k.a_trace && !dex().ability(qa).cant_suppress && qa != k.a_illusion {
-                    self.mm(p).ability = qa;
-                    self.new_ability_state(p);
-                    self.ability_on_start(cx, p);
-                }
+            // onStart: seek (not with an Ability Shield), then its Update right away
+            if self.item(p) != k.i_abilityshield {
+                self.mm(p).vol.trace_seek = true;
+                self.trace_update(cx, p);
             }
         } else if ab == k.a_download {
             let (mut def, mut spd) = (0u32, 0u32);
@@ -1115,6 +1153,30 @@ impl Battle {
         } else if ab == k.a_pressure || ab == k.a_moldbreaker || ab == k.a_unnerve {
             // announcements only
         }
+    }
+
+    /// Trace's onUpdate: copies a random adjacent foe's ability among those it can take.
+    pub fn trace_update(&mut self, cx: &mut Ctx, p: Pos) {
+        if !self.is_active_alive(p) || !self.m(p).vol.trace_seek || self.ability(p) != ids().a_trace {
+            return;
+        }
+        let foes: Vec<Pos> = self
+            .foes_alive(p)
+            .filter(|&q| {
+                let qa = self.m(q).ability;
+                qa != NO_ABILITY && !dex().ability(qa).no_trace
+            })
+            .collect();
+        if foes.is_empty() {
+            return;
+        }
+        let q = foes[if foes.len() > 1 { cx.random(foes.len() as u32) as usize } else { 0 }];
+        let qa = self.m(q).ability;
+        self.mm(p).vol.trace_seek = false;
+        self.mm(p).ability = qa;
+        self.new_ability_state(p);
+        cx.add(|| format!("|-ability|{}|{}|[from] ability: Trace|[of] {}", self.ident(p), dex().ability(qa).name, self.ident(q)));
+        self.ability_on_start(cx, p);
     }
 
     fn item_on_start(&mut self, cx: &mut Ctx, p: Pos) {
@@ -1398,6 +1460,18 @@ impl Battle {
             let s = p.side as usize;
             let i = self.sides[s].active[p.slot as usize] as usize;
             cx.add(|| format!("|faint|{}", self.ident(p)));
+            // Receiver's onAllyFaint: the ally takes over the fainted Pokémon's ability
+            let a = p.ally();
+            if self.is_active_alive(a) && self.ability(a) == ids().a_receiver {
+                let ab = self.sides[s].mons[i].ability;
+                let ad = dex().ability(ab);
+                if ab != NO_ABILITY && !ad.no_receiver {
+                    self.mm(a).ability = ab;
+                    self.new_ability_state(a);
+                    cx.add(|| format!("|-ability|{}|{}|[from] ability: Receiver|[of] {}", self.ident(a), ad.name, self.ident(p)));
+                    self.ability_on_start(cx, a);
+                }
+            }
             let m = &mut self.sides[s].mons[i];
             m.fainted = true;
             m.faint_seq = 0;

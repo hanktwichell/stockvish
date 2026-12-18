@@ -163,7 +163,14 @@ impl Battle {
             } else if cx.chance(1, 3) {
                 let dmg = self.confusion_damage(cx, p);
                 cx.add(|| format!("|-activate|{}|confusion", self.ident(p)));
-                self.damage(cx, p, dmg, Cause::Confusion);
+                // the self-hit is a move's damage: Disguise takes it
+                let mm = self.m(p);
+                if mm.species == k.s_mimikyu && !mm.vol.disguise_busted && self.ability(p) == k.a_disguise {
+                    cx.add(|| format!("|-activate|{}|ability: Disguise", self.ident(p)));
+                    self.mm(p).vol.disguise_busted = true;
+                } else {
+                    self.damage(cx, p, dmg, Cause::Confusion);
+                }
                 self.mm(p).move_this_turn_failed = true;
                 self.clear_lock_on_fail(p);
                 return;
@@ -596,12 +603,9 @@ impl Battle {
                 self.boost(cx, p, &b, Some(p), Some(mid), false);
             }
         }
-        if (mid == k.m_memento || mid == k.m_healingwish || mid == k.m_lunardance) && self.mon(p).map_or(false, |m| m.hp > 0) {
-            if result || mid != k.m_memento {
-                if mid != k.m_memento || result {
-                    self.faint_queue_push(p);
-                }
-            }
+        // selfdestruct 'ifHit': Memento, and Healing Wish / Lunar Dance unless they failed (no Pokémon to switch in)
+        if (mid == k.m_memento || mid == k.m_healingwish || mid == k.m_lunardance) && self.mon(p).map_or(false, |m| m.hp > 0) && result {
+            self.faint_queue_push(p);
         }
         if result && self.is_active_alive(p) {
             self.after_move_self(cx, p, &am, tm_target);
@@ -2487,6 +2491,9 @@ impl Battle {
                 true
             }
             "syrupbomb" => {
+                if self.m(t).vol.syrup_bomb > 0 {
+                    return false;
+                }
                 self.mm(t).vol.syrup_bomb = 3;
                 true
             }
@@ -2498,6 +2505,9 @@ impl Battle {
                 true
             }
             "dragoncheer" => {
+                if self.m(t).vol.dragon_cheer {
+                    return false;
+                }
                 self.mm(t).vol.dragon_cheer = true;
                 true
             }
@@ -2512,23 +2522,35 @@ impl Battle {
                 self.mm(t).vol.magic_coat = true;
                 true
             }
+            // addVolatile fails on a volatile already there (no onRestart)
             "imprison" => {
+                if self.m(t).vol.imprison {
+                    return false;
+                }
                 self.mm(t).vol.imprison = true;
                 true
             }
             "torment" => {
+                if self.m(t).vol.torment {
+                    return false;
+                }
                 self.mm(t).vol.torment = true;
                 true
             }
             "healblock" => {
-                // Psychic Noise's 2 turns; on a Pokémon already blocked, onRestart keeps the old count
+                // Heal Block's 5 turns, Psychic Noise's 2; onRestart fails, except for Psychic Noise (keeps the count)
                 let m = self.mm(t);
                 if m.vol.heal_block == 0 {
-                    m.vol.heal_block = 2;
+                    m.vol.heal_block = if mid == ids().m_healblock { 5 } else { 2 };
+                } else if mid == ids().m_healblock {
+                    return false;
                 }
                 true
             }
             "aquaring" => {
+                if self.m(t).vol.aqua_ring {
+                    return false;
+                }
                 self.mm(t).vol.aqua_ring = true;
                 true
             }
@@ -2542,6 +2564,9 @@ impl Battle {
                 true
             }
             "ingrain" => {
+                if self.m(t).vol.ingrain {
+                    return false;
+                }
                 self.mm(t).vol.ingrain = true;
                 true
             }
@@ -2554,6 +2579,9 @@ impl Battle {
                 true
             }
             "tarshot" => {
+                if self.m(t).vol.tar_shot {
+                    return false;
+                }
                 self.mm(t).vol.tar_shot = true;
                 true
             }
@@ -3030,6 +3058,16 @@ impl Battle {
             return Some(true);
         }
         // Soak: the target becomes pure Water
+        // Healing Wish / Lunar Dance: onTryHit needs a Pokémon to switch in; then the slot condition
+        if mid == k.m_healingwish || mid == k.m_lunardance {
+            if !self.can_switch(p.side as usize) {
+                cx.add(|| format!("|-fail|{}", self.ident(p)));
+                self.move_not_fail = true;
+                return Some(false);
+            }
+            self.sides[p.side as usize].healing_wish[p.slot as usize] = if mid == k.m_lunardance { 2 } else { 1 };
+            return Some(true);
+        }
         if mid == k.m_transform {
             return Some(self.transform_into(cx, p, t, false));
         }

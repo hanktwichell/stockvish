@@ -185,6 +185,8 @@ pub struct Volatiles {
     pub metro_last: MoveId,
     pub metro_n: u8,
     pub no_retreat: bool,
+    /// Trace still looking for an ability to copy (its onUpdate).
+    pub trace_seek: bool,
     pub tar_shot: bool,
     pub stockpile: u8,
     /// Stockpile's def / spd raises that took effect (as negatives, Showdown's effectState).
@@ -283,6 +285,7 @@ impl Default for Volatiles {
             metro_last: 0,
             metro_n: 0,
             no_retreat: false,
+            trace_seek: false,
             tar_shot: false,
             stockpile: 0,
             stockpile_def: 0,
@@ -526,6 +529,8 @@ pub struct Side {
     pub mega_used: bool,
     /// Wish: (turns until it lands, hp) per slot.
     pub wish: [(u8, u16); 2],
+    /// Healing Wish (1) / Lunar Dance (2) waiting in a slot for a Pokémon it can help.
+    pub healing_wish: [u8; 2],
     /// Future Sight-likes: (turns, source side, source team index, move) per slot.
     pub future: [(u8, u8, MoveId); 2],
     pub fainted_total: u8,

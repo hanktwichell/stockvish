@@ -29,6 +29,7 @@ value f.
 | batch 11 | 7 | 200 | 200 | 200 |
 | batch 12 | 12 | 200 | 200 | 200 |
 | batch 13 | 13, 14 | 200 | 200 | 200 |
+| batch 14 | 15 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -165,6 +166,15 @@ value f.
   moveThisTurnResult null). And the rare ones: the Metronome item's consecutive-use boost; Mimicry (the terrain's
   type, back to the species' with no terrain); Reflect Type; Transform as a move; Stuff Cheeks (eats the berry, +2
   Defense, unusable without a berry); Battle Bond (+1 Attack, Sp. Atk and Speed once, after a KO); Axe Kick's crash.
+- Batch 14: 193 / 192 / 185 to 197 / 192 / 182 of 200 at fuzz seed 1 (the f=0.999 count falls as games run longer
+  and meet rarer cases), the real teams 300/300/300 at seeds 1515, 1616 and 1717, the generated sample 200/200/200 at
+  seed 15, the Outrage teams 100/100/100 at seed 9. Two came from the real teams: an Emergency Exit at the end of a
+  turn while another Pokémon has fainted now asks for both switches in one request (Showdown's checkFainted joins
+  them), and Trace copies only an ability it may take (not Commander, Trace, Illusion and the other `notrace` ones),
+  picking among the foes that have one, and keeps looking on each Update while none does. The rest: Receiver;
+  Healing Wish and Lunar Dance wait in the slot for the switch-in (and fail with nothing to switch in); Disguise takes
+  a confusion self-hit; the Leppa Berry; Imprison, Torment, Heal Block, Aqua Ring, Dragon Cheer, Syrup Bomb, Ingrain
+  and Tar Shot fail when already in place (Psychic Noise's Heal Block keeps its count).
 
 ## Known remaining mismatches
 

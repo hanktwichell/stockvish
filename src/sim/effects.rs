@@ -509,6 +509,10 @@ impl Battle {
             let mm = self.mm(p);
             mm.status = Status::None;
             mm.status_turns = 0;
+        } else if it == k.i_leppaberry && (0..m.nmoves as usize).any(|j| m.pp[j] == 0) {
+            cx.add(|| format!("|-enditem|{}|Leppa Berry|[eat]", self.ident(p)));
+            self.consume_item(cx, p);
+            self.leppa_restore(p, ripen);
         } else if it == k.i_persimberry && m.vol.confusion > 0 {
             self.consume_item(cx, p);
             self.mm(p).vol.confusion = 0;
@@ -520,6 +524,20 @@ impl Battle {
             mm.vol.disable_turns = 0;
             mm.vol.torment = false;
             mm.vol.heal_block = 0;
+        }
+    }
+
+    /// Leppa Berry's onEat: 10 PP (20 with Ripen) to the first empty move, else the first not full.
+    pub fn leppa_restore(&mut self, p: Pos, ripen: bool) {
+        let d = dex();
+        let m = self.m(p);
+        let maxpp = |j: usize| if m.transformed.is_some() { 5 } else { crate::dex::max_pp(d.mv(m.moves[j])) };
+        let n = m.nmoves as usize;
+        let slot = (0..n).find(|&j| m.pp[j] == 0).or_else(|| (0..n).find(|&j| m.pp[j] < maxpp(j)));
+        if let Some(j) = slot {
+            let cap = maxpp(j);
+            let mm = self.mm(p);
+            mm.pp[j] = (mm.pp[j] + if ripen { 20 } else { 10 }).min(cap);
         }
     }
 
@@ -554,6 +572,9 @@ impl Battle {
         }
         if (it == k.i_lumberry || it == k.i_persimberry) && self.m(p).vol.confusion > 0 {
             self.mm(p).vol.confusion = 0;
+        }
+        if it == k.i_leppaberry {
+            self.leppa_restore(p, mult == 2);
         }
     }
 
@@ -647,6 +668,7 @@ impl Battle {
             if self.mon(p).map_or(false, |m| m.vol.disguise_busted) {
                 self.disguise_bust(cx, p);
             }
+            self.trace_update(cx, p);
             self.commander_update(cx, p);
             self.update_items(cx, p);
         }
