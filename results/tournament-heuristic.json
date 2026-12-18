@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-18T04:12:57.389Z",
+ "generated": "2026-12-18T05:44:59.541Z",
  "gamesPerPair": 300,
  "seed": 1,
  "ai": "heuristic",
  "prep": true,
- "seconds": 288.224,
+ "seconds": 586.212,
  "totalGames": 121800,
  "teams": [
   {
@@ -158,43 +158,43 @@
    "id": "floette-goodstuff",
    "group": "ours",
    "realWR": null,
-   "simWR": 62.97,
+   "simWR": 65.33,
    "ci": [
-    61.6,
-    64.3
+    64,
+    66.6
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 65.8,
-    "g02-froslass-eleki-chomp": 48.7,
-    "g03-froslass-eleki-sneasler": 45.8,
-    "g04-raichu-salamence": 62.3,
-    "g05-camerupt-tr": 64.5,
-    "g06-salamence-arcanine": 60,
-    "g07-floette-chomp-mega": 59.8,
-    "g08-floette-basculegion": 52.5,
-    "g09-whimsi-floette-zard": 73.2,
-    "g10-heatran-mega-tr": 64.8,
-    "g11-salamence-basculegion": 61.5,
-    "g12-latios-ape-veil": 69.8,
-    "g13-sun-rain-swampert": 74.8,
-    "g14-zard-metagross-indeedee": 81.3,
-    "g15-raichu-regirock": 78.2,
-    "g16-gardevoir-gengar-tr": 73.5,
-    "g17-rain-golisopod": 33.8
+    "g01-zard-whimsicott": 54.7,
+    "g02-froslass-eleki-chomp": 60.5,
+    "g03-froslass-eleki-sneasler": 60,
+    "g04-raichu-salamence": 67.7,
+    "g05-camerupt-tr": 59.5,
+    "g06-salamence-arcanine": 61.3,
+    "g07-floette-chomp-mega": 53.8,
+    "g08-floette-basculegion": 71.5,
+    "g09-whimsi-floette-zard": 71,
+    "g10-heatran-mega-tr": 51.3,
+    "g11-salamence-basculegion": 60,
+    "g12-latios-ape-veil": 85.7,
+    "g13-sun-rain-swampert": 72.8,
+    "g14-zard-metagross-indeedee": 71.3,
+    "g15-raichu-regirock": 71.8,
+    "g16-gardevoir-gengar-tr": 85.2,
+    "g17-rain-golisopod": 52.5
    },
    "worst": [
     [
+     "g10-heatran-mega-tr",
+     51.3
+    ],
+    [
      "g17-rain-golisopod",
-     33.8
+     52.5
     ],
     [
-     "g03-froslass-eleki-sneasler",
-     45.8
-    ],
-    [
-     "g02-froslass-eleki-chomp",
-     48.7
+     "g07-floette-chomp-mega",
+     53.8
     ]
    ]
   },
@@ -202,43 +202,43 @@
    "id": "gardevoir-trickroom",
    "group": "ours",
    "realWR": null,
-   "simWR": 42.48,
+   "simWR": 39.54,
    "ci": [
-    41.1,
-    43.8
+    38.2,
+    40.9
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 41.3,
-    "g02-froslass-eleki-chomp": 39.7,
-    "g03-froslass-eleki-sneasler": 49.3,
-    "g04-raichu-salamence": 27.7,
-    "g05-camerupt-tr": 38.5,
-    "g06-salamence-arcanine": 42.3,
-    "g07-floette-chomp-mega": 4.3,
-    "g08-floette-basculegion": 63.3,
-    "g09-whimsi-floette-zard": 4.7,
-    "g10-heatran-mega-tr": 45.7,
-    "g11-salamence-basculegion": 46,
-    "g12-latios-ape-veil": 60,
+    "g01-zard-whimsicott": 26,
+    "g02-froslass-eleki-chomp": 33.8,
+    "g03-froslass-eleki-sneasler": 33.3,
+    "g04-raichu-salamence": 33.8,
+    "g05-camerupt-tr": 50.5,
+    "g06-salamence-arcanine": 38.8,
+    "g07-floette-chomp-mega": 17.8,
+    "g08-floette-basculegion": 27.3,
+    "g09-whimsi-floette-zard": 12.2,
+    "g10-heatran-mega-tr": 44.8,
+    "g11-salamence-basculegion": 68.7,
+    "g12-latios-ape-veil": 52.7,
     "g13-sun-rain-swampert": 65.7,
-    "g14-zard-metagross-indeedee": 41.2,
-    "g15-raichu-regirock": 31.5,
-    "g16-gardevoir-gengar-tr": 58.8,
-    "g17-rain-golisopod": 62.2
+    "g14-zard-metagross-indeedee": 34.8,
+    "g15-raichu-regirock": 34,
+    "g16-gardevoir-gengar-tr": 45.8,
+    "g17-rain-golisopod": 52
    },
    "worst": [
     [
-     "g07-floette-chomp-mega",
-     4.3
-    ],
-    [
      "g09-whimsi-floette-zard",
-     4.7
+     12.2
     ],
     [
-     "g04-raichu-salamence",
-     27.7
+     "g07-floette-chomp-mega",
+     17.8
+    ],
+    [
+     "g01-zard-whimsicott",
+     26
     ]
    ]
   },
@@ -246,43 +246,43 @@
    "id": "raichu-salamence-offense",
    "group": "ours",
    "realWR": null,
-   "simWR": 58.04,
+   "simWR": 59.09,
    "ci": [
-    56.7,
-    59.4
+    57.7,
+    60.4
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 65,
-    "g02-froslass-eleki-chomp": 45,
-    "g03-froslass-eleki-sneasler": 8.3,
-    "g04-raichu-salamence": 52,
-    "g05-camerupt-tr": 55,
-    "g06-salamence-arcanine": 50.3,
-    "g07-floette-chomp-mega": 51.7,
-    "g08-floette-basculegion": 41,
-    "g09-whimsi-floette-zard": 79.8,
-    "g10-heatran-mega-tr": 75,
-    "g11-salamence-basculegion": 48.7,
-    "g12-latios-ape-veil": 66.2,
-    "g13-sun-rain-swampert": 84,
-    "g14-zard-metagross-indeedee": 64.3,
-    "g15-raichu-regirock": 63.7,
-    "g16-gardevoir-gengar-tr": 95.3,
-    "g17-rain-golisopod": 41.3
+    "g01-zard-whimsicott": 59,
+    "g02-froslass-eleki-chomp": 51.8,
+    "g03-froslass-eleki-sneasler": 54.3,
+    "g04-raichu-salamence": 58.7,
+    "g05-camerupt-tr": 54.7,
+    "g06-salamence-arcanine": 56.5,
+    "g07-floette-chomp-mega": 50.5,
+    "g08-floette-basculegion": 51,
+    "g09-whimsi-floette-zard": 68.5,
+    "g10-heatran-mega-tr": 63.5,
+    "g11-salamence-basculegion": 57,
+    "g12-latios-ape-veil": 61.8,
+    "g13-sun-rain-swampert": 79,
+    "g14-zard-metagross-indeedee": 63,
+    "g15-raichu-regirock": 68.2,
+    "g16-gardevoir-gengar-tr": 64,
+    "g17-rain-golisopod": 43
    },
    "worst": [
     [
-     "g03-froslass-eleki-sneasler",
-     8.3
+     "g17-rain-golisopod",
+     43
+    ],
+    [
+     "g07-floette-chomp-mega",
+     50.5
     ],
     [
      "g08-floette-basculegion",
-     41
-    ],
-    [
-     "g17-rain-golisopod",
-     41.3
+     51
     ]
    ]
   },
@@ -290,43 +290,43 @@
    "id": "salamence-kingambit-arcanine",
    "group": "ours",
    "realWR": null,
-   "simWR": 52.27,
+   "simWR": 48.29,
    "ci": [
-    50.9,
-    53.6
+    46.9,
+    49.7
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 60.3,
-    "g02-froslass-eleki-chomp": 37.2,
-    "g03-froslass-eleki-sneasler": 45.8,
-    "g04-raichu-salamence": 48,
-    "g05-camerupt-tr": 52.3,
-    "g06-salamence-arcanine": 51.5,
-    "g07-floette-chomp-mega": 24.5,
-    "g08-floette-basculegion": 45,
-    "g09-whimsi-floette-zard": 51.2,
-    "g10-heatran-mega-tr": 47.7,
-    "g11-salamence-basculegion": 54.3,
-    "g12-latios-ape-veil": 43.5,
-    "g13-sun-rain-swampert": 78.7,
-    "g14-zard-metagross-indeedee": 57.2,
-    "g15-raichu-regirock": 66.8,
-    "g16-gardevoir-gengar-tr": 72.5,
-    "g17-rain-golisopod": 52.2
+    "g01-zard-whimsicott": 55.8,
+    "g02-froslass-eleki-chomp": 32,
+    "g03-froslass-eleki-sneasler": 50.2,
+    "g04-raichu-salamence": 46.3,
+    "g05-camerupt-tr": 55.3,
+    "g06-salamence-arcanine": 50.3,
+    "g07-floette-chomp-mega": 60.8,
+    "g08-floette-basculegion": 47.2,
+    "g09-whimsi-floette-zard": 62.3,
+    "g10-heatran-mega-tr": 23.7,
+    "g11-salamence-basculegion": 49,
+    "g12-latios-ape-veil": 33.2,
+    "g13-sun-rain-swampert": 71.5,
+    "g14-zard-metagross-indeedee": 39,
+    "g15-raichu-regirock": 59.5,
+    "g16-gardevoir-gengar-tr": 60.2,
+    "g17-rain-golisopod": 24.7
    },
    "worst": [
     [
-     "g07-floette-chomp-mega",
-     24.5
+     "g10-heatran-mega-tr",
+     23.7
+    ],
+    [
+     "g17-rain-golisopod",
+     24.7
     ],
     [
      "g02-froslass-eleki-chomp",
-     37.2
-    ],
-    [
-     "g12-latios-ape-veil",
-     43.5
+     32
     ]
    ]
   },
@@ -334,43 +334,43 @@
    "id": "sun-psyterrain-tailwind",
    "group": "ours",
    "realWR": null,
-   "simWR": 43.92,
+   "simWR": 47.14,
    "ci": [
-    42.6,
-    45.3
+    45.8,
+    48.5
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 58.3,
-    "g02-froslass-eleki-chomp": 20.8,
-    "g03-froslass-eleki-sneasler": 45,
-    "g04-raichu-salamence": 34,
-    "g05-camerupt-tr": 54,
-    "g06-salamence-arcanine": 38,
-    "g07-floette-chomp-mega": 34.3,
-    "g08-floette-basculegion": 13.7,
-    "g09-whimsi-floette-zard": 40.5,
-    "g10-heatran-mega-tr": 65.7,
-    "g11-salamence-basculegion": 14.3,
-    "g12-latios-ape-veil": 70,
-    "g13-sun-rain-swampert": 48.7,
-    "g14-zard-metagross-indeedee": 41,
-    "g15-raichu-regirock": 29.5,
-    "g16-gardevoir-gengar-tr": 71,
-    "g17-rain-golisopod": 67.8
+    "g01-zard-whimsicott": 48.5,
+    "g02-froslass-eleki-chomp": 30.2,
+    "g03-froslass-eleki-sneasler": 44.5,
+    "g04-raichu-salamence": 49.8,
+    "g05-camerupt-tr": 79.2,
+    "g06-salamence-arcanine": 39.2,
+    "g07-floette-chomp-mega": 43.5,
+    "g08-floette-basculegion": 34.5,
+    "g09-whimsi-floette-zard": 41,
+    "g10-heatran-mega-tr": 55,
+    "g11-salamence-basculegion": 15.5,
+    "g12-latios-ape-veil": 38.7,
+    "g13-sun-rain-swampert": 76.7,
+    "g14-zard-metagross-indeedee": 47.3,
+    "g15-raichu-regirock": 44,
+    "g16-gardevoir-gengar-tr": 51.8,
+    "g17-rain-golisopod": 62
    },
    "worst": [
     [
-     "g08-floette-basculegion",
-     13.7
-    ],
-    [
      "g11-salamence-basculegion",
-     14.3
+     15.5
     ],
     [
      "g02-froslass-eleki-chomp",
-     20.8
+     30.2
+    ],
+    [
+     "g08-floette-basculegion",
+     34.5
     ]
    ]
   },
@@ -378,43 +378,43 @@
    "id": "tyranitar-sand",
    "group": "ours",
    "realWR": null,
-   "simWR": 47.77,
+   "simWR": 47.81,
    "ci": [
     46.4,
-    49.1
+    49.2
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 43.5,
-    "g02-froslass-eleki-chomp": 31.8,
-    "g03-froslass-eleki-sneasler": 36.2,
-    "g04-raichu-salamence": 58,
-    "g05-camerupt-tr": 47.7,
-    "g06-salamence-arcanine": 29.7,
-    "g07-floette-chomp-mega": 61.8,
-    "g08-floette-basculegion": 42.5,
-    "g09-whimsi-floette-zard": 27.8,
-    "g10-heatran-mega-tr": 59.7,
-    "g11-salamence-basculegion": 36.3,
-    "g12-latios-ape-veil": 57.2,
-    "g13-sun-rain-swampert": 43.2,
-    "g14-zard-metagross-indeedee": 51.5,
-    "g15-raichu-regirock": 46.7,
-    "g16-gardevoir-gengar-tr": 76.3,
-    "g17-rain-golisopod": 62.3
+    "g01-zard-whimsicott": 39.3,
+    "g02-froslass-eleki-chomp": 34.5,
+    "g03-froslass-eleki-sneasler": 38.7,
+    "g04-raichu-salamence": 44.3,
+    "g05-camerupt-tr": 53.7,
+    "g06-salamence-arcanine": 32.3,
+    "g07-floette-chomp-mega": 51.2,
+    "g08-floette-basculegion": 46.7,
+    "g09-whimsi-floette-zard": 28.3,
+    "g10-heatran-mega-tr": 63,
+    "g11-salamence-basculegion": 27.5,
+    "g12-latios-ape-veil": 51,
+    "g13-sun-rain-swampert": 58,
+    "g14-zard-metagross-indeedee": 56.7,
+    "g15-raichu-regirock": 48.2,
+    "g16-gardevoir-gengar-tr": 81.8,
+    "g17-rain-golisopod": 57.7
    },
    "worst": [
     [
+     "g11-salamence-basculegion",
+     27.5
+    ],
+    [
      "g09-whimsi-floette-zard",
-     27.8
+     28.3
     ],
     [
      "g06-salamence-arcanine",
-     29.7
-    ],
-    [
-     "g02-froslass-eleki-chomp",
-     31.8
+     32.3
     ]
    ]
   },
@@ -422,43 +422,43 @@
    "id": "floette-goodstuff-naive",
    "group": "ours",
    "realWR": null,
-   "simWR": 56.47,
+   "simWR": 54.43,
    "ci": [
-    55.1,
-    57.8
+    53.1,
+    55.8
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 68.8,
-    "g02-froslass-eleki-chomp": 43.2,
-    "g03-froslass-eleki-sneasler": 28.8,
-    "g04-raichu-salamence": 60.5,
-    "g05-camerupt-tr": 25.7,
-    "g06-salamence-arcanine": 64.2,
-    "g07-floette-chomp-mega": 59.5,
-    "g08-floette-basculegion": 50,
-    "g09-whimsi-floette-zard": 58.7,
-    "g10-heatran-mega-tr": 29.2,
-    "g11-salamence-basculegion": 61.8,
-    "g12-latios-ape-veil": 58.2,
-    "g13-sun-rain-swampert": 74.2,
-    "g14-zard-metagross-indeedee": 87.3,
-    "g15-raichu-regirock": 70,
-    "g16-gardevoir-gengar-tr": 69.7,
-    "g17-rain-golisopod": 50.3
+    "g01-zard-whimsicott": 67.2,
+    "g02-froslass-eleki-chomp": 38.3,
+    "g03-froslass-eleki-sneasler": 50.3,
+    "g04-raichu-salamence": 55.8,
+    "g05-camerupt-tr": 45.5,
+    "g06-salamence-arcanine": 62.5,
+    "g07-floette-chomp-mega": 45.5,
+    "g08-floette-basculegion": 37.3,
+    "g09-whimsi-floette-zard": 66.8,
+    "g10-heatran-mega-tr": 40.5,
+    "g11-salamence-basculegion": 47.2,
+    "g12-latios-ape-veil": 64.8,
+    "g13-sun-rain-swampert": 69.3,
+    "g14-zard-metagross-indeedee": 65,
+    "g15-raichu-regirock": 53.8,
+    "g16-gardevoir-gengar-tr": 80.8,
+    "g17-rain-golisopod": 34.5
    },
    "worst": [
     [
-     "g05-camerupt-tr",
-     25.7
+     "g17-rain-golisopod",
+     34.5
     ],
     [
-     "g03-froslass-eleki-sneasler",
-     28.8
+     "g08-floette-basculegion",
+     37.3
     ],
     [
-     "g10-heatran-mega-tr",
-     29.2
+     "g02-froslass-eleki-chomp",
+     38.3
     ]
    ]
   },
@@ -466,43 +466,43 @@
    "id": "gardevoir-trickroom-naive",
    "group": "ours",
    "realWR": null,
-   "simWR": 34.09,
+   "simWR": 35.88,
    "ci": [
-    32.8,
-    35.4
+    34.6,
+    37.2
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 28.7,
-    "g02-froslass-eleki-chomp": 21.7,
-    "g03-froslass-eleki-sneasler": 45.8,
-    "g04-raichu-salamence": 14,
-    "g05-camerupt-tr": 45.3,
-    "g06-salamence-arcanine": 42.3,
-    "g07-floette-chomp-mega": 30.2,
-    "g08-floette-basculegion": 47,
-    "g09-whimsi-floette-zard": 17.2,
-    "g10-heatran-mega-tr": 22.7,
-    "g11-salamence-basculegion": 34.7,
-    "g12-latios-ape-veil": 45.8,
-    "g13-sun-rain-swampert": 43.8,
-    "g14-zard-metagross-indeedee": 40.7,
-    "g15-raichu-regirock": 30.5,
-    "g16-gardevoir-gengar-tr": 35,
-    "g17-rain-golisopod": 34.2
+    "g01-zard-whimsicott": 23.8,
+    "g02-froslass-eleki-chomp": 27.5,
+    "g03-froslass-eleki-sneasler": 23.3,
+    "g04-raichu-salamence": 42.7,
+    "g05-camerupt-tr": 63.7,
+    "g06-salamence-arcanine": 41.2,
+    "g07-floette-chomp-mega": 19.2,
+    "g08-floette-basculegion": 25.7,
+    "g09-whimsi-floette-zard": 19.8,
+    "g10-heatran-mega-tr": 50.7,
+    "g11-salamence-basculegion": 39.2,
+    "g12-latios-ape-veil": 46.8,
+    "g13-sun-rain-swampert": 40,
+    "g14-zard-metagross-indeedee": 42.7,
+    "g15-raichu-regirock": 26.2,
+    "g16-gardevoir-gengar-tr": 42.8,
+    "g17-rain-golisopod": 34.8
    },
    "worst": [
     [
-     "g04-raichu-salamence",
-     14
+     "g07-floette-chomp-mega",
+     19.2
     ],
     [
      "g09-whimsi-floette-zard",
-     17.2
+     19.8
     ],
     [
-     "g02-froslass-eleki-chomp",
-     21.7
+     "g03-froslass-eleki-sneasler",
+     23.3
     ]
    ]
   },
@@ -510,43 +510,43 @@
    "id": "raichu-salamence-offense-naive",
    "group": "ours",
    "realWR": null,
-   "simWR": 52.68,
+   "simWR": 53.76,
    "ci": [
-    51.3,
-    54
+    52.4,
+    55.1
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 66.3,
-    "g02-froslass-eleki-chomp": 37.3,
-    "g03-froslass-eleki-sneasler": 14,
-    "g04-raichu-salamence": 40.2,
-    "g05-camerupt-tr": 59.2,
-    "g06-salamence-arcanine": 35,
-    "g07-floette-chomp-mega": 69.2,
-    "g08-floette-basculegion": 26.5,
-    "g09-whimsi-floette-zard": 63,
-    "g10-heatran-mega-tr": 63.3,
-    "g11-salamence-basculegion": 39.7,
-    "g12-latios-ape-veil": 66.8,
-    "g13-sun-rain-swampert": 74.3,
-    "g14-zard-metagross-indeedee": 77.5,
-    "g15-raichu-regirock": 64.2,
-    "g16-gardevoir-gengar-tr": 63.7,
-    "g17-rain-golisopod": 35.3
+    "g01-zard-whimsicott": 61.7,
+    "g02-froslass-eleki-chomp": 37.7,
+    "g03-froslass-eleki-sneasler": 54,
+    "g04-raichu-salamence": 61.3,
+    "g05-camerupt-tr": 34,
+    "g06-salamence-arcanine": 40,
+    "g07-floette-chomp-mega": 67.5,
+    "g08-floette-basculegion": 46,
+    "g09-whimsi-floette-zard": 45.7,
+    "g10-heatran-mega-tr": 46.3,
+    "g11-salamence-basculegion": 59.2,
+    "g12-latios-ape-veil": 63.3,
+    "g13-sun-rain-swampert": 70.7,
+    "g14-zard-metagross-indeedee": 61.8,
+    "g15-raichu-regirock": 75.2,
+    "g16-gardevoir-gengar-tr": 50.2,
+    "g17-rain-golisopod": 39.5
    },
    "worst": [
     [
-     "g03-froslass-eleki-sneasler",
-     14
+     "g05-camerupt-tr",
+     34
     ],
     [
-     "g08-floette-basculegion",
-     26.5
+     "g02-froslass-eleki-chomp",
+     37.7
     ],
     [
-     "g06-salamence-arcanine",
-     35
+     "g17-rain-golisopod",
+     39.5
     ]
    ]
   },
@@ -554,43 +554,43 @@
    "id": "salamence-kingambit-arcanine-naive",
    "group": "ours",
    "realWR": null,
-   "simWR": 50.64,
+   "simWR": 49.72,
    "ci": [
-    49.3,
-    52
+    48.3,
+    51.1
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 44.3,
-    "g02-froslass-eleki-chomp": 36.8,
-    "g03-froslass-eleki-sneasler": 28,
-    "g04-raichu-salamence": 56.3,
-    "g05-camerupt-tr": 71.5,
-    "g06-salamence-arcanine": 54.3,
-    "g07-floette-chomp-mega": 60.8,
-    "g08-floette-basculegion": 51.5,
-    "g09-whimsi-floette-zard": 52.8,
-    "g10-heatran-mega-tr": 46.5,
-    "g11-salamence-basculegion": 42.3,
-    "g12-latios-ape-veil": 52.3,
-    "g13-sun-rain-swampert": 71.3,
-    "g14-zard-metagross-indeedee": 50.2,
-    "g15-raichu-regirock": 46.8,
-    "g16-gardevoir-gengar-tr": 65.2,
-    "g17-rain-golisopod": 29.7
+    "g01-zard-whimsicott": 49.5,
+    "g02-froslass-eleki-chomp": 40.5,
+    "g03-froslass-eleki-sneasler": 35.8,
+    "g04-raichu-salamence": 47.3,
+    "g05-camerupt-tr": 61,
+    "g06-salamence-arcanine": 51.7,
+    "g07-floette-chomp-mega": 51.8,
+    "g08-floette-basculegion": 39.3,
+    "g09-whimsi-floette-zard": 60.8,
+    "g10-heatran-mega-tr": 39.7,
+    "g11-salamence-basculegion": 42.5,
+    "g12-latios-ape-veil": 52.5,
+    "g13-sun-rain-swampert": 83.3,
+    "g14-zard-metagross-indeedee": 55.5,
+    "g15-raichu-regirock": 47.7,
+    "g16-gardevoir-gengar-tr": 55.5,
+    "g17-rain-golisopod": 30.7
    },
    "worst": [
     [
-     "g03-froslass-eleki-sneasler",
-     28
-    ],
-    [
      "g17-rain-golisopod",
-     29.7
+     30.7
     ],
     [
-     "g02-froslass-eleki-chomp",
-     36.8
+     "g03-froslass-eleki-sneasler",
+     35.8
+    ],
+    [
+     "g08-floette-basculegion",
+     39.3
     ]
    ]
   },
@@ -598,43 +598,43 @@
    "id": "sun-psyterrain-tailwind-naive",
    "group": "ours",
    "realWR": null,
-   "simWR": 46.5,
+   "simWR": 47.42,
    "ci": [
-    45.1,
-    47.9
+    46.1,
+    48.8
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 42.3,
-    "g02-froslass-eleki-chomp": 18.8,
-    "g03-froslass-eleki-sneasler": 51.2,
-    "g04-raichu-salamence": 30.3,
-    "g05-camerupt-tr": 40,
-    "g06-salamence-arcanine": 40.7,
-    "g07-floette-chomp-mega": 39.7,
-    "g08-floette-basculegion": 46.3,
-    "g09-whimsi-floette-zard": 54.7,
-    "g10-heatran-mega-tr": 50.3,
-    "g11-salamence-basculegion": 12.3,
-    "g12-latios-ape-veil": 42.3,
-    "g13-sun-rain-swampert": 96.3,
-    "g14-zard-metagross-indeedee": 45.8,
-    "g15-raichu-regirock": 41.5,
-    "g16-gardevoir-gengar-tr": 48.2,
-    "g17-rain-golisopod": 89.7
+    "g01-zard-whimsicott": 57.7,
+    "g02-froslass-eleki-chomp": 22.3,
+    "g03-froslass-eleki-sneasler": 52.8,
+    "g04-raichu-salamence": 32,
+    "g05-camerupt-tr": 51,
+    "g06-salamence-arcanine": 54.2,
+    "g07-floette-chomp-mega": 24.3,
+    "g08-floette-basculegion": 33.8,
+    "g09-whimsi-floette-zard": 54.5,
+    "g10-heatran-mega-tr": 55.2,
+    "g11-salamence-basculegion": 9,
+    "g12-latios-ape-veil": 36.8,
+    "g13-sun-rain-swampert": 89.2,
+    "g14-zard-metagross-indeedee": 55.5,
+    "g15-raichu-regirock": 47.7,
+    "g16-gardevoir-gengar-tr": 56.2,
+    "g17-rain-golisopod": 74
    },
    "worst": [
     [
      "g11-salamence-basculegion",
-     12.3
+     9
     ],
     [
      "g02-froslass-eleki-chomp",
-     18.8
+     22.3
     ],
     [
-     "g04-raichu-salamence",
-     30.3
+     "g07-floette-chomp-mega",
+     24.3
     ]
    ]
   },
@@ -642,43 +642,43 @@
    "id": "tyranitar-sand-naive",
    "group": "ours",
    "realWR": null,
-   "simWR": 42.06,
+   "simWR": 45.25,
    "ci": [
-    40.7,
-    43.4
+    43.9,
+    46.6
    ],
    "games": 5100,
    "vs": {
-    "g01-zard-whimsicott": 17.7,
-    "g02-froslass-eleki-chomp": 22.8,
-    "g03-froslass-eleki-sneasler": 23,
-    "g04-raichu-salamence": 55.7,
-    "g05-camerupt-tr": 63.8,
-    "g06-salamence-arcanine": 38.3,
-    "g07-floette-chomp-mega": 63,
-    "g08-floette-basculegion": 30,
-    "g09-whimsi-floette-zard": 15.3,
-    "g10-heatran-mega-tr": 47.3,
-    "g11-salamence-basculegion": 23.3,
-    "g12-latios-ape-veil": 51.7,
-    "g13-sun-rain-swampert": 30.2,
-    "g14-zard-metagross-indeedee": 47.3,
-    "g15-raichu-regirock": 41.7,
-    "g16-gardevoir-gengar-tr": 79.8,
-    "g17-rain-golisopod": 64
+    "g01-zard-whimsicott": 16.8,
+    "g02-froslass-eleki-chomp": 33,
+    "g03-froslass-eleki-sneasler": 31,
+    "g04-raichu-salamence": 50.2,
+    "g05-camerupt-tr": 54.8,
+    "g06-salamence-arcanine": 45,
+    "g07-floette-chomp-mega": 65,
+    "g08-floette-basculegion": 39.2,
+    "g09-whimsi-floette-zard": 29.2,
+    "g10-heatran-mega-tr": 36.7,
+    "g11-salamence-basculegion": 40.3,
+    "g12-latios-ape-veil": 45.3,
+    "g13-sun-rain-swampert": 54,
+    "g14-zard-metagross-indeedee": 43,
+    "g15-raichu-regirock": 40.7,
+    "g16-gardevoir-gengar-tr": 82,
+    "g17-rain-golisopod": 63
    },
    "worst": [
     [
-     "g09-whimsi-floette-zard",
-     15.3
-    ],
-    [
      "g01-zard-whimsicott",
-     17.7
+     16.8
     ],
     [
-     "g02-froslass-eleki-chomp",
-     22.8
+     "g09-whimsi-floette-zard",
+     29.2
+    ],
+    [
+     "g03-froslass-eleki-sneasler",
+     31
     ]
    ]
   },
@@ -686,42 +686,42 @@
    "id": "g01-zard-whimsicott",
    "group": "gauntlet",
    "realWR": 47.88,
-   "simWR": 56.81,
+   "simWR": 54.71,
    "ci": [
-    55.4,
-    58.2
+    53.3,
+    56.1
    ],
    "games": 4800,
    "vs": {
-    "g02-froslass-eleki-chomp": 31.5,
-    "g03-froslass-eleki-sneasler": 73,
-    "g04-raichu-salamence": 40.8,
-    "g05-camerupt-tr": 48.3,
-    "g06-salamence-arcanine": 43.7,
-    "g07-floette-chomp-mega": 62.3,
-    "g08-floette-basculegion": 50.3,
-    "g09-whimsi-floette-zard": 57.8,
-    "g10-heatran-mega-tr": 67.3,
-    "g11-salamence-basculegion": 38,
-    "g12-latios-ape-veil": 48.3,
-    "g13-sun-rain-swampert": 75,
-    "g14-zard-metagross-indeedee": 65,
-    "g15-raichu-regirock": 67.3,
-    "g16-gardevoir-gengar-tr": 76.8,
-    "g17-rain-golisopod": 63.3
+    "g02-froslass-eleki-chomp": 40.2,
+    "g03-froslass-eleki-sneasler": 58.8,
+    "g04-raichu-salamence": 52.2,
+    "g05-camerupt-tr": 46.7,
+    "g06-salamence-arcanine": 57.8,
+    "g07-floette-chomp-mega": 42.8,
+    "g08-floette-basculegion": 36.8,
+    "g09-whimsi-floette-zard": 48.7,
+    "g10-heatran-mega-tr": 66.7,
+    "g11-salamence-basculegion": 47.7,
+    "g12-latios-ape-veil": 49,
+    "g13-sun-rain-swampert": 68.5,
+    "g14-zard-metagross-indeedee": 58,
+    "g15-raichu-regirock": 69.2,
+    "g16-gardevoir-gengar-tr": 71,
+    "g17-rain-golisopod": 61.3
    },
    "worst": [
     [
+     "g08-floette-basculegion",
+     36.8
+    ],
+    [
      "g02-froslass-eleki-chomp",
-     31.5
+     40.2
     ],
     [
-     "g11-salamence-basculegion",
-     38
-    ],
-    [
-     "g04-raichu-salamence",
-     40.8
+     "g07-floette-chomp-mega",
+     42.8
     ]
    ]
   },
@@ -729,42 +729,42 @@
    "id": "g02-froslass-eleki-chomp",
    "group": "gauntlet",
    "realWR": 46.77,
-   "simWR": 65.95,
+   "simWR": 60.69,
    "ci": [
-    64.6,
-    67.3
+    59.3,
+    62.1
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 68.5,
-    "g03-froslass-eleki-sneasler": 37.2,
-    "g04-raichu-salamence": 58,
-    "g05-camerupt-tr": 62,
-    "g06-salamence-arcanine": 60.3,
-    "g07-floette-chomp-mega": 53.7,
-    "g08-floette-basculegion": 60.8,
-    "g09-whimsi-floette-zard": 77.3,
-    "g10-heatran-mega-tr": 68.3,
-    "g11-salamence-basculegion": 54.3,
-    "g12-latios-ape-veil": 76.2,
-    "g13-sun-rain-swampert": 95,
-    "g14-zard-metagross-indeedee": 74,
-    "g15-raichu-regirock": 85.7,
-    "g16-gardevoir-gengar-tr": 58.8,
-    "g17-rain-golisopod": 65
+    "g01-zard-whimsicott": 59.8,
+    "g03-froslass-eleki-sneasler": 36.5,
+    "g04-raichu-salamence": 60.8,
+    "g05-camerupt-tr": 61.2,
+    "g06-salamence-arcanine": 62,
+    "g07-floette-chomp-mega": 64,
+    "g08-floette-basculegion": 44,
+    "g09-whimsi-floette-zard": 62.7,
+    "g10-heatran-mega-tr": 68.7,
+    "g11-salamence-basculegion": 53.2,
+    "g12-latios-ape-veil": 53.8,
+    "g13-sun-rain-swampert": 81.8,
+    "g14-zard-metagross-indeedee": 69.8,
+    "g15-raichu-regirock": 61.2,
+    "g16-gardevoir-gengar-tr": 82.5,
+    "g17-rain-golisopod": 49
    },
    "worst": [
     [
      "g03-froslass-eleki-sneasler",
-     37.2
+     36.5
     ],
     [
-     "g07-floette-chomp-mega",
-     53.7
+     "g08-floette-basculegion",
+     44
     ],
     [
-     "g11-salamence-basculegion",
-     54.3
+     "g17-rain-golisopod",
+     49
     ]
    ]
   },
@@ -772,42 +772,42 @@
    "id": "g03-froslass-eleki-sneasler",
    "group": "gauntlet",
    "realWR": 47.81,
-   "simWR": 61.86,
+   "simWR": 61.24,
    "ci": [
-    60.5,
-    63.2
+    59.9,
+    62.6
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 27,
-    "g02-froslass-eleki-chomp": 62.8,
-    "g04-raichu-salamence": 83.3,
-    "g05-camerupt-tr": 67,
-    "g06-salamence-arcanine": 43.8,
-    "g07-floette-chomp-mega": 58.3,
-    "g08-floette-basculegion": 59.5,
-    "g09-whimsi-floette-zard": 52.3,
-    "g10-heatran-mega-tr": 84.7,
-    "g11-salamence-basculegion": 61.8,
-    "g12-latios-ape-veil": 58.3,
-    "g13-sun-rain-swampert": 95.3,
-    "g14-zard-metagross-indeedee": 52.3,
-    "g15-raichu-regirock": 62.7,
-    "g16-gardevoir-gengar-tr": 46.2,
-    "g17-rain-golisopod": 74.3
+    "g01-zard-whimsicott": 41.2,
+    "g02-froslass-eleki-chomp": 63.5,
+    "g04-raichu-salamence": 70,
+    "g05-camerupt-tr": 75.5,
+    "g06-salamence-arcanine": 49.3,
+    "g07-floette-chomp-mega": 54.7,
+    "g08-floette-basculegion": 54.7,
+    "g09-whimsi-floette-zard": 49.5,
+    "g10-heatran-mega-tr": 68.8,
+    "g11-salamence-basculegion": 57.3,
+    "g12-latios-ape-veil": 61.3,
+    "g13-sun-rain-swampert": 92.3,
+    "g14-zard-metagross-indeedee": 50,
+    "g15-raichu-regirock": 66,
+    "g16-gardevoir-gengar-tr": 59.3,
+    "g17-rain-golisopod": 66.3
    },
    "worst": [
     [
      "g01-zard-whimsicott",
-     27
+     41.2
     ],
     [
      "g06-salamence-arcanine",
-     43.8
+     49.3
     ],
     [
-     "g16-gardevoir-gengar-tr",
-     46.2
+     "g09-whimsi-floette-zard",
+     49.5
     ]
    ]
   },
@@ -815,42 +815,42 @@
    "id": "g04-raichu-salamence",
    "group": "gauntlet",
    "realWR": 48.35,
-   "simWR": 54.75,
+   "simWR": 51.01,
    "ci": [
-    53.3,
-    56.2
+    49.6,
+    52.4
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 59.2,
-    "g02-froslass-eleki-chomp": 42,
-    "g03-froslass-eleki-sneasler": 16.7,
-    "g05-camerupt-tr": 61.5,
-    "g06-salamence-arcanine": 61.5,
-    "g07-floette-chomp-mega": 58.7,
-    "g08-floette-basculegion": 34.3,
-    "g09-whimsi-floette-zard": 59.3,
-    "g10-heatran-mega-tr": 61.8,
-    "g11-salamence-basculegion": 45.3,
-    "g12-latios-ape-veil": 56.2,
-    "g13-sun-rain-swampert": 71.3,
-    "g14-zard-metagross-indeedee": 65.7,
-    "g15-raichu-regirock": 68.3,
-    "g16-gardevoir-gengar-tr": 66.8,
-    "g17-rain-golisopod": 47.3
+    "g01-zard-whimsicott": 47.8,
+    "g02-froslass-eleki-chomp": 39.2,
+    "g03-froslass-eleki-sneasler": 30,
+    "g05-camerupt-tr": 48.3,
+    "g06-salamence-arcanine": 53.3,
+    "g07-floette-chomp-mega": 55,
+    "g08-floette-basculegion": 35.3,
+    "g09-whimsi-floette-zard": 69.7,
+    "g10-heatran-mega-tr": 59.5,
+    "g11-salamence-basculegion": 57.8,
+    "g12-latios-ape-veil": 55,
+    "g13-sun-rain-swampert": 54.7,
+    "g14-zard-metagross-indeedee": 46,
+    "g15-raichu-regirock": 58,
+    "g16-gardevoir-gengar-tr": 64.2,
+    "g17-rain-golisopod": 42.3
    },
    "worst": [
     [
      "g03-froslass-eleki-sneasler",
-     16.7
+     30
     ],
     [
      "g08-floette-basculegion",
-     34.3
+     35.3
     ],
     [
      "g02-froslass-eleki-chomp",
-     42
+     39.2
     ]
    ]
   },
@@ -858,42 +858,42 @@
    "id": "g05-camerupt-tr",
    "group": "gauntlet",
    "realWR": 52.45,
-   "simWR": 43.14,
+   "simWR": 45.33,
    "ci": [
-    41.7,
-    44.5
+    43.9,
+    46.7
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 51.7,
-    "g02-froslass-eleki-chomp": 38,
-    "g03-froslass-eleki-sneasler": 33,
-    "g04-raichu-salamence": 38.5,
-    "g06-salamence-arcanine": 35.7,
-    "g07-floette-chomp-mega": 52.3,
-    "g08-floette-basculegion": 37.3,
-    "g09-whimsi-floette-zard": 57,
-    "g10-heatran-mega-tr": 29.3,
-    "g11-salamence-basculegion": 45.7,
-    "g12-latios-ape-veil": 82.3,
-    "g13-sun-rain-swampert": 72.2,
-    "g14-zard-metagross-indeedee": 33.3,
-    "g15-raichu-regirock": 35.7,
-    "g16-gardevoir-gengar-tr": 30.3,
-    "g17-rain-golisopod": 17.8
+    "g01-zard-whimsicott": 53.3,
+    "g02-froslass-eleki-chomp": 38.8,
+    "g03-froslass-eleki-sneasler": 24.5,
+    "g04-raichu-salamence": 51.7,
+    "g06-salamence-arcanine": 34,
+    "g07-floette-chomp-mega": 51,
+    "g08-floette-basculegion": 49.2,
+    "g09-whimsi-floette-zard": 68.3,
+    "g10-heatran-mega-tr": 32.3,
+    "g11-salamence-basculegion": 63.5,
+    "g12-latios-ape-veil": 45.3,
+    "g13-sun-rain-swampert": 56.3,
+    "g14-zard-metagross-indeedee": 29,
+    "g15-raichu-regirock": 42.8,
+    "g16-gardevoir-gengar-tr": 53.5,
+    "g17-rain-golisopod": 31.7
    },
    "worst": [
     [
+     "g03-froslass-eleki-sneasler",
+     24.5
+    ],
+    [
+     "g14-zard-metagross-indeedee",
+     29
+    ],
+    [
      "g17-rain-golisopod",
-     17.8
-    ],
-    [
-     "g10-heatran-mega-tr",
-     29.3
-    ],
-    [
-     "g16-gardevoir-gengar-tr",
-     30.3
+     31.7
     ]
    ]
   },
@@ -901,42 +901,42 @@
    "id": "g06-salamence-arcanine",
    "group": "gauntlet",
    "realWR": 75.36,
-   "simWR": 54.69,
+   "simWR": 49.07,
    "ci": [
-    53.3,
-    56.1
+    47.7,
+    50.5
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 56.3,
-    "g02-froslass-eleki-chomp": 39.7,
-    "g03-froslass-eleki-sneasler": 56.2,
-    "g04-raichu-salamence": 38.5,
-    "g05-camerupt-tr": 64.3,
-    "g07-floette-chomp-mega": 60.8,
-    "g08-floette-basculegion": 43.7,
-    "g09-whimsi-floette-zard": 61,
-    "g10-heatran-mega-tr": 50.7,
-    "g11-salamence-basculegion": 52.3,
-    "g12-latios-ape-veil": 54.2,
-    "g13-sun-rain-swampert": 77.2,
-    "g14-zard-metagross-indeedee": 59.5,
-    "g15-raichu-regirock": 55.7,
-    "g16-gardevoir-gengar-tr": 61.5,
-    "g17-rain-golisopod": 43.5
+    "g01-zard-whimsicott": 42.2,
+    "g02-froslass-eleki-chomp": 38,
+    "g03-froslass-eleki-sneasler": 50.7,
+    "g04-raichu-salamence": 46.7,
+    "g05-camerupt-tr": 66,
+    "g07-floette-chomp-mega": 48.2,
+    "g08-floette-basculegion": 46.8,
+    "g09-whimsi-floette-zard": 51.5,
+    "g10-heatran-mega-tr": 39.5,
+    "g11-salamence-basculegion": 39.5,
+    "g12-latios-ape-veil": 52.7,
+    "g13-sun-rain-swampert": 69.3,
+    "g14-zard-metagross-indeedee": 55.7,
+    "g15-raichu-regirock": 46.8,
+    "g16-gardevoir-gengar-tr": 57.3,
+    "g17-rain-golisopod": 34.3
    },
    "worst": [
     [
-     "g04-raichu-salamence",
-     38.5
+     "g17-rain-golisopod",
+     34.3
     ],
     [
      "g02-froslass-eleki-chomp",
-     39.7
+     38
     ],
     [
-     "g17-rain-golisopod",
-     43.5
+     "g10-heatran-mega-tr",
+     39.5
     ]
    ]
   },
@@ -944,42 +944,42 @@
    "id": "g07-floette-chomp-mega",
    "group": "gauntlet",
    "realWR": 68.33,
-   "simWR": 52.15,
+   "simWR": 52.54,
    "ci": [
-    50.7,
-    53.6
+    51.1,
+    54
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 37.7,
-    "g02-froslass-eleki-chomp": 46.3,
-    "g03-froslass-eleki-sneasler": 41.7,
-    "g04-raichu-salamence": 41.3,
-    "g05-camerupt-tr": 47.7,
-    "g06-salamence-arcanine": 39.2,
-    "g08-floette-basculegion": 44.3,
-    "g09-whimsi-floette-zard": 56.7,
-    "g10-heatran-mega-tr": 66.2,
-    "g11-salamence-basculegion": 34.2,
-    "g12-latios-ape-veil": 72.3,
-    "g13-sun-rain-swampert": 92,
-    "g14-zard-metagross-indeedee": 49,
-    "g15-raichu-regirock": 60,
-    "g16-gardevoir-gengar-tr": 68.2,
-    "g17-rain-golisopod": 37.7
+    "g01-zard-whimsicott": 57.2,
+    "g02-froslass-eleki-chomp": 36,
+    "g03-froslass-eleki-sneasler": 45.3,
+    "g04-raichu-salamence": 45,
+    "g05-camerupt-tr": 49,
+    "g06-salamence-arcanine": 51.8,
+    "g08-floette-basculegion": 50.3,
+    "g09-whimsi-floette-zard": 58.7,
+    "g10-heatran-mega-tr": 56.3,
+    "g11-salamence-basculegion": 54,
+    "g12-latios-ape-veil": 64.8,
+    "g13-sun-rain-swampert": 52.3,
+    "g14-zard-metagross-indeedee": 54.2,
+    "g15-raichu-regirock": 60.3,
+    "g16-gardevoir-gengar-tr": 70.8,
+    "g17-rain-golisopod": 34.5
    },
    "worst": [
     [
-     "g11-salamence-basculegion",
-     34.2
-    ],
-    [
-     "g01-zard-whimsicott",
-     37.7
-    ],
-    [
      "g17-rain-golisopod",
-     37.7
+     34.5
+    ],
+    [
+     "g02-froslass-eleki-chomp",
+     36
+    ],
+    [
+     "g04-raichu-salamence",
+     45
     ]
    ]
   },
@@ -987,42 +987,42 @@
    "id": "g08-floette-basculegion",
    "group": "gauntlet",
    "realWR": 67,
-   "simWR": 58.66,
+   "simWR": 57.57,
    "ci": [
-    57.3,
-    60
+    56.2,
+    59
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 49.7,
-    "g02-froslass-eleki-chomp": 39.2,
-    "g03-froslass-eleki-sneasler": 40.5,
-    "g04-raichu-salamence": 65.7,
-    "g05-camerupt-tr": 62.7,
-    "g06-salamence-arcanine": 56.3,
-    "g07-floette-chomp-mega": 55.7,
-    "g09-whimsi-floette-zard": 68.3,
-    "g10-heatran-mega-tr": 58.3,
-    "g11-salamence-basculegion": 62.5,
-    "g12-latios-ape-veil": 54.7,
-    "g13-sun-rain-swampert": 79,
-    "g14-zard-metagross-indeedee": 72.3,
-    "g15-raichu-regirock": 70.3,
-    "g16-gardevoir-gengar-tr": 64.5,
-    "g17-rain-golisopod": 38.8
+    "g01-zard-whimsicott": 63.2,
+    "g02-froslass-eleki-chomp": 56,
+    "g03-froslass-eleki-sneasler": 45.3,
+    "g04-raichu-salamence": 64.7,
+    "g05-camerupt-tr": 50.8,
+    "g06-salamence-arcanine": 53.2,
+    "g07-floette-chomp-mega": 49.7,
+    "g09-whimsi-floette-zard": 58,
+    "g10-heatran-mega-tr": 52,
+    "g11-salamence-basculegion": 61.8,
+    "g12-latios-ape-veil": 64,
+    "g13-sun-rain-swampert": 73.3,
+    "g14-zard-metagross-indeedee": 67.7,
+    "g15-raichu-regirock": 59,
+    "g16-gardevoir-gengar-tr": 66,
+    "g17-rain-golisopod": 36.5
    },
    "worst": [
     [
      "g17-rain-golisopod",
-     38.8
-    ],
-    [
-     "g02-froslass-eleki-chomp",
-     39.2
+     36.5
     ],
     [
      "g03-froslass-eleki-sneasler",
-     40.5
+     45.3
+    ],
+    [
+     "g07-floette-chomp-mega",
+     49.7
     ]
    ]
   },
@@ -1030,42 +1030,42 @@
    "id": "g09-whimsi-floette-zard",
    "group": "gauntlet",
    "realWR": 65,
-   "simWR": 49.66,
+   "simWR": 47.14,
    "ci": [
-    48.2,
-    51.1
+    45.7,
+    48.5
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 42.2,
-    "g02-froslass-eleki-chomp": 22.7,
-    "g03-froslass-eleki-sneasler": 47.7,
-    "g04-raichu-salamence": 40.7,
-    "g05-camerupt-tr": 43,
-    "g06-salamence-arcanine": 39,
-    "g07-floette-chomp-mega": 43.3,
-    "g08-floette-basculegion": 31.7,
-    "g10-heatran-mega-tr": 48.3,
-    "g11-salamence-basculegion": 26.3,
-    "g12-latios-ape-veil": 34.7,
-    "g13-sun-rain-swampert": 87,
-    "g14-zard-metagross-indeedee": 76,
-    "g15-raichu-regirock": 47,
-    "g16-gardevoir-gengar-tr": 86.3,
-    "g17-rain-golisopod": 78.7
+    "g01-zard-whimsicott": 51.3,
+    "g02-froslass-eleki-chomp": 37.3,
+    "g03-froslass-eleki-sneasler": 50.5,
+    "g04-raichu-salamence": 30.3,
+    "g05-camerupt-tr": 31.7,
+    "g06-salamence-arcanine": 48.5,
+    "g07-floette-chomp-mega": 41.3,
+    "g08-floette-basculegion": 42,
+    "g10-heatran-mega-tr": 47,
+    "g11-salamence-basculegion": 30.7,
+    "g12-latios-ape-veil": 24.7,
+    "g13-sun-rain-swampert": 79.2,
+    "g14-zard-metagross-indeedee": 56.2,
+    "g15-raichu-regirock": 44,
+    "g16-gardevoir-gengar-tr": 79,
+    "g17-rain-golisopod": 60.5
    },
    "worst": [
     [
-     "g02-froslass-eleki-chomp",
-     22.7
+     "g12-latios-ape-veil",
+     24.7
+    ],
+    [
+     "g04-raichu-salamence",
+     30.3
     ],
     [
      "g11-salamence-basculegion",
-     26.3
-    ],
-    [
-     "g08-floette-basculegion",
-     31.7
+     30.7
     ]
    ]
   },
@@ -1073,42 +1073,42 @@
    "id": "g10-heatran-mega-tr",
    "group": "gauntlet",
    "realWR": 63.64,
-   "simWR": 48.39,
+   "simWR": 49.51,
    "ci": [
-    47,
-    49.8
+    48.1,
+    50.9
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 32.7,
-    "g02-froslass-eleki-chomp": 31.7,
-    "g03-froslass-eleki-sneasler": 15.3,
-    "g04-raichu-salamence": 38.2,
-    "g05-camerupt-tr": 70.7,
-    "g06-salamence-arcanine": 49.3,
-    "g07-floette-chomp-mega": 33.8,
-    "g08-floette-basculegion": 41.7,
-    "g09-whimsi-floette-zard": 51.7,
-    "g11-salamence-basculegion": 59.2,
-    "g12-latios-ape-veil": 57.3,
-    "g13-sun-rain-swampert": 62,
-    "g14-zard-metagross-indeedee": 43.3,
-    "g15-raichu-regirock": 54,
-    "g16-gardevoir-gengar-tr": 74.5,
-    "g17-rain-golisopod": 58.8
+    "g01-zard-whimsicott": 33.3,
+    "g02-froslass-eleki-chomp": 31.3,
+    "g03-froslass-eleki-sneasler": 31.2,
+    "g04-raichu-salamence": 40.5,
+    "g05-camerupt-tr": 67.7,
+    "g06-salamence-arcanine": 60.5,
+    "g07-floette-chomp-mega": 43.7,
+    "g08-floette-basculegion": 48,
+    "g09-whimsi-floette-zard": 53,
+    "g11-salamence-basculegion": 48.3,
+    "g12-latios-ape-veil": 51.7,
+    "g13-sun-rain-swampert": 56.3,
+    "g14-zard-metagross-indeedee": 53,
+    "g15-raichu-regirock": 52,
+    "g16-gardevoir-gengar-tr": 70.2,
+    "g17-rain-golisopod": 51.5
    },
    "worst": [
     [
      "g03-froslass-eleki-sneasler",
-     15.3
+     31.2
     ],
     [
      "g02-froslass-eleki-chomp",
-     31.7
+     31.3
     ],
     [
      "g01-zard-whimsicott",
-     32.7
+     33.3
     ]
    ]
   },
@@ -1116,41 +1116,41 @@
    "id": "g11-salamence-basculegion",
    "group": "gauntlet",
    "realWR": 63.38,
-   "simWR": 59.13,
+   "simWR": 51.49,
    "ci": [
-    57.7,
-    60.5
+    50.1,
+    52.9
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 62,
-    "g02-froslass-eleki-chomp": 45.7,
-    "g03-froslass-eleki-sneasler": 38.2,
-    "g04-raichu-salamence": 54.7,
-    "g05-camerupt-tr": 54.3,
-    "g06-salamence-arcanine": 47.7,
-    "g07-floette-chomp-mega": 65.8,
-    "g08-floette-basculegion": 37.5,
-    "g09-whimsi-floette-zard": 73.7,
-    "g10-heatran-mega-tr": 40.8,
-    "g12-latios-ape-veil": 53.7,
-    "g13-sun-rain-swampert": 89,
-    "g14-zard-metagross-indeedee": 95,
-    "g15-raichu-regirock": 66.2,
-    "g16-gardevoir-gengar-tr": 84.5,
-    "g17-rain-golisopod": 37.3
+    "g01-zard-whimsicott": 52.3,
+    "g02-froslass-eleki-chomp": 46.8,
+    "g03-froslass-eleki-sneasler": 42.7,
+    "g04-raichu-salamence": 42.2,
+    "g05-camerupt-tr": 36.5,
+    "g06-salamence-arcanine": 60.5,
+    "g07-floette-chomp-mega": 46,
+    "g08-floette-basculegion": 38.2,
+    "g09-whimsi-floette-zard": 69.3,
+    "g10-heatran-mega-tr": 51.7,
+    "g12-latios-ape-veil": 56.5,
+    "g13-sun-rain-swampert": 63,
+    "g14-zard-metagross-indeedee": 66.8,
+    "g15-raichu-regirock": 51.2,
+    "g16-gardevoir-gengar-tr": 63.5,
+    "g17-rain-golisopod": 36.7
    },
    "worst": [
     [
+     "g05-camerupt-tr",
+     36.5
+    ],
+    [
      "g17-rain-golisopod",
-     37.3
+     36.7
     ],
     [
      "g08-floette-basculegion",
-     37.5
-    ],
-    [
-     "g03-froslass-eleki-sneasler",
      38.2
     ]
    ]
@@ -1159,42 +1159,42 @@
    "id": "g12-latios-ape-veil",
    "group": "gauntlet",
    "realWR": 63.27,
-   "simWR": 45.83,
+   "simWR": 49.99,
    "ci": [
-    44.4,
-    47.2
+    48.6,
+    51.4
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 51.7,
-    "g02-froslass-eleki-chomp": 23.8,
-    "g03-froslass-eleki-sneasler": 41.7,
-    "g04-raichu-salamence": 43.8,
-    "g05-camerupt-tr": 17.7,
-    "g06-salamence-arcanine": 45.8,
-    "g07-floette-chomp-mega": 27.7,
-    "g08-floette-basculegion": 45.3,
-    "g09-whimsi-floette-zard": 65.3,
-    "g10-heatran-mega-tr": 42.7,
-    "g11-salamence-basculegion": 46.3,
-    "g13-sun-rain-swampert": 82,
-    "g14-zard-metagross-indeedee": 63,
-    "g15-raichu-regirock": 23.7,
-    "g16-gardevoir-gengar-tr": 58,
-    "g17-rain-golisopod": 54.8
+    "g01-zard-whimsicott": 51,
+    "g02-froslass-eleki-chomp": 46.2,
+    "g03-froslass-eleki-sneasler": 38.7,
+    "g04-raichu-salamence": 45,
+    "g05-camerupt-tr": 54.7,
+    "g06-salamence-arcanine": 47.3,
+    "g07-floette-chomp-mega": 35.2,
+    "g08-floette-basculegion": 36,
+    "g09-whimsi-floette-zard": 75.3,
+    "g10-heatran-mega-tr": 48.3,
+    "g11-salamence-basculegion": 43.5,
+    "g13-sun-rain-swampert": 78,
+    "g14-zard-metagross-indeedee": 57.8,
+    "g15-raichu-regirock": 53.8,
+    "g16-gardevoir-gengar-tr": 59,
+    "g17-rain-golisopod": 30
    },
    "worst": [
     [
-     "g05-camerupt-tr",
-     17.7
+     "g17-rain-golisopod",
+     30
     ],
     [
-     "g15-raichu-regirock",
-     23.7
+     "g07-floette-chomp-mega",
+     35.2
     ],
     [
-     "g02-froslass-eleki-chomp",
-     23.8
+     "g08-floette-basculegion",
+     36
     ]
    ]
   },
@@ -1202,42 +1202,42 @@
    "id": "g13-sun-rain-swampert",
    "group": "gauntlet",
    "realWR": 63.2,
-   "simWR": 22.33,
+   "simWR": 33.36,
    "ci": [
-    21.2,
-    23.5
+    32,
+    34.7
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 25,
-    "g02-froslass-eleki-chomp": 5,
-    "g03-froslass-eleki-sneasler": 4.7,
-    "g04-raichu-salamence": 28.7,
-    "g05-camerupt-tr": 27.8,
-    "g06-salamence-arcanine": 22.8,
-    "g07-floette-chomp-mega": 8,
-    "g08-floette-basculegion": 21,
-    "g09-whimsi-floette-zard": 13,
-    "g10-heatran-mega-tr": 38,
-    "g11-salamence-basculegion": 11,
-    "g12-latios-ape-veil": 18,
-    "g14-zard-metagross-indeedee": 38,
-    "g15-raichu-regirock": 29.3,
-    "g16-gardevoir-gengar-tr": 31.8,
-    "g17-rain-golisopod": 35.2
+    "g01-zard-whimsicott": 31.5,
+    "g02-froslass-eleki-chomp": 18.2,
+    "g03-froslass-eleki-sneasler": 7.7,
+    "g04-raichu-salamence": 45.3,
+    "g05-camerupt-tr": 43.7,
+    "g06-salamence-arcanine": 30.7,
+    "g07-floette-chomp-mega": 47.7,
+    "g08-floette-basculegion": 26.7,
+    "g09-whimsi-floette-zard": 20.8,
+    "g10-heatran-mega-tr": 43.7,
+    "g11-salamence-basculegion": 37,
+    "g12-latios-ape-veil": 22,
+    "g14-zard-metagross-indeedee": 34.8,
+    "g15-raichu-regirock": 27.8,
+    "g16-gardevoir-gengar-tr": 38.3,
+    "g17-rain-golisopod": 58
    },
    "worst": [
     [
      "g03-froslass-eleki-sneasler",
-     4.7
+     7.7
     ],
     [
      "g02-froslass-eleki-chomp",
-     5
+     18.2
     ],
     [
-     "g07-floette-chomp-mega",
-     8
+     "g09-whimsi-floette-zard",
+     20.8
     ]
    ]
   },
@@ -1245,42 +1245,42 @@
    "id": "g14-zard-metagross-indeedee",
    "group": "gauntlet",
    "realWR": 61.29,
-   "simWR": 42.65,
+   "simWR": 46.75,
    "ci": [
-    41.3,
-    44.1
+    45.3,
+    48.2
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 35,
-    "g02-froslass-eleki-chomp": 26,
-    "g03-froslass-eleki-sneasler": 47.7,
-    "g04-raichu-salamence": 34.3,
-    "g05-camerupt-tr": 66.7,
-    "g06-salamence-arcanine": 40.5,
-    "g07-floette-chomp-mega": 51,
-    "g08-floette-basculegion": 27.7,
-    "g09-whimsi-floette-zard": 24,
-    "g10-heatran-mega-tr": 56.7,
-    "g11-salamence-basculegion": 5,
-    "g12-latios-ape-veil": 37,
-    "g13-sun-rain-swampert": 62,
-    "g15-raichu-regirock": 38.7,
-    "g16-gardevoir-gengar-tr": 66.7,
-    "g17-rain-golisopod": 63.5
+    "g01-zard-whimsicott": 42,
+    "g02-froslass-eleki-chomp": 30.2,
+    "g03-froslass-eleki-sneasler": 50,
+    "g04-raichu-salamence": 54,
+    "g05-camerupt-tr": 71,
+    "g06-salamence-arcanine": 44.3,
+    "g07-floette-chomp-mega": 45.8,
+    "g08-floette-basculegion": 32.3,
+    "g09-whimsi-floette-zard": 43.8,
+    "g10-heatran-mega-tr": 47,
+    "g11-salamence-basculegion": 33.2,
+    "g12-latios-ape-veil": 42.2,
+    "g13-sun-rain-swampert": 65.2,
+    "g15-raichu-regirock": 37.2,
+    "g16-gardevoir-gengar-tr": 48.8,
+    "g17-rain-golisopod": 61
    },
    "worst": [
     [
-     "g11-salamence-basculegion",
-     5
-    ],
-    [
-     "g09-whimsi-floette-zard",
-     24
-    ],
-    [
      "g02-froslass-eleki-chomp",
-     26
+     30.2
+    ],
+    [
+     "g08-floette-basculegion",
+     32.3
+    ],
+    [
+     "g11-salamence-basculegion",
+     33.2
     ]
    ]
   },
@@ -1288,42 +1288,42 @@
    "id": "g15-raichu-regirock",
    "group": "gauntlet",
    "realWR": 60.94,
-   "simWR": 47.61,
+   "simWR": 49.5,
    "ci": [
-    46.2,
-    49
+    48.1,
+    50.9
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 32.7,
-    "g02-froslass-eleki-chomp": 14.3,
-    "g03-froslass-eleki-sneasler": 37.3,
-    "g04-raichu-salamence": 31.7,
-    "g05-camerupt-tr": 64.3,
-    "g06-salamence-arcanine": 44.3,
-    "g07-floette-chomp-mega": 40,
-    "g08-floette-basculegion": 29.7,
-    "g09-whimsi-floette-zard": 53,
-    "g10-heatran-mega-tr": 46,
-    "g11-salamence-basculegion": 33.8,
-    "g12-latios-ape-veil": 76.3,
-    "g13-sun-rain-swampert": 70.7,
-    "g14-zard-metagross-indeedee": 61.3,
-    "g16-gardevoir-gengar-tr": 61,
-    "g17-rain-golisopod": 65.3
+    "g01-zard-whimsicott": 30.8,
+    "g02-froslass-eleki-chomp": 38.8,
+    "g03-froslass-eleki-sneasler": 34,
+    "g04-raichu-salamence": 42,
+    "g05-camerupt-tr": 57.2,
+    "g06-salamence-arcanine": 53.2,
+    "g07-floette-chomp-mega": 39.7,
+    "g08-floette-basculegion": 41,
+    "g09-whimsi-floette-zard": 56,
+    "g10-heatran-mega-tr": 48,
+    "g11-salamence-basculegion": 48.8,
+    "g12-latios-ape-veil": 46.2,
+    "g13-sun-rain-swampert": 72.2,
+    "g14-zard-metagross-indeedee": 62.8,
+    "g16-gardevoir-gengar-tr": 73.3,
+    "g17-rain-golisopod": 48
    },
    "worst": [
     [
+     "g01-zard-whimsicott",
+     30.8
+    ],
+    [
+     "g03-froslass-eleki-sneasler",
+     34
+    ],
+    [
      "g02-froslass-eleki-chomp",
-     14.3
-    ],
-    [
-     "g08-floette-basculegion",
-     29.7
-    ],
-    [
-     "g04-raichu-salamence",
-     31.7
+     38.8
     ]
    ]
   },
@@ -1331,42 +1331,42 @@
    "id": "g16-gardevoir-gengar-tr",
    "group": "gauntlet",
    "realWR": null,
-   "simWR": 37.13,
+   "simWR": 35.92,
    "ci": [
-    35.8,
-    38.5
+    34.6,
+    37.3
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 23.2,
-    "g02-froslass-eleki-chomp": 41.2,
-    "g03-froslass-eleki-sneasler": 53.8,
-    "g04-raichu-salamence": 33.2,
-    "g05-camerupt-tr": 69.7,
-    "g06-salamence-arcanine": 38.5,
-    "g07-floette-chomp-mega": 31.8,
-    "g08-floette-basculegion": 35.5,
-    "g09-whimsi-floette-zard": 13.7,
-    "g10-heatran-mega-tr": 25.5,
-    "g11-salamence-basculegion": 15.5,
-    "g12-latios-ape-veil": 42,
-    "g13-sun-rain-swampert": 68.2,
-    "g14-zard-metagross-indeedee": 33.3,
-    "g15-raichu-regirock": 39,
-    "g17-rain-golisopod": 30
+    "g01-zard-whimsicott": 29,
+    "g02-froslass-eleki-chomp": 17.5,
+    "g03-froslass-eleki-sneasler": 40.7,
+    "g04-raichu-salamence": 35.8,
+    "g05-camerupt-tr": 46.5,
+    "g06-salamence-arcanine": 42.7,
+    "g07-floette-chomp-mega": 29.2,
+    "g08-floette-basculegion": 34,
+    "g09-whimsi-floette-zard": 21,
+    "g10-heatran-mega-tr": 29.8,
+    "g11-salamence-basculegion": 36.5,
+    "g12-latios-ape-veil": 41,
+    "g13-sun-rain-swampert": 61.7,
+    "g14-zard-metagross-indeedee": 51.2,
+    "g15-raichu-regirock": 26.7,
+    "g17-rain-golisopod": 31.5
    },
    "worst": [
     [
+     "g02-froslass-eleki-chomp",
+     17.5
+    ],
+    [
      "g09-whimsi-floette-zard",
-     13.7
+     21
     ],
     [
-     "g11-salamence-basculegion",
-     15.5
-    ],
-    [
-     "g01-zard-whimsicott",
-     23.2
+     "g15-raichu-regirock",
+     26.7
     ]
    ]
   },
@@ -1374,755 +1374,148 @@
    "id": "g17-rain-golisopod",
    "group": "gauntlet",
    "realWR": null,
-   "simWR": 49.28,
+   "simWR": 54.18,
    "ci": [
-    47.9,
-    50.7
+    52.8,
+    55.6
    ],
    "games": 4800,
    "vs": {
-    "g01-zard-whimsicott": 36.7,
-    "g02-froslass-eleki-chomp": 35,
-    "g03-froslass-eleki-sneasler": 25.7,
-    "g04-raichu-salamence": 52.7,
-    "g05-camerupt-tr": 82.2,
-    "g06-salamence-arcanine": 56.5,
-    "g07-floette-chomp-mega": 62.3,
-    "g08-floette-basculegion": 61.2,
-    "g09-whimsi-floette-zard": 21.3,
-    "g10-heatran-mega-tr": 41.2,
-    "g11-salamence-basculegion": 62.7,
-    "g12-latios-ape-veil": 45.2,
-    "g13-sun-rain-swampert": 64.8,
-    "g14-zard-metagross-indeedee": 36.5,
-    "g15-raichu-regirock": 34.7,
-    "g16-gardevoir-gengar-tr": 70
+    "g01-zard-whimsicott": 38.7,
+    "g02-froslass-eleki-chomp": 51,
+    "g03-froslass-eleki-sneasler": 33.7,
+    "g04-raichu-salamence": 57.7,
+    "g05-camerupt-tr": 68.3,
+    "g06-salamence-arcanine": 65.7,
+    "g07-floette-chomp-mega": 65.5,
+    "g08-floette-basculegion": 63.5,
+    "g09-whimsi-floette-zard": 39.5,
+    "g10-heatran-mega-tr": 48.5,
+    "g11-salamence-basculegion": 63.3,
+    "g12-latios-ape-veil": 70,
+    "g13-sun-rain-swampert": 42,
+    "g14-zard-metagross-indeedee": 39,
+    "g15-raichu-regirock": 52,
+    "g16-gardevoir-gengar-tr": 68.5
    },
    "worst": [
     [
-     "g09-whimsi-floette-zard",
-     21.3
-    ],
-    [
      "g03-froslass-eleki-sneasler",
-     25.7
+     33.7
     ],
     [
-     "g15-raichu-regirock",
-     34.7
+     "g01-zard-whimsicott",
+     38.7
+    ],
+    [
+     "g14-zard-metagross-indeedee",
+     39
     ]
    ]
   }
  ],
  "validation": {
   "n": 15,
-  "pearson": -0.292,
-  "spearman": -0.207
+  "pearson": -0.38,
+  "spearman": -0.264
  },
  "matrix": [
   [
    null,
    [
-    189,
-    110,
-    1
-   ],
-   [
-    177,
-    117,
-    6
-   ],
-   [
-    198,
-    100,
-    2
-   ],
-   [
-    252,
-    46,
-    2
-   ],
-   [
-    114,
-    182,
-    4
-   ],
-   [
-    176,
-    124,
+    271,
+    29,
     0
-   ],
-   [
-    223,
-    76,
-    1
-   ],
-   [
-    221,
-    77,
-    2
-   ],
-   [
-    186,
-    111,
-    3
-   ],
-   [
-    224,
-    76,
-    0
-   ],
-   [
-    196,
-    101,
-    3
-   ],
-   [
-    197,
-    102,
-    1
-   ],
-   [
-    145,
-    153,
-    2
-   ],
-   [
-    137,
-    162,
-    1
-   ],
-   [
-    186,
-    112,
-    2
-   ],
-   [
-    193,
-    106,
-    1
-   ],
-   [
-    177,
-    117,
-    6
-   ],
-   [
-    177,
-    118,
-    5
-   ],
-   [
-    157,
-    142,
-    1
-   ],
-   [
-    219,
-    80,
-    1
-   ],
-   [
-    194,
-    105,
-    1
-   ],
-   [
-    183,
-    114,
-    3
-   ],
-   [
-    209,
-    90,
-    1
-   ],
-   [
-    224,
-    75,
-    1
-   ],
-   [
-    244,
-    56,
-    0
-   ],
-   [
-    234,
-    65,
-    1
-   ],
-   [
-    218,
-    77,
-    5
-   ],
-   [
-    101,
-    198,
-    1
-   ]
-  ],
-  [
-   [
-    110,
-    189,
-    1
-   ],
-   null,
-   [
-    94,
-    205,
-    1
-   ],
-   [
-    139,
-    155,
-    6
-   ],
-   [
-    58,
-    242,
-    0
-   ],
-   [
-    57,
-    243,
-    0
-   ],
-   [
-    139,
-    157,
-    4
-   ],
-   [
-    126,
-    174,
-    0
-   ],
-   [
-    137,
-    163,
-    0
-   ],
-   [
-    123,
-    176,
-    1
-   ],
-   [
-    109,
-    189,
-    2
-   ],
-   [
-    26,
-    270,
-    4
    ],
    [
     121,
-    173,
-    6
+    177,
+    2
    ],
    [
-    119,
-    181,
+    202,
+    98,
     0
+   ],
+   [
+    192,
+    106,
+    2
    ],
    [
     148,
-    152,
-    0
-   ],
-   [
-    83,
-    217,
-    0
-   ],
-   [
-    115,
-    184,
+    151,
     1
    ],
    [
-    126,
     172,
+    126,
     2
    ],
    [
-    13,
-    287,
-    0
-   ],
-   [
-    188,
-    108,
-    4
-   ],
-   [
-    14,
-    286,
-    0
-   ],
-   [
-    136,
-    162,
-    2
-   ],
-   [
-    137,
-    161,
-    2
-   ],
-   [
-    179,
-    119,
-    2
-   ],
-   [
-    194,
-    100,
-    6
-   ],
-   [
-    122,
-    175,
-    3
-   ],
-   [
-    93,
-    204,
-    3
-   ],
-   [
-    176,
-    123,
-    1
-   ],
-   [
-    186,
-    113,
-    1
-   ]
-  ],
-  [
-   [
-    117,
-    177,
-    6
-   ],
-   [
-    205,
-    94,
-    1
-   ],
-   null,
-   [
-    150,
-    150,
-    0
-   ],
-   [
-    179,
-    120,
-    1
-   ],
-   [
-    151,
-    149,
-    0
-   ],
-   [
-    129,
-    171,
-    0
-   ],
-   [
-    218,
-    79,
-    3
-   ],
-   [
-    171,
-    129,
-    0
-   ],
-   [
-    177,
-    123,
-    0
-   ],
-   [
-    237,
-    63,
-    0
-   ],
-   [
-    152,
-    144,
-    4
-   ],
-   [
-    195,
-    105,
-    0
-   ],
-   [
-    133,
-    163,
-    4
-   ],
-   [
-    25,
-    275,
-    0
-   ],
-   [
-    156,
-    144,
-    0
-   ],
-   [
-    163,
-    133,
-    4
-   ],
-   [
-    151,
-    149,
-    0
-   ],
-   [
-    154,
-    144,
-    2
-   ],
-   [
-    123,
-    177,
-    0
-   ],
-   [
-    239,
-    60,
-    1
-   ],
-   [
-    224,
-    74,
-    2
-   ],
-   [
-    146,
-    154,
-    0
-   ],
-   [
-    198,
-    101,
-    1
-   ],
-   [
-    252,
-    48,
-    0
-   ],
-   [
-    193,
-    107,
-    0
-   ],
-   [
-    191,
-    109,
-    0
-   ],
-   [
-    283,
-    11,
-    6
-   ],
-   [
-    123,
-    175,
-    2
-   ]
-  ],
-  [
-   [
-    100,
-    198,
-    2
-   ],
-   [
-    155,
-    139,
-    6
-   ],
-   [
-    150,
-    150,
-    0
-   ],
-   null,
-   [
-    150,
-    148,
-    2
-   ],
-   [
-    179,
-    118,
-    3
-   ],
-   [
-    125,
-    175,
-    0
-   ],
-   [
-    190,
-    109,
+    258,
+    41,
     1
    ],
    [
     196,
-    101,
-    3
-   ],
-   [
-    142,
-    154,
+    100,
     4
    ],
    [
-    217,
-    81,
-    2
-   ],
-   [
-    190,
-    104,
-    6
-   ],
-   [
     181,
-    119,
-    0
-   ],
-   [
-    111,
-    188,
-    1
-   ],
-   [
-    136,
-    161,
+    116,
     3
    ],
    [
-    144,
-    156,
-    0
-   ],
-   [
-    157,
-    143,
-    0
-   ],
-   [
-    149,
-    140,
-    11
-   ],
-   [
-    70,
-    223,
-    7
-   ],
-   [
-    132,
-    162,
-    6
-   ],
-   [
-    153,
-    146,
+    190,
+    109,
     1
-   ],
-   [
-    143,
-    157,
-    0
-   ],
-   [
-    163,
-    137,
-    0
-   ],
-   [
-    130,
-    169,
-    1
-   ],
-   [
-    236,
-    64,
-    0
-   ],
-   [
-    169,
-    126,
-    5
    ],
    [
     200,
-    99,
-    1
-   ],
-   [
-    214,
-    79,
-    7
-   ],
-   [
-    156,
-    143,
-    1
-   ]
-  ],
-  [
-   [
-    46,
-    252,
-    2
-   ],
-   [
-    242,
-    58,
-    0
-   ],
-   [
-    120,
-    179,
-    1
-   ],
-   [
-    148,
-    150,
-    2
-   ],
-   null,
-   [
-    135,
-    159,
-    6
-   ],
-   [
-    59,
-    239,
-    2
-   ],
-   [
-    187,
-    112,
-    1
-   ],
-   [
-    114,
-    186,
-    0
-   ],
-   [
-    129,
-    171,
-    0
-   ],
-   [
-    120,
-    177,
+    97,
     3
    ],
    [
-    119,
-    179,
-    2
-   ],
-   [
-    175,
-    125,
-    0
-   ],
-   [
-    62,
-    237,
-    1
-   ],
-   [
-    134,
     164,
-    2
-   ],
-   [
-    102,
-    198,
+    136,
     0
    ],
    [
-    161,
-    137,
+    180,
+    117,
+    3
+   ],
+   [
+    179,
+    119,
     2
    ],
    [
-    113,
-    185,
-    2
-   ],
-   [
-    103,
-    197,
+    203,
+    97,
     0
    ],
    [
-    41,
-    259,
-    0
-   ],
-   [
-    121,
     178,
+    121,
     1
    ],
    [
-    197,
-    103,
+    184,
+    116,
     0
    ],
    [
-    43,
-    257,
-    0
+    158,
+    135,
+    7
    ],
    [
-    210,
-    90,
-    0
-   ],
-   [
-    146,
-    154,
-    0
-   ],
-   [
-    123,
-    177,
-    0
-   ],
-   [
-    86,
-    209,
-    5
+    214,
+    85,
+    1
    ],
    [
     213,
@@ -2130,61 +1523,274 @@
     0
    ],
    [
-    203,
-    96,
+    153,
+    145,
+    2
+   ],
+   [
+    177,
+    117,
+    6
+   ],
+   [
+    253,
+    39,
+    8
+   ],
+   [
+    218,
+    81,
+    1
+   ],
+   [
+    214,
+    86,
+    0
+   ],
+   [
+    214,
+    83,
+    3
+   ],
+   [
+    255,
+    44,
+    1
+   ],
+   [
+    157,
+    142,
     1
    ]
   ],
   [
    [
-    182,
-    114,
-    4
-   ],
-   [
-    243,
-    57,
+    29,
+    271,
     0
-   ],
-   [
-    149,
-    151,
-    0
-   ],
-   [
-    118,
-    179,
-    3
-   ],
-   [
-    159,
-    135,
-    6
    ],
    null,
    [
-    84,
-    215,
-    1
+    102,
+    196,
+    2
    ],
    [
-    298,
-    1,
-    1
-   ],
-   [
-    163,
-    137,
-    0
-   ],
-   [
-    92,
-    202,
+    96,
+    198,
     6
    ],
    [
-    154,
-    145,
+    93,
+    206,
+    1
+   ],
+   [
+    72,
+    227,
+    1
+   ],
+   [
+    67,
+    232,
+    1
+   ],
+   [
+    165,
+    135,
+    0
+   ],
+   [
+    162,
+    135,
+    3
+   ],
+   [
+    117,
+    182,
+    1
+   ],
+   [
+    124,
+    176,
+    0
+   ],
+   [
+    67,
+    232,
+    1
+   ],
+   [
+    76,
+    220,
+    4
+   ],
+   [
+    99,
+    196,
+    5
+   ],
+   [
+    99,
+    199,
+    2
+   ],
+   [
+    100,
+    197,
+    3
+   ],
+   [
+    150,
+    147,
+    3
+   ],
+   [
+    113,
+    180,
+    7
+   ],
+   [
+    50,
+    243,
+    7
+   ],
+   [
+    81,
+    217,
+    2
+   ],
+   [
+    36,
+    263,
+    1
+   ],
+   [
+    134,
+    165,
+    1
+   ],
+   [
+    204,
+    92,
+    4
+   ],
+   [
+    157,
+    141,
+    2
+   ],
+   [
+    197,
+    103,
+    0
+   ],
+   [
+    104,
+    195,
+    1
+   ],
+   [
+    101,
+    197,
+    2
+   ],
+   [
+    137,
+    162,
+    1
+   ],
+   [
+    153,
+    141,
+    6
+   ]
+  ],
+  [
+   [
+    177,
+    121,
+    2
+   ],
+   [
+    196,
+    102,
+    2
+   ],
+   null,
+   [
+    137,
+    162,
+    1
+   ],
+   [
+    233,
+    67,
+    0
+   ],
+   [
+    178,
+    121,
+    1
+   ],
+   [
+    142,
+    157,
+    1
+   ],
+   [
+    188,
+    104,
+    8
+   ],
+   [
+    115,
+    184,
+    1
+   ],
+   [
+    173,
+    126,
+    1
+   ],
+   [
+    243,
+    56,
+    1
+   ],
+   [
+    141,
+    157,
+    2
+   ],
+   [
+    177,
+    123,
+    0
+   ],
+   [
+    155,
+    144,
+    1
+   ],
+   [
+    162,
+    136,
+    2
+   ],
+   [
+    174,
+    122,
+    4
+   ],
+   [
+    164,
+    136,
+    0
+   ],
+   [
+    169,
+    130,
     1
    ],
    [
@@ -2193,34 +1799,24 @@
     1
    ],
    [
-    129,
-    168,
+    153,
+    147,
+    0
+   ],
+   [
+    204,
+    93,
     3
    ],
    [
-    95,
-    204,
+    190,
+    109,
     1
    ],
    [
-    108,
-    191,
-    1
-   ],
-   [
-    174,
-    126,
+    171,
+    129,
     0
-   ],
-   [
-    143,
-    157,
-    0
-   ],
-   [
-    87,
-    209,
-    4
    ],
    [
     184,
@@ -2228,111 +1824,178 @@
     3
    ],
    [
-    126,
-    171,
-    3
+    237,
+    63,
+    0
    ],
    [
-    83,
-    216,
+    189,
+    111,
+    0
+   ],
+   [
+    204,
+    95,
+    1
+   ],
+   [
+    192,
+    108,
+    0
+   ],
+   [
+    128,
+    170,
+    2
+   ]
+  ],
+  [
+   [
+    98,
+    202,
+    0
+   ],
+   [
+    198,
+    96,
+    6
+   ],
+   [
+    162,
+    137,
+    1
+   ],
+   null,
+   [
+    161,
+    138,
+    1
+   ],
+   [
+    194,
+    104,
+    2
+   ],
+   [
+    141,
+    157,
+    2
+   ],
+   [
+    151,
+    143,
+    6
+   ],
+   [
+    142,
+    158,
+    0
+   ],
+   [
+    122,
+    178,
+    0
+   ],
+   [
+    168,
+    132,
+    0
+   ],
+   [
+    205,
+    95,
+    0
+   ],
+   [
+    167,
+    132,
+    1
+   ],
+   [
+    94,
+    202,
+    4
+   ],
+   [
+    150,
+    149,
+    1
+   ],
+   [
+    139,
+    161,
+    0
+   ],
+   [
+    166,
+    134,
+    0
+   ],
+   [
+    149,
+    147,
+    4
+   ],
+   [
+    180,
+    115,
+    5
+   ],
+   [
+    141,
+    158,
+    1
+   ],
+   [
+    186,
+    112,
+    2
+   ],
+   [
+    71,
+    229,
+    0
+   ],
+   [
+    145,
+    151,
+    4
+   ],
+   [
+    99,
+    200,
+    1
+   ],
+   [
+    214,
+    85,
+    1
+   ],
+   [
+    116,
+    182,
+    2
+   ],
+   [
+    178,
+    121,
     1
    ],
    [
     177,
-    119,
-    4
+    116,
+    7
    ],
    [
-    109,
-    191,
-    0
-   ],
-   [
-    170,
-    127,
-    3
-   ],
-   [
-    129,
-    170,
-    1
-   ],
-   [
-    154,
-    145,
-    1
-   ],
-   [
-    138,
-    158,
-    4
-   ],
-   [
-    227,
-    69,
-    4
-   ],
-   [
-    187,
-    113,
+    74,
+    226,
     0
    ]
   ],
   [
    [
-    124,
-    176,
-    0
-   ],
-   [
-    157,
-    139,
-    4
-   ],
-   [
-    171,
-    129,
-    0
-   ],
-   [
-    175,
-    125,
-    0
-   ],
-   [
-    239,
-    59,
-    2
-   ],
-   [
-    215,
-    84,
-    1
-   ],
-   null,
-   [
-    224,
-    75,
-    1
-   ],
-   [
-    218,
-    81,
-    1
-   ],
-   [
-    127,
-    173,
-    0
-   ],
-   [
-    229,
-    71,
-    0
-   ],
-   [
-    239,
-    59,
+    106,
+    192,
     2
    ],
    [
@@ -2341,606 +2004,40 @@
     1
    ],
    [
-    128,
-    169,
-    3
-   ],
-   [
-    85,
-    212,
-    3
-   ],
-   [
-    181,
-    118,
-    1
-   ],
-   [
-    77,
-    223,
+    67,
+    233,
     0
    ],
    [
-    189,
-    104,
-    7
-   ],
-   [
-    178,
-    121,
-    1
-   ],
-   [
-    148,
-    148,
-    4
-   ],
-   [
-    176,
-    124,
-    0
-   ],
-   [
-    87,
-    212,
-    1
-   ],
-   [
-    184,
-    113,
-    3
-   ],
-   [
-    173,
-    124,
-    3
-   ],
-   [
-    222,
-    77,
-    1
-   ],
-   [
-    262,
-    38,
-    0
-   ],
-   [
-    210,
-    90,
-    0
-   ],
-   [
-    209,
-    91,
-    0
-   ],
-   [
-    151,
-    149,
-    0
-   ]
-  ],
-  [
-   [
-    76,
-    223,
-    1
-   ],
-   [
-    174,
-    126,
-    0
-   ],
-   [
-    79,
-    218,
-    3
-   ],
-   [
-    109,
-    190,
-    1
-   ],
-   [
-    112,
-    187,
-    1
-   ],
-   [
-    1,
-    298,
-    1
-   ],
-   [
-    75,
-    224,
+    138,
+    161,
     1
    ],
    null,
    [
-    116,
-    184,
-    0
-   ],
-   [
-    139,
-    159,
-    2
-   ],
-   [
-    95,
-    205,
-    0
-   ],
-   [
-    47,
-    253,
-    0
-   ],
-   [
-    86,
-    214,
-    0
-   ],
-   [
-    63,
-    233,
-    4
-   ],
-   [
-    135,
-    160,
-    5
-   ],
-   [
-    42,
-    258,
-    0
-   ],
-   [
-    135,
-    163,
-    2
-   ],
-   [
-    125,
-    171,
-    4
-   ],
-   [
-    90,
-    209,
+    148,
+    151,
     1
-   ],
-   [
-    140,
-    158,
-    2
-   ],
-   [
-    51,
-    248,
-    1
-   ],
-   [
-    67,
-    231,
-    2
-   ],
-   [
-    102,
-    194,
-    4
-   ],
-   [
-    136,
-    161,
-    3
-   ],
-   [
-    130,
-    167,
-    3
-   ],
-   [
-    122,
-    178,
-    0
-   ],
-   [
-    90,
-    207,
-    3
-   ],
-   [
-    105,
-    195,
-    0
    ],
    [
     100,
-    195,
-    5
-   ]
-  ],
-  [
-   [
-    77,
-    221,
-    2
+    200,
+    0
    ],
    [
-    163,
+    162,
     137,
-    0
-   ],
-   [
-    129,
-    171,
-    0
-   ],
-   [
-    101,
-    196,
-    3
-   ],
-   [
-    186,
-    114,
-    0
-   ],
-   [
-    137,
-    163,
-    0
-   ],
-   [
-    81,
-    218,
-    1
-   ],
-   [
-    184,
-    116,
-    0
-   ],
-   null,
-   [
-    153,
-    145,
-    2
-   ],
-   [
-    187,
-    113,
-    0
-   ],
-   [
-    163,
-    136,
-    1
-   ],
-   [
-    199,
-    101,
-    0
-   ],
-   [
-    112,
-    188,
-    0
-   ],
-   [
-    42,
-    258,
-    0
-   ],
-   [
-    120,
-    179,
-    1
-   ],
-   [
-    176,
-    121,
-    3
-   ],
-   [
-    105,
-    195,
-    0
-   ],
-   [
-    205,
-    90,
-    5
-   ],
-   [
-    79,
-    220,
-    1
-   ],
-   [
-    189,
-    111,
-    0
-   ],
-   [
-    190,
-    110,
-    0
-   ],
-   [
-    119,
-    181,
-    0
-   ],
-   [
-    199,
-    98,
-    3
-   ],
-   [
-    223,
-    77,
-    0
-   ],
-   [
-    232,
-    67,
-    1
-   ],
-   [
-    192,
-    107,
-    1
-   ],
-   [
-    190,
-    108,
-    2
-   ],
-   [
-    106,
-    194,
-    0
-   ]
-  ],
-  [
-   [
-    111,
-    186,
-    3
-   ],
-   [
-    176,
-    123,
     1
    ],
    [
     123,
-    177,
-    0
-   ],
-   [
-    154,
-    142,
-    4
-   ],
-   [
-    171,
-    129,
-    0
-   ],
-   [
-    202,
-    92,
-    6
-   ],
-   [
-    173,
-    127,
-    0
-   ],
-   [
-    159,
-    139,
-    2
-   ],
-   [
-    145,
-    153,
-    2
-   ],
-   null,
-   [
-    180,
-    120,
-    0
-   ],
-   [
-    188,
-    109,
-    3
-   ],
-   [
-    133,
-    167,
-    0
-   ],
-   [
-    108,
-    187,
-    5
-   ],
-   [
-    84,
-    216,
-    0
-   ],
-   [
-    169,
-    131,
-    0
-   ],
-   [
-    214,
-    85,
+    176,
     1
    ],
    [
-    160,
-    134,
-    6
-   ],
-   [
-    180,
-    115,
-    5
-   ],
-   [
-    154,
-    145,
-    1
-   ],
-   [
-    156,
-    139,
-    5
-   ],
-   [
-    139,
-    160,
-    1
-   ],
-   [
-    126,
-    172,
-    2
-   ],
-   [
-    156,
-    142,
-    2
-   ],
-   [
-    214,
-    86,
+    152,
+    148,
     0
-   ],
-   [
-    150,
-    149,
-    1
-   ],
-   [
-    140,
-    159,
-    1
-   ],
-   [
-    195,
-    104,
-    1
-   ],
-   [
-    88,
-    210,
-    2
-   ]
-  ],
-  [
-   [
-    76,
-    224,
-    0
-   ],
-   [
-    189,
-    109,
-    2
-   ],
-   [
-    63,
-    237,
-    0
-   ],
-   [
-    81,
-    217,
-    2
-   ],
-   [
-    177,
-    120,
-    3
-   ],
-   [
-    145,
-    154,
-    1
-   ],
-   [
-    71,
-    229,
-    0
-   ],
-   [
-    205,
-    95,
-    0
-   ],
-   [
-    113,
-    187,
-    0
-   ],
-   [
-    120,
-    180,
-    0
-   ],
-   null,
-   [
-    122,
-    178,
-    0
-   ],
-   [
-    127,
-    173,
-    0
-   ],
-   [
-    56,
-    243,
-    1
-   ],
-   [
-    153,
-    146,
-    1
-   ],
-   [
-    91,
-    209,
-    0
-   ],
-   [
-    120,
-    180,
-    0
-   ],
-   [
-    121,
-    177,
-    2
-   ],
-   [
-    117,
-    179,
-    4
    ],
    [
     139,
@@ -2948,167 +2045,14 @@
     0
    ],
    [
-    164,
-    136,
-    0
-   ],
-   [
-    151,
-    149,
-    0
-   ],
-   [
-    37,
-    263,
-    0
-   ],
-   [
-    127,
-    173,
-    0
-   ],
-   [
-    289,
-    11,
-    0
-   ],
-   [
-    137,
-    162,
-    1
-   ],
-   [
-    124,
-    175,
-    1
-   ],
-   [
     144,
-    155,
-    1
-   ],
-   [
-    268,
-    30,
-    2
-   ]
-  ],
-  [
-   [
-    101,
-    196,
-    3
-   ],
-   [
-    270,
-    26,
-    4
-   ],
-   [
-    144,
-    152,
-    4
-   ],
-   [
-    104,
-    190,
-    6
-   ],
-   [
-    179,
-    119,
-    2
-   ],
-   [
-    148,
-    151,
-    1
-   ],
-   [
-    59,
-    239,
-    2
-   ],
-   [
-    253,
-    47,
+    156,
     0
    ],
    [
-    136,
-    163,
-    1
-   ],
-   [
-    109,
-    188,
-    3
-   ],
-   [
-    178,
-    122,
-    0
-   ],
-   null,
-   [
-    53,
-    247,
-    0
-   ],
-   [
-    67,
-    230,
-    3
-   ],
-   [
-    69,
-    231,
-    0
-   ],
-   [
-    167,
-    133,
-    0
-   ],
-   [
-    191,
-    108,
-    1
-   ],
-   [
-    115,
-    185,
-    0
-   ],
-   [
-    187,
-    109,
-    4
-   ],
-   [
-    88,
-    208,
-    4
-   ],
-   [
-    46,
-    254,
-    0
-   ],
-   [
-    142,
-    158,
-    0
-   ],
-   [
-    70,
-    230,
-    0
-   ],
-   [
+    145,
     154,
-    144,
-    2
+    1
    ],
    [
     90,
@@ -3116,189 +2060,14 @@
     1
    ],
    [
-    140,
-    156,
-    4
-   ],
-   [
-    124,
-    174,
-    2
-   ],
-   [
-    238,
-    59,
-    3
-   ],
-   [
-    192,
-    108,
-    0
-   ]
-  ],
-  [
-   [
-    102,
-    197,
-    1
-   ],
-   [
-    173,
-    121,
-    6
-   ],
-   [
-    105,
-    195,
-    0
-   ],
-   [
-    119,
-    181,
-    0
-   ],
-   [
-    125,
-    175,
-    0
-   ],
-   [
-    168,
-    129,
-    3
-   ],
-   [
-    93,
-    206,
-    1
-   ],
-   [
-    214,
-    86,
-    0
-   ],
-   [
-    101,
-    199,
-    0
-   ],
-   [
-    167,
     133,
-    0
-   ],
-   [
-    173,
-    127,
-    0
-   ],
-   [
-    247,
-    53,
-    0
-   ],
-   null,
-   [
-    93,
-    204,
-    3
-   ],
-   [
-    218,
-    80,
-    2
-   ],
-   [
-    122,
-    177,
+    166,
     1
    ],
    [
-    145,
-    155,
-    0
-   ],
-   [
-    129,
-    167,
-    4
-   ],
-   [
-    185,
-    111,
-    4
-   ],
-   [
+    148,
     149,
-    147,
-    4
-   ],
-   [
-    173,
-    126,
-    1
-   ],
-   [
-    202,
-    98,
-    0
-   ],
-   [
-    114,
-    186,
-    0
-   ],
-   [
-    145,
-    155,
-    0
-   ],
-   [
-    225,
-    75,
-    0
-   ],
-   [
-    195,
-    105,
-    0
-   ],
-   [
-    202,
-    98,
-    0
-   ],
-   [
-    230,
-    69,
-    1
-   ],
-   [
-    190,
-    110,
-    0
-   ]
-  ],
-  [
-   [
-    153,
-    145,
-    2
-   ],
-   [
-    181,
-    119,
-    0
-   ],
-   [
-    163,
-    133,
-    4
-   ],
-   [
-    188,
-    111,
-    1
+    3
    ],
    [
     237,
@@ -3306,50 +2075,182 @@
     1
    ],
    [
-    204,
-    95,
+    117,
+    182,
     1
    ],
    [
+    130,
     169,
-    128,
-    3
+    1
    ],
    [
-    233,
-    63,
-    4
+    103,
+    196,
+    1
    ],
    [
-    188,
-    112,
+    123,
+    177,
     0
    ],
    [
-    187,
-    108,
-    5
+    165,
+    135,
+    0
    ],
    [
-    243,
-    56,
+    46,
+    253,
     1
    ],
    [
-    230,
-    67,
-    3
+    115,
+    183,
+    2
    ],
    [
-    204,
-    93,
-    3
+    229,
+    69,
+    2
+   ],
+   [
+    141,
+    157,
+    2
+   ],
+   [
+    132,
+    168,
+    0
+   ],
+   [
+    152,
+    141,
+    7
+   ],
+   [
+    186,
+    114,
+    0
+   ]
+  ],
+  [
+   [
+    151,
+    148,
+    1
+   ],
+   [
+    227,
+    72,
+    1
+   ],
+   [
+    121,
+    178,
+    1
+   ],
+   [
+    104,
+    194,
+    2
+   ],
+   [
+    151,
+    148,
+    1
    ],
    null,
    [
-    111,
+    92,
+    206,
+    2
+   ],
+   [
+    239,
+    57,
+    4
+   ],
+   [
+    119,
+    181,
+    0
+   ],
+   [
+    112,
+    186,
+    2
+   ],
+   [
+    132,
+    161,
+    7
+   ],
+   [
+    194,
+    106,
+    0
+   ],
+   [
+    117,
+    181,
+    2
+   ],
+   [
+    101,
+    194,
+    5
+   ],
+   [
+    116,
+    184,
+    0
+   ],
+   [
+    133,
+    167,
+    0
+   ],
+   [
+    161,
+    139,
+    0
+   ],
+   [
+    95,
+    201,
+    4
+   ],
+   [
+    152,
+    145,
+    3
+   ],
+   [
+    137,
+    157,
+    6
+   ],
+   [
+    84,
+    214,
+    2
+   ],
+   [
     188,
+    110,
+    2
+   ],
+   [
+    82,
+    217,
     1
+   ],
+   [
+    152,
+    146,
+    2
    ],
    [
     174,
@@ -3357,14 +2258,72 @@
     0
    ],
    [
-    186,
-    114,
+    169,
+    129,
+    2
+   ],
+   [
+    142,
+    153,
+    5
+   ],
+   [
+    243,
+    52,
+    5
+   ],
+   [
+    173,
+    127,
+    0
+   ]
+  ],
+  [
+   [
+    126,
+    172,
+    2
+   ],
+   [
+    232,
+    67,
+    1
+   ],
+   [
+    157,
+    142,
+    1
+   ],
+   [
+    157,
+    141,
+    2
+   ],
+   [
+    200,
+    100,
     0
    ],
    [
-    179,
-    117,
-    4
+    206,
+    92,
+    2
+   ],
+   null,
+   [
+    250,
+    49,
+    1
+   ],
+   [
+    167,
+    130,
+    3
+   ],
+   [
+    157,
+    134,
+    9
    ],
    [
     160,
@@ -3373,42 +2332,257 @@
    ],
    [
     181,
-    116,
-    3
+    115,
+    4
    ],
    [
-    232,
-    68,
-    0
+    201,
+    98,
+    1
    ],
    [
-    204,
-    94,
+    114,
+    184,
     2
    ],
    [
-    163,
-    137,
-    0
+    150,
+    148,
+    2
    ],
    [
-    226,
-    69,
+    167,
+    132,
+    1
+   ],
+   [
+    135,
+    162,
+    3
+   ],
+   [
+    186,
+    111,
+    3
+   ],
+   [
+    134,
+    161,
     5
    ],
    [
-    285,
-    15,
+    109,
+    185,
+    6
+   ],
+   [
+    200,
+    99,
+    1
+   ],
+   [
+    120,
+    177,
+    3
+   ],
+   [
+    141,
+    158,
+    1
+   ],
+   [
+    193,
+    104,
+    3
+   ],
+   [
+    208,
+    92,
     0
    ],
    [
+    194,
+    104,
+    2
+   ],
+   [
+    160,
+    137,
+    3
+   ],
+   [
+    242,
+    57,
+    1
+   ],
+   [
+    103,
+    196,
+    1
+   ]
+  ],
+  [
+   [
+    41,
+    258,
+    1
+   ],
+   [
+    135,
+    165,
+    0
+   ],
+   [
+    104,
+    188,
+    8
+   ],
+   [
+    143,
+    151,
+    6
+   ],
+   [
+    137,
+    162,
+    1
+   ],
+   [
+    57,
+    239,
+    4
+   ],
+   [
+    49,
+    250,
+    1
+   ],
+   null,
+   [
+    184,
+    114,
+    2
+   ],
+   [
+    111,
+    184,
+    5
+   ],
+   [
+    131,
+    167,
+    2
+   ],
+   [
+    53,
+    242,
+    5
+   ],
+   [
+    71,
+    228,
+    1
+   ],
+   [
+    80,
+    215,
+    5
+   ],
+   [
+    70,
+    230,
+    0
+   ],
+   [
+    127,
+    171,
+    2
+   ],
+   [
+    191,
+    109,
+    0
+   ],
+   [
+    122,
+    175,
+    3
+   ],
+   [
+    57,
+    242,
+    1
+   ],
+   [
+    76,
     222,
-    78,
+    2
+   ],
+   [
+    59,
+    240,
+    1
+   ],
+   [
+    151,
+    147,
+    2
+   ],
+   [
+    117,
+    182,
+    1
+   ],
+   [
+    140,
+    159,
+    1
+   ],
+   [
+    120,
+    180,
     0
    ],
    [
-    257,
-    43,
+    128,
+    172,
+    0
+   ],
+   [
+    78,
+    221,
+    1
+   ],
+   [
+    128,
+    171,
+    1
+   ],
+   [
+    103,
+    194,
+    3
+   ]
+  ],
+  [
+   [
+    100,
+    196,
+    4
+   ],
+   [
+    135,
+    162,
+    3
+   ],
+   [
+    184,
+    115,
+    1
+   ],
+   [
+    158,
+    142,
     0
    ],
    [
@@ -3417,56 +2591,173 @@
     1
    ],
    [
-    195,
-    105,
+    181,
+    119,
     0
+   ],
+   [
+    130,
+    167,
+    3
+   ],
+   [
+    114,
+    184,
+    2
+   ],
+   null,
+   [
+    140,
+    157,
+    3
+   ],
+   [
+    201,
+    99,
+    0
+   ],
+   [
+    162,
+    138,
+    0
+   ],
+   [
+    185,
+    115,
+    0
+   ],
+   [
+    112,
+    186,
+    2
+   ],
+   [
+    161,
+    137,
+    2
+   ],
+   [
+    184,
+    116,
+    0
+   ],
+   [
+    102,
+    198,
+    0
+   ],
+   [
+    119,
+    179,
+    2
+   ],
+   [
+    200,
+    95,
+    5
+   ],
+   [
+    137,
+    161,
+    2
+   ],
+   [
+    137,
+    163,
+    0
+   ],
+   [
+    139,
+    161,
+    0
+   ],
+   [
+    177,
+    122,
+    1
+   ],
+   [
+    190,
+    110,
+    0
+   ],
+   [
+    212,
+    88,
+    0
+   ],
+   [
+    185,
+    114,
+    1
+   ],
+   [
+    224,
+    73,
+    3
+   ],
+   [
+    148,
+    147,
+    5
+   ],
+   [
+    118,
+    181,
+    1
    ]
   ],
   [
    [
-    162,
-    137,
-    1
-   ],
-   [
-    152,
-    148,
-    0
-   ],
-   [
-    275,
-    25,
-    0
-   ],
-   [
-    161,
-    136,
+    116,
+    181,
     3
    ],
    [
-    164,
-    134,
+    182,
+    117,
+    1
+   ],
+   [
+    126,
+    173,
+    1
+   ],
+   [
+    178,
+    122,
+    0
+   ],
+   [
+    148,
+    152,
+    0
+   ],
+   [
+    186,
+    112,
     2
    ],
    [
-    191,
-    108,
-    1
+    134,
+    157,
+    9
    ],
    [
-    212,
-    85,
-    3
-   ],
-   [
-    160,
-    135,
+    184,
+    111,
     5
    ],
    [
-    258,
-    42,
-    0
+    157,
+    140,
+    3
+   ],
+   null,
+   [
+    126,
+    172,
+    2
    ],
    [
     216,
@@ -3474,111 +2765,253 @@
     0
    ],
    [
-    146,
-    153,
+    148,
+    151,
     1
    ],
    [
-    231,
-    69,
-    0
-   ],
-   [
-    80,
-    218,
-    2
-   ],
-   [
-    188,
-    111,
+    121,
+    178,
     1
    ],
-   null,
    [
-    250,
-    50,
-    0
-   ],
-   [
-    201,
-    99,
-    0
-   ],
-   [
-    130,
-    167,
+    106,
+    191,
     3
    ],
    [
-    173,
-    123,
-    4
-   ],
-   [
-    176,
-    119,
-    5
-   ],
-   [
+    141,
     157,
-    143,
-    0
-   ],
-   [
-    253,
-    45,
     2
    ],
    [
-    185,
-    114,
+    183,
+    117,
+    0
+   ],
+   [
+    152,
+    142,
+    6
+   ],
+   [
+    155,
+    144,
     1
    ],
    [
-    173,
-    123,
-    4
+    117,
+    181,
+    2
    ],
    [
-    286,
-    14,
+    182,
+    117,
+    1
+   ],
+   [
+    119,
+    181,
     0
    ],
    [
-    156,
-    142,
+    126,
+    171,
+    3
+   ],
+   [
+    155,
+    140,
+    5
+   ],
+   [
+    249,
+    49,
     2
    ],
    [
-    187,
-    111,
+    166,
+    133,
+    1
+   ],
+   [
+    143,
+    157,
+    0
+   ],
+   [
+    166,
+    133,
+    1
+   ],
+   [
+    92,
+    208,
+    0
+   ]
+  ],
+  [
+   [
+    109,
+    190,
+    1
+   ],
+   [
+    176,
+    124,
+    0
+   ],
+   [
+    56,
+    243,
+    1
+   ],
+   [
+    132,
+    168,
+    0
+   ],
+   [
+    161,
+    139,
+    0
+   ],
+   [
+    161,
+    132,
+    7
+   ],
+   [
+    138,
+    160,
     2
    ],
+   [
+    167,
+    131,
+    2
+   ],
+   [
+    99,
+    201,
+    0
+   ],
+   [
+    172,
+    126,
+    2
+   ],
+   null,
    [
     138,
     161,
     1
    ],
    [
-    223,
-    77,
+    172,
+    126,
+    2
+   ],
+   [
+    66,
+    232,
+    2
+   ],
+   [
+    158,
+    141,
+    1
+   ],
+   [
+    95,
+    203,
+    2
+   ],
+   [
+    153,
+    147,
+    0
+   ],
+   [
+    162,
+    137,
+    1
+   ],
+   [
+    73,
+    227,
+    0
+   ],
+   [
+    101,
+    198,
+    1
+   ],
+   [
+    163,
+    136,
+    1
+   ],
+   [
+    164,
+    133,
+    3
+   ],
+   [
+    27,
+    273,
+    0
+   ],
+   [
+    110,
+    189,
+    1
+   ],
+   [
+    267,
+    32,
+    1
+   ],
+   [
+    166,
+    133,
+    1
+   ],
+   [
+    142,
+    156,
+    2
+   ],
+   [
+    168,
+    131,
+    1
+   ],
+   [
+    222,
+    78,
     0
    ]
   ],
   [
    [
-    112,
-    186,
+    97,
+    200,
+    3
+   ],
+   [
+    232,
+    67,
+    1
+   ],
+   [
+    157,
+    141,
     2
    ],
    [
-    217,
-    83,
-    0
-   ],
-   [
-    144,
-    156,
+    95,
+    205,
     0
    ],
    [
@@ -3587,90 +3020,90 @@
     0
    ],
    [
-    198,
-    102,
+    106,
+    194,
     0
    ],
    [
-    126,
-    174,
-    0
-   ],
-   [
-    118,
+    115,
     181,
+    4
+   ],
+   [
+    242,
+    53,
+    5
+   ],
+   [
+    138,
+    162,
+    0
+   ],
+   [
+    84,
+    216,
+    0
+   ],
+   [
+    161,
+    138,
     1
-   ],
-   [
-    258,
-    42,
-    0
-   ],
-   [
-    179,
-    120,
-    1
-   ],
-   [
-    131,
-    169,
-    0
-   ],
-   [
-    209,
-    91,
-    0
-   ],
-   [
-    133,
-    167,
-    0
-   ],
-   [
-    177,
-    122,
-    1
-   ],
-   [
-    126,
-    174,
-    0
-   ],
-   [
-    50,
-    250,
-    0
    ],
    null,
    [
-    184,
-    115,
+    50,
+    249,
     1
    ],
    [
-    184,
-    115,
-    1
-   ],
-   [
-    175,
-    123,
+    98,
+    200,
     2
    ],
    [
-    103,
-    197,
+    93,
+    207,
     0
    ],
    [
-    178,
-    122,
-    0
-   ],
-   [
-    185,
-    114,
+    150,
+    149,
     1
+   ],
+   [
+    163,
+    134,
+    3
+   ],
+   [
+    134,
+    164,
+    2
+   ],
+   [
+    194,
+    104,
+    2
+   ],
+   [
+    117,
+    182,
+    1
+   ],
+   [
+    87,
+    212,
+    1
+   ],
+   [
+    109,
+    189,
+    2
+   ],
+   [
+    119,
+    177,
+    4
    ],
    [
     136,
@@ -3678,55 +3111,356 @@
     0
    ],
    [
-    167,
-    130,
-    3
-   ],
-   [
-    213,
-    85,
-    2
-   ],
-   [
-    196,
-    102,
-    2
-   ],
-   [
-    205,
-    95,
+    162,
+    138,
     0
    ],
    [
-    199,
-    98,
-    3
+    128,
+    170,
+    2
    ],
    [
-    141,
-    157,
+    121,
+    177,
     2
+   ],
+   [
+    244,
+    52,
+    4
+   ],
+   [
+    189,
+    111,
+    0
    ]
   ],
   [
    [
-    106,
-    193,
-    1
+    136,
+    164,
+    0
    ],
    [
-    184,
-    115,
-    1
-   ],
-   [
-    133,
-    163,
+    220,
+    76,
     4
+   ],
+   [
+    123,
+    177,
+    0
+   ],
+   [
+    132,
+    167,
+    1
+   ],
+   [
+    154,
+    145,
+    1
+   ],
+   [
+    181,
+    117,
+    2
+   ],
+   [
+    98,
+    201,
+    1
+   ],
+   [
+    228,
+    71,
+    1
+   ],
+   [
+    115,
+    185,
+    0
+   ],
+   [
+    151,
+    148,
+    1
+   ],
+   [
+    126,
+    172,
+    2
+   ],
+   [
+    249,
+    50,
+    1
+   ],
+   null,
+   [
+    120,
+    179,
+    1
+   ],
+   [
+    176,
+    123,
+    1
+   ],
+   [
+    155,
+    142,
+    3
+   ],
+   [
+    140,
+    160,
+    0
+   ],
+   [
+    173,
+    126,
+    1
+   ],
+   [
+    127,
+    170,
+    3
+   ],
+   [
+    109,
+    188,
+    3
+   ],
+   [
+    145,
+    153,
+    2
+   ],
+   [
+    199,
+    99,
+    2
    ],
    [
     143,
     157,
+    0
+   ],
+   [
+    147,
+    153,
+    0
+   ],
+   [
+    205,
+    94,
+    1
+   ],
+   [
+    174,
+    126,
+    0
+   ],
+   [
+    206,
+    91,
+    3
+   ],
+   [
+    211,
+    85,
+    4
+   ],
+   [
+    184,
+    116,
+    0
+   ]
+  ],
+  [
+   [
+    117,
+    180,
+    3
+   ],
+   [
+    196,
+    99,
+    5
+   ],
+   [
+    144,
+    155,
+    1
+   ],
+   [
+    202,
+    94,
+    4
+   ],
+   [
+    209,
+    90,
+    1
+   ],
+   [
+    194,
+    101,
+    5
+   ],
+   [
+    184,
+    114,
+    2
+   ],
+   [
+    215,
+    80,
+    5
+   ],
+   [
+    186,
+    112,
+    2
+   ],
+   [
+    178,
+    121,
+    1
+   ],
+   [
+    232,
+    66,
+    2
+   ],
+   [
+    200,
+    98,
+    2
+   ],
+   [
+    179,
+    120,
+    1
+   ],
+   null,
+   [
+    109,
+    190,
+    1
+   ],
+   [
+    182,
+    117,
+    1
+   ],
+   [
+    183,
+    116,
+    1
+   ],
+   [
+    183,
+    111,
+    6
+   ],
+   [
+    191,
+    107,
+    2
+   ],
+   [
+    131,
+    167,
+    2
+   ],
+   [
+    188,
+    112,
+    0
+   ],
+   [
+    206,
+    94,
+    0
+   ],
+   [
+    158,
+    139,
+    3
+   ],
+   [
+    160,
+    137,
+    3
+   ],
+   [
+    245,
+    54,
+    1
+   ],
+   [
+    208,
+    89,
+    3
+   ],
+   [
+    183,
+    116,
+    1
+   ],
+   [
+    247,
+    52,
+    1
+   ],
+   [
+    144,
+    150,
+    6
+   ]
+  ],
+  [
+   [
+    119,
+    179,
+    2
+   ],
+   [
+    199,
+    99,
+    2
+   ],
+   [
+    136,
+    162,
+    2
+   ],
+   [
+    149,
+    150,
+    1
+   ],
+   [
+    166,
+    133,
+    1
+   ],
+   [
+    184,
+    116,
+    0
+   ],
+   [
+    148,
+    150,
+    2
+   ],
+   [
+    230,
+    70,
     0
    ],
    [
@@ -3735,13 +3469,49 @@
     2
    ],
    [
-    157,
-    143,
+    191,
+    106,
+    3
+   ],
+   [
+    141,
+    158,
+    1
+   ],
+   [
+    207,
+    93,
     0
    ],
    [
-    223,
-    77,
+    123,
+    176,
+    1
+   ],
+   [
+    190,
+    109,
+    1
+   ],
+   null,
+   [
+    208,
+    88,
+    4
+   ],
+   [
+    226,
+    73,
+    1
+   ],
+   [
+    147,
+    151,
+    2
+   ],
+   [
+    164,
+    136,
     0
    ],
    [
@@ -3750,233 +3520,76 @@
     2
    ],
    [
-    121,
-    176,
-    3
-   ],
-   [
-    85,
-    214,
+    148,
+    151,
     1
    ],
    [
-    180,
-    120,
-    0
-   ],
-   [
-    108,
-    191,
+    206,
+    93,
     1
    ],
    [
-    155,
-    145,
+    172,
+    128,
     0
    ],
    [
-    114,
-    186,
-    0
-   ],
-   [
-    99,
-    201,
-    0
-   ],
-   [
+    183,
     115,
-    184,
-    1
-   ],
-   null,
-   [
-    106,
-    192,
     2
    ],
    [
-    156,
-    142,
-    2
-   ],
-   [
-    111,
-    187,
-    2
-   ],
-   [
-    171,
-    129,
+    277,
+    23,
     0
    ],
    [
-    88,
-    212,
+    150,
+    150,
     0
    ],
    [
-    136,
-    162,
-    2
-   ],
-   [
-    247,
-    53,
+    198,
+    102,
     0
    ],
    [
-    216,
-    83,
-    1
-   ],
-   [
-    100,
-    200,
+    178,
+    122,
     0
    ],
    [
-    107,
-    193,
+    199,
+    101,
     0
-   ],
-   [
-    91,
-    209,
-    0
-   ],
-   [
-    53,
-    246,
-    1
    ]
   ],
   [
    [
-    117,
-    177,
-    6
-   ],
-   [
-    172,
-    126,
-    2
-   ],
-   [
-    149,
-    151,
+    97,
+    203,
     0
    ],
    [
-    140,
-    149,
-    11
-   ],
-   [
-    185,
-    113,
-    2
-   ],
-   [
-    209,
-    87,
-    4
-   ],
-   [
-    104,
-    189,
-    7
-   ],
-   [
-    171,
-    125,
-    4
-   ],
-   [
-    195,
-    105,
-    0
-   ],
-   [
-    134,
-    160,
-    6
-   ],
-   [
-    177,
-    121,
-    2
-   ],
-   [
-    185,
-    115,
-    0
-   ],
-   [
-    167,
-    129,
-    4
-   ],
-   [
-    117,
-    179,
-    4
-   ],
-   [
-    167,
-    130,
+    197,
+    100,
     3
    ],
    [
-    115,
-    184,
-    1
-   ],
-   [
-    192,
-    106,
-    2
-   ],
-   null,
-   [
-    182,
-    117,
-    1
-   ],
-   [
-    129,
-    167,
+    122,
+    174,
     4
    ],
    [
-    182,
-    116,
-    2
-   ],
-   [
-    152,
-    148,
+    161,
+    139,
     0
    ],
    [
-    155,
-    141,
-    4
-   ],
-   [
-    162,
-    137,
-    1
-   ],
-   [
-    231,
-    68,
-    1
-   ],
-   [
-    178,
-    121,
-    1
+    149,
+    148,
+    3
    ],
    [
     167,
@@ -3984,25 +3597,1222 @@
     0
    ],
    [
+    132,
+    167,
+    1
+   ],
+   [
+    171,
+    127,
+    2
+   ],
+   [
+    116,
+    184,
+    0
+   ],
+   [
+    157,
+    141,
+    2
+   ],
+   [
+    203,
+    95,
+    2
+   ],
+   [
+    149,
+    150,
+    1
+   ],
+   [
+    142,
+    155,
+    3
+   ],
+   [
+    117,
     182,
+    1
+   ],
+   [
+    88,
+    208,
+    4
+   ],
+   null,
+   [
+    145,
+    155,
+    0
+   ],
+   [
+    160,
+    140,
+    0
+   ],
+   [
+    165,
+    135,
+    0
+   ],
+   [
+    106,
+    194,
+    0
+   ],
+   [
+    209,
+    91,
+    0
+   ],
+   [
+    178,
+    121,
+    1
+   ],
+   [
+    173,
+    126,
+    1
+   ],
+   [
+    164,
+    134,
+    2
+   ],
+   [
+    164,
+    136,
+    0
+   ],
+   [
+    138,
+    162,
+    0
+   ],
+   [
+    174,
+    126,
+    0
+   ],
+   [
+    191,
+    106,
+    3
+   ],
+   [
+    127,
+    173,
+    0
+   ]
+  ],
+  [
+   [
+    121,
+    178,
+    1
+   ],
+   [
+    147,
+    150,
+    3
+   ],
+   [
+    136,
+    164,
+    0
+   ],
+   [
+    134,
+    166,
+    0
+   ],
+   [
+    62,
+    237,
+    1
+   ],
+   [
+    139,
+    161,
+    0
+   ],
+   [
+    162,
+    135,
+    3
+   ],
+   [
+    109,
+    191,
+    0
+   ],
+   [
+    198,
+    102,
+    0
+   ],
+   [
+    117,
+    183,
+    0
+   ],
+   [
+    147,
+    153,
+    0
+   ],
+   [
+    134,
+    163,
+    3
+   ],
+   [
+    160,
+    140,
+    0
+   ],
+   [
+    116,
+    183,
+    1
+   ],
+   [
+    73,
+    226,
+    1
+   ],
+   [
+    155,
+    145,
+    0
+   ],
+   null,
+   [
+    102,
+    198,
+    0
+   ],
+   [
+    153,
+    147,
+    0
+   ],
+   [
+    147,
+    152,
+    1
+   ],
+   [
+    205,
+    95,
+    0
+   ],
+   [
+    96,
+    202,
+    2
+   ],
+   [
+    190,
+    109,
+    1
+   ],
+   [
+    135,
+    163,
+    2
+   ],
+   [
+    168,
+    130,
+    2
+   ],
+   [
+    86,
+    212,
+    2
+   ],
+   [
+    128,
+    171,
+    1
+   ],
+   [
+    160,
+    139,
+    1
+   ],
+   [
+    95,
+    205,
+    0
+   ]
+  ],
+  [
+   [
+    116,
+    184,
+    0
+   ],
+   [
+    180,
     113,
-    5
+    7
    ],
    [
     130,
     169,
     1
+   ],
+   [
+    147,
+    149,
+    4
+   ],
+   [
+    182,
+    117,
+    1
+   ],
+   [
+    201,
+    95,
+    4
+   ],
+   [
+    111,
+    186,
+    3
+   ],
+   [
+    175,
+    122,
+    3
+   ],
+   [
+    179,
+    119,
+    2
+   ],
+   [
+    142,
+    152,
+    6
+   ],
+   [
+    137,
+    162,
+    1
+   ],
+   [
+    164,
+    134,
+    2
+   ],
+   [
+    126,
+    173,
+    1
+   ],
+   [
+    111,
+    183,
+    6
+   ],
+   [
+    151,
+    147,
+    2
+   ],
+   [
+    140,
+    160,
+    0
+   ],
+   [
+    198,
+    102,
+    0
+   ],
+   null,
+   [
+    143,
+    154,
+    3
+   ],
+   [
+    140,
+    159,
+    1
+   ],
+   [
+    154,
+    145,
+    1
+   ],
+   [
+    118,
+    181,
+    1
+   ],
+   [
+    118,
+    181,
+    1
+   ],
+   [
+    157,
+    141,
+    2
+   ],
+   [
+    208,
+    92,
+    0
+   ],
+   [
+    164,
+    130,
+    6
+   ],
+   [
+    139,
+    158,
+    3
+   ],
+   [
+    170,
+    126,
+    4
+   ],
+   [
+    103,
+    197,
+    0
    ]
   ],
   [
    [
-    118,
-    177,
+    135,
+    158,
+    7
+   ],
+   [
+    243,
+    50,
+    7
+   ],
+   [
+    148,
+    151,
+    1
+   ],
+   [
+    115,
+    180,
     5
    ],
    [
-    287,
-    13,
+    169,
+    130,
+    1
+   ],
+   [
+    145,
+    152,
+    3
+   ],
+   [
+    161,
+    134,
+    5
+   ],
+   [
+    242,
+    57,
+    1
+   ],
+   [
+    95,
+    200,
+    5
+   ],
+   [
+    144,
+    155,
+    1
+   ],
+   [
+    227,
+    73,
+    0
+   ],
+   [
+    104,
+    194,
+    2
+   ],
+   [
+    170,
+    127,
+    3
+   ],
+   [
+    107,
+    191,
+    2
+   ],
+   [
+    136,
+    164,
+    0
+   ],
+   [
+    135,
+    165,
+    0
+   ],
+   [
+    147,
+    153,
+    0
+   ],
+   [
+    154,
+    143,
+    3
+   ],
+   null,
+   [
+    151,
+    149,
+    0
+   ],
+   [
+    176,
+    124,
+    0
+   ],
+   [
+    169,
+    131,
+    0
+   ],
+   [
+    162,
+    138,
+    0
+   ],
+   [
+    194,
+    105,
+    1
+   ],
+   [
+    157,
+    143,
+    0
+   ],
+   [
+    161,
+    136,
+    3
+   ],
+   [
+    178,
+    116,
+    6
+   ],
+   [
+    212,
+    87,
+    1
+   ],
+   [
+    103,
+    196,
+    1
+   ]
+  ],
+  [
+   [
+    85,
+    214,
+    1
+   ],
+   [
+    217,
+    81,
+    2
+   ],
+   [
+    147,
+    153,
+    0
+   ],
+   [
+    158,
+    141,
+    1
+   ],
+   [
+    196,
+    103,
+    1
+   ],
+   [
+    157,
+    137,
+    6
+   ],
+   [
+    185,
+    109,
+    6
+   ],
+   [
+    222,
+    76,
+    2
+   ],
+   [
+    161,
+    137,
+    2
+   ],
+   [
+    181,
+    117,
+    2
+   ],
+   [
+    198,
+    101,
+    1
+   ],
+   [
+    182,
+    117,
+    1
+   ],
+   [
+    188,
+    109,
+    3
+   ],
+   [
+    167,
+    131,
+    2
+   ],
+   [
+    135,
+    163,
+    2
+   ],
+   [
+    194,
+    106,
+    0
+   ],
+   [
+    152,
+    147,
+    1
+   ],
+   [
+    159,
+    140,
+    1
+   ],
+   [
+    149,
+    151,
+    0
+   ],
+   null,
+   [
+    174,
+    126,
+    0
+   ],
+   [
+    154,
+    142,
+    4
+   ],
+   [
+    185,
+    114,
+    1
+   ],
+   [
+    192,
+    108,
+    0
+   ],
+   [
+    220,
+    80,
+    0
+   ],
+   [
+    203,
+    97,
+    0
+   ],
+   [
+    175,
+    121,
+    4
+   ],
+   [
+    196,
+    100,
+    4
+   ],
+   [
+    109,
+    190,
+    1
+   ]
+  ],
+  [
+   [
+    87,
+    213,
+    0
+   ],
+   [
+    263,
+    36,
+    1
+   ],
+   [
+    93,
+    204,
+    3
+   ],
+   [
+    112,
+    186,
+    2
+   ],
+   [
+    177,
+    123,
+    0
+   ],
+   [
+    214,
+    84,
+    2
+   ],
+   [
+    99,
+    200,
+    1
+   ],
+   [
+    240,
+    59,
+    1
+   ],
+   [
+    163,
+    137,
+    0
+   ],
+   [
+    117,
+    182,
+    1
+   ],
+   [
+    136,
+    163,
+    1
+   ],
+   [
+    212,
+    87,
+    1
+   ],
+   [
+    153,
+    145,
+    2
+   ],
+   [
+    112,
+    188,
+    0
+   ],
+   [
+    151,
+    148,
+    1
+   ],
+   [
+    91,
+    209,
+    0
+   ],
+   [
+    95,
+    205,
+    0
+   ],
+   [
+    145,
+    154,
+    1
+   ],
+   [
+    124,
+    176,
+    0
+   ],
+   [
+    126,
+    174,
+    0
+   ],
+   null,
+   [
+    140,
+    158,
+    2
+   ],
+   [
+    92,
+    208,
+    0
+   ],
+   [
+    74,
+    226,
+    0
+   ],
+   [
+    237,
+    62,
+    1
+   ],
+   [
+    168,
+    131,
+    1
+   ],
+   [
+    131,
+    167,
+    2
+   ],
+   [
+    237,
+    63,
+    0
+   ],
+   [
+    181,
+    118,
+    1
+   ]
+  ],
+  [
+   [
+    145,
+    153,
+    2
+   ],
+   [
+    165,
+    134,
+    1
+   ],
+   [
+    109,
+    190,
+    1
+   ],
+   [
+    229,
+    71,
+    0
+   ],
+   [
+    135,
+    165,
+    0
+   ],
+   [
+    110,
+    188,
+    2
+   ],
+   [
+    177,
+    120,
+    3
+   ],
+   [
+    147,
+    151,
+    2
+   ],
+   [
+    161,
+    139,
+    0
+   ],
+   [
+    181,
+    119,
+    0
+   ],
+   [
+    133,
+    164,
+    3
+   ],
+   [
+    189,
+    109,
+    2
+   ],
+   [
+    99,
+    199,
+    2
+   ],
+   [
+    94,
+    206,
+    0
+   ],
+   [
+    93,
+    206,
+    1
+   ],
+   [
+    121,
+    178,
+    1
+   ],
+   [
+    202,
+    96,
+    2
+   ],
+   [
+    181,
+    118,
+    1
+   ],
+   [
+    131,
+    169,
+    0
+   ],
+   [
+    142,
+    154,
+    4
+   ],
+   [
+    158,
+    140,
+    2
+   ],
+   null,
+   [
+    143,
+    153,
+    4
+   ],
+   [
+    154,
+    144,
+    2
+   ],
+   [
+    169,
+    131,
+    0
+   ],
+   [
+    159,
+    141,
+    0
+   ],
+   [
+    155,
+    143,
+    2
+   ],
+   [
+    210,
+    89,
+    1
+   ],
+   [
+    154,
+    145,
+    1
+   ]
+  ],
+  [
+   [
+    117,
+    177,
+    6
+   ],
+   [
+    92,
+    204,
+    4
+   ],
+   [
+    129,
+    171,
+    0
+   ],
+   [
+    151,
+    145,
+    4
+   ],
+   [
+    253,
+    46,
+    1
+   ],
+   [
+    217,
+    82,
+    1
+   ],
+   [
+    158,
+    141,
+    1
+   ],
+   [
+    182,
+    117,
+    1
+   ],
+   [
+    122,
+    177,
+    1
+   ],
+   [
+    171,
+    126,
+    3
+   ],
+   [
+    273,
+    27,
+    0
+   ],
+   [
+    177,
+    119,
+    4
+   ],
+   [
+    157,
+    143,
+    0
+   ],
+   [
+    139,
+    158,
+    3
+   ],
+   [
+    128,
+    172,
+    0
+   ],
+   [
+    126,
+    173,
+    1
+   ],
+   [
+    109,
+    190,
+    1
+   ],
+   [
+    181,
+    118,
+    1
+   ],
+   [
+    138,
+    162,
+    0
+   ],
+   [
+    114,
+    185,
+    1
+   ],
+   [
+    208,
+    92,
+    0
+   ],
+   [
+    153,
+    143,
+    4
+   ],
+   null,
+   [
+    169,
+    130,
+    1
+   ],
+   [
+    189,
+    111,
+    0
+   ],
+   [
+    200,
+    99,
+    1
+   ],
+   [
+    153,
+    146,
+    1
+   ],
+   [
+    190,
+    109,
+    1
+   ],
+   [
+    110,
+    190,
+    0
+   ]
+  ],
+  [
+   [
+    39,
+    253,
+    8
+   ],
+   [
+    141,
+    157,
+    2
+   ],
+   [
+    113,
+    184,
+    3
+   ],
+   [
+    200,
+    99,
+    1
+   ],
+   [
+    183,
+    115,
+    2
+   ],
+   [
+    146,
+    152,
+    2
+   ],
+   [
+    104,
+    193,
+    3
+   ],
+   [
+    159,
+    140,
+    1
+   ],
+   [
+    110,
+    190,
+    0
+   ],
+   [
+    140,
+    155,
+    5
+   ],
+   [
+    189,
+    110,
+    1
+   ],
+   [
+    164,
+    136,
+    0
+   ],
+   [
+    153,
+    147,
+    0
+   ],
+   [
+    137,
+    160,
+    3
+   ],
+   [
+    115,
+    183,
+    2
+   ],
+   [
+    134,
+    164,
+    2
+   ],
+   [
+    163,
+    135,
+    2
+   ],
+   [
+    141,
+    157,
+    2
+   ],
+   [
+    105,
+    194,
+    1
+   ],
+   [
+    108,
+    192,
+    0
+   ],
+   [
+    226,
+    74,
     0
    ],
    [
@@ -4011,115 +4821,72 @@
     2
    ],
    [
-    223,
-    70,
-    7
-   ],
-   [
-    197,
-    103,
-    0
-   ],
-   [
-    113,
-    184,
-    3
-   ],
-   [
-    121,
-    178,
-    1
-   ],
-   [
-    209,
-    90,
-    1
-   ],
-   [
-    90,
-    205,
-    5
-   ],
-   [
-    115,
-    180,
-    5
-   ],
-   [
-    179,
-    117,
-    4
-   ],
-   [
-    109,
-    187,
-    4
-   ],
-   [
-    111,
-    185,
-    4
-   ],
-   [
-    138,
-    160,
-    2
-   ],
-   [
-    123,
-    173,
-    4
-   ],
-   [
-    123,
-    175,
-    2
-   ],
-   [
-    142,
-    156,
-    2
-   ],
-   [
-    117,
-    182,
+    130,
+    169,
     1
    ],
    null,
    [
-    131,
-    165,
-    4
+    234,
+    66,
+    0
    ],
    [
-    169,
-    129,
+    173,
+    126,
+    1
+   ],
+   [
+    161,
+    138,
+    1
+   ],
+   [
+    176,
+    122,
     2
    ],
    [
+    90,
+    210,
+    0
+   ]
+  ],
+  [
+   [
+    81,
+    218,
+    1
+   ],
+   [
+    103,
     197,
-    100,
-    3
-   ],
-   [
-    98,
-    193,
-    9
-   ],
-   [
-    217,
-    83,
     0
    ],
    [
-    276,
-    24,
+    63,
+    237,
     0
    ],
    [
-    146,
-    152,
+    85,
+    214,
+    1
+   ],
+   [
+    69,
+    229,
     2
+   ],
+   [
+    126,
+    174,
+    0
+   ],
+   [
+    92,
+    208,
+    0
    ],
    [
     180,
@@ -4127,173 +4894,237 @@
     0
    ],
    [
-    203,
-    94,
-    3
-   ],
-   [
-    111,
-    185,
-    4
-   ]
-  ],
-  [
-   [
-    142,
-    157,
-    1
-   ],
-   [
-    108,
-    188,
-    4
-   ],
-   [
-    177,
-    123,
-    0
-   ],
-   [
-    162,
-    132,
-    6
-   ],
-   [
-    259,
-    41,
-    0
-   ],
-   [
-    171,
-    126,
-    3
-   ],
-   [
-    148,
-    148,
-    4
-   ],
-   [
-    158,
-    140,
-    2
-   ],
-   [
-    220,
-    79,
-    1
-   ],
-   [
-    145,
-    154,
-    1
-   ],
-   [
-    161,
-    139,
-    0
-   ],
-   [
-    208,
     88,
-    4
-   ],
-   [
-    147,
-    149,
-    4
-   ],
-   [
-    116,
-    181,
-    3
-   ],
-   [
-    119,
-    176,
-    5
-   ],
-   [
-    197,
-    103,
+    212,
     0
    ],
    [
-    187,
-    111,
+    49,
+    249,
     2
    ],
    [
-    167,
-    129,
-    4
+    32,
+    267,
+    1
    ],
    [
-    165,
+    138,
+    162,
+    0
+   ],
+   [
+    94,
+    205,
+    1
+   ],
+   [
+    54,
+    245,
+    1
+   ],
+   [
+    23,
+    277,
+    0
+   ],
+   [
+    136,
+    164,
+    0
+   ],
+   [
+    130,
+    168,
+    2
+   ],
+   [
+    92,
+    208,
+    0
+   ],
+   [
+    143,
+    157,
+    0
+   ],
+   [
+    80,
+    220,
+    0
+   ],
+   [
+    62,
+    237,
+    1
+   ],
+   [
     131,
-    4
+    169,
+    0
+   ],
+   [
+    111,
+    189,
+    0
+   ],
+   [
+    66,
+    234,
+    0
    ],
    null,
    [
-    205,
-    95,
-    0
-   ],
-   [
-    173,
-    123,
-    4
-   ],
-   [
-    187,
-    112,
+    104,
+    195,
     1
    ],
    [
-    162,
-    134,
-    4
-   ],
-   [
-    237,
-    63,
-    0
-   ],
-   [
-    217,
     83,
+    216,
+    1
+   ],
+   [
+    115,
+    185,
     0
    ],
    [
-    209,
-    87,
-    4
-   ],
-   [
-    193,
-    106,
-    1
-   ],
-   [
-    116,
-    183,
-    1
+    174,
+    126,
+    0
    ]
   ],
   [
    [
-    80,
-    219,
-    1
-   ],
-   [
-    286,
-    14,
+    86,
+    214,
     0
    ],
    [
-    60,
-    239,
+    195,
+    104,
+    1
+   ],
+   [
+    111,
+    189,
+    0
+   ],
+   [
+    182,
+    116,
+    2
+   ],
+   [
+    157,
+    141,
+    2
+   ],
+   [
+    129,
+    169,
+    2
+   ],
+   [
+    104,
+    194,
+    2
+   ],
+   [
+    172,
+    128,
+    0
+   ],
+   [
+    114,
+    185,
+    1
+   ],
+   [
+    133,
+    166,
+    1
+   ],
+   [
+    133,
+    166,
+    1
+   ],
+   [
+    170,
+    128,
+    2
+   ],
+   [
+    126,
+    174,
+    0
+   ],
+   [
+    89,
+    208,
+    3
+   ],
+   [
+    150,
+    150,
+    0
+   ],
+   [
+    162,
+    138,
+    0
+   ],
+   [
+    212,
+    86,
+    2
+   ],
+   [
+    130,
+    164,
+    6
+   ],
+   [
+    136,
+    161,
+    3
+   ],
+   [
+    97,
+    203,
+    0
+   ],
+   [
+    131,
+    168,
+    1
+   ],
+   [
+    141,
+    159,
+    0
+   ],
+   [
+    99,
+    200,
+    1
+   ],
+   [
+    126,
+    173,
+    1
+   ],
+   [
+    195,
+    104,
+    1
+   ],
+   null,
+   [
+    111,
+    188,
     1
    ],
    [
@@ -4302,142 +5133,56 @@
     1
    ],
    [
-    178,
-    121,
-    1
-   ],
+    183,
+    117,
+    0
+   ]
+  ],
+  [
    [
-    216,
     83,
-    1
+    214,
+    3
    ],
    [
-    124,
-    176,
-    0
-   ],
-   [
-    248,
-    51,
-    1
-   ],
-   [
-    111,
-    189,
-    0
-   ],
-   [
-    139,
-    156,
-    5
-   ],
-   [
-    136,
-    164,
-    0
-   ],
-   [
-    254,
-    46,
-    0
-   ],
-   [
-    126,
-    173,
-    1
-   ],
-   [
-    68,
-    232,
-    0
-   ],
-   [
-    143,
-    157,
-    0
-   ],
-   [
-    122,
-    178,
-    0
-   ],
-   [
-    129,
-    171,
-    0
-   ],
-   [
-    116,
-    182,
-    2
-   ],
-   [
-    129,
-    169,
+    197,
+    101,
     2
    ],
    [
     95,
-    205,
-    0
-   ],
-   null,
-   [
-    145,
-    155,
-    0
-   ],
-   [
-    79,
-    221,
-    0
-   ],
-   [
-    104,
-    196,
-    0
-   ],
-   [
-    261,
-    39,
-    0
-   ],
-   [
-    228,
-    72,
-    0
-   ],
-   [
-    141,
-    159,
-    0
-   ],
-   [
-    259,
-    41,
-    0
-   ],
-   [
-    236,
-    64,
-    0
-   ]
-  ],
-  [
-   [
-    105,
-    194,
+    204,
     1
    ],
    [
-    162,
-    136,
-    2
+    121,
+    178,
+    1
    ],
    [
-    74,
+    168,
+    132,
+    0
+   ],
+   [
+    153,
+    142,
+    5
+   ],
+   [
+    137,
+    160,
+    3
+   ],
+   [
+    221,
+    78,
+    1
+   ],
+   [
+    73,
     224,
-    2
+    3
    ],
    [
     157,
@@ -4445,508 +5190,197 @@
     0
    ],
    [
-    103,
-    197,
-    0
-   ],
-   [
-    119,
-    177,
-    4
-   ],
-   [
-    212,
-    87,
-    1
-   ],
-   [
-    231,
-    67,
+    156,
+    142,
     2
    ],
    [
-    110,
-    190,
-    0
+    177,
+    121,
+    2
    ],
    [
-    160,
-    139,
+    91,
+    206,
+    3
+   ],
+   [
+    116,
+    183,
     1
    ],
    [
-    149,
-    151,
+    102,
+    198,
     0
+   ],
+   [
+    126,
+    174,
+    0
+   ],
+   [
+    171,
+    128,
+    1
    ],
    [
     158,
-    142,
-    0
-   ],
-   [
-    98,
-    202,
-    0
-   ],
-   [
-    94,
-    204,
-    2
-   ],
-   [
-    45,
-    253,
-    2
-   ],
-   [
-    114,
-    185,
-    1
-   ],
-   [
-    212,
-    88,
-    0
-   ],
-   [
-    148,
-    152,
-    0
-   ],
-   [
-    100,
-    197,
-    3
-   ],
-   [
-    123,
-    173,
-    4
-   ],
-   [
-    155,
-    145,
-    0
-   ],
-   null,
-   [
-    177,
-    122,
-    1
-   ],
-   [
-    170,
-    126,
-    4
-   ],
-   [
-    186,
-    114,
-    0
-   ],
-   [
-    130,
-    170,
-    0
-   ],
-   [
-    161,
-    137,
-    2
-   ],
-   [
-    223,
-    76,
-    1
-   ],
-   [
-    176,
-    123,
-    1
-   ]
-  ],
-  [
-   [
-    114,
-    183,
-    3
-   ],
-   [
-    161,
-    137,
-    2
-   ],
-   [
-    154,
-    146,
-    0
-   ],
-   [
-    137,
-    163,
-    0
-   ],
-   [
-    257,
-    43,
-    0
-   ],
-   [
-    191,
-    109,
-    0
-   ],
-   [
-    113,
-    184,
-    3
-   ],
-   [
-    194,
-    102,
-    4
-   ],
-   [
-    181,
-    119,
-    0
-   ],
-   [
-    172,
-    126,
-    2
-   ],
-   [
-    263,
-    37,
-    0
-   ],
-   [
-    230,
-    70,
-    0
-   ],
-   [
-    186,
-    114,
-    0
-   ],
-   [
-    137,
-    163,
-    0
-   ],
-   [
-    114,
-    185,
-    1
-   ],
-   [
-    164,
-    136,
-    0
-   ],
-   [
-    162,
-    136,
-    2
-   ],
-   [
-    141,
-    155,
-    4
-   ],
-   [
-    193,
-    98,
-    9
-   ],
-   [
-    112,
-    187,
-    1
-   ],
-   [
-    221,
-    79,
-    0
-   ],
-   [
-    122,
-    177,
-    1
-   ],
-   null,
-   [
-    161,
     139,
-    0
-   ],
-   [
-    267,
-    33,
-    0
-   ],
-   [
-    285,
-    15,
-    0
-   ],
-   [
-    198,
-    101,
-    1
-   ],
-   [
-    253,
-    46,
-    1
-   ],
-   [
-    112,
-    188,
-    0
-   ]
-  ],
-  [
-   [
-    90,
-    209,
-    1
-   ],
-   [
-    119,
-    179,
-    2
-   ],
-   [
-    101,
-    198,
-    1
-   ],
-   [
-    169,
-    130,
-    1
-   ],
-   [
-    90,
-    210,
-    0
-   ],
-   [
-    127,
-    170,
     3
    ],
    [
-    124,
-    173,
-    3
-   ],
-   [
-    161,
-    136,
-    3
-   ],
-   [
-    98,
-    199,
-    3
-   ],
-   [
-    142,
-    156,
-    2
-   ],
-   [
-    173,
-    127,
-    0
-   ],
-   [
-    144,
-    154,
-    2
-   ],
-   [
-    155,
-    145,
-    0
-   ],
-   [
-    69,
-    226,
-    5
-   ],
-   [
-    123,
-    173,
-    4
-   ],
-   [
-    130,
-    167,
-    3
-   ],
-   [
-    53,
-    247,
-    0
-   ],
-   [
-    137,
-    162,
-    1
-   ],
-   [
-    83,
-    217,
-    0
-   ],
-   [
-    134,
-    162,
-    4
-   ],
-   [
-    196,
-    104,
-    0
-   ],
-   [
-    126,
-    170,
-    4
-   ],
-   [
-    139,
-    161,
-    0
-   ],
-   null,
-   [
-    246,
-    54,
-    0
-   ],
-   [
-    188,
-    110,
-    2
-   ],
-   [
-    71,
-    229,
-    0
-   ],
-   [
-    174,
-    126,
-    0
-   ],
-   [
-    163,
-    134,
-    3
-   ]
-  ],
-  [
-   [
-    75,
-    224,
-    1
-   ],
-   [
-    100,
-    194,
+    116,
+    178,
     6
    ],
    [
-    48,
-    252,
-    0
-   ],
-   [
-    64,
-    236,
-    0
-   ],
-   [
-    154,
-    146,
-    0
-   ],
-   [
-    170,
-    129,
-    1
-   ],
-   [
-    77,
-    222,
-    1
+    121,
+    175,
+    4
    ],
    [
     167,
-    130,
-    3
-   ],
-   [
-    77,
-    223,
-    0
-   ],
-   [
-    86,
-    214,
-    0
-   ],
-   [
-    11,
-    289,
-    0
-   ],
-   [
-    209,
-    90,
-    1
-   ],
-   [
-    75,
-    225,
-    0
-   ],
-   [
-    15,
-    285,
-    0
-   ],
-   [
-    14,
-    286,
-    0
-   ],
-   [
-    85,
-    213,
+    131,
     2
    ],
    [
-    83,
+    143,
+    155,
+    2
+   ],
+   [
+    146,
+    153,
+    1
+   ],
+   [
+    138,
+    161,
+    1
+   ],
+   [
     216,
+    83,
     1
    ],
    [
-    68,
-    231,
+    188,
+    111,
     1
    ],
+   null,
    [
-    24,
-    276,
+    219,
+    79,
+    2
+   ],
+   [
+    144,
+    156,
     0
+   ]
+  ],
+  [
+   [
+    44,
+    255,
+    1
+   ],
+   [
+    162,
+    137,
+    1
+   ],
+   [
+    108,
+    192,
+    0
+   ],
+   [
+    116,
+    177,
+    7
+   ],
+   [
+    141,
+    152,
+    7
+   ],
+   [
+    52,
+    243,
+    5
+   ],
+   [
+    57,
+    242,
+    1
+   ],
+   [
+    171,
+    128,
+    1
+   ],
+   [
+    147,
+    148,
+    5
+   ],
+   [
+    133,
+    166,
+    1
+   ],
+   [
+    131,
+    168,
+    1
+   ],
+   [
+    52,
+    244,
+    4
+   ],
+   [
+    85,
+    211,
+    4
+   ],
+   [
+    52,
+    247,
+    1
+   ],
+   [
+    122,
+    178,
+    0
+   ],
+   [
+    106,
+    191,
+    3
+   ],
+   [
+    139,
+    160,
+    1
+   ],
+   [
+    126,
+    170,
+    4
+   ],
+   [
+    87,
+    212,
+    1
+   ],
+   [
+    100,
+    196,
+    4
    ],
    [
     63,
@@ -4954,111 +5388,91 @@
     0
    ],
    [
-    39,
-    261,
+    89,
+    210,
+    1
+   ],
+   [
+    109,
+    190,
+    1
+   ],
+   [
+    122,
+    176,
+    2
+   ],
+   [
+    185,
+    115,
     0
    ],
    [
-    114,
-    186,
-    0
+    153,
+    146,
+    1
    ],
    [
-    33,
-    267,
-    0
-   ],
-   [
-    54,
-    246,
-    0
+    79,
+    219,
+    2
    ],
    null,
    [
-    114,
-    186,
-    0
-   ],
-   [
-    88,
-    212,
-    0
-   ],
-   [
-    94,
-    203,
+    93,
+    204,
     3
-   ],
-   [
-    103,
-    192,
-    5
    ]
   ],
   [
    [
-    56,
-    244,
+    142,
+    157,
+    1
+   ],
+   [
+    141,
+    153,
+    6
+   ],
+   [
+    170,
+    128,
+    2
+   ],
+   [
+    226,
+    74,
     0
    ],
    [
-    175,
-    122,
+    114,
+    186,
+    0
+   ],
+   [
+    127,
+    173,
+    0
+   ],
+   [
+    196,
+    103,
+    1
+   ],
+   [
+    194,
+    103,
     3
    ],
    [
-    107,
-    193,
-    0
-   ],
-   [
-    126,
-    169,
-    5
-   ],
-   [
-    177,
-    123,
-    0
-   ],
-   [
-    145,
-    154,
+    181,
+    118,
     1
    ],
    [
-    38,
-    262,
-    0
-   ],
-   [
-    178,
-    122,
-    0
-   ],
-   [
-    67,
-    232,
-    1
-   ],
-   [
-    149,
-    150,
-    1
-   ],
-   [
-    162,
-    137,
-    1
-   ],
-   [
-    156,
-    140,
-    4
-   ],
-   [
-    105,
-    195,
+    208,
+    92,
     0
    ],
    [
@@ -5067,335 +5481,69 @@
     0
    ],
    [
-    142,
-    156,
-    2
-   ],
-   [
-    102,
-    196,
-    2
-   ],
-   [
-    200,
-    100,
-    0
-   ],
-   [
-    121,
-    178,
-    1
-   ],
-   [
-    152,
-    146,
-    2
-   ],
-   [
-    83,
-    217,
-    0
-   ],
-   [
-    72,
-    228,
-    0
-   ],
-   [
-    170,
-    130,
-    0
-   ],
-   [
-    15,
-    285,
-    0
-   ],
-   [
-    110,
-    188,
-    2
-   ],
-   [
-    186,
-    114,
-    0
-   ],
-   null,
-   [
-    116,
-    184,
-    0
-   ],
-   [
-    200,
-    100,
-    0
-   ],
-   [
-    190,
-    109,
-    1
-   ]
-  ],
-  [
-   [
-    65,
-    234,
-    1
-   ],
-   [
-    204,
-    93,
-    3
-   ],
-   [
-    109,
-    191,
-    0
-   ],
-   [
-    99,
-    200,
-    1
-   ],
-   [
-    209,
-    86,
-    5
-   ],
-   [
-    158,
-    138,
-    4
-   ],
-   [
-    90,
-    210,
-    0
-   ],
-   [
-    207,
-    90,
-    3
-   ],
-   [
-    107,
-    192,
-    1
-   ],
-   [
-    159,
-    140,
-    1
-   ],
-   [
-    175,
-    124,
-    1
-   ],
-   [
-    174,
-    124,
-    2
-   ],
-   [
-    98,
-    202,
-    0
-   ],
-   [
-    43,
-    257,
-    0
-   ],
-   [
     111,
-    187,
-    2
-   ],
-   [
-    95,
-    205,
+    189,
     0
    ],
    [
-    193,
-    107,
-    0
-   ],
-   [
-    133,
-    167,
-    0
-   ],
-   [
-    120,
-    180,
-    0
-   ],
-   [
-    87,
-    209,
-    4
-   ],
-   [
-    159,
-    141,
-    0
-   ],
-   [
-    137,
-    161,
-    2
-   ],
-   [
-    101,
-    198,
-    1
-   ],
-   [
-    229,
-    71,
-    0
-   ],
-   [
-    212,
-    88,
-    0
-   ],
-   [
-    184,
     116,
-    0
-   ],
-   null,
-   [
-    183,
-    117,
+    184,
     0
    ],
    [
-    195,
-    103,
-    2
-   ]
-  ],
-  [
-   [
-    77,
-    218,
-    5
-   ],
-   [
-    123,
-    176,
-    1
-   ],
-   [
-    11,
-    283,
+    150,
+    144,
     6
    ],
    [
-    79,
-    214,
-    7
-   ],
-   [
-    87,
-    213,
-    0
-   ],
-   [
-    69,
-    227,
-    4
-   ],
-   [
-    91,
-    209,
-    0
-   ],
-   [
-    195,
-    105,
-    0
-   ],
-   [
-    108,
-    190,
-    2
-   ],
-   [
-    104,
-    195,
-    1
-   ],
-   [
-    155,
-    144,
-    1
-   ],
-   [
-    59,
-    238,
-    3
-   ],
-   [
-    69,
-    230,
-    1
-   ],
-   [
-    123,
-    176,
-    1
-   ],
-   [
-    161,
-    138,
-    1
-   ],
-   [
-    98,
+    101,
     199,
-    3
-   ],
-   [
-    209,
-    91,
     0
    ],
    [
-    113,
-    182,
-    5
-   ],
-   [
-    94,
-    203,
-    3
-   ],
-   [
-    106,
-    193,
-    1
-   ],
-   [
-    41,
-    259,
+    173,
+    127,
     0
    ],
    [
-    76,
-    223,
+    205,
+    95,
+    0
+   ],
+   [
+    197,
+    103,
+    0
+   ],
+   [
+    196,
+    103,
     1
    ],
    [
-    46,
-    253,
+    190,
+    109,
     1
+   ],
+   [
+    118,
+    181,
+    1
+   ],
+   [
+    145,
+    154,
+    1
+   ],
+   [
+    190,
+    110,
+    0
+   ],
+   [
+    210,
+    90,
+    0
    ],
    [
     126,
@@ -5403,167 +5551,19 @@
     0
    ],
    [
-    203,
-    94,
-    3
-   ],
-   [
-    100,
-    200,
-    0
-   ],
-   [
     117,
     183,
     0
    ],
-   null,
    [
-    90,
-    210,
-    0
-   ]
-  ],
-  [
-   [
-    198,
-    101,
-    1
-   ],
-   [
-    113,
-    186,
-    1
-   ],
-   [
-    175,
-    123,
-    2
-   ],
-   [
-    143,
     156,
-    1
-   ],
-   [
-    96,
-    203,
-    1
-   ],
-   [
-    113,
-    187,
+    144,
     0
    ],
    [
-    149,
-    151,
-    0
-   ],
-   [
-    195,
-    100,
-    5
-   ],
-   [
-    194,
-    106,
-    0
-   ],
-   [
-    210,
-    88,
-    2
-   ],
-   [
-    30,
-    268,
-    2
-   ],
-   [
-    108,
-    192,
-    0
-   ],
-   [
-    110,
-    190,
-    0
-   ],
-   [
-    105,
-    195,
-    0
-   ],
-   [
-    77,
-    223,
-    0
-   ],
-   [
-    157,
-    141,
-    2
-   ],
-   [
-    246,
-    53,
-    1
-   ],
-   [
-    169,
-    130,
-    1
-   ],
-   [
-    185,
-    111,
-    4
-   ],
-   [
-    183,
-    116,
-    1
-   ],
-   [
-    64,
-    236,
-    0
-   ],
-   [
-    123,
-    176,
-    1
-   ],
-   [
-    188,
-    112,
-    0
-   ],
-   [
-    134,
-    163,
+    204,
+    93,
     3
-   ],
-   [
-    192,
-    103,
-    5
-   ],
-   [
-    109,
-    190,
-    1
-   ],
-   [
-    103,
-    195,
-    2
-   ],
-   [
-    210,
-    90,
-    0
    ],
    null
   ]

@@ -103,7 +103,8 @@ export class HeuristicAI {
 
 		const makePlan = tr => {
 			let planned = null, plannedVal = -Infinity;
-			for (const i of megaIdx) {
+			// forceMega (used by matchup preparation) fixes which Mega the plan is built around.
+			for (const i of this.forceMega != null && megaIdx.includes(this.forceMega) ? [this.forceMega] : megaIdx) {
 				const v = value(asMega(ours[i], true), ours[i], field, tr) + 10;
 				if (v > plannedVal) { plannedVal = v; planned = i; }
 			}

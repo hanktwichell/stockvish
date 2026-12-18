@@ -10,29 +10,29 @@ Sorted by the average of the two AIs. ★ = our teams (`teams/`).
 
 | # | Team | Lookahead AI | Greedy AI | Avg | Real WR |
 |---|---|---|---|---|---|
-| 1 | g02-froslass-eleki-chomp — Froslass / Regieleki / Garchomp veil | 61.2 (59–64) | 66.0 (65–67) | 63.6 | 46.77% |
-| 2 | g03-froslass-eleki-sneasler — Froslass / Regieleki / Sneasler veil | 62.0 (60–64) | 61.9 (61–63) | 61.9 | 47.81% |
-| 3 | ★ **floette-goodstuff** | 58.7 (56–61) | 63.0 (62–64) | 60.9 | — |
-| 4 | ★ **raichu-salamence-offense** | 62.4 (60–65) | 58.0 (57–59) | 60.2 | — |
-| 5 | g11-salamence-basculegion — Mega Salamence / Raichu-Y / Basculegion | 59.3 (57–62) | 59.1 (58–61) | 59.2 | 63.38% |
-| 6 | g06-salamence-arcanine — Mega Salamence / Arcanine-H / Kingambit | 61.2 (59–64) | 54.7 (53–56) | 57.9 | 75.36% |
-| 7 | g04-raichu-salamence — Raichu-Y / Salamence / Primarina | 60.7 (58–63) | 54.8 (53–56) | 57.7 | 48.35% |
-| 8 | ★ **salamence-kingambit-arcanine** | 60.1 (58–62) | 52.3 (51–54) | 56.2 | — |
-| 9 | g08-floette-basculegion — Mega Floette / Basculegion / Garchomp-Z | 53.5 (51–56) | 58.7 (57–60) | 56.1 | 67% |
-| 10 | g01-zard-whimsicott — Most-used: Zard-Y / Whimsicott / Gholdengo | 53.1 (51–56) | 56.8 (55–58) | 55.0 | 47.88% |
-| 11 | ★ **tyranitar-sand** | 59.1 (57–61) | 47.8 (46–49) | 53.4 | — |
-| 12 | g09-whimsi-floette-zard — Whimsicott / Floette / Zard-Y / Kingambit | 55.8 (53–58) | 49.7 (48–51) | 52.7 | 65% |
-| 13 | g10-heatran-mega-tr — Mega Heatran / Farigiraf TR + Staraptor | 52.7 (50–55) | 48.4 (47–50) | 50.5 | 63.64% |
-| 14 | g07-floette-chomp-mega — Mega Floette / Kingambit / Mega Garchomp | 45.4 (43–48) | 52.1 (51–54) | 48.8 | 68.33% |
-| 15 | g12-latios-ape-veil — Latios / Annihilape / Ninetales-A veil | 50.2 (48–53) | 45.8 (44–47) | 48.0 | 63.27% |
-| 16 | ★ **gardevoir-trickroom** | 52.6 (50–55) | 42.5 (41–44) | 47.5 | — |
-| 17 | ★ **sun-psyterrain-tailwind** | 49.2 (47–52) | 43.9 (43–45) | 46.5 | — |
-| 18 | g15-raichu-regirock — Raichu-Y / Floette / Regirock balance | 42.7 (40–45) | 47.6 (46–49) | 45.2 | 60.94% |
-| 19 | g16-gardevoir-gengar-tr — Mega Gardevoir / Mega Gengar / Indeedee TR (13-1 top cut) | 49.2 (47–52) | 37.1 (36–39) | 43.2 | — |
-| 20 | g17-rain-golisopod — Rain: Pelipper / Mega Golisopod / Raichu-X (Regional winner) | 36.7 (34–39) | 49.3 (48–51) | 43.0 | — |
-| 21 | g14-zard-metagross-indeedee — Zard-Y / Mega Metagross / Indeedee-F | 42.6 (40–45) | 42.6 (41–44) | 42.6 | 61.29% |
-| 22 | g05-camerupt-tr — Mega Camerupt Trick Room (Farigiraf) | 37.9 (36–40) | 43.1 (42–45) | 40.5 | 52.45% |
-| 23 | g13-sun-rain-swampert — Archaludon / Zard-Y / Pelipper / Mega Swampert | 25.8 (24–28) | 22.3 (21–24) | 24.1 | 63.2% |
+| 1 | ★ **floette-goodstuff** | 56.5 (54–59) | 65.3 (64–67) | 60.9 | — |
+| 2 | g02-froslass-eleki-chomp — Froslass / Regieleki / Garchomp veil | 60.1 (58–63) | 60.7 (59–62) | 60.4 | 46.77% |
+| 3 | g03-froslass-eleki-sneasler — Froslass / Regieleki / Sneasler veil | 58.7 (56–61) | 61.2 (60–63) | 60.0 | 47.81% |
+| 4 | ★ **raichu-salamence-offense** | 58.0 (56–60) | 59.1 (58–60) | 58.5 | — |
+| 5 | g11-salamence-basculegion — Mega Salamence / Raichu-Y / Basculegion | 59.3 (57–62) | 51.5 (50–53) | 55.4 | 63.38% |
+| 6 | g04-raichu-salamence — Raichu-Y / Salamence / Primarina | 57.7 (55–60) | 51.0 (50–52) | 54.3 | 48.35% |
+| 7 | g08-floette-basculegion — Mega Floette / Basculegion / Garchomp-Z | 50.4 (48–53) | 57.6 (56–59) | 54.0 | 67% |
+| 8 | g06-salamence-arcanine — Mega Salamence / Arcanine-H / Kingambit | 57.8 (55–60) | 49.1 (48–51) | 53.4 | 75.36% |
+| 9 | ★ **sun-psyterrain-tailwind** | 58.3 (56–61) | 47.1 (46–49) | 52.7 | — |
+| 10 | g01-zard-whimsicott — Most-used: Zard-Y / Whimsicott / Gholdengo | 50.4 (48–53) | 54.7 (53–56) | 52.6 | 47.88% |
+| 11 | ★ **salamence-kingambit-arcanine** | 55.3 (53–58) | 48.3 (47–50) | 51.8 | — |
+| 12 | g07-floette-chomp-mega — Mega Floette / Kingambit / Mega Garchomp | 49.9 (48–52) | 52.5 (51–54) | 51.2 | 68.33% |
+| 13 | ★ **tyranitar-sand** | 54.6 (52–57) | 47.8 (46–49) | 51.2 | — |
+| 14 | g12-latios-ape-veil — Latios / Annihilape / Ninetales-A veil | 51.8 (49–54) | 50.0 (49–51) | 50.9 | 63.27% |
+| 15 | g10-heatran-mega-tr — Mega Heatran / Farigiraf TR + Staraptor | 49.3 (47–52) | 49.5 (48–51) | 49.4 | 63.64% |
+| 16 | g14-zard-metagross-indeedee — Zard-Y / Mega Metagross / Indeedee-F | 50.4 (48–53) | 46.8 (45–48) | 48.6 | 61.29% |
+| 17 | g09-whimsi-floette-zard — Whimsicott / Floette / Zard-Y / Kingambit | 49.5 (47–52) | 47.1 (46–49) | 48.3 | 65% |
+| 18 | g17-rain-golisopod — Rain: Pelipper / Mega Golisopod / Raichu-X (Regional winner) | 41.1 (39–44) | 54.2 (53–56) | 47.6 | — |
+| 19 | g15-raichu-regirock — Raichu-Y / Floette / Regirock balance | 41.8 (39–44) | 49.5 (48–51) | 45.6 | 60.94% |
+| 20 | ★ **gardevoir-trickroom** | 50.2 (48–53) | 39.5 (38–41) | 44.9 | — |
+| 21 | g05-camerupt-tr — Mega Camerupt Trick Room (Farigiraf) | 41.3 (39–44) | 45.3 (44–47) | 43.3 | 52.45% |
+| 22 | g16-gardevoir-gengar-tr — Mega Gardevoir / Mega Gengar / Indeedee TR (13-1 top cut) | 47.2 (45–50) | 35.9 (35–37) | 41.5 | — |
+| 23 | g13-sun-rain-swampert — Archaludon / Zard-Y / Pelipper / Mega Swampert | 33.3 (31–36) | 33.4 (32–35) | 33.4 | 63.2% |
 
 ## Spread ablation: do the optimized Stat Point spreads matter?
 
@@ -40,58 +40,58 @@ Each of our teams was copied with identical Pokémon, items, moves and natures b
 
 | Team | Sets changed | vs gauntlet, optimized vs naive (lookahead AI) | (greedy AI) | Optimized beats naive head-to-head (lookahead) | (greedy) |
 |---|---|---|---|---|---|
-| floette-goodstuff | 4 | 58.7 vs 55.7 (Δ +3.0) | 63.0 vs 56.5 (Δ +6.5) | 51.0% (41–61) | 58.7% (53–64) |
-| gardevoir-trickroom | 3 | 52.6 vs 45.4 (Δ +7.2) | 42.5 vs 34.1 (Δ +8.4) | 49.0% (39–59) | 42.0% (37–48) |
-| raichu-salamence-offense | 3 | 62.4 vs 56.4 (Δ +6.1) | 58.0 vs 52.7 (Δ +5.4) | 58.0% (48–67) | 57.0% (51–62) |
-| salamence-kingambit-arcanine | 1 | 60.1 vs 57.1 (Δ +3.0) | 52.3 vs 50.6 (Δ +1.6) | 59.0% (49–68) | 48.0% (42–54) |
-| sun-psyterrain-tailwind | 3 | 49.2 vs 49.1 (Δ +0.1) | 43.9 vs 46.5 (Δ -2.6) | 47.5% (38–57) | 40.5% (35–46) |
-| tyranitar-sand | 4 | 59.1 vs 50.7 (Δ +8.3) | 47.8 vs 42.1 (Δ +5.7) | 52.0% (42–62) | 50.5% (45–56) |
-| **Pooled** | | mean Δ +4.6 | mean Δ +4.2 | 52.8% (48.8–56.7), n=600 | 49.4% (47.1–51.8), n=1800 |
+| floette-goodstuff | 4 | 56.5 vs 51.2 (Δ +5.2) | 65.3 vs 54.4 (Δ +10.9) | 52.0% (42–62) | 57.7% (52–63) |
+| gardevoir-trickroom | 3 | 50.2 vs 47.2 (Δ +2.9) | 39.5 vs 35.9 (Δ +3.7) | 56.0% (46–65) | 55.0% (49–61) |
+| raichu-salamence-offense | 3 | 58.0 vs 50.9 (Δ +7.1) | 59.1 vs 53.8 (Δ +5.3) | 46.0% (37–56) | 38.5% (33–44) |
+| salamence-kingambit-arcanine | 1 | 55.3 vs 56.2 (Δ -0.9) | 48.3 vs 49.7 (Δ -1.4) | 44.0% (35–54) | 40.7% (35–46) |
+| sun-psyterrain-tailwind | 3 | 58.3 vs 45.0 (Δ +13.3) | 47.1 vs 47.4 (Δ -0.3) | 34.0% (25–44) | 46.3% (41–52) |
+| tyranitar-sand | 4 | 54.6 vs 47.9 (Δ +6.7) | 47.8 vs 45.3 (Δ +2.6) | 54.0% (44–63) | 64.7% (59–70) |
+| **Pooled** | | mean Δ +5.7 | mean Δ +3.5 | 47.7% (43.7–51.7), n=600 | 50.5% (48.2–52.8), n=1800 |
 
 ## Our teams against each other (lookahead AI)
 
 | Row vs column | floette | gardevoir | raichu | salamence | sun | tyranitar |
 |---|---|---|---|---|---|---|
-| floette-goodstuff | — | 62.0 | 58.5 | 38.0 | 83.0 | 49.0 |
-| gardevoir-trickroom | 38.0 | — | 46.0 | 46.5 | 40.0 | 29.0 |
-| raichu-salamence-offense | 41.5 | 54.0 | — | 46.5 | 80.0 | 55.5 |
-| salamence-kingambit-arcanine | 62.0 | 53.5 | 53.5 | — | 69.0 | 61.0 |
-| sun-psyterrain-tailwind | 17.0 | 60.0 | 20.0 | 31.0 | — | 28.0 |
-| tyranitar-sand | 51.0 | 71.0 | 44.5 | 39.0 | 72.0 | — |
+| floette-goodstuff | — | 70.5 | 29.0 | 39.0 | 60.0 | 49.0 |
+| gardevoir-trickroom | 29.5 | — | 53.0 | 41.5 | 46.5 | 20.0 |
+| raichu-salamence-offense | 71.0 | 47.0 | — | 44.0 | 71.0 | 69.0 |
+| salamence-kingambit-arcanine | 61.0 | 58.5 | 56.0 | — | 52.5 | 73.0 |
+| sun-psyterrain-tailwind | 40.0 | 53.5 | 29.0 | 47.5 | — | 46.0 |
+| tyranitar-sand | 51.0 | 80.0 | 31.0 | 27.0 | 54.0 | — |
 
 ## Matchups: each team's three worst gauntlet opponents (lookahead AI)
 
-- **floette-goodstuff**: g17-rain-golisopod 35%, g06-salamence-arcanine 45%, g11-salamence-basculegion 45%
-- **gardevoir-trickroom**: g09-whimsi-floette-zard 31%, g01-zard-whimsicott 33%, g15-raichu-regirock 36%
-- **raichu-salamence-offense**: g03-froslass-eleki-sneasler 8%, g06-salamence-arcanine 47%, g04-raichu-salamence 50%
-- **salamence-kingambit-arcanine**: g02-froslass-eleki-chomp 40.5%, g09-whimsi-floette-zard 41.5%, g11-salamence-basculegion 44%
-- **sun-psyterrain-tailwind**: g08-floette-basculegion 17%, g04-raichu-salamence 18%, g02-froslass-eleki-chomp 29%
-- **tyranitar-sand**: g03-froslass-eleki-sneasler 23.5%, g02-froslass-eleki-chomp 42%, g06-salamence-arcanine 42%
+- **floette-goodstuff**: g06-salamence-arcanine 36%, g11-salamence-basculegion 41.5%, g02-froslass-eleki-chomp 42.5%
+- **gardevoir-trickroom**: g09-whimsi-floette-zard 14%, g07-floette-chomp-mega 29.5%, g01-zard-whimsicott 32.5%
+- **raichu-salamence-offense**: g09-whimsi-floette-zard 30.5%, g02-froslass-eleki-chomp 42%, g06-salamence-arcanine 42.5%
+- **salamence-kingambit-arcanine**: g10-heatran-mega-tr 32%, g17-rain-golisopod 37.5%, g06-salamence-arcanine 41.5%
+- **sun-psyterrain-tailwind**: g06-salamence-arcanine 43%, g08-floette-basculegion 44%, g09-whimsi-floette-zard 46%
+- **tyranitar-sand**: g06-salamence-arcanine 33%, g01-zard-whimsicott 34.5%, g10-heatran-mega-tr 40%
 
 ## Validation against real tournament results
 
 Correlation between the gauntlet teams' simulated win rate and their real Pikalytics tournament win rate (15 lists with a recorded WR):
 
-- Lookahead AI: Pearson r = -0.176, Spearman ρ = -0.136
-- Greedy AI: Pearson r = -0.292, Spearman ρ = -0.207
+- Lookahead AI: Pearson r = -0.183, Spearman ρ = -0.239
+- Greedy AI: Pearson r = -0.38, Spearman ρ = -0.264
 
 | Gauntlet team | Real WR | Lookahead | Greedy |
 |---|---|---|---|
-| g06-salamence-arcanine | 75.36% | 61.2 | 54.7 |
-| g07-floette-chomp-mega | 68.33% | 45.4 | 52.1 |
-| g08-floette-basculegion | 67% | 53.5 | 58.7 |
-| g09-whimsi-floette-zard | 65% | 55.8 | 49.7 |
-| g10-heatran-mega-tr | 63.64% | 52.7 | 48.4 |
-| g11-salamence-basculegion | 63.38% | 59.3 | 59.1 |
-| g12-latios-ape-veil | 63.27% | 50.2 | 45.8 |
-| g13-sun-rain-swampert | 63.2% | 25.8 | 22.3 |
-| g14-zard-metagross-indeedee | 61.29% | 42.6 | 42.6 |
-| g15-raichu-regirock | 60.94% | 42.7 | 47.6 |
-| g05-camerupt-tr | 52.45% | 37.9 | 43.1 |
-| g04-raichu-salamence | 48.35% | 60.7 | 54.8 |
-| g01-zard-whimsicott | 47.88% | 53.1 | 56.8 |
-| g03-froslass-eleki-sneasler | 47.81% | 62.0 | 61.9 |
-| g02-froslass-eleki-chomp | 46.77% | 61.2 | 66.0 |
+| g06-salamence-arcanine | 75.36% | 57.8 | 49.1 |
+| g07-floette-chomp-mega | 68.33% | 49.9 | 52.5 |
+| g08-floette-basculegion | 67% | 50.4 | 57.6 |
+| g09-whimsi-floette-zard | 65% | 49.5 | 47.1 |
+| g10-heatran-mega-tr | 63.64% | 49.3 | 49.5 |
+| g11-salamence-basculegion | 63.38% | 59.3 | 51.5 |
+| g12-latios-ape-veil | 63.27% | 51.8 | 50.0 |
+| g13-sun-rain-swampert | 63.2% | 33.3 | 33.4 |
+| g14-zard-metagross-indeedee | 61.29% | 50.4 | 46.8 |
+| g15-raichu-regirock | 60.94% | 41.8 | 49.5 |
+| g05-camerupt-tr | 52.45% | 41.3 | 45.3 |
+| g04-raichu-salamence | 48.35% | 57.7 | 51.0 |
+| g01-zard-whimsicott | 47.88% | 50.4 | 54.7 |
+| g03-froslass-eleki-sneasler | 47.81% | 58.7 | 61.2 |
+| g02-froslass-eleki-chomp | 46.77% | 60.1 | 60.7 |
 
 ### Reading these results
 

@@ -3,6 +3,7 @@
 Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles, level 50, Stat Points, Megas).
 
 **The teams are in [`docs/TEAMS.md`](docs/TEAMS.md)** (ranked, with game plans and key calcs). The importable pastes are in [`teams/`](teams).
+**Web page:** `npm run site` builds `site/index.html` from the latest tournament results: a ranked leaderboard of every team the engine rates, with sets, pastes, a matchup grid and an update log (`site/changelog.json`). It is published as a Claude artifact (slug in `site/artifact.json`); republish it after every tournament.
 **How they were tested:** [`docs/RESULTS.md`](docs/RESULTS.md) has the simulated tournament against 17 real Reg M-D tournament lists, the spread ablation and the validation against real win rates. [`docs/SIMULATOR.md`](docs/SIMULATOR.md) explains what the simulator does and doesn't model.
 
 ## What's here
@@ -18,6 +19,7 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `teams/specs.mjs` | Team definitions plus the benchmarks each spread is optimized for |
 | `src/battle.mjs` | Doubles battle simulator (team preview, Megas, speed/priority, Trick Room, Tailwind, Protect, Fake Out, redirection, weather/terrain, items, Champions status rules) |
 | `src/ai.mjs` | Pilots for the simulator: `HeuristicAI` (greedy) and `SearchAI` (1-turn lookahead) |
+| `scripts/site.mjs`, `site/` | Builds the web page from the tournament results (`site/template.html` + data) |
 | `src/prep.mjs` | Matchup preparation: solves the bring / lead / Mega choice for a pairing as a zero-sum game, so team preview mixes its picks |
 | `src/tournament.mjs`, `scripts/tournament.mjs` | Parallel round-robin tournaments with Wilson confidence intervals |
 | `meta/gauntlet.mjs`, `meta/gauntlet/` | 17 real tournament lists with their real win rates (`scripts/build-gauntlet.mjs`) |

@@ -82,12 +82,12 @@ export const TEAMS = [
 	{
 		id: 'raichu-salamence-offense',
 		name: 'Mega Raichu-Y / Mega Salamence Offense',
-		summary: 'Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, Heatran/Rillaboom/Primarina core.',
+		summary: 'Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, Heatran/Rillaboom/Gholdengo core.',
 		members: [
 			{
 				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
 					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Fake Out', 'Zap Cannon', 'Focus Blast', 'Protect'] },
-				notes: 'No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss. Lightning Rod before Mega-evolving protects Primarina.',
+				notes: 'No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss. Lightning Rod before Mega-evolving draws Regieleki\'s Electric attacks.',
 			},
 			{
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
@@ -124,14 +124,15 @@ export const TEAMS = [
 				notes: 'White Herb restores Close Combat drops and triggers Unburden.',
 			},
 			{
-				set: { species: 'Primarina', item: 'Sitrus Berry', ability: 'Liquid Voice',
-					moves: ['Hyper Voice', 'Moonblast', 'Calm Mind', 'Protect'] },
+				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
+					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
+				notes: 'Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively.',
 				optimize: {
-					natures: ['Modest'], vary: ['hp', 'def', 'spa', 'spd'], objective: 'spa',
+					natures: ['Modest'], vary: ['hp', 'def', 'spa', 'spd', 'spe'], objective: 'spa',
 					benches: [
-						{ survive: { attacker: T('Sneasler'), move: 'Dire Claw' } },
-						{ survive: { attacker: T('Regieleki'), move: 'Thunderbolt' } },
-						{ survive: { attacker: T('Rillaboom'), move: 'Grassy Glide', field: GRASSY } },
+						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
+						{ survive: { attacker: T('Froslass'), move: 'Shadow Ball' } },
+						{ survive: { attacker: T('Rillaboom'), move: 'High Horsepower', field: GRASSY } },
 					],
 				},
 			},

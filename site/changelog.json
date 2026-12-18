@@ -1,0 +1,26 @@
+[
+ {
+  "date": "2026-12-18",
+  "text": "Mega Raichu-Y / Mega Salamence: Gholdengo replaces Primarina. Against the Froslass / Sneasler veil list it went from 34% to 60% (greedy) and 48% to 65% (lookahead) on fresh seeds, and against the whole gauntlet from 50% to 58% / 59% to 60%."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Matchup preparation now samples candidates separately for each Mega and adds a best-response round over every legal pick. It had been judging the Raichu team only with Mega Salamence against Mega Froslass, which made that matchup look like 8% instead of about 43%."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Matchup preparation: both AI pilots now solve the bring / lead / Mega choice for each pairing as a game and vary their picks, like players with open team sheets. Floette vs Mega Heatran Trick Room went from 7% to 50%, and pairings more lopsided than 90–10 dropped from about 10–13% to 2.5%."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Trick Room plan: the AI now leads and protects its setter, never cancels its own room, and focuses the opposing setter. Trick Room teams went from 38% to 56% against the previous pilot (greedy AI)."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "First simulated tournament: 6 engine-built teams against 17 real Reg M-D tournament lists, under a greedy and a lookahead AI pilot. Two new teams added (Mega Salamence / Kingambit / Arcanine-H, Mega Gardevoir Trick Room)."
+ },
+ {
+  "date": "2026-12-17",
+  "text": "Damage calculator, Stat Point spread optimizer and the first four teams, built on archetypes with real Reg M-D tournament wins."
+ }
+]

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champions Reg M-D team ratings</title>
+<meta name="claude:search" content="A ranked leaderboard of Pokémon Champions VGC Regulation M-D doubles teams, rated by a battle simulator that plays each team against 17 real tournament lists under two AI pilots. Each row shows the six Pokémon, both win rates as bars, and opens to full sets with a copyable Showdown paste. Also a matchup grid, method notes and an update log, like a tier list or power ranking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#ece8e2);--mute:light-dark(#5d5852,#a59d93);--rule:light-dark(#111,#ece8e2);--hair:light-dark(#cfcac3,#3a3530);--brick:#c8371e;--good:light-dark(#2e6f8e,#6fb3d2);--bad:light-dark(#c8371e,#e8664f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:.2em 0 .35em;max-width:20ch;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 .4em}
+p{max-width:68ch;margin:.4em 0}
+.kicker{color:var(--mute);font-weight:500;margin:0}
+.lede{font-size:18px;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:3px solid var(--rule);margin-top:28px}
+.fig{padding:14px 16px 6px 0;border-bottom:1px solid var(--hair)}
+.fig b{display:block;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.1}
+.fig span{color:var(--mute);font-size:14px}
+.fig.hot b{color:var(--brick)}
+.bar-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--rule);padding-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.legend{color:var(--mute);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:8px;vertical-align:middle;margin-right:6px}
+#board{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--hair)}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,280px) 4.2em;gap:8px 18px;align-items:center;width:100%;padding:14px 0;cursor:pointer}
+.row>button:focus-visible{outline:3px solid var(--brick);outline-offset:-3px}
+.row:hover{background:light-dark(#efece8,#1d1a17)}
+.rk{font-size:26px;font-weight:800;text-align:right;padding-right:4px}
+.row.ours .rk{color:var(--brick)}
+.nm{font-weight:700;font-size:17px;line-height:1.25}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brick);border:1.5px solid var(--brick);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px}
+.mons{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.mon{font-size:13px;padding:1px 8px 1px 6px;border-radius:4px;background:var(--panel);border:1px solid var(--hair);white-space:nowrap}
+.mon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--t,#999);margin-right:5px;vertical-align:1px}
+.mon.mg{font-weight:700}
+.bars{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:5.8em minmax(0,1fr) 2.6em;align-items:center;gap:8px}
+.track{position:relative;height:10px;background:light-dark(#d9d4cd,#2c2824)}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--mute)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.fill.g{background:var(--mute)}
+.ci{position:absolute;top:4px;height:2px;background:var(--brick)}
+.bar b{color:var(--ink);font-weight:700;text-align:right}
+.avg{font-size:24px;font-weight:800;text-align:right}
+.avg small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.detail{padding:4px 0 26px calc(3em + 18px)}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin:8px 0 14px}
+.set{background:var(--panel);border:1px solid var(--hair);padding:10px 12px;font-size:14px;line-height:1.45}
+.set h4{margin:0 0 2px;font-size:16px}
+.set .meta{color:var(--mute)}
+.set ul{margin:6px 0 0;padding-left:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 28px;font-size:15px}
+.facts h5{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:500}
+.facts ol{margin:0;padding-left:20px}
+.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--brick);color:#fff;border-radius:6px;cursor:pointer;margin-top:12px}
+pre{background:var(--panel);border:1px solid var(--hair);padding:12px;font-size:13px;max-height:260px;overflow:auto;margin:8px 0 0}
+.grid-band{background:var(--panel)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;text-align:center}
+thead th{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--mute);white-space:nowrap;font-size:13px;vertical-align:bottom;text-align:left}
+tbody th{text-align:left;font-weight:700;padding-right:14px;min-width:10em;max-width:18em;line-height:1.25}
+td{min-width:44px;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 48px}
+.log{list-style:none;margin:0;padding:0;border-top:3px solid var(--rule)}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.log time{font-weight:700}
+footer{color:var(--mute);font-size:14px}
+a{color:inherit}
+@media(max-width:760px){
+.row>button{grid-template-columns:2.2em minmax(0,1fr) 3.6em}
+.bars{grid-column:2/4;grid-row:2}
+.detail{padding-left:0}
+.rk{font-size:22px}
+.log li{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<p class="kicker">Pokémon Champions · VGC Regulation M-D doubles · <span id="upd"></span></p>
+<h1 id="title">Reg M-D team ratings</h1>
+<p class="lede" id="lede">Every team below played the same 17 real tournament lists in a doubles battle simulator, under two different AI pilots. Teams are ranked by their average win rate.</p>
+<div class="figs" id="figs"></div>
+</div>
+</header>
+
+<main>
+<section class="band" style="padding-top:0" aria-labelledby="board-h">
+<div class="wrap">
+<div class="bar-top">
+<div>
+<h2 id="board-h">Leaderboard</h2>
+<div class="legend"><span><i style="background:var(--ink)"></i>Lookahead AI</span><span><i style="background:var(--mute)"></i>Greedy AI</span><span><i style="background:var(--brick);height:3px"></i>95% range</span><span>Dashed line: 50%</span></div>
+</div>
+<div class="seg" role="group" aria-label="Show">
+<button id="f-all" aria-pressed="true">All teams</button>
+<button id="f-ours" aria-pressed="false">Engine-built</button>
+<button id="f-lists" aria-pressed="false">Tournament lists</button>
+</div>
+</div>
+<ol id="board"></ol>
+<p style="color:var(--mute);font-size:14px;margin-top:14px">Open a team for its six sets, a paste you can import into Showdown, and its worst matchups. “Engine-built” teams were made with this engine's damage calculator and spread optimizer; the others are real lists from Reg M-D events.</p>
+</div>
+</section>
+
+<section class="band grid-band" aria-labelledby="grid-h">
+<div class="wrap">
+<h2 id="grid-h">Engine-built teams against each tournament list</h2>
+<p>Win rate of each engine-built team against each list, lookahead AI. Blue is a winning matchup, red a losing one.</p>
+<div class="scroll" style="margin-top:16px"><table id="grid"></table></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="how-h">
+<div class="wrap">
+<h2 id="how-h">How the ratings are made, and how far to trust them</h2>
+<div class="cols">
+<div>
+<p><b>The games.</b> A purpose-built doubles simulator with the Champions rules: level 50, Stat Points, one Mega per battle, bring six pick four, Champions paralysis, sleep and freeze. Each pairing is played <span id="pp"></span> games per pilot.</p>
+<p><b>Two pilots.</b> A greedy AI that scores every move and target, and a lookahead AI that simulates each candidate turn against the opponent's likely replies. Both prepare each matchup at team preview by solving the bring and lead choice as a game, so picks aren't predictable.</p>
+</div>
+<div>
+<p><b>The caveat.</b> For the 15 lists with a recorded real win rate, the simulator's rating does not predict their real result: <span id="val"></span>. Real results mix team strength with player skill, and the AI pilots are far weaker than good players, especially with double weather, redirection and Trick Room.</p>
+<p><b>So read this as</b> a stress test under equal, mediocre piloting: good for spotting bad matchups and comparing versions of one team, not a forecast of tournament results.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="log-h">
+<div class="wrap">
+<h2 id="log-h">Updates</h2>
+<ul class="log" id="log"></ul>
+<footer style="margin-top:24px">Built from the vgc-engine repository: simulator results in <code>results/</code>, team guides in <code>docs/TEAMS.md</code>. Real tournament win rates are from Pikalytics' Champions tournament data.</footer>
+</div>
+</section>
+</main>
+
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TYPE = { Normal: '#9a9a7a', Fire: '#e0702a', Water: '#4a7fe0', Grass: '#5aa64a', Electric: '#e8c22a', Ice: '#6cc4c4', Fighting: '#b8322a', Poison: '#9a46a0', Ground: '#c9a24e', Flying: '#9488e8', Psychic: '#e8527a', Bug: '#9aaa22', Rock: '#b09a3a', Ghost: '#6a5a96', Dragon: '#6a3ae8', Dark: '#6a5a4a', Steel: '#a8a8c0', Fairy: '#e090b0' };
+const pct = v => (+v).toFixed(1);
+const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
+$('upd').textContent = 'updated ' + date(D.updated);
+$('title').textContent = top.ours ? `${top.name} is the engine's top team` : `${top.name} tops the engine's ratings`;
+$('lede').textContent = `Every team below played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under two AI pilots, and is ranked by its average win rate. ` +
+	(top.ours ? '' : `The best engine-built team, ${bestOurs.name}, is #${bestOurs.rank} at ${pct(bestOurs.avg)}%.`);
+$('figs').innerHTML = [
+	[pct(top.avg) + '%', `#1: ${top.name}`, true],
+	[pct(bestOurs.avg) + '%', `Best engine-built: ${bestOurs.name} (#${bestOurs.rank})`],
+	[T.length, 'Teams rated'],
+	[D.games.toLocaleString('en-US'), 'Simulated games'],
+].map(([b, s, hot]) => `<div class="fig${hot ? ' hot' : ''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('pp').textContent = `${D.perPair.search} (lookahead) or ${D.perPair.heuristic} (greedy)`;
+$('val').textContent = `Spearman ρ = ${D.validation.search.spearman} (lookahead) and ${D.validation.heuristic.spearman} (greedy), where 1 would be a perfect match`;
+
+const bar = (label, s, cls) => `<div class="bar"><span>${label}</span><div class="track"><div class="fill ${cls}" style="width:${s.wr}%"></div><div class="ci" style="left:${s.ci[0]}%;width:${s.ci[1] - s.ci[0]}%"></div></div><b>${pct(s.wr)}</b></div>`;
+const mons = t => t.members.map(m => `<span class="mon${m.mega ? ' mg' : ''}" style="--t:${TYPE[m.types[0]] ?? '#999'}" title="${esc(m.types.join(' / '))}">${esc(m.mega ? m.mega : m.species)}</span>`).join('');
+const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
+	${t.note ? `<p>${esc(t.note)}</p>` : ''}
+	<div class="sets">${t.members.map(m => `<div class="set"><h4>${esc(m.species)}</h4><div class="meta">@ ${esc(m.item || 'no item')} · ${esc(m.ability)} · ${esc(m.nature)}</div><ul>${m.moves.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+	<div class="facts">
+		<div><h5>Worst matchups (lookahead / greedy)</h5><ol>${t.worst.map(w => `<li>${esc(w.name)}: ${esc(w.wr)}% / ${esc(Math.round(w.greedy))}%</li>`).join('')}</ol></div>
+		<div><h5>${t.ours ? 'Real-world evidence' : 'Real tournament win rate'}</h5><p style="margin:0">${t.ours ? esc(t.evidence ?? 'None recorded.') : t.realWR != null ? esc(t.realWR) + '% (Pikalytics)' : 'Not recorded (top-cut or winning list).'}</p></div>
+	</div>
+	<button class="copy" data-copy="${esc(t.id)}">Copy Showdown paste</button>
+	<pre>${esc(t.paste)}</pre>
+</div>`;
+
+let filter = 'all';
+const draw = () => {
+	const rows = T.filter(t => filter === 'all' || (filter === 'ours') === t.ours);
+	$('board').innerHTML = rows.map(t => `<li class="row${t.ours ? ' ours' : ''}">
+		<button aria-expanded="false" aria-controls="d-${esc(t.id)}" data-id="${esc(t.id)}">
+			<span class="rk">${t.rank}</span>
+			<span><span class="nm">${esc(t.name)}</span>${t.ours ? '<span class="tag">Engine-built</span>' : ''}<span class="mons">${mons(t)}</span></span>
+			<span class="bars">${bar('Lookahead', t.look, '')}${bar('Greedy', t.greedy, 'g')}</span>
+			<span class="avg">${pct(t.avg)}<small>average</small></span>
+		</button>${detail(t)}</li>`).join('');
+};
+draw();
+for (const [id, f] of [['f-all', 'all'], ['f-ours', 'ours'], ['f-lists', 'lists']]) $(id).addEventListener('click', () => {
+	filter = f;
+	for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', b.id === id);
+	draw();
+});
+$('board').addEventListener('click', async e => {
+	const c = e.target.closest('[data-copy]');
+	if (c) {
+		const t = T.find(x => x.id === c.dataset.copy);
+		try { await navigator.clipboard.writeText(t.paste); c.textContent = 'Copied'; } catch { c.textContent = 'Copy failed: select the text below'; }
+		setTimeout(() => c.textContent = 'Copy Showdown paste', 2000);
+		return;
+	}
+	const b = e.target.closest('button[data-id]');
+	if (!b) return;
+	const d = $('d-' + b.dataset.id), open = b.getAttribute('aria-expanded') === 'true';
+	b.setAttribute('aria-expanded', !open);
+	d.hidden = open;
+});
+
+const cell = v => {
+	const x = Math.abs(v - 50) * 2, c = v >= 50 ? 'var(--good)' : 'var(--bad)';
+	return `<td style="background:color-mix(in oklab, ${c} ${Math.round(x * 0.8)}%, transparent)${x > 55 ? ';color:#fff' : ''}">${Math.round(v)}</td>`;
+};
+$('grid').innerHTML = `<thead><tr><th style="writing-mode:horizontal-tb;transform:none;height:auto"></th>${D.gauntlet.map(g => `<th scope="col" title="${esc(g.name)}">${esc(g.short)}</th>`).join('')}</tr></thead>
+<tbody>${ours.map(t => `<tr><th scope="row">${esc(t.name)}</th>${D.gauntlet.map(g => cell(t.vs[g.id])).join('')}</tr>`).join('')}</tbody>`;
+
+$('log').innerHTML = D.changelog.map(c => `<li><time>${esc(date(c.date))}</time><span>${esc(c.text)}</span></li>`).join('');
+
+addEventListener('claude:export', e => e.detail.setRows('#board', T.map(t => ({
+	Rank: t.rank, Team: t.name, 'Engine-built': t.ours ? 'yes' : 'no', Pokémon: t.members.map(m => m.mega ?? m.species).join(', '),
+	'Lookahead WR': pct(t.look.wr), 'Greedy WR': pct(t.greedy.wr), Average: pct(t.avg), 'Real WR': t.realWR ?? '',
+	'Worst matchups': t.worst.map(w => `${w.name} ${w.wr}%`).join('; '), Paste: t.paste,
+}))));
+}
+</script>
+</body>
+</html>

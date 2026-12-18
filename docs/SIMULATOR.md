@@ -108,22 +108,23 @@ Example: Floette vs Mega Heatran Trick Room.
 The first number was decided at team preview by which fixed pick happened to counter the other, not by the teams.
 
 So before each pairing, both teams prepare, as players do with open team sheets:
-1. Each side samples its own preview 60 times with extra noise. It keeps the 4 most frequent choices of four Pokémon (with Mega and plan), each with all 6 lead pairs, giving 24 candidates. Leads must be enumerated: the preview's own lead choice barely varies, and with only its picks Floette never considered leading Floette or Incineroar, which the full equilibrium mostly does.
-2. Every pair of candidates (24 × 24) is played twice with the greedy pilot, once from each side.
-3. The resulting zero-sum game is solved by multiplicative weights.
-4. At team preview in each game, each side samples its choice from its equilibrium mix.
+1. **Candidates.** Each side samples its own preview with extra noise, separately for each Mega it could use. The noise varies the four Pokémon brought but never the Mega choice: without this step the Raichu team only ever considered Mega Salamence against Mega Froslass, which hits Salamence 4× with Blizzard. It keeps the 4 most frequent choices of four (split across the Megas), each with all 6 lead pairs, giving 24 candidates. Leads must be enumerated: the preview's own lead choice barely varies.
+2. **Matrix.** Every pair of candidates (24 × 24) is played twice with the greedy pilot, once from each side, and the zero-sum game is solved by multiplicative weights.
+3. **Best response.** Each side then tries *every* legal pick (each four, each lead pair, each Mega) against the other side's equilibrium mix, adds its 4 best to its candidates, and the enlarged game is solved again. This catches picks the side's own preview would never make.
+4. **Play.** At team preview in each game, each side samples its choice from its equilibrium mix.
 
-Checked against the full 126 × 126 matrix for three Floette matchups (greedy pilot, realised win rate over 200 games for each of four preparation seeds):
+Checked against the full 126 × 126 matrix (greedy pilot; prepared = realised win rate, 200 games for each of four preparation seeds):
 
-| Floette vs | One fixed pick | Prepared (4 seeds) | Full-matrix game value |
-|---|---|---|---|
-| Mega Heatran TR (g10) | 9% | 53–67% | 58% |
-| Mega Camerupt TR (g05) | 36% | 60–72% | 70% |
-| Rain / Golisopod (g17) | 88% | 32–57% | 44% |
+| Matchup | One fixed pick | Prepared, steps 1–2 only | Prepared, all steps (mean of 4 seeds) | Full-matrix game value |
+|---|---|---|---|---|
+| Floette vs Mega Heatran TR (g10) | 9% | 53–67% | 58% (50–66) | 58% |
+| Floette vs Mega Camerupt TR (g05) | 36% | 60–72% | 62% (59–71) | 70% |
+| Floette vs Rain / Golisopod (g17) | 88% | 32–57% | 44% (37–53) | 44% |
+| Raichu vs Froslass / Sneasler veil (g03) | 27% | 9–40% | 42% (36–48) | 43% |
 
-Preparation removes most of the preview lottery, but a single pairing still moves by about ±8 points between preparation seeds. This costs about 2.5 s per pairing.
+The last row is why steps 1 and 3 exist. With steps 1–2 only (and candidates not split by Mega), Raichu's candidates all used Mega Salamence. The tournament's preparation seed for that pairing gave Raichu 9%, and both pilots reported 8%: both tournaments use the same preparation seed for a pairing, so their agreement was not independent evidence. A single pairing still moves by about ±6 points between preparation seeds. Preparation costs about 5 s per pairing.
 
-Effect across the whole tournament (23 teams + ablation copies vs the 17-list gauntlet):
+Effect across the whole tournament of the first version (steps 1–2, 23 teams + ablation copies vs the 17-list gauntlet):
 
 | | Without preparation | With preparation |
 |---|---|---|
@@ -132,7 +133,9 @@ Effect across the whole tournament (23 teams + ablation copies vs the 17-list ga
 | Agreement of the two pilots on team win rates (Pearson r) | 0.55 | 0.76 |
 | Correlation with real win rates (Spearman, lookahead / greedy) | −0.02 / −0.18 | −0.14 / −0.21 |
 
-The pilots now agree with each other much more, but still not with real results. Tournaments use it by default; pass `--prep 0` for the old single pick.
+The pilots now agree with each other much more, but still not with real results.
+
+With the current version (Mega-split candidates and the best-response step), pairings more lopsided than 90–10 fall further, to 0.0% / 0.6%. Agreement between the two pilots is back down to r = 0.56, and correlation with real win rates is Spearman −0.24 / −0.26. Tournaments use it by default; pass `--prep 0` for the old single pick.
 
 **Trick Room plan** (both pilots)
 

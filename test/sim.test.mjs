@@ -163,7 +163,7 @@ test('solveGame finds the mixed equilibrium of rock-paper-scissors', () => {
 
 test('matchup preparation gives each side a valid mixed strategy that preview follows', () => {
 	const G10 = team('meta/gauntlet/g10-heatran-mega-tr.txt');
-	const { mixes, value } = prepareMatchup(FLOETTE, G10, { brings: 1, samples: 20, games: 1, seed: 3 });
+	const { mixes, value } = prepareMatchup(FLOETTE, G10, { brings: 1, samples: 20, games: 1, brGames: 1, add: 1, seed: 3 });
 	assert.ok(value >= 0 && value <= 1);
 	mixes.forEach((mix, s) => {
 		const sets = [FLOETTE, G10][s];
