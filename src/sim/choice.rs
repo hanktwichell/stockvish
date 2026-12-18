@@ -94,7 +94,8 @@ impl Battle {
                 continue;
             }
             if let Some(lock) = m.vol.choice_lock {
-                if lock != id && d.item(item).is_choice {
+                // choicelock's onDisableMove ends the lock once the locked move is gone (Transform)
+                if lock != id && d.item(item).is_choice && m.move_slot(lock).is_some() {
                     continue;
                 }
             }

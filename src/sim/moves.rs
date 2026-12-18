@@ -203,7 +203,7 @@ impl Battle {
         // choicelock's onBeforeMove: a move other than the locked one (a charge or rampage another move called)
         // fails without using PP
         if let Some(lock) = self.m(p).vol.choice_lock {
-            if !d.item(self.m(p).item).is_choice {
+            if !d.item(self.m(p).item).is_choice || self.m(p).move_slot(lock).is_none() {
                 self.mm(p).vol.choice_lock = None;
             } else if d.item(self.item(p)).is_choice && mid != lock && mid != k.m_struggle {
                 cx.add(|| format!("|move|{}|{}", self.ident(p), mv.name));
@@ -2235,6 +2235,9 @@ impl Battle {
                 if self.m(t).status == Status::Frz && mv.thaws_target {
                     self.cure_status(cx, t);
                 }
+                // the event's handlers are gathered before any of them runs: an item Pickpocket takes now doesn't
+                // answer this hit (a stolen Red Card)
+                let had_item = self.m(t).item != NO_ITEM;
                 // Pickpocket: an empty-handed target takes a contact attacker's item
                 if self.ability(t) == k.a_pickpocket && am.has(flags::CONTACT) && self.m(t).item == NO_ITEM
                     && !self.m(t).switch_flag && !self.m(t).force_switch && self.mon(p).is_some()
@@ -2249,7 +2252,8 @@ impl Battle {
                     cx.add(|| format!("|-item|{}|{}|[from] ability: Pickpocket|[of] {}", self.ident(t), dex().item(it).name, self.ident(p)));
                     self.item_gained(cx, t);
                 }
-                if self.item(t) == k.i_ejectbutton
+                if !had_item {
+                } else if self.item(t) == k.i_ejectbutton
                     && !mv.has(flags::FUTUREMOVE)
                     && self.can_switch(t.side as usize)
                     && !self.m(t).force_switch
@@ -3707,6 +3711,12 @@ impl Battle {
         }
         // Soak: the target becomes pure Water
         // Healing Wish / Lunar Dance: onTryHit needs a Pokémon to switch in; then the slot condition
+        // Baton Pass's onHit: nobody to switch in (or commanded): -fail and NOT_FAIL, a failed move all the same
+        // (the next Stomping Tantrum doubles)
+        if mid == k.m_batonpass && (!self.can_switch(p.side as usize) || self.m(p).vol.commanded.is_some()) {
+            cx.add(|| format!("|-fail|{}", self.ident(p)));
+            return Some(false);
+        }
         if mid == k.m_healingwish || mid == k.m_lunardance {
             // (the move's own onTryHit runs in spreadMoveHit, where NOT_FAIL still counts as a failure)
             if !self.can_switch(p.side as usize) {

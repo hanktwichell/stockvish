@@ -1253,8 +1253,8 @@ impl Battle {
             self.mm(p).vol.slow_start = 5;
         }
         if ab == k.a_supremeoverlord {
-            let sd = &self.sides[p.side as usize];
-            let fallen = sd.mons[..sd.n as usize].iter().filter(|m| m.fainted).count().min(5) as u8;
+            // side.totalFainted: every faint so far (counts the ally that just fainted, for Receiver)
+            let fallen = self.sides[p.side as usize].fainted_total.min(5);
             if fallen > 0 {
                 cx.add(|| format!("|-activate|{}|ability: Supreme Overlord", self.ident(p)));
                 self.mm(p).vol.fallen = fallen;
@@ -1692,6 +1692,8 @@ impl Battle {
             let s = p.side as usize;
             let i = self.sides[s].active[p.slot as usize] as usize;
             cx.add(|| format!("|faint|{}", self.ident(p)));
+            // Showdown counts the faint (side.totalFainted) before the Faint event
+            self.sides[s].fainted_total += 1;
             // Receiver's onAllyFaint: the ally takes over the fainted Pokémon's ability
             let a = p.ally();
             if self.is_active_alive(a) && self.ability(a) == ids().a_receiver {
@@ -1712,7 +1714,6 @@ impl Battle {
             m.faint_seq = 0;
             m.status = Status::None;
             m.switch_flag = false;
-            self.sides[s].fainted_total += 1;
             self.sides[s].fainted_this_turn = true;
             // clear the fainted Pokémon's volatiles but keep it in the slot until replaced
             self.clear_volatile(s, i);

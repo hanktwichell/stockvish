@@ -413,16 +413,17 @@ impl Battle {
         if sa == k.a_punkrock && am.has(flags::SOUND) {
             m = chain(m, 5325);
         }
-        // 6: terrain (Grassy Terrain's halving of Earthquake and Bulldoze, not against a semi-invulnerable target)
+        // 6: terrain (Grassy Terrain's halving of Earthquake and Bulldoze, not against a semi-invulnerable target;
+        // a Mold Breaker user's target counts as grounded through Levitate)
         match self.field.terrain {
             Terrain::Electric if am.typ == Type::Electric && self.is_grounded(src) => m = chain(m, 5325),
             Terrain::Grassy if am.typ == Type::Grass && self.is_grounded(src) => m = chain(m, 5325),
             Terrain::Psychic if am.typ == Type::Psychic && self.is_grounded(src) => m = chain(m, 5325),
-            Terrain::Misty if am.typ == Type::Dragon && self.is_grounded(target) && !self.semi_inv(target) => m = chain(m, 2048),
+            Terrain::Misty if am.typ == Type::Dragon && self.is_grounded_vs(target, src, am.id) && !self.semi_inv(target) => m = chain(m, 2048),
             _ => {}
         }
         let semi = t.vol.charging.map_or(false, |(cm, _)| super::moves::two_turn(cm) == Some(true));
-        if self.field.terrain == Terrain::Grassy && (am.id == k.m_earthquake || am.id == k.m_bulldoze) && self.is_grounded(target) && !semi {
+        if self.field.terrain == Terrain::Grassy && (am.id == k.m_earthquake || am.id == k.m_bulldoze) && self.is_grounded_vs(target, src, am.id) && !semi {
             m = chain(m, 2048);
         }
         // 0: the move's own onBasePower

@@ -47,6 +47,7 @@ value f.
 | batch 29 | 18 | 200 | 200 | 200 |
 | batch 30 | 18 | 200 | 200 | 200 |
 | batch 31 | 18 | 200 | 200 | 200 |
+| batch 32 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -428,9 +429,24 @@ value f.
   after the other modifiers, rounding down. And Baton Pass passes Octolock, Magnet Rise, No Retreat, Taunt and
   Power Trick (the receiver swaps its own Attack and Defense), as Showdown copies every volatile without noCopy.
 
+- Batch 32: coverage-fuzz seeds 141 to 155. 142 from 200 / 199 / 198, 145 from 200 / 199 / 199, 146, 148 and 149
+  from 199 / 200 / 200, and 153 from 200 / 200 / 199 to 200 / 200 / 200.
+  Fixed: Liquid Ooze hurts by the drain before Big Root's 1.3x (a chainModify, applied only at the end of
+  TryHeal). Magic Bounce's onAllyTryHitSide checks the event's target (the first foe) for semi-invulnerability,
+  not its own holder, so a Magic Bounce Pokémon underground from Dig still bounces Toxic Spikes. The BasePower
+  modifiers chain in Showdown's priority order (Technician, Rivalry, the -ate abilities and Iron Fist, the
+  ally abilities, Supreme Overlord and the 21s, the Auras, the 19s, Dry Skin, Muscle Band, the type items, the
+  gem, Helping Hand, Charge, Punk Rock, terrain, then the move's own, Knock Off's among them), which changes the
+  rounding (Black Glasses, Helping Hand and Knock Off). A Choice lock ends once the locked move is gone (a
+  Choice Specs Ditto after Transform). Showdown counts a faint before the Faint event, so Supreme Overlord
+  taken by Receiver counts the ally that just fainted (side.totalFainted). An item Pickpocket takes during
+  AfterMoveSecondary doesn't answer that hit (a stolen Red Card). A Mold Breaker attacker's Levitate target is
+  grounded for Grassy Terrain's halving of Bulldoze and Earthquake and Misty Terrain's of Dragon moves. And a
+  Baton Pass with nobody to switch in fails (-fail; the next Stomping Tantrum doubles).
+
 ## Known remaining mismatches
 
-None show up in the 200-game coverage-fuzz runs of seeds 1 to 140, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game coverage-fuzz runs of seeds 1 to 155, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform
