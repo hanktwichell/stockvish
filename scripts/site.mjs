@@ -8,10 +8,13 @@ import { fileURLToPath } from 'node:url';
 import { loadTeamFile } from '../src/tournament.mjs';
 import { exportTeam } from '../src/team.mjs';
 import { Dex } from '../src/dex.mjs';
+import { analyze } from '../src/rating.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'results/tournament-pool.json'), 'utf8'));
 const S = Object.fromEntries(R.summary.map(s => [s.id, s]));
+const A = Object.fromEntries(analyze(R, { threatsFile: path.join(ROOT, 'meta/threats.txt'), loadSets: f => loadTeamFile(path.join(ROOT, f)).sets }).teams.map(t => [t.id, t]));
+const r1 = x => x == null ? null : +x.toFixed(1);
 
 // Real-world evidence for our teams, from the ranking table in TEAMS.md.
 const teamsMd = fs.readFileSync(path.join(ROOT, 'docs/TEAMS.md'), 'utf8');
@@ -41,6 +44,10 @@ const teams = ids.map(id => {
 		evidence: evidence[id]?.text ?? null, guideRank: evidence[id]?.rank ?? null,
 		members: lt.sets.map(member), paste: exportTeam(lt.sets),
 		vs: s.vs,
+		// Strength of schedule (src/rating.mjs).
+		sos: { bt: r1(A[id].bt), btRank: A[id].btRank, top: r1(A[id].vsTop), bottom: r1(A[id].vsBottom), weighted: r1(A[id].weighted),
+			pilots: Object.fromEntries(Object.entries(A[id].pilots).map(([p, v]) => [p, { top: r1(v.top), rank: v.rank }])),
+			opps: A[id].opps.map(o => ({ id: o.id, strength: r1(o.strength), wr: r1(o.wr), pilots: o.pilots.map(r1) })) },
 	};
 }).sort((a, b) => b.wr - a.wr);
 teams.forEach((t, i) => t.rank = i + 1);
@@ -51,6 +58,10 @@ const data = {
 	updated: R.generated.slice(0, 10),
 	games: R.totalGames, perPair: R.gamesPerPair, validation: R.validation,
 	pilots: R.pilots,
+	sosNote: (() => {
+		const t = [...teams].sort((x, y) => y.sos.bt - x.sos.bt), a = t[0], b = t[1];
+		return `${a.name} is #1 on the strength-adjusted rating (${a.sos.bt.toFixed(1)}% against the average list, next: ${b.name} at ${b.sos.bt.toFixed(1)}%). It wins ${a.sos.top.toFixed(1)}% against the strongest half of the gauntlet and ${a.sos.bottom.toFixed(1)}% against the weakest half.`;
+	})(),
 	// Average win rate of all rated teams under each pilot style (cells are coloured against it).
 	field: Object.fromEntries(R.pilotNames.map(p => [p, +(teams.reduce((a, t) => a + t.pilots[p], 0) / teams.length).toFixed(1)])),
 	teams, gauntlet,

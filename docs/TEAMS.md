@@ -17,7 +17,7 @@ Pastes import directly into Pokémon Showdown's `[Gen 9 Champions] VGC 2026 Reg 
 **How much to trust the simulation.** The simulator's win rates for the gauntlet lists do **not** correlate with those lists' real tournament win rates (Spearman ρ = −0.22, Pearson r = −0.30 over the pilot pool; between −0.20 and −0.31 for each style on its own, so no pilot style fixes it). There are three reasons:
 - the high-WR lists were selected *for* their WR in small samples;
 - real WR reflects pilots as much as teams;
-- the AI pilots are weak at double weather, redirection and Trick Room. The Archaludon sun/rain list simulates last (#23) despite a 63% real WR. The Trick Room lists sit at #15, #20 and #22, even with the AI's dedicated Trick Room plan.
+- the AI pilots are weak at double weather, redirection and Trick Room. The Archaludon sun/rain list simulates last (#23) despite a 63% real WR. The Trick Room lists sit at #16, #20 and #22, even with the AI's dedicated Trick Room plan.
 
 **Matchup numbers since matchup preparation.** All pilots now prepare each pairing like players reading an open team sheet: they solve the bring / lead game and vary their picks (see [SIMULATOR.md](SIMULATOR.md)).
 - Before this, team preview made one predictable pick, and a fixed pick on one side often hard-countered the other side's. 10–13% of all pairings ended more lopsided than 90–10. Now under 1% do.
@@ -37,14 +37,22 @@ The static matchup score from `npm run analyze` is a coverage/damage profile, **
 
 | # | Team | Real-world evidence | Simulation vs the 17-list gauntlet (all six pilot styles) |
 |---|---|---|---|
-| 1 | **Mega Floette Goodstuff** | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **62.3% — #1 of 23 overall**, and above the average team under every one of the six styles (+6 to +17 points). Closest matchup: Mega Heatran Trick Room (47%) |
-| 2 | **Mega Salamence / Kingambit / Arcanine-H** *(new)* | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players) | 48.5% (#16), below its source list (52.8%, #8), which it edges head-to-head (52%). Weak to Froslass / Garchomp veil (29%) and Mega Heatran Trick Room (38%) |
-| 3 | **Mega Raichu-Y / Mega Salamence** | The Primarina version went 12-0 and 7-0; the Basculegion version is 90-52 (63%). We now run Gholdengo over Primarina (see below) | 56.8% — #4 overall, above the average team under every style (+4 to +8). Weakest into Whimsicott / Floette / Zard Tailwind (43%) |
-| 4 | **Mega Tyranitar Sand** | Exact list went 11-0, 5-0, 5-1 and 7-2 | 49.8% (#14): weak to Mega Salamence / Basculegion (31%), Mega Salamence / Arcanine (35%) and the most-used Zard / Whimsicott list (39%) |
-| 5 | **Charizard-Y / Metagross Psychic Terrain** | Exact list 114-72 (61%, 33 players); 12-0, 11-0, 11-1 runs | 51.5% (#12), but 75% when the lookahead pilot plays it (+11 over the average team, the biggest gain from careful play among ours). It needs good sequencing; real players should do better than the pooled number. |
+| 1 | **Mega Floette Goodstuff** | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **62.3% — #1 of 23 overall**, #1 on the strength-adjusted rating (60.8%), and above the average team under every one of the six styles (+6 to +17 points). Closest matchup: Mega Heatran Trick Room (47%) |
+| 2 | **Mega Salamence / Kingambit / Arcanine-H** | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players). We run Specs Gholdengo over its Mega Raichu-Y (see below) | 57.5% — #4 overall, #3 strength-adjusted, above the average team under every style (+5 to +8). Beats its source list (52.8%, #9) and wins the head-to-head (60%). Weakest into Froslass / Garchomp veil and Mega Heatran Trick Room (43% each) |
+| 3 | **Mega Raichu-Y / Mega Salamence** | The Primarina version went 12-0 and 7-0; the Basculegion version is 90-52 (63%). We now run Gholdengo over Primarina (see below) | 56.8% — #5 overall, above the average team under every style (+4 to +8). Weakest into Whimsicott / Floette / Zard Tailwind (43%) |
+| 4 | **Mega Tyranitar Sand** | Exact list went 11-0, 5-0, 5-1 and 7-2 | 49.8% (#15), but only 41.5% against the strongest half of the gauntlet. Weak to Mega Salamence / Basculegion (31%), Mega Salamence / Arcanine (35%) and the most-used Zard / Whimsicott list (39%) |
+| 5 | **Charizard-Y / Metagross Psychic Terrain** | Exact list 114-72 (61%, 33 players); 12-0, 11-0, 11-1 runs | 51.8% (#13), but 75% when the lookahead pilot plays it (+10 over the average team, the biggest gain from careful play among ours). It needs good sequencing; real players should do better than the pooled number. |
 | 6 | **Mega Gardevoir Trick Room** *(new)* | Core of a 13-1 top-cut list (AdityaKS) | 41.6% (#21). Level with the original list (41.3%), which it narrowly loses to head-to-head (47%). Very weak to Whimsicott / Floette / Zard Tailwind (25%). **Experimental.** |
 
-The ranking leans on real results first. Simulation supports Floette and Raichu as the top two of ours: they are the only two that beat the average team under all six pilot styles. Sun, Sand and Kingambit follow (49–52%), and Gardevoir Trick Room is last (42%).
+The ranking leans on real results first. Simulation supports Floette, Kingambit and Raichu as the top three of ours: they are the only three that beat the average team under all six pilot styles, and they hold up against the strongest lists (below). Sun and Sand follow (50–52%, padded by weak lists), and Gardevoir Trick Room is last (42%).
+
+**Is Floette's lead real, or padded by weak lists?** Some gauntlet lists are weak in this simulator (the Archaludon sun/rain list wins 33%), and a team can pile up wins against them. So [RESULTS.md](RESULTS.md) also rates every team three other ways (`src/rating.mjs`): a Bradley-Terry rating fitted to every game between all 23 teams, so a win over a strong list counts for more; the win rate against the strongest and weakest halves of the gauntlet; and a win rate weighted by how common each list's Pokémon are in tournaments.
+- **Floette's lead holds.** It is #1 on every measure: 60.8% strength-adjusted (next: Froslass / Garchomp veil, 58.5%), 59.3% against the strongest eight lists, 60.0% meta-weighted.
+- It is also #1 against the strongest half under four of the six pilot styles (greedy 53%, aggressive 57%, cautious 56%, minimax 72%), #2 under erratic and #5 under lookahead (66%, where the veil lists and our Salamence teams do better).
+- **It is padded, but only a little.** It wins 65.6% against the weakest half against 59.3% against the strongest: a 6-point gap. Its win over the Latios / Annihilape veil list (84%) is its biggest single cushion; against the eight strongest lists it wins 53–64%, with no losing matchup.
+- **Sand and Sun are the padded ones.** Sand wins 59% against the weakest half but 41.5% against the strongest (#11 strength-adjusted, 46% meta-weighted). Sun is 59% / 45%.
+- **Kingambit and Raichu are the most even.** Kingambit wins 56.6% against the strongest half and 58.4% against the weakest; Raichu 55.7% / 58.0%. Kingambit is #1 against the strongest half under the lookahead pilot (72%).
+- One caveat in the other direction: within our own teams, Floette loses to Raichu (40%), Sand (43%) and Kingambit (46%). It is the best team against the field, not a counter to every good team.
 
 **Change made because of the simulation:** Floette's Incineroar went from a pure-bulk benchmark spread (Impish 19 HP / 31 Def / 16 SpD) to **Adamant 32 HP / 32 Atk**.
 - The bulky spread was the main drag on the team: 55% → 66% vs the gauntlet under the lookahead AI, and 66% → 68% under the greedy AI (measured before the Trick Room pilot update). Both AIs agree, and it is the best of four tested spreads.
@@ -52,7 +60,7 @@ The ranking leans on real results first. Simulation supports Floette and Raichu 
 - Caveat: the spread was picked using this same gauntlet, so its final score is slightly optimistic.
 
 **What the spread ablation shows.** The ablation in [RESULTS.md](RESULTS.md) copied every team with standard 2/32/32-style spreads.
-- Under the pilot pool, our spreads gain +3.1 points against the gauntlet on average (Floette +9.8, mostly the Incineroar spread above; Kingambit −1.8). Head-to-head, ours beat naive 51% of the time.
+- Under the pilot pool, our spreads gain +3.7 points against the gauntlet on average (Floette +9.8, mostly the Incineroar spread above; the others +1 to +4). Head-to-head, ours beat naive 49% of the time, which is a coin flip.
 - Treat the per-team numbers as fragile: they have moved by several points with every pilot version, and spread effects of a few points are within what a change of preparation seed moves (±2–3 points, see [SIMULATOR.md](SIMULATOR.md)).
 
 **No more template spreads.** Earlier versions ran 19 sets on template spreads (2 / 32 / 32 or 32 / 32 / 2). They are now tuned against the whole meta (`src/tune.mjs`), with the result logged in each `teams/<team>.benchmarks.md`.
@@ -98,19 +106,27 @@ Choice Scarf Basculegion closes games with Last Respects.
 
 ---
 
-## 2. Mega Salamence / Kingambit / Arcanine-Hisui — `teams/salamence-kingambit-arcanine.txt` *(new)*
+## 2. Mega Salamence / Kingambit / Arcanine-Hisui — `teams/salamence-kingambit-arcanine.txt`
 
-**Where it comes from:** this is the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real WR is inflated by selection. In the six-pilot simulation it is mid-table (48.5%) and below the source list (52.8%), though it edges the source list head-to-head (52%). It does slightly worse than the average team under the search pilots (−5 lookahead, −4 minimax), so the pooled number is not hiding a team that needs careful play. Keep it as the second-choice Salamence build; the source list's own spreads may be the safer pick.
+**Where it comes from:** this is the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real WR is inflated by selection.
+
+**Why it differs from the source list.** Our first copy only changed spreads, and it did not beat the source list in simulation (48.5% against 52.8%). Two changes fixed that, each tested against the same 16 gauntlet lists the source plays (the source itself left out) and head-to-head against the source:
+- **Specs Gholdengo over Mega Raichu-Y.** Against the 16 lists: 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool); the source scores 48.2% / 52.5%. Gholdengo is immune to Fake Out and Close Combat, Good as Gold blocks Intimidate-cycling Parting Shot and status, and Make It Rain answers Mega Floette and Mega Froslass. Raichu → Heatran also helped (53.5%) but less.
+- **Brick Break over Iron Head on Kingambit.** It shatters Aurora Veil before it hits (the simulator models this since this change) and hits opposing Kingambit; Gholdengo now covers the Fairies Iron Head was for. With both changes the head-to-head against the source list went from 48% to 57% (10 preparation seeds, every seed 53–64%).
+- Rejected: Gholdengo + Heatran over Raichu + Arcanine scored a little higher (59–60%), but five of its six Pokémon would then match our Raichu / Salamence team.
+
+**In the full tournament:** 57.5% (#4 of 23, #2 of ours) against the source list's 52.8% (#9), and 60% head-to-head. It beats the average team under all six pilot styles (+5 to +8), and it is the most even of our teams across opposition strength: 56.6% against the strongest half of the gauntlet, 58.4% against the weakest.
 
 **Identity:**
-- Two Megas: **Mega Salamence** (Aerilate Hyper Voice + Tailwind) and **Mega Raichu-Y** (No Guard Zap Cannon / Focus Blast).
-- Fake Out from Sneasler, Raichu and Rillaboom.
+- **Mega Salamence** (Aerilate Hyper Voice + Tailwind) with **Specs Gholdengo** (spread Make It Rain) as the second special attacker.
+- Fake Out from Sneasler and Rillaboom.
 - Two priority cleaners: **Kingambit** (Sucker Punch, Defiant) and **Arcanine-Hisui** (Extreme Speed, Rock Head Head Smash).
 
 **Key numbers**
 - Mega Salamence Hyper Voice (spread) OHKOs Whimsicott (100%) and Sneasler (94%).
 - Arcanine-H Head Smash (no recoil with Rock Head) OHKOs Mega Charizard-Y, Mega Froslass, Mega Raichu-Y and Incineroar, and does 81–95% to Primarina.
 - Kingambit (Adamant 32 HP / 32 Atk, Life Orb) survives Shuca Heatran's Heat Wave (73–87%) and LO Garchomp's Stomping Tantrum. Kowtow Cleave OHKOs Gholdengo, Mega Raichu-Y and Indeedee-F, and beats Mega Metagross 81% of the time. Sucker Punch OHKOs Mega Froslass.
+- Specs Gholdengo (Modest 15 HP / 12 Def / 32 SpA / 7 SpD, the same set as the Raichu team's) survives Shuca Heatran Heat Wave (76–92%), Mega Froslass Shadow Ball (85–99%) and Grassy High Horsepower (62–73%). Spread Make It Rain always OHKOs Mega Floette (101–119%).
 - Rillaboom uses the same benchmark spread as the Floette team: it survives Heatran Heat Wave, Mega Salamence Hyper Voice and Sneasler Dire Claw.
 
 **Leads**
@@ -119,8 +135,8 @@ Choice Scarf Basculegion closes games with Last Respects.
 - *Vs Psychic Terrain:* lead Salamence (Flying, so it isn't grounded) and Arcanine. Your priority moves into grounded foes are blocked.
 
 **Watch out for**
-- **Trick Room** (simulation: Mega Heatran TR 38%; Mega Gardevoir / Gengar TR 51%). Shadow Tag traps your pair, and Trick Room turns your speed against you. Bring Kingambit and Rillaboom, and focus the setter on turn 1.
-- **Froslass / Garchomp veil** (29%, the worst matchup) and Latios / Annihilape veil (35%): Froslass Blizzard is 4× on Salamence, and Close Combat OHKOs Kingambit.
+- **Trick Room** (simulation: Mega Heatran TR 43%, a worst matchup; Mega Gardevoir / Gengar TR 58%). Shadow Tag traps your pair, and Trick Room turns your speed against you. Bring Kingambit and Rillaboom, and focus the setter on turn 1.
+- **Froslass / Garchomp veil** (43%, was 29% before Brick Break and Gholdengo) and Latios / Annihilape veil (48%, was 35%): Froslass Blizzard is 4× on Salamence, and Close Combat OHKOs Kingambit. Brick Break the veil off, and Make It Rain the Froslass.
 
 ---
 

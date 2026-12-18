@@ -16,11 +16,16 @@ Jolly — 32 atk / 2 def / 32 spe → 155/182/82/54/100/189
 
 The Fake Out user: White Herb resets Close Combat drops and activates Unburden.
 
-## Raichu @ Raichunite Y
+## Gholdengo @ Choice Specs
 
-Timid — 2 def / 32 spa / 32 spe → 135/108/77/212/100/200 (as Raichu-Mega-Y)
+Modest — 15 hp / 12 def / 32 spa / 7 spd → 177/72/127/203/118/104
 
-- tuned against 47 distinct meta sets: Speed ≥ 200 (keeps every speed relation, ties included), keeps 14 OHKOs and 35 2HKOs, survives the strongest attack of 21/47 meta sets (was 21/47 before tuning)
+- survives 32 SP Shuca Berry Heatran Heat Wave (spread) vs. 15 HP / 7 SP Choice Specs Gholdengo: 134-162 (75.7 - 91.5%) -- 100.0% to 2HKO
+- survives 32 SP Froslassite Froslass-Mega Shadow Ball vs. 15 HP / 7 SP Choice Specs Gholdengo: 150-176 (84.7 - 99.4%) -- 100.0% to 2HKO
+- survives 32 SP Assault Vest Rillaboom High Horsepower vs. 15 HP / 12 SP Choice Specs Gholdengo on grassy terrain: 110-130 (62.1 - 73.4%) -- 100.0% to 2HKO
+- tuned against 47 distinct meta sets: Speed ≥ 101 (keeps every speed relation, ties included), keeps 30 OHKOs and 58 2HKOs, survives the strongest attack of 37/46 meta sets (was 36/46 before tuning)
+
+Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass.
 
 ## Arcanine-Hisui @ Focus Sash
 
@@ -38,7 +43,7 @@ Adamant — 32 hp / 32 atk / 2 spd → 207/205/140/72/107/70
 - survives 32 SP Life Orb Garchomp Stomping Tantrum vs. 32 HP / 0 SP Life Orb Kingambit: 143-172 (69.1 - 83.1%) -- 100.0% to 2HKO
 - KOs 32 SP Life Orb Kingambit Sucker Punch vs. 2 HP / 0 SP Froslassite Froslass-Mega: 237-281 (161.2 - 191.2%) -- 100.0% to OHKO
 
-Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers.
+Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers. Brick Break (over Iron Head) shatters Aurora Veil before it hits and gives Fighting coverage for opposing Kingambit; Gholdengo covers the Fairies Iron Head was for. It raised the head-to-head against the source list from 48% to 57% (10 preparation seeds, pilot pool).
 
 ## Rillaboom @ Assault Vest
 

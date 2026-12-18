@@ -37,9 +37,13 @@ const byPilot = teams.map(() => PILOTS.map(() => [0, 0]));
 const pilotPair = PILOTS.map(() => PILOTS.map(() => [0, 0])); // [w, n] of pilot a vs pilot b, all games
 const pilotStats = Object.fromEntries(PILOTS.map(p => [p, { acts: 0, switch: 0, protect: 0, focus: 0, turns2: 0, games: 0, turns: 0 }]));
 const isG = i => teams[i].group === 'gauntlet';
+// pilotMatrix[i][j][k]: team i's [w, l, t] against team j when team i is piloted by PILOTS[k].
+const pilotMatrix = teams.map(() => teams.map(() => null));
 for (const r of res.values()) {
 	matrix[r.i][r.j] = { w: r.wins[0], l: r.wins[1], t: r.ties };
 	matrix[r.j][r.i] = { w: r.wins[1], l: r.wins[0], t: r.ties };
+	pilotMatrix[r.i][r.j] = r.byPilot[0];
+	pilotMatrix[r.j][r.i] = r.byPilot[1];
 	PILOTS.forEach((_, k) => {
 		for (const [side, me, foe] of [[0, r.i, r.j], [1, r.j, r.i]]) if (isG(foe)) {
 			const [w, l, t] = r.byPilot[side][k]; byPilot[me][k][0] += w + t / 2; byPilot[me][k][1] += w + l + t;
@@ -79,7 +83,7 @@ const pilots = PILOTS.map((p, k) => {
 	return { name: p, wr: +(100 * all[0] / all[1]).toFixed(1), vs: Object.fromEntries(PILOTS.map((q, k2) => [q, +(100 * pilotPair[k][k2][0] / pilotPair[k][k2][1]).toFixed(1)])),
 		protect: +(100 * st.protect / st.acts).toFixed(1), switch: +(100 * st.switch / st.acts).toFixed(1), focus: +(100 * st.focus / st.turns2).toFixed(1), turns: +(st.turns / st.games).toFixed(1) };
 });
-const out = { generated: new Date().toISOString(), gamesPerPair: GAMES, seed: SEED, ai: PILOT_ARG, pilotNames: PILOTS, pilots, prep: args.prep !== '0', seconds: secs, totalGames: [...res.values()].reduce((a, r) => a + r.games, 0), teams: teams.map(t => ({ id: t.id, group: t.group, file: path.relative(ROOT, t.file) })), summary, validation, matrix: matrix.map(r => r.map(c => c && [c.w, c.l, c.t])) };
+const out = { generated: new Date().toISOString(), gamesPerPair: GAMES, seed: SEED, ai: PILOT_ARG, pilotNames: PILOTS, pilots, prep: args.prep !== '0', seconds: secs, totalGames: [...res.values()].reduce((a, r) => a + r.games, 0), teams: teams.map(t => ({ id: t.id, group: t.group, file: path.relative(ROOT, t.file) })), summary, validation, matrix: matrix.map(r => r.map(c => c && [c.w, c.l, c.t])), pilotMatrix };
 const outFile = path.resolve(ROOT, args.out ?? 'results/tournament.json');
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, JSON.stringify(out, null, 1));

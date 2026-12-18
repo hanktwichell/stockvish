@@ -71,6 +71,24 @@ test('Psychic Terrain blocks priority into grounded targets', () => {
 	assert.match(b.lines.join('\n'), /Indeedee-F is protected by Psychic Terrain/);
 });
 
+test('Brick Break shatters Aurora Veil before it hits', () => {
+	const A = [mk('Sneasler', ['Brick Break']), mk('Rillaboom', ['Wood Hammer']), mk('Incineroar', ['Flare Blitz']), mk('Heatran', ['Heat Wave'])];
+	const B = [mk('Garchomp', ['Dragon Claw']), mk('Gholdengo', ['Make It Rain']), mk('Primarina', ['Moonblast']), mk('Kingambit', ['Iron Head'])];
+	const b = new Battle([A, B], [new Scripted([[{ move: 'brickbreak', target: { side: 1, slot: 0 } }]]), new Scripted([])], { seed: 1, log: true });
+	b.start();
+	b.sides[1].cond.auroraVeil = 4;
+	b.turn();
+	assert.equal(b.sides[1].cond.auroraVeil, 0);
+	assert.match(b.lines.join('\n'), /Sneasler shattered the screens/);
+	// A Ghost-type target is immune, so the screens stay.
+	const C = [mk('Gengar', ['Shadow Ball']), ...B.slice(1)];
+	const c = new Battle([A, C], [new Scripted([[{ move: 'brickbreak', target: { side: 1, slot: 0 } }]]), new Scripted([])], { seed: 1 });
+	c.start();
+	c.sides[1].cond.auroraVeil = 4;
+	c.turn();
+	assert.ok(c.sides[1].cond.auroraVeil > 0);
+});
+
 test('only one Mega Evolution per side, and Mega Charizard-Y sets sun', () => {
 	const A = [mk('Charizard', ['Heat Wave'], { item: 'Charizardite Y' }), mk('Metagross', ['Iron Head'], { item: 'Metagrossite' }), mk('Sneasler', ['Close Combat']), mk('Heatran', ['Heat Wave'])];
 	const B = [mk('Rillaboom', ['Wood Hammer']), mk('Gholdengo', ['Make It Rain']), mk('Primarina', ['Moonblast']), mk('Kingambit', ['Iron Head'])];

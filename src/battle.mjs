@@ -43,6 +43,8 @@ const SEEDS = { grassyseed: ['grassy', 'def'], electricseed: ['electric', 'def']
 const INTIMIDATE_IMMUNE = new Set(['clearbody', 'innerfocus', 'oblivious', 'owntempo', 'scrappy', 'hypercutter', 'whitesmoke', 'fullmetalbody']);
 const DROP_IMMUNE = new Set(['clearbody', 'whitesmoke', 'fullmetalbody']);
 const SPREAD = new Set(['allAdjacentFoes', 'allAdjacent']);
+// Moves that shatter Reflect, Light Screen and Aurora Veil on the target's side before hitting.
+export const SCREEN_BREAKERS = new Set(['brickbreak', 'psychicfangs', 'ragingbull']);
 const SINGLE_FOE = new Set(['normal', 'any', 'adjacentFoe', 'randomNormal']);
 const CHARGE_MOVES = { solarbeam: 'sun', solarblade: 'sun', electroshot: 'rain', meteorbeam: null };
 const SETUP_BOOST_STATS = ['atk', 'def', 'spa', 'spd', 'spe'];
@@ -664,6 +666,11 @@ export class Battle {
 			const type = this.moveType(mon, mv);
 			if (Dex.effectiveness(type, target.types) === 0) return null;
 			return this.applyHit(mon, target, mv, moveId, 50, 1);
+		}
+		// Brick Break & co. remove the target side's screens first (unless the target is immune to the move's type).
+		if (SCREEN_BREAKERS.has(moveId) && target.side !== mon.side && Dex.effectiveness(this.moveType(mon, mv), target.types) !== 0) {
+			const c = target.side.cond;
+			if (c.auroraVeil || c.reflect || c.lightScreen) { c.auroraVeil = c.reflect = c.lightScreen = 0; this.log(`  ${mon.name} shattered the screens`); }
 		}
 		const critStage = (mv.critRatio || 1) - 1 + (mon.item === 'scopelens' ? 1 : 0) + (mon.ability === 'superluck' ? 1 : 0);
 		const crit = [1 / 24, 1 / 8, 1 / 2, 1][Math.min(3, critStage)] > this.rng.next();

@@ -3,7 +3,8 @@
 // pilot pool: every team piloted by every play style in turn).
 import fs from 'node:fs';
 import path from 'node:path';
-import { wilson, pearson, spearman } from '../src/tournament.mjs';
+import { wilson, pearson, spearman, loadTeamFile } from '../src/tournament.mjs';
+import { analyze } from '../src/rating.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'results/tournament-pool.json'), 'utf8'));
@@ -73,6 +74,47 @@ for (const id of [...ours, ...gauntlet].sort((x, y) => (mean(y, SEARCH) - mean(y
 L('');
 L('Teams near the top of the last column gain most from careful play (they rate low under simple pilots, and real players will do better with them than the pooled number says); teams near the bottom win on raw power that any pilot gets out of them.');
 L('');
+// ---- Strength of schedule -------------------------------------------------------------
+const A = analyze(R, { threatsFile: path.join(ROOT, 'meta/threats.txt'), loadSets: f => loadTeamFile(path.join(ROOT, f)).sets });
+const AT = Object.fromEntries(A.teams.map(t => [t.id, t]));
+const NAME = id => ours.includes(id) ? `★ **${id}**` : id;
+L('## Against the strong part of the meta');
+L('');
+L('Every team plays the same 17 lists, but some of those lists are weak in this simulator, and a team could pile up wins against them. This section checks that, three ways:');
+L('');
+L('- **Strength-adjusted**: a Bradley-Terry rating fitted to every game between the 23 real teams (ours against each other and against the gauntlet, and the gauntlet lists against each other), shown as the expected win rate against the average gauntlet list. A win over a strong list counts for more than a win over a weak one.');
+L('- **vs strongest / weakest half**: win rate against the 8 strongest and the 8 or 9 weakest gauntlet lists by that rating (a list never plays itself).');
+L('- **Meta-weighted**: win rate against the gauntlet with each list weighted by the mean tournament usage of its six Pokémon (from `meta/threats.txt`; Pokémon outside the top 25 count as 3%), as a stand-in for how often you would face something like it.');
+L('');
+L(`The strongest half of the gauntlet by rating: ${A.gauntletByStrength.slice(0, 8).map(g => `${g.id} (${pct(g.strength)})`).join(', ')}.`);
+L('');
+L('| # | Team | Win rate, all lists | Strength-adjusted | vs strongest half | vs weakest half | Meta-weighted |');
+L('|---|---|---|---|---|---|---|');
+for (const t of [...A.teams].sort((a, b) => b.bt - a.bt)) L(`| ${t.btRank} | ${NAME(t.id)} | ${pct(t.all)} | ${pct(t.bt)} | ${pct(t.vsTop)} | ${pct(t.vsBottom)} | ${pct(t.weighted)} |`);
+L('');
+L('### By pilot style, against the strongest half');
+L('');
+L('Each cell is the team\'s win rate against the 8 strongest gauntlet lists when that style plays it (opponents\' pilots drawn from the whole pool), with its rank among the 23 teams under the same style.');
+L('');
+L(`| Team | ${P.join(' | ')} |`);
+L(`|---|${P.map(() => '---').join('|')}|`);
+for (const t of [...A.teams].sort((a, b) => b.vsTop - a.vsTop)) L(`| ${NAME(t.id)} | ${P.map(p => `${pct(t.pilots[p].top)} (#${t.pilots[p].rank})`).join(' | ')} |`);
+L('');
+L('### Our teams, matchup by matchup and pilot by pilot');
+L('');
+L('Opponents sorted from strongest to weakest. "Strength" is the opponent\'s strength-adjusted rating; "Meta weight" its mean usage share. The pilot columns are our team\'s win rate when that style plays it.');
+L('');
+for (const id of ours) {
+	const t = AT[id];
+	L(`<details><summary><b>${id}</b>: ${pct(t.vsTop)}% vs the strongest half, ${pct(t.vsBottom)}% vs the weakest half</summary>`);
+	L('');
+	L(`| Opponent | Strength | Meta weight | Pooled | ${P.join(' | ')} |`);
+	L(`|---|---|---|---|${P.map(() => '---').join('|')}|`);
+	for (const o of t.opps) L(`| ${o.id} | ${pct(o.strength)} | ${o.weight == null ? '—' : pct(o.weight)} | **${pct(o.wr)}** | ${o.pilots.map(x => pct(x)).join(' | ')} |`);
+	L('');
+	L('</details>');
+	L('');
+}
 L('## Spread ablation: do the Stat Point spreads matter?');
 L('');
 L('Each of our teams was copied with identical Pokémon, items, moves and natures but "standard" spreads (`scripts/make-ablation.mjs`: 2/32/32 attackers, 32 HP + attack for slow Pokémon, 32 HP/32 SpD for support). Both versions play the same gauntlet, and also play each other directly.');

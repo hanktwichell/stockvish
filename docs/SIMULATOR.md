@@ -26,7 +26,7 @@ evidence from a model, with the limits listed below.
 - Every hit goes through `calcDamage`: STAB, type chart, spread ×0.75, weather, terrain, crits (with crit stages), random rolls, burn.
 - Items: Life Orb, Choice items, type boosters, Expert Belt, resist berries, Assault Vest.
 - Abilities: -ate abilities, Adaptability, Tough Claws, Sheer Force, Sand Force, Supreme Overlord, Dragon's Maw, Transistor, Liquid Voice, and others.
-- Screens, Aurora Veil, Helping Hand, Friend Guard and Fairy Aura.
+- Screens, Aurora Veil, Helping Hand, Friend Guard and Fairy Aura. Brick Break, Psychic Fangs and Raging Bull shatter the target side's screens before they hit (not into a target immune to their type); the AI values a break by the screen turns it removes. Before Dec 18 2026 screens could not be broken, which flattered the veil lists.
 - Variable-power moves: Last Respects, Rage Fist, Expanding Force (spread in Psychic Terrain), Body Press, Weather Ball.
 
 **Protection and redirection**

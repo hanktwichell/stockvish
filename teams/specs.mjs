@@ -268,7 +268,7 @@ export const TEAMS = [
 	{
 		id: 'salamence-kingambit-arcanine',
 		name: 'Mega Salamence / Kingambit / Arcanine-Hisui',
-		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners.',
+		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners; Specs Gholdengo over the source list\'s Mega Raichu-Y.',
 		members: [
 			{
 				tune: true,
@@ -283,8 +283,17 @@ export const TEAMS = [
 			},
 			{
 				tune: true,
-				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Fake Out', 'Zap Cannon', 'Focus Blast', 'Protect'] },
+				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
+					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
+				notes: 'Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass.',
+				optimize: {
+					natures: ['Modest'], vary: ['hp', 'def', 'spa', 'spd', 'spe'], objective: 'spa',
+					benches: [
+						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
+						{ survive: { attacker: T('Froslass'), move: 'Shadow Ball' } },
+						{ survive: { attacker: T('Rillaboom'), move: 'High Horsepower', field: GRASSY } },
+					],
+				},
 			},
 			{
 				tune: true,
@@ -294,7 +303,7 @@ export const TEAMS = [
 			},
 			{
 				set: { species: 'Kingambit', item: 'Life Orb', ability: 'Defiant',
-					moves: ['Kowtow Cleave', 'Sucker Punch', 'Iron Head', 'Protect'] },
+					moves: ['Kowtow Cleave', 'Sucker Punch', 'Brick Break', 'Protect'] },
 				optimize: {
 					natures: ['Adamant'], vary: ['hp', 'atk', 'def', 'spd'], objective: 'atk',
 					benches: [
@@ -303,7 +312,7 @@ export const TEAMS = [
 						{ ko: { defender: T('Froslass'), move: 'Sucker Punch', minChance: 0.5 } },
 					],
 				},
-				notes: 'Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers.',
+				notes: 'Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers. Brick Break (over Iron Head) shatters Aurora Veil before it hits and gives Fighting coverage for opposing Kingambit; Gholdengo covers the Fairies Iron Head was for. It raised the head-to-head against the source list from 48% to 57% (10 preparation seeds, pilot pool).',
 			},
 			{
 				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',

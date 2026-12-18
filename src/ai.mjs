@@ -15,6 +15,7 @@
 // turns ahead whenever Trick Room is at stake.
 import { Dex, toID } from './dex.mjs';
 import { makePokemon, calcDamage, isGrounded } from './damage.mjs';
+import { SCREEN_BREAKERS } from './battle.mjs';
 
 const SETUP = new Set(['calmmind', 'nastyplot', 'swordsdance', 'dragondance', 'bulkup', 'irondefense', 'coil', 'quiverdance', 'shellsmash', 'agility']);
 const PROTECT = new Set(['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'silktrap', 'burningbulwark']);
@@ -319,6 +320,10 @@ export class HeuristicAI {
 		const ally = battle.ally(m);
 		if (spread && mv.target === 'allAdjacent' && ally) victims.push(ally);
 		const pri = battle.priorityOf(m, id);
+		// A screen breaker hits as if the screens were gone, and removing them is worth the
+		// damage the screens would have absorbed from our side over their remaining turns.
+		const fc = t?.side.cond;
+		const breaks = !!(t && SCREEN_BREAKERS.has(id) && fc && (fc.auroraVeil || fc.reflect || fc.lightScreen) && Dex.effectiveness(battle.moveType(m, mv), t.types) !== 0);
 		let value = 0, ko = false;
 		for (const v of victims) {
 			const isAlly = v.side === m.side;
@@ -327,7 +332,9 @@ export class HeuristicAI {
 			let dmg;
 			if (mv.damage === 'level') dmg = Dex.effectiveness(mv.type, v.types) === 0 ? 0 : 50;
 			else {
-				const r = calcDamage(m, v, id, battle.calcField(m, v), { fast: true, spreadHit: victims.length > 1, faintedAllies: m.side.fainted, timesHit: m.timesHit });
+				let fld = battle.calcField(m, v);
+				if (breaks) fld = { ...fld, defenderSide: { ...fld.defenderSide, auroraVeil: false, reflect: false, lightScreen: false } };
+				const r = calcDamage(m, v, id, fld, { fast: true, spreadHit: victims.length > 1, faintedAllies: m.side.fainted, timesHit: m.timesHit });
 				if (r.effectiveness === 0) { value -= r.immuneAbility ? 15 : 0; continue; }
 				dmg = avg(r.rolls);
 				if (r.rolls[0] >= v.hp) ko = !isAlly;
@@ -342,6 +349,7 @@ export class HeuristicAI {
 			if (isSetterThreat(battle, v)) weight += 0.5;
 			value += acc * (frac * 100 + (dmg >= v.hp ? 45 : 0)) * weight;
 		}
+		if (breaks) value += 12 * Math.min(3, Math.max(fc.auroraVeil, fc.reflect, fc.lightScreen));
 		if (value === 0 && !spread) return null;
 		if (id === 'fakeout' || id === 'firstimpression') {
 			if (m.activeTurns > 1) return null;
