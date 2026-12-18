@@ -14,6 +14,28 @@ const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');
 const maxShow = args.includes('--max') ? +args[args.indexOf('--max') + 1] : 5;
 
+// Imprison disables "hidden" moves: Showdown's request still offers them and wants a target, then makes the
+// Pokémon Struggle anyway. Our sim offers Struggle ("move 1", no target). When Showdown will Struggle, retry
+// with a target added to each targetless move choice of such a Pokémon.
+function struggleRetry(battle, s, c) {
+  if (!/needs a target/.test(battle.sides[s].choice.error || '')) return false;
+  const side = battle.sides[s];
+  const parts = c.split(',').map(x => x.trim());
+  const opts = parts.map((part, k) => {
+    const mon = side.active[k];
+    if (/^move \d+$/.test(part) && mon && mon.getMoves().length === 0) {
+      return [1, 2, -1, -2].map(t => `${part} ${t}`);
+    }
+    return [part];
+  });
+  const combos = opts.reduce((acc, o) => acc.flatMap(a => o.map(x => a.concat([x]))), [[]]);
+  for (const combo of combos) {
+    side.clearChoice();
+    if (battle.choose(`p${s + 1}`, combo.join(', '))) return true;
+  }
+  return false;
+}
+
 function fixedPrng(f) {
   const prng = new sim.PRNG();
   prng.random = function (from, to) {
@@ -69,7 +91,7 @@ function compare(mine, sd) {
       if (mine.sides[s][k] !== sd.sides[s][k]) diffs.push(`p${s + 1}.${k}: ours ${mine.sides[s][k]} sd ${sd.sides[s][k]}`);
     }
     for (const m of mine.sides[s].mons) {
-      const o = sd.sides[s].mons.find(x => sim.toID(x.set) === sim.toID(m.set) || sim.toID(x.species) === sim.toID(m.species));
+      const o = sd.sides[s].mons.find(x => sim.toID(x.set) === sim.toID(m.set)) || sd.sides[s].mons.find(x => sim.toID(x.species) === sim.toID(m.species));
       if (!o) { diffs.push(`p${s + 1}: ${m.species} missing in Showdown`); continue; }
       for (const k of ['species', 'hp', 'maxhp', 'status', 'fainted', 'active', 'boosts', 'item', 'pp']) {
         if (k === 'pp' && (m.pp === undefined || m.fainted)) continue;
@@ -118,7 +140,9 @@ function runGame(g) {
           continue;
         }
         if (!want) return fail(i, `we choose for p${s + 1} (${c}) but Showdown waits`);
-        if (!battle.choose(`p${s + 1}`, c)) return fail(i, `choice rejected for p${s + 1}: "${c}": ${battle.sides[s].choice.error}`);
+        if (!battle.choose(`p${s + 1}`, c) && !struggleRetry(battle, s, c)) {
+          return fail(i, `choice rejected for p${s + 1}: "${c}": ${battle.sides[s].choice.error}`);
+        }
       }
     }
     const sd = sdState(battle);

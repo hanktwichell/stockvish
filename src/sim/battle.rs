@@ -73,6 +73,7 @@ impl Battle {
             move_not_fail: false,
             bouncing: false,
             pp_caller: None,
+            last_am: None,
             destiny_bond_repeat: false,
             status_from_hazard: false,
             ability_order: 0,
@@ -1521,12 +1522,10 @@ impl Battle {
                 m.vol.helping_hand = 0;
                 m.vol.follow_me = false;
                 m.vol.rage_powder = false;
-                m.vol.endure = false;
                 m.vol.beak_blast = false;
                 m.vol.focus_punch = false;
                 m.vol.focus_lost = false;
                 m.vol.magic_coat = false;
-                m.vol.charge = m.vol.charge && false;
                 m.vol.quash = false;
                 m.vol.round_boost = false;
                 if !m.vol.stall_active {
@@ -1594,6 +1593,13 @@ impl Battle {
                         return;
                     }
                 }
+            }
+        }
+        // Endure (a duration-1 volatile with no residual order) ends after everything else: it still holds
+        // against a Future Sight landing this turn
+        for p in Battle::all_positions() {
+            if let Some(m) = self.mon_mut(p) {
+                m.vol.endure = false;
             }
         }
         // order 4: Wish
@@ -1903,15 +1909,19 @@ impl Battle {
                 }
             }
             (9, _) => {
-                if matches!(m.status, Status::Psn | Status::Tox) && self.ability(p) != k.a_magicguard {
-                    if self.ability(p) == k.a_poisonheal {
-                        self.heal(cx, p, maxhp / 8);
-                    } else if m.status == Status::Psn {
-                        self.damage(cx, p, (maxhp / 8).max(1), Cause::Status);
+                if matches!(m.status, Status::Psn | Status::Tox) {
+                    // tox's stage rises even when Magic Guard or Poison Heal stops the damage
+                    let dmg = if m.status == Status::Psn {
+                        (maxhp / 8).max(1)
                     } else {
                         let stage = (m.status_turns + 1).min(15);
                         self.mm(p).status_turns = stage;
-                        self.damage(cx, p, (maxhp / 16).max(1) * stage as u32, Cause::Status);
+                        (maxhp / 16).max(1) * stage as u32
+                    };
+                    if self.ability(p) == k.a_poisonheal {
+                        self.heal(cx, p, maxhp / 8);
+                    } else if self.ability(p) != k.a_magicguard {
+                        self.damage(cx, p, dmg, Cause::Status);
                     }
                 }
             }

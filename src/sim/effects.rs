@@ -1111,7 +1111,9 @@ impl Battle {
                 return false;
             }
         }
-        let t = cx.rng.range(2, 6) as u8;
+        // Axe Kick's confusion lasts at least 3 turns
+        let min = if mv == Some(k.m_axekick) { 3 } else { 2 };
+        let t = cx.rng.range(min, 6) as u8;
         self.mm(p).vol.confusion = t;
         cx.add(|| format!("|-start|{}|confusion", self.ident(p)));
         if self.item(p) == k.i_persimberry || self.item(p) == k.i_lumberry {

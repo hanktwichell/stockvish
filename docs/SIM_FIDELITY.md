@@ -30,6 +30,7 @@ value f.
 | batch 12 | 12 | 200 | 200 | 200 |
 | batch 13 | 13, 14 | 200 | 200 | 200 |
 | batch 14 | 15 | 200 | 200 | 200 |
+| batch 15 | 16, 17 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -175,6 +176,21 @@ value f.
   Healing Wish and Lunar Dance wait in the slot for the switch-in (and fail with nothing to switch in); Disguise takes
   a confusion self-hit; the Leppa Berry; Imprison, Torment, Heal Block, Aqua Ring, Dragon Cheer, Syrup Bomb, Ingrain
   and Tar Shot fail when already in place (Psychic Noise's Heal Block keeps its count).
+- Batch 15: fuzz seed 1 from 197 / 192 / 182 to 200 / 200 / 197 of 200; the real teams 300/300/300 at seeds 1111,
+  1212, 1818 and 1919, the generated sample 200/200/200 at seeds 16 and 17, the Outrage teams 100/100/100 at seed 10.
+  Fixed: Charge lasts until the next Electric move (it ended each turn), and a missed one ends it too; the Metronome
+  item's count is gone for good once a move is used while the item doesn't work (Magic Room); a grounded Flying type
+  (Smack Down, Gravity) is hit by Ground moves; Gravity pulls down a Pokémon in Fly or Bounce and cancels the attack;
+  Lightning Rod, Volt Absorb, Motor Drive, Storm Drain and Water Absorb take status moves of their type too (Eerie
+  Impulse, Soak); Growth gives +2 in sun; Body Press under Wonder Room (Def with Sp. Def's boosts); Analytic ignores a
+  Pokémon that fainted before its turn; Uproar wakes sleepers only when it hits; Endure still holds against a Future
+  Sight landing at the end of the turn; Axe Kick's confusion lasts at least 3 turns; Toxic's counter rises under Magic
+  Guard and Poison Heal; Sheer Force's Life Orb exemption needs the ability still there after the hit (Mummy); a
+  Coaching aimed at its own slot after an Ally Switch has no target; Sticky Hold lets a fainted holder's item go
+  (Thief, Pickpocket after a recoil KO), stops Knock Off and makes its holder immune to Trick. Added: Damp, Aroma
+  Veil, Plus and Minus. The test driver now finds the original Pokémon by its set before its species (a Ditto
+  transformed into a teammate's species was compared with it), and gives a target to a Struggle forced by Imprison's
+  hidden disable (Showdown asks for one before it makes the Pokémon Struggle).
 
 ## Known remaining mismatches
 
@@ -190,7 +206,6 @@ the random games to have shown a mismatch:
 - Emergency Exit after a switch-in's hazard damage (Showdown's runSwitch EmergencyExit) isn't implemented.
 - Magician isn't implemented (its holders always carry an item in these teams); Frisk only logs.
 - Steel Roller hitting a Substitute (onAfterSubDamage clearing the terrain) isn't handled.
-- Sticky Hold against Knock Off.
 - A chosen switch by a Pokémon that fainted earlier in the turn, and Mega Evolution of a fainted Pokémon, follow
   the simple path, not Showdown's exact action skipping.
 - Ties in Ally Switch and side-condition ordering aren't shuffled the way Showdown does.

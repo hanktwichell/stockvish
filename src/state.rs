@@ -184,6 +184,9 @@ pub struct Volatiles {
     /// The Metronome item's volatile: the last move and how many times in a row.
     pub metro_last: MoveId,
     pub metro_n: u8,
+    /// The Metronome item's volatile was removed by a move used without the item working: 1 while it still held
+    /// one (Magic Room), 2 without one (a Metronome gained later starts a new volatile).
+    pub metro_off: u8,
     pub no_retreat: bool,
     /// Trace still looking for an ability to copy (its onUpdate).
     pub trace_seek: bool,
@@ -284,6 +287,7 @@ impl Default for Volatiles {
             dragon_cheer: false,
             metro_last: 0,
             metro_n: 0,
+            metro_off: 0,
             no_retreat: false,
             trace_seek: false,
             tar_shot: false,
@@ -666,6 +670,8 @@ pub struct Battle {
     pub bouncing: bool,
     /// Transient: the next use_move is called by this move (Sleep Talk, Copycat...): Pressure takes the caller's PP.
     pub pp_caller: Option<MoveId>,
+    /// The last active move's id and type after ModifyType (what AfterMove sees: a called move's).
+    pub last_am: Option<(MoveId, Type)>,
     /// Transient: the Destiny Bond being used had one still up (its onPrepareHit then fails).
     pub destiny_bond_repeat: bool,
     /// Transient: the status being set comes from Toxic Spikes (Synchronize ignores it).

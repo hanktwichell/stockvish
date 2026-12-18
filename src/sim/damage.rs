@@ -92,8 +92,9 @@ impl Battle {
     /// Showdown's runImmunity for a damaging move: type chart immunity, Ground vs ungrounded.
     pub fn move_immune(&self, src: Pos, target: Pos, am: &ActiveMove) -> bool {
         let k = ids();
-        if am.typ == Type::Ground && !self.is_grounded_vs(target, src, am.id) && am.id != k.m_thousandarrows {
-            return true;
+        if am.typ == Type::Ground {
+            // runImmunity: for Ground only isGrounded counts (a grounded Flying type is hit)
+            return !self.is_grounded_vs(target, src, am.id) && am.id != k.m_thousandarrows && !am.ignore_immunity;
         }
         if am.ignore_immunity {
             return false;
@@ -439,7 +440,12 @@ impl Battle {
     fn moved_last(&self, src: Pos) -> bool {
         // Analytic: no other active Pokémon still to move this turn.
         let q = &self.queue[..self.qlen as usize];
-        !q.iter().any(|a| a.kind == crate::state::ActionKind::Move && !(a.side == src.side && a.slot == src.slot))
+        // (getAllActive leaves out a Pokémon that fainted before its turn came)
+        !q.iter().any(|a| {
+            a.kind == crate::state::ActionKind::Move
+                && !(a.side == src.side && a.slot == src.slot)
+                && self.is_active_alive(Pos { side: a.side, slot: a.slot })
+        })
     }
 
     /// The attacking or defending stat with boosts and Showdown's Modify* event handlers.
@@ -548,7 +554,16 @@ impl Battle {
 
         // stats
         let physical = am.category == Category::Physical;
-        let atk_stat = mv.override_offensive_stat.unwrap_or(if physical { ATK } else { SPA });
+        let mut atk_stat = mv.override_offensive_stat.unwrap_or(if physical { ATK } else { SPA });
+        // Wonder Room's onModifyMove: a defensive offensive stat (Body Press) becomes the other one, which
+        // calculateStat then swaps back: Def itself, with Sp. Def's boosts
+        if self.field.wonder_room > 0 && mv.override_offensive_stat.is_some() {
+            if atk_stat == DEF {
+                atk_stat = SPD;
+            } else if atk_stat == SPD {
+                atk_stat = DEF;
+            }
+        }
         let def_stat = mv.override_defensive_stat.unwrap_or(if physical { DEF } else { SPD });
         let attacker = if mv.override_offensive_target { target } else { src };
         let mut atk_boost = self.m(attacker).boosts[atk_stat - 1];
@@ -595,6 +610,12 @@ impl Battle {
             }
         } else {
             if it == k.i_choicespecs {
+                am_ = chain(am_, modv(1.5));
+            }
+            // Plus / Minus: with an ally that has either
+            if (sa == k.a_plus || sa == k.a_minus)
+                && self.ally_alive(attacker).map_or(false, |q| matches!(self.ability(q), x if x == k.a_plus || x == k.a_minus))
+            {
                 am_ = chain(am_, modv(1.5));
             }
             if sa == k.a_solarpower && self.weather_for(src) == Weather::Sun {
