@@ -77,6 +77,7 @@ impl Battle {
             move_try_ok: false,
             move_orig: 0xFF,
             sub_blocked_all: false,
+            future_displaced: None,
             bouncing: false,
             pp_caller: None,
             sleep_talk_call: false,
@@ -925,6 +926,10 @@ impl Battle {
             self.clear_volatile(s, old as usize);
             let m = &mut self.sides[s].mons[old as usize];
             m.active = false;
+            // switchIn's oldActive: these turn flags go with it (Pickup can't take its used item later this turn)
+            m.used_item_this_turn = false;
+            m.stats_raised_this_turn = false;
+            m.stats_lowered_this_turn = false;
             if m.fainted {
                 m.status = Status::None;
             }
@@ -1595,15 +1600,14 @@ impl Battle {
         } else {
             cx.add(|| format!("|-transform|{}|{}", self.ident(p), self.ident(t)));
         }
-        // setAbility(isTransform): cantsuppress abilities aren't copied; the new one starts
+        // setAbility(isFromFormeChange, isTransform): copied whatever it is (cantsuppress ones too: Disguise); the new
+        // one starts
         let old = self.m(p).ability;
         let na = tm.ability;
-        if !d.ability(na).cant_suppress && !d.ability(old).cant_suppress {
-            self.mm(p).ability = na;
-            self.new_ability_state(p);
-            if old != na {
-                self.ability_on_start(cx, p);
-            }
+        self.mm(p).ability = na;
+        self.new_ability_state(p);
+        if old != na {
+            self.ability_on_start(cx, p);
         }
         true
     }
@@ -2032,8 +2036,10 @@ impl Battle {
         }
         let mut targets = vec![t];
         self.future_src_inactive = inactive;
+        self.future_displaced = swapped.filter(|&o| o != NONE).map(|o| (src, o));
         self.try_spread_move_hit(cx, src, &mut am, &mut targets);
         self.future_src_inactive = false;
+        self.future_displaced = None;
         // futuremove's onEnd: an active source's Life Orb takes its 1/10 whatever the hit did (gen 5+)
         if !inactive && self.is_active_alive(src) && self.item(src) == ids().i_lifeorb && !self.m(src).force_switch {
             let d = (self.m(src).maxhp as u32 / 10).max(1);

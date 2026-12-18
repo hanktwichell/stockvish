@@ -44,6 +44,7 @@ value f.
 | batch 26 | 18 | 200 | 200 | 200 |
 | batch 27 | 18 | 200 | 200 | 200 |
 | batch 28 | 18 | 200 | 200 | 200 |
+| batch 29 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -377,10 +378,31 @@ value f.
   boost is a volatile until the end of the turn: a Future Sight its user set lands with it that turn, and Thief
   and Magician take nothing meanwhile. And a hit that wins the game still runs the end of the hit loop (an
   Eject Button is used up).
+- Batch 29: coverage-fuzz seeds 76 to 90 (76 from 200 / 199 / 198, 77 from 199 / 200 / 200, 79 from
+  200 / 200 / 199, 80 from 200 / 200 / 199, 81 from 199 / 200 / 200, 82 from 199 / 200 / 200, 83 from
+  198 / 199 / 200, 86 from 199 / 200 / 200, 88 from 200 / 200 / 199) to 200 / 200 / 200.
+  Fixed: a Pokémon in the air or underground (Fly, Bounce, Dig, Dive, Phantom Force, Shadow Force) is out of the
+  terrains' reach: Grassy Terrain doesn't halve Earthquake or Bulldoze against it, Misty Terrain doesn't halve
+  Dragon moves or stop its status and confusion (Yawn's sleep among them), and Psychic Terrain doesn't stop
+  priority moves at it. Electric and Misty Terrain treat a Levitate Pokémon as grounded against a Mold Breaker
+  move (Showdown's isGrounded under suppressingAbility), so Electric Terrain stops a Mold Breaker Yawn at it.
+  Sparkling Aria cures the burn of each Pokémon it hit (Shield Dust and Covert Cloak don't stop it; with more than
+  one target it cures every one), unless its user fainted or has Sheer Force. A Pokémon at 0 HP has no onAny,
+  onAlly or onFoe handlers (Showdown's allies() and foes() skip it), so a Misty Explosion or Self-Destruct user's
+  Unaware no longer ignores its targets' stat changes. Friend Guard counts for a Future Sight whose user has left
+  the field when the ally in its place has it. A flung item leaves before the target's own items react (a
+  flung berry before Spicy Spray's status). Switching out clears usedItemThisTurn and the turn's raised and
+  lowered flags, so a Pokémon that switches back in can use Pickup's item again. Stuff Cheeks under Magic Room
+  still raises Defense and uses up the berry without eating it. Transform copies abilities that can't be
+  suppressed, Disguise and Stance Change among them, though a transformed Pokémon's Stance Change never changes
+  its form. A Perish Song made Water by Liquid Voice (or Electric by Galvanize) is absorbed by Water Absorb, Dry
+  Skin, Storm Drain, Volt Absorb, Lightning Rod or Motor Drive (its onHitField runs TryHit for each Pokémon). And Cursed Body disables the move the Pokémon chose (Copycat), not the move
+  Copycat called. The difftest no longer compares who is in or their stat changes once both games have ended
+  with the same winner (Showdown runs Dragon Tail's drag-out after a Rocky Helmet KO has already won the game).
 
 ## Known remaining mismatches
 
-None show up in the 200-game coverage-fuzz runs of seeds 1 to 75, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game coverage-fuzz runs of seeds 1 to 90, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform

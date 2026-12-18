@@ -601,8 +601,8 @@ impl Battle {
                 am.target = Target::RandomNormal;
             }
         }
-        // Stance Change
-        if sa == k.a_stancechange && (am.category != Category::Status || mid == k.m_kingsshield) {
+        // Stance Change (not for a Pokémon that transformed into Aegislash: it has the ability but stays as it is)
+        if sa == k.a_stancechange && self.m(p).transformed.is_none() && (am.category != Category::Status || mid == k.m_kingsshield) {
             let sp = self.m(p).species;
             let want = if mid == k.m_kingsshield { k.s_aegislash } else { k.s_aegislashblade };
             if (sp == k.s_aegislash || sp == k.s_aegislashblade) && sp != want {
@@ -745,6 +745,9 @@ impl Battle {
         {
             self.faint_queue_push(p);
         }
+        if mid == k.m_sparklingaria {
+            self.sparkling_aria_after(cx, p, &am, &targets, result);
+        }
         if result && self.is_active_alive(p) {
             self.after_move_self(cx, p, &am, tm_target);
             if !(am.sheer_force && self.ability(p) == k.a_sheerforce) {
@@ -752,6 +755,37 @@ impl Battle {
             }
         }
         result
+    }
+
+    /// Sparkling Aria's onAfterMove: each hit target (not the user) that got the volatile, or every one when it hit
+    /// more than one, is cured of a burn; without a live user, a hit or with Sheer Force, the volatiles just go.
+    fn sparkling_aria_after(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, targets: &[Pos], result: bool) {
+        let k = ids();
+        let sheer = am.sheer_force && self.ability(p) == k.a_sheerforce;
+        let hit: Vec<Pos> = targets.iter().copied().filter(|&t| self.mon(t).is_some()).collect();
+        if self.is_active_alive(p) && result && !hit.is_empty() && !sheer {
+            let n = hit.len();
+            for t in hit {
+                if t == p || !self.is_active_alive(t) {
+                    continue;
+                }
+                let had = std::mem::replace(&mut self.mm(t).vol.sparkling, false);
+                if (had || n > 1) && self.m(t).status == Status::Brn {
+                    cx.add(|| format!("|-curestatus|{}|brn|[msg]", self.ident(t)));
+                    let m = self.mm(t);
+                    m.status = Status::None;
+                    m.status_turns = 0;
+                }
+            }
+        }
+        for side in 0..2u8 {
+            for slot in 0..2u8 {
+                let q = Pos { side, slot };
+                if self.mon(q).is_some() {
+                    self.mm(q).vol.sparkling = false;
+                }
+            }
+        }
     }
 
     fn modify_type(&self, p: Pos, am: &mut ActiveMove) {
@@ -1319,6 +1353,37 @@ impl Battle {
                     any = true;
                     continue;
                 }
+                // a Liquid Voice (Water) or Galvanize (Electric) Perish Song is absorbed like any move of its type
+                if q != p && !self.ability_ignored(q, Some(p), Some(mid)) {
+                    let h = (self.m(q).maxhp as u32 / 4).max(1);
+                    let absorbed = match am.typ {
+                        Type::Water if qa == k.a_waterabsorb || qa == k.a_dryskin => {
+                            self.heal(cx, q, h);
+                            true
+                        }
+                        Type::Water if qa == k.a_stormdrain => {
+                            self.boost(cx, q, &[0, 0, 1, 0, 0, 0, 0], Some(q), None, false);
+                            true
+                        }
+                        Type::Electric if qa == k.a_voltabsorb => {
+                            self.heal(cx, q, h);
+                            true
+                        }
+                        Type::Electric if qa == k.a_lightningrod => {
+                            self.boost(cx, q, &[0, 0, 1, 0, 0, 0, 0], Some(q), None, false);
+                            true
+                        }
+                        Type::Electric if qa == k.a_motordrive => {
+                            self.boost(cx, q, &[0, 0, 0, 0, 1, 0, 0], Some(q), None, false);
+                            true
+                        }
+                        _ => false,
+                    };
+                    if absorbed {
+                        any = true;
+                        continue;
+                    }
+                }
                 if self.m(q).vol.perish == 0 {
                     self.mm(q).vol.perish = 4;
                     any = true;
@@ -1683,7 +1748,7 @@ impl Battle {
                 return false;
             }
             // Psychic Terrain blocks priority moves at grounded foes
-            if foe && self.field.terrain == Terrain::Psychic && am.priority > 0 && self.is_grounded(t) {
+            if foe && self.field.terrain == Terrain::Psychic && am.priority > 0 && self.is_grounded(t) && !self.semi_inv(t) {
                 cx.add(|| format!("|-activate|{}|move: Psychic Terrain", self.ident(t)));
                 return false;
             }
@@ -1846,7 +1911,7 @@ impl Battle {
                 return false;
             }
             // Electric Terrain's onTryAddVolatile stops it; Misty Terrain only stops the sleep when it comes
-            if self.is_grounded(t) && self.field.terrain == Terrain::Electric && !self.is_semi_invulnerable(t, p) {
+            if self.is_grounded_vs(t, p, mid) && self.field.terrain == Terrain::Electric && !self.is_semi_invulnerable(t, p) {
                 return false;
             }
         }
@@ -1969,7 +2034,7 @@ impl Battle {
         // accuracy / evasion stages (Unaware on either side zeroes the other's stage)
         let mut boost = if ta == k.a_unaware { 0 } else { (self.m(p).boosts[B_ACC] as i32).clamp(-6, 6) };
         if !mv.ignore_evasion && sa != k.a_mindseye && sa != k.a_keeneye && sa != k.a_illuminate {
-            let eva = if sa == k.a_unaware { 0 } else { self.m(t).boosts[B_EVA] as i32 };
+            let eva = if sa == k.a_unaware && self.m(p).hp > 0 { 0 } else { self.m(t).boosts[B_EVA] as i32 };
             boost -= eva;
         }
         let boost = boost.clamp(-6, 6);
@@ -2529,7 +2594,8 @@ impl Battle {
                 let shielded = !sub_hit[j] && t != p && (ta == k.a_shielddust || self.item(t) == k.i_covertcloak);
                 for (si, sec) in secondaries.iter().enumerate() {
                     // Shield Dust / Covert Cloak's ModifySecondaries drops all but self effects (never rolled)
-                    if shielded && sec.self_boosts.is_none() {
+                    // (dustproof secondaries, Sparkling Aria's, stay)
+                    if shielded && sec.self_boosts.is_none() && sec.volatile.as_deref() != Some("sparklingaria") {
                         continue;
                     }
                     let roll = cx.random(100);
@@ -2784,6 +2850,10 @@ impl Battle {
             }
         }
         match v {
+            "sparklingaria" => {
+                self.mm(t).vol.sparkling = true;
+                true
+            }
             "flinch" => {
                 // flinching only works if the target hasn't moved yet
                 if self.queued_move(t).is_some() {
@@ -2897,7 +2967,8 @@ impl Battle {
                 {
                     return false;
                 }
-                if self.field.terrain == Terrain::Electric && self.is_grounded(t) && !self.is_semi_invulnerable(t, p) {
+                if self.field.terrain == Terrain::Electric && self.is_grounded_vs(t, p, mid) && !self.is_semi_invulnerable(t, p) {
+                    cx.add(|| format!("|-activate|{}|move: Electric Terrain", self.ident(t)));
                     return false;
                 }
                 if t != p && self.sides[t.side as usize].cond.safeguard > 0 && self.ability(p) != k.a_infiltrator {
@@ -3611,13 +3682,23 @@ impl Battle {
             return Some(self.transform_into(cx, p, t, false));
         }
         // Stuff Cheeks' onTry: eat the held berry, then +2 Defense
+        // (onTry reads the held item as it is, Magic Room or not; onHit boosts first, then eatItem(true), whose Eat
+        // event is suppressed while the item is ignored: the berry goes, its effect doesn't happen)
         if mid == k.m_stuffcheeks {
-            let it = self.item(p);
+            let it = self.m(p).item;
             if it == NO_ITEM || !dex().item(it).is_berry {
                 return Some(false);
             }
-            self.eat_item_forced(cx, p);
-            self.boost(cx, p, &[0, 2, 0, 0, 0, 0, 0], Some(p), Some(mid), false);
+            if !self.boost(cx, p, &[0, 2, 0, 0, 0, 0, 0], Some(p), Some(mid), false) {
+                self.move_not_fail = true;
+                return Some(false);
+            }
+            if self.item(p) == NO_ITEM {
+                cx.add(|| format!("|-enditem|{}|{}|[eat]", self.ident(p), dex().item(it).name));
+                self.consume_item(cx, p);
+            } else {
+                self.eat_item_forced(cx, p);
+            }
             return Some(true);
         }
         // Conversion 2: a random type (alphabetical order) resisting or immune to the target's last move's type
@@ -4216,11 +4297,15 @@ impl Battle {
             if ta == k.a_cursedbody && self.is_active_alive(p) && self.m(p).vol.disable_turns == 0 && am.id != k.m_struggle
                 && !dex().mv(am.id).has(flags::FUTUREMOVE) && cx.chance(3, 10)
                 && ![Some(p), self.ally_alive(p)].into_iter().flatten().any(|q| self.is_active_alive(q) && self.ability(q) == k.a_aromaveil)
-                // (disable's onStart fails if the move is out of PP)
-                && self.m(p).move_slot(am.id).map_or(true, |s| self.m(p).pp[s] > 0)
             {
-                self.mm(p).vol.disable_turns = 4;
-                self.mm(p).vol.disable_move = am.id;
+                // disable's onStart: the attacker's lastMove (the calling move for one Copycat called), not if it
+                // hasn't moved or that move is out of PP
+                if let Some(lm) = self.m(p).last_move {
+                    if self.m(p).move_slot(lm).map_or(true, |s| self.m(p).pp[s] > 0) {
+                        self.mm(p).vol.disable_turns = 4;
+                        self.mm(p).vol.disable_move = lm;
+                    }
+                }
             }
             if ta == k.a_toxicdebris && am.category == Category::Physical {
                 let s = if p.side == t.side { 1 - p.side as usize } else { p.side as usize };

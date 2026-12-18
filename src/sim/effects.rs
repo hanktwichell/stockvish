@@ -88,6 +88,12 @@ impl Battle {
     }
 
     /// Effective ability of `target` when hit by a move from `src` (NO_ABILITY if ignored).
+    /// Showdown's isSemiInvulnerable: in the air, underground or underwater, or vanished (a charging Fly, Bounce, Dig,
+    /// Dive, Phantom Force or Shadow Force).
+    pub fn semi_inv(&self, p: Pos) -> bool {
+        self.mon(p).and_then(|m| m.vol.charging).map_or(false, |(cm, _)| super::moves::two_turn(cm) == Some(true))
+    }
+
     pub fn target_ability(&self, target: Pos, src: Pos, mv: MoveId) -> AbilityId {
         if self.ability_ignored(target, Some(src), Some(mv)) {
             NO_ABILITY
@@ -534,6 +540,11 @@ impl Battle {
         let k = ids();
         if !self.is_active_alive(p) {
             return;
+        }
+        // the fling volatile's onUpdate comes before the item's (a Condition's subOrder): a flung berry is gone
+        // before a status from the hit (Spicy Spray) can be cured by it
+        if self.m(p).vol.fling {
+            self.fling_item_leaves(cx, p);
         }
         let it = self.item(p);
         if it == NO_ITEM {
@@ -1199,8 +1210,12 @@ impl Battle {
         if blocked {
             return false;
         }
-        // terrains (grounded targets)
-        if self.is_grounded(p) {
+        // terrains (grounded targets, not semi-invulnerable ones; a Mold Breaker move's target loses Levitate)
+        let grounded = match (src, mv) {
+            (Some(s), Some(m)) => self.is_grounded_vs(p, s, m),
+            _ => self.is_grounded(p),
+        };
+        if grounded && !self.semi_inv(p) {
             if self.field.terrain == Terrain::Misty {
                 return false;
             }
@@ -1278,7 +1293,11 @@ impl Battle {
         if ab == k.a_owntempo {
             return false;
         }
-        if self.is_grounded(p) && self.field.terrain == Terrain::Misty {
+        let grounded = match (src, mv) {
+            (Some(s), Some(m)) => self.is_grounded_vs(p, s, m),
+            _ => self.is_grounded(p),
+        };
+        if grounded && !self.semi_inv(p) && self.field.terrain == Terrain::Misty {
             return false;
         }
         if let Some(s) = src {

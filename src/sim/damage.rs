@@ -445,10 +445,12 @@ impl Battle {
             Terrain::Electric if am.typ == Type::Electric && self.is_grounded(src) => m = chain(m, 5325),
             Terrain::Grassy if am.typ == Type::Grass && self.is_grounded(src) => m = chain(m, 5325),
             Terrain::Psychic if am.typ == Type::Psychic && self.is_grounded(src) => m = chain(m, 5325),
-            Terrain::Misty if am.typ == Type::Dragon && self.is_grounded(target) => m = chain(m, 2048),
+            Terrain::Misty if am.typ == Type::Dragon && self.is_grounded(target) && !self.semi_inv(target) => m = chain(m, 2048),
             _ => {}
         }
-        if self.field.terrain == Terrain::Grassy && (am.id == k.m_earthquake || am.id == k.m_bulldoze) && self.is_grounded(target) {
+        // (not against a semi-invulnerable target: Earthquake into Dig)
+        let semi = t.vol.charging.map_or(false, |(cm, _)| super::moves::two_turn(cm) == Some(true));
+        if self.field.terrain == Terrain::Grassy && (am.id == k.m_earthquake || am.id == k.m_bulldoze) && self.is_grounded(target) && !semi {
             m = chain(m, 2048);
         }
         let _ = t;
@@ -594,7 +596,8 @@ impl Battle {
         if ta == k.a_unaware {
             atk_boost = 0;
         }
-        if sa == k.a_unaware || mv.ignore_defensive {
+        // (a user at 0 HP, Misty Explosion's or Self-Destruct's, has no onAny handlers: its Unaware is gone)
+        if (sa == k.a_unaware && self.m(src).hp > 0) || mv.ignore_defensive {
             def_boost = 0;
         }
         if crit {
@@ -822,7 +825,14 @@ impl Battle {
         if ta == k.a_auraguard && am.has(flags::CONTACT) {
             m = chain(m, 2048);
         }
-        if let Some(a) = self.ally_alive(target) {
+        // (an inactive Future Sight user borrowing the target's ally's slot: the ally moved out still guards)
+        let displaced = self.future_displaced.filter(|&(q, _)| q.side == target.side && q != target);
+        if let Some((q, ti)) = displaced {
+            let dm = &self.sides[q.side as usize].mons[ti as usize];
+            if dm.hp > 0 && dm.ability == k.a_friendguard && !dm.vol.ability_suppressed {
+                m = chain(m, 3072);
+            }
+        } else if let Some(a) = self.ally_alive(target) {
             if self.ability(a) == k.a_friendguard && !self.ability_ignored(a, Some(src), Some(am.id)) {
                 m = chain(m, 3072);
             }

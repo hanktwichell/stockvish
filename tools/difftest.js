@@ -98,6 +98,9 @@ function compare(mine, sd) {
         if (k === 'pp' && (m.pp === undefined || m.fainted)) continue;
         if (k === 'active' && m.fainted) continue;
         if (k === 'status' && m.fainted) continue;
+        // Showdown still runs a move's drag-out after the game is won (Dragon Tail into Rocky Helmet's last KO):
+        // who is in and their boosts no longer matter once both games have ended with the same winner
+        if ((k === 'active' || k === 'boosts') && mine.ended && sd.ended && mine.winner === sd.winner) continue;
         if (JSON.stringify(m[k]) !== JSON.stringify(o[k])) {
           diffs.push(`p${s + 1} ${m.species}.${k}: ours ${JSON.stringify(m[k])} sd ${JSON.stringify(o[k])}`);
         }

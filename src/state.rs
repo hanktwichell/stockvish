@@ -84,6 +84,8 @@ pub struct Volatiles {
     /// The 'gem' volatile (duration 1: a Gem used up this turn): every move of the user until the end of the turn
     /// gets x1.3, a Future Sight landing at the end of it too; Thief and Magician take nothing meanwhile.
     pub gem: bool,
+    /// Sparkling Aria's volatile, until the move ends
+    pub sparkling: bool,
     /// Disguise took a hit; Mimikyu changes forme on the next Update.
     pub disguise_busted: bool,
     /// Ghost-type Curse: a quarter of max HP each turn.
@@ -241,6 +243,7 @@ impl Default for Volatiles {
         Volatiles {
             protect: ProtectKind::None,
             gem: false,
+            sparkling: false,
             disguise_busted: false,
             berserk_hold: false,
             curse: false,
@@ -737,6 +740,9 @@ pub struct Battle {
     pub move_orig: u8,
     /// The last spreadMoveHit's targets were all stopped by substitutes (a status move): no runMoveEffects.
     pub sub_blocked_all: bool,
+    /// A Future Sight from an inactive user borrows a slot of its side: the slot and the team index of the
+    /// Pokémon moved out of it meanwhile (the target's real ally, for Friend Guard).
+    pub future_displaced: Option<(Pos, u8)>,
     /// Transient: the next use_move is a move bounced by Magic Bounce / Magic Coat.
     pub bouncing: bool,
     /// Transient: the next use_move is called by this move (Sleep Talk, Copycat...): Pressure takes the caller's PP.
