@@ -22,7 +22,9 @@ One command per line on stdin:
 | `vgc` | `id name ...`, `vgcok` |
 | `isready` | `readyok` |
 | `position <state JSON>` | nothing (`info error ...` if the state is bad) |
-| `go movetime MS [threads N] [dets K]` | `info ...`, `bestmove <Showdown choice>`, `policy [{"choice","p"}...]` |
+| `go movetime MS [threads N] [dets K] [human X]` | `info ...`, `bestmove <Showdown choice>`, `policy [{"choice","p"}...]` |
+| `oppdid A B` | `info belief P` (the adaptive prior, below) |
+| `newgame` | nothing (resets the adaptive prior; `teampreview` does too) |
 | `teampreview <state JSON> [movetime MS] [threads N]` | `bestmove team 1234...`, `policy [...]` |
 | `quit` | |
 
@@ -52,6 +54,14 @@ information the search plays against (default 4 with `"cts": true`, 2 with open 
   (engine) the search assumes the opponent plays that model with probability X and its best otherwise (a restricted
   Nash response: each cell's value becomes X x the row's value against the model + (1-X) x the cell's), and
   samples where the model plays.
+- **The adaptive prior** (`engine`, and `ad[=P]` for arena players): the human weight above is the base weight
+  times the engine's belief that this opponent plays like the logged games rather than like the equilibrium. The
+  belief starts at 0.8; after each turn the client reports what each opposing Pokémon did (`oppdid move:fakeout
+  switch:incineroar`, `-` for not seen; `tools/engine_player.js` reads it from the battle log), and the engine
+  updates the belief by how likely that was under the human model and under the plain equilibrium of its last search
+  (each mixed 4:1 with uniform so that no single turn decides). Off by default; `$VGC_ADAPT=1` turns it on, for
+  an opponent who may be reading the engine (it trades a few points against ladder-like play for much less
+  exploitability: headroom audit in the log).
 - **Team preview**: a 90 x 90 matrix game over (lead pair, back pair) choices scored by fast greedy playouts
   (`src/search/preview.rs`).
 - **Evaluation** (`src/search/eval.rs`): a hand-made win probability (Pokémon left, HP, status, boosts, Tailwind,
@@ -304,3 +314,55 @@ See the log at the end of this file.
   the preview search reading it scored 578-422 at 300 ms and 560-440 at 1,500 ms, reading the rates 581-419 and
   577-423, so the search keeps the rates (`pn=1` reads the network). The preview search itself is worth about
   +50 Elo there: the quick heuristic preview scored 510-490.
+- Dec 17, headroom audit: where the engine can still get stronger, measured rather than assumed from flat
+  head-to-head results.
+  - **Search time.** `search:1000` against `search:40` (both with the human prior 0.9): 208-192 (+14 Elo, 95% CI
+    -20 to +48); `search:80` against `search:40`: 521-479. 25 times the time buys at most a few dozen Elo against
+    the engine's own play.
+  - **Exploitability.** `x:MS:OPP_MS[:hp=X]` (`ExploitPlayer`) knows how the engine plays: it runs the engine's
+    own search from the opponent's side, takes the mix the engine will draw from, and plays the best response to it
+    (one turn deep, its own search with the human weight 1 and the engine's mix as the opponent's policy,
+    `search::OPP_PRIOR`). Against the engine at 40 ms (600 games each, seed 144):
+
+    | Engine's human weight | Exploiter's score |
+    |---|---|
+    | 0 (plain equilibrium) | 0.512 |
+    | 0.3 | 0.488 |
+    | 0.5 | 0.505 |
+    | 0.7 | 0.613 |
+    | 0.9 (the default until now) | 0.722 |
+    | 0.9 at 200 ms (exploiter 40 ms) | 0.717 |
+    | 0.9, adaptive (`ad`), exploiter assuming 0.9 / 0.7 / 0.5 | 0.570 / 0.558 / 0.538 |
+
+    The equilibrium play is close to unexploitable by a one-turn best response; all of the exploitability comes from
+    leaning on the human model, and more time doesn't change it. Against the human-like bots (400 games each, the
+    same seeds) the fixed 0.9 weight scores 96.3% (sampled) and 86.8% (likeliest choice), the plain equilibrium
+    87.7% and 73.8%, the adaptive prior 94.8% and 87.0%; adaptive against fixed 0.9 head to head: 507-493. The
+    adaptive prior keeps most of the gain against the human bots and gives back most of the exploitability. It reads
+    only what a client can see (each Pokémon's move or switch, not targets); reading the full choice measured the
+    same (0.573 against the exploiter, 95.0% / 86.8% against the bots). In Showdown against agent 2's heuristic
+    player, though (closed sheets, 300 ms, five seeds of 200 paired games, 73-77), it scored 837-163 (83.7%) against
+    862-138 (86.2%) without it: the belief drifts down against that player (median 0.94, a tenth of turns under
+    0.74), and the heuristic player is exploitable the way the prior assumes. Ladder opponents are people, not best
+    responses to the engine, so the fixed prior stays the default and the adaptive one is an option (`VGC_ADAPT=1`,
+    `ad`) for an opponent who may be reading the engine.
+  - **Evaluation against the truth.** `vtruth` takes a random position from each of 400 `search:20:hp=0.9`
+    self-play games and plays it out 32 more times; the playouts' mean is the position's true value under that play,
+    up to a noise of m(1-m)/31 that the squared error is corrected for. On 800 positions (two seeds) the network's
+    squared error is 0.0465 (R^2 0.72 of the true values' variance), the search's own root value 0.0324 (R^2 0.80).
+    The error is largest at the start: turns 0-1 R^2 0.31, turns 4-6 0.84. Five evaluations on the same 400
+    positions, and their strength against the current network at 40 ms (600 games, seed 150):
+
+    | Evaluation | Squared error | Against the network |
+    |---|---|---|
+    | hand-made | 0.0816 | -76 Elo |
+    | linear (20 features) | 0.0594 | -28 |
+    | network gen 1 | 0.0508 | -13 |
+    | network gen 2 (default) | 0.0476 | 0 |
+    | network gen 3 (search:20 self-play) | 0.0427 | -5 |
+
+    A line through these gives about 22 Elo per 0.01 of squared error. The network is 0.048 from a perfect
+    evaluation: at most about +100 Elo at this time control, and that is an extrapolation well beyond the data
+    (gen 3 is closer to the truth and no stronger). The best target we can make today, the search's own values, is
+    0.012-0.014 closer than the network: worth about +30 Elo if a network learned it exactly. That is the largest
+    measured headroom left in self-play; the opening (turns 0-1) is where the evaluation knows least.

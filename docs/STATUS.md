@@ -24,8 +24,13 @@ regularly (`docs/agent2/STATUS.md`).
   human-habits prior 309-51 (85.8%); with the prior and the value network 333-27 (92.5%). The value network's second generation (clean
   self-play, Dec 17) beats the first 1,044-956 at 40 ms and 226-174 at 150 ms in the arena. Closed sheets, 200 games: 172-28 (86%)
   against 139-61 for the engine without the prior and the network.
-- More time barely helps (1,000 ms against 250 ms: 30-30); the search settings are flat (lookahead share,
-  rollouts, purifying the mix: all within +-30 Elo). The evaluation looks saturated on its 28 features.
+- Where it can still improve (headroom audit, Dec 17, `docs/ENGINE.md` log): 25 times the search time is worth at
+  most a few dozen Elo (+14, CI -20 to +48). Against the true value of positions (32 playouts each) the network's
+  squared error is 0.047 (R^2 0.72; only 0.31 on turns 0-1); across five evaluations each 0.01 of error costs about
+  22 Elo, so a perfect evaluation would be worth at most about +100 Elo, and the best target we can make now (the
+  search's own values) about +30. The plain equilibrium is unexploitable by a one-turn best response (51%); the
+  human prior makes the engine exploitable (72% at weight 0.9, 50% at 0.5); an adaptive prior (`VGC_ADAPT=1`) cuts
+  that to 57% at a cost of 2.5 points against the heuristic player, so it is an option, not the default.
 - The engine has not played people. Agent 2's ladder client (`harness/ladder.js`) is ready but has only run against
   a local server: live play needs the owner's go-ahead, an account, and network access to Showdown's servers.
 
@@ -44,9 +49,10 @@ regularly (`docs/agent2/STATUS.md`).
 
 1. Live games against people (Showdown ladder through `harness/ladder.js`, or the owner on Champions with
    `advise.py`) to measure what the simulator can't: how the engine does against human play.
-2. Self-play strength has flattened (more time, deeper lookahead, a third network generation, a wider network and
-   team build run 6 all measure even with what we have), so play against people is where the next gains will
-   show: live games, then the human policy refitted on them.
+2. In self-play the measured headroom is in the evaluation, mostly the opening (turns 0-1): a network that sees
+   each pairing of Pokémon directly, trained toward the search's values and scored against `vtruth`'s ground truth
+   (`tools/train/vtruth_score.py`). Beyond that, play against people is where the gains will show: live games,
+   then the human policy refitted on them.
 3. The remaining real-team differences (above), found with `difftrace` on `teams/real/*.txt`.
 4. New sets for the pool as the Reg M-D meta settles (rerun `tools/real_pool.py` and `tools/blend_real.py` when
    `teams/real` grows).

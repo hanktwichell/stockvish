@@ -25,6 +25,52 @@ pub trait Player: Send {
     fn observe(&mut self, _b: &Battle, _side: usize, _opp: Choice) {}
 }
 
+/// What can be seen of a side's choice on each slot: `move:<id>` or `switch:<species id>` (None for a pass or
+/// Struggle). The adaptive prior's evidence (`SearchPlayer::observe`, the engine's `oppdid`).
+pub fn slot_keys(b: &Battle, side: usize, c: &Choice) -> [Option<String>; 2] {
+    let d = dex();
+    let mut out = [None, None];
+    for slot in 0..2 {
+        out[slot] = match c.slots[slot] {
+            SlotChoice::Move { slot: ms, .. } if ms < 4 => {
+                b.mon(Pos::new(side, slot)).map(|m| format!("move:{}", d.mv(m.moves[ms as usize]).id))
+            }
+            SlotChoice::Switch(i) => Some(format!("switch:{}", d.sp(b.sides[side].mons[i as usize].species).id)),
+            _ => None,
+        };
+    }
+    out
+}
+
+/// The probabilities of what was seen (`obs`, per slot; None = not seen) under two policies over `choices`, each
+/// mixed 4:1 with uniform so that no observation rules a model out. None when nothing was seen or nothing matches.
+pub fn obs_likelihoods(
+    b: &Battle,
+    side: usize,
+    choices: &[Choice],
+    p1: &[f32],
+    p2: &[f32],
+    obs: &[Option<String>; 2],
+) -> Option<(f32, f32)> {
+    if obs.iter().all(|o| o.is_none()) {
+        return None;
+    }
+    let (mut a, mut c, mut m) = (0f32, 0f32, 0usize);
+    for (j, ch) in choices.iter().enumerate() {
+        let k = slot_keys(b, side, ch);
+        if (0..2).all(|s| obs[s].is_none() || obs[s] == k[s]) {
+            a += p1[j];
+            c += p2[j];
+            m += 1;
+        }
+    }
+    if m == 0 {
+        return None;
+    }
+    let u = m as f32 / choices.len() as f32;
+    Some((0.8 * a + 0.2 * u, 0.8 * c + 0.2 * u))
+}
+
 pub fn random_preview(n: usize, rng: &mut Xoshiro) -> TeamChoice {
     let mut idx: Vec<u8> = (0..n as u8).collect();
     for i in (1..idx.len()).rev() {
@@ -352,8 +398,6 @@ impl Player for SearchPlayer {
             return;
         }
         let Some(r) = self.last.take() else { return };
-        let Some(j) = r.opp_choices.iter().position(|c| *c == opp) else { return };
-        let n = r.opp_choices.len() as f32;
         let human = if r.opp_human.len() == r.opp_choices.len() {
             r.opp_human.clone()
         } else {
@@ -365,8 +409,18 @@ impl Player for SearchPlayer {
         if r.opp_eq.len() != r.opp_choices.len() {
             return;
         }
-        let ph = 0.8 * human[j] + 0.2 / n;
-        let pe = 0.8 * r.opp_eq[j] + 0.2 / n;
+        let (ph, pe) = if std::env::var_os("VGC_ADAPT_JOINT").is_some() {
+            let Some(j) = r.opp_choices.iter().position(|c| *c == opp) else { return };
+            let n = r.opp_choices.len() as f32;
+            (0.8 * human[j] + 0.2 / n, 0.8 * r.opp_eq[j] + 0.2 / n)
+        } else {
+            // what a client sees: each Pokémon's move or switch, not its target
+            let obs = slot_keys(b, 1 - side, &opp);
+            match obs_likelihoods(b, 1 - side, &r.opp_choices, &human, &r.opp_eq, &obs) {
+                Some(x) => x,
+                None => return,
+            }
+        };
         self.human_log_odds = (self.human_log_odds + (ph / pe).ln()).clamp(-8.0, 8.0);
         if std::env::var_os("VGC_ADAPT_DEBUG").is_some() {
             eprintln!("adapt turn {} ph {:.3} pe {:.3} belief {:.3}", b.turn, ph, pe, 1.0 / (1.0 + (-self.human_log_odds).exp()));

@@ -6,6 +6,9 @@
 //!
 //! The playout mean estimates the position's value under SPEC's play with variance p(1-p)/K, so
 //! mean((v - m)^2) - mean(m(1-m)/(K-1)) estimates an evaluation's squared error against that value.
+//! `OUT.bin` gets each position as a `vgen` row (the playouts' mean, the turn, the encoded position), so other
+//! networks can be scored offline (`tools/train/vtruth_score.py`).
+//! `$VTRUTH_EVALS=A,B,...` adds a column per other evaluation (a model file, or `heuristic`), after the first five.
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -44,7 +47,16 @@ fn main() {
     }
     teams.retain(|t| t.1.len() >= 4);
     let seed: u64 = a.get(7).and_then(|s| s.parse().ok()).unwrap_or(1);
+    let evals: Vec<Option<&'static vgc::search::eval::Learned>> = std::env::var("VTRUTH_EVALS")
+        .map(|x| {
+            x.split(',')
+                .map(|p| if p == "heuristic" { None } else { Some(vgc::search::eval::load_model(p).expect("model file")) })
+                .collect()
+        })
+        .unwrap_or_default();
+    let evals = &evals;
     let w = Mutex::new(std::io::BufWriter::new(std::fs::File::create(&out).unwrap()));
+    let wb = Mutex::new(std::io::BufWriter::new(std::fs::File::create(format!("{out}.bin")).unwrap()));
     let next = AtomicUsize::new(0);
     std::thread::scope(|s| {
         for _ in 0..threads {
@@ -98,7 +110,26 @@ fn main() {
                     let mut rr = Xoshiro::new(r.next_u64());
                     tot += play_out(&pos, &mut q, &mut rr);
                 }
-                writeln!(w.lock().unwrap(), "{}\t{v:.4}\t{sv:.4}\t{:.4}\t{first}", pos.turn, tot / k as f32).unwrap();
+                let mut extra = String::new();
+                for e in evals {
+                    use vgc::search::eval::{FORCE_HEURISTIC, MODEL};
+                    match e {
+                        Some(m) => MODEL.with(|c| c.set(Some(*m))),
+                        None => FORCE_HEURISTIC.with(|f| f.set(true)),
+                    }
+                    extra += &format!("\t{:.4}", vgc::search::eval::evaluate(&pos));
+                    MODEL.with(|c| c.set(None));
+                    FORCE_HEURISTIC.with(|f| f.set(false));
+                }
+                {
+                    let mut x = vec![0f32; vgc::search::vnet::ROW + 2];
+                    x[0] = tot / k as f32;
+                    x[1] = pos.turn as f32;
+                    vgc::search::vnet::encode(&pos, &mut x[2..]);
+                    let bytes: Vec<u8> = x.iter().flat_map(|v| v.to_le_bytes()).collect();
+                    wb.lock().unwrap().write_all(&bytes).unwrap();
+                }
+                writeln!(w.lock().unwrap(), "{}\t{v:.4}\t{sv:.4}\t{:.4}\t{first}{extra}", pos.turn, tot / k as f32).unwrap();
             });
         }
     });

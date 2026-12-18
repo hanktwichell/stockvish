@@ -1,11 +1,19 @@
 //! The engine's command loop (docs/ARCHITECTURE.md): `vgc`, `position <json>`, `go movetime N [threads N] [dets N]
-//! [human X]`,
+//! [human X]`, `oppdid A B`, `newgame`,
 //! `teampreview <json> [movetime N]`, `isready`, `quit`.
+//!
+//! The adaptive prior (docs/ENGINE.md, "How exploitable the engine is"): the opponent model's human weight is the
+//! base weight times the engine's belief that this opponent plays like the human games, not like the equilibrium.
+//! After each turn the client says what the opponent's Pokémon did with `oppdid A B` (each `move:<id>`,
+//! `switch:<species id>` or `-` for not seen, in the opponent's slot order), and the engine updates the belief from
+//! its last search. `teampreview` and `newgame` reset it. Off unless `$VGC_ADAPT=1`: it costs a few points against
+//! opponents who are exploitable the way ladder players are (docs/ENGINE.md, headroom audit).
 use serde_json::Value;
 use std::io::{BufRead, Write};
 use vgc::position::{determinizations, from_json, team_choice_string, Position};
 use vgc::rng::Xoshiro;
 use vgc::search::preview::preview_search;
+use vgc::search::player::obs_likelihoods;
 use vgc::search::{search_multi, SearchParams};
 use vgc::state::RequestKind;
 
@@ -22,6 +30,10 @@ fn main() {
     let default_human: f32 =
         std::env::var("VGC_HUMAN_WEIGHT").ok().and_then(|x| x.parse().ok()).unwrap_or(DEFAULT_HUMAN_WEIGHT);
     let default_threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
+    let adapt = std::env::var("VGC_ADAPT").map(|x| x == "1").unwrap_or(false);
+    let prior_odds = (ADAPT_PRIOR / (1.0 - ADAPT_PRIOR)).ln();
+    let mut log_odds = prior_odds;
+    let mut last: Option<(vgc::state::Battle, usize, vgc::search::SearchResult)> = None;
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
         let line = line.trim();
@@ -49,6 +61,8 @@ fn main() {
                     }
                 }
                 if cmd == "teampreview" {
+                    log_odds = prior_odds;
+                    last = None;
                     let words: Vec<&str> = tail.split_whitespace().collect();
                     let human = arg(&words, "human", default_human);
                     go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
@@ -60,8 +74,29 @@ fn main() {
                 // guesses at the opponent's hidden sets: more with closed sheets
                 let cts = state.get("cts").and_then(|x| x.as_bool()).unwrap_or(false);
                 let dets = arg(&words, "dets", if cts { 4 } else { 2 });
-                let human = arg(&words, "human", default_human);
-                go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), human, &mut rng);
+                let mut human = arg(&words, "human", default_human);
+                if adapt {
+                    human *= 1.0 / (1.0 + (-log_odds).exp());
+                }
+                last = go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), human, &mut rng);
+            }
+            "newgame" => {
+                log_odds = prior_odds;
+                last = None;
+            }
+            "oppdid" => {
+                let obs: Vec<Option<String>> =
+                    rest.split_whitespace().map(|w| if w == "-" { None } else { Some(w.to_string()) }).collect();
+                if let Some((b, side, r)) = last.take() {
+                    let o = 1 - side;
+                    let obs = [obs.first().cloned().flatten(), obs.get(1).cloned().flatten()];
+                    if r.opp_eq.len() == r.opp_choices.len() && r.opp_human.len() == r.opp_choices.len() {
+                        if let Some((ph, pe)) = obs_likelihoods(&b, o, &r.opp_choices, &r.opp_human, &r.opp_eq, &obs) {
+                            log_odds = (log_odds + (ph / pe).ln()).clamp(-8.0, 8.0);
+                        }
+                    }
+                }
+                writeln!(out, "info belief {:.3}", 1.0 / (1.0 + (-log_odds).exp())).ok();
             }
             "quit" => break,
             "" => {}
@@ -76,11 +111,23 @@ fn main() {
 /// Weight of the human policy in the opponent's play when `go` doesn't give one (`go ... human X`; docs/ENGINE.md,
 /// "Human players' habits"): `$VGC_HUMAN_WEIGHT`, else this.
 const DEFAULT_HUMAN_WEIGHT: f32 = 0.9;
+/// The adaptive prior's starting belief that the opponent plays like the human games.
+const ADAPT_PRIOR: f32 = 0.8;
 
-fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, ms: u64, threads: usize, human: f32, rng: &mut Xoshiro) {
+/// Returns the board and side searched and the search's result, for `oppdid`.
+fn go(
+    out: &mut impl Write,
+    pos: &Option<Position>,
+    json: &Value,
+    dets: usize,
+    ms: u64,
+    threads: usize,
+    human: f32,
+    rng: &mut Xoshiro,
+) -> Option<(vgc::state::Battle, usize, vgc::search::SearchResult)> {
     let Some(p) = pos else {
         writeln!(out, "bestmove default").ok();
-        return;
+        return None;
     };
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
@@ -120,12 +167,12 @@ fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, m
         writeln!(out, "bestmove {}", team_choice_string(p, &pick.0)).ok();
         let js: Vec<String> = pol.iter().map(|(q, c)| format!("{{\"choice\":\"{c}\",\"p\":{q:.3}}}")).collect();
         writeln!(out, "policy [{}]", js.join(",")).ok();
-        return;
+        return None;
     }
     let legal = b.legal_choices(p.side, false);
     if legal.len() == 1 {
         writeln!(out, "bestmove {}", b.choice_string(p.side, &legal[0])).ok();
-        return;
+        return None;
     }
     let mut boards = vec![*b];
     if dets > 1 && !json.is_null() {
@@ -138,11 +185,24 @@ fn go(out: &mut impl Write, pos: &Option<Position>, json: &Value, dets: usize, m
     }
     let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human });
     let pick = r.pick(rng);
-    writeln!(out, "info sims {} rows {} cols {} dets {} value {:.3} time {}", r.sims, r.choices.len(), r.opp_choices.len(), boards.len(), r.value, r.ms).ok();
+    writeln!(
+        out,
+        "info sims {} rows {} cols {} dets {} value {:.3} time {} human {:.3}",
+        r.sims,
+        r.choices.len(),
+        r.opp_choices.len(),
+        boards.len(),
+        r.value,
+        r.ms,
+        human
+    )
+    .ok();
     writeln!(out, "bestmove {}", b.choice_string(p.side, &pick)).ok();
     let mut pol: Vec<(f32, String)> =
         r.choices.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(c, &q)| (q, b.choice_string(p.side, c))).collect();
     pol.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
     let js: Vec<String> = pol.iter().map(|(q, c)| format!("{{\"choice\":\"{c}\",\"p\":{q:.3}}}")).collect();
     writeln!(out, "policy [{}]", js.join(",")).ok();
+    // only a turn's own choice is what `oppdid` reports on (not a switch in the middle of the turn)
+    (b.request == RequestKind::Move).then(|| (*b, p.side, r))
 }

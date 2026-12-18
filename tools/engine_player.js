@@ -46,6 +46,33 @@ function markLocks(state, request) {
   });
 }
 
+/** What each of the opponent's active Pokémon did in turn `turn`, from this side's protocol log: per slot (a, b)
+ * `move:<id>`, `switch:<species id>` (a switch before any move), or `-`. For the engine's `oppdid`. */
+function oppDid(lines, oppSide, turn) {
+  const {toID} = require('../harness/lib/sd');
+  let i = lines.findIndex(l => l === `|turn|${turn}`);
+  if (i < 0) return null;
+  const out = ['-', '-'];
+  let moved = false;
+  for (i++; i < lines.length && !lines[i].startsWith('|turn|'); i++) {
+    const f = lines[i].split('|');
+    const who = f[2] || '';
+    const m = /^(p[12])([ab]): /.exec(who);
+    if (f[1] === 'move') {
+      const own = !f.slice(4).some(x => x.startsWith('[from]'));
+      if (m && own && m[1] === oppSide) {
+        const k = m[2] === 'a' ? 0 : 1;
+        if (out[k] === '-') out[k] = `move:${toID(f[3])}`;
+      }
+      moved = true;
+    } else if (f[1] === 'switch' && !moved && m && m[1] === oppSide) {
+      const k = m[2] === 'a' ? 0 : 1;
+      if (out[k] === '-') out[k] = `switch:${toID((f[3] || '').split(',')[0])}`;
+    }
+  }
+  return out;
+}
+
 function fromSpec(spec) {
   const parts = spec.split(':').slice(1);
   let ms = 300, mode = 'ots', threads = 1, dets = '';
@@ -67,6 +94,20 @@ function fromSpec(spec) {
       const state = sb.build(request);
       if (!state) return 'default';
       markLocks(state, request);
+      // the adaptive prior: tell the engine what the opponent did on the turn it last chose for
+      if (!request.teamPreview && request.active && !request.forceSwitch) {
+        const lines = ctx.log();
+        const turns = lines.filter(l => l.startsWith('|turn|'));
+        const turn = turns.length ? +turns[turns.length - 1].slice(6) : 0;
+        if (ctx.memo.askedTurn && ctx.memo.askedTurn < turn) {
+          const did = oppDid(lines, ctx.side === 'p1' ? 'p2' : 'p1', ctx.memo.askedTurn);
+          if (did) {
+            const b = await eng.ask(`oppdid ${did.join(' ')}\nisready`);
+            if (process.env.ENGINE_DEBUG) console.error('oppdid', did.join(' '), b.join(' | '));
+          }
+        }
+        ctx.memo.askedTurn = turn;
+      }
       const cmd = request.teamPreview ? `teampreview ${JSON.stringify(state)} movetime ${ms * 3} threads ${threads}`
         : `position ${JSON.stringify(state)}\ngo movetime ${ms} threads ${threads}${dets}`;
       const out = await eng.ask(cmd);
