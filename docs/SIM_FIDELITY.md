@@ -45,6 +45,8 @@ value f.
 | batch 27 | 18 | 200 | 200 | 200 |
 | batch 28 | 18 | 200 | 200 | 200 |
 | batch 29 | 18 | 200 | 200 | 200 |
+| batch 30 | 18 | 200 | 200 | 200 |
+| batch 31 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -400,9 +402,35 @@ value f.
   Copycat called. The difftest no longer compares who is in or their stat changes once both games have ended
   with the same winner (Showdown runs Dragon Tail's drag-out after a Rocky Helmet KO has already won the game).
 
+- Batch 30: coverage-fuzz seeds 91 to 115. Seeds 91 to 100 matched Showdown on their first run; 101 from
+  199 / 200 / 200, 104 from 200 / 200 / 199, 105 from 200 / 199 / 200, 108 from 200 / 200 / 199, 109 from
+  200 / 199 / 200, 110 from 200 / 200 / 199, 111 from 199 / 200 / 200, 113 from 200 / 199 / 200, 114 from
+  199 / 200 / 200 and 115 from 200 / 199 / 200 to 200 / 200 / 200.
+  Fixed: a two-turn move's charge turn is a null result, not a failure, so a Temper Flare after a Fly that Smack
+  Down cancelled isn't doubled. mustrecharge lasts two ends of turn whether or not the Pokémon moves (a Tatsugiri
+  that commanded right after Giga Impact acts freely once out). A Mold Breaker move ignores breakable abilities to
+  its end, even after the user's ability changed during it (Role Play onto Intimidate: the target's ability doesn't
+  answer that Intimidate). A Future Sight or Doom Desire landing doesn't set off its user's Protean. Disable fails
+  on a move with no PP left. Syrup Bomb's end-of-turn drop still comes when its source fainted to the weather
+  earlier in the same end of turn (the source is active until its faint is processed). An -ate ability's power
+  boost needs the ability at each hit (Mummy after Double Hit's first hit). Piercing Drill's quarter damage is per
+  target: only the one whose Protect it broke. And Moxie and the other KO abilities wait until every target's
+  DamagingHit has run (a Wandering Spirit swap from another target of the same spread move comes first).
+
+- Batch 31: coverage-fuzz seeds 116 to 140. Most matched Showdown on their first run; 120 from 200 / 199 / 200,
+  123 from 200 / 199 / 200, 130 from 200 / 199 / 199, 135 from 199 / 199 / 200 and 136 from 200 / 199 / 199 to
+  200 / 200 / 200.
+  Fixed: only a called two-turn move (Copycat) picks its target on the charge turn; a chosen one with no target
+  keeps location 0 and gets a random foe when it lands. Explosion into a Substitute leaves that target out of
+  the after-hit effects (no Eject Button) even though the user fainted. White Herb's switch-in check is its
+  onAnySwitchIn, not its onStart, so it doesn't run twice. Hustle, Snow's Ice-type Defense and Sandstorm's
+  Rock-type Sp. Def modify the stat on its own (rounded) before the chained modifiers. Paralysis halves Speed
+  after the other modifiers, rounding down. And Baton Pass passes Octolock, Magnet Rise, No Retreat, Taunt and
+  Power Trick (the receiver swaps its own Attack and Defense), as Showdown copies every volatile without noCopy.
+
 ## Known remaining mismatches
 
-None show up in the 200-game coverage-fuzz runs of seeds 1 to 90, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+None show up in the 200-game coverage-fuzz runs of seeds 1 to 140, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform

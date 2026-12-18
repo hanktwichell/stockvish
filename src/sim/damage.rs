@@ -28,7 +28,8 @@ pub struct ActiveMove {
     pub will_crit: bool,
     pub sheer_force: bool,
     pub infiltrates: bool,
-    pub z_broken: bool,
+    /// Piercing Drill / Unseen Fist broke these targets' Protect (bit side*2+slot: hit data, per target)
+    pub z_broken: u8,
     pub stellar: bool,
     /// Showdown's move.totalDamage: damage dealt by the hit loop.
     pub total_damage: u32,
@@ -63,7 +64,7 @@ impl ActiveMove {
             will_crit: m.will_crit,
             sheer_force: false,
             infiltrates: false,
-            z_broken: false,
+            z_broken: 0,
             stellar: false,
             total_damage: 0,
             bounced: false,
@@ -298,61 +299,38 @@ impl Battle {
         let t = self.m(target);
         let sa = self.ability(src);
         let mut m = M1;
-        // the move's own onBasePower comes first: Fickle Beam's 30% "All Out"
+        // Showdown's BasePower handlers run by priority (highest first); the move's own onBasePower has priority 0,
+        // so it comes last. Fickle Beam's "All Out" doubles exactly, so its place doesn't change the rounding.
         if all_out {
             m = chain(m, 2 * M1);
         }
-        // Champions Toxic Boost: physical x2 while poisoned.
+        // 30
         if sa == k.a_technician && bp <= 60 {
             m = chain(m, modv(1.5));
         }
+        // 24
         if sa == k.a_rivalry && matches!(s.gender, 'M' | 'F') && matches!(t.gender, 'M' | 'F') {
             m = chain(m, if s.gender == t.gender { modv(1.25) } else { modv(0.75) });
         }
-        // Supreme Overlord (BasePower priority 21)
-        if sa == k.a_supremeoverlord && s.vol.fallen > 0 {
-            m = chain(m, [4096, 4506, 4915, 5325, 5734, 6144][s.vol.fallen.min(5) as usize]);
-        }
-        if sa == k.a_toughclaws && am.has(flags::CONTACT) && self.item(src) != k.i_protectivepads {
-            m = chain(m, 5325);
+        // 23: the -ate abilities (gone if the user lost the ability mid-move: Mummy after Double Hit's first hit),
+        // Iron Fist, Reckless, Punching Glove
+        if am.type_changer && (sa == k.a_pixilate || sa == k.a_aerilate || sa == k.a_refrigerate || sa == k.a_galvanize || sa == k.a_dragonize) {
+            m = chain(m, 4915);
         }
         if sa == k.a_ironfist && am.has(flags::PUNCH) {
             m = chain(m, 4915);
         }
-        if sa == k.a_strongjaw && am.has(flags::BITE) {
-            m = chain(m, modv(1.5));
-        }
-        if sa == k.a_megalauncher && am.has(flags::PULSE) {
-            m = chain(m, modv(1.5));
-        }
-        if sa == k.a_sharpness && am.has(flags::SLICING) {
-            m = chain(m, modv(1.5));
-        }
-        if sa == k.a_punkrock && am.has(flags::SOUND) {
-            m = chain(m, 5325);
-        }
-        if sa == k.a_sheerforce && am.sheer_force {
-            m = chain(m, 5325);
-        }
         if sa == k.a_reckless && (mv.recoil.is_some() || mv.has_crash_damage) {
             m = chain(m, 4915);
         }
-        if sa == k.a_toxicboost && matches!(s.status, Status::Psn | Status::Tox) && am.category == Category::Physical {
-            m = chain(m, 2 * M1);
+        let it = self.item(src);
+        if it == k.i_punchingglove && am.has(flags::PUNCH) {
+            m = chain(m, 4506);
         }
-        if sa == k.a_flareboost && s.status == Status::Brn && am.category == Category::Special {
+        // 22: Steely Spirit (the user's own and its ally's), Battery, Power Spot
+        if s.vol.steelyspirit_self(sa, am) {
             m = chain(m, modv(1.5));
         }
-        if sa == k.a_sandforce && self.weather() == Weather::Sand && matches!(am.typ, Type::Rock | Type::Ground | Type::Steel) {
-            m = chain(m, 5325);
-        }
-        if sa == k.a_analytic && self.moved_last(src) {
-            m = chain(m, 5325);
-        }
-        if am.type_changer {
-            m = chain(m, 4915);
-        }
-        // Ally's Steely Spirit / Battery / Power Spot
         if let Some(a) = self.ally_alive(src) {
             let aa = self.ability(a);
             if aa == k.a_steelyspirit && am.typ == Type::Steel {
@@ -365,30 +343,89 @@ impl Battle {
                 m = chain(m, 5325);
             }
         }
-        if s.vol.steelyspirit_self(sa, am) {
-            m = chain(m, modv(1.5));
+        // 21
+        if sa == k.a_supremeoverlord && s.vol.fallen > 0 {
+            m = chain(m, [4096, 4506, 4915, 5325, 5734, 6144][s.vol.fallen.min(5) as usize]);
         }
-        // Fairy / Dark Aura (any active Pokémon)
+        if sa == k.a_toughclaws && am.has(flags::CONTACT) && it != k.i_protectivepads {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_sheerforce && am.sheer_force {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_sandforce && self.weather() == Weather::Sand && matches!(am.typ, Type::Rock | Type::Ground | Type::Steel) {
+            m = chain(m, 5325);
+        }
+        if sa == k.a_analytic && self.moved_last(src) {
+            m = chain(m, 5325);
+        }
+        // 20: Fairy / Dark Aura (any active Pokémon)
         let fairy = am.typ == Type::Fairy && self.active_alive().any(|p| self.ability(p) == k.a_fairyaura);
         let dark = am.typ == Type::Dark && self.active_alive().any(|p| self.ability(p) == k.a_darkaura);
         if fairy || dark {
             let broken = self.active_alive().any(|p| self.ability(p) == k.a_aurabreak);
             m = chain(m, if broken { 3072 } else { 5448 });
         }
-        // target's abilities that cut power
+        // 19 (Champions Toxic Boost: physical x2 while poisoned)
+        if sa == k.a_strongjaw && am.has(flags::BITE) {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_megalauncher && am.has(flags::PULSE) {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_sharpness && am.has(flags::SLICING) {
+            m = chain(m, modv(1.5));
+        }
+        if sa == k.a_toxicboost && matches!(s.status, Status::Psn | Status::Tox) && am.category == Category::Physical {
+            m = chain(m, 2 * M1);
+        }
+        if sa == k.a_flareboost && s.status == Status::Brn && am.category == Category::Special {
+            m = chain(m, modv(1.5));
+        }
+        // 17: the target's Dry Skin
         let ta = self.target_ability(target, src, am.id);
         if ta == k.a_dryskin && am.typ == Type::Fire {
             m = chain(m, 5120);
         }
-        // Helping Hand
+        // 16, 15: items
+        if it == k.i_muscleband && am.category == Category::Physical {
+            m = chain(m, 4505);
+        }
+        if it == k.i_wiseglasses && am.category == Category::Special {
+            m = chain(m, 4505);
+        }
+        if it != NO_ITEM && type_boost_item(it) == Some(am.typ) {
+            m = chain(m, 4915);
+        }
+        // 14: the 'gem' volatile (a Normal Gem used up this turn by this or an earlier move of the user)
+        if am.gem || (s.vol.gem && !self.future_src_inactive) {
+            m = chain(m, 5325);
+        }
+        // 10: Helping Hand
         for _ in 0..s.vol.helping_hand {
             m = chain(m, modv(1.5));
         }
+        // 9: Charge
         if s.vol.charge && am.typ == Type::Electric {
             m = chain(m, 2 * M1);
         }
-        // move-specific
-        // the move's own onBasePower: Facade (not asleep), Venoshock, Lash Out
+        // 7: Punk Rock
+        if sa == k.a_punkrock && am.has(flags::SOUND) {
+            m = chain(m, 5325);
+        }
+        // 6: terrain (Grassy Terrain's halving of Earthquake and Bulldoze, not against a semi-invulnerable target)
+        match self.field.terrain {
+            Terrain::Electric if am.typ == Type::Electric && self.is_grounded(src) => m = chain(m, 5325),
+            Terrain::Grassy if am.typ == Type::Grass && self.is_grounded(src) => m = chain(m, 5325),
+            Terrain::Psychic if am.typ == Type::Psychic && self.is_grounded(src) => m = chain(m, 5325),
+            Terrain::Misty if am.typ == Type::Dragon && self.is_grounded(target) && !self.semi_inv(target) => m = chain(m, 2048),
+            _ => {}
+        }
+        let semi = t.vol.charging.map_or(false, |(cm, _)| super::moves::two_turn(cm) == Some(true));
+        if self.field.terrain == Terrain::Grassy && (am.id == k.m_earthquake || am.id == k.m_bulldoze) && self.is_grounded(target) && !semi {
+            m = chain(m, 2048);
+        }
+        // 0: the move's own onBasePower
         if am.id == k.m_facade && s.status != Status::None && s.status != Status::Slp {
             m = chain(m, 2 * M1);
         }
@@ -418,40 +455,6 @@ impl Battle {
         }
         if (am.id == k.m_collisioncourse || am.id == k.m_electrodrift) && self.effectiveness(target, am) > 0 {
             m = chain(m, 5461);
-        }
-        // items
-        let it = self.item(src);
-        if it != NO_ITEM {
-            let boost_type = type_boost_item(it);
-            if boost_type == Some(am.typ) {
-                m = chain(m, 4915);
-            }
-            if it == k.i_muscleband && am.category == Category::Physical {
-                m = chain(m, 4505);
-            }
-            if it == k.i_wiseglasses && am.category == Category::Special {
-                m = chain(m, 4505);
-            }
-            if it == k.i_punchingglove && am.has(flags::PUNCH) {
-                m = chain(m, 4506);
-            }
-        }
-        // the 'gem' volatile (a Normal Gem used up this turn by this or an earlier move of the user)
-        if am.gem || (s.vol.gem && !self.future_src_inactive) {
-            m = chain(m, 5325);
-        }
-        // terrain
-        match self.field.terrain {
-            Terrain::Electric if am.typ == Type::Electric && self.is_grounded(src) => m = chain(m, 5325),
-            Terrain::Grassy if am.typ == Type::Grass && self.is_grounded(src) => m = chain(m, 5325),
-            Terrain::Psychic if am.typ == Type::Psychic && self.is_grounded(src) => m = chain(m, 5325),
-            Terrain::Misty if am.typ == Type::Dragon && self.is_grounded(target) && !self.semi_inv(target) => m = chain(m, 2048),
-            _ => {}
-        }
-        // (not against a semi-invulnerable target: Earthquake into Dig)
-        let semi = t.vol.charging.map_or(false, |(cm, _)| super::moves::two_turn(cm) == Some(true));
-        if self.field.terrain == Terrain::Grassy && (am.id == k.m_earthquake || am.id == k.m_bulldoze) && self.is_grounded(target) && !semi {
-            m = chain(m, 2048);
         }
         let _ = t;
         apply_mod(bp, m)
@@ -624,8 +627,10 @@ impl Battle {
             if sa == k.a_guts && s.status != Status::None {
                 am_ = chain(am_, modv(1.5));
             }
+            // Hustle's onModifyAtk returns this.modify(atk, 1.5): the stat itself, rounded before the chained
+            // modifiers (Choice Band) are applied
             if sa == k.a_hustle {
-                am_ = chain(am_, modv(1.5));
+                attack = apply_mod(attack, modv(1.5));
             }
             if it == k.i_choiceband {
                 am_ = chain(am_, modv(1.5));
@@ -700,8 +705,10 @@ impl Battle {
         let def_is_physical = def_stat == DEF;
         if def_is_physical {
             // (Mega Sol: while its user moves, every effectiveWeather() check reads sun)
+            // Snow's and Sandstorm's onModifyDef / SpD return this.modify(stat, 1.5): the stat itself, rounded
+            // before the chained modifiers (Assault Vest) are applied
             if self.weather() == Weather::Snow && t.has_type(Type::Ice) && self.ability(src) != k.a_megasol {
-                dm = chain(dm, modv(1.5));
+                defense = apply_mod(defense, modv(1.5));
             }
             if ta == k.a_marvelscale && t.status != Status::None {
                 dm = chain(dm, modv(1.5));
@@ -714,7 +721,7 @@ impl Battle {
             }
         } else {
             if self.weather() == Weather::Sand && t.has_type(Type::Rock) && self.ability(src) != k.a_megasol {
-                dm = chain(dm, modv(1.5));
+                defense = apply_mod(defense, modv(1.5));
             }
             if tit == k.i_assaultvest {
                 dm = chain(dm, modv(1.5));
@@ -879,7 +886,7 @@ impl Battle {
         if m != M1 {
             dmg = apply_mod(dmg, m);
         }
-        if am.z_broken {
+        if am.z_broken & (1 << (target.side * 2 + target.slot)) != 0 {
             dmg = apply_mod(dmg, 1024);
         }
         dmg &= 0xFFFF;

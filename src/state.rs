@@ -227,7 +227,9 @@ pub struct Volatiles {
     /// Stockpile's def / spd raises that took effect (as negatives, Showdown's effectState).
     pub stockpile_def: i8,
     pub stockpile_spd: i8,
-    pub mustrecharge_set: bool,
+    /// mustrecharge's duration (2): it ends after two ends of turn even if the Pokémon never got to move
+    /// (a Tatsugiri commanding after Giga Impact).
+    pub recharge_left: u8,
     /// Commander: this Tatsugiri is inside its ally Dondozo (can't act, be hit, switch or be dragged out).
     pub commanding: bool,
     /// Commander: this Dondozo holds a Tatsugiri (its team index): trapped, can't be dragged out or pivot.
@@ -340,7 +342,7 @@ impl Default for Volatiles {
             stockpile: 0,
             stockpile_def: 0,
             stockpile_spd: 0,
-            mustrecharge_set: false,
+            recharge_left: 0,
             commanding: false,
             commanded: None,
             fling: false,
@@ -738,6 +740,10 @@ pub struct Battle {
     pub move_try_ok: bool,
     /// The running move action's original target (Action::orig), taken by the first getTarget of its move.
     pub move_orig: u8,
+    /// The user of the move running now if that move ignores abilities (Mold Breaker when it started).
+    pub move_breaker: Option<Pos>,
+    /// A move another move called (Copycat) is running: its two-turn charge keeps this turn's target.
+    pub called_move: bool,
     /// The last spreadMoveHit's targets were all stopped by substitutes (a status move): no runMoveEffects.
     pub sub_blocked_all: bool,
     /// A Future Sight from an inactive user borrows a slot of its side: the slot and the team index of the

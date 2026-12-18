@@ -544,7 +544,19 @@ impl Battle {
     // ------------------------------------------------------------------ useMove
 
     /// Returns whether the move succeeded (Showdown's moveResult).
+    /// useMove: Mold Breaker's onModifyMove marks the whole move as ignoring abilities (activeMove.ignoreAbility),
+    /// even once the user's ability has changed during it (Role Play onto Intimidate).
     pub fn use_move(&mut self, cx: &mut Ctx, p: Pos, mid: MoveId, loc: i8, priority: i8, locked: bool) -> bool {
+        let k = ids();
+        let sa = self.ability(p);
+        let saved = self.move_breaker;
+        self.move_breaker = if sa == k.a_moldbreaker || sa == k.a_teravolt || sa == k.a_turboblaze { Some(p) } else { None };
+        let r = self.use_move_inner(cx, p, mid, loc, priority, locked);
+        self.move_breaker = saved;
+        r
+    }
+
+    fn use_move_inner(&mut self, cx: &mut Ctx, p: Pos, mid: MoveId, loc: i8, priority: i8, locked: bool) -> bool {
         let k = ids();
         let d = dex();
         let mv = d.mv(mid);
@@ -907,9 +919,10 @@ impl Battle {
                     } else {
                         cx.add(|| format!("|-prepare|{}|{}", self.ident(p), dex().mv(mid).name));
                         // twoturnmove's onStart: a called move (no chosen location) keeps this turn's target's
-                        // location (a fainted one: a random foe slot, foes(true))
+                        // location (a fainted one: a random foe slot, foes(true)); a move chosen with no target
+                        // keeps 0 (lastMoveTargetLoc), and its second turn picks a random target again
                         let mut loc = loc;
-                        if loc == 0 {
+                        if loc == 0 && self.called_move {
                             let mut t = target;
                             if !self.is_active_alive(t) {
                                 let fs: Vec<Pos> = (0..2).map(|sl| Pos::new(p.foe_side(), sl)).filter(|&q| self.mon(q).is_some()).collect();
@@ -923,6 +936,8 @@ impl Battle {
                         let _ = semi;
                         // twoturnmove's onStart runs PrepareHit (Protean / Libero)
                         self.protean(cx, p, am);
+                        // the charge turn's result is null, not a failure (Temper Flare after a Fly Smack Down stopped)
+                        self.move_not_fail = true;
                         return false;
                     }
                 }
@@ -1138,7 +1153,8 @@ impl Battle {
             return;
         }
         // move.callsMove: the called move changes the type instead
-        if [k.m_copycat, k.m_sleeptalk, k.m_metronome, k.m_assist, k.m_mefirst, k.m_mirrormove, k.m_naturepower].contains(&am.id) {
+        // (and flags.futuremove: a Future Sight or Doom Desire landing doesn't change its user's type)
+        if [k.m_copycat, k.m_sleeptalk, k.m_metronome, k.m_assist, k.m_mefirst, k.m_mirrormove, k.m_naturepower, k.m_futuresight, k.m_doomdesire].contains(&am.id) {
             return;
         }
         let m = self.m(p);
@@ -1166,10 +1182,14 @@ impl Battle {
         }
         self.protean(cx, p, am);
         // Magic Bounce / Magic Coat on the foe side (onAllyTryHitSide)
-        if am.has(flags::REFLECTABLE) && am.target == Target::FoeSide && !am.bounced {
+        // the event's target is the first foe (foes(true)[0]); each handler checks that one's semi-invulnerability,
+        // not its own holder's (a Magic Bounce Pokémon underground from Dig still bounces it)
+        let ev_t = if self.sides[foe].active[0] != NONE { Pos::new(foe, 0) } else { Pos::new(foe, 1) };
+        let ev_hidden = self.sides[foe].active[ev_t.slot as usize] != NONE && self.is_semi_invulnerable(ev_t, p);
+        if am.has(flags::REFLECTABLE) && am.target == Target::FoeSide && !am.bounced && !ev_hidden {
             for slot in 0..2 {
                 let q = Pos::new(foe, slot);
-                if !self.is_active_alive(q) || self.is_semi_invulnerable(q, p) {
+                if !self.is_active_alive(q) {
                     continue;
                 }
                 let qa = self.target_ability(q, p, mid);
@@ -1765,7 +1785,7 @@ impl Battle {
                     let sa = self.ability(p);
                     let contact = am.has(flags::CONTACT) && self.item(p) != k.i_protectivepads && self.item(p) != k.i_punchingglove_contact(am);
                     if (sa == k.a_piercingdrill || sa == k.a_unseenfist) && am.has(flags::CONTACT) && !is_status {
-                        am.z_broken = true;
+                        am.z_broken |= 1 << (t.side * 2 + t.slot);
                     } else {
                         cx.add(|| format!("|-activate|{}|move: Protect", self.ident(t)));
                         self.move_not_fail = true;
@@ -2427,6 +2447,11 @@ impl Battle {
                             if left == 0 {
                                 cx.add(|| format!("|-end|{}|Substitute", self.ident(t)));
                             }
+                            // the substitute's target is dropped from targetsCopy (no Eject Button after an Explosion,
+                            // whose user has already fainted)
+                            if dmg > 0 {
+                                self.no_after_mask |= 1 << (t.side * 2 + t.slot);
+                            }
                             if dmg > 0 && self.is_active_alive(p) {
                                 // applyRecoilDamage: recoil, Steel Beam's half, Struggle's quarter (the hit
                                 // loop's end takes no more: the substitute's target is dropped from targetsCopy)
@@ -2649,6 +2674,9 @@ impl Battle {
             self.on_damaging_hit(cx, p, t, am, dealt, tm, crit);
         }
         for &(t, _, _, _) in &damaged {
+            self.ko_effects(cx, p, t);
+        }
+        for &(t, _, _, _) in &damaged {
             self.after_hit(cx, p, t, am);
         }
         self.defer_item_update = false;
@@ -2815,7 +2843,11 @@ impl Battle {
     fn add_self_volatile(&mut self, cx: &mut Ctx, p: Pos, v: &str, mid: MoveId) {
         let k = ids();
         match v {
-            "mustrecharge" => self.mm(p).vol.recharge = true,
+            "mustrecharge" => {
+                let v = &mut self.mm(p).vol;
+                v.recharge = true;
+                v.recharge_left = 2;
+            }
             // (a called move's lock: Copycat's Petal Dance; the user's own is set at run_move's end)
             "lockedmove" => self.pending_lock = Some(mid),
             "uproar" => {
@@ -2942,6 +2974,10 @@ impl Battle {
                 let m = *self.m(t);
                 let Some(last) = m.last_move else { return false };
                 if m.vol.disable_turns > 0 || last == k.m_struggle {
+                    return false;
+                }
+                // disable's onStart: not a move that is out of PP
+                if m.move_slot(last).map_or(false, |sl| m.pp[sl] == 0) {
                     return false;
                 }
                 let extra = if self.queued_move(t).is_none() { 1 } else { 0 };
@@ -3379,7 +3415,9 @@ impl Battle {
             }
             self.pp_caller = Some(mid);
             self.inherit_prankster = Some(am.prankster);
+            self.called_move = true;
             self.use_move(cx, p, last, 0, am.priority, false);
+            self.called_move = false;
             return Some(true);
         }
         if mid == k.m_sleeptalk {
@@ -4413,6 +4451,12 @@ impl Battle {
         if self.mon(t).map_or(false, |m| m.hp == 0 && m.vol.destiny_bond) && self.is_active_alive(p) && t.side != p.side {
             self.faint_queue_push(p);
         }
+    }
+
+    /// KO effects on the attacker (Moxie, Chilling Neigh, Eelevate...), after every target's DamagingHit (a spread
+    /// move's Wandering Spirit swap on another target comes first).
+    fn ko_effects(&mut self, cx: &mut Ctx, p: Pos, t: Pos) {
+        let k = ids();
         // KO effects on the attacker (Moxie, Chilling Neigh, Eelevate...): Showdown's onSourceAfterFaint, run as the
         // faint is resolved, when the foe side's pokemonLeft has already dropped (no boost after the last KO)
         // (boost() refuses when the user's foe side has nobody left, also after knocking out its own ally)

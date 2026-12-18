@@ -76,7 +76,7 @@ impl Battle {
             return false;
         }
         let sa = self.ability(src);
-        if sa == k.a_moldbreaker || sa == k.a_teravolt || sa == k.a_turboblaze {
+        if sa == k.a_moldbreaker || sa == k.a_teravolt || sa == k.a_turboblaze || self.move_breaker == Some(src) {
             return true;
         }
         if let Some(m) = mv {
@@ -245,10 +245,11 @@ impl Battle {
         if it == k.i_ironball {
             md = chain(md, modv(0.5));
         }
-        if m.status == Status::Par && ab != k.a_quickfeet {
-            md = chain(md, modv(0.5));
-        }
         s = apply_mod(s, md);
+        // paralysis (priority -101): finalModify the modifiers so far, then floor(spe * 50 / 100)
+        if m.status == Status::Par && ab != k.a_quickfeet {
+            s = s * 50 / 100;
+        }
         s.min(10000)
     }
 
@@ -371,7 +372,8 @@ impl Battle {
         }
         let h = if self.item(p) == k.i_bigroot { apply_mod(amount, 5324) } else { amount };
         if self.mon(from).is_some() && self.ability(from) == k.a_liquidooze {
-            self.damage(cx, p, h, Cause::Ability(from));
+            // Big Root's chainModify is applied only at the end of TryHeal: Liquid Ooze sees the unboosted amount
+            self.damage(cx, p, amount, Cause::Ability(from));
             return 0;
         }
         self.heal(cx, p, h)
@@ -794,7 +796,9 @@ impl Battle {
             // Syrup Bomb's onUpdate: it ends once its source isn't active
             if let Some((s, i)) = self.mon(p).filter(|m| m.vol.syrup_bomb > 0).and_then(|m| m.vol.syrup_source) {
                 let src = &self.sides[s as usize].mons[i as usize];
-                if !src.active || src.fainted || src.hp == 0 {
+                // (isActive: a source at 0 HP whose faint isn't processed yet still counts, as during the
+                // Weather's Update in the end of turn)
+                if !src.active || src.fainted {
                     let mm = self.mm(p);
                     mm.vol.syrup_bomb = 0;
                     mm.vol.syrup_source = None;
@@ -960,7 +964,14 @@ impl Battle {
         let mut b = *boosts;
         let own = src.map_or(false, |s| s == p);
         let from_move = if let BoostEffect::Move(m) = eff { Some(m) } else { None };
-        let ab = if let (Some(s), Some(mv)) = (src, from_move) { self.target_ability(p, s, mv) } else { self.ability(p) };
+        let ab = if let (Some(s), Some(mv)) = (src, from_move) {
+            self.target_ability(p, s, mv)
+        } else if self.move_breaker.map_or(false, |b| b != p && self.is_active_alive(b)) && dex().ability(self.ability(p)).breakable {
+            // suppressingAbility: a breakable ability is off while a Mold Breaker move runs (Intimidate from Role Play)
+            NO_ABILITY
+        } else {
+            self.ability(p)
+        };
         // ChangeBoost: Contrary / Simple
         if ab == k.a_contrary {
             for x in b.iter_mut() {

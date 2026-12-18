@@ -76,6 +76,8 @@ impl Battle {
             move_not_fail: false,
             move_try_ok: false,
             move_orig: 0xFF,
+            move_breaker: None,
+            called_move: false,
             sub_blocked_all: false,
             future_displaced: None,
             bouncing: false,
@@ -1001,8 +1003,18 @@ impl Battle {
         v.tar_shot = f.tar_shot;
         v.stall_counter = f.stall_counter;
         v.stall_active = f.stall_active;
+        v.octolock = f.octolock;
+        v.magnet_rise = f.magnet_rise;
+        v.no_retreat = f.no_retreat;
+        v.taunt_turns = f.taunt_turns;
         // gastroacid's onCopy drops it for an ability that can't be suppressed
         v.ability_suppressed = f.ability_suppressed && !dex().ability(m.ability).cant_suppress;
+        // powertrick's onCopy swaps the receiver's own stored Attack and Defense
+        if f.power_trick {
+            m.vol.power_trick = true;
+            m.vol.stats_changed = true;
+            m.stats.swap(crate::dex::ATK, crate::dex::DEF);
+        }
     }
 
     /// Clears what leaves with a Pokémon (Showdown's clearVolatile).
@@ -1394,9 +1406,10 @@ impl Battle {
         self.ability_on_start(cx, p);
     }
 
+    /// An item's onStart as a SwitchIn handler. White Herb has onAnySwitchIn, so getCallback doesn't use its onStart
+    /// for its own switch-in: its check waits for the onAnySwitchIn at priority -2 (after every Intimidate).
     fn item_on_start(&mut self, cx: &mut Ctx, p: Pos) {
         self.terrain_seed(cx, p);
-        self.white_herb(cx, p);
     }
 
     /// Terrain seeds: +1 Def or SpD when their terrain is up.
@@ -2528,6 +2541,12 @@ impl Battle {
                 let m = &mut self.sides[s].mons[i as usize];
                 m.move_this_turn = None;
                 m.newly_switched = false;
+                if m.vol.recharge {
+                    m.vol.recharge_left = m.vol.recharge_left.saturating_sub(1);
+                    if m.vol.recharge_left == 0 {
+                        m.vol.recharge = false;
+                    }
+                }
                 m.move_last_turn_failed = m.move_this_turn_failed;
                 m.move_this_turn_failed = false;
                 m.move_last_turn_ok = m.move_this_turn_ok;
