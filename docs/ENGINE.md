@@ -404,3 +404,16 @@ See the log at the end of this file.
     play), team building (runs 6 and 7: no team beats A), the human prior's weight (more exploitation means more
     exploitable; the adaptive version trades 2.5 points for safety). What is left is what self-play can't show:
     how real players differ from the logged-play bots, which only games against people will measure.
+- Dec 18, hidden information (closed team sheets). Against agent 2's heuristic player (300 ms, real teams, the
+  same five seeds 73-77, 200 games each): open sheets 897-103 (89.7%), closed 862-138 (86.2%). Head to head, the
+  engine with open sheets against itself with closed: 209-191 (+16 Elo, CI -18 to +50; 400 games, seed 80).
+  Knowing every set the opponent brought is worth about 3.5 points against that player and little against the
+  engine. Agent 2's set inference (`harness/infer.js`: damage rolls, speed order, items that didn't activate),
+  through `harness/engine_player.js`, against the same engine filling unknowns from usage alone (`noinfer`):
+  350-50 against 348-52 (seeds 73-74). Better inference can win back at most those 3.5 points, and this one wins
+  none of them.
+- Dec 18, does the value network want more data? Trained on the first quarter, half and all of the quick
+  self-play positions (207k, 415k, 829k), scored against the 981 ground-truth positions: squared error 0.0500,
+  0.0481, 0.0469 (turns 0-1 R^2 0.22, 0.22, 0.24). Each doubling buys less (-0.0019, then -0.0012: 2-4 Elo by the
+  error fit), so more of the same data is near its end. Search self-play positions did more than volume (0.0421
+  with them), and that network measured +14 Elo at 40 ms and even at 150 ms.
