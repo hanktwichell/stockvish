@@ -279,7 +279,8 @@ impl Battle {
         self.mm_opt_failed(p, !ok_res && !nf);
         let try_ok = self.move_try_ok;
         if let Some(m) = self.mon_mut(p) {
-            m.move_this_turn_ok = ok || try_ok;
+            // useMove: a called move's own result (Sleep Talk's Flail at a Ghost) stands for the turn's
+            m.move_this_turn_ok = ok_res || try_ok;
         }
         // Charge's onAfterMove: ends after an Electric move (the last active one: a called move's type)
         if let Some((amid, at)) = self.last_am {
@@ -2043,6 +2044,12 @@ impl Battle {
     }
 
     fn accuracy_check(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, t: Pos) -> bool {
+        self.accuracy_check_ex(cx, p, am, t, false)
+    }
+
+    /// `later_hit`: the hit loop's own check for a multiaccuracy move's hits after the first (Population Bomb,
+    /// Triple Axel), which Showdown computes apart from hitStepAccuracy.
+    fn accuracy_check_ex(&mut self, cx: &mut Ctx, p: Pos, am: &ActiveMove, t: Pos, later_hit: bool) -> bool {
         let k = ids();
         let mv = dex().mv(am.id);
         let mut acc = match mv.accuracy {
@@ -2117,6 +2124,31 @@ impl Battle {
         }
         if self.field.gravity > 0 {
             md = chain(md, 6840);
+        }
+        if later_hit {
+            // the stages as JS doubles, accuracy and evasion apart; then ModifyAccuracy, whose chainModify
+            // runEvent applies only to a whole number (90 at +1 evasion is 67.5: Gravity, Wide Lens and the rest
+            // don't count); randomChance(67.5, 100) is random(100) < 67.5
+            const TABLE: [f64; 7] = [1.0, 4.0 / 3.0, 5.0 / 3.0, 2.0, 7.0 / 3.0, 8.0 / 3.0, 3.0];
+            let mut a = acc as f64;
+            let ab = if ta == k.a_unaware { 0 } else { (self.m(p).boosts[B_ACC] as i32).clamp(-6, 6) };
+            if ab > 0 {
+                a *= TABLE[ab as usize];
+            } else {
+                a /= TABLE[(-ab) as usize];
+            }
+            if !mv.ignore_evasion && sa != k.a_mindseye && sa != k.a_keeneye && sa != k.a_illuminate {
+                let eva = if sa == k.a_unaware && self.m(p).hp > 0 { 0 } else { (self.m(t).boosts[B_EVA] as i32).clamp(-6, 6) };
+                if eva > 0 {
+                    a /= TABLE[eva as usize];
+                } else if eva < 0 {
+                    a *= TABLE[(-eva) as usize];
+                }
+            }
+            if md != M1 && a == a.floor() && a >= 0.0 {
+                a = apply_mod(a as u32, md) as f64;
+            }
+            return cx.chance(a.ceil().max(0.0) as u32, 100);
         }
         if md != M1 {
             acc = apply_mod(acc, md);
@@ -2212,7 +2244,7 @@ impl Battle {
             am.hit = hit;
             if mv.multiaccuracy && hit > 1 {
                 let t = hit_targets[0];
-                if !self.accuracy_check(cx, p, am, t) {
+                if !self.accuracy_check_ex(cx, p, am, t, true) {
                     break;
                 }
             }

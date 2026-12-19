@@ -1172,9 +1172,6 @@ impl Battle {
             if (0..7).any(|i| present[i] && b[i] < 0) {
                 m.stats_lowered_this_turn = true;
             }
-            if (0..7).any(|i| present[i] && b[i] < 0) {
-                self.update_items(cx, p);
-            }
         }
         success
     }

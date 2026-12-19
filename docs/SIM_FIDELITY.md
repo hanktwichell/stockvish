@@ -528,6 +528,14 @@ value f.
   Seeds 351 to 370: one game, 367 at 0.5. Scrappy's (and Mind's Eye's) ignoring of Ghost immunity is set on the
   move as it starts (onModifyMove): a Scrappy Double Hit whose user Mummy changes after the first hit still hits
   the Ghost a second time.
+- Batch 39: coverage-fuzz seeds 371 to 400. First runs: 382, 386 and 389 (200 / 200 / 199 each).
+  Fixed: a move called by Sleep Talk (or Copycat) decides the turn's result (useMove keeps the called move's):
+  Sleep Talk's Flail at a Ghost counts as a failure, so the user's Metronome item starts its count again. A
+  stat drop doesn't run the item Update (Showdown's boost doesn't): Weak Armor's drop no longer has an Oran Berry
+  eaten before Knock Off takes it. A multiaccuracy move's later hits (Population Bomb) check accuracy as
+  Showdown's hit loop does, apart from the first: the stages as doubles, accuracy and evasion apart, then
+  ModifyAccuracy, whose modifiers runEvent applies only to a whole number (at +1 evasion 90 becomes 67.5, and
+  Gravity doesn't count).
 
 ## Known remaining mismatches
 
