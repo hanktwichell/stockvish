@@ -24,6 +24,6 @@ python3 tools/advise.py --team my_team.txt --opp "Incineroar, Sneasler, Garchomp
 # build teams: docs/ENGINE.md, "Team building"
 ```
 
-- **Teams to play:** `docs/TEAMS.md` (pastes in `teams/recommended.txt`, game plan in `docs/plans/team-a.md`).
+- **Teams to play:** `docs/TEAMS.md` (pastes in `teams/recommended.txt`, game plans in `docs/plans/`: `team-s.md` for team S, the ladder pick).
 - **Playing with it:** `docs/PLAYING.md` (Champions on the Switch or Showdown in a browser, with `advise.py`).
 - **How it works and how strong it is:** `docs/ENGINE.md` (method, protocol, measurements, results log).

@@ -94,6 +94,9 @@ kept S's core for all 12 generations and tried Aurora Veil, Light Clay, Choice S
 Whimsicott, Basculegion and Farigiraf; none of its best three beat S over 1,000 games (against the ladder teams
 81.5% and 81% against S's 79% and 82% on two seeds; against the tournament teams 80-84% against S's 84.5%).
 
+Its game plan against each tournament team: [`docs/plans/team-s.md`](plans/team-s.md) (76.6% over the 103, 40
+games each; team A's plan had 71.3% over the first 61).
+
 Its one bad matchup is the A-Volcarona family (Volcarona's Rage Powder and Flame Body, Farigiraf's Trick Room), on
 2.7% of ladder teams. Use it on the ladder; against a field full of Volcarona / Trick Room teams, A-Volcarona.
 

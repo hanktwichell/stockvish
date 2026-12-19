@@ -5,12 +5,13 @@ from what you type in. The same works for a Showdown game in a browser.
 
 ## 1. Pick a team
 
-The recommended teams are in `docs/TEAMS.md` (built by the engine against the real Reg M-D tournament teams and the
-ladder's usage, then checked in Showdown). Each is a Showdown paste: in Champions, build the same Pokémon with the
+The recommended teams are in `docs/TEAMS.md`. For the ladder play team S, a Snow team the engine found among 8,981
+Reg M-D ladder teams and scored above all of its own builds; A, B and A-Volcarona were built by the engine against
+the real Reg M-D tournament teams and the ladder's usage, then checked in Showdown. Each is a Showdown paste: in Champions, build the same Pokémon with the
 same moves, item, ability, nature and stat points (the paste's "EVs" are Champions' stat points, 0-32 a stat, 66 in
 all).
 
-Before the ladder, read the team's game plan (`docs/plans/team-a.md` for team A): for each real tournament team, which four to bring,
+Before the ladder, read the team's game plan (`docs/plans/team-s.md` for team S, the ladder pick; `team-a.md` for team A): for each real tournament team, which four to bring,
 who leads, and how often the engine wins that matchup. Make it for any team with
 
 ```bash
