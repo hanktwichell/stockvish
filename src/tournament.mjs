@@ -36,10 +36,11 @@ export const spearman = (x, y) => pearson(ranks(x), ranks(y));
  * byPilot[0|1][k] is team i / team j's [w, l, t] when piloted by pilots[k]; pair[ka][kb] is
  * team i's record with pilot ka against pilot kb; stats counts what each pilot did.
  * Both sides draw from the same pilots (see below).
- * With `prep` (default), each pairing is prepared first (src/prep.mjs): team preview then
+ * With `prep` (default), each pairing is prepared first (src/prep.mjs; `prepOptions` are passed
+ * to prepareMatchup, e.g. { games: 1, brGames: 1 } for a cheaper screen): team preview then
  * samples from each team's mixed strategy instead of making one predictable pick.
  */
-export async function playPairs(teams, pairs, games, { seed = 1, workers = os.cpus().length, ai = 'search', pilots, aiOptions = {}, prep = true } = {}) {
+export async function playPairs(teams, pairs, games, { seed = 1, workers = os.cpus().length, ai = 'search', pilots, aiOptions = {}, prep = true, prepOptions = {} } = {}) {
 	// `pilots`: names from PILOTS (ai.mjs); every pilot pairing gets an equal share of each
 	// pairing's games. The older `ai` option is one pilot: 'search' (lookahead) or 'heuristic' (greedy).
 	pilots ??= ai === 'pool' ? POOL : [ai === 'heuristic' ? 'greedy' : ai === 'search' ? 'lookahead' : ai];
@@ -49,7 +50,7 @@ export async function playPairs(teams, pairs, games, { seed = 1, workers = os.cp
 	const queue = [...jobs];
 	const url = new URL('./tournament-worker.mjs', import.meta.url);
 	await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, () => new Promise((resolve, reject) => {
-		const w = new Worker(url, { workerData: { pilots, aiOptions, prep } });
+		const w = new Worker(url, { workerData: { pilots, aiOptions, prep, prepOptions } });
 		const next = () => {
 			const job = queue.shift();
 			if (!job) { w.terminate(); resolve(); return; }

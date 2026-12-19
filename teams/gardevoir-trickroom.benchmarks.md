@@ -28,19 +28,19 @@ Quiet — 2 def / 32 spa / 32 spd → 275/120/72/167/102/90
 
 - survives 32 SP Leftovers Primarina Moonblast vs. 0 HP / 32 SP Life Orb Regidrago: 204-242 (74.2 - 88%) -- 100.0% to 2HKO
 
-## Talonflame @ Sharp Beak
+## Incineroar @ Sitrus Berry
 
-Jolly — 32 atk / 2 def / 32 spe → 153/133/93/84/89/195
+Adamant — 2 hp / 32 atk / 32 spe → 172/183/110/90/110/112
 
-- tuned against 47 distinct meta sets: Speed ≥ 195 (keeps every speed relation, ties included), keeps 12 OHKOs and 41 2HKOs, survives the strongest attack of 24/47 meta sets (was 24/47 before tuning)
 
-Gale Wings priority Tailwind / Brave Bird at full HP: the fast mode when Trick Room is not wanted.
+Replaced Talonflame (Dec 2026 member search, second round): against all 17 gauntlet lists 52.5% → 55.9%, then 51.1% → 56.2% on fresh seeds (pilot pool). Intimidate and Parting Shot protect the Trick Room turn better than a Tailwind mode the team rarely used. Same fast set as the Floette team's: a bulky Careful Incineroar did worse here too (51.5% on the same fresh seeds).
 
-## Terrakion @ Expert Belt
+## Sneasler @ White Herb
 
-Jolly — 32 atk / 2 def / 32 spe → 166/181/112/82/110/176
+Adamant — 32 hp / 32 def / 2 spd → 187/165/112/54/102/140
 
-- tuned against 47 distinct meta sets: Speed ≥ 176 (keeps every speed relation, ties included), keeps 21 OHKOs and 33 2HKOs, survives the strongest attack of 20/47 meta sets (was 19/47 before tuning)
+
+Replaced Terrakion (Dec 2026 member search, results/members/gardevoir-trickroom.md): against all 17 gauntlet lists 42.5% → 50.8% (three seeds, pilot pool), 39.7% → 50.0% against the strongest half. Fake Out covers the Trick Room turn on leads without Indeedee (our own Psychic Terrain blocks it into grounded foes once Indeedee is in), and after White Herb fires Unburden doubles its 140 Speed, so it is fast outside Trick Room and still useful inside it. Same set as the Sand team's.
 
 ## Gengar @ Gengarite
 

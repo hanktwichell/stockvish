@@ -151,6 +151,32 @@ if (fs.existsSync(SPD)) {
 		}
 	}
 }
+// Member search (scripts/member-search.mjs): which single swaps (and pairs) win games.
+const MEM = path.join(ROOT, 'results/members');
+if (fs.existsSync(MEM) && fs.readdirSync(MEM).some(f => f.endsWith('.json'))) {
+	L('## Member search: which Pokémon win games');
+	L('');
+	L('For a team, every legal single swap (any set from the gauntlet, our teams or `meta/sets-extra.txt`, for any member not kept fixed) is screened against the strongest half of the gauntlet under the pilot pool with light preparation. The best eight, and pairs from the best twelve, are replayed against all 17 lists on three new seeds with full preparation (`scripts/member-search.mjs`). A swap is adopted only if it also wins on fresh seeds.');
+	L('');
+	for (const f of fs.readdirSync(MEM).filter(f => f.endsWith('.json')).sort()) {
+		const r = JSON.parse(fs.readFileSync(path.join(MEM, f), 'utf8'));
+		const now = fs.existsSync(path.join(ROOT, 'teams', `${r.team}.txt`)) ? loadTeamFile(path.join(ROOT, 'teams', `${r.team}.txt`)).sets : [];
+		const onTeam = name => name.split(' + ').every(part => {
+			const m = part.match(/^(.+?) → (.+?) @ (.+?) \(/);
+			return m && m[1] !== m[2] && !now.some(s => s.species === m[1]) && now.some(s => s.species === m[2] && s.item === m[3]);
+		});
+		L(`### ${r.team}`);
+		L('');
+		L(`Kept fixed: ${r.keep.join(', ')}. Confirmation: ${r.confirm.games} games per list on seeds ${r.confirm.seeds.join(', ')}.`);
+		L('');
+		L('| Swap | vs strongest half | vs weakest half | All 17 lists |');
+		L('|---|---|---|---|');
+		const noop = c => c.name.split(' + ').every(part => part.endsWith(`(${r.team})`) && part.split(' → ')[0] === part.split(' → ')[1].split(' @ ')[0]);
+		const rows = [r.confirmed.find(c => c.name === 'current'), ...r.confirmed.filter(c => c.name !== 'current' && !noop(c)).sort((a, b) => b.all - a.all)].filter(Boolean);
+		for (const c of rows.slice(0, 10)) L(`| ${c.name === 'current' ? 'current team (at search time)' : onTeam(c.name) ? `**${c.name}** (adopted)` : c.name} | ${pct(c.strong)} | ${pct(c.weak)} | ${pct(c.all)} |`);
+		L('');
+	}
+}
 L('## Spread ablation: do the Stat Point spreads matter?');
 L('');
 L('Each of our teams was copied with identical Pokémon, items, moves and natures but "standard" spreads (`scripts/make-ablation.mjs`: 2/32/32 attackers, 32 HP + attack for slow Pokémon, 32 HP/32 SpD for support). Both versions play the same gauntlet, and also play each other directly.');

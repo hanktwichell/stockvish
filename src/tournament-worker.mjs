@@ -32,7 +32,7 @@ parentPort.on('message', job => {
 	const pair = pilots.map(() => pilots.map(() => [0, 0, 0]));
 	const stats = Object.fromEntries(pilots.map(p => [p, { acts: 0, switch: 0, protect: 0, focus: 0, turns2: 0, games: 0, turns: 0 }]));
 	// Matchup preparation: each team's mixed strategy over bring / lead / Mega choices.
-	const mixes = workerData.prep ? prepareMatchup(job.a, job.b, { seed: job.seed }).mixes : [null, null];
+	const mixes = workerData.prep ? prepareMatchup(job.a, job.b, { ...workerData.prepOptions, seed: job.seed }).mixes : [null, null];
 	for (let g = 0; g < job.games; g++) {
 		const swap = g % 2 === 1;
 		// Every pilot pairing in turn, each played from both sides of the board.

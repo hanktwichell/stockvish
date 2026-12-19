@@ -333,8 +333,8 @@ Searched build: 43.5% on confirmation. Δ = change in the team's win rate with o
 | Gardevoir | Quiet 28 HP / 30 Def / 8 SpA | Quiet 32 HP / 32 SpA / 2 SpD (+1.1); Quiet 32 HP / 2 Def / 32 SpA (+0.7); Quiet 32 HP / 32 Def / 2 SpD (-0.4) | kept |
 | Indeedee-F | Sassy 9 HP / 32 Def / 25 SpD | Sassy 32 HP / 17 Def / 17 SpD (+0.3); Relaxed 2 HP / 32 Def / 32 SpD (+0.3); Sassy 2 HP / 32 Def / 32 SpD (+0.3) | kept |
 | Regidrago | Quiet 2 Def / 32 SpA / 32 SpD | Quiet 32 HP / 32 SpA / 2 SpD (-2.6); Quiet 32 HP / 2 Def / 32 SpA (-3.2); Sassy 32 HP / 2 Def / 32 SpD (-4.6) | kept |
-| Talonflame | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 32 Atk / 2 SpD (+1.1); Jolly 2 HP / 32 Atk / 32 Spe (+0.2); Adamant 2 HP / 32 Atk / 32 Spe (-0.4) | kept |
-| Terrakion | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 2 Def / 32 SpD (+0.4); Adamant 32 HP / 32 Def / 2 SpD (0); Adamant 32 HP / 17 Def / 17 SpD (-1.4) | kept |
+| Talonflame | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 32 Atk / 2 SpD (+1.1); Jolly 2 HP / 32 Atk / 32 Spe (+0.2); Adamant 2 HP / 32 Atk / 32 Spe (-0.4) | **not on the team any more** |
+| Terrakion | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 2 Def / 32 SpD (+0.4); Adamant 32 HP / 32 Def / 2 SpD (0); Adamant 32 HP / 17 Def / 17 SpD (-1.4) | **not on the team any more** |
 | Gengar | Timid 31 SpA / 3 SpD / 32 Spe | Timid 2 HP / 32 SpA / 32 Spe (-0.5); Modest 32 HP / 32 SpA / 2 SpD (-2.1); Modest 2 HP / 32 SpA / 32 Spe (-3.4) | kept |
 
 ### raichu-salamence-offense
@@ -357,7 +357,7 @@ Searched build: 57.9% on confirmation. Δ = change in the team's win rate with o
 | Set | Searched build | Best three on confirmation (Δ) | Now |
 |---|---|---|---|
 | Salamence | Timid 32 SpA / 2 SpD / 32 Spe | Timid 2 HP / 32 SpA / 32 Spe (+0.7); Modest 32 HP / 32 SpA / 2 SpD (-1.1); Timid 32 HP / 2 Def / 32 Spe (-2.2) | kept |
-| Sneasler | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 17 Def / 17 SpD (+0.4); Adamant 32 HP / 32 Atk / 2 Def (-0.1); Adamant 32 HP / 32 Atk / 2 SpD (-0.2) | kept |
+| Sneasler | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 17 Def / 17 SpD (+0.4); Adamant 32 HP / 32 Atk / 2 Def (-0.1); Adamant 32 HP / 32 Atk / 2 SpD (-0.2) | **not on the team any more** |
 | Gholdengo | Modest 15 HP / 12 Def / 32 SpA / 7 SpD | Modest 32 HP / 32 SpA / 2 SpD (0); Modest 32 HP / 2 Def / 32 SpA (-0.2); Modest 2 HP / 32 SpA / 32 Spe (-1.2) | kept |
 | Arcanine-Hisui | Jolly 32 Atk / 1 Def / 1 SpD / 32 Spe | Adamant 32 HP / 32 Atk / 2 Def (+1.6); Adamant 32 HP / 32 Atk / 2 SpD (+1.1); Adamant 2 HP / 32 Atk / 32 Spe (+0.4) | **Adamant 32 HP / 32 Atk / 2 Def** |
 | Kingambit | Adamant 32 HP / 32 Atk / 2 SpD | Adamant 2 HP / 32 Atk / 32 Spe (+1.1); Adamant 32 HP / 32 Atk / 2 Def (+0.1); Impish 32 HP / 32 Def / 2 SpD (-1.2) | kept |
@@ -416,6 +416,44 @@ Whole-team test (3672 games per build, fresh seeds, normal preparation):
 | Staraptor bulky + Sneasler Adamant 32 HP / 32 Atk | 58.6 | 62.1 | 60.5 |
 | **Staraptor bulky + Sneasler Adamant 32 HP / 32 Def** (adopted) | 62.5 | 62.0 | 62.2 |
 | Staraptor bulky + Sneasler 32 HP / 32 Atk + Excadrill Adamant 32 Atk / 32 Spe | 59.1 | 61.3 | 60.3 |
+
+## Member search: which Pokémon win games
+
+For a team, every legal single swap (any set from the gauntlet, our teams or `meta/sets-extra.txt`, for any member not kept fixed) is screened against the strongest half of the gauntlet under the pilot pool with light preparation. The best eight, and pairs from the best twelve, are replayed against all 17 lists on three new seeds with full preparation (`scripts/member-search.mjs`). A swap is adopted only if it also wins on fresh seeds.
+
+### gardevoir-trickroom
+
+Kept fixed: Gardevoir, Indeedee-F, Sneasler. Confirmation: 72 games per list on seeds 5, 6, 7.
+
+| Swap | vs strongest half | vs weakest half | All 17 lists |
+|---|---|---|---|
+| current team (at search time) | 50.4 | 54.4 | 52.5 |
+| **Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff)** (adopted) | 52.3 | 59.2 | 55.9 |
+| Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff) + Regidrago → Rillaboom @ Assault Vest (floette-goodstuff) | 49.9 | 52.4 | 51.2 |
+| Gengar → Incineroar @ Sitrus Berry (floette-goodstuff) | 45.7 | 54.4 | 50.3 |
+| Regidrago → Kingambit @ Life Orb (salamence-kingambit-arcanine) | 53.5 | 46.3 | 49.7 |
+| Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) + Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff) | 48.2 | 51.0 | 49.6 |
+| Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) | 50.8 | 44.9 | 47.7 |
+| Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff) + Regidrago → Kingambit @ Life Orb (salamence-kingambit-arcanine) | 45.9 | 49.4 | 47.7 |
+| Regidrago → Rillaboom @ Assault Vest (g01-zard-whimsicott) | 49.8 | 43.7 | 46.6 |
+| Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) + Gengar → Incineroar @ Sitrus Berry (floette-goodstuff) | 45.5 | 47.1 | 46.4 |
+
+### salamence-kingambit-arcanine
+
+Kept fixed: Salamence, Kingambit, Arcanine-Hisui. Confirmation: 72 games per list on seeds 2, 3, 4.
+
+| Swap | vs strongest half | vs weakest half | All 17 lists |
+|---|---|---|---|
+| current team (at search time) | 58.9 | 58.2 | 58.6 |
+| **Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil)** (adopted) | 64.7 | 60.3 | 62.4 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Rillaboom → Basculegion @ Choice Scarf (floette-goodstuff) | 62.2 | 57.8 | 59.8 |
+| Rillaboom → Basculegion @ Choice Scarf (floette-goodstuff) | 62.2 | 54.9 | 58.4 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Rillaboom → Basculegion @ Choice Scarf (g08-floette-basculegion) | 59.1 | 55.9 | 57.4 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Gholdengo → Tyranitar @ Tyranitarite (tyranitar-sand) | 56.1 | 54.8 | 55.4 |
+| Rillaboom → Basculegion @ Choice Scarf (g08-floette-basculegion) | 55.9 | 54.5 | 55.1 |
+| Gholdengo → Tyranitar @ Tyranitarite (tyranitar-sand) | 54.3 | 55.8 | 55.1 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Rillaboom → Terrakion @ Expert Belt (gardevoir-trickroom) | 55.4 | 54.3 | 54.8 |
+| Rillaboom → Gengar @ Gengarite (gardevoir-trickroom) | 57.2 | 52.2 | 54.5 |
 
 ## Spread ablation: do the Stat Point spreads matter?
 

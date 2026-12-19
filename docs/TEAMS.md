@@ -132,7 +132,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 
 **Identity:**
 - **Mega Salamence** (Aerilate Hyper Voice + Tailwind) with **Specs Gholdengo** (spread Make It Rain) as the second special attacker.
-- Fake Out from Sneasler and Rillaboom.
+- Fake Out from Rillaboom. **Annihilape** (Defiant, Rage Fist, Bulk Up) replaced the source list's Sneasler.
 - Two priority cleaners: **Kingambit** (Sucker Punch, Defiant) and **Arcanine-Hisui** (Extreme Speed, Rock Head Head Smash).
 
 **Key numbers**
@@ -143,8 +143,8 @@ Choice Scarf Basculegion closes games with Last Respects.
 - Rillaboom uses the same benchmark spread as the Floette team: it survives Heatran Heat Wave, Mega Salamence Hyper Voice and Sneasler Dire Claw.
 
 **Leads**
-- *Default:* **Sneasler + Salamence**. Fake Out plus Tailwind turn 1, then spread Hyper Voice.
-- *Vs Trick Room:* **Sneasler + Kingambit**. Fake Out the setter and Kowtow Cleave or Sucker Punch it.
+- *Default:* **Rillaboom + Salamence**. Fake Out plus Tailwind turn 1, then spread Hyper Voice.
+- *Vs Trick Room:* **Rillaboom + Kingambit**. Fake Out the setter and Kowtow Cleave or Sucker Punch it.
 - *Vs Psychic Terrain:* lead Salamence (Flying, so it isn't grounded) and Arcanine. Your priority moves into grounded foes are blocked.
 
 **Watch out for**
@@ -248,18 +248,17 @@ This departs from the exact 12-0 list, which ran Primarina; the original six is 
 
 ---
 
-## 6. Mega Gardevoir Trick Room — `teams/gardevoir-trickroom.txt` *(new, experimental)*
+## 6. Mega Gardevoir Trick Room — `teams/gardevoir-trickroom.txt` *(rebuilt Dec 2026)*
 
-**Where it comes from:** the core of AdityaKS's 13-1 top-cut list (Regidrago, Indeedee-F, Mega Gardevoir, Talonflame, Terrakion, Mega Gengar), rebuilt with Trick Room spreads.
-- In simulation it is the weakest of ours: 41.6%. Like every Trick Room list it gains from careful play (+6 over the average team under the search pilots compared with the simple ones), but it is below average under all six styles.
-- It is level with the original list (41.3%) and narrowly loses the head-to-head (47%).
-- Its bad matchups are the Tailwind and Floette teams: Whimsicott / Floette / Zard (25%), Floette / Kingambit / Mega Garchomp (27%) and most-used Zard / Whimsicott (31%).
-- Treat it as an option for players comfortable with Trick Room, not a proven pick.
+**Where it comes from:** the core of AdityaKS's 13-1 top-cut list (Regidrago, Indeedee-F, Mega Gardevoir, Mega Gengar), rebuilt with Trick Room spreads. The member search (`scripts/member-search.mjs`) replaced the source list's Terrakion and Talonflame:
+- **Terrakion → Fake Out Sneasler** (the Sand team's set): against all 17 gauntlet lists 42.5% → 50.8%, against the strongest half 39.7% → 50.0%.
+- **Talonflame → fast Intimidate Incineroar** (the Floette team's set): 52.5% → 55.9%, then 51.1% → 56.2% on fresh seeds. A bulky Careful Incineroar did worse (51.5%).
+- Two Fake Outs plus Follow Me make the Trick Room turn much safer than the Tailwind mode the team rarely used.
 
 **Identity:**
-- Indeedee-F sets Psychic Terrain, which blocks Fake Out and other priority moves into our grounded Pokémon. It uses Follow Me, and either Indeedee or Gardevoir sets Trick Room.
+- Indeedee-F sets Psychic Terrain and uses Follow Me; either Indeedee or Gardevoir sets Trick Room. Psychic Terrain blocks enemy priority into our grounded Pokémon.
 - **Mega Gardevoir** (Quiet, 0 Spe) gets Pixilate on Hyper Voice. Expanding Force becomes a 120 BP spread move in terrain.
-- Talonflame (Gale Wings Tailwind) and Mega Gengar (Shadow Tag) are the fast mode.
+- Incineroar (Intimidate, Parting Shot) and Sneasler (Fake Out, Unburden) protect the setter; Mega Gengar (Shadow Tag) is the fast mode.
 
 **Key numbers**
 - Mega Gardevoir (28 HP / 30 Def / 8 SpA Quiet) survives Sneasler Dire Claw (84–99%) and Shuca Heatran Flash Cannon (68–82%).
@@ -269,7 +268,7 @@ This departs from the exact 12-0 list, which ran Primarina; the original six is 
   - It does **not** survive Kowtow Cleave (142–169%).
   - It is in Wood Hammer KO range in Grassy Terrain (69% chance).
 
-**Leads:** Indeedee-F + Gardevoir. Indeedee uses Follow Me while one of them sets Trick Room; the other carries Trick Room as a backup if the first setter is taunted or KO'd. Never click Trick Room with both in the same turn: the second use cancels the room. Into Tailwind teams, Talonflame + Terrakion.
+**Leads:** Indeedee-F + Gardevoir, or Sneasler/Incineroar + a setter: Fake Out or Follow Me covers the turn Trick Room goes up. Never click Trick Room with two Pokémon in the same turn: the second use cancels the room. Into Tailwind teams, double Fake Out with Sneasler + Incineroar first.
 
 ## Meta notes for Reg M-D (from the data)
 

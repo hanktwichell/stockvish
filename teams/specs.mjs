@@ -250,7 +250,7 @@ export const TEAMS = [
 	{
 		id: 'salamence-kingambit-arcanine',
 		name: 'Mega Salamence / Kingambit / Arcanine-Hisui',
-		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners; Specs Gholdengo over the source list\'s Mega Raichu-Y.',
+		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners; Specs Gholdengo and Annihilape over the source list\'s Mega Raichu-Y and Sneasler.',
 		members: [
 			{
 				tune: true,
@@ -259,9 +259,9 @@ export const TEAMS = [
 			},
 			{
 				tune: true,
-				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Fake Out', 'Close Combat', 'Dire Claw', 'Rock Slide'] },
-				notes: 'The Fake Out user: White Herb resets Close Combat drops and activates Unburden.',
+				set: { species: 'Annihilape', item: 'Sitrus Berry', ability: 'Defiant', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Rage Fist', 'Drain Punch', 'Bulk Up', 'Protect'] },
+				notes: 'Replaced Fake Out Sneasler (Dec 2026 member search, results/members/salamence-kingambit-arcanine.md): against the strongest half of the gauntlet 58.9% → 64.7%, then 59.3% → 62.0% on fresh seeds (pilot pool; all 17 lists 58.6% → 62.4% and 59.0% → 60.7%). Fighting/Ghost is immune to Fake Out and Extreme Speed, a second Defiant punishes Intimidate, and Rage Fist grows every time it is hit. Set from the Latios / Annihilape veil list.',
 			},
 			{
 				tune: true,
@@ -313,7 +313,7 @@ export const TEAMS = [
 	{
 		id: 'gardevoir-trickroom',
 		name: 'Mega Gardevoir / Indeedee Trick Room',
-		summary: 'Based on AdityaKS\'s 13-1 list: Indeedee-F Follow Me + Trick Room under Psychic Terrain, Mega Gardevoir Pixilate Hyper Voice / Expanding Force, Talonflame Gale Wings Tailwind as the fast mode.',
+		summary: 'Based on AdityaKS\'s 13-1 list: Indeedee-F Follow Me + Trick Room under Psychic Terrain, Mega Gardevoir Pixilate Hyper Voice / Expanding Force, Fake Out Sneasler and Intimidate Incineroar over the source list\'s Terrakion and Talonflame.',
 		members: [
 			{
 				set: { species: 'Gardevoir', item: 'Gardevoirite', ability: 'Trace',
@@ -350,15 +350,14 @@ export const TEAMS = [
 				},
 			},
 			{
-				tune: true,
-				set: { species: 'Talonflame', item: 'Sharp Beak', ability: 'Gale Wings', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Tailwind', 'Flare Blitz', 'Brave Bird', 'Protect'] },
-				notes: 'Gale Wings priority Tailwind / Brave Bird at full HP: the fast mode when Trick Room is not wanted.',
+				set: { species: 'Incineroar', item: 'Sitrus Berry', ability: 'Intimidate', nature: 'Adamant',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Fake Out', 'Flare Blitz', 'Parting Shot', 'Throat Chop'] },
+				notes: 'Replaced Talonflame (Dec 2026 member search, second round): against all 17 gauntlet lists 52.5% → 55.9%, then 51.1% → 56.2% on fresh seeds (pilot pool). Intimidate and Parting Shot protect the Trick Room turn better than a Tailwind mode the team rarely used. Same fast set as the Floette team\'s: a bulky Careful Incineroar did worse here too (51.5% on the same fresh seeds).',
 			},
 			{
-				tune: true,
-				set: { species: 'Terrakion', item: 'Expert Belt', ability: 'Justified', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Rock Slide', 'Close Combat', 'High Horsepower', 'Protect'] },
+				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Fake Out', 'Close Combat', 'Dire Claw', 'Protect'] },
+				notes: 'Replaced Terrakion (Dec 2026 member search, results/members/gardevoir-trickroom.md): against all 17 gauntlet lists 42.5% → 50.8% (three seeds, pilot pool), 39.7% → 50.0% against the strongest half. Fake Out covers the Trick Room turn on leads without Indeedee (our own Psychic Terrain blocks it into grounded foes once Indeedee is in), and after White Herb fires Unburden doubles its 140 Speed, so it is fast outside Trick Room and still useful inside it. Same set as the Sand team\'s.',
 			},
 			{
 				tune: true,

@@ -8,13 +8,13 @@ Timid — 32 spa / 2 spd / 32 spe → 170/148/150/172/112/189 (as Salamence-Mega
 
 - tuned against 47 distinct meta sets: Speed ≥ 189 (keeps every speed relation, ties included), keeps 12 OHKOs and 29 2HKOs, survives the strongest attack of 32/47 meta sets (was 32/47 before tuning)
 
-## Sneasler @ White Herb
+## Annihilape @ Sitrus Berry
 
-Jolly — 32 atk / 2 def / 32 spe → 155/182/82/54/100/189
+Adamant — 2 hp / 32 atk / 4 def / 28 spd → 187/183/104/63/138/110
 
-- tuned against 47 distinct meta sets: Speed ≥ 189 (keeps every speed relation, ties included), keeps 16 OHKOs and 29 2HKOs, survives the strongest attack of 18/47 meta sets (was 18/47 before tuning)
+- tuned against 47 distinct meta sets: Speed ≥ 110 (keeps every speed relation, ties included), keeps 2 OHKOs and 19 2HKOs, survives the strongest attack of 40/47 meta sets (was 38/47 before tuning)
 
-The Fake Out user: White Herb resets Close Combat drops and activates Unburden.
+Replaced Fake Out Sneasler (Dec 2026 member search, results/members/salamence-kingambit-arcanine.md): against the strongest half of the gauntlet 58.9% → 64.7%, then 59.3% → 62.0% on fresh seeds (pilot pool; all 17 lists 58.6% → 62.4% and 59.0% → 60.7%). Fighting/Ghost is immune to Fake Out and Extreme Speed, a second Defiant punishes Intimidate, and Rage Fist grows every time it is hit. Set from the Latios / Annihilape veil list.
 
 ## Gholdengo @ Choice Specs
 
