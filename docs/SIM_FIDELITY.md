@@ -52,6 +52,7 @@ value f.
 | batch 34 | 18 | 200 | 200 | 200 |
 | batch 35 | 18 | 200 | 200 | 200 |
 | batch 36 | 18 | 200 | 200 | 200 |
+| batch 37 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -510,10 +511,15 @@ value f.
   switch-in. Future Sights landing the same turn go in their slots' speed order, not position order. Protean
   changes a type Trick-or-Treat added (getTypes counts it): a Ghost-added Kecleon using a Normal move becomes plain
   Normal again.
+  Seeds 311 to 330 (first runs): 311 (200 / 200 / 199) and 319 (200 / 200 / 199); now 200. Helping Hand (any move
+  at an ally) aimed at a fainted ally's slot finds it in getTarget and fails only for want of targets, after
+  TryMove, so the user's Metronome item restarts its count. Champions' Curse checks the Ghost type on hit (onHit),
+  after Protean has made the user a Ghost: it then costs half its HP and curses a random foe, since it was aimed
+  at the user itself.
 
 ## Known remaining mismatches
 
-Three show up in the 200-game coverage-fuzz runs of seeds 1 to 270 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+Three show up in the 200-game coverage-fuzz runs of seeds 1 to 330 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Imprison on the last active Pokémon (seeds 158, 211 and 262): Showdown's request hides Imprison's disable from the side's last

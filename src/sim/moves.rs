@@ -369,6 +369,13 @@ impl Battle {
                 if p.from_loc(loc) == Some(p) {
                     return None;
                 }
+                // getTarget: the chosen ally's slot even when it holds a fainted or commanding Pokémon (the move
+                // then runs TryMove, the Metronome item's count among it, and fails for want of targets)
+                if let Some(q) = p.from_loc(loc).filter(|q| q.side == p.side && *q != p) {
+                    if self.mon(q).is_some() {
+                        return Some(q);
+                    }
+                }
                 return self.ally_alive(p).filter(|&a| !self.m(a).vol.commanding);
             }
             Target::AdjacentAllyOrSelf => {
@@ -4146,12 +4153,23 @@ impl Battle {
             return Some(true);
         }
         if mid == k.m_curse {
+            // Champions' Curse: the type is checked on hit, after Protean or Libero may have made the user a
+            // Ghost; a Ghost's Curse at its own side (itself, when onModifyMove saw no Ghost) goes at a random foe
             if self.m(p).has_type(Type::Ghost) {
-                if t == p || self.m(t).vol.curse {
+                if self.m(t).vol.curse {
                     return Some(false);
                 }
                 let d = self.m(p).maxhp as u32 / 2;
                 self.direct_damage(cx, p, d);
+                let mut t = t;
+                if t.side == p.side {
+                    let foes: Vec<Pos> = self.foes_alive(p).filter(|&q| !self.m(q).vol.commanding).collect();
+                    if foes.is_empty() {
+                        // (getRandomTarget's fallback is a fainted foe: the volatile doesn't take)
+                        return Some(true);
+                    }
+                    t = foes[cx.random(foes.len() as u32) as usize];
+                }
                 self.mm(t).vol.curse = true;
                 cx.add(|| format!("|-start|{}|Curse", self.ident(t)));
                 return Some(true);
