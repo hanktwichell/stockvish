@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Adds the real tournament teams' sets (teams/real/*.txt) to a set pool: real_pool.py POOL OUT.
+"""Adds the real tournament teams' sets (teams/real/*.txt) to a set pool: real_pool.py POOL OUT [--ladder FILE --min-count N].
 Sets with no stat points (no EVs line in the paste) are left out; repeats (species, item, ability, nature, moves) once.
-A real set's weight is the share of real teams that have its species."""
+A real set's weight is the share of real teams that have its species.
+--ladder adds the sets of a ladder team file (tools/logs/replay_teams.js, spreads filled by tools/logs/fill_spreads.py)
+played on at least N teams (default 3), each weighted by its species' share of the ladder teams."""
 import glob, re, sys
 
 def blocks(text):
@@ -55,5 +57,24 @@ for t in real:
         sp = re.sub(r'[^A-Za-z0-9-]', '', k[0].split('(')[0])
         out.append(f"\n=== [gen9championsvgc2026regmd] {sp}#real{n} {count[k[0]] / len(real):.4f} ===\n\n" + '\n'.join(st) + '\n')
         n += 1
+args = sys.argv[3:]
+if '--ladder' in args:
+    lad = [sets(b) for _, b in blocks(open(args[args.index('--ladder') + 1]).read())]
+    minc = int(args[args.index('--min-count') + 1]) if '--min-count' in args else 3
+    lcount, scount, first = {}, {}, {}
+    for t in lad:
+        for sp in {key(st)[0] for st in t}: scount[sp] = scount.get(sp, 0) + 1
+        for st in t:
+            k = key(st)
+            lcount[k] = lcount.get(k, 0) + 1
+            first.setdefault(k, st)
+    m = 0
+    for k, c in sorted(lcount.items(), key=lambda x: (-x[1], x[0])):
+        if c < minc or k in seen or not any(l.startswith('EVs:') for l in first[k]): continue
+        seen.add(k)
+        sp = re.sub(r'[^A-Za-z0-9-]', '', k[0].split('(')[0])
+        out.append(f"\n=== [gen9championsvgc2026regmd] {sp}#lad{m} {scount[k[0]] / len(lad):.4f} ===\n\n" + '\n'.join(first[k]) + '\n')
+        m += 1
+    print(f'{m} ladder sets added from {len(lad)} teams')
 open(sys.argv[2], 'w').write(''.join(out))
 print(f'{n} real sets added from {len(real)} teams')

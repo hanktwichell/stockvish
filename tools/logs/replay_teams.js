@@ -55,7 +55,7 @@ function main() {
       const side = l.slice(10, j);
       const team = Teams.unpack(l.slice(j + 1));
       if (!ok(team)) { bad++; continue; }
-      const r = rating[side] || 0;
+      const r = rating[side] || rec.rating || 0;   // else the replay's own rating (the battle's)
       if (r < minRating) continue;
       for (const s of team) { s.level = 50; s.evs = undefined; s.ivs = undefined; s.name = ''; s.gender = ''; }
       const key = team.map(s => [toID(s.species), toID(s.item), toID(s.ability), toID(s.nature),
