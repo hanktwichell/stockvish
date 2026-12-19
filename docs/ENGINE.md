@@ -417,3 +417,18 @@ See the log at the end of this file.
   0.0481, 0.0469 (turns 0-1 R^2 0.22, 0.22, 0.24). Each doubling buys less (-0.0019, then -0.0012: 2-4 Elo by the
   error fit), so more of the same data is near its end. Search self-play positions did more than volume (0.0421
   with them), and that network measured +14 Elo at 40 ms and even at 150 ms.
+- Dec 19, Reg M-D ladder data. 18,423 public Bo3 replays (open sheets, bots left out; `tools/logs/fetch_replays.py`)
+  give 8,981 distinct ladder teams (`teams/ladder`). The human-habits model needs no refit: on 683 of these games
+  its log loss is 1.733 over 15,236 choices, as on the Reg M-B games it was fitted on (1.69-1.74). A ladder team
+  (Snow: Ninetales-Alola, Glimmora, Mega Raichu Y, Kingambit, Ceruledge, Mega Staraptor) beats every team the
+  engine built: 84% against the tournament teams (A 79%), 86% against 2,240 held-out ladder teams (A 82%), 84%
+  head to head with A (search 20 ms both sides, 600-1,000 games). Now team S in `docs/TEAMS.md`.
+- Dec 19, why the builder missed it. Run 8 (quick player, the pool with 1,914 ladder sets, gauntlet of tournament and
+  rated ladder teams, S and A among the starting teams) rated S and the Volcarona teams alike (~75%) and kept the
+  Volcarona family: the quick player can't tell them apart, the search player can (86% against 77%). Run 9 (search
+  player, 12 generations) kept the Volcarona family too: its best scores 77.5% against the ladder teams and 79%
+  against the tournament teams, below S, but beats S 62% head to head. The hall of fame (a quarter of each
+  generation's games against earlier winners) rewards beating the builder's own champions, and in Reg M-D that is a
+  cycle: the Volcarona / Trick Room family beats S, S beats A and the meta, and A beats the Volcarona family's
+  weaker variants. Volcarona is on 2.7% of ladder teams, so for the ladder the meta gauntlet alone is the right
+  fitness: run 10 turns the hall of fame off (`hof=0`).

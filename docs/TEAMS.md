@@ -1,11 +1,95 @@
 # Recommended teams (Reg M-D, December 2026)
 
-Built by the engine's team builder (`teambuild`) against the 61 published Reg M-D tournament teams in `teams/real`
+**For the ladder, play S** (Dec 19): a team found among 8,981 Reg M-D ladder teams that scores higher than every
+team the engine has built, against both the tournament teams and the ladder's. A, B and A-Volcarona were built by the engine's team builder (`teambuild`) against the 61 published Reg M-D tournament teams in `teams/real`
 (Las Vegas Regional and online events, collected by agent 2; 103 teams since the 23 of Dec 16-17 and the 19 of the Dec 17
 weeklies were added: against those 19, which none of the builds saw, B scores 85%, A 84% and A-Volcarona 79% over 400
 games each with the quick player, no worse than team A's 78-79% against the earlier ones) and the ladder's usage, then checked with stronger
-players and in Showdown's own simulator. The pastes are in `teams/recommended.txt` (both pass Showdown's validator
+players and in Showdown's own simulator. The pastes are in `teams/recommended.txt` (A, B, A-Volcarona, S; all pass Showdown's validator
 for `gen9championsvgc2026regmd`); the "EVs" are Champions' stat points.
+
+## S: Ninetales-Alola / Glimmora / Mega Raichu Y / Kingambit / Ceruledge / Mega Staraptor (the ladder pick)
+
+```
+Ninetales-Alola @ Never-Melt Ice
+Ability: Snow Warning
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Freeze-Dry
+- Encore
+- Protect
+
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 50
+EVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe
+Modest Nature
+- Earth Power
+- Sludge Bomb
+- Power Gem
+- Spiky Shield
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Fake Out
+- Protect
+
+Kingambit @ Black Glasses
+Ability: Defiant
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- Kowtow Cleave
+- Protect
+
+Ceruledge @ Sitrus Berry
+Ability: Flash Fire
+Level: 50
+EVs: 32 Atk / 22 SpD / 12 Spe
+Adamant Nature
+- Ally Switch
+- Bitter Blade
+- Shadow Sneak
+- Protect
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Tailwind
+- Brave Bird
+- Protect
+```
+
+Not built by the engine: a ladder player's team from the Reg M-D Bo3 replays (`teams/ladder`), found when the engine
+screened the 811 rated ladder teams against the tournament teams and then checked the best 24 at 1,000 games each.
+The replays show no stat points, so the spreads are the engine's (each set's commonest spread in the priors; Raichu's
+by hand). Snow (Blizzard always hits) with Never-Melt Ice Ninetales, Glimmora's Toxic Debris, Mega Raichu Y's Zap
+Cannon behind Lightning Rod, and Defiant Kingambit and Intimidate Mega Staraptor with Tailwind.
+
+It is the best team the engine has measured against the meta (search 20 ms on both sides, Dec 19):
+
+| Against | S | A | A-Volcarona | B |
+|---|---|---|---|---|
+| The 103 tournament teams (600 games) | **84%** | 79% | 78% | 69% |
+| The same, another 2,000 games | **82%** | 79% | | |
+| 2,240 held-out ladder teams (600 games) | **86%** | 82% | 77% | 71% |
+| Team A, head to head (1,000 games) | **84%** | | | |
+| A-Volcarona and run 9's best, head to head (600 games) | 38% | | | |
+
+Its one bad matchup is the A-Volcarona family (Volcarona's Rage Powder and Flame Body, Farigiraf's Trick Room), on
+2.7% of ladder teams. Use it on the ladder; against a field full of Volcarona / Trick Room teams, A-Volcarona.
 
 ## A: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler
 
