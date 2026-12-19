@@ -48,12 +48,14 @@ const SUPPORT = new Set(['Trick Room', 'Follow Me', 'Rage Powder', 'Fake Out', '
 const fits = s => args.filter !== 'tr' || NATURES[toID(s.nature)]?.minus === 'spe' || (Dex.species(s.species)?.baseStats.spe ?? 999) <= 65 || s.moves.some(m => SUPPORT.has(m));
 const tag = (slot, c) => `${base[slot].species} → ${c.set.species} @ ${c.set.item} (${c.src})`;
 
+const setKey = s => JSON.stringify([s.species, s.item, s.ability, s.nature, s.sps, [...s.moves].sort()]);
 const singles = [];
 for (const [i, s] of base.entries()) {
 	if (keep.includes(s.species)) continue;
 	for (const c of pool) {
 		if (!fits(c.set)) continue;
 		if (base.some((b, j) => j !== i && baseSp(b) === baseSp(c.set))) continue;
+		if (setKey(c.set) === setKey(s)) continue; // the same set: a no-op swap
 		const sets = base.map((b, j) => j === i ? c.set : b);
 		if (validateTeam(sets).length) continue;
 		singles.push({ name: tag(i, c), swaps: [[i, c]], sets });

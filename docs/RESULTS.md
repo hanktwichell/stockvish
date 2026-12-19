@@ -14,25 +14,25 @@ Sorted by pooled win rate. ★ = our teams (`teams/`). "Style range" is the gap 
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | ★ **floette-goodstuff** | 64.2 (63–66) | 59.2 | 72.3 | 58.8 | 63.0 | 71.0 | 61.1 | 13.5 | — |
 | 2 | ★ **tyranitar-sand** | 63.2 (62–65) | 56.1 | 75.2 | 53.7 | 61.4 | 77.1 | 55.7 | 23.4 | — |
-| 3 | g03-froslass-eleki-sneasler — Froslass / Regieleki / Sneasler veil | 59.6 (58–61) | 54.2 | 73.5 | 49.6 | 55.8 | 71.8 | 52.7 | 23.9 | 47.81% |
-| 4 | g02-froslass-eleki-chomp — Froslass / Regieleki / Garchomp veil | 58.3 (57–60) | 54.5 | 71.7 | 47.6 | 54.3 | 71.3 | 50.3 | 24.1 | 46.77% |
-| 5 | ★ **salamence-kingambit-arcanine** | 57.8 (56–59) | 50.0 | 71.6 | 48.4 | 55.1 | 74.1 | 47.5 | 26.6 | — |
-| 6 | ★ **raichu-salamence-offense** | 56.8 (55–58) | 47.3 | 72.8 | 47.5 | 52.9 | 70.4 | 49.6 | 25.5 | — |
-| 7 | ★ **sun-psyterrain-tailwind** | 55.6 (54–57) | 48.7 | 71.7 | 48.9 | 50.2 | 69.7 | 44.5 | 27.2 | — |
-| 8 | g01-zard-whimsicott — Most-used: Zard-Y / Whimsicott / Gholdengo | 55.2 (54–57) | 50.2 | 68.4 | 47.3 | 50.9 | 63.4 | 50.9 | 21.1 | 47.88% |
-| 9 | g08-floette-basculegion — Mega Floette / Basculegion / Garchomp-Z | 55.0 (53–57) | 50.0 | 63.9 | 48.9 | 54.9 | 62.9 | 49.2 | 15.0 | 67% |
-| 10 | g11-salamence-basculegion — Mega Salamence / Raichu-Y / Basculegion | 54.2 (53–56) | 47.2 | 68.8 | 45.2 | 50.1 | 69.1 | 44.7 | 24.4 | 63.38% |
-| 11 | g06-salamence-arcanine — Mega Salamence / Arcanine-H / Kingambit | 52.8 (51–55) | 47.2 | 63.6 | 44.4 | 50.9 | 67.5 | 43.3 | 24.2 | 75.36% |
-| 12 | g12-latios-ape-veil — Latios / Annihilape / Ninetales-A veil | 52.7 (51–54) | 46.6 | 65.7 | 39.0 | 52.1 | 70.5 | 42.4 | 31.5 | 63.27% |
-| 13 | g07-floette-chomp-mega — Mega Floette / Kingambit / Mega Garchomp | 52.4 (51–54) | 48.1 | 63.1 | 45.3 | 49.7 | 60.9 | 47.3 | 17.8 | 68.33% |
-| 14 | g04-raichu-salamence — Raichu-Y / Salamence / Primarina | 52.1 (51–54) | 41.2 | 65.4 | 42.7 | 51.0 | 69.4 | 43.1 | 28.2 | 48.35% |
-| 15 | g17-rain-golisopod — Rain: Pelipper / Mega Golisopod / Raichu-X (Regional winner) | 50.4 (49–52) | 43.8 | 57.6 | 46.4 | 48.6 | 59.9 | 46.4 | 16.1 | — |
-| 16 | g10-heatran-mega-tr — Mega Heatran / Farigiraf TR + Staraptor | 48.7 (47–50) | 37.9 | 66.8 | 29.4 | 48.5 | 65.4 | 44.1 | 37.4 | 63.64% |
-| 17 | g15-raichu-regirock — Raichu-Y / Floette / Regirock balance | 47.1 (45–49) | 45.1 | 54.9 | 41.0 | 44.4 | 55.9 | 41.3 | 14.9 | 60.94% |
-| 18 | g14-zard-metagross-indeedee — Zard-Y / Mega Metagross / Indeedee-F | 47.0 (45–49) | 38.6 | 61.5 | 36.7 | 40.9 | 64.8 | 39.1 | 28.1 | 61.29% |
-| 19 | g09-whimsi-floette-zard — Whimsicott / Floette / Zard-Y / Kingambit | 45.5 (44–47) | 37.2 | 62.1 | 33.9 | 41.1 | 60.8 | 38.0 | 28.2 | 65% |
-| 20 | g05-camerupt-tr — Mega Camerupt Trick Room (Farigiraf) | 44.7 (43–46) | 37.2 | 58.7 | 29.8 | 44.3 | 57.1 | 41.4 | 28.9 | 52.45% |
-| 21 | ★ **gardevoir-trickroom** | 41.6 (40–43) | 28.3 | 61.0 | 30.7 | 37.0 | 58.1 | 34.3 | 32.7 | — |
+| 3 | ★ **raichu-salamence-offense** | 61.5 (60–63) | 55.6 | 73.9 | 50.1 | 58.8 | 74.9 | 55.3 | 24.8 | — |
+| 4 | ★ **salamence-kingambit-arcanine** | 61.3 (60–63) | 51.0 | 81.0 | 47.2 | 60.4 | 78.0 | 50.3 | 33.8 | — |
+| 5 | g03-froslass-eleki-sneasler — Froslass / Regieleki / Sneasler veil | 59.6 (58–61) | 54.2 | 73.5 | 49.6 | 55.8 | 71.8 | 52.7 | 23.9 | 47.81% |
+| 6 | g02-froslass-eleki-chomp — Froslass / Regieleki / Garchomp veil | 58.3 (57–60) | 54.5 | 71.7 | 47.6 | 54.3 | 71.3 | 50.3 | 24.1 | 46.77% |
+| 7 | ★ **sun-psyterrain-tailwind** | 57.1 (56–59) | 47.3 | 74.5 | 47.8 | 51.3 | 74.6 | 47.0 | 27.6 | — |
+| 8 | ★ **gardevoir-trickroom** | 55.8 (54–57) | 45.6 | 74.4 | 43.4 | 50.0 | 71.0 | 50.5 | 31.0 | — |
+| 9 | g01-zard-whimsicott — Most-used: Zard-Y / Whimsicott / Gholdengo | 55.2 (54–57) | 50.2 | 68.4 | 47.3 | 50.9 | 63.4 | 50.9 | 21.1 | 47.88% |
+| 10 | g08-floette-basculegion — Mega Floette / Basculegion / Garchomp-Z | 55.0 (53–57) | 50.0 | 63.9 | 48.9 | 54.9 | 62.9 | 49.2 | 15.0 | 67% |
+| 11 | g11-salamence-basculegion — Mega Salamence / Raichu-Y / Basculegion | 54.2 (53–56) | 47.2 | 68.8 | 45.2 | 50.1 | 69.1 | 44.7 | 24.4 | 63.38% |
+| 12 | g06-salamence-arcanine — Mega Salamence / Arcanine-H / Kingambit | 52.8 (51–55) | 47.2 | 63.6 | 44.4 | 50.9 | 67.5 | 43.3 | 24.2 | 75.36% |
+| 13 | g12-latios-ape-veil — Latios / Annihilape / Ninetales-A veil | 52.7 (51–54) | 46.6 | 65.7 | 39.0 | 52.1 | 70.5 | 42.4 | 31.5 | 63.27% |
+| 14 | g07-floette-chomp-mega — Mega Floette / Kingambit / Mega Garchomp | 52.4 (51–54) | 48.1 | 63.1 | 45.3 | 49.7 | 60.9 | 47.3 | 17.8 | 68.33% |
+| 15 | g04-raichu-salamence — Raichu-Y / Salamence / Primarina | 52.1 (51–54) | 41.2 | 65.4 | 42.7 | 51.0 | 69.4 | 43.1 | 28.2 | 48.35% |
+| 16 | g17-rain-golisopod — Rain: Pelipper / Mega Golisopod / Raichu-X (Regional winner) | 50.4 (49–52) | 43.8 | 57.6 | 46.4 | 48.6 | 59.9 | 46.4 | 16.1 | — |
+| 17 | g10-heatran-mega-tr — Mega Heatran / Farigiraf TR + Staraptor | 48.7 (47–50) | 37.9 | 66.8 | 29.4 | 48.5 | 65.4 | 44.1 | 37.4 | 63.64% |
+| 18 | g15-raichu-regirock — Raichu-Y / Floette / Regirock balance | 47.1 (45–49) | 45.1 | 54.9 | 41.0 | 44.4 | 55.9 | 41.3 | 14.9 | 60.94% |
+| 19 | g14-zard-metagross-indeedee — Zard-Y / Mega Metagross / Indeedee-F | 47.0 (45–49) | 38.6 | 61.5 | 36.7 | 40.9 | 64.8 | 39.1 | 28.1 | 61.29% |
+| 20 | g09-whimsi-floette-zard — Whimsicott / Floette / Zard-Y / Kingambit | 45.5 (44–47) | 37.2 | 62.1 | 33.9 | 41.1 | 60.8 | 38.0 | 28.2 | 65% |
+| 21 | g05-camerupt-tr — Mega Camerupt Trick Room (Farigiraf) | 44.7 (43–46) | 37.2 | 58.7 | 29.8 | 44.3 | 57.1 | 41.4 | 28.9 | 52.45% |
 | 22 | g16-gardevoir-gengar-tr — Mega Gardevoir / Mega Gengar / Indeedee TR (13-1 top cut) | 41.3 (40–43) | 30.7 | 63.7 | 24.6 | 34.4 | 63.0 | 31.2 | 39.1 | — |
 | 23 | g13-sun-rain-swampert — Archaludon / Zard-Y / Pelipper / Mega Swampert | 33.0 (32–35) | 26.6 | 47.4 | 24.4 | 28.6 | 43.6 | 27.6 | 23.0 | 63.2% |
 
@@ -42,12 +42,12 @@ Win rate of each style against each other style, over every game of the tourname
 
 | Pilot | Overall | greedy | lookahead | aggressive | cautious | minimax | erratic | Protect | Switch | Double-target | Turns |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **greedy** | 43.1 | — | 28.7 | 53.9 | 45.4 | 30.4 | 50.1 | 3.3% | 1.7% | 25.2% | 5.1 |
-| **lookahead** | 63.9 | 71.3 | — | 73.0 | 68.5 | 47.8 | 72.4 | 13.7% | 3.2% | 18.9% | 5.5 |
-| **aggressive** | 40.2 | 46.1 | 27.0 | — | 43.2 | 28.4 | 46.5 | 0.3% | 0.4% | 35.3% | 4.9 |
-| **cautious** | 46.7 | 54.6 | 31.5 | 56.8 | — | 33.4 | 54.0 | 8.7% | 2.4% | 21.2% | 5.4 |
-| **minimax** | 63.3 | 69.6 | 52.2 | 71.6 | 66.6 | — | 70.0 | 13.1% | 3.2% | 18.4% | 5.6 |
-| **erratic** | 42.8 | 49.9 | 27.6 | 53.5 | 46.0 | 30.0 | — | 3.3% | 1.7% | 25.1% | 5.1 |
+| **greedy** | 43.5 | — | 28.9 | 53.8 | 45.6 | 31.1 | 51.5 | 3.2% | 1.8% | 25.3% | 5.1 |
+| **lookahead** | 63.6 | 71.1 | — | 72.8 | 66.8 | 49.4 | 71.5 | 13.4% | 3.2% | 19.2% | 5.5 |
+| **aggressive** | 40.2 | 46.2 | 27.2 | — | 43.5 | 28.0 | 46.5 | 0.3% | 0.4% | 35.8% | 4.9 |
+| **cautious** | 47.0 | 54.4 | 33.2 | 56.5 | — | 33.2 | 54.7 | 8.6% | 2.4% | 21.3% | 5.5 |
+| **minimax** | 62.9 | 68.9 | 50.6 | 72.0 | 66.8 | — | 69.5 | 12.8% | 3.3% | 19% | 5.6 |
+| **erratic** | 42.7 | 48.5 | 28.5 | 53.5 | 45.3 | 30.5 | — | 3.2% | 1.8% | 25.2% | 5.1 |
 
 ## Style fit: which teams depend on how they are played
 
@@ -55,30 +55,30 @@ The search pilots (lookahead, minimax) beat the others, so every team scores hig
 
 | Team | greedy | lookahead | aggressive | cautious | minimax | erratic | Search − heuristic styles |
 |---|---|---|---|---|---|---|---|
-| _field average_ | _44.6_ | _65.3_ | _41.9_ | _48.7_ | _65.1_ | _44.6_ | |
-| g16-gardevoir-gengar-tr | −13.9 | −1.6 | −17.3 | −14.3 | −2.1 | −13.4 | +12.9 |
-| ★ **gardevoir-trickroom** | −16.3 | −4.3 | −11.2 | −11.7 | −7.0 | −10.3 | +6.7 |
-| g10-heatran-mega-tr | −6.7 | +1.5 | −12.5 | −0.2 | +0.3 | −0.5 | +5.9 |
-| g14-zard-metagross-indeedee | −6.0 | −3.8 | −5.2 | −7.8 | −0.3 | −5.5 | +4.1 |
-| g09-whimsi-floette-zard | −7.4 | −3.2 | −8.0 | −7.6 | −4.3 | −6.6 | +3.7 |
-| g12-latios-ape-veil | +2.0 | +0.4 | −2.9 | +3.4 | +5.4 | −2.2 | +2.8 |
-| g04-raichu-salamence | −3.4 | +0.1 | +0.8 | +2.3 | +4.3 | −1.5 | +2.7 |
-| ★ **sun-psyterrain-tailwind** | +4.1 | +6.4 | +7.0 | +1.5 | +4.6 | −0.1 | +2.4 |
-| ★ **salamence-kingambit-arcanine** | +5.4 | +6.3 | +6.5 | +6.4 | +9.0 | +2.9 | +2.4 |
-| ★ **raichu-salamence-offense** | +2.7 | +7.5 | +5.6 | +4.2 | +5.3 | +5.0 | +2.0 |
-| g11-salamence-basculegion | +2.6 | +3.5 | +3.3 | +1.4 | +4.0 | +0.1 | +1.9 |
-| g02-froslass-eleki-chomp | +9.9 | +6.4 | +5.7 | +5.6 | +6.2 | +5.7 | −0.4 |
-| g05-camerupt-tr | −7.4 | −6.6 | −12.1 | −4.4 | −8.0 | −3.2 | −0.5 |
-| g03-froslass-eleki-sneasler | +9.6 | +8.2 | +7.7 | +7.1 | +6.7 | +8.1 | −0.7 |
-| ★ **tyranitar-sand** | +11.5 | +9.9 | +11.8 | +12.7 | +12.0 | +11.1 | −0.8 |
-| g06-salamence-arcanine | +2.6 | −1.7 | +2.5 | +2.2 | +2.4 | −1.3 | −1.1 |
-| g13-sun-rain-swampert | −18.0 | −17.9 | −17.5 | −20.1 | −21.5 | −17.0 | −1.5 |
-| g01-zard-whimsicott | +5.6 | +3.1 | +5.4 | +2.2 | −1.7 | +6.3 | −4.2 |
-| g07-floette-chomp-mega | +3.5 | −2.2 | +3.4 | +1.0 | −4.2 | +2.7 | −5.8 |
-| g08-floette-basculegion | +5.4 | −1.4 | +7.0 | +6.2 | −2.2 | +4.6 | −7.6 |
-| g17-rain-golisopod | −0.8 | −7.7 | +4.5 | −0.1 | −5.2 | +1.8 | −7.8 |
-| g15-raichu-regirock | +0.5 | −10.4 | −0.9 | −4.3 | −9.2 | −3.3 | −7.8 |
-| ★ **floette-goodstuff** | +14.6 | +7.0 | +16.9 | +14.3 | +5.9 | +16.5 | −9.1 |
+| _field average_ | _45.7_ | _66.4_ | _42.5_ | _49.8_ | _66.3_ | _45.8_ | |
+| g16-gardevoir-gengar-tr | −15.0 | −2.7 | −17.9 | −15.4 | −3.3 | −14.6 | +12.7 |
+| ★ **salamence-kingambit-arcanine** | +5.3 | +14.6 | +4.7 | +10.6 | +11.7 | +4.5 | +6.9 |
+| ★ **sun-psyterrain-tailwind** | +1.6 | +8.1 | +5.3 | +1.5 | +8.3 | +1.2 | +5.8 |
+| g10-heatran-mega-tr | −7.8 | +0.4 | −13.1 | −1.3 | −0.9 | −1.7 | +5.7 |
+| ★ **gardevoir-trickroom** | −0.1 | +8.0 | +0.9 | +0.2 | +4.7 | +4.7 | +4.9 |
+| g14-zard-metagross-indeedee | −7.1 | −4.9 | −5.8 | −8.9 | −1.5 | −6.7 | +3.9 |
+| g09-whimsi-floette-zard | −8.5 | −4.3 | −8.6 | −8.7 | −5.5 | −7.8 | +3.5 |
+| g12-latios-ape-veil | +0.9 | −0.7 | −3.5 | +2.3 | +4.2 | −3.4 | +2.7 |
+| g04-raichu-salamence | −4.5 | −1.0 | +0.2 | +1.2 | +3.1 | −2.7 | +2.5 |
+| g11-salamence-basculegion | +1.5 | +2.4 | +2.7 | +0.3 | +2.8 | −1.1 | +1.7 |
+| g02-froslass-eleki-chomp | +8.8 | +5.3 | +5.1 | +4.5 | +5.0 | +4.5 | −0.6 |
+| g05-camerupt-tr | −8.5 | −7.7 | −12.7 | −5.5 | −9.2 | −4.4 | −0.7 |
+| g03-froslass-eleki-sneasler | +8.5 | +7.1 | +7.1 | +6.0 | +5.5 | +6.9 | −0.8 |
+| ★ **raichu-salamence-offense** | +9.9 | +7.5 | +7.6 | +9.0 | +8.6 | +9.5 | −1.0 |
+| ★ **tyranitar-sand** | +10.4 | +8.8 | +11.2 | +11.6 | +10.8 | +9.9 | −1.0 |
+| g06-salamence-arcanine | +1.5 | −2.8 | +1.9 | +1.1 | +1.2 | −2.5 | −1.3 |
+| g13-sun-rain-swampert | −19.1 | −19.0 | −18.1 | −21.2 | −22.7 | −18.2 | −1.7 |
+| g01-zard-whimsicott | +4.5 | +2.0 | +4.8 | +1.1 | −2.9 | +5.1 | −4.3 |
+| g07-floette-chomp-mega | +2.4 | −3.3 | +2.8 | −0.1 | −5.4 | +1.5 | −6.0 |
+| g08-floette-basculegion | +4.3 | −2.5 | +6.4 | +5.1 | −3.4 | +3.4 | −7.8 |
+| g17-rain-golisopod | −1.9 | −8.8 | +3.9 | −1.2 | −6.4 | +0.6 | −8.0 |
+| g15-raichu-regirock | −0.6 | −11.5 | −1.5 | −5.4 | −10.4 | −4.5 | −8.0 |
+| ★ **floette-goodstuff** | +13.5 | +5.9 | +16.3 | +13.2 | +4.7 | +15.3 | −9.3 |
 
 Teams near the top of the last column gain most from careful play (they rate low under simple pilots, and real players will do better with them than the pooled number says); teams near the bottom win on raw power that any pilot gets out of them.
 
@@ -90,33 +90,33 @@ Every team plays the same 17 lists, but some of those lists are weak in this sim
 - **vs strongest / weakest half**: win rate against the 8 strongest and the 8 or 9 weakest gauntlet lists by that rating (a list never plays itself).
 - **Meta-weighted**: win rate against the gauntlet with each list weighted by the mean tournament usage of its six Pokémon (from `meta/threats.txt`; Pokémon outside the top 25 count as 3%), as a stand-in for how often you would face something like it.
 
-The strongest half of the gauntlet by rating: g02-froslass-eleki-chomp (57.9), g03-froslass-eleki-sneasler (56.8), g01-zard-whimsicott (54.0), g08-floette-basculegion (53.5), g06-salamence-arcanine (53.3), g07-floette-chomp-mega (52.3), g12-latios-ape-veil (52.2), g11-salamence-basculegion (52.1).
+The strongest half of the gauntlet by rating: g02-froslass-eleki-chomp (57.7), g03-froslass-eleki-sneasler (56.7), g01-zard-whimsicott (54.7), g06-salamence-arcanine (53.1), g12-latios-ape-veil (53.1), g11-salamence-basculegion (52.9), g08-floette-basculegion (52.7), g04-raichu-salamence (51.7).
 
 | # | Team | Win rate, all lists | Strength-adjusted | vs strongest half | vs weakest half | Meta-weighted |
 |---|---|---|---|---|---|---|
-| 1 | ★ **tyranitar-sand** | 63.2 | 64.4 | 65.1 | 61.1 | 63.2 |
-| 2 | ★ **floette-goodstuff** | 64.2 | 64.3 | 64.4 | 64.1 | 63.8 |
-| 3 | ★ **salamence-kingambit-arcanine** | 57.8 | 58.1 | 56.5 | 59.3 | 57.5 |
-| 4 | g02-froslass-eleki-chomp | 58.3 | 57.9 | 52.2 | 64.3 | 56.0 |
-| 5 | g03-froslass-eleki-sneasler | 59.6 | 56.8 | 54.0 | 65.2 | 58.3 |
-| 6 | ★ **raichu-salamence-offense** | 56.8 | 56.0 | 55.7 | 58.0 | 56.3 |
-| 7 | ★ **sun-psyterrain-tailwind** | 55.6 | 54.8 | 52.0 | 59.7 | 54.5 |
-| 8 | g01-zard-whimsicott | 55.2 | 54.0 | 47.5 | 62.8 | 52.8 |
-| 9 | g08-floette-basculegion | 55.0 | 53.5 | 51.7 | 58.2 | 53.3 |
-| 10 | g06-salamence-arcanine | 52.8 | 53.3 | 49.0 | 56.7 | 51.5 |
-| 11 | g07-floette-chomp-mega | 52.4 | 52.3 | 49.3 | 55.5 | 51.1 |
-| 12 | g12-latios-ape-veil | 52.7 | 52.2 | 45.9 | 59.5 | 50.1 |
-| 13 | g11-salamence-basculegion | 54.2 | 52.1 | 52.0 | 56.4 | 53.1 |
-| 14 | g04-raichu-salamence | 52.1 | 51.5 | 48.4 | 55.9 | 51.0 |
-| 15 | g17-rain-golisopod | 50.4 | 51.5 | 50.5 | 50.3 | 50.5 |
-| 16 | g10-heatran-mega-tr | 48.7 | 49.4 | 43.2 | 54.2 | 46.6 |
-| 17 | g09-whimsi-floette-zard | 45.5 | 49.3 | 39.9 | 51.1 | 41.8 |
-| 18 | g14-zard-metagross-indeedee | 47.0 | 47.8 | 40.0 | 53.9 | 45.7 |
-| 19 | g15-raichu-regirock | 47.1 | 47.1 | 40.4 | 53.8 | 43.9 |
-| 20 | g05-camerupt-tr | 44.7 | 45.2 | 42.2 | 47.3 | 43.5 |
-| 21 | g16-gardevoir-gengar-tr | 41.3 | 42.7 | 37.4 | 45.1 | 39.8 |
-| 22 | ★ **gardevoir-trickroom** | 41.6 | 42.2 | 37.6 | 46.1 | 40.0 |
-| 23 | g13-sun-rain-swampert | 33.0 | 34.1 | 27.7 | 38.3 | 32.3 |
+| 1 | ★ **tyranitar-sand** | 63.2 | 64.7 | 65.1 | 61.1 | 63.2 |
+| 2 | ★ **floette-goodstuff** | 64.2 | 63.8 | 64.4 | 64.1 | 63.8 |
+| 3 | ★ **salamence-kingambit-arcanine** | 61.3 | 62.3 | 61.0 | 61.7 | 61.6 |
+| 4 | ★ **raichu-salamence-offense** | 61.5 | 61.3 | 61.3 | 61.6 | 61.1 |
+| 5 | g02-froslass-eleki-chomp | 58.3 | 57.7 | 52.2 | 64.3 | 56.0 |
+| 6 | g03-froslass-eleki-sneasler | 59.6 | 56.7 | 54.0 | 65.2 | 58.3 |
+| 7 | ★ **sun-psyterrain-tailwind** | 57.1 | 56.3 | 49.7 | 65.3 | 55.4 |
+| 8 | ★ **gardevoir-trickroom** | 55.8 | 55.4 | 52.5 | 59.5 | 55.4 |
+| 9 | g01-zard-whimsicott | 55.2 | 54.7 | 47.5 | 62.8 | 52.8 |
+| 10 | g06-salamence-arcanine | 52.8 | 53.1 | 49.0 | 56.7 | 51.5 |
+| 11 | g12-latios-ape-veil | 52.7 | 53.1 | 45.9 | 59.5 | 50.1 |
+| 12 | g11-salamence-basculegion | 54.2 | 52.9 | 52.0 | 56.4 | 53.1 |
+| 13 | g08-floette-basculegion | 55.0 | 52.7 | 51.7 | 58.2 | 53.3 |
+| 14 | g04-raichu-salamence | 52.1 | 51.7 | 48.4 | 55.9 | 51.0 |
+| 15 | g07-floette-chomp-mega | 52.4 | 51.4 | 49.3 | 55.5 | 51.1 |
+| 16 | g17-rain-golisopod | 50.4 | 51.3 | 48.3 | 52.5 | 50.5 |
+| 17 | g10-heatran-mega-tr | 48.7 | 49.7 | 43.4 | 54.0 | 46.6 |
+| 18 | g09-whimsi-floette-zard | 45.5 | 47.7 | 37.7 | 53.3 | 41.8 |
+| 19 | g14-zard-metagross-indeedee | 47.0 | 47.5 | 40.7 | 53.2 | 45.7 |
+| 20 | g15-raichu-regirock | 47.1 | 45.9 | 41.6 | 52.7 | 43.9 |
+| 21 | g05-camerupt-tr | 44.7 | 45.4 | 42.4 | 47.1 | 43.5 |
+| 22 | g16-gardevoir-gengar-tr | 41.3 | 42.9 | 39.1 | 43.4 | 39.8 |
+| 23 | g13-sun-rain-swampert | 33.0 | 35.9 | 27.7 | 38.4 | 32.3 |
 
 ### By pilot style, against the strongest half
 
@@ -124,29 +124,29 @@ Each cell is the team's win rate against the 8 strongest gauntlet lists when tha
 
 | Team | greedy | lookahead | aggressive | cautious | minimax | erratic |
 |---|---|---|---|---|---|---|
-| ★ **tyranitar-sand** | 61.9 (#1) | 74.8 (#1) | 53.5 (#2) | 61.6 (#2) | 80.6 (#1) | 58.0 (#2) |
-| ★ **floette-goodstuff** | 60.0 (#2) | 72.2 (#2) | 58.5 (#1) | 65.1 (#1) | 69.6 (#3) | 60.6 (#1) |
-| ★ **salamence-kingambit-arcanine** | 47.8 (#5) | 69.4 (#5) | 47.5 (#3) | 52.9 (#4) | 72.8 (#2) | 48.1 (#5) |
-| ★ **raichu-salamence-offense** | 46.6 (#6) | 69.6 (#4) | 46.0 (#6) | 52.8 (#5) | 68.5 (#4) | 50.6 (#4) |
-| g03-froslass-eleki-sneasler | 50.5 (#3) | 68.2 (#6) | 42.4 (#12) | 50.9 (#7) | 66.3 (#5) | 45.8 (#7) |
-| g02-froslass-eleki-chomp | 49.1 (#4) | 64.6 (#8) | 43.4 (#10) | 46.9 (#12) | 64.4 (#7) | 45.0 (#8) |
-| g11-salamence-basculegion | 43.4 (#13) | 65.8 (#7) | 43.1 (#11) | 51.4 (#6) | 66.0 (#6) | 42.5 (#10) |
-| ★ **sun-psyterrain-tailwind** | 44.9 (#10) | 70.7 (#3) | 44.9 (#8) | 49.4 (#8) | 64.2 (#8) | 37.8 (#16) |
-| g08-floette-basculegion | 45.8 (#8) | 55.6 (#20) | 46.0 (#5) | 54.9 (#3) | 55.0 (#18) | 53.0 (#3) |
-| g17-rain-golisopod | 45.1 (#9) | 55.9 (#19) | 47.2 (#4) | 47.0 (#11) | 60.6 (#12) | 47.2 (#6) |
-| g07-floette-chomp-mega | 46.4 (#7) | 58.3 (#15) | 45.8 (#7) | 46.7 (#14) | 57.1 (#15) | 41.5 (#12) |
-| g06-salamence-arcanine | 44.4 (#11) | 60.2 (#11) | 39.2 (#14) | 47.9 (#10) | 63.2 (#10) | 38.7 (#14) |
-| g04-raichu-salamence | 37.5 (#16) | 62.0 (#9) | 39.6 (#13) | 49.3 (#9) | 63.7 (#9) | 38.2 (#15) |
-| g01-zard-whimsicott | 43.6 (#12) | 60.1 (#13) | 43.6 (#9) | 41.8 (#15) | 54.0 (#19) | 41.8 (#11) |
-| g12-latios-ape-veil | 38.7 (#14) | 58.0 (#16) | 35.4 (#15) | 46.9 (#13) | 60.1 (#13) | 36.3 (#18) |
-| g10-heatran-mega-tr | 31.4 (#18) | 61.3 (#10) | 24.8 (#21) | 41.1 (#16) | 61.5 (#11) | 39.1 (#13) |
-| g05-camerupt-tr | 31.6 (#17) | 58.5 (#14) | 30.4 (#18) | 39.9 (#18) | 49.5 (#21) | 43.2 (#9) |
-| g15-raichu-regirock | 37.7 (#15) | 47.2 (#22) | 35.1 (#16) | 40.3 (#17) | 45.5 (#22) | 36.8 (#17) |
-| g14-zard-metagross-indeedee | 28.6 (#21) | 56.4 (#18) | 32.8 (#17) | 34.9 (#21) | 56.8 (#16) | 30.6 (#20) |
-| g09-whimsi-floette-zard | 29.5 (#20) | 54.7 (#21) | 28.3 (#19) | 38.9 (#19) | 56.6 (#17) | 31.4 (#19) |
-| ★ **gardevoir-trickroom** | 26.7 (#22) | 57.3 (#17) | 25.3 (#20) | 35.2 (#20) | 52.3 (#20) | 28.5 (#21) |
-| g16-gardevoir-gengar-tr | 31.4 (#19) | 60.2 (#12) | 17.9 (#23) | 27.4 (#22) | 59.4 (#14) | 28.0 (#22) |
-| g13-sun-rain-swampert | 24.0 (#23) | 41.3 (#23) | 20.1 (#22) | 23.3 (#23) | 35.6 (#23) | 22.0 (#23) |
+| ★ **tyranitar-sand** | 61.9 (#1) | 74.8 (#2) | 53.5 (#2) | 61.6 (#2) | 80.6 (#1) | 58.0 (#2) |
+| ★ **floette-goodstuff** | 60.0 (#2) | 72.2 (#4) | 58.5 (#1) | 65.1 (#1) | 69.6 (#4) | 60.6 (#1) |
+| ★ **raichu-salamence-offense** | 55.2 (#3) | 73.5 (#3) | 46.9 (#4) | 61.4 (#3) | 77.8 (#2) | 52.9 (#4) |
+| ★ **salamence-kingambit-arcanine** | 50.5 (#5) | 81.0 (#1) | 49.7 (#3) | 59.0 (#4) | 74.7 (#3) | 51.1 (#5) |
+| g03-froslass-eleki-sneasler | 50.5 (#4) | 68.2 (#6) | 42.4 (#11) | 50.9 (#7) | 66.3 (#6) | 45.8 (#7) |
+| ★ **gardevoir-trickroom** | 43.7 (#10) | 71.9 (#5) | 42.3 (#12) | 44.9 (#14) | 65.3 (#8) | 47.1 (#6) |
+| g02-froslass-eleki-chomp | 49.1 (#6) | 64.6 (#9) | 43.4 (#9) | 46.9 (#10) | 64.4 (#9) | 45.0 (#8) |
+| g11-salamence-basculegion | 43.4 (#12) | 65.8 (#8) | 43.1 (#10) | 51.4 (#6) | 66.0 (#7) | 42.5 (#9) |
+| g08-floette-basculegion | 45.8 (#8) | 55.6 (#19) | 46.0 (#5) | 54.9 (#5) | 55.0 (#19) | 53.0 (#3) |
+| ★ **sun-psyterrain-tailwind** | 39.5 (#14) | 68.2 (#7) | 38.6 (#15) | 44.3 (#16) | 66.4 (#5) | 41.5 (#13) |
+| g07-floette-chomp-mega | 46.4 (#7) | 58.3 (#16) | 45.8 (#6) | 46.7 (#12) | 57.1 (#17) | 41.5 (#14) |
+| g06-salamence-arcanine | 44.4 (#9) | 60.2 (#13) | 39.2 (#14) | 47.9 (#9) | 63.2 (#11) | 38.7 (#16) |
+| g04-raichu-salamence | 37.5 (#17) | 62.0 (#11) | 39.6 (#13) | 49.3 (#8) | 63.7 (#10) | 38.2 (#17) |
+| g17-rain-golisopod | 43.1 (#13) | 54.2 (#20) | 45.5 (#7) | 46.4 (#13) | 58.5 (#15) | 42.4 (#10) |
+| g01-zard-whimsicott | 43.6 (#11) | 60.1 (#14) | 43.6 (#8) | 41.8 (#18) | 54.0 (#20) | 41.8 (#11) |
+| g12-latios-ape-veil | 38.7 (#16) | 58.0 (#17) | 35.4 (#16) | 46.9 (#11) | 60.1 (#13) | 36.3 (#18) |
+| g10-heatran-mega-tr | 31.8 (#19) | 61.3 (#12) | 25.2 (#21) | 43.2 (#17) | 59.4 (#14) | 39.6 (#15) |
+| g05-camerupt-tr | 30.6 (#20) | 58.9 (#15) | 32.6 (#18) | 37.5 (#19) | 53.0 (#21) | 41.8 (#12) |
+| g15-raichu-regirock | 39.4 (#15) | 50.0 (#22) | 34.7 (#17) | 44.6 (#15) | 46.9 (#22) | 33.7 (#19) |
+| g14-zard-metagross-indeedee | 30.6 (#21) | 56.4 (#18) | 32.5 (#19) | 36.6 (#20) | 58.2 (#16) | 30.2 (#20) |
+| g16-gardevoir-gengar-tr | 32.1 (#18) | 63.0 (#10) | 19.6 (#22) | 29.7 (#22) | 62.2 (#12) | 28.1 (#21) |
+| g09-whimsi-floette-zard | 28.5 (#22) | 52.3 (#21) | 26.6 (#20) | 36.5 (#21) | 55.2 (#18) | 27.4 (#22) |
+| g13-sun-rain-swampert | 22.6 (#23) | 43.8 (#23) | 18.8 (#23) | 21.5 (#23) | 36.6 (#23) | 22.9 (#23) |
 
 ### Our teams, matchup by matchup and pilot by pilot
 
@@ -156,119 +156,119 @@ Opponents sorted from strongest to weakest. "Strength" is the opponent's strengt
 
 | Opponent | Strength | Meta weight | Pooled | greedy | lookahead | aggressive | cautious | minimax | erratic |
 |---|---|---|---|---|---|---|---|---|---|
-| g02-froslass-eleki-chomp | 57.9 | 27.3 | **64.1** | 56.9 | 77.8 | 65.3 | 58.3 | 62.5 | 63.9 |
-| g03-froslass-eleki-sneasler | 56.8 | 32.1 | **57.9** | 61.1 | 69.4 | 52.8 | 55.6 | 66.7 | 41.7 |
-| g01-zard-whimsicott | 54.0 | 28.8 | **65.5** | 50.0 | 75.0 | 55.6 | 66.7 | 81.9 | 63.9 |
-| g08-floette-basculegion | 53.5 | 27.1 | **74.3** | 69.4 | 80.6 | 56.9 | 80.6 | 97.2 | 61.1 |
-| g06-salamence-arcanine | 53.3 | 24.8 | **62.3** | 75.0 | 72.2 | 55.6 | 61.1 | 62.5 | 47.2 |
-| g07-floette-chomp-mega | 52.3 | 25.8 | **66.4** | 63.9 | 69.4 | 55.6 | 69.4 | 75.0 | 65.3 |
-| g12-latios-ape-veil | 52.2 | 21.2 | **72.7** | 63.9 | 86.1 | 69.4 | 72.2 | 75.0 | 69.4 |
-| g11-salamence-basculegion | 52.1 | 30.8 | **60.0** | 52.8 | 58.3 | 68.1 | 69.4 | 44.4 | 66.7 |
-| g04-raichu-salamence | 51.5 | 31.4 | **56.0** | 47.2 | 61.1 | 47.2 | 52.8 | 61.1 | 66.7 |
-| g17-rain-golisopod | 51.5 | 13.4 | **43.1** | 41.7 | 61.1 | 33.3 | 30.6 | 47.2 | 44.4 |
-| g10-heatran-mega-tr | 49.4 | 27.3 | **58.8** | 41.7 | 80.6 | 58.3 | 50.0 | 69.4 | 52.8 |
-| g09-whimsi-floette-zard | 49.3 | 17.6 | **62.7** | 58.3 | 69.4 | 50.0 | 56.9 | 77.8 | 63.9 |
-| g14-zard-metagross-indeedee | 47.8 | 17.6 | **71.8** | 72.2 | 75.0 | 77.8 | 80.6 | 63.9 | 61.1 |
-| g15-raichu-regirock | 47.1 | 22.7 | **69.7** | 72.2 | 62.5 | 63.9 | 72.2 | 72.2 | 75.0 |
-| g05-camerupt-tr | 45.2 | 23.9 | **66.7** | 54.2 | 75.0 | 59.7 | 66.7 | 83.3 | 61.1 |
-| g16-gardevoir-gengar-tr | 42.7 | 6.2 | **73.4** | 58.3 | 77.8 | 72.2 | 72.2 | 91.7 | 68.1 |
-| g13-sun-rain-swampert | 34.1 | 6.0 | **66.7** | 66.7 | 77.8 | 58.3 | 55.6 | 75.0 | 66.7 |
+| g02-froslass-eleki-chomp | 57.7 | 27.3 | **64.1** | 56.9 | 77.8 | 65.3 | 58.3 | 62.5 | 63.9 |
+| g03-froslass-eleki-sneasler | 56.7 | 32.1 | **57.9** | 61.1 | 69.4 | 52.8 | 55.6 | 66.7 | 41.7 |
+| g01-zard-whimsicott | 54.7 | 28.8 | **65.5** | 50.0 | 75.0 | 55.6 | 66.7 | 81.9 | 63.9 |
+| g06-salamence-arcanine | 53.1 | 24.8 | **62.3** | 75.0 | 72.2 | 55.6 | 61.1 | 62.5 | 47.2 |
+| g12-latios-ape-veil | 53.1 | 21.2 | **72.7** | 63.9 | 86.1 | 69.4 | 72.2 | 75.0 | 69.4 |
+| g11-salamence-basculegion | 52.9 | 30.8 | **60.0** | 52.8 | 58.3 | 68.1 | 69.4 | 44.4 | 66.7 |
+| g08-floette-basculegion | 52.7 | 27.1 | **74.3** | 69.4 | 80.6 | 56.9 | 80.6 | 97.2 | 61.1 |
+| g04-raichu-salamence | 51.7 | 31.4 | **56.0** | 47.2 | 61.1 | 47.2 | 52.8 | 61.1 | 66.7 |
+| g07-floette-chomp-mega | 51.4 | 25.8 | **66.4** | 63.9 | 69.4 | 55.6 | 69.4 | 75.0 | 65.3 |
+| g17-rain-golisopod | 51.3 | 13.4 | **43.1** | 41.7 | 61.1 | 33.3 | 30.6 | 47.2 | 44.4 |
+| g10-heatran-mega-tr | 49.7 | 27.3 | **58.8** | 41.7 | 80.6 | 58.3 | 50.0 | 69.4 | 52.8 |
+| g09-whimsi-floette-zard | 47.7 | 17.6 | **62.7** | 58.3 | 69.4 | 50.0 | 56.9 | 77.8 | 63.9 |
+| g14-zard-metagross-indeedee | 47.5 | 17.6 | **71.8** | 72.2 | 75.0 | 77.8 | 80.6 | 63.9 | 61.1 |
+| g15-raichu-regirock | 45.9 | 22.7 | **69.7** | 72.2 | 62.5 | 63.9 | 72.2 | 72.2 | 75.0 |
+| g05-camerupt-tr | 45.4 | 23.9 | **66.7** | 54.2 | 75.0 | 59.7 | 66.7 | 83.3 | 61.1 |
+| g16-gardevoir-gengar-tr | 42.9 | 6.2 | **73.4** | 58.3 | 77.8 | 72.2 | 72.2 | 91.7 | 68.1 |
+| g13-sun-rain-swampert | 35.9 | 6.0 | **66.7** | 66.7 | 77.8 | 58.3 | 55.6 | 75.0 | 66.7 |
 
 </details>
 
-<details><summary><b>gardevoir-trickroom</b>: 37.6% vs the strongest half, 46.1% vs the weakest half</summary>
+<details><summary><b>gardevoir-trickroom</b>: 52.5% vs the strongest half, 59.5% vs the weakest half</summary>
 
 | Opponent | Strength | Meta weight | Pooled | greedy | lookahead | aggressive | cautious | minimax | erratic |
 |---|---|---|---|---|---|---|---|---|---|
-| g02-froslass-eleki-chomp | 57.9 | 27.3 | **33.8** | 23.6 | 51.4 | 13.9 | 41.7 | 47.2 | 25.0 |
-| g03-froslass-eleki-sneasler | 56.8 | 32.1 | **35.2** | 33.3 | 52.8 | 30.6 | 27.8 | 44.4 | 22.2 |
-| g01-zard-whimsicott | 54.0 | 28.8 | **30.6** | 29.2 | 50.0 | 13.9 | 25.0 | 36.1 | 29.2 |
-| g08-floette-basculegion | 53.5 | 27.1 | **31.5** | 13.9 | 47.2 | 22.2 | 33.3 | 50.0 | 22.2 |
-| g06-salamence-arcanine | 53.3 | 24.8 | **36.6** | 16.7 | 66.7 | 26.4 | 26.4 | 62.5 | 20.8 |
-| g07-floette-chomp-mega | 52.3 | 25.8 | **26.9** | 29.2 | 44.4 | 23.6 | 13.9 | 41.7 | 8.3 |
-| g12-latios-ape-veil | 52.2 | 21.2 | **46.3** | 25.0 | 69.4 | 33.3 | 51.4 | 58.3 | 40.3 |
-| g11-salamence-basculegion | 52.1 | 30.8 | **51.4** | 33.3 | 63.9 | 36.1 | 55.6 | 72.2 | 47.2 |
-| g04-raichu-salamence | 51.5 | 31.4 | **45.8** | 36.1 | 69.4 | 27.8 | 41.7 | 58.3 | 41.7 |
-| g17-rain-golisopod | 51.5 | 13.4 | **53.0** | 40.3 | 75.0 | 38.9 | 47.2 | 69.4 | 47.2 |
-| g10-heatran-mega-tr | 49.4 | 27.3 | **51.2** | 25.0 | 72.2 | 45.8 | 47.2 | 69.4 | 47.2 |
-| g09-whimsi-floette-zard | 49.3 | 17.6 | **25.0** | 12.5 | 51.4 | 11.1 | 16.7 | 38.9 | 19.4 |
-| g14-zard-metagross-indeedee | 47.8 | 17.6 | **38.2** | 16.7 | 63.9 | 25.0 | 22.2 | 69.4 | 31.9 |
-| g15-raichu-regirock | 47.1 | 22.7 | **31.0** | 19.4 | 36.1 | 20.8 | 27.8 | 54.2 | 27.8 |
-| g05-camerupt-tr | 45.2 | 23.9 | **56.5** | 44.4 | 77.8 | 47.2 | 52.8 | 69.4 | 47.2 |
-| g16-gardevoir-gengar-tr | 42.7 | 6.2 | **47.2** | 27.8 | 72.2 | 38.9 | 30.6 | 63.9 | 50.0 |
-| g13-sun-rain-swampert | 34.1 | 6.0 | **66.9** | 55.6 | 73.6 | 66.7 | 68.1 | 81.9 | 55.6 |
+| g02-froslass-eleki-chomp | 57.7 | 27.3 | **51.9** | 25.0 | 83.3 | 38.9 | 44.4 | 69.4 | 50.0 |
+| g03-froslass-eleki-sneasler | 56.7 | 32.1 | **53.0** | 38.9 | 61.1 | 44.4 | 40.3 | 86.1 | 47.2 |
+| g01-zard-whimsicott | 54.7 | 28.8 | **47.7** | 40.3 | 65.3 | 38.9 | 36.1 | 55.6 | 50.0 |
+| g06-salamence-arcanine | 53.1 | 24.8 | **46.1** | 33.3 | 66.7 | 31.9 | 38.9 | 58.3 | 47.2 |
+| g12-latios-ape-veil | 53.1 | 21.2 | **55.6** | 40.3 | 77.8 | 33.3 | 66.7 | 66.7 | 48.6 |
+| g11-salamence-basculegion | 52.9 | 30.8 | **50.5** | 58.3 | 58.3 | 51.4 | 51.4 | 38.9 | 44.4 |
+| g08-floette-basculegion | 52.7 | 27.1 | **60.2** | 63.9 | 73.6 | 50.0 | 51.4 | 75.0 | 47.2 |
+| g04-raichu-salamence | 51.7 | 31.4 | **57.6** | 51.4 | 86.1 | 50.0 | 41.7 | 66.7 | 50.0 |
+| g07-floette-chomp-mega | 51.4 | 25.8 | **50.2** | 41.7 | 75.0 | 41.7 | 33.3 | 70.8 | 38.9 |
+| g17-rain-golisopod | 51.3 | 13.4 | **56.0** | 44.4 | 66.7 | 43.1 | 63.9 | 70.8 | 47.2 |
+| g10-heatran-mega-tr | 49.7 | 27.3 | **59.3** | 50.0 | 76.4 | 38.9 | 50.0 | 77.8 | 62.5 |
+| g09-whimsi-floette-zard | 47.7 | 17.6 | **50.9** | 41.7 | 55.6 | 36.1 | 61.1 | 69.4 | 41.7 |
+| g14-zard-metagross-indeedee | 47.5 | 17.6 | **53.5** | 41.7 | 79.2 | 36.1 | 52.8 | 69.4 | 41.7 |
+| g15-raichu-regirock | 45.9 | 22.7 | **63.9** | 50.0 | 83.3 | 50.0 | 58.3 | 86.1 | 55.6 |
+| g05-camerupt-tr | 45.4 | 23.9 | **75.7** | 65.3 | 90.3 | 61.1 | 61.1 | 93.1 | 83.3 |
+| g16-gardevoir-gengar-tr | 42.9 | 6.2 | **52.5** | 33.3 | 91.7 | 52.8 | 29.2 | 66.7 | 41.7 |
+| g13-sun-rain-swampert | 35.9 | 6.0 | **64.4** | 55.6 | 75.0 | 38.9 | 69.4 | 86.1 | 61.1 |
 
 </details>
 
-<details><summary><b>raichu-salamence-offense</b>: 55.7% vs the strongest half, 58.0% vs the weakest half</summary>
+<details><summary><b>raichu-salamence-offense</b>: 61.3% vs the strongest half, 61.6% vs the weakest half</summary>
 
 | Opponent | Strength | Meta weight | Pooled | greedy | lookahead | aggressive | cautious | minimax | erratic |
 |---|---|---|---|---|---|---|---|---|---|
-| g02-froslass-eleki-chomp | 57.9 | 27.3 | **47.2** | 41.7 | 69.4 | 30.6 | 27.8 | 61.1 | 52.8 |
-| g03-froslass-eleki-sneasler | 56.8 | 32.1 | **55.6** | 36.1 | 69.4 | 44.4 | 58.3 | 63.9 | 61.1 |
-| g01-zard-whimsicott | 54.0 | 28.8 | **57.4** | 38.9 | 72.2 | 50.0 | 55.6 | 77.8 | 50.0 |
-| g08-floette-basculegion | 53.5 | 27.1 | **51.4** | 47.2 | 69.4 | 38.9 | 50.0 | 69.4 | 33.3 |
-| g06-salamence-arcanine | 53.3 | 24.8 | **52.8** | 48.6 | 61.1 | 38.9 | 61.1 | 54.2 | 52.8 |
-| g07-floette-chomp-mega | 52.3 | 25.8 | **61.6** | 55.6 | 69.4 | 58.3 | 55.6 | 80.6 | 50.0 |
-| g12-latios-ape-veil | 52.2 | 21.2 | **61.8** | 48.6 | 76.4 | 47.2 | 63.9 | 76.4 | 58.3 |
-| g11-salamence-basculegion | 52.1 | 30.8 | **62.5** | 61.1 | 72.2 | 55.6 | 66.7 | 69.4 | 50.0 |
-| g04-raichu-salamence | 51.5 | 31.4 | **50.9** | 41.7 | 66.7 | 50.0 | 36.1 | 63.9 | 47.2 |
-| g17-rain-golisopod | 51.5 | 13.4 | **50.5** | 50.0 | 75.0 | 33.3 | 47.2 | 66.7 | 30.6 |
-| g10-heatran-mega-tr | 49.4 | 27.3 | **64.6** | 56.9 | 83.3 | 66.7 | 47.2 | 75.0 | 58.3 |
-| g09-whimsi-floette-zard | 49.3 | 17.6 | **42.6** | 36.1 | 55.6 | 33.3 | 38.9 | 50.0 | 41.7 |
-| g14-zard-metagross-indeedee | 47.8 | 17.6 | **60.2** | 47.2 | 77.8 | 55.6 | 58.3 | 72.2 | 50.0 |
-| g15-raichu-regirock | 47.1 | 22.7 | **64.8** | 52.8 | 80.6 | 50.0 | 68.1 | 80.6 | 56.9 |
-| g05-camerupt-tr | 45.2 | 23.9 | **54.2** | 47.2 | 75.0 | 27.8 | 52.8 | 77.8 | 44.4 |
-| g16-gardevoir-gengar-tr | 42.7 | 6.2 | **55.6** | 38.9 | 75.0 | 63.9 | 44.4 | 63.9 | 47.2 |
-| g13-sun-rain-swampert | 34.1 | 6.0 | **71.3** | 55.6 | 88.9 | 63.9 | 66.7 | 94.4 | 58.3 |
+| g02-froslass-eleki-chomp | 57.7 | 27.3 | **55.3** | 50.0 | 77.8 | 30.6 | 45.8 | 80.6 | 47.2 |
+| g03-froslass-eleki-sneasler | 56.7 | 32.1 | **65.0** | 66.7 | 72.2 | 58.3 | 50.0 | 86.1 | 56.9 |
+| g01-zard-whimsicott | 54.7 | 28.8 | **42.1** | 33.3 | 52.8 | 36.1 | 50.0 | 52.8 | 27.8 |
+| g06-salamence-arcanine | 53.1 | 24.8 | **59.3** | 61.1 | 58.3 | 45.8 | 61.1 | 77.8 | 51.4 |
+| g12-latios-ape-veil | 53.1 | 21.2 | **60.0** | 44.4 | 75.0 | 58.3 | 63.9 | 66.7 | 51.4 |
+| g11-salamence-basculegion | 52.9 | 30.8 | **72.5** | 80.6 | 80.6 | 56.9 | 66.7 | 88.9 | 61.1 |
+| g08-floette-basculegion | 52.7 | 27.1 | **70.4** | 55.6 | 88.9 | 52.8 | 80.6 | 86.1 | 58.3 |
+| g04-raichu-salamence | 51.7 | 31.4 | **56.5** | 47.2 | 75.0 | 27.8 | 55.6 | 75.0 | 58.3 |
+| g07-floette-chomp-mega | 51.4 | 25.8 | **70.6** | 58.3 | 80.6 | 55.6 | 79.2 | 86.1 | 63.9 |
+| g17-rain-golisopod | 51.3 | 13.4 | **53.2** | 40.3 | 77.8 | 52.8 | 38.9 | 56.9 | 52.8 |
+| g10-heatran-mega-tr | 49.7 | 27.3 | **57.9** | 52.8 | 69.4 | 38.9 | 50.0 | 75.0 | 61.1 |
+| g09-whimsi-floette-zard | 47.7 | 17.6 | **49.8** | 65.3 | 55.6 | 44.4 | 50.0 | 44.4 | 38.9 |
+| g14-zard-metagross-indeedee | 47.5 | 17.6 | **58.8** | 50.0 | 77.8 | 36.1 | 58.3 | 69.4 | 61.1 |
+| g15-raichu-regirock | 45.9 | 22.7 | **83.1** | 79.2 | 91.7 | 80.6 | 77.8 | 88.9 | 80.6 |
+| g05-camerupt-tr | 45.4 | 23.9 | **52.5** | 44.4 | 56.9 | 44.4 | 55.6 | 72.2 | 41.7 |
+| g16-gardevoir-gengar-tr | 42.9 | 6.2 | **63.4** | 61.1 | 77.8 | 63.9 | 61.1 | 66.7 | 50.0 |
+| g13-sun-rain-swampert | 35.9 | 6.0 | **74.3** | 55.6 | 88.9 | 68.1 | 55.6 | 100.0 | 77.8 |
 
 </details>
 
-<details><summary><b>salamence-kingambit-arcanine</b>: 56.5% vs the strongest half, 59.3% vs the weakest half</summary>
+<details><summary><b>salamence-kingambit-arcanine</b>: 61.0% vs the strongest half, 61.7% vs the weakest half</summary>
 
 | Opponent | Strength | Meta weight | Pooled | greedy | lookahead | aggressive | cautious | minimax | erratic |
 |---|---|---|---|---|---|---|---|---|---|
-| g02-froslass-eleki-chomp | 57.9 | 27.3 | **49.5** | 45.8 | 61.1 | 43.1 | 36.1 | 61.1 | 50.0 |
-| g03-froslass-eleki-sneasler | 56.8 | 32.1 | **53.2** | 41.7 | 69.4 | 41.7 | 63.9 | 63.9 | 38.9 |
-| g01-zard-whimsicott | 54.0 | 28.8 | **55.1** | 40.3 | 72.2 | 59.7 | 38.9 | 75.0 | 44.4 |
-| g08-floette-basculegion | 53.5 | 27.1 | **66.7** | 66.7 | 75.0 | 69.4 | 58.3 | 75.0 | 55.6 |
-| g06-salamence-arcanine | 53.3 | 24.8 | **52.1** | 44.4 | 63.9 | 38.9 | 56.9 | 66.7 | 41.7 |
-| g07-floette-chomp-mega | 52.3 | 25.8 | **58.8** | 55.6 | 72.2 | 52.8 | 50.0 | 80.6 | 41.7 |
-| g12-latios-ape-veil | 52.2 | 21.2 | **51.9** | 44.4 | 75.0 | 27.8 | 50.0 | 72.2 | 41.7 |
-| g11-salamence-basculegion | 52.1 | 30.8 | **59.7** | 41.7 | 63.9 | 50.0 | 61.1 | 77.8 | 63.9 |
-| g04-raichu-salamence | 51.5 | 31.4 | **61.1** | 50.0 | 72.2 | 44.4 | 61.1 | 83.3 | 55.6 |
-| g17-rain-golisopod | 51.5 | 13.4 | **48.1** | 30.6 | 69.4 | 33.3 | 37.5 | 72.2 | 45.8 |
-| g10-heatran-mega-tr | 49.4 | 27.3 | **44.9** | 33.3 | 61.1 | 38.9 | 44.4 | 63.9 | 27.8 |
-| g09-whimsi-floette-zard | 49.3 | 17.6 | **59.5** | 61.1 | 63.9 | 43.1 | 52.8 | 80.6 | 55.6 |
-| g14-zard-metagross-indeedee | 47.8 | 17.6 | **59.3** | 55.6 | 75.0 | 47.2 | 61.1 | 66.7 | 50.0 |
-| g15-raichu-regirock | 47.1 | 22.7 | **73.8** | 63.9 | 83.3 | 65.3 | 77.8 | 83.3 | 69.4 |
-| g05-camerupt-tr | 45.2 | 23.9 | **65.5** | 66.7 | 87.5 | 44.4 | 69.4 | 77.8 | 47.2 |
-| g16-gardevoir-gengar-tr | 42.7 | 6.2 | **58.8** | 47.2 | 76.4 | 55.6 | 61.1 | 76.4 | 36.1 |
-| g13-sun-rain-swampert | 34.1 | 6.0 | **64.1** | 61.1 | 75.0 | 66.7 | 56.9 | 83.3 | 41.7 |
+| g02-froslass-eleki-chomp | 57.7 | 27.3 | **51.4** | 50.0 | 80.6 | 31.9 | 34.7 | 69.4 | 41.7 |
+| g03-froslass-eleki-sneasler | 56.7 | 32.1 | **58.6** | 43.1 | 91.7 | 51.4 | 50.0 | 77.8 | 37.5 |
+| g01-zard-whimsicott | 54.7 | 28.8 | **66.4** | 50.0 | 77.8 | 44.4 | 68.1 | 91.7 | 66.7 |
+| g06-salamence-arcanine | 53.1 | 24.8 | **70.8** | 72.2 | 83.3 | 58.3 | 72.2 | 75.0 | 63.9 |
+| g12-latios-ape-veil | 53.1 | 21.2 | **50.5** | 33.3 | 77.8 | 47.2 | 36.1 | 61.1 | 47.2 |
+| g11-salamence-basculegion | 52.9 | 30.8 | **63.9** | 55.6 | 66.7 | 55.6 | 86.1 | 77.8 | 41.7 |
+| g08-floette-basculegion | 52.7 | 27.1 | **67.4** | 61.1 | 94.4 | 55.6 | 61.1 | 76.4 | 55.6 |
+| g04-raichu-salamence | 51.7 | 31.4 | **53.2** | 27.8 | 77.8 | 47.2 | 61.1 | 66.7 | 38.9 |
+| g07-floette-chomp-mega | 51.4 | 25.8 | **66.7** | 61.1 | 79.2 | 55.6 | 61.1 | 76.4 | 66.7 |
+| g17-rain-golisopod | 51.3 | 13.4 | **67.4** | 55.6 | 88.9 | 62.5 | 58.3 | 88.9 | 50.0 |
+| g10-heatran-mega-tr | 49.7 | 27.3 | **61.1** | 52.8 | 76.4 | 54.2 | 50.0 | 86.1 | 47.2 |
+| g09-whimsi-floette-zard | 47.7 | 17.6 | **57.4** | 44.4 | 88.9 | 36.1 | 61.1 | 80.6 | 33.3 |
+| g14-zard-metagross-indeedee | 47.5 | 17.6 | **56.3** | 27.8 | 80.6 | 30.6 | 68.1 | 80.6 | 50.0 |
+| g15-raichu-regirock | 45.9 | 22.7 | **72.5** | 65.3 | 77.8 | 52.8 | 86.1 | 80.6 | 72.2 |
+| g05-camerupt-tr | 45.4 | 23.9 | **63.0** | 61.1 | 91.7 | 41.7 | 55.6 | 80.6 | 47.2 |
+| g16-gardevoir-gengar-tr | 42.9 | 6.2 | **70.1** | 69.4 | 83.3 | 52.8 | 66.7 | 88.9 | 59.7 |
+| g13-sun-rain-swampert | 35.9 | 6.0 | **46.1** | 36.1 | 61.1 | 25.0 | 50.0 | 68.1 | 36.1 |
 
 </details>
 
-<details><summary><b>sun-psyterrain-tailwind</b>: 52.0% vs the strongest half, 59.7% vs the weakest half</summary>
+<details><summary><b>sun-psyterrain-tailwind</b>: 49.7% vs the strongest half, 65.3% vs the weakest half</summary>
 
 | Opponent | Strength | Meta weight | Pooled | greedy | lookahead | aggressive | cautious | minimax | erratic |
 |---|---|---|---|---|---|---|---|---|---|
-| g02-froslass-eleki-chomp | 57.9 | 27.3 | **41.2** | 44.4 | 69.4 | 0.0 | 36.1 | 63.9 | 33.3 |
-| g03-froslass-eleki-sneasler | 56.8 | 32.1 | **62.7** | 48.6 | 88.9 | 61.1 | 50.0 | 77.8 | 50.0 |
-| g01-zard-whimsicott | 54.0 | 28.8 | **70.6** | 66.7 | 86.1 | 80.6 | 65.3 | 69.4 | 55.6 |
-| g08-floette-basculegion | 53.5 | 27.1 | **58.3** | 55.6 | 83.3 | 52.8 | 52.8 | 66.7 | 38.9 |
-| g06-salamence-arcanine | 53.3 | 24.8 | **50.9** | 38.9 | 55.6 | 50.0 | 50.0 | 69.4 | 41.7 |
-| g07-floette-chomp-mega | 52.3 | 25.8 | **39.8** | 30.6 | 58.3 | 30.6 | 41.7 | 47.2 | 30.6 |
-| g12-latios-ape-veil | 52.2 | 21.2 | **41.0** | 33.3 | 52.8 | 38.9 | 41.7 | 55.6 | 23.6 |
-| g11-salamence-basculegion | 52.1 | 30.8 | **53.0** | 41.7 | 69.4 | 41.7 | 59.7 | 66.7 | 38.9 |
-| g04-raichu-salamence | 51.5 | 31.4 | **50.2** | 44.4 | 72.2 | 48.6 | 47.2 | 61.1 | 27.8 |
-| g17-rain-golisopod | 51.5 | 13.4 | **65.3** | 52.8 | 86.1 | 52.8 | 52.8 | 86.1 | 61.1 |
-| g10-heatran-mega-tr | 49.4 | 27.3 | **56.3** | 50.0 | 61.1 | 50.0 | 45.8 | 75.0 | 55.6 |
-| g09-whimsi-floette-zard | 49.3 | 17.6 | **47.2** | 41.7 | 55.6 | 38.9 | 47.2 | 66.7 | 33.3 |
-| g14-zard-metagross-indeedee | 47.8 | 17.6 | **51.6** | 44.4 | 80.6 | 50.0 | 41.7 | 59.7 | 33.3 |
-| g15-raichu-regirock | 47.1 | 22.7 | **50.9** | 50.0 | 58.3 | 55.6 | 33.3 | 63.9 | 44.4 |
-| g05-camerupt-tr | 45.2 | 23.9 | **70.4** | 75.0 | 77.8 | 63.9 | 61.1 | 88.9 | 55.6 |
-| g16-gardevoir-gengar-tr | 42.7 | 6.2 | **52.3** | 38.9 | 66.7 | 47.2 | 38.9 | 72.2 | 50.0 |
-| g13-sun-rain-swampert | 34.1 | 6.0 | **83.8** | 70.8 | 97.2 | 69.4 | 87.5 | 94.4 | 83.3 |
+| g02-froslass-eleki-chomp | 57.7 | 27.3 | **39.6** | 36.1 | 50.0 | 19.4 | 38.9 | 52.8 | 40.3 |
+| g03-froslass-eleki-sneasler | 56.7 | 32.1 | **56.5** | 47.2 | 77.8 | 44.4 | 61.1 | 72.2 | 36.1 |
+| g01-zard-whimsicott | 54.7 | 28.8 | **66.7** | 55.6 | 86.1 | 61.1 | 58.3 | 86.1 | 52.8 |
+| g06-salamence-arcanine | 53.1 | 24.8 | **44.0** | 36.1 | 61.1 | 44.4 | 25.0 | 63.9 | 33.3 |
+| g12-latios-ape-veil | 53.1 | 21.2 | **38.4** | 25.0 | 63.9 | 16.7 | 52.8 | 44.4 | 27.8 |
+| g11-salamence-basculegion | 52.9 | 30.8 | **47.2** | 41.7 | 77.8 | 25.0 | 44.4 | 66.7 | 27.8 |
+| g08-floette-basculegion | 52.7 | 27.1 | **51.9** | 36.1 | 77.8 | 41.7 | 33.3 | 69.4 | 52.8 |
+| g04-raichu-salamence | 51.7 | 31.4 | **59.3** | 47.2 | 66.7 | 61.1 | 52.8 | 69.4 | 58.3 |
+| g07-floette-chomp-mega | 51.4 | 25.8 | **44.2** | 30.6 | 52.8 | 33.3 | 31.9 | 72.2 | 44.4 |
+| g17-rain-golisopod | 51.3 | 13.4 | **66.9** | 61.1 | 83.3 | 54.2 | 55.6 | 88.9 | 58.3 |
+| g10-heatran-mega-tr | 49.7 | 27.3 | **56.3** | 55.6 | 75.0 | 58.3 | 37.5 | 75.0 | 36.1 |
+| g09-whimsi-floette-zard | 47.7 | 17.6 | **75.7** | 58.3 | 79.2 | 66.7 | 80.6 | 94.4 | 75.0 |
+| g14-zard-metagross-indeedee | 47.5 | 17.6 | **71.8** | 44.4 | 94.4 | 72.2 | 75.0 | 83.3 | 61.1 |
+| g15-raichu-regirock | 45.9 | 22.7 | **51.2** | 45.8 | 72.2 | 37.5 | 47.2 | 70.8 | 33.3 |
+| g05-camerupt-tr | 45.4 | 23.9 | **72.2** | 69.4 | 80.6 | 75.0 | 69.4 | 88.9 | 50.0 |
+| g16-gardevoir-gengar-tr | 42.9 | 6.2 | **45.8** | 41.7 | 70.8 | 26.4 | 33.3 | 75.0 | 27.8 |
+| g13-sun-rain-swampert | 35.9 | 6.0 | **82.9** | 72.2 | 97.2 | 75.0 | 75.0 | 94.4 | 83.3 |
 
 </details>
 
@@ -276,23 +276,23 @@ Opponents sorted from strongest to weakest. "Strength" is the opponent's strengt
 
 | Opponent | Strength | Meta weight | Pooled | greedy | lookahead | aggressive | cautious | minimax | erratic |
 |---|---|---|---|---|---|---|---|---|---|
-| g02-froslass-eleki-chomp | 57.9 | 27.3 | **58.1** | 51.4 | 79.2 | 50.0 | 50.0 | 79.2 | 38.9 |
-| g03-froslass-eleki-sneasler | 56.8 | 32.1 | **74.5** | 68.1 | 79.2 | 69.4 | 63.9 | 86.1 | 80.6 |
-| g01-zard-whimsicott | 54.0 | 28.8 | **53.0** | 44.4 | 63.9 | 33.3 | 52.8 | 70.8 | 52.8 |
-| g08-floette-basculegion | 53.5 | 27.1 | **59.3** | 56.9 | 75.0 | 38.9 | 56.9 | 75.0 | 52.8 |
-| g06-salamence-arcanine | 53.3 | 24.8 | **56.5** | 61.1 | 73.6 | 40.3 | 51.4 | 61.1 | 51.4 |
-| g07-floette-chomp-mega | 52.3 | 25.8 | **72.7** | 75.0 | 80.6 | 58.3 | 66.7 | 97.2 | 58.3 |
-| g12-latios-ape-veil | 52.2 | 21.2 | **61.3** | 51.4 | 75.0 | 52.8 | 58.3 | 86.1 | 44.4 |
-| g11-salamence-basculegion | 52.1 | 30.8 | **72.7** | 80.6 | 69.4 | 66.7 | 76.4 | 77.8 | 65.3 |
-| g04-raichu-salamence | 51.5 | 31.4 | **77.5** | 68.1 | 77.8 | 72.2 | 77.8 | 91.7 | 77.8 |
-| g17-rain-golisopod | 51.5 | 13.4 | **54.4** | 50.0 | 77.8 | 41.7 | 59.7 | 72.2 | 25.0 |
-| g10-heatran-mega-tr | 49.4 | 27.3 | **57.2** | 45.8 | 69.4 | 41.7 | 56.9 | 77.8 | 51.4 |
-| g09-whimsi-floette-zard | 49.3 | 17.6 | **47.2** | 30.6 | 55.6 | 52.8 | 25.0 | 66.7 | 52.8 |
-| g14-zard-metagross-indeedee | 47.8 | 17.6 | **60.4** | 51.4 | 69.4 | 33.3 | 75.0 | 72.2 | 61.1 |
-| g15-raichu-regirock | 47.1 | 22.7 | **69.4** | 44.4 | 88.9 | 69.4 | 75.0 | 80.6 | 58.3 |
-| g05-camerupt-tr | 45.2 | 23.9 | **51.9** | 50.0 | 68.1 | 44.4 | 44.4 | 61.1 | 43.1 |
-| g16-gardevoir-gengar-tr | 42.7 | 6.2 | **76.9** | 69.4 | 94.4 | 72.2 | 83.3 | 77.8 | 63.9 |
-| g13-sun-rain-swampert | 34.1 | 6.0 | **71.3** | 55.6 | 80.6 | 75.0 | 69.4 | 77.8 | 69.4 |
+| g02-froslass-eleki-chomp | 57.7 | 27.3 | **58.1** | 51.4 | 79.2 | 50.0 | 50.0 | 79.2 | 38.9 |
+| g03-froslass-eleki-sneasler | 56.7 | 32.1 | **74.5** | 68.1 | 79.2 | 69.4 | 63.9 | 86.1 | 80.6 |
+| g01-zard-whimsicott | 54.7 | 28.8 | **53.0** | 44.4 | 63.9 | 33.3 | 52.8 | 70.8 | 52.8 |
+| g06-salamence-arcanine | 53.1 | 24.8 | **56.5** | 61.1 | 73.6 | 40.3 | 51.4 | 61.1 | 51.4 |
+| g12-latios-ape-veil | 53.1 | 21.2 | **61.3** | 51.4 | 75.0 | 52.8 | 58.3 | 86.1 | 44.4 |
+| g11-salamence-basculegion | 52.9 | 30.8 | **72.7** | 80.6 | 69.4 | 66.7 | 76.4 | 77.8 | 65.3 |
+| g08-floette-basculegion | 52.7 | 27.1 | **59.3** | 56.9 | 75.0 | 38.9 | 56.9 | 75.0 | 52.8 |
+| g04-raichu-salamence | 51.7 | 31.4 | **77.5** | 68.1 | 77.8 | 72.2 | 77.8 | 91.7 | 77.8 |
+| g07-floette-chomp-mega | 51.4 | 25.8 | **72.7** | 75.0 | 80.6 | 58.3 | 66.7 | 97.2 | 58.3 |
+| g17-rain-golisopod | 51.3 | 13.4 | **54.4** | 50.0 | 77.8 | 41.7 | 59.7 | 72.2 | 25.0 |
+| g10-heatran-mega-tr | 49.7 | 27.3 | **57.2** | 45.8 | 69.4 | 41.7 | 56.9 | 77.8 | 51.4 |
+| g09-whimsi-floette-zard | 47.7 | 17.6 | **47.2** | 30.6 | 55.6 | 52.8 | 25.0 | 66.7 | 52.8 |
+| g14-zard-metagross-indeedee | 47.5 | 17.6 | **60.4** | 51.4 | 69.4 | 33.3 | 75.0 | 72.2 | 61.1 |
+| g15-raichu-regirock | 45.9 | 22.7 | **69.4** | 44.4 | 88.9 | 69.4 | 75.0 | 80.6 | 58.3 |
+| g05-camerupt-tr | 45.4 | 23.9 | **51.9** | 50.0 | 68.1 | 44.4 | 44.4 | 61.1 | 43.1 |
+| g16-gardevoir-gengar-tr | 42.9 | 6.2 | **76.9** | 69.4 | 94.4 | 72.2 | 83.3 | 77.8 | 63.9 |
+| g13-sun-rain-swampert | 35.9 | 6.0 | **71.3** | 55.6 | 80.6 | 75.0 | 69.4 | 77.8 | 69.4 |
 
 </details>
 
@@ -326,16 +326,24 @@ Whole-team test (3672 games per build, fresh seeds, normal preparation):
 
 ### gardevoir-trickroom
 
-Searched build: 43.5% on confirmation. Δ = change in the team's win rate with only that set's spread changed.
+Searched build: 53.1% on confirmation. Δ = change in the team's win rate with only that set's spread changed.
 
 | Set | Searched build | Best three on confirmation (Δ) | Now |
 |---|---|---|---|
-| Gardevoir | Quiet 28 HP / 30 Def / 8 SpA | Quiet 32 HP / 32 SpA / 2 SpD (+1.1); Quiet 32 HP / 2 Def / 32 SpA (+0.7); Quiet 32 HP / 32 Def / 2 SpD (-0.4) | kept |
-| Indeedee-F | Sassy 9 HP / 32 Def / 25 SpD | Sassy 32 HP / 17 Def / 17 SpD (+0.3); Relaxed 2 HP / 32 Def / 32 SpD (+0.3); Sassy 2 HP / 32 Def / 32 SpD (+0.3) | kept |
-| Regidrago | Quiet 2 Def / 32 SpA / 32 SpD | Quiet 32 HP / 32 SpA / 2 SpD (-2.6); Quiet 32 HP / 2 Def / 32 SpA (-3.2); Sassy 32 HP / 2 Def / 32 SpD (-4.6) | kept |
-| Talonflame | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 32 Atk / 2 SpD (+1.1); Jolly 2 HP / 32 Atk / 32 Spe (+0.2); Adamant 2 HP / 32 Atk / 32 Spe (-0.4) | **not on the team any more** |
-| Terrakion | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 2 Def / 32 SpD (+0.4); Adamant 32 HP / 32 Def / 2 SpD (0); Adamant 32 HP / 17 Def / 17 SpD (-1.4) | **not on the team any more** |
-| Gengar | Timid 31 SpA / 3 SpD / 32 Spe | Timid 2 HP / 32 SpA / 32 Spe (-0.5); Modest 32 HP / 32 SpA / 2 SpD (-2.1); Modest 2 HP / 32 SpA / 32 Spe (-3.4) | kept |
+| Gardevoir | Quiet 28 HP / 30 Def / 8 SpA | Quiet 32 HP / 32 Def / 2 SpD (+0.3); Quiet 32 HP / 32 SpA / 2 SpD (+0.1); Quiet 32 HP / 17 Def / 17 SpD (-0.3) | kept |
+| Indeedee-F | Sassy 9 HP / 32 Def / 25 SpD | Relaxed 32 HP / 17 Def / 17 SpD (+0.7); Sassy 2 HP / 32 Def / 32 SpD (+0.1); Sassy 32 HP / 17 Def / 17 SpD (-0.3) | kept |
+| Regidrago | Quiet 2 Def / 32 SpA / 32 SpD | Quiet 32 HP / 2 Def / 32 SpD (+1.3); Sassy 32 HP / 2 Def / 32 SpD (+1); Quiet 32 HP / 17 Def / 17 SpD (+0.2) | kept |
+| Incineroar | Adamant 2 HP / 32 Atk / 32 Spe | Adamant 32 HP / 32 Atk / 2 Def (+1.4); Adamant 32 HP / 32 Atk / 2 SpD (+1.2); Adamant 32 HP / 17 Def / 17 SpD (+0.7) | kept |
+| Sneasler | Adamant 32 HP / 32 Def / 2 SpD | Adamant 32 HP / 32 Atk / 2 SpD (+2.1); Adamant 32 HP / 32 Atk / 2 Def (+1.5); Adamant 32 HP / 17 Def / 17 SpD (+1.1) | kept |
+| Gengar | Timid 31 SpA / 3 SpD / 32 Spe | Timid 2 HP / 32 SpA / 32 Spe (+0.2); Modest 2 HP / 32 SpA / 32 Spe (-1.8); Modest 32 HP / 2 Def / 32 SpA (-2.5) | kept |
+
+Whole-team test (3672 games per build, fresh seeds, normal preparation):
+
+| Build | vs strongest half | vs weakest half | Overall |
+|---|---|---|---|
+| **Current (Sneasler Adamant 32 HP / 32 Def, Incineroar Adamant 2 HP / 32 Atk / 32 Spe)** (adopted) | 52.5 | 56.7 | 54.7 |
+| Sneasler 32 HP / 32 Atk + Incineroar 32 HP / 32 Atk / 2 Def + Regidrago Quiet 32 HP / 32 SpD | 50.6 | 55.6 | 53.2 |
+| Sneasler 32 HP / 32 Atk + Incineroar 32 HP / 32 Atk / 2 Def | 51.2 | 60.2 | 56.0 |
 
 ### raichu-salamence-offense
 
@@ -347,29 +355,32 @@ Searched build: 58.3% on confirmation. Δ = change in the team's win rate with o
 | Salamence | Timid 32 SpA / 2 SpD / 32 Spe | Timid 2 HP / 32 SpA / 32 Spe (-0.1); Modest 32 HP / 32 SpA / 2 SpD (-0.8); Modest 32 HP / 2 Def / 32 SpA (-1) | kept |
 | Rillaboom | Adamant 29 HP / 32 Atk / 5 Def | Adamant 32 HP / 32 Atk / 2 SpD (-0.4); Adamant 32 HP / 2 Def / 32 SpD (-2.8); Adamant 32 HP / 17 Def / 17 SpD (-3.1) | kept |
 | Heatran | Modest 32 HP / 32 SpA / 1 SpD / 1 Spe | Modest 2 HP / 32 SpA / 32 Spe (-0.9); Bold 32 HP / 32 Def / 2 SpD (-1.7); Modest 32 HP / 2 Def / 32 SpD (-2) | kept |
-| Sneasler | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 2 Def / 32 SpD (+1.1); Careful 32 HP / 2 Def / 32 SpD (+0.6); Careful 32 HP / 17 Def / 17 SpD (-0.5) | kept |
-| Gholdengo | Modest 15 HP / 12 Def / 32 SpA / 7 SpD | Modest 32 HP / 2 Def / 32 SpA (+0.2); Modest 32 HP / 32 SpA / 2 SpD (+0.2); Modest 32 HP / 2 Def / 32 SpD (-2.3) | kept |
+| Sneasler | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 2 Def / 32 SpD (+1.1); Careful 32 HP / 2 Def / 32 SpD (+0.6); Careful 32 HP / 17 Def / 17 SpD (-0.5) | **Adamant 32 HP / 32 Atk / 2 SpD** |
+| Gholdengo | Modest 15 HP / 12 Def / 32 SpA / 7 SpD | Modest 32 HP / 2 Def / 32 SpA (+0.2); Modest 32 HP / 32 SpA / 2 SpD (+0.2); Modest 32 HP / 2 Def / 32 SpD (-2.3) | **Modest 32 HP / 32 SpA / 2 Spe** |
 
 ### salamence-kingambit-arcanine
 
-Searched build: 57.9% on confirmation. Δ = change in the team's win rate with only that set's spread changed.
+Searched build: 62.3% on confirmation. Δ = change in the team's win rate with only that set's spread changed.
 
 | Set | Searched build | Best three on confirmation (Δ) | Now |
 |---|---|---|---|
-| Salamence | Timid 32 SpA / 2 SpD / 32 Spe | Timid 2 HP / 32 SpA / 32 Spe (+0.7); Modest 32 HP / 32 SpA / 2 SpD (-1.1); Timid 32 HP / 2 Def / 32 Spe (-2.2) | kept |
-| Sneasler | Jolly 32 Atk / 2 Def / 32 Spe | Adamant 32 HP / 17 Def / 17 SpD (+0.4); Adamant 32 HP / 32 Atk / 2 Def (-0.1); Adamant 32 HP / 32 Atk / 2 SpD (-0.2) | **not on the team any more** |
-| Gholdengo | Modest 15 HP / 12 Def / 32 SpA / 7 SpD | Modest 32 HP / 32 SpA / 2 SpD (0); Modest 32 HP / 2 Def / 32 SpA (-0.2); Modest 2 HP / 32 SpA / 32 Spe (-1.2) | kept |
-| Arcanine-Hisui | Jolly 32 Atk / 1 Def / 1 SpD / 32 Spe | Adamant 32 HP / 32 Atk / 2 Def (+1.6); Adamant 32 HP / 32 Atk / 2 SpD (+1.1); Adamant 2 HP / 32 Atk / 32 Spe (+0.4) | **Adamant 32 HP / 32 Atk / 2 Def** |
-| Kingambit | Adamant 32 HP / 32 Atk / 2 SpD | Adamant 2 HP / 32 Atk / 32 Spe (+1.1); Adamant 32 HP / 32 Atk / 2 Def (+0.1); Impish 32 HP / 32 Def / 2 SpD (-1.2) | kept |
-| Rillaboom | Adamant 29 HP / 32 Atk / 5 Def | Adamant 32 HP / 32 Atk / 2 Def (+0.8); Adamant 32 HP / 32 Atk / 2 SpD (+0.3); Adamant 32 HP / 32 Def / 2 SpD (-2.2) | kept |
+| Salamence | Timid 32 SpA / 2 SpD / 32 Spe | Timid 2 HP / 32 SpA / 32 Spe (-0.6); Timid 32 HP / 2 Def / 32 Spe (-1.5); Modest 32 HP / 32 SpA / 2 SpD (-3.9) | kept |
+| Annihilape | Adamant 2 HP / 32 Atk / 4 Def / 28 SpD | Careful 32 HP / 2 Def / 32 SpD (-0.2); Adamant 32 HP / 2 Def / 32 SpD (-0.6); Careful 32 HP / 17 Def / 17 SpD (-1) | kept |
+| Gholdengo | Modest 15 HP / 12 Def / 32 SpA / 7 SpD | Modest 32 HP / 2 Def / 32 SpA (+1.3); Modest 32 HP / 32 SpA / 2 SpD (+0.6); Timid 2 HP / 32 SpA / 32 Spe (-3.2) | **Modest 32 HP / 2 Def / 32 SpA** |
+| Arcanine-Hisui | Adamant 32 HP / 32 Atk / 2 Def | Adamant 32 HP / 32 Atk / 2 SpD (-0.8); Adamant 2 HP / 32 Atk / 32 Spe (-1.1); Adamant 32 HP / 2 Def / 32 SpD (-2.6) | kept |
+| Kingambit | Adamant 32 HP / 32 Atk / 2 SpD | Adamant 2 HP / 32 Atk / 32 Spe (-0.2); Adamant 32 HP / 32 Atk / 2 Def (-0.3); Adamant 32 HP / 17 Def / 17 SpD (-1.6) | kept |
+| Rillaboom | Adamant 29 HP / 32 Atk / 5 Def | Adamant 32 HP / 32 Atk / 2 SpD (+1.4); Adamant 32 HP / 32 Atk / 2 Def (+0.8); Adamant 2 HP / 32 Atk / 32 Spe (-1.4) | kept |
 
 Whole-team test (3672 games per build, fresh seeds, normal preparation):
 
 | Build | vs strongest half | vs weakest half | Overall |
 |---|---|---|---|
-| Searched build (Arcanine-H Jolly 32 Atk / 32 Spe) | 56.1 | 57.8 | 57.0 |
-| **Arcanine-H Adamant 32 HP / 32 Atk** (adopted) | 56.7 | 59.4 | 58.1 |
-| Arcanine-H Adamant 2 HP / 32 Atk / 32 Spe | 55.8 | 56.3 | 56.1 |
+| Earlier round, with Sneasler: Searched build (Arcanine-H Jolly 32 Atk / 32 Spe) | 56.1 | 57.8 | 57.0 |
+| **Earlier round, with Sneasler: Arcanine-H Adamant 32 HP / 32 Atk** (adopted) | 56.7 | 59.4 | 58.1 |
+| Earlier round, with Sneasler: Arcanine-H Adamant 2 HP / 32 Atk / 32 Spe | 55.8 | 56.3 | 56.1 |
+| Current (with Annihilape; Gholdengo 15 HP / 12 Def / 32 SpA / 7 SpD) | 57.7 | 61.1 | 59.5 |
+| Gholdengo Modest 32 HP / 2 Def / 32 SpA + Rillaboom Adamant 32 HP / 32 Atk / 2 SpD | 58.2 | 62.5 | 60.5 |
+| **Gholdengo Modest 32 HP / 2 Def / 32 SpA** (adopted) | 62.7 | 61.2 | 61.9 |
 
 ### sun-psyterrain-tailwind
 
@@ -378,7 +389,7 @@ Searched build: 46.4% on confirmation. Δ = change in the team's win rate with o
 | Set | Searched build | Best three on confirmation (Δ) | Now |
 |---|---|---|---|
 | Charizard | Timid 1 HP / 1 Def / 32 SpA / 32 Spe | Modest 32 HP / 32 SpA / 2 SpD (+3.3); Modest 32 HP / 2 Def / 32 SpA (+3.1); Modest 32 HP / 2 Def / 32 SpD (+2.2) | **Modest 32 HP / 32 SpA / 2 SpD** |
-| Metagross | Jolly 4 HP / 30 Atk / 32 Spe | Adamant 32 HP / 32 Def / 2 SpD (+1.7); Adamant 32 HP / 17 Def / 17 SpD (+0.8); Careful 32 HP / 2 Def / 32 SpD (-0.1) | **Adamant 32 HP / 32 Def / 2 SpD** |
+| Metagross | Jolly 4 HP / 30 Atk / 32 Spe | Adamant 32 HP / 32 Def / 2 SpD (+1.7); Adamant 32 HP / 17 Def / 17 SpD (+0.8); Careful 32 HP / 2 Def / 32 SpD (-0.1) | **not on the team any more** |
 | Regidrago | Modest 2 Def / 32 SpA / 32 SpD | Modest 32 HP / 2 Def / 32 SpD (+0.8); Calm 32 HP / 2 Def / 32 SpD (+0.1); Modest 2 HP / 32 SpA / 32 Spe (-0.2) | kept |
 | Indeedee-F | Calm 9 HP / 32 Def / 25 SpD | Bold 32 HP / 17 Def / 17 SpD (+0.6); Calm 32 HP / 17 Def / 17 SpD (0); Calm 2 HP / 32 Def / 32 SpD (-1.2) | kept |
 | Whimsicott | Timid 12 Def / 22 SpD / 32 Spe | Calm 32 HP / 17 Def / 17 SpD (+1.3); Calm 2 HP / 32 Def / 32 SpD (+1.1); Bold 32 HP / 17 Def / 17 SpD (+0.2) | **Calm 32 HP / 17 Def / 17 SpD** |
@@ -421,6 +432,23 @@ Whole-team test (3672 games per build, fresh seeds, normal preparation):
 
 For a team, every legal single swap (any set from the gauntlet, our teams or `meta/sets-extra.txt`, for any member not kept fixed) is screened against the strongest half of the gauntlet under the pilot pool with light preparation. The best eight, and pairs from the best twelve, are replayed against all 17 lists on three new seeds with full preparation (`scripts/member-search.mjs`). A swap is adopted only if it also wins on fresh seeds.
 
+### floette-goodstuff
+
+Kept fixed: Floette-Eternal, Incineroar, Rillaboom. Confirmation: 72 games per list on seeds 2, 3, 4.
+
+| Swap | vs strongest half | vs weakest half | All 17 lists |
+|---|---|---|---|
+| current team (at search time) | 65.7 | 65.3 | 65.5 |
+| Garchomp → Heatran @ Shuca Berry (raichu-salamence-offense) | 63.6 | 68.5 | 66.2 |
+| Garchomp → Grimmsnarl @ Light Clay (g13-sun-rain-swampert) | 61.7 | 64.4 | 63.2 |
+| Garchomp → Raichu @ Raichunite Y (g04-raichu-salamence) | 62.8 | 63.1 | 62.9 |
+| Garchomp → Terrakion @ Life Orb (sets-extra) | 60.5 | 64.9 | 62.9 |
+| Garchomp → Froslass @ Froslassite (g02-froslass-eleki-chomp) | 59.6 | 65.3 | 62.6 |
+| Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 61.0 | 63.1 | 62.1 |
+| Garchomp → Staraptor @ Staraptite (tyranitar-sand) | 60.8 | 62.7 | 61.8 |
+| Garchomp → Terrakion @ Life Orb (sets-extra) + Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 60.0 | 63.1 | 61.6 |
+| Garchomp → Froslass @ Froslassite (g02-froslass-eleki-chomp) + Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 59.1 | 60.9 | 60.1 |
+
 ### gardevoir-trickroom
 
 Kept fixed: Gardevoir, Indeedee-F, Sneasler. Confirmation: 72 games per list on seeds 5, 6, 7.
@@ -437,6 +465,23 @@ Kept fixed: Gardevoir, Indeedee-F, Sneasler. Confirmation: 72 games per list on 
 | Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff) + Regidrago → Kingambit @ Life Orb (salamence-kingambit-arcanine) | 45.9 | 49.4 | 47.7 |
 | Regidrago → Rillaboom @ Assault Vest (g01-zard-whimsicott) | 49.8 | 43.7 | 46.6 |
 | Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) + Gengar → Incineroar @ Sitrus Berry (floette-goodstuff) | 45.5 | 47.1 | 46.4 |
+
+### raichu-salamence-offense
+
+Kept fixed: Raichu, Salamence. Confirmation: 72 games per list on seeds 2, 3, 4.
+
+| Swap | vs strongest half | vs weakest half | All 17 lists |
+|---|---|---|---|
+| current team (at search time) | 53.5 | 62.6 | 58.3 |
+| Sneasler → Sneasler @ Grassy Seed (floette-goodstuff) | 62.2 | 62.4 | 62.3 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Gholdengo → Gholdengo @ Choice Specs (g01-zard-whimsicott) | 63.0 | 60.5 | 61.7 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Gholdengo → Gholdengo @ Choice Specs (tyranitar-sand) | 62.7 | 57.8 | 60.1 |
+| Gholdengo → Gholdengo @ Choice Specs (g01-zard-whimsicott) | 57.8 | 60.9 | 59.4 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) | 58.9 | 58.8 | 58.9 |
+| Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 58.1 | 58.7 | 58.4 |
+| Gholdengo → Gholdengo @ Choice Specs (tyranitar-sand) | 56.5 | 59.3 | 58.0 |
+| Sneasler → Arcanine-Hisui @ Focus Sash (salamence-kingambit-arcanine) | 56.0 | 59.8 | 58.0 |
+| Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Gholdengo → Basculegion @ Choice Scarf (floette-goodstuff) | 58.2 | 57.1 | 57.6 |
 
 ### salamence-kingambit-arcanine
 
@@ -455,6 +500,40 @@ Kept fixed: Salamence, Kingambit, Arcanine-Hisui. Confirmation: 72 games per lis
 | Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Rillaboom → Terrakion @ Expert Belt (gardevoir-trickroom) | 55.4 | 54.3 | 54.8 |
 | Rillaboom → Gengar @ Gengarite (gardevoir-trickroom) | 57.2 | 52.2 | 54.5 |
 
+### sun-psyterrain-tailwind
+
+Kept fixed: Charizard, Indeedee-F, Whimsicott. Confirmation: 72 games per list on seeds 2, 3, 4.
+
+| Swap | vs strongest half | vs weakest half | All 17 lists |
+|---|---|---|---|
+| current team (at search time) | 52.0 | 61.0 | 56.8 |
+| **Metagross → Kingambit @ Black Glasses (g09-whimsi-floette-zard)** (adopted) | 55.1 | 64.2 | 59.9 |
+| Sneasler → Rillaboom @ Assault Vest (floette-goodstuff) + Metagross → Annihilape @ Sitrus Berry (salamence-kingambit-arcanine) | 56.3 | 62.6 | 59.7 |
+| Metagross → Ninetales-Alola @ Light Clay (g12-latios-ape-veil) | 52.0 | 62.7 | 57.6 |
+| Metagross → Primarina @ Leftovers (g02-froslass-eleki-chomp) | 51.2 | 63.2 | 57.5 |
+| Metagross → Annihilape @ Sitrus Berry (g12-latios-ape-veil) | 53.5 | 60.9 | 57.4 |
+| Metagross → Floette-Eternal @ Floettite (floette-goodstuff) | 53.9 | 59.5 | 56.9 |
+| Metagross → Annihilape @ Sitrus Berry (salamence-kingambit-arcanine) | 53.6 | 59.8 | 56.8 |
+| Sneasler → Rillaboom @ Assault Vest (floette-goodstuff) + Metagross → Primarina @ Leftovers (g02-froslass-eleki-chomp) | 49.7 | 62.8 | 56.6 |
+| Sneasler → Rillaboom @ Assault Vest (floette-goodstuff) + Metagross → Annihilape @ Sitrus Berry (g12-latios-ape-veil) | 50.8 | 61.7 | 56.5 |
+
+### tyranitar-sand
+
+Kept fixed: Tyranitar, Excadrill. Confirmation: 72 games per list on seeds 2, 3, 4.
+
+| Swap | vs strongest half | vs weakest half | All 17 lists |
+|---|---|---|---|
+| current team (at search time) | 61.8 | 62.1 | 62.0 |
+| Staraptor → Garchomp @ Garchompite Z (g08-floette-basculegion) | 62.9 | 62.4 | 62.6 |
+| Staraptor → Garchomp @ Garchompite Z (g08-floette-basculegion) + Gholdengo → Gholdengo @ Choice Specs (tyranitar-sand) | 62.9 | 62.4 | 62.6 |
+| Staraptor → Garchomp @ Garchompite Z (g08-floette-basculegion) + Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 62.9 | 62.4 | 62.6 |
+| Staraptor → Garchomp @ Garchompite Z (g08-floette-basculegion) + Dragapult → Dragapult @ Life Orb (tyranitar-sand) | 62.9 | 62.4 | 62.6 |
+| Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 61.8 | 62.1 | 62.0 |
+| Staraptor → Froslass @ Froslassite (g02-froslass-eleki-chomp) | 59.5 | 61.7 | 60.6 |
+| Gholdengo → Archaludon @ Assault Vest (g13-sun-rain-swampert) | 57.3 | 60.3 | 58.9 |
+| Staraptor → Garchomp @ Garchompite Z (g08-floette-basculegion) + Gholdengo → Archaludon @ Assault Vest (g13-sun-rain-swampert) | 57.6 | 58.7 | 58.2 |
+| Staraptor → Gardevoir @ Gardevoirite (gardevoir-trickroom) | 54.5 | 60.7 | 57.8 |
+
 ## Spread ablation: do the Stat Point spreads matter?
 
 Each of our teams was copied with identical Pokémon, items, moves and natures but "standard" spreads (`scripts/make-ablation.mjs`: 2/32/32 attackers, 32 HP + attack for slow Pokémon, 32 HP/32 SpD for support). Both versions play the same gauntlet, and also play each other directly.
@@ -462,31 +541,31 @@ Each of our teams was copied with identical Pokémon, items, moves and natures b
 | Team | Sets changed | vs gauntlet, ours vs naive | Ours beats naive head-to-head |
 |---|---|---|---|
 | floette-goodstuff | 6 | 64.2 vs 53.6 (Δ +10.6) | 60.6% (54–67) |
-| gardevoir-trickroom | 6 | 41.6 vs 40.5 (Δ +1.1) | 58.6% (52–65) |
-| raichu-salamence-offense | 6 | 56.8 vs 54.6 (Δ +2.1) | 42.1% (36–49) |
-| salamence-kingambit-arcanine | 5 | 57.8 vs 58.4 (Δ -0.6) | 47.2% (41–54) |
-| sun-psyterrain-tailwind | 6 | 55.6 vs 49.1 (Δ +6.5) | 55.6% (49–62) |
+| gardevoir-trickroom | 6 | 55.8 vs 49.3 (Δ +6.5) | 60.0% (53–66) |
+| raichu-salamence-offense | 6 | 61.5 vs 55.9 (Δ +5.6) | 49.1% (42–56) |
+| salamence-kingambit-arcanine | 5 | 61.3 vs 55.2 (Δ +6.1) | 41.2% (35–48) |
+| sun-psyterrain-tailwind | 5 | 57.1 vs 53.2 (Δ +3.9) | 39.1% (33–46) |
 | tyranitar-sand | 5 | 63.2 vs 55.4 (Δ +7.8) | 56.9% (50–63) |
-| **Pooled** | | mean Δ +4.6 | 53.5% (50.8–56.2), n=1296 |
+| **Pooled** | | mean Δ +6.7 | 51.2% (48.4–53.9), n=1296 |
 
 ## Our teams against each other
 
 | Row vs column | floette | gardevoir | raichu | salamence | sun | tyranitar |
 |---|---|---|---|---|---|---|
-| floette-goodstuff | — | 74.3 | 64.4 | 54.2 | 60.0 | 41.7 |
-| gardevoir-trickroom | 25.7 | — | 43.5 | 44.7 | 45.8 | 18.5 |
-| raichu-salamence-offense | 35.6 | 56.5 | — | 44.2 | 59.3 | 35.2 |
-| salamence-kingambit-arcanine | 45.8 | 55.3 | 55.8 | — | 60.4 | 44.4 |
-| sun-psyterrain-tailwind | 40.0 | 54.2 | 40.7 | 39.6 | — | 47.2 |
-| tyranitar-sand | 58.3 | 81.5 | 64.8 | 55.6 | 52.8 | — |
+| floette-goodstuff | — | 63.0 | 50.7 | 50.5 | 53.5 | 41.7 |
+| gardevoir-trickroom | 37.0 | — | 51.4 | 37.0 | 52.3 | 31.9 |
+| raichu-salamence-offense | 49.3 | 48.6 | — | 42.4 | 69.0 | 40.3 |
+| salamence-kingambit-arcanine | 49.5 | 63.0 | 57.6 | — | 56.9 | 47.9 |
+| sun-psyterrain-tailwind | 46.5 | 47.7 | 31.0 | 43.1 | — | 39.1 |
+| tyranitar-sand | 58.3 | 68.1 | 59.7 | 52.1 | 60.9 | — |
 
 ## Matchups: each team's three worst gauntlet opponents
 
 - **floette-goodstuff**: g17-rain-golisopod 43.1%, g04-raichu-salamence 56%, g03-froslass-eleki-sneasler 57.9%
-- **gardevoir-trickroom**: g09-whimsi-floette-zard 25%, g07-floette-chomp-mega 26.9%, g01-zard-whimsicott 30.6%
-- **raichu-salamence-offense**: g09-whimsi-floette-zard 42.6%, g02-froslass-eleki-chomp 47.2%, g17-rain-golisopod 50.5%
-- **salamence-kingambit-arcanine**: g10-heatran-mega-tr 44.9%, g17-rain-golisopod 48.1%, g02-froslass-eleki-chomp 49.5%
-- **sun-psyterrain-tailwind**: g07-floette-chomp-mega 39.8%, g12-latios-ape-veil 41%, g02-froslass-eleki-chomp 41.2%
+- **gardevoir-trickroom**: g06-salamence-arcanine 46.1%, g01-zard-whimsicott 47.7%, g07-floette-chomp-mega 50.2%
+- **raichu-salamence-offense**: g01-zard-whimsicott 42.1%, g09-whimsi-floette-zard 49.8%, g05-camerupt-tr 52.5%
+- **salamence-kingambit-arcanine**: g13-sun-rain-swampert 46.1%, g12-latios-ape-veil 50.5%, g02-froslass-eleki-chomp 51.4%
+- **sun-psyterrain-tailwind**: g12-latios-ape-veil 38.4%, g02-froslass-eleki-chomp 39.6%, g06-salamence-arcanine 44%
 - **tyranitar-sand**: g09-whimsi-floette-zard 47.2%, g05-camerupt-tr 51.9%, g01-zard-whimsicott 53%
 
 ## Validation against real tournament results
