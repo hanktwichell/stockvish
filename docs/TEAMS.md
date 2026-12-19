@@ -85,8 +85,14 @@ It is the best team the engine has measured against the meta (search 20 ms on bo
 | The 103 tournament teams (600 games) | **84%** | 79% | 78% | 69% |
 | The same, another 2,000 games | **82%** | 79% | | |
 | 2,240 held-out ladder teams (600 games) | **86%** | 82% | 77% | 71% |
+| The same, another seed (1,000 games) | **82%** | 79% | | |
 | Team A, head to head (1,000 games) | **84%** | | | |
 | A-Volcarona and run 9's best, head to head (600 games) | 38% | | | |
+
+Team build run 10 (search player, the hall of fame off, the pool with the ladder sets, S among its starting teams)
+kept S's core for all 12 generations and tried Aurora Veil, Light Clay, Choice Scarf, Regieleki for Raichu,
+Whimsicott, Basculegion and Farigiraf; none of its best three beat S over 1,000 games (against the ladder teams
+81.5% and 81% against S's 79% and 82% on two seeds; against the tournament teams 80-84% against S's 84.5%).
 
 Its one bad matchup is the A-Volcarona family (Volcarona's Rage Powder and Flame Body, Farigiraf's Trick Room), on
 2.7% of ladder teams. Use it on the ladder; against a field full of Volcarona / Trick Room teams, A-Volcarona.

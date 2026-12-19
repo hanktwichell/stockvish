@@ -431,3 +431,10 @@ See the log at the end of this file.
   generation's games against earlier winners) rewards beating the builder's own champions, and in Reg M-D that is a
   cycle: the Volcarona / Trick Room family beats S, and S beats A and the meta. Volcarona is on 2.7% of ladder teams, so for the ladder the meta gauntlet alone is the right
   fitness: run 10 turns the hall of fame off (`hof=0`).
+- Dec 19, run 10 (`hof=0`, search player, 12 generations of 12 teams, 192 games each): every generation's best was
+  S or a variant of it (Aurora Veil or Light Clay on Ninetales, Regieleki for Raichu). Over 1,000 paired games none
+  beats S: against held-out ladder teams 81.5% / 81% / 78% against S's 79% (seed 11) and 81% against 82% (seed 12),
+  against the tournament teams 80-84% against 84.5%. Seeds move a team's score by up to 7 points against the ladder
+  set (S 86%, 79%, 82%), more than the printed interval, so only paired games within one run compare teams. The
+  human-habits model as the opponent's whole policy (`opp=human`) loses 98-100% of games to every team, so it can't
+  rank them.
