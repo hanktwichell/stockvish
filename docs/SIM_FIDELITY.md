@@ -50,6 +50,7 @@ value f.
 | batch 32 | 18 | 200 | 200 | 200 |
 | batch 33 | 18 | 200 | 200 | 199 |
 | batch 34 | 18 | 200 | 200 | 200 |
+| batch 35 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -454,16 +455,32 @@ value f.
   poisons nobody behind Safeguard even when the foe in front has Infiltrator.
 
 - Batch 34: coverage-fuzz seeds 171 to 190. 180 from 200 / 200 / 199, 189 from 200 / 200 / 199 and 190 from
-  199 / 200 / 200 to 200 / 200 / 200; the rest matched on their first run.
+  199 / 200 / 200 to 200 / 200 / 200; 173 (200 / 199 / 200), 174 (199 / 199 / 200) and 175 (200 / 199 / 200)
+  were missed at first and fixed in batch 35; the rest matched on their first run.
   Fixed: under Magic Room (or Klutz) Bug Bite and Pluck take the berry but the eater gets nothing from it (the
   berry's Eat is an item event, suppressed while the eater ignores items); a flung berry likewise. A berry flung at
   a Cud Chew Pokémon is eaten again at a later end of turn (its EatItem has no effect, so Cud Chew counts it). And
   a Metronome gained by Trick under Magic Room still starts its volatile (an item's Start isn't suppressed), so
   the holder's next move under Magic Room drops it until it switches out, even after the room ends.
 
+- Batch 35: coverage-fuzz seeds 191 to 230, and the late 173 to 175. First runs: 191 (200 / 200 / 199), 192
+  (200 / 200 / 199), 196 (199 / 200 / 200), 201 (199 / 200 / 200), 203 (200 / 199 / 200), 206 (196 / 200 / 200),
+  209 (200 / 199 / 200) and 225 (200 / 199 / 198); all now 200. The full rerun of seeds 1 to 190 with these fixes
+  also turned up seven games ending in a Destiny Bond double KO (now matched).
+  Fixed: Quick Claw rolls after Stall and Lagging Tail, Quick Draw and Mycelium (Showdown's fractional priority
+  order, and only while nothing has set it below 0). Destiny Bond takes its killer down during faint processing,
+  after the hit's other effects (Covet steals first), and a faint it adds turns the win check on, so a Destiny
+  Bond on both sides' last Pokémon is a win for the side whose Pokémon fainted last, not a tie. A second Gastro
+  Acid fails. Teatime doesn't feed a Good as Gold Pokémon. The -ate abilities change Normal status moves too
+  (Conversion 2's type). Dragon Darts aimed at its user's own position after an Ally Switch hits the user and then
+  its ally (Showdown's smartTarget getTarget). A Mold Breaker move is still running during its user's AfterMove,
+  so a Mirror Herb that copies a boost then ignores the holder's Contrary. Court Change swaps only its listed side
+  conditions (not Wide Guard, Quick Guard, Mat Block or Crafty Shield) and fails when neither side has one (a
+  failed Court Change doubles the next Temper Flare).
+
 ## Known remaining mismatches
 
-One shows up in the 200-game coverage-fuzz runs of seeds 1 to 190 (seed 158, 0.999, game 88; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+One shows up in the 200-game coverage-fuzz runs of seeds 1 to 230 (seed 158, 0.999, game 88; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Imprison on the last active Pokémon (seed 158): Showdown's request hides Imprison's disable from the side's last

@@ -155,6 +155,9 @@ pub struct Volatiles {
     /// The partial trap's damage is a sixth (its source held Binding Band when it started: boundDivisor)
     pub ptrap_big: bool,
     pub destiny_bond: bool,
+    /// Destiny Bond's killer: the Pokémon whose move knocked this one out; it faints as this one's faint is
+    /// processed (Showdown's onFaint), not during its move.
+    pub dbond_src: Option<Pos>,
     pub endure: bool,
     pub roost: bool,
     pub glaive_rush: u8,
@@ -292,6 +295,7 @@ impl Default for Volatiles {
             trap_source: None,
             ptrap_source: None,
             destiny_bond: false,
+            dbond_src: None,
             endure: false,
             roost: false,
             glaive_rush: 0,
@@ -742,6 +746,8 @@ pub struct Battle {
     pub move_orig: u8,
     /// The user of the move running now if that move ignores abilities (Mold Breaker when it started).
     pub move_breaker: Option<Pos>,
+    /// the last useMove's Mold Breaker user (activeMove.ignoreAbility still holds in runMove's AfterMove)
+    pub last_breaker: Option<Pos>,
     /// A move another move called (Copycat) is running: its two-turn charge keeps this turn's target.
     pub called_move: bool,
     /// The result of a move Copycat or Sleep Talk called: Showdown's useMove keeps the called move's

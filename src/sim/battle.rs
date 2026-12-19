@@ -77,6 +77,7 @@ impl Battle {
             move_try_ok: false,
             move_orig: 0xFF,
             move_breaker: None,
+            last_breaker: None,
             called_move: false,
             called_ok: None,
             sub_blocked_all: false,
@@ -481,9 +482,9 @@ impl Battle {
         let ab = self.ability(p);
         let mut frac = 0i8;
         let it = self.item(p);
-        if it == k.i_quickclaw && cx.chance(1, 5) {
-            frac = 1;
-        }
+        // Showdown's FractionalPriority handlers in their order: Stall and Lagging Tail (0), Quick Draw and
+        // Mycelium Might (-1), Quick Claw (-2); each sees the value so far (Quick Claw rolls only at 0 or below, and
+        // wins over Stall)
         if it == k.i_laggingtail || ab == k.a_stall {
             frac = -1;
         }
@@ -492,6 +493,9 @@ impl Battle {
         }
         if ab == k.a_mycelium_or_myceliummight() && mv.is_status() {
             frac = -1;
+        }
+        if it == k.i_quickclaw && !(mv.is_status() && ab == k.a_mycelium_or_myceliummight()) && frac <= 0 && cx.chance(1, 5) {
+            frac = 1;
         }
         (pri, frac)
     }
@@ -1671,7 +1675,7 @@ impl Battle {
     }
 
     /// Showdown's resolveFaints; `check_win` false defers the win check (the hit loop's, unless the user fainted).
-    pub fn resolve_faints_ex(&mut self, cx: &mut Ctx, check_win: bool) {
+    pub fn resolve_faints_ex(&mut self, cx: &mut Ctx, mut check_win: bool) {
         let mut q: Vec<(u16, Pos)> = vec![];
         for p in Battle::all_positions() {
             let s = p.side as usize;
@@ -1689,12 +1693,25 @@ impl Battle {
         }
         q.sort_by_key(|x| x.0);
         let mut last = 0usize;
-        for &(_, p) in &q {
+        let mut qi = 0;
+        while qi < q.len() {
+            let p = q[qi].1;
+            qi += 1;
             let s = p.side as usize;
             let i = self.sides[s].active[p.slot as usize] as usize;
             cx.add(|| format!("|faint|{}", self.ident(p)));
             // Showdown counts the faint (side.totalFainted) before the Faint event
             self.sides[s].fainted_total += 1;
+            // Destiny Bond's onFaint: its killer faints too, if still standing (queued after this batch)
+            if let Some(src) = self.sides[s].mons[i].vol.dbond_src.take() {
+                if self.sides[s].mons[i].vol.destiny_bond && self.mon(src).map_or(false, |m| m.hp > 0) {
+                    cx.add(|| format!("|-activate|{}|move: Destiny Bond", self.ident(p)));
+                    self.faint_queue_push(src);
+                    q.push((0, src));
+                    // a faint added to the queue while it runs turns the win check on (faintMessages)
+                    check_win = true;
+                }
+            }
             // Receiver's onAllyFaint: the ally takes over the fainted Pokémon's ability
             let a = p.ally();
             if self.is_active_alive(a) && self.ability(a) == ids().a_receiver {

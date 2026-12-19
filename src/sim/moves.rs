@@ -283,8 +283,11 @@ impl Battle {
             self.end_stockpile(cx, p);
         }
         // AfterMove: White Herb's and Mirror Herb's onAnyAfterMove
+        let saved_b = self.move_breaker;
+        self.move_breaker = self.last_breaker.take();
         self.white_herb_all(cx);
         self.mirror_herb_all(cx);
+        self.move_breaker = saved_b;
         // lock bookkeeping for Outrage-likes
         if self.is_active_alive(p) {
             // (Showdown's lockedmove: a use that fails doesn't restart its duration, so the lock ends after it,
@@ -369,6 +372,10 @@ impl Battle {
         }
         if t != Target::RandomNormal {
             if let Some(q) = p.from_loc(loc) {
+                if q == p && am.id == ids().m_dragondarts {
+                    // smartTarget: getAtLoc even at the user's own position (after an Ally Switch)
+                    return Some(p);
+                }
                 if q == p && self.m(p).vol.charging.is_none() {
                     // aimed at its own position (Ally Switch): fails, but a charged move goes at a random foe
                     return None;
@@ -442,7 +449,7 @@ impl Battle {
                 t = nt;
                 if am.id == k.m_dragondarts && !redirected {
                     let other = t.ally();
-                    if t.side != p.side && !gone(other) && !gone(t) {
+                    if other != p && !gone(other) && !gone(t) {
                         out.push(t);
                         out.push(other);
                         return out;
@@ -554,6 +561,7 @@ impl Battle {
         let saved = self.move_breaker;
         self.move_breaker = if sa == k.a_moldbreaker || sa == k.a_teravolt || sa == k.a_turboblaze { Some(p) } else { None };
         let r = self.use_move_inner(cx, p, mid, loc, priority, locked);
+        self.last_breaker = self.move_breaker;
         self.move_breaker = saved;
         r
     }
@@ -838,7 +846,9 @@ impl Battle {
                 Terrain::None => Type::Normal,
             };
         }
-        if am.category != Category::Status && am.typ == Type::Normal && am.id != k.m_weatherball && am.id != k.m_terrainpulse && am.id != k.m_struggle {
+        // the -ate abilities change Normal status moves too (Pixilate's Attract is Fairy: Conversion 2, Protean and the
+        // type absorbers see it)
+        if am.typ == Type::Normal && am.id != k.m_weatherball && am.id != k.m_terrainpulse && am.id != k.m_struggle {
             let to = if sa == k.a_pixilate {
                 Some(Type::Fairy)
             } else if sa == k.a_aerilate {
@@ -1432,6 +1442,11 @@ impl Battle {
                     cx.add(|| format!("|-miss|{}|{}", self.ident(p), self.ident(q)));
                     continue;
                 }
+                // TryHit for each: Good as Gold turns the status move away from anyone but its user
+                if q != p && self.ability(q) == k.a_goodasgold && !self.ability_ignored(q, Some(p), Some(mid)) {
+                    cx.add(|| format!("|-immune|{}|[from] ability: Good as Gold", self.ident(q)));
+                    continue;
+                }
                 let it = self.m(q).item;
                 if it != NO_ITEM && dex().item(it).is_berry {
                     eaters.push(q);
@@ -1450,10 +1465,29 @@ impl Battle {
                 true
             }
         } else if mid == k.m_courtchange {
-            let (a, b) = (self.sides[0].cond, self.sides[1].cond);
-            self.sides[0].cond = b;
-            self.sides[1].cond = a;
-            true
+            // swaps the listed side conditions (not the Guards); fails when neither side has one
+            let has = |c: &crate::state::SideConditions| {
+                c.tailwind > 0 || c.reflect > 0 || c.light_screen > 0 || c.aurora_veil > 0 || c.safeguard > 0
+                    || c.mist > 0 || c.spikes > 0 || c.toxic_spikes > 0 || c.stealth_rock || c.sticky_web
+                    || c.lucky_chant > 0
+            };
+            if !has(&self.sides[0].cond) && !has(&self.sides[1].cond) {
+                false
+            } else {
+                let (a, b) = (self.sides[0].cond, self.sides[1].cond);
+                for (s, o, n) in [(0usize, a, b), (1, b, a)] {
+                    let c = &mut self.sides[s].cond;
+                    let (wg, qg, mb, cs) = (o.wide_guard, o.quick_guard, o.mat_block, o.crafty_shield);
+                    *c = n;
+                    c.wide_guard = wg;
+                    c.quick_guard = qg;
+                    c.mat_block = mb;
+                    c.crafty_shield = cs;
+                }
+                cx.add(|| "|-swapsideconditions".into());
+                cx.add(|| format!("|-activate|{}|move: Court Change", self.ident(p)));
+                true
+            }
         } else if let Some(w) = mv.weather.as_deref() {
             let wt = Weather::parse(w);
             if wt == Weather::None {
@@ -3208,7 +3242,8 @@ impl Battle {
                 true
             }
             "gastroacid" => {
-                if dex().ability(self.m(t).ability).cant_suppress {
+                // (addVolatile fails on a Pokémon that already has it: a second Gastro Acid fails)
+                if dex().ability(self.m(t).ability).cant_suppress || self.m(t).vol.ability_suppressed {
                     return false;
                 }
                 self.mm(t).vol.ability_suppressed = true;
@@ -4471,8 +4506,8 @@ impl Battle {
             self.try_set_status(cx, t, Status::Psn, Some(p), None);
         }
         // Destiny Bond
-        if self.mon(t).map_or(false, |m| m.hp == 0 && m.vol.destiny_bond) && self.is_active_alive(p) && t.side != p.side {
-            self.faint_queue_push(p);
+        if self.mon(t).map_or(false, |m| m.hp == 0 && m.vol.destiny_bond) && t.side != p.side && !am.has(flags::FUTUREMOVE) {
+            self.mm(t).vol.dbond_src = Some(p);
         }
     }
 
