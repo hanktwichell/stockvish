@@ -136,8 +136,8 @@ export const TEAMS = [
 	// ---------------------------------------------------------------------------------
 	{
 		id: 'sun-psyterrain-tailwind',
-		name: 'Charizard-Y / Metagross Psychic Terrain Tailwind',
-		summary: 'Indeedee-F Psychic Terrain shuts off Fake Out and Grassy Glide; Whimsicott Tailwind; Mega Charizard-Y or Mega Metagross + Regidrago Dragon Energy.',
+		name: 'Charizard-Y / Kingambit Psychic Terrain Tailwind',
+		summary: 'Indeedee-F Psychic Terrain shuts off Fake Out and Grassy Glide; Whimsicott Tailwind; Mega Charizard-Y + Regidrago Dragon Energy, with Kingambit over the source list\'s Mega Metagross.',
 		members: [
 			{
 				set: { species: 'Charizard', item: 'Charizardite Y', ability: 'Blaze', nature: 'Modest',
@@ -145,8 +145,9 @@ export const TEAMS = [
 				notes: 'Modest 32 HP / 32 SpA over Timid max Speed: on a Tailwind team Speed points are wasted once Tailwind is up, and Modest sun Heat Wave hits much harder. +3.3 for the team on its own, the biggest single gain in the Dec 2026 spread search (results/spreads/sun-psyterrain-tailwind.md); with the other three bulky changes the team went from 42.4% to 48.3% against the strongest half of the gauntlet and from 53.4% to 60.1% against the weakest (whole-team test, three fresh seeds, pilot pool).',
 			},
 			{
-				set: { species: 'Metagross', item: 'Metagrossite', ability: 'Clear Body', nature: 'Adamant',
-					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Psychic Fangs', 'Iron Head', 'Stomping Tantrum', 'Protect'] },
+				set: { species: 'Kingambit', item: 'Black Glasses', ability: 'Supreme Overlord', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Kowtow Cleave', 'Sucker Punch', 'Iron Head', 'Protect'] },
+				notes: 'Replaced Mega Metagross (Dec 2026 member search, results/members/sun-psyterrain-tailwind.md): against the strongest half of the gauntlet 52.0% → 55.1%, then 49.4% → 51.8% on fresh seeds; against the weakest half 61.0% → 64.2% and 58.7% → 63.8% (pilot pool). Charizard-Y is now the only Mega. Kowtow Cleave never misses and hits the Ghosts and Psychics that Metagross walled itself against; Supreme Overlord grows as our side falls. Sucker Punch fails into grounded foes under our own Psychic Terrain, so it is for Flying targets and after the terrain ends. Set from the Whimsicott / Floette / Zard list.',
 			},
 			{
 				set: { species: 'Regidrago', item: 'Life Orb', ability: "Dragon's Maw",

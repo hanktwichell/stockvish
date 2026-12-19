@@ -218,19 +218,19 @@ This departs from the exact 12-0 list, which ran Primarina; the original six is 
 
 ---
 
-## 5. Charizard-Y / Metagross Psychic Terrain — `teams/sun-psyterrain-tailwind.txt`
+## 5. Charizard-Y / Kingambit Psychic Terrain — `teams/sun-psyterrain-tailwind.txt`
 
-**Identity:** Indeedee-F's Psychic Terrain makes **opposing Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster moves fail against our grounded Pokémon**. That's Rillaboom (61% usage), Sneasler/Raichu/Incineroar Fake Out, Kingambit Sucker Punch and Basculegion Aqua Jet. Whimsicott sets Tailwind. Follow Me + Rocky Helmet absorb attacks. The Mega is Charizard-Y (sun) or Metagross (terrain-boosted Psychic Fangs), backed by Life Orb Regidrago.
+**Identity:** Indeedee-F's Psychic Terrain makes **opposing Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster moves fail against our grounded Pokémon**. That's Rillaboom (61% usage), Sneasler/Raichu/Incineroar Fake Out, Kingambit Sucker Punch and Basculegion Aqua Jet. Whimsicott sets Tailwind. Follow Me + Rocky Helmet absorb attacks. The Mega is Charizard-Y (sun), backed by Life Orb Regidrago and Black Glasses **Kingambit**, which replaced Mega Metagross in Dec 2026 (below).
 
 **Key numbers**
-- Mega Metagross (Adamant 32 HP / 32 Def) Psychic Fangs in terrain OHKOs Sneasler with a huge margin (5×), and Iron Head still OHKOs Mega Floette with no Attack investment. It takes only 33–39% from Sneasler's Close Combat.
+- Black Glasses Kingambit (Adamant 32 HP / 32 Atk) Kowtow Cleave OHKOs Specs Gholdengo (106–127%) and never misses; Iron Head OHKOs Mega Floette 50% of the time and Mega Gardevoir 63%. It takes 23–27% from AV Rillaboom's Wood Hammer and 73–87% from Shuca Heatran's spread Heat Wave. Sneasler's Close Combat OHKOs it (4×).
 - Mega Charizard-Y (Modest 32 HP / 32 SpA) Heat Wave in sun OHKOs LO Kingambit (spread) and AV Rillaboom 88% of the time. Weather Ball OHKOs Rillaboom and Mega Froslass and breaks Focus Sash on Whimsicott/Regieleki.
 - Regidrago (32 SpA / 32 SpD / 2 Def — HP investment is inefficient on base-200 HP) survives Sneasler Close Combat (62–74%). Its spread Dragon Energy 2HKOs both AV Rillaboom and bulky Incineroar.
 - Psychic Seed Sneasler (Adamant 32 HP / 32 Atk): +1 SpD and Unburden in our terrain (140 → 280 Speed); Close Combat OHKOs Shuca Heatran.
 - Indeedee-F (9 HP / 32 Def / 25 SpD Calm) survives Sneasler CC, Incineroar Throat Chop and sun Charizard Heat Wave.
 
 **Leads**
-- *Default:* **Indeedee-F + Whimsicott**. Tailwind plus Follow Me. Pivot into Charizard or Metagross with Regidrago.
+- *Default:* **Indeedee-F + Whimsicott**. Tailwind plus Follow Me. Pivot into Charizard, Regidrago or Kingambit.
 - *Vs Rillaboom/Fake Out-heavy:* **Indeedee-F + Sneasler** (Seed activates immediately; their Fake Out does nothing to our grounded side).
 - *Vs Trick Room:* Whimsicott + Sneasler; Encore the setter (without terrain up) or double into it.
 
@@ -241,6 +241,7 @@ This departs from the exact 12-0 list, which ran Primarina; the original six is 
 
   Each scored 34–45% against the strongest half, against 43% for the list itself.
 - **What did help: spreads.** Charizard, Metagross, Whimsicott and Sneasler all moved from Speed to bulk (see the spread paragraph above): 42.4% → 48.3% against the strongest half and 53.4% → 60.1% against the weakest in testing. In the full tournament it rose from 51.8% (#13) to 55.6% (#7), and from 45.1% to 52.0% against the strongest half.
+- **Member search, second round (`scripts/member-search.mjs`): Kingambit for Metagross.** Against the strongest half 52.0% → 55.1%, then 49.4% → 51.8% on fresh seeds; against the weakest half 61.0% → 64.2% and 58.7% → 63.8%. It was the only swap positive in both tests: Annihilape, Floette, Ninetales-Alola or Primarina for Metagross and Rillaboom for Sneasler all scored within noise or lost on fresh seeds. Our own terrain blocks its Sucker Punch into grounded foes, so it is mostly a Kowtow Cleave / Iron Head attacker.
 - It is still the weakest of our main five against strong lists. Its problem is piloting: it wins 75% under the lookahead pilot (#2 of 23 there) but about 40% under the simple ones, which lose Regidrago and Metagross before Indeedee's terrain and Whimsicott's Tailwind take hold. Bring it only if you are comfortable sequencing Tailwind + Follow Me turns.
 
 **Caveats**
