@@ -229,11 +229,19 @@ impl Battle {
         a.arg = ms;
         a.target_loc = 0;
         a.orig = 0xFF;
+        // resolveAction adds Counter's or Mirror Coat's beforeTurnMove action, inserted at the front of what is left
+        // of the queue: its beforeTurnCallback runs next
+        let nm = if ms < 4 { self.m(p).moves[ms as usize] } else { 0 };
+        if nm == ids().m_counter {
+            self.mm(p).vol.counter_chosen = true;
+        } else if nm == ids().m_mirrorcoat {
+            self.mm(p).vol.mirror_coat_chosen = true;
+        }
         // resolveAction gives the new choice no target: a random foe for a move that needs one (also its original
         // target, which a Stalwart user tracks)
         {
             use crate::dex::Target;
-            let nm = self.m(p).moves[ms as usize];
+            let nm = if ms < 4 { self.m(p).moves[ms as usize] } else { 0 };
             if matches!(dex().mv(nm).target, Target::Normal | Target::Any | Target::AdjacentFoe) {
                 let foes: Vec<Pos> = self.foes_alive(p).filter(|&q| !self.m(q).vol.commanding).collect();
                 let t = match foes.len() {

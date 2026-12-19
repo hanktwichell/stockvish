@@ -53,6 +53,7 @@ value f.
 | batch 35 | 18 | 200 | 200 | 200 |
 | batch 36 | 18 | 200 | 200 | 200 |
 | batch 37 | 18 | 200 | 200 | 200 |
+| batch 38 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -516,10 +517,18 @@ value f.
   TryMove, so the user's Metronome item restarts its count. Champions' Curse checks the Ghost type on hit (onHit),
   after Protean has made the user a Ghost: it then costs half its HP and curses a random foe, since it was aimed
   at the user itself.
+- Batch 38: coverage-fuzz seeds 331 to 350. First runs: 333 (200 / 199 / 200), 334 (200 / 200 / 199), 340
+  (200 / 200 / 197) and 349 (199 / 200 / 200); all now 200.
+  Fixed: Pollen Puff at an ally fails at TryMove when its user is heal-blocked (Psychic Noise's Heal Block can
+  come after the choice). Encore that changes the target's action to Counter or Mirror Coat runs their
+  beforeTurnCallback (changeAction resolves the new action, its beforeTurnMove first), so a Mirror Coat forced
+  this way still answers a special hit. A second Throat Chop doesn't restart the first's two turns (no
+  onRestart). Electric and Psychic Terrain don't boost a semi-invulnerable attacker's move: a Future Sight
+  landing while its user is underwater.
 
 ## Known remaining mismatches
 
-Three show up in the 200-game coverage-fuzz runs of seeds 1 to 330 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+Three show up in the 200-game coverage-fuzz runs of seeds 1 to 350 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Imprison on the last active Pokémon (seeds 158, 211 and 262): Showdown's request hides Imprison's disable from the side's last

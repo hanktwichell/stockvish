@@ -416,9 +416,11 @@ impl Battle {
         // 6: terrain (Grassy Terrain's halving of Earthquake and Bulldoze, not against a semi-invulnerable target;
         // a Mold Breaker user's target counts as grounded through Levitate)
         match self.field.terrain {
-            Terrain::Electric if am.typ == Type::Electric && self.is_grounded(src) => m = chain(m, 5325),
+            // (Electric and Psychic Terrain leave out a semi-invulnerable attacker: a Future Sight landing while
+            // its user is underwater; Grassy Terrain doesn't)
+            Terrain::Electric if am.typ == Type::Electric && self.is_grounded(src) && !self.semi_inv(src) => m = chain(m, 5325),
             Terrain::Grassy if am.typ == Type::Grass && self.is_grounded(src) => m = chain(m, 5325),
-            Terrain::Psychic if am.typ == Type::Psychic && self.is_grounded(src) => m = chain(m, 5325),
+            Terrain::Psychic if am.typ == Type::Psychic && self.is_grounded(src) && !self.semi_inv(src) => m = chain(m, 5325),
             Terrain::Misty if am.typ == Type::Dragon && self.is_grounded_vs(target, src, am.id) && !self.semi_inv(target) => m = chain(m, 2048),
             _ => {}
         }

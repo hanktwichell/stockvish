@@ -938,6 +938,11 @@ impl Battle {
         let k = ids();
         let mid = am.id;
         let turn2 = two_turn(mid).is_some() && self.m(p).vol.charging.is_some();
+        // Pollen Puff's onTryMove: a heal-blocked user can't use it on its ally (Heal Block can come after the choice)
+        if mid == k.m_pollenpuff && target.side == p.side && target != p && self.m(p).vol.heal_block > 0 {
+            cx.add(|| format!("|cant|{}|move: Heal Block|Pollen Puff", self.ident(p)));
+            return false;
+        }
         // charging turn
         if let Some(semi) = two_turn(mid) {
             let charged = self.m(p).vol.charging.is_some();
@@ -3305,6 +3310,10 @@ impl Battle {
                 true
             }
             "throatchop" => {
+                // no onRestart: a second Throat Chop doesn't start the count again
+                if self.m(t).vol.throat_chop > 0 {
+                    return false;
+                }
                 self.mm(t).vol.throat_chop = 2;
                 true
             }
@@ -3357,7 +3366,10 @@ impl Battle {
             let st = [Status::Psn, Status::Par, Status::Slp][cx.random(3) as usize];
             self.try_set_status(cx, t, st, Some(p), Some(mid));
         } else if mid == k.m_throatchop {
-            self.mm(t).vol.throat_chop = 2;
+            // addVolatile: no onRestart, so a second Throat Chop doesn't start the count again
+            if self.m(t).vol.throat_chop == 0 {
+                self.mm(t).vol.throat_chop = 2;
+            }
         } else if mid == k.m_saltcure {
             self.mm(t).vol.salt_cure = true;
         } else if mid == k.m_burningjealousy {
