@@ -429,6 +429,5 @@ See the log at the end of this file.
   player, 12 generations) kept the Volcarona family too: its best scores 77.5% against the ladder teams and 79%
   against the tournament teams, below S, but beats S 62% head to head. The hall of fame (a quarter of each
   generation's games against earlier winners) rewards beating the builder's own champions, and in Reg M-D that is a
-  cycle: the Volcarona / Trick Room family beats S, S beats A and the meta, and A beats the Volcarona family's
-  weaker variants. Volcarona is on 2.7% of ladder teams, so for the ladder the meta gauntlet alone is the right
+  cycle: the Volcarona / Trick Room family beats S, and S beats A and the meta. Volcarona is on 2.7% of ladder teams, so for the ladder the meta gauntlet alone is the right
   fitness: run 10 turns the hall of fame off (`hof=0`).
