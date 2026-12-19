@@ -564,10 +564,13 @@ value f.
   switched in waits for its own start, after the hazards; Trick gives the target its new item before the user
   gets its own, so a White Herb used at once leaves nothing for the user's Symbiosis. The other mismatches were
   the Imprison quirk below (a status-move group with Imprison found five).
+  The last binary of batches 40-41 matches on every game of seeds 1 to 460 (200 games at each of the three fixed
+  RNG values) but the three Imprison-quirk games, and on the generated, real (103 teams), Outrage-lock and seed 1-2
+  sets.
 
 ## Known remaining mismatches
 
-Three show up in the 200-game coverage-fuzz runs of seeds 1 to 420 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+Three show up in the 200-game coverage-fuzz runs of seeds 1 to 460 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Imprison on the last active Pokémon (seeds 158, 211 and 262): Showdown's request hides Imprison's disable from the side's last

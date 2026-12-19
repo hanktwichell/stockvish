@@ -3,13 +3,27 @@
 data/usage_chaos.json (Smogon's Reg M-C ladder stats) -> data/usage.json.
 For a species seen in n real teams, each distribution (abilities, items, moves, spreads, teammates) becomes
 (1-w)*chaos + w*real with w = 0.6*n/(n+3); a species with no chaos entry takes the real one alone.
-Sets with no EVs line count for everything but the spread."""
-import glob, json, re
+Sets with no EVs line count for everything but the spread.
+
+    blend_real.py [--ladder FILE...] [--out PATH]
+
+--ladder adds open-sheet ladder teams (tools/logs/replay_teams.js) to the real teams' counts; --out writes
+elsewhere than data/usage.json."""
+import glob, json, re, sys
+
+ARGS = sys.argv[1:]
+OUT = 'data/usage.json'
+LADDER = []
+while ARGS:
+    a = ARGS.pop(0)
+    if a == '--out': OUT = ARGS.pop(0)
+    elif a == '--ladder':
+        while ARGS and not ARGS[0].startswith('--'): LADDER.append(ARGS.pop(0))
 
 def to_id(s): return re.sub(r'[^a-z0-9]', '', s.lower())
 
 def teams():
-    for f in sorted(glob.glob('teams/real/*.txt')):
+    for f in sorted(glob.glob('teams/real/*.txt')) + LADDER:
         for block in re.split(r'^===.*===\s*$', open(f).read(), flags=re.M):
             sets = [s.strip().splitlines() for s in re.split(r'\n\s*\n', block) if s.strip()]
             if sets: yield sets
@@ -63,7 +77,7 @@ for name, r in real.items():
           'spreads': norm(r['spreads'], r['nsp']), 'teammates': norm(r['teammates'], n)}
     share = n / len(allteams)
     if key is None:
-        species[name] = {'usage': share, 'raw': n, **{k: sorted(v.items(), key=lambda x: -x[1]) for k, v in rd.items()}}
+        species[name] = {'usage': share, 'raw': n, **{k: sorted(v.items(), key=lambda x: (-x[1], x[0])) for k, v in rd.items()}}
         continue
     w = 0.6 * n / (n + 3)
     e = species[key]
@@ -71,8 +85,9 @@ for name, r in real.items():
         if not d: continue
         old = dict(e[f])
         keys = set(old) | set(d)
-        e[f] = sorted(((k, (1 - w) * old.get(k, 0) + w * d.get(k, 0)) for k in keys), key=lambda x: -x[1])
+        e[f] = sorted(((k, (1 - w) * old.get(k, 0) + w * d.get(k, 0)) for k in keys), key=lambda x: (-x[1], x[0]))
     e['usage'] = 0.5 * e['usage'] + 0.5 * share
-chaos['source']['blended'] = f'{len(allteams)} real Reg M-D teams (teams/real), w = 0.6 n/(n+3)'
-json.dump(chaos, open('data/usage.json', 'w'), separators=(',', ':'))
+chaos['source']['blended'] = (f'{len(allteams)} real Reg M-D teams (teams/real' + (' and ' + ', '.join(LADDER) if LADDER else '')
+                              + '), w = 0.6 n/(n+3)')
+json.dump(chaos, open(OUT, 'w'), separators=(',', ':'))
 print(len(allteams), 'teams,', len(real), 'species;', 'new:', [k for k in real if to_id(k) not in by_id])
