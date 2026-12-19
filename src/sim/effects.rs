@@ -59,6 +59,11 @@ impl Battle {
             m.item
         }
     }
+    /// Showdown's ignoringItem: Magic Room or Klutz (an item's own events are suppressed).
+    pub fn ignoring_item(&self, p: Pos) -> bool {
+        let m = self.m(p);
+        self.field.magic_room > 0 || (m.ability == ids().a_klutz && !m.vol.ability_suppressed)
+    }
     #[inline]
     pub fn has_item(&self, p: Pos, i: ItemId) -> bool {
         self.mon(p).is_some() && self.item(p) == i

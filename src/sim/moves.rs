@@ -962,8 +962,9 @@ impl Battle {
             }
         }
         // the Metronome item's onTryMove (priority -2): count consecutive uses
-        if self.m(p).vol.metro_off == 2 && self.item(p) == k.i_metronome {
-            // a Metronome gained since (Trick, Recycle...): its Start adds the volatile again
+        if self.m(p).vol.metro_off == 2 && self.m(p).item == k.i_metronome {
+            // a Metronome gained since (Trick, Recycle...): its Start added the volatile again, even under Magic
+            // Room (singleEvent('Start') isn't suppressed), so a move under Magic Room drops it for good below
             self.mm(p).vol.metro_off = 0;
         }
         if self.m(p).vol.metro_off != 0 {
@@ -2756,13 +2757,21 @@ impl Battle {
             if it != NO_ITEM && dex().item(it).is_berry {
                 self.take_item(t);
                 cx.add(|| format!("|-enditem|{}|{}|[from] stealeat|[move] {}|[of] {}", self.ident(t), dex().item(it).name, mv.name, self.ident(p)));
-                self.eat_berry_effect(cx, p, it);
+                // the berry's singleEvent('Eat') is suppressed while the eater ignores items (Magic Room, Klutz)
+                if !self.ignoring_item(p) {
+                    self.eat_berry_effect(cx, p, it);
+                }
                 self.mm(p).ate_berry = true;
             }
         }
         // Fling's onHit with a berry: the target eats it (the berry's Eat, not eatItem: Unnerve doesn't stop it)
-        if am.fling != NO_ITEM && dex().item(am.fling).is_berry && self.is_active_alive(t) {
+        if am.fling != NO_ITEM && dex().item(am.fling).is_berry && self.is_active_alive(t) && !self.ignoring_item(t) {
             self.eat_berry_effect(cx, t, am.fling);
+            // the EatItem event (no effect: not Bug Bite or Pluck): Cud Chew eats it again at a later end of turn
+            if self.is_active_alive(t) && self.ability(t) == k.a_cudchew {
+                let counter = if self.qlen == 0 { 1 } else { 2 };
+                self.mm(t).vol.cud_chew = Some((am.fling, counter));
+            }
         }
         // the item's fling.effect: White Herb clears the target's drops, Mental Herb its move-restricting
         // volatiles

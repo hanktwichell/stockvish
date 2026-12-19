@@ -49,6 +49,7 @@ value f.
 | batch 31 | 18 | 200 | 200 | 200 |
 | batch 32 | 18 | 200 | 200 | 200 |
 | batch 33 | 18 | 200 | 200 | 199 |
+| batch 34 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -452,9 +453,17 @@ value f.
   Fixed: Infiltrator gets through Safeguard only with a move (Showdown's effect.infiltrates): Toxic Spikes
   poisons nobody behind Safeguard even when the foe in front has Infiltrator.
 
+- Batch 34: coverage-fuzz seeds 171 to 190. 180 from 200 / 200 / 199, 189 from 200 / 200 / 199 and 190 from
+  199 / 200 / 200 to 200 / 200 / 200; the rest matched on their first run.
+  Fixed: under Magic Room (or Klutz) Bug Bite and Pluck take the berry but the eater gets nothing from it (the
+  berry's Eat is an item event, suppressed while the eater ignores items); a flung berry likewise. A berry flung at
+  a Cud Chew Pokémon is eaten again at a later end of turn (its EatItem has no effect, so Cud Chew counts it). And
+  a Metronome gained by Trick under Magic Room still starts its volatile (an item's Start isn't suppressed), so
+  the holder's next move under Magic Room drops it until it switches out, even after the room ends.
+
 ## Known remaining mismatches
 
-One shows up in the 200-game coverage-fuzz runs of seeds 1 to 170 (seed 158, 0.999, game 88; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+One shows up in the 200-game coverage-fuzz runs of seeds 1 to 190 (seed 158, 0.999, game 88; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Imprison on the last active Pokémon (seed 158): Showdown's request hides Imprison's disable from the side's last

@@ -42,7 +42,7 @@ regularly (`docs/agent2/STATUS.md`).
   shuffle lands under a fixed RNG; with real randomness both orders are equally likely in either simulator. The
   generated and Commander teams match on every game tested. A coverage fuzz (`tools/fuzz_teams.py`: random legal
   teams that use the rarely played moves, abilities and items) matches on all 200 games at each fixed RNG value
-  for seeds 1 to 170, but for one game that hits a Showdown quirk (Imprison on the last active Pokémon); docs/SIM_FIDELITY.md lists what each batch fixed and the mechanics still approximated.
+  for seeds 1 to 190, but for one game that hits a Showdown quirk (Imprison on the last active Pokémon); docs/SIM_FIDELITY.md lists what each batch fixed and the mechanics still approximated.
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
