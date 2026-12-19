@@ -872,7 +872,7 @@ impl Battle {
     /// in every stat but HP and accuracy/evasion and can't leave.
     pub fn commander_update(&mut self, cx: &mut Ctx, p: Pos) {
         let k = ids();
-        if !self.is_active_alive(p) || self.ability(p) != k.a_commander {
+        if !self.is_active_alive(p) || self.ability(p) != k.a_commander || self.run_switch_next {
             return;
         }
         let ally = self.ally_alive(p);

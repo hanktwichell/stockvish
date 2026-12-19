@@ -501,6 +501,15 @@ value f.
   Encore that changes the target's chosen move gives the new action a random target (resolveAction), which a
   Stalwart user then tracks.
   The rerun also turned up 247 (200 / 200 / 199), 251 (another game at 0.999) and 287 (199 / 200 / 200).
+- Batch 37: coverage-fuzz seeds 271 to 310. First runs: 273 (200 / 200 / 199), 285 (200 / 200 / 199), 294
+  (200 / 200 / 199) and 303 (199 / 200 / 199).
+  Fixed: a terrain seed is used up even when its boost can't happen (already at +6: useItem consumes it first).
+  A move Magic Bounce or Magic Coat sends back costs no extra PP for Pressure (useMove with a sourceEffect that
+  has no PP). A switch action is followed by an Update before its switch-in effects run (the queued runSwitch):
+  a Pokémon coming in below half HP eats its Sitrus Berry before Spikes hits it; Commander waits for the
+  switch-in. Future Sights landing the same turn go in their slots' speed order, not position order. Protean
+  changes a type Trick-or-Treat added (getTypes counts it): a Ghost-added Kecleon using a Normal move becomes plain
+  Normal again.
 
 ## Known remaining mismatches
 

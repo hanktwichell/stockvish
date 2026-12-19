@@ -78,6 +78,7 @@ impl Battle {
             move_orig: 0xFF,
             move_breaker: None,
             last_breaker: None,
+            run_switch_next: false,
             called_move: false,
             called_ok: None,
             sub_blocked_all: false,
@@ -690,6 +691,10 @@ impl Battle {
             ins = all;
         }
         let hp0 = ins.first().map(|&p| self.m(p).hp as u32);
+        if !ins.is_empty() {
+            // the last instaswitch's Update, before the queued runSwitch
+            self.update_before_run_switch(cx);
+        }
         self.run_switch_effects(cx, &ins);
         self.resolve_faints(cx);
         if self.ended {
@@ -793,6 +798,9 @@ impl Battle {
                 }
                 self.switch_in(cx, p, a.arg, true);
                 let hp0 = self.m(p).hp as u32;
+                // runAction's Update after the switch action, before its queued runSwitch (a Sitrus Berry is
+                // eaten before Spikes hits)
+                self.update_before_run_switch(cx);
                 self.run_switch_effects(cx, &[p]);
                 // runAction's tail for the runSwitch action: faints, then Emergency Exit for the switcher (hazards)
                 self.resolve_faints(cx);
@@ -862,6 +870,13 @@ impl Battle {
             }
         }
         true
+    }
+
+    /// runAction's Update when a runSwitch is next in the queue (Commander waits for the switch-in).
+    fn update_before_run_switch(&mut self, cx: &mut Ctx) {
+        self.run_switch_next = true;
+        self.update_all(cx);
+        self.run_switch_next = false;
     }
 
     /// The end of runAction: Pokémon flagged by Roar, Dragon Tail or Red Card are dragged out.
@@ -1454,9 +1469,10 @@ impl Battle {
         if let Some(b) = boost {
             let mut bs = [0i8; 7];
             bs[b] = 1;
-            if self.boost(cx, p, &bs, Some(p), None, false) {
-                self.consume_item(cx, p);
-            }
+            // useItem: the seed is used up first, whether or not the boost can happen (already at +6)
+            cx.add(|| format!("|-enditem|{}|{}", self.ident(p), dex().item(it).name));
+            self.consume_item(cx, p);
+            self.boost(cx, p, &bs, Some(p), None, false);
         }
     }
 
@@ -1863,9 +1879,23 @@ impl Battle {
                 return;
             }
         }
-        // order 3: future attacks (Future Sight) land at the end of the turn after next
+        // order 3: future attacks (Future Sight) land at the end of the turn after next, the slots by their
+        // Pokémon's speed (fieldEvent's handler speed; an exact tie, which Showdown's shuffle decides, stays in
+        // position order here)
+        let mut fslots: Vec<(i32, usize, usize)> = Vec::new();
         for s in 0..2 {
             for slot in 0..2 {
+                if self.sides[s].future[slot].0 == 0 {
+                    continue;
+                }
+                let p = Pos::new(s, slot);
+                let sp = if self.is_active_alive(p) { self.action_speed(p) } else { self.mon(p).map_or(0, |m| m.faint_speed) };
+                fslots.push((sp, s, slot));
+            }
+        }
+        fslots.sort_by(|a, b| b.0.cmp(&a.0));
+        for (_, s, slot) in fslots {
+            {
                 let (t, src, mv) = self.sides[s].future[slot];
                 if t == 0 {
                     continue;

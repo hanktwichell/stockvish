@@ -752,6 +752,8 @@ pub struct Battle {
     pub move_breaker: Option<Pos>,
     /// the last useMove's Mold Breaker user (activeMove.ignoreAbility still holds in runMove's AfterMove)
     pub last_breaker: Option<Pos>,
+    /// a runSwitch is next in Showdown's queue (the Update between a switch and its switch-in effects)
+    pub run_switch_next: bool,
     /// A move another move called (Copycat) is running: its two-turn charge keeps this turn's target.
     pub called_move: bool,
     /// The result of a move Copycat or Sleep Talk called: Showdown's useMove keeps the called move's

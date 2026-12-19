@@ -710,6 +710,7 @@ impl Battle {
         }
         let mut targets = self.get_move_targets(p, &mut am, target);
         // Pressure (useMoveInner's DeductPP): one more PP for each foe with Pressure among the move's targets
+        // (not for a bounced move: Magic Bounce and Magic Coat call useMove with a sourceEffect that has no PP)
         {
             let must = mid == k.m_spikes || mid == k.m_stealthrock || mid == k.m_toxicspikes || mid == k.m_imprison || mid == k.m_snatch;
             let pt: Vec<Pos> = if must || am.target == Target::All {
@@ -720,7 +721,7 @@ impl Battle {
                 targets.iter().copied().filter(|q| q.side != p.side).collect()
             };
             let extra = pt.iter().filter(|&&q| self.ability(q) == k.a_pressure).count() as u8;
-            if extra > 0 && !locked {
+            if extra > 0 && !locked && !am.bounced {
                 let pid = pp_caller.unwrap_or(mid);
                 let mm = self.mm(p);
                 if let Some(j) = (0..mm.nmoves as usize).find(|&j| mm.moves[j] == pid) {
@@ -1187,7 +1188,8 @@ impl Battle {
             return;
         }
         let m = self.m(p);
-        if m.types == [am.typ, Type::Typeless] {
+        // (getTypes() counts a type Trick-or-Treat or Forest's Curse added)
+        if m.types == [am.typ, Type::Typeless] && m.added_type == Type::Typeless {
             return;
         }
         let m = self.mm(p);
