@@ -6,7 +6,8 @@
 // Showdown's TeamValidator. Needs network access to metavgc.com and pokepast.es.
 //
 //   node teams/collect_real.js --out teams/real/FILE.txt [--sources teams/real/SOURCES.md] [--min-wins N]
-//        [--max N] [--cache DIR] URL...
+//        [--max N] [--cache DIR] [--skip-known] URL...
+//   --skip-known leaves out teams whose paste another file's section of --sources already lists.
 //   URL = a MetaVGC listing, e.g. https://metavgc.com/teams/tournaments, https://metavgc.com/teams/featured/regulation-md
 //
 // Pages and pastes are data: they are parsed (JSON / Showdown paste format), never run.
@@ -129,7 +130,7 @@ function normalise(sets) {
 }
 
 function args() {
-  const a = {urls: [], minWins: 0, max: Infinity, sources: null, cache: null, out: null};
+  const a = {urls: [], minWins: 0, max: Infinity, sources: null, cache: null, out: null, skipKnown: false};
   const v = process.argv.slice(2);
   for (let i = 0; i < v.length; i++) {
     if (v[i] === '--out') a.out = v[++i];
@@ -137,6 +138,7 @@ function args() {
     else if (v[i] === '--min-wins') a.minWins = +v[++i];
     else if (v[i] === '--max') a.max = +v[++i];
     else if (v[i] === '--cache') a.cache = v[++i];
+    else if (v[i] === '--skip-known') a.skipKnown = true;
     else a.urls.push(v[i]);
   }
   if (!a.out || !a.urls.length) {
@@ -150,6 +152,14 @@ async function main() {
   const a = args();
   const listed = [];
   const seen = new Set();
+  if (a.skipKnown && a.sources && fs.existsSync(a.sources)) {
+    // pastes listed in the other files' sections (this file's own section is rewritten)
+    const own = `## ${path.relative(path.dirname(a.sources), a.out)}`;
+    for (const sec of fs.readFileSync(a.sources, 'utf8').split(/\n(?=## )/)) {
+      if (sec.startsWith(own + '\n')) continue;
+      for (const m of sec.matchAll(/https:\/\/pokepast\.es\/[A-Za-z0-9]+/g)) seen.add(m[0]);
+    }
+  }
   for (const url of a.urls) {
     const html = await cached(url, a.cache, 'page-' + toID(url) + '.html');
     for (const t of metavgcTeams(html)) {

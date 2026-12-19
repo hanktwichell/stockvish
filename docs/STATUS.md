@@ -56,5 +56,5 @@ regularly (`docs/agent2/STATUS.md`).
    worth at most about +100 by extrapolation. Play against people is where the next gains will show: live games,
    then the human policy and the value network refitted on them.
 3. The remaining real-team differences (above), found with `difftrace` on `teams/real/*.txt`.
-4. New sets for the pool as the Reg M-D meta settles (84 teams since Dec 18: 23 from the Dec 16-17 online events; rerun `tools/real_pool.py` and `tools/blend_real.py` when
+4. New sets for the pool as the Reg M-D meta settles (103 teams since Dec 19: 23 from the Dec 16-17 online events, 19 from the three Dec 17 weeklies on MetaVGC's Reg M-D page; all 1,800 diff games on the newest 19 match Showdown; rerun `tools/real_pool.py` and `tools/blend_real.py` when
    `teams/real` grows).
