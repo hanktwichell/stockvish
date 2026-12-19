@@ -442,7 +442,9 @@ value f.
   taken by Receiver counts the ally that just fainted (side.totalFainted). An item Pickpocket takes during
   AfterMoveSecondary doesn't answer that hit (a stolen Red Card). A Mold Breaker attacker's Levitate target is
   grounded for Grassy Terrain's halving of Bulldoze and Earthquake and Misty Terrain's of Dragon moves. And a
-  Baton Pass with nobody to switch in fails (-fail; the next Stomping Tantrum doubles).
+  Baton Pass with nobody to switch in fails (-fail; the next Stomping Tantrum doubles). Copycat and Sleep Talk
+  take the called move's result as their own (Showdown's useMove keeps the inner moveThisTurnResult): a called
+  Iron Tail that misses makes the next Temper Flare double (seed 138, exposed by the turn-order changes above).
 
 ## Known remaining mismatches
 

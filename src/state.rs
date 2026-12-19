@@ -744,6 +744,9 @@ pub struct Battle {
     pub move_breaker: Option<Pos>,
     /// A move another move called (Copycat) is running: its two-turn charge keeps this turn's target.
     pub called_move: bool,
+    /// The result of a move Copycat or Sleep Talk called: Showdown's useMove keeps the called move's
+    /// moveThisTurnResult as the caller's (a called move that misses makes the next Stomping Tantrum double).
+    pub called_ok: Option<bool>,
     /// The last spreadMoveHit's targets were all stopped by substitutes (a status move): no runMoveEffects.
     pub sub_blocked_all: bool,
     /// A Future Sight from an inactive user borrows a slot of its side: the slot and the team index of the

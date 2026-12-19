@@ -252,6 +252,7 @@ impl Battle {
         self.move_not_fail = false;
         self.move_try_ok = false;
         self.last_am = None;
+        self.called_ok = None;
         let user_ti = self.m(p).team_index;
         let ok = self.use_move(cx, p, mid, target_loc, priority, locked);
         // Ally Switch moved the user: the rest of runMove follows it to its new slot
@@ -263,7 +264,8 @@ impl Battle {
             p
         };
         let nf = self.move_not_fail;
-        self.mm_opt_failed(p, !ok && !nf);
+        let ok_res = self.called_ok.take().unwrap_or(ok);
+        self.mm_opt_failed(p, !ok_res && !nf);
         let try_ok = self.move_try_ok;
         if let Some(m) = self.mon_mut(p) {
             m.move_this_turn_ok = ok || try_ok;
@@ -3420,7 +3422,8 @@ impl Battle {
             self.pp_caller = Some(mid);
             self.inherit_prankster = Some(am.prankster);
             self.called_move = true;
-            self.use_move(cx, p, last, 0, am.priority, false);
+            let r = self.use_move(cx, p, last, 0, am.priority, false);
+            self.called_ok = Some(r);
             self.called_move = false;
             return Some(true);
         }
@@ -3442,7 +3445,8 @@ impl Battle {
             self.pp_caller = Some(mid);
             self.sleep_talk_call = true;
             self.inherit_prankster = Some(am.prankster);
-            self.use_move(cx, p, called, 0, am.priority, false);
+            let r = self.use_move(cx, p, called, 0, am.priority, false);
+            self.called_ok = Some(r);
             self.sleep_talk_call = false;
             return Some(true);
         }

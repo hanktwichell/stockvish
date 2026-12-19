@@ -78,6 +78,7 @@ impl Battle {
             move_orig: 0xFF,
             move_breaker: None,
             called_move: false,
+            called_ok: None,
             sub_blocked_all: false,
             future_displaced: None,
             bouncing: false,
