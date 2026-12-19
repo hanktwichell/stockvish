@@ -1,2 +1,93 @@
-# vgc-engine
-Pokémon VGC Engine
+# VGC Engine
+
+A local app for Pokémon VGC (doubles) that:
+
+- **Finds the best teams** for a regulation.
+- **Picks your bring-4 and lead** at team preview against a specific opponent.
+- **Recommends the best move** for any board state, with open or closed team sheets.
+
+Battle mechanics come from the [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) simulator, so abilities, items, field effects, Mega Evolution, Tera and the Champions stat system all follow real game rules. The decision-making on top of it is this engine's own: game-theory search, simulated games and usage-based set inference. Metagame data comes from [Smogon's monthly usage stats](https://www.smogon.com/stats/).
+
+Supported regulations: every current Showdown VGC format from 2024 on. That includes Pokémon Champions **VGC 2026 Reg M-D / M-C / M-B** and Scarlet/Violet **Reg I / Reg G**.
+
+## Install and run
+
+You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
+
+```bash
+git clone <this repo> vgc-engine
+cd vgc-engine
+npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
+npm start        # opens http://localhost:3000 in your browser
+```
+
+Stop the app with `Ctrl+C`. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
+
+The first time you pick a regulation, the app downloads its usage stats (about 10 MB) and caches them in `./cache`. After that it works offline, except for the Pokémon sprites.
+
+## Using it
+
+Pick a **Regulation** and a **Search depth** (Fast / Normal / Deep) in the top bar.
+
+### Team Finder
+
+Click **Find best teams**. You can optionally name Pokémon to build around or leave out. Each result shows:
+
+- its win rate against simulated metagame teams
+- its speed control, Fake Out, Intimidate, redirection and weather cores
+- shared weaknesses
+- its best and worst matchups
+- a Showdown export
+
+**Use as my team** loads a result into the Battle Assistant.
+
+### Battle Assistant
+
+1. **Teams.** Choose **Open** or **Closed** team sheets.
+   - Paste your team in Showdown export format.
+   - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
+   - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
+2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board.
+3. **Battle board.** Set what's on the field:
+   - Position of each Pokémon (left / right / bench / not brought)
+   - HP %, status and stat boosts
+   - Fainted, Mega Evolved, Terastallized, item used, Protect last turn, out for 1+ turns
+   - Tailwind, screens, weather, terrain, Trick Room and gravity, with turns left
+   - Closed sheets only: the opponent's revealed moves, item and ability, which narrow down their possible sets
+
+   Keep **Lead turn** ticked on turn 1 so switch-in effects (Intimidate, weather, terrain) are applied for you.
+4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. After the turn plays out, update the board and click **Next turn**. It counts down durations and marks the active Pokémon as no longer able to Fake Out. Then ask again.
+
+What the numbers mean:
+
+- **Position:** the expected board score after the turn against the opponent's best mix of replies. 50 is even.
+- **Worst case:** the score against their most punishing likely reply.
+- **Win chance:** games played to the end by the engine's own heuristic players.
+- **Mix:** how often the game-theory optimal strategy uses this play. Doubles turns are simultaneous guessing games, so mixing your plays is often correct.
+
+## How it works
+
+| Piece | File | What it does |
+|---|---|---|
+| Formats | `src/data/formats.ts` | Lists VGC regulations from Showdown (rules, Mega/Tera, restricted limits). |
+| Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats. |
+| Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |
+| Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility. |
+| Damage | `src/engine/calc.ts` | Runs Showdown's damage formula with a fixed roll and no crits, so every modifier applies. |
+| Evaluation | `src/engine/eval.ts` | Scores a position: remaining HP and status, boosts, immediate KO threats (with speed order), speed control, screens, Tera in reserve. |
+| Heuristic player | `src/engine/policy.ts` | A fast rule-and-damage-based player used for playouts and as the default opponent. |
+| Move search | `src/engine/search.ts` | For each scenario: enumerate both sides' joint actions, screen them by simulation, build a payoff matrix, solve for the Nash equilibrium, expand it with best responses, then play out the top options for win chances. |
+| Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
+| Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
+| Team finder | `src/engine/teamfinder.ts` | Models the metagame as usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |
+| Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
+| App | `src/server.ts`, `web/` | Local web server and browser UI. |
+
+`npm test` runs an end-to-end smoke test: stats, sets, team preview, and move search with open and closed sheets. `npm run typecheck` type-checks the code.
+
+## Limitations
+
+- The engine looks one turn ahead exactly, by simulating it, and judges the resulting position with a heuristic evaluation. Win chances come from games between its own fairly simple heuristic players, so treat them as relative, not as calibrated odds.
+- Under closed sheets it averages over sampled opponent sets. It doesn't reason about what you have revealed to the opponent.
+- The board editor covers the common battle states. Rarer volatile effects (Encore, Substitute, Perish Song, Leech Seed, and so on) aren't editable yet.
+- Results depend on Smogon ladder usage data for the chosen regulation.

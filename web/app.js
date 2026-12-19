@@ -1,0 +1,467 @@
+'use strict';
+/* VGC Engine front end: plain JS, talks to the local server's /api. */
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+const S = {
+  formats: [],
+  format: null,
+  sheets: 'open',
+  my: { team: [], summaries: [], problems: [] },
+  opp: { team: [], summaries: [], species: ['', '', '', '', '', ''] },
+  board: null,
+};
+
+const STATUSES = [['', 'Healthy'], ['brn', 'Burned'], ['par', 'Paralyzed'], ['slp', 'Asleep'], ['psn', 'Poisoned'], ['tox', 'Badly poisoned'], ['frz', 'Frozen']];
+const WEATHERS = [['', 'None'], ['sunnyday', 'Sun'], ['raindance', 'Rain'], ['sandstorm', 'Sand'], ['snowscape', 'Snow'], ['desolateland', 'Harsh sun'], ['primordialsea', 'Heavy rain'], ['deltastream', 'Strong winds']];
+const TERRAINS = [['', 'None'], ['electricterrain', 'Electric'], ['grassyterrain', 'Grassy'], ['psychicterrain', 'Psychic'], ['mistyterrain', 'Misty']];
+const BOOSTS = ['atk', 'def', 'spa', 'spd', 'spe'];
+const BOOST_LABEL = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
+
+const sprite = id => id ? `<img class="sprite" src="https://play.pokemonshowdown.com/sprites/gen5/${esc(id)}.png" onerror="this.style.visibility='hidden'">` : '';
+const spriteFor = name => sprite(toID(name).replace(/^(\w+?)(mega)(x|y|z)?$/, (m, a, b, c) => `${a}-mega${c ? '-' + c : ''}`));
+const showdownSprite = name => {
+  // Showdown sprite ids: base-forme (e.g. charizard-megay, basculegion-f).
+  const parts = String(name).toLowerCase().split('-');
+  const base = parts.shift().replace(/[^a-z0-9]/g, '');
+  const forme = parts.join('').replace(/[^a-z0-9]/g, '');
+  return sprite(forme ? `${base}-${forme}` : base);
+};
+
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok || data.error) throw new Error(data.error || `Request failed (${res.status})`);
+  return data;
+}
+
+/** Start a server job and poll it, updating a progress bar. */
+async function runJob(path, body, progressEl, button) {
+  const bar = $('.bar', progressEl), label = $('.label', progressEl);
+  progressEl.classList.remove('hidden');
+  bar.style.width = '2%';
+  label.textContent = 'Starting…';
+  if (button) button.disabled = true;
+  try {
+    const { id } = await api(path, body);
+    for (;;) {
+      await new Promise(r => setTimeout(r, 400));
+      const job = await api(`/api/jobs/${id}`);
+      bar.style.width = `${Math.max(2, Math.round(job.progress * 100))}%`;
+      label.textContent = job.status === 'queued' ? 'Waiting for the previous job…' : `${job.message} (${Math.round(job.progress * 100)}%)`;
+      if (job.status === 'done') { progressEl.classList.add('hidden'); return job.result; }
+      if (job.status === 'error') throw new Error(job.error);
+    }
+  } catch (e) {
+    label.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+    bar.style.width = '0';
+    throw e;
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+/* ---------------- setup ---------------- */
+
+async function init() {
+  S.formats = await api('/api/formats');
+  const sel = $('#format');
+  sel.innerHTML = S.formats.map(f => `<option value="${f.id}">${esc(f.name.replace(/^\[Gen 9( Champions)?\] /, ''))}${f.champions ? ' (Champions)' : ''}</option>`).join('');
+  S.format = localStorage.getItem('vgc.format') || S.formats[0].id;
+  if (!S.formats.some(f => f.id === S.format)) S.format = S.formats[0].id;
+  sel.value = S.format;
+  $('#quality').value = localStorage.getItem('vgc.quality') || 'normal';
+  $('#my-paste').value = localStorage.getItem('vgc.myPaste') || '';
+  $('#opp-paste').value = localStorage.getItem('vgc.oppPaste') || '';
+  try { S.opp.species = JSON.parse(localStorage.getItem('vgc.oppSpecies')) || S.opp.species; } catch { /* ignore */ }
+
+  sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); });
+  $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
+  $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; renderSheetsMode(); parseOpp(); }));
+  $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
+  $('#opp-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.oppPaste', $('#opp-paste').value); parseOpp(); }, 400));
+  $('#find-teams').addEventListener('click', findTeams);
+  $('#analyse-preview').addEventListener('click', analysePreview);
+  $('#best-move').addEventListener('click', bestMove);
+  $('#next-turn').addEventListener('click', nextTurn);
+  $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
+  $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
+
+  renderSheetsMode();
+  await loadSpecies();
+  parseMine();
+  parseOpp();
+}
+
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+function showTab(name) {
+  $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${name}`));
+}
+
+async function loadSpecies() {
+  try {
+    const data = await api(`/api/species?format=${S.format}`);
+    const names = [...new Set([...data.popular.map(p => p.name), ...data.all])];
+    $('#species-list').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
+    const src = data.source;
+    $('#source').textContent = src ? `Usage stats: ${src.month}, ${src.rating}+ rating${src.borrowedFrom ? ` (borrowed from ${src.borrowedFrom.replace(/^\[.*?\] /, '')})` : ''}` : 'No usage stats found for this regulation';
+  } catch (e) {
+    $('#source').textContent = `Could not load usage stats: ${e.message}`;
+  }
+}
+
+function renderSheetsMode() {
+  $('#opp-open').classList.toggle('hidden', S.sheets !== 'open');
+  $('#opp-closed').classList.toggle('hidden', S.sheets !== 'closed');
+  $('#opp-species').innerHTML = S.opp.species.map((s, i) => `<input list="species-list" data-i="${i}" value="${esc(s)}" placeholder="Pokémon ${i + 1}">`).join('');
+  $$('#opp-species input').forEach(inp => inp.addEventListener('change', () => {
+    S.opp.species[Number(inp.dataset.i)] = inp.value.trim();
+    localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
+    parseOpp();
+  }));
+}
+
+function teamStrip(el, summaries, problems = []) {
+  el.innerHTML = summaries.map(s => `<span class="mon-chip" title="${esc([s.item, s.ability, ...s.moves].filter(Boolean).join(' • '))}">${showdownSprite(s.species)}${esc(s.species)}${s.item ? `<span class="muted"> @ ${esc(s.item)}</span>` : ''}</span>`).join('') +
+    (problems.length ? `<div class="problems">⚠ ${problems.map(esc).join('<br>⚠ ')}</div>` : '');
+}
+
+async function parseMine() {
+  const paste = $('#my-paste').value.trim();
+  if (!paste) { S.my = { team: [], summaries: [], problems: [] }; teamStrip($('#my-team'), []); return; }
+  try {
+    const r = await api('/api/parse-team', { format: S.format, paste });
+    S.my = r;
+    teamStrip($('#my-team'), r.summaries, r.problems);
+  } catch (e) {
+    $('#my-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
+  }
+}
+
+async function parseOpp() {
+  try {
+    if (S.sheets === 'open') {
+      const paste = $('#opp-paste').value.trim();
+      if (!paste) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
+      const r = await api('/api/parse-team', { format: S.format, paste });
+      S.opp.team = r.team; S.opp.summaries = r.summaries;
+      teamStrip($('#opp-team'), r.summaries);
+    } else {
+      const species = S.opp.species.filter(Boolean);
+      if (!species.length) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
+      const r = await api('/api/likely-sets', { format: S.format, species });
+      S.opp.team = r.team; S.opp.summaries = r.summaries;
+      $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats)</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
+    }
+  } catch (e) {
+    $('#opp-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
+  }
+}
+
+/* ---------------- team finder ---------------- */
+
+async function findTeams() {
+  const split = s => s.split(',').map(x => x.trim()).filter(Boolean);
+  const out = $('#finder-results');
+  out.innerHTML = '';
+  let r;
+  try {
+    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, include: split($('#include').value), exclude: split($('#exclude').value) }, $('#finder-progress'), $('#find-teams'));
+  } catch { return; }
+  const src = r.source;
+  out.innerHTML = `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s</p>` +
+    r.teams.map((t, i) => `
+    <div class="team-card">
+      <div class="head">
+        <div><span class="muted">#${i + 1}</span> <span class="big-num">${t.winRate}%</span> <span class="muted small">win rate vs metagame teams</span></div>
+        <div class="row">
+          <button class="small" data-copy="${i}">Copy team</button>
+          <button class="small" data-use="${i}">Use as my team</button>
+        </div>
+      </div>
+      <div class="team-strip">${t.species.map(s => `<span class="mon-chip">${showdownSprite(s)}${esc(s)}</span>`).join('')}</div>
+      <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
+      <div class="small" style="margin-top:6px">
+        <div>Best into: ${t.bestMatchups.map(m => `<span class="pill good">${esc(m)}</span>`).join('')}</div>
+        <div>Struggles into: ${t.worstMatchups.map(m => `<span class="pill bad">${esc(m)}</span>`).join('')}</div>
+      </div>
+      <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
+    </div>`).join('') +
+    `<details class="card"><summary>Metagame teams used for testing</summary>${r.meta.map(t => `<div class="small">${t.map(esc).join(', ')}</div>`).join('')}</details>`;
+  $$('[data-copy]', out).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(r.teams[Number(b.dataset.copy)].paste); b.textContent = 'Copied'; }));
+  $$('[data-use]', out).forEach(b => b.addEventListener('click', () => {
+    $('#my-paste').value = r.teams[Number(b.dataset.use)].paste;
+    localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+    parseMine();
+    showTab('battle');
+  }));
+}
+
+/* ---------------- team preview ---------------- */
+
+function ensureTeams() {
+  if (!S.my.team.length) throw new Error('Paste your team first.');
+  if (!S.opp.team.length) throw new Error(S.sheets === 'open' ? "Paste the opponent's team sheet first." : "Enter the opponent's Pokémon first.");
+}
+
+async function analysePreview() {
+  const out = $('#preview-results');
+  try { ensureTeams(); } catch (e) { out.innerHTML = `<div class="card error">${esc(e.message)}</div>`; return; }
+  out.innerHTML = '';
+  let r;
+  try {
+    r = await runJob('/api/jobs/preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team, quality: $('#quality').value }, $('#preview-progress'), $('#analyse-preview'));
+  } catch { return; }
+  const best = r.mine[0];
+  const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.winChance}%</td><td class="num">${p.mix}%</td>${mine ? `<td><button class="small" data-lead="${i}">Start with this</button></td>` : ''}</tr>`;
+  const t = r.table;
+  const heat = v => { const g = Math.round(120 * (v + 1) / 2); return `background: hsla(${g}, 60%, 38%, ${0.25 + Math.abs(v) * 0.5})`; };
+  out.innerHTML = `
+  <div class="card">
+    <h2>Team preview</h2>
+    <p class="recommend">Bring <b>${[...best.lead, ...best.back].map(esc).join(', ')}</b> and lead <b>${best.lead.map(esc).join(' + ')}</b> <span class="muted">(simulated win chance ${best.winChance}%)</span></p>
+    <div class="result-grid">
+      <div>
+        <h3>Your options</h3>
+        <table><tr><th>Lead</th><th>Back</th><th class="num">Win chance</th><th class="num">Mix</th><th></th></tr>${r.mine.map((p, i) => pickRow(p, i, true)).join('')}</table>
+        <p class="muted small">“Mix” is how often to use each pick in the game-theory optimal mix. Win chances come from ${r.games} simulated games between the strongest picks (${(r.ms / 1000).toFixed(1)}s).</p>
+      </div>
+      <div>
+        <h3>Opponent's likely picks</h3>
+        <table><tr><th>Lead</th><th>Back</th><th class="num">Their win</th><th class="num">Likelihood</th></tr>${r.opponent.map((p, i) => pickRow(p, i, false)).join('')}</table>
+      </div>
+    </div>
+    <details open><summary>One-on-one matchups (your damage → their HP / their damage → your HP)</summary>
+      <table class="heat"><tr><th></th>${t.theirs.map(n => `<th>${showdownSprite(n)}<br>${esc(n)}</th>`).join('')}</tr>
+      ${t.mine.map((n, i) => `<tr><th>${showdownSprite(n)} ${esc(n)}</th>${t.theirs.map((_, j) => `<td style="${heat(t.m[i][j])}" title="${esc(t.myBest[i][j])} / ${esc(t.theirBest[j][i])}">${t.myDmg[i][j]}% / ${t.theirDmg[j][i]}%</td>`).join('')}</tr>`).join('')}
+      </table>
+      <p class="muted small">Green = you win the 1-on-1 (KO first, counting speed); red = they do. Hover a cell for the moves used.</p>
+    </details>
+  </div>`;
+  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], r.opponent[0])));
+}
+
+/* ---------------- battle board ---------------- */
+
+function newMon(species, idx, extra = {}) {
+  return { idx, species, hp: 100, status: '', boosts: {}, fainted: false, slot: null, brought: undefined, itemConsumed: false, mega: false, tera: false, protectedLastTurn: false, notFirstTurn: false, known: { moves: [], item: '', ability: '' }, ...extra };
+}
+
+function startBoard(pick, oppPick) {
+  try { ensureTeams(); } catch (e) { alert(e.message); return; }
+  const myNames = S.my.team.map(s => s.species);
+  const brought = [...pick.lead, ...pick.back];
+  const mine = myNames.map((n, i) => newMon(n, i, {
+    brought: brought.includes(n),
+    slot: pick.lead.indexOf(n) >= 0 ? pick.lead.indexOf(n) : null,
+  }));
+  const oppNames = S.opp.team.map(s => s.species);
+  const opp = oppNames.map((n, i) => newMon(n, i, { slot: oppPick && oppPick.lead.indexOf(n) >= 0 ? oppPick.lead.indexOf(n) : null }));
+  S.board = { turn: 1, leadTurn: true, field: { weather: '', weatherTurns: 5, terrain: '', terrainTurns: 5, trickRoom: 0, gravity: 0 },
+    mine: { mons: mine, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 },
+    opp: { mons: opp, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 } };
+  $('#board-card').classList.remove('hidden');
+  renderBoard();
+  $('#board-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+const fmt = () => S.formats.find(f => f.id === S.format) || {};
+
+function monCard(side, m, i) {
+  const summ = (side === 'mine' ? S.my.summaries : S.opp.summaries)[m.idx] || {};
+  const pos = m.slot === 0 ? 'L' : m.slot === 1 ? 'R' : m.brought === false ? 'X' : 'B';
+  const posOpts = side === 'mine'
+    ? [['L', 'Active (left)'], ['R', 'Active (right)'], ['B', 'Bench (brought)'], ['X', 'Not brought']]
+    : [['L', 'Active (left)'], ['R', 'Active (right)'], ['B', 'Back / unknown'], ['X', 'Not brought']];
+  const closed = side === 'opp' && S.sheets === 'closed';
+  return `<div class="mon ${m.slot !== null && m.slot !== undefined ? 'active' : ''} ${m.fainted ? 'fainted' : ''}" data-side="${side}" data-i="${i}">
+    <div class="mhead"><span>${showdownSprite(m.mega && summ.megaForme ? summ.megaForme : m.species)}<span class="name">${esc(m.mega && summ.megaForme ? summ.megaForme : m.species)}</span></span>
+      <select data-k="pos">${posOpts.map(([v, l]) => `<option value="${v}" ${v === pos ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="line"><span class="hp-input">HP <input type="range" min="0" max="100" value="${m.hp}" data-k="hp"><input type="number" class="tiny" min="0" max="100" value="${m.hp}" data-k="hpn">%</span>
+      <select data-k="status">${STATUSES.map(([v, l]) => `<option value="${v}" ${m.status === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="line boosts">${BOOSTS.map(b => `<label>${BOOST_LABEL[b]}<input type="number" class="mini" min="-6" max="6" value="${m.boosts[b] || 0}" data-k="boost" data-b="${b}"></label>`).join('')}</div>
+    <div class="line">
+      <label class="checkbox"><input type="checkbox" data-k="fainted" ${m.fainted ? 'checked' : ''}>Fainted</label>
+      ${summ.canMega || (closed && fmt().mega) ? `<label class="checkbox"><input type="checkbox" data-k="mega" ${m.mega ? 'checked' : ''}>Mega Evolved</label>` : ''}
+      ${fmt().tera ? `<label class="checkbox"><input type="checkbox" data-k="tera" ${m.tera ? 'checked' : ''}>Terastallized</label>` : ''}
+      <label class="checkbox"><input type="checkbox" data-k="itemConsumed" ${m.itemConsumed ? 'checked' : ''}>Item used up</label>
+      <label class="checkbox" title="Protect / Detect used last turn"><input type="checkbox" data-k="protectedLastTurn" ${m.protectedLastTurn ? 'checked' : ''}>Protected last turn</label>
+      <label class="checkbox" title="Fake Out / First Impression no longer work"><input type="checkbox" data-k="notFirstTurn" ${m.notFirstTurn ? 'checked' : ''}>Out 1+ turns</label>
+    </div>
+    ${closed ? `<div class="line"><span class="muted">Revealed:</span>
+      <input placeholder="item" value="${esc(m.known.item)}" data-k="kitem" style="width:110px">
+      <input placeholder="ability" value="${esc(m.known.ability)}" data-k="kability" style="width:110px">
+      <input placeholder="moves, comma separated" value="${esc(m.known.moves.join(', '))}" data-k="kmoves" style="flex:1;min-width:150px"></div>` : ''}
+  </div>`;
+}
+
+function sideConds(side, s) {
+  const c = (k, l) => `<label>${l} <input type="number" class="mini" min="0" max="8" value="${s[k] || 0}" data-cond="${k}" data-side="${side}"></label>`;
+  return `<div class="conds">${c('tailwind', 'Tailwind')}${c('reflect', 'Reflect')}${c('lightScreen', 'Light Screen')}${c('auroraVeil', 'Aurora Veil')}<span>(turns left)</span></div>`;
+}
+
+function renderSide(side) {
+  const s = S.board[side];
+  const actives = [0, 1].map(slot => s.mons.findIndex(m => m.slot === slot));
+  const benchIdx = s.mons.map((m, i) => i).filter(i => !actives.includes(i) && (side === 'opp' || s.mons[i].brought !== false));
+  const hidden = s.mons.map((m, i) => i).filter(i => side === 'mine' && s.mons[i].brought === false && !actives.includes(i));
+  return `<div class="side ${side === 'mine' ? 'me' : 'opp'}">
+    <div class="side-head"><span class="title">${side === 'mine' ? 'Your side' : "Opponent's side"}</span>${sideConds(side, s)}</div>
+    <div class="actives">${actives.map((i, slot) => i >= 0 ? monCard(side, s.mons[i], i) : `<div class="mon muted">Empty ${slot ? 'right' : 'left'} slot — set a Pokémon's position to fill it.</div>`).join('')}</div>
+    <div class="bench">${benchIdx.map(i => monCard(side, s.mons[i], i)).join('')}</div>
+    ${hidden.length ? `<details><summary>Not brought (${hidden.length})</summary><div class="bench">${hidden.map(i => monCard(side, s.mons[i], i)).join('')}</div></details>` : ''}
+  </div>`;
+}
+
+function renderBoard() {
+  const b = S.board;
+  $('#turn').value = b.turn;
+  $('#lead-turn').checked = b.leadTurn;
+  const sel = (k, opts, v) => `<select data-field="${k}">${opts.map(([x, l]) => `<option value="${x}" ${x === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const num = (k, v) => `<input type="number" class="mini" min="0" max="8" value="${v || 0}" data-field="${k}">`;
+  $('#board').innerHTML = `<div class="board">
+    ${renderSide('opp')}
+    <div class="field-panel">
+      <span>Weather ${sel('weather', WEATHERS, b.field.weather)} ${num('weatherTurns', b.field.weatherTurns)} turns</span>
+      <span>Terrain ${sel('terrain', TERRAINS, b.field.terrain)} ${num('terrainTurns', b.field.terrainTurns)} turns</span>
+      <span>Trick Room ${num('trickRoom', b.field.trickRoom)} turns left</span>
+      <span>Gravity ${num('gravity', b.field.gravity)}</span>
+    </div>
+    ${renderSide('mine')}
+  </div>`;
+  bindBoard();
+}
+
+function bindBoard() {
+  const root = $('#board');
+  $$('.mon', root).forEach(card => {
+    const side = card.dataset.side, i = Number(card.dataset.i);
+    const m = S.board[side].mons[i];
+    $$('[data-k]', card).forEach(inp => {
+      const k = inp.dataset.k;
+      inp.addEventListener(inp.type === 'range' ? 'input' : 'change', () => {
+        if (k === 'pos') return setPosition(side, i, inp.value);
+        if (k === 'hp' || k === 'hpn') {
+          m.hp = Math.max(0, Math.min(100, Number(inp.value) || 0));
+          $$('[data-k=hp],[data-k=hpn]', card).forEach(x => { if (x !== inp) x.value = m.hp; });
+          if (m.hp === 0) { m.fainted = true; renderBoard(); }
+          return;
+        }
+        if (k === 'status') m.status = inp.value;
+        else if (k === 'boost') m.boosts[inp.dataset.b] = Math.max(-6, Math.min(6, Number(inp.value) || 0));
+        else if (k === 'kitem') m.known.item = inp.value.trim();
+        else if (k === 'kability') m.known.ability = inp.value.trim();
+        else if (k === 'kmoves') m.known.moves = inp.value.split(',').map(x => x.trim()).filter(Boolean);
+        else {
+          m[k] = inp.checked;
+          if (k === 'fainted') { if (m.fainted) m.hp = 0; else if (!m.hp) m.hp = 100; renderBoard(); }
+          if (k === 'mega') renderBoard();
+        }
+      });
+    });
+  });
+  $$('[data-cond]', root).forEach(inp => inp.addEventListener('change', () => { S.board[inp.dataset.side][inp.dataset.cond] = Number(inp.value) || 0; }));
+  $$('[data-field]', root).forEach(inp => inp.addEventListener('change', () => {
+    const k = inp.dataset.field;
+    S.board.field[k] = inp.tagName === 'SELECT' ? inp.value : Number(inp.value) || 0;
+  }));
+}
+
+function setPosition(side, i, pos) {
+  const mons = S.board[side].mons;
+  const m = mons[i];
+  if (pos === 'L' || pos === 'R') {
+    const slot = pos === 'L' ? 0 : 1;
+    const prev = mons.find(x => x.slot === slot && x !== m);
+    if (prev) { prev.slot = m.slot ?? null; }
+    m.slot = slot;
+    m.brought = true;
+    m.notFirstTurn = false;
+  } else if (pos === 'B') {
+    m.slot = null;
+    m.brought = side === 'mine' ? true : undefined;
+  } else {
+    m.slot = null;
+    m.brought = false;
+  }
+  renderBoard();
+}
+
+function nextTurn() {
+  const b = S.board;
+  if (!b) return;
+  b.turn += 1;
+  b.leadTurn = false;
+  const dec = v => Math.max(0, (v || 0) - 1);
+  for (const side of ['mine', 'opp']) {
+    const s = b[side];
+    for (const k of ['tailwind', 'reflect', 'lightScreen', 'auroraVeil']) s[k] = dec(s[k]);
+    for (const m of s.mons) { if (m.slot !== null && m.slot !== undefined) m.notFirstTurn = true; m.protectedLastTurn = false; }
+  }
+  for (const k of ['trickRoom', 'gravity']) b.field[k] = dec(b.field[k]);
+  if (b.field.weather) { b.field.weatherTurns = dec(b.field.weatherTurns); if (!b.field.weatherTurns && !['desolateland', 'primordialsea', 'deltastream'].includes(b.field.weather)) b.field.weather = ''; }
+  if (b.field.terrain) { b.field.terrainTurns = dec(b.field.terrainTurns); if (!b.field.terrainTurns) b.field.terrain = ''; }
+  renderBoard();
+}
+
+function engineBoard() {
+  const b = S.board;
+  const side = (key, team) => ({
+    tailwind: b[key].tailwind, reflect: b[key].reflect, lightScreen: b[key].lightScreen, auroraVeil: b[key].auroraVeil,
+    mons: b[key].mons.map(m => {
+      const out = {
+        species: m.species, hp: m.fainted ? 0 : m.hp, status: m.status, boosts: m.boosts, fainted: m.fainted || m.hp <= 0,
+        slot: m.slot, brought: m.brought, itemConsumed: m.itemConsumed, mega: m.mega, tera: m.tera,
+        protectedLastTurn: m.protectedLastTurn, notFirstTurn: m.notFirstTurn,
+      };
+      if (key === 'mine' || S.sheets === 'open') out.set = team[m.idx];
+      else out.known = { item: m.known.item || undefined, ability: m.known.ability || undefined, moves: m.known.moves };
+      return out;
+    }),
+  });
+  return { formatId: S.format, sheets: S.sheets, leadTurn: b.leadTurn, turn: b.turn, field: b.field, mine: side('mine', S.my.team), opp: side('opp', S.opp.team) };
+}
+
+async function bestMove() {
+  const out = $('#move-results');
+  out.innerHTML = '';
+  let r;
+  try {
+    r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value }, $('#move-progress'), $('#best-move'));
+  } catch { return; }
+  const top = r.best[0];
+  const bar = v => `<span class="score-bar" style="width:${Math.max(2, v * 0.6)}px"></span>`;
+  out.innerHTML = `<div class="card">
+    <h2>Best move — turn ${S.board.turn}</h2>
+    <p class="recommend">${top.labels.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
+    ${r.notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join('')}
+    <div class="result-grid">
+      <div>
+        <h3>Your options</h3>
+        <table><tr><th>Play</th><th class="num">Position</th><th class="num">Worst case</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
+        ${r.best.map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
+          <td class="num">${bar(a.score)}${a.score}</td><td class="num">${a.worst}</td><td class="num">${a.winChance !== undefined ? a.winChance + '%' : '—'}</td><td class="num">${a.mix}%</td></tr>`).join('')}
+        </table>
+        <p class="muted small">Position = expected board score after the turn (50 = even) against the opponent's best mix of replies. Worst case = the score against their most punishing likely reply. Win chance = games played out from there by the engine's own players. Mix = how often the game-theory optimal strategy picks this play. ${r.sims.toLocaleString()} simulations, ${(r.ms / 1000).toFixed(1)}s.</p>
+      </div>
+      <div>
+        <h3>Opponent's likely plays</h3>
+        <table><tr><th>Play</th><th class="num">Likelihood</th></tr>
+        ${r.opponent.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${o.prob}%</td></tr>`).join('')}
+        </table>
+        <details><summary>Opponent sets assumed (${r.worlds.length} scenario${r.worlds.length > 1 ? 's' : ''})</summary>
+          ${r.worlds.map((w, i) => `<div class="small muted">Scenario ${i + 1}</div><pre class="paste">${esc(w.opponentSets.join('\n\n'))}</pre>`).join('')}
+        </details>
+      </div>
+    </div>
+  </div>`;
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
+init().catch(e => { document.body.insertAdjacentHTML('afterbegin', `<div class="card error">Could not start: ${esc(e.message)}</div>`); });

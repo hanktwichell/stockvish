@@ -1,0 +1,24 @@
+{
+  "name": "vgc-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pokémon VGC engine: team finder, lead advisor and in-battle move recommender",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/build-showdown.mjs",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test/smoke.ts"
+  },
+  "dependencies": {
+    "pokemon-showdown": "git+https://github.com/smogon/pokemon-showdown.git#5788de5991785334e710b4e5e1b0373329d5494a",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

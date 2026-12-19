@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VGC Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">VGC Engine</div>
+    <label class="field-inline">Regulation
+      <select id="format"></select>
+    </label>
+    <label class="field-inline">Search depth
+      <select id="quality">
+        <option value="fast">Fast</option>
+        <option value="normal" selected>Normal</option>
+        <option value="deep">Deep</option>
+      </select>
+    </label>
+    <span id="source" class="muted small"></span>
+    <nav class="tabs">
+      <button data-tab="finder" class="tab active">Team Finder</button>
+      <button data-tab="battle" class="tab">Battle Assistant</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TEAM FINDER -->
+    <section id="tab-finder" class="tab-panel">
+      <div class="card">
+        <h2>Find the best teams for this regulation</h2>
+        <p class="muted">Builds teams from the most-used Pokémon and their most common sets, scores them against a model of the current metagame, then plays simulated games against metagame teams to rank them.</p>
+        <div class="row wrap">
+          <label class="grow">Build around (optional)
+            <input id="include" list="species-list" placeholder="e.g. Sneasler, Kingambit">
+          </label>
+          <label class="grow">Leave out (optional)
+            <input id="exclude" list="species-list" placeholder="e.g. Incineroar">
+          </label>
+          <button id="find-teams" class="primary">Find best teams</button>
+        </div>
+        <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+      </div>
+      <div id="finder-results"></div>
+    </section>
+
+    <!-- BATTLE ASSISTANT -->
+    <section id="tab-battle" class="tab-panel hidden">
+      <div class="card">
+        <h2>1. Teams</h2>
+        <div class="row">
+          <span>Team sheets:</span>
+          <label class="radio"><input type="radio" name="sheets" value="open" checked> Open (opponent's sets known)</label>
+          <label class="radio"><input type="radio" name="sheets" value="closed"> Closed (sets inferred from usage)</label>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3>Your team <span class="muted small">(Showdown export)</span></h3>
+            <textarea id="my-paste" rows="14" placeholder="Paste your team in Showdown export format"></textarea>
+            <div id="my-team" class="team-strip"></div>
+          </div>
+          <div>
+            <h3>Opponent's team</h3>
+            <div id="opp-open">
+              <textarea id="opp-paste" rows="14" placeholder="Paste the opponent's open team sheet (moves, items, abilities). Stat spreads are filled in from usage data if missing."></textarea>
+            </div>
+            <div id="opp-closed" class="hidden">
+              <p class="muted small">Enter the six Pokémon from team preview. Their sets are inferred from usage statistics; add anything revealed during the game on the battle board.</p>
+              <div id="opp-species" class="species-grid"></div>
+            </div>
+            <div id="opp-team" class="team-strip"></div>
+          </div>
+        </div>
+        <div class="row">
+          <button id="analyse-preview" class="primary">Analyse team preview (best bring &amp; lead)</button>
+        </div>
+        <div id="preview-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+      </div>
+      <div id="preview-results"></div>
+
+      <div id="board-card" class="card hidden">
+        <div class="row space">
+          <h2>2. Battle board</h2>
+          <div class="row">
+            <label class="field-inline">Turn <input id="turn" type="number" min="1" value="1" class="tiny"></label>
+            <label class="checkbox"><input id="lead-turn" type="checkbox" checked> Lead turn (apply switch-in effects like Intimidate)</label>
+          </div>
+        </div>
+        <div id="board"></div>
+        <div class="row">
+          <button id="best-move" class="primary">Find best move</button>
+          <button id="next-turn">Next turn ▸</button>
+          <span class="muted small">After each turn, update HP, boosts and the field, then ask again. “Next turn” counts down durations for you.</span>
+        </div>
+        <div id="move-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+      </div>
+      <div id="move-results"></div>
+    </section>
+  </main>
+
+  <datalist id="species-list"></datalist>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+import { parentPort } from 'node:worker_threads';
+import { evalPairs, rolloutPairs, playGames } from './sim.ts';
+import { clearDamageCache } from './eval.ts';
+
+let lastKey = '';
+parentPort!.on('message', (msg: any) => {
+  try {
+    if (msg.key !== lastKey) { clearDamageCache(); lastKey = msg.key; }
+    let out: number[];
+    if (msg.type === 'pairs') out = evalPairs(msg.json, msg.items, msg.extraTurns || 0);
+    else if (msg.type === 'rollouts') out = rolloutPairs(msg.json, msg.items);
+    else if (msg.type === 'games') out = playGames(msg.items);
+    else throw new Error('unknown task ' + msg.type);
+    parentPort!.postMessage({ id: msg.id, out });
+  } catch (e) {
+    parentPort!.postMessage({ id: msg.id, error: (e as Error).stack || String(e) });
+  }
+});

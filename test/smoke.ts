@@ -1,0 +1,58 @@
+/**
+ * End-to-end smoke test: downloads usage stats, builds sets, analyses a team preview and searches
+ * a lead turn under both open and closed team sheets. Run with `npm test`.
+ */
+import assert from 'node:assert/strict';
+import { listVgcFormats, getFormat, isRestricted } from '../src/data/formats.ts';
+import { loadUsage } from '../src/data/usage.ts';
+import { SetFactory, exportTeam, validateTeam } from '../src/data/sets.ts';
+import { analysePreview } from '../src/engine/preview.ts';
+import { bestMove } from '../src/engine/search.ts';
+import { getPool } from '../src/engine/pool.ts';
+import type { Board } from '../src/engine/types.ts';
+
+const formatId = process.argv[2] || listVgcFormats().find(f => f.id.includes('regmc'))?.id || listVgcFormats()[0].id;
+console.log('Format:', formatId);
+
+const usage = await loadUsage(formatId);
+assert.ok(usage && usage.entries.length > 20, 'usage stats loaded');
+const factory = new SetFactory(formatId, usage);
+const top = usage!.entries.slice(0, 24).map(e => factory.likelySet(e.species));
+const pickTeam = (offset: number) => {
+  const team = [];
+  const seen = new Set<string>(), items = new Set<string>();
+  for (const s of top.slice(offset).concat(top)) {
+    if (team.length === 6) break;
+    if (seen.has(s.species) || (s.item && items.has(s.item))) continue;
+    const limit = getFormat(formatId).restrictedLimit;
+    if (limit !== null && isRestricted(factory.dex, s.species) && team.filter(x => isRestricted(factory.dex, x.species)).length >= limit) continue;
+    seen.add(s.species); if (s.item) items.add(s.item);
+    team.push(s);
+  }
+  return team;
+};
+const mine = pickTeam(0), theirs = pickTeam(6);
+console.log('Your team:', mine.map(s => s.species).join(', '));
+console.log('Their team:', theirs.map(s => s.species).join(', '));
+const problems = validateTeam(formatId, mine);
+assert.deepEqual(problems, [], 'generated team is legal: ' + problems.join('; '));
+assert.ok(exportTeam(mine).includes(mine[0].species));
+
+const preview = await analysePreview(formatId, mine, theirs, 'fast');
+assert.ok(preview.mine.length > 0 && preview.mine[0].lead.length === 2, 'preview recommends a lead');
+console.log(`Preview: lead ${preview.mine[0].lead.join(' + ')}, back ${preview.mine[0].back.join(', ')} (${preview.mine[0].winChance}%)`);
+
+const pick = preview.mine[0], opp = preview.opponent[0];
+const board = (sheets: 'open' | 'closed'): Board => ({
+  formatId, sheets, leadTurn: true, turn: 1, field: {},
+  mine: { mons: [...pick.lead, ...pick.back].map(n => mine.find(s => s.species === n)!).map((set, i) => ({ species: set.species, set, hp: 100, slot: i < 2 ? i as 0 | 1 : null, brought: true })) },
+  opp: { mons: theirs.map(set => ({ species: set.species, set: sheets === 'open' ? set : undefined, hp: 100, slot: opp.lead.includes(set.species) ? opp.lead.indexOf(set.species) as 0 | 1 : null })) },
+});
+for (const sheets of ['open', 'closed'] as const) {
+  const r = await bestMove(board(sheets), 'fast');
+  assert.ok(r.best.length > 0, 'search returns moves');
+  console.log(`Best move (${sheets} sheets): ${r.best[0].labels.join(' / ')} — score ${r.best[0].score}, ${r.sims} sims, ${(r.ms / 1000).toFixed(1)}s`);
+}
+getPool().close();
+console.log('Smoke test passed.');
+process.exit(0);
