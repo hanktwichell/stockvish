@@ -48,6 +48,7 @@ value f.
 | batch 30 | 18 | 200 | 200 | 200 |
 | batch 31 | 18 | 200 | 200 | 200 |
 | batch 32 | 18 | 200 | 200 | 200 |
+| batch 33 | 18 | 200 | 200 | 199 |
 
 ## Fixed so far
 
@@ -446,11 +447,21 @@ value f.
   take the called move's result as their own (Showdown's useMove keeps the inner moveThisTurnResult): a called
   Iron Tail that misses makes the next Temper Flare double (seed 138, exposed by the turn-order changes above).
 
+- Batch 33: coverage-fuzz seeds 156 to 170. All matched Showdown on their first run but 164 (200 / 199 / 200, now
+  200) and 158 (200 / 200 / 199: Showdown's Imprison quirk, under Known remaining mismatches).
+  Fixed: Infiltrator gets through Safeguard only with a move (Showdown's effect.infiltrates): Toxic Spikes
+  poisons nobody behind Safeguard even when the foe in front has Infiltrator.
+
 ## Known remaining mismatches
 
-None show up in the 200-game coverage-fuzz runs of seeds 1 to 155, the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+One shows up in the 200-game coverage-fuzz runs of seeds 1 to 170 (seed 158, 0.999, game 88; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
+- Imprison on the last active Pokémon (seed 158): Showdown's request hides Imprison's disable from the side's last
+  active Pokémon (getMoves with restrictData), so a Pokémon whose only move with PP left is imprisoned isn't
+  offered Struggle, yet choosing that move is rejected (the validation's getMoves treats it as disabled). It has
+  no legal move at all, and Showdown waits; the sim lets it Struggle. Not matched on purpose: it's Showdown's
+  quirk, not a rule a player can use.
 - From the coverage fuzz (rare or unplayed in the format, not yet fixed): Illusion's disguise beyond Transform
   (what the opponent is shown); recharge turns
   after Hyper Beam / Giga Impact in some orders; Frisk; Chilly Reception; Rising Voltage

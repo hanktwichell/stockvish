@@ -1234,9 +1234,10 @@ impl Battle {
                 return false;
             }
         }
-        // Safeguard against anyone else's moves and abilities (an ally's too; a foe's Infiltrator gets through)
+        // Safeguard against anyone else's moves and abilities (an ally's too; a foe's Infiltrator gets through, but
+        // only with a move: effect.infiltrates, so not Toxic Spikes or an ability)
         if let Some(s) = src {
-            if s != p && self.sides[p.side as usize].cond.safeguard > 0 && !(s.side != p.side && self.ability(s) == k.a_infiltrator) {
+            if s != p && self.sides[p.side as usize].cond.safeguard > 0 && !(mv.is_some() && s.side != p.side && self.ability(s) == k.a_infiltrator) {
                 return false;
             }
         }
@@ -1312,7 +1313,7 @@ impl Battle {
             return false;
         }
         if let Some(s) = src {
-            if s != p && self.sides[p.side as usize].cond.safeguard > 0 && !(s.side != p.side && self.ability(s) == k.a_infiltrator) {
+            if s != p && self.sides[p.side as usize].cond.safeguard > 0 && !(mv.is_some() && s.side != p.side && self.ability(s) == k.a_infiltrator) {
                 return false;
             }
         }
