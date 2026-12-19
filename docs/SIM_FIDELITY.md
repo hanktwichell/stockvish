@@ -54,6 +54,7 @@ value f.
 | batch 36 | 18 | 200 | 200 | 200 |
 | batch 37 | 18 | 200 | 200 | 200 |
 | batch 38 | 18 | 200 | 200 | 200 |
+| batch 39 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -536,10 +537,11 @@ value f.
   Showdown's hit loop does, apart from the first: the stages as doubles, accuracy and evasion apart, then
   ModifyAccuracy, whose modifiers runEvent applies only to a whole number (at +1 evasion 90 becomes 67.5, and
   Gravity doesn't count).
+  Seeds 401 to 420 (12,000 games) found nothing new on their first run.
 
 ## Known remaining mismatches
 
-Three show up in the 200-game coverage-fuzz runs of seeds 1 to 370 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+Three show up in the 200-game coverage-fuzz runs of seeds 1 to 420 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Imprison on the last active Pokémon (seeds 158, 211 and 262): Showdown's request hides Imprison's disable from the side's last
