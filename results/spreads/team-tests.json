@@ -1,29 +1,158 @@
 {
- "floette-goodstuff": { "games": 3672, "builds": [
-  { "name": "Searched build (Incineroar Adamant 32 HP / 32 Atk, Sneasler Jolly 32 Atk / 32 Spe)", "strong": 60.4, "weak": 63.1 },
-  { "name": "Incineroar Adamant 2 HP / 32 Atk / 32 Spe", "strong": 59.8, "weak": 66.1 },
-  { "name": "Incineroar Jolly 2 HP / 32 Atk / 32 Spe", "strong": 57.1, "weak": 66.7 },
-  { "name": "Incineroar Adamant fast + Sneasler Adamant 32 HP / 32 Atk", "strong": 64.3, "weak": 67.5, "adopted": true },
-  { "name": "Incineroar Jolly fast + Sneasler Adamant 32 HP / 32 Atk", "strong": 63.9, "weak": 64.8 },
-  { "name": "Incineroar Careful 32 HP / 17 Def / 17 SpD (standard bulky)", "strong": 55.4, "weak": 61.1 }
- ]},
- "salamence-kingambit-arcanine": { "games": 3672, "builds": [
-  { "name": "Searched build (Arcanine-H Jolly 32 Atk / 32 Spe)", "strong": 56.1, "weak": 57.8 },
-  { "name": "Arcanine-H Adamant 32 HP / 32 Atk", "strong": 56.7, "weak": 59.4, "adopted": true },
-  { "name": "Arcanine-H Adamant 2 HP / 32 Atk / 32 Spe", "strong": 55.8, "weak": 56.3 }
- ]},
- "tyranitar-sand": { "games": 3672, "builds": [
-  { "name": "Searched build (Staraptor and Sneasler Jolly 32 Atk / 32 Spe)", "strong": 59.7, "weak": 59.1 },
-  { "name": "Staraptor Adamant 32 HP / 17 Def / 17 SpD", "strong": 60.1, "weak": 62.5 },
-  { "name": "Staraptor bulky + Sneasler Adamant 32 HP / 32 Atk", "strong": 58.6, "weak": 62.1 },
-  { "name": "Staraptor bulky + Sneasler Adamant 32 HP / 32 Def", "strong": 62.5, "weak": 62.0, "adopted": true },
-  { "name": "Staraptor bulky + Sneasler 32 HP / 32 Atk + Excadrill Adamant 32 Atk / 32 Spe", "strong": 59.1, "weak": 61.3 }
- ]},
- "sun-psyterrain-tailwind": { "games": 3672, "builds": [
-  { "name": "Searched build", "strong": 42.4, "weak": 53.4 },
-  { "name": "Charizard Modest 32 HP / 32 SpA", "strong": 44.2, "weak": 55.8 },
-  { "name": "Charizard + Metagross Adamant 32 HP / 32 Def", "strong": 48.1, "weak": 55.8 },
-  { "name": "Charizard + Whimsicott Calm 32 HP / 17 / 17 + Sneasler Adamant 32 HP / 32 Atk", "strong": 47.2, "weak": 59.4 },
-  { "name": "All four", "strong": 48.3, "weak": 60.1, "adopted": true }
- ]}
+ "floette-goodstuff": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Searched build (Incineroar Adamant 32 HP / 32 Atk, Sneasler Jolly 32 Atk / 32 Spe)",
+    "strong": 60.4,
+    "weak": 63.1
+   },
+   {
+    "name": "Incineroar Adamant 2 HP / 32 Atk / 32 Spe",
+    "strong": 59.8,
+    "weak": 66.1
+   },
+   {
+    "name": "Incineroar Jolly 2 HP / 32 Atk / 32 Spe",
+    "strong": 57.1,
+    "weak": 66.7
+   },
+   {
+    "name": "Incineroar Adamant fast + Sneasler Adamant 32 HP / 32 Atk",
+    "strong": 64.3,
+    "weak": 67.5,
+    "adopted": true
+   },
+   {
+    "name": "Incineroar Jolly fast + Sneasler Adamant 32 HP / 32 Atk",
+    "strong": 63.9,
+    "weak": 64.8
+   },
+   {
+    "name": "Incineroar Careful 32 HP / 17 Def / 17 SpD (standard bulky)",
+    "strong": 55.4,
+    "weak": 61.1
+   }
+  ]
+ },
+ "salamence-kingambit-arcanine": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Earlier round, with Sneasler: Searched build (Arcanine-H Jolly 32 Atk / 32 Spe)",
+    "strong": 56.1,
+    "weak": 57.8
+   },
+   {
+    "name": "Earlier round, with Sneasler: Arcanine-H Adamant 32 HP / 32 Atk",
+    "strong": 56.7,
+    "weak": 59.4,
+    "adopted": true
+   },
+   {
+    "name": "Earlier round, with Sneasler: Arcanine-H Adamant 2 HP / 32 Atk / 32 Spe",
+    "strong": 55.8,
+    "weak": 56.3
+   },
+   {
+    "name": "Current (with Annihilape; Gholdengo 15 HP / 12 Def / 32 SpA / 7 SpD)",
+    "strong": 57.7,
+    "weak": 61.1
+   },
+   {
+    "name": "Gholdengo Modest 32 HP / 2 Def / 32 SpA + Rillaboom Adamant 32 HP / 32 Atk / 2 SpD",
+    "strong": 58.2,
+    "weak": 62.5
+   },
+   {
+    "name": "Gholdengo Modest 32 HP / 2 Def / 32 SpA",
+    "strong": 62.7,
+    "weak": 61.2,
+    "adopted": true
+   }
+  ]
+ },
+ "tyranitar-sand": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Searched build (Staraptor and Sneasler Jolly 32 Atk / 32 Spe)",
+    "strong": 59.7,
+    "weak": 59.1
+   },
+   {
+    "name": "Staraptor Adamant 32 HP / 17 Def / 17 SpD",
+    "strong": 60.1,
+    "weak": 62.5
+   },
+   {
+    "name": "Staraptor bulky + Sneasler Adamant 32 HP / 32 Atk",
+    "strong": 58.6,
+    "weak": 62.1
+   },
+   {
+    "name": "Staraptor bulky + Sneasler Adamant 32 HP / 32 Def",
+    "strong": 62.5,
+    "weak": 62,
+    "adopted": true
+   },
+   {
+    "name": "Staraptor bulky + Sneasler 32 HP / 32 Atk + Excadrill Adamant 32 Atk / 32 Spe",
+    "strong": 59.1,
+    "weak": 61.3
+   }
+  ]
+ },
+ "sun-psyterrain-tailwind": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Searched build",
+    "strong": 42.4,
+    "weak": 53.4
+   },
+   {
+    "name": "Charizard Modest 32 HP / 32 SpA",
+    "strong": 44.2,
+    "weak": 55.8
+   },
+   {
+    "name": "Charizard + Metagross Adamant 32 HP / 32 Def",
+    "strong": 48.1,
+    "weak": 55.8
+   },
+   {
+    "name": "Charizard + Whimsicott Calm 32 HP / 17 / 17 + Sneasler Adamant 32 HP / 32 Atk",
+    "strong": 47.2,
+    "weak": 59.4
+   },
+   {
+    "name": "All four",
+    "strong": 48.3,
+    "weak": 60.1,
+    "adopted": true
+   }
+  ]
+ },
+ "gardevoir-trickroom": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Current (Sneasler Adamant 32 HP / 32 Def, Incineroar Adamant 2 HP / 32 Atk / 32 Spe)",
+    "strong": 52.5,
+    "weak": 56.7,
+    "adopted": true
+   },
+   {
+    "name": "Sneasler 32 HP / 32 Atk + Incineroar 32 HP / 32 Atk / 2 Def + Regidrago Quiet 32 HP / 32 SpD",
+    "strong": 50.6,
+    "weak": 55.6
+   },
+   {
+    "name": "Sneasler 32 HP / 32 Atk + Incineroar 32 HP / 32 Atk / 2 Def",
+    "strong": 51.2,
+    "weak": 60.2
+   }
+  ]
+ }
 }

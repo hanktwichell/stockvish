@@ -33,21 +33,16 @@ Modest — 32 hp / 32 spa / 1 spd / 1 spe → 198/99/126/200/127/98
 - survives 32 SP Garchompite Z Garchomp-MegaZ Earth Power vs. 32 HP / 1 SP Shuca Berry Heatran: 104-124 (52.5 - 62.6%) -- 100.0% to 2HKO
 - outspeeds uninvested Heatran (mirror) (98 > 97)
 
-## Sneasler @ White Herb
+## Sneasler @ Grassy Seed
 
-Jolly — 32 atk / 2 def / 32 spe → 155/182/82/54/100/189
+Adamant — 32 hp / 32 atk / 2 spd → 187/200/80/54/102/140
 
-- tuned against 47 distinct meta sets: Speed ≥ 189 (keeps every speed relation, ties included), keeps 16 OHKOs and 29 2HKOs, survives the strongest attack of 18/47 meta sets (was 18/47 before tuning)
 
-White Herb restores Close Combat drops and triggers Unburden.
+The Floette team's set (Dec 2026 member search, results/members/raichu-salamence-offense.md). Our Rillaboom's Grassy Terrain fires the seed on turn 1: +1 Def and Unburden doubles its Speed (140 → 280), so the Speed points go to HP. Over the Jolly White Herb set, against the strongest half of the gauntlet 53.5% → 62.2%, then 53.9% → 58.1% on fresh seeds (all 17 lists 58.3% → 62.3% and 56.0% → 59.6%). Lead it with Rillaboom.
 
 ## Gholdengo @ Choice Specs
 
-Modest — 15 hp / 12 def / 32 spa / 7 spd → 177/72/127/203/118/104
+Modest — 32 hp / 32 spa / 2 spe → 194/72/115/203/111/106
 
-- survives 32 SP Shuca Berry Heatran Heat Wave (spread) vs. 15 HP / 7 SP Choice Specs Gholdengo: 134-162 (75.7 - 91.5%) -- 100.0% to 2HKO
-- survives 32 SP Froslassite Froslass-Mega Shadow Ball vs. 15 HP / 7 SP Choice Specs Gholdengo: 150-176 (84.7 - 99.4%) -- 100.0% to 2HKO
-- survives 32 SP Assault Vest Rillaboom High Horsepower vs. 15 HP / 12 SP Choice Specs Gholdengo on grassy terrain: 110-130 (62.1 - 73.4%) -- 100.0% to 2HKO
-- tuned against 47 distinct meta sets: Speed ≥ 101 (keeps every speed relation, ties included), keeps 30 OHKOs and 58 2HKOs, survives the strongest attack of 37/46 meta sets (was 36/46 before tuning)
 
-Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively.
+Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively. Modest 32 HP / 32 SpA (the most-used Zard / Whimsicott list's spread) over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread: positive in all three tests of the Dec 2026 member search, and with the Grassy Seed Sneasler the team went from 56.0% to 62.3% on fresh seeds (strongest half 53.9% → 60.4%, weakest 57.8% → 64.0%).

@@ -122,24 +122,14 @@ export const TEAMS = [
 				},
 			},
 			{
-				tune: true,
-				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Jolly',
-					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
-				notes: 'White Herb restores Close Combat drops and triggers Unburden.',
+				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
+				notes: 'The Floette team\'s set (Dec 2026 member search, results/members/raichu-salamence-offense.md). Our Rillaboom\'s Grassy Terrain fires the seed on turn 1: +1 Def and Unburden doubles its Speed (140 → 280), so the Speed points go to HP. Over the Jolly White Herb set, against the strongest half of the gauntlet 53.5% → 62.2%, then 53.9% → 58.1% on fresh seeds (all 17 lists 58.3% → 62.3% and 56.0% → 59.6%). Lead it with Rillaboom.',
 			},
 			{
-				tune: true,
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
-					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				notes: 'Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively.',
-				optimize: {
-					natures: ['Modest'], vary: ['hp', 'def', 'spa', 'spd', 'spe'], objective: 'spa',
-					benches: [
-						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
-						{ survive: { attacker: T('Froslass'), move: 'Shadow Ball' } },
-						{ survive: { attacker: T('Rillaboom'), move: 'High Horsepower', field: GRASSY } },
-					],
-				},
+				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spe: 2 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
+				notes: 'Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively. Modest 32 HP / 32 SpA (the most-used Zard / Whimsicott list\'s spread) over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread: positive in all three tests of the Dec 2026 member search, and with the Grassy Seed Sneasler the team went from 56.0% to 62.3% on fresh seeds (strongest half 53.9% → 60.4%, weakest 57.8% → 64.0%).',
 			},
 		],
 	},
@@ -264,18 +254,9 @@ export const TEAMS = [
 				notes: 'Replaced Fake Out Sneasler (Dec 2026 member search, results/members/salamence-kingambit-arcanine.md): against the strongest half of the gauntlet 58.9% → 64.7%, then 59.3% → 62.0% on fresh seeds (pilot pool; all 17 lists 58.6% → 62.4% and 59.0% → 60.7%). Fighting/Ghost is immune to Fake Out and Extreme Speed, a second Defiant punishes Intimidate, and Rage Fist grows every time it is hit. Set from the Latios / Annihilape veil list.',
 			},
 			{
-				tune: true,
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
-					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				notes: 'Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass.',
-				optimize: {
-					natures: ['Modest'], vary: ['hp', 'def', 'spa', 'spd', 'spe'], objective: 'spa',
-					benches: [
-						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
-						{ survive: { attacker: T('Froslass'), move: 'Shadow Ball' } },
-						{ survive: { attacker: T('Rillaboom'), move: 'High Horsepower', field: GRASSY } },
-					],
-				},
+				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
+					sps: { hp: 32, def: 2, spa: 32 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
+				notes: 'Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass. Modest 32 HP / 32 SpA over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread (Dec 2026 spread search with Annihilape in, results/spreads/salamence-kingambit-arcanine.md): +1.3 on confirmation, then against the strongest half 57.7% → 62.7% in a whole-team test on fresh seeds (weakest half 61.1% → 61.2%).',
 			},
 			{
 				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Adamant',

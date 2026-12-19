@@ -139,7 +139,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 - Mega Salamence Hyper Voice (spread) OHKOs Whimsicott (100%) and Sneasler (94%).
 - Arcanine-H Head Smash (no recoil with Rock Head) OHKOs Mega Charizard-Y, Mega Froslass, Mega Raichu-Y and Incineroar, and does 81–95% to Primarina.
 - Kingambit (Adamant 32 HP / 32 Atk, Life Orb) survives Shuca Heatran's Heat Wave (73–87%) and LO Garchomp's Stomping Tantrum. Kowtow Cleave OHKOs Gholdengo, Mega Raichu-Y and Indeedee-F, and beats Mega Metagross 81% of the time. Sucker Punch OHKOs Mega Froslass.
-- Specs Gholdengo (Modest 15 HP / 12 Def / 32 SpA / 7 SpD, the same set as the Raichu team's) survives Shuca Heatran Heat Wave (76–92%), Mega Froslass Shadow Ball (85–99%) and Grassy High Horsepower (62–73%). Spread Make It Rain always OHKOs Mega Floette (101–119%).
+- Specs Gholdengo (Modest 32 HP / 2 Def / 32 SpA) survives Shuca Heatran's spread Heat Wave (75–90%), Mega Froslass Shadow Ball (80–96%) and Grassy High Horsepower (62–73%). Spread Make It Rain always OHKOs Mega Floette (108–126%). The bulky spread beat the old 15 / 12 / 32 / 7 benchmark spread in a whole-team test on fresh seeds: 57.7% → 62.7% against the strongest half of the gauntlet.
 - Rillaboom uses the same benchmark spread as the Floette team: it survives Heatran Heat Wave, Mega Salamence Hyper Voice and Sneasler Dire Claw.
 
 **Leads**
@@ -160,19 +160,21 @@ Choice Scarf Basculegion closes games with Last Respects.
 - Mega Salamence's Aerilate Hyper Voice is a spread Flying STAB.
 - Rillaboom and Raichu provide double Fake Out.
 - Heatran (Shuca) and **Gholdengo** round out the core. Gholdengo replaced Primarina in Dec 2026 after simulation (below).
+- **Sneasler** runs the Floette team's Grassy Seed set (Adamant 32 HP / 32 Atk): Rillaboom's terrain gives it +1 Def and Unburden's doubled Speed on turn 1. With the bulky Gholdengo (Modest 32 HP / 32 SpA) the member search raised the team from 56.0% to 62.3% on fresh seeds (strongest half 53.9% → 60.4%), over the old Jolly White Herb Sneasler and 15 / 12 / 32 / 7 Gholdengo.
 
 **Key numbers**
 - Raichu-Y Zap Cannon **OHKOs** bulky Primarina and Scarf Basculegion; Focus Blast OHKOs LO Kingambit and does 76–90% to Shuca Heatran.
 - Mega Salamence Hyper Voice (spread) OHKOs Sneasler 94% of the time; Draco Meteor OHKOs Regidrago.
 - Heatran (32 HP / 32 SpA, 1 Spe to beat uninvested Heatran) survives Grassy High Horsepower (57–67% thanks to Shuca), Primarina Hyper Voice and Mega Garchomp-Z Earth Power. Earth Power OHKOs Mega Raichu-Y 94% of the time.
-- Specs Gholdengo (Modest 15 HP / 12 Def / 32 SpA / 7 SpD) survives Shuca Heatran Heat Wave (76–92%), Mega Froslass Shadow Ball (85–99%) and Grassy High Horsepower (62–73%).
-  - Spread Make It Rain OHKOs Mega Froslass even through Aurora Veil, and always OHKOs Mega Floette (101–119%).
+- Specs Gholdengo (Modest 32 HP / 32 SpA / 2 Spe) survives Shuca Heatran's spread Heat Wave (75–90%), Mega Froslass Shadow Ball (80–96%) and Grassy High Horsepower (63–74%).
+  - Spread Make It Rain OHKOs Mega Froslass even through Aurora Veil, and always OHKOs Mega Floette (108–126%).
   - It is immune to Fake Out, Close Combat and Dire Claw's poison, takes 20–24% from Blizzard, and Good as Gold blocks Encore, Parting Shot and status.
   - Kowtow Cleave OHKOs it.
 - Lightning Rod Raichu redirects Electric moves until it Mega-evolves.
 
 **Leads**
 - *Default:* **Raichu + Rillaboom**. Fake Out the more threatening foe, Mega-evolve, Zap Cannon. Salamence (Tailwind) and Heatran in the back.
+- *Vs Fake Out and Trick Room teams:* **Rillaboom + Sneasler**. Grassy Terrain fires Sneasler's seed, so it moves at 280 with +1 Def from turn 1.
 - *Vs Floette/Incineroar balance:* **Salamence + Raichu**. Double Intimidate, Tailwind, then Focus Blast/Zap Cannon.
 
 **Watch out for:** Psychic Terrain teams (your Fake Outs are dead), Mega Froslass Blizzard (OHKOs Salamence), Kingambit (Kowtow Cleave OHKOs Gholdengo).

@@ -18,14 +18,10 @@ Replaced Fake Out Sneasler (Dec 2026 member search, results/members/salamence-ki
 
 ## Gholdengo @ Choice Specs
 
-Modest — 15 hp / 12 def / 32 spa / 7 spd → 177/72/127/203/118/104
+Modest — 32 hp / 2 def / 32 spa → 194/72/117/203/111/104
 
-- survives 32 SP Shuca Berry Heatran Heat Wave (spread) vs. 15 HP / 7 SP Choice Specs Gholdengo: 134-162 (75.7 - 91.5%) -- 100.0% to 2HKO
-- survives 32 SP Froslassite Froslass-Mega Shadow Ball vs. 15 HP / 7 SP Choice Specs Gholdengo: 150-176 (84.7 - 99.4%) -- 100.0% to 2HKO
-- survives 32 SP Assault Vest Rillaboom High Horsepower vs. 15 HP / 12 SP Choice Specs Gholdengo on grassy terrain: 110-130 (62.1 - 73.4%) -- 100.0% to 2HKO
-- tuned against 47 distinct meta sets: Speed ≥ 101 (keeps every speed relation, ties included), keeps 30 OHKOs and 58 2HKOs, survives the strongest attack of 37/46 meta sets (was 36/46 before tuning)
 
-Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass.
+Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass. Modest 32 HP / 32 SpA over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread (Dec 2026 spread search with Annihilape in, results/spreads/salamence-kingambit-arcanine.md): +1.3 on confirmation, then against the strongest half 57.7% → 62.7% in a whole-team test on fresh seeds (weakest half 61.1% → 61.2%).
 
 ## Arcanine-Hisui @ Focus Sash
 
