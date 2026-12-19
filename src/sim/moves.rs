@@ -3774,7 +3774,9 @@ impl Battle {
             }
             let a = self.m(p).item;
             let b = self.m(t).item;
-            self.mm(p).item = b;
+            // both items are taken, then the target's new one is set (and starts: a White Herb may be used at once,
+            // while the user holds nothing for Symbiosis to pass on), then the user's
+            self.mm(p).item = NO_ITEM;
             self.mm(t).item = a;
             if a != NO_ITEM {
                 self.mark_item_lost(p);
@@ -3784,10 +3786,10 @@ impl Battle {
             }
             self.mm(p).vol.choice_lock = None;
             self.mm(t).vol.choice_lock = None;
-            // setItem's Start: the target's new item, then the user's
             if a != NO_ITEM {
                 self.item_gained(cx, t);
             }
+            self.mm(p).item = b;
             if b != NO_ITEM {
                 self.item_gained(cx, p);
             }

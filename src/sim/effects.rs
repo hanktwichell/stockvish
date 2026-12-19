@@ -824,6 +824,9 @@ impl Battle {
             self.commander_update(cx, p);
             self.update_items(cx, p);
         }
+        // Forecast's WeatherChange also runs when Cloud Nine or Air Lock starts or ends (a Mega Evolution, a
+        // switch, Gastro Acid...): Castform follows the weather it feels
+        self.forecast_all(cx);
     }
 
     /// The status-immunity abilities' onUpdate: a Pokémon that has the status anyway (it came with the ability from

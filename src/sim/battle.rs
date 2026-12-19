@@ -417,6 +417,16 @@ impl Battle {
                                 orig: 0xFF,
                             });
                         }
+                        // originalTarget: the Pokémon at the target location as the action is made; a charging or
+                        // locked move's location is the one it was first used at (lastMoveTargetLoc)
+                        let oloc = {
+                            let v = &self.m(p).vol;
+                            match (v.charging, v.locked_move) {
+                                (Some((_, l)), _) => l,
+                                (None, Some((_, _, l))) => l,
+                                _ => target,
+                            }
+                        };
                         self.push_action(Action {
                             kind: ActionKind::Move,
                             order: ORDER_MOVE,
@@ -431,7 +441,7 @@ impl Battle {
                             tiebreak: tbv,
                             mega: false,
                             orig: p
-                                .from_loc(target)
+                                .from_loc(oloc)
                                 .and_then(|q| self.mon(q).map(|m| (q.side << 4) | m.team_index))
                                 .unwrap_or(0xFF),
                         });
