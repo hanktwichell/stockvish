@@ -9,7 +9,7 @@ regularly (`docs/agent2/STATUS.md`).
 |---|---|---|
 | Simulator | `src/sim/` | Matches Showdown's Champions mod game for game in differential tests (`docs/SIM_FIDELITY.md`), Commander included (`teams/test/commander.txt`). ~9,000 self-play games a second. |
 | Open team sheets: best action | `engine` (`go`), `src/search/` | Simultaneous-move matrix game per turn (Nash by regret matching, opponent leaning on the human-habits model), two-turn lookahead on the pairs that matter, value network evaluation (`src/search/vnet.rs`). |
-| Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 84 real Reg M-D tournament teams), narrowed by what was revealed; one strategy against several determinizations. |
+| Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 103 real Reg M-D tournament teams), narrowed by what was revealed; one strategy against several determinizations. |
 | Team preview | `src/search/preview.rs` | 90 x 90 matrix game over (leads, back) scored by 3-turn playouts. |
 | Human players' habits | `src/search/human.rs`, `data/human_policy.json` | A model of how ladder players choose (moves, targets, switches, pairs, team preview), fitted on ~70,000 logged Champions games; the search assumes the opponent plays it 90% of the time and its best otherwise. |
 | Teams | `teambuild`, `teameval`, `teamplan` | Recommended teams in `docs/TEAMS.md`, a game plan in `docs/plans/team-a.md`. |

@@ -59,7 +59,11 @@ pub fn parse_spread(s: &str) -> Option<(String, [u8; 6])> {
 pub fn usage() -> &'static Usage {
     static U: OnceLock<Usage> = OnceLock::new();
     U.get_or_init(|| {
-        let f: UsageFile = serde_json::from_str(include_str!("../data/usage.json")).expect("usage.json");
+        // VGC_USAGE=FILE: other priors than the built-in data/usage.json (to compare two in the arena)
+        let f: UsageFile = match std::env::var("VGC_USAGE") {
+            Ok(path) => serde_json::from_str(&std::fs::read_to_string(&path).expect("VGC_USAGE")).expect("VGC_USAGE json"),
+            Err(_) => serde_json::from_str(include_str!("../data/usage.json")).expect("usage.json"),
+        };
         let mut ranked: Vec<(String, f64)> = f.species.iter().map(|(k, v)| (k.clone(), v.usage)).collect();
         ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
         let by_id = f.species.into_iter().map(|(k, v)| (to_id(&k), v)).collect();

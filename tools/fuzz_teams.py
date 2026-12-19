@@ -7,7 +7,7 @@
 Each team has six different species (Champions' learnsets and abilities from data/dex.json), different items, four
 moves each. Moves, abilities and items that appear in none of teams/real, teams/sample, teams/pool and
 teams/recommended are picked COVER times as often, so a few hundred games reach the rarely played mechanics.
-FOCUS=name,name,... (moves, abilities or items) picks those FOCUS_W times as often, to aim the fuzz at a mechanic.
+FOCUS=name,name,... (species, moves, abilities or items) picks those FOCUS_W times as often, to aim the fuzz at a mechanic.
 """
 import glob
 import json
@@ -66,7 +66,16 @@ def main():
     plain_items = [it['name'] for it in d['items'] if not it.get('megaStone')]
     for t in range(n):
         print(f'=== [gen9championsvgc2026regmd] fuzz{t} ===\n')
-        team = rng.sample(species, 6)
+        if any(sp['id'] in FOCUS for sp in species):
+            # focused species are picked FOCUS_W times as often (without repeats)
+            pool = list(species)
+            team = []
+            while len(team) < 6:
+                sp = rng.choices(pool, weights=[FOCUS_W if x['id'] in FOCUS else 1 for x in pool])[0]
+                pool.remove(sp)
+                team.append(sp)
+        else:
+            team = rng.sample(species, 6)
         held = set()
         for sp in team:
             ability = weighted(rng, sp['abilities'], ua)

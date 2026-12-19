@@ -1,6 +1,6 @@
 'use strict';
 // A harness player that asks the Rust engine (target/release/engine) for each decision.
-// Spec: "eng[:MS][:ots|cts][:tN][:dK]" (dK: K guesses at hidden sets) e.g. eng:500:ots:t1. One engine process per player object.
+// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE]" (dK: K guesses at hidden sets; u=FILE: priors other than data/usage.json) e.g. eng:500:ots:t1. One engine process per player object.
 // The engine's choice is checked against the request's legal options per slot; an illegal slot falls back to the
 // harness's heuristic choice (counted in `fallbacks`).
 const {spawn} = require('child_process');
@@ -75,14 +75,15 @@ function oppDid(lines, oppSide, turn) {
 
 function fromSpec(spec) {
   const parts = spec.split(':').slice(1);
-  let ms = 300, mode = 'ots', threads = 1, dets = '';
+  let ms = 300, mode = 'ots', threads = 1, dets = '', env = {};
   for (const p of parts) {
     if (/^\d+$/.test(p)) ms = +p;
     else if (p === 'ots' || p === 'cts') mode = p;
     else if (/^t\d+$/.test(p)) threads = +p.slice(1);
     else if (/^d\d+$/.test(p)) dets = ` dets ${p.slice(1)}`;
+    else if (p.startsWith('u=')) env.VGC_USAGE = p.slice(2);   // this player's priors (closed sheets)
   }
-  const eng = new Engine({});
+  const eng = new Engine(env);
   const stats = {fallbacks: 0, decisions: 0, errors: 0};
   const fallback = require('../harness/players').heuristicPlayer();
   async function choose(request, ctx) {
