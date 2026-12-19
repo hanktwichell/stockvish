@@ -1299,7 +1299,11 @@ impl Battle {
                 let q = Pos::new(p.foe_side(), 0);
                 let src = if self.mon(q).is_some() { Some(q) } else { None };
                 self.status_from_hazard = true;
+                // the switch-in's handlers all run before the next Update: a Pecha Berry waits (Spikes may knock its
+                // holder out first); Lum Berry, eaten on AfterSetStatus, doesn't
+                let d = std::mem::replace(&mut self.defer_item_update, true);
                 self.try_set_status(cx, p, st, src, None);
+                self.defer_item_update = d;
                 self.status_from_hazard = false;
             }
         }

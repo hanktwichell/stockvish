@@ -1,7 +1,9 @@
 # Recommended teams (Reg M-D, December 2026)
 
 Built by the engine's team builder (`teambuild`) against the 61 published Reg M-D tournament teams in `teams/real`
-(Las Vegas Regional and online events, collected by agent 2; 84 teams since the 23 of Dec 16-17 were added) and the ladder's usage, then checked with stronger
+(Las Vegas Regional and online events, collected by agent 2; 103 teams since the 23 of Dec 16-17 and the 19 of the Dec 17
+weeklies were added: against those 19, which none of the builds saw, B scores 85%, A 84% and A-Volcarona 79% over 400
+games each with the quick player, no worse than team A's 78-79% against the earlier ones) and the ladder's usage, then checked with stronger
 players and in Showdown's own simulator. The pastes are in `teams/recommended.txt` (both pass Showdown's validator
 for `gen9championsvgc2026regmd`); the "EVs" are Champions' stat points.
 

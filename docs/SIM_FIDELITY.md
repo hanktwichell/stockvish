@@ -56,6 +56,7 @@ value f.
 | batch 38 | 18 | 200 | 200 | 200 |
 | batch 39 | 18 | 200 | 200 | 200 |
 | batch 40 | 18 | 200 | 200 | 200 |
+| batch 41 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -552,6 +553,17 @@ value f.
   in tools/fuzz_teams.py: recharge moves, charge moves, Instruct, Illusion, Transform and ability swaps; 1,800
   games) matched on their first run; a hazard-focused run (Spikes, Red Card, Eject Button, U-turn and the
   like) found the Eject Button order.
+- Batch 41: focused fuzz runs, 200 games x 3 per group, seeds 9001-9015 (`FOCUS=` in tools/fuzz_teams.py picks the
+  named species, moves, abilities and items 400 times as often): recharge and charge moves, Illusion and ability
+  swaps, KO boosts with spread moves, hazards and forced switches, weather and terrain, redirection and
+  protection, items and item theft, status and volatiles, priority and speed order, damage modifiers, ally
+  moves and dances, berries, form changers, Mega Evolutions (27,000 games). Fixed: a Stalwart user's charged
+  Meteor Beam follows the Pokémon at the location it was charged against (originalTarget comes from
+  lastMoveTargetLoc for a locked or charging move), also after an Ally Switch; Castform's Forecast re-checks
+  the weather when Cloud Nine or Air Lock comes or goes (a Mega Altaria loses Cloud Nine), but one just
+  switched in waits for its own start, after the hazards; Trick gives the target its new item before the user
+  gets its own, so a White Herb used at once leaves nothing for the user's Symbiosis. The other mismatches were
+  the Imprison quirk below (a status-move group with Imprison found five).
 
 ## Known remaining mismatches
 
