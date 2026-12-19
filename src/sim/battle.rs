@@ -1252,24 +1252,35 @@ impl Battle {
     }
 
     fn entry_hazards(&mut self, cx: &mut Ctx, p: Pos) {
-        let k = ids();
         if !self.is_active_alive(p) {
             return;
         }
-        let boots = self.item(p) == k.i_heavydutyboots;
         let c = self.sides[p.side as usize].cond;
-        if c.stealth_rock && !boots {
+        // in the order they were set
+        let mut order = [0usize, 1, 2, 3];
+        order.sort_by_key(|&i| c.hz_order[i]);
+        for i in order {
+            if c.has_hazard(i) {
+                self.entry_hazard(cx, p, i, c);
+            }
+        }
+    }
+
+    fn entry_hazard(&mut self, cx: &mut Ctx, p: Pos, i: usize, c: crate::state::SideConditions) {
+        let k = ids();
+        let boots = self.item(p) == k.i_heavydutyboots;
+        if i == 0 && self.is_active_alive(p) && !boots {
             let e = self.type_mod(Type::Rock, p).unwrap_or(0);
             let maxhp = self.m(p).maxhp as u32;
             let dmg = (maxhp * (1u32 << (e + 3).max(0) as u32) / 64).max(1);
             self.damage(cx, p, dmg, Cause::Other);
         }
-        if c.spikes > 0 && self.is_grounded(p) && !boots && self.is_active_alive(p) {
+        if i == 1 && self.is_grounded(p) && !boots && self.is_active_alive(p) {
             let maxhp = self.m(p).maxhp as u32;
             let n = [0, 3, 4, 6][c.spikes.min(3) as usize];
             self.damage(cx, p, n * maxhp / 24, Cause::Other);
         }
-        if c.toxic_spikes > 0 && self.is_grounded(p) && self.is_active_alive(p) {
+        if i == 2 && self.is_grounded(p) && self.is_active_alive(p) {
             let m = self.m(p);
             if m.has_type(Type::Poison) {
                 self.sides[p.side as usize].cond.toxic_spikes = 0;
@@ -1282,7 +1293,7 @@ impl Battle {
                 self.status_from_hazard = false;
             }
         }
-        if c.sticky_web && self.is_grounded(p) && !boots && self.is_active_alive(p) {
+        if i == 3 && self.is_grounded(p) && !boots && self.is_active_alive(p) {
             let q = Pos::new(p.foe_side(), 0);
             let src = if self.mon(q).is_some() { Some(q) } else { None };
             self.boost_ex(cx, p, &[0, 0, 0, 0, -1, 0, 0], src, super::effects::BoostEffect::Other, false);

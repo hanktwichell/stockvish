@@ -7,6 +7,7 @@
 Each team has six different species (Champions' learnsets and abilities from data/dex.json), different items, four
 moves each. Moves, abilities and items that appear in none of teams/real, teams/sample, teams/pool and
 teams/recommended are picked COVER times as often, so a few hundred games reach the rarely played mechanics.
+FOCUS=name,name,... (moves, abilities or items) picks those FOCUS_W times as often, to aim the fuzz at a mechanic.
 """
 import glob
 import json
@@ -16,6 +17,8 @@ import re
 import sys
 
 COVER = 6
+FOCUS = {re.sub('[^a-z0-9]', '', f.lower()) for f in os.environ.get('FOCUS', '').split(',') if f.strip()}
+FOCUS_W = 400
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 STATS = ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
 NATURES = ['Adamant', 'Bold', 'Brave', 'Calm', 'Careful', 'Hardy', 'Impish', 'Jolly', 'Lonely', 'Mild', 'Modest',
@@ -45,7 +48,7 @@ def used_names():
 
 
 def weighted(rng, options, used):
-    w = [COVER if tid(o) not in used else 1 for o in options]
+    w = [FOCUS_W if tid(o) in FOCUS else COVER if tid(o) not in used else 1 for o in options]
     return rng.choices(options, weights=w)[0]
 
 

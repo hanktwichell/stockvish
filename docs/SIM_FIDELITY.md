@@ -55,6 +55,7 @@ value f.
 | batch 37 | 18 | 200 | 200 | 200 |
 | batch 38 | 18 | 200 | 200 | 200 |
 | batch 39 | 18 | 200 | 200 | 200 |
+| batch 40 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -538,6 +539,19 @@ value f.
   ModifyAccuracy, whose modifiers runEvent applies only to a whole number (at +1 evasion 90 becomes 67.5, and
   Gravity doesn't count).
   Seeds 401 to 420 (12,000 games) found nothing new on their first run.
+- Batch 40: coverage-fuzz seeds 421 to 460 (24,000 games). First runs: 426 and 456 (200 / 200 / 199 each).
+  Fixed: Moxie and the other AfterFaint abilities see a Receiver's new ability when its ally falls in the same
+  hit (Showdown runs AfterFaint once, after every faint of the batch: a Bulldoze that knocks out the Receiver's
+  Moxie ally and a foe gives +2). Entry hazards act in the order they were set (Showdown sorts the tied SwitchIn
+  handlers by effectOrder): Toxic Spikes set before Spikes poisons first, so a Lum Berry is eaten before Spikes
+  knocks its holder out. AfterMoveSecondary's handlers (Eject Button, Red Card, Color Change, Berserk, Anger
+  Shell, Pickpocket, a frozen target's thaw) are gathered from every target hit, a fainted one too, and sorted
+  together as Showdown's runEvent does (priority, the holder's speed, status before ability before item, ties
+  shuffled), instead of target by target: of two Eject Buttons in one spread move, the faster holder's goes.
+  The 19 teams from the Dec 17 weeklies (1,800 games) and focused fuzz runs (FOCUS=...
+  in tools/fuzz_teams.py: recharge moves, charge moves, Instruct, Illusion, Transform and ability swaps; 1,800
+  games) matched on their first run; a hazard-focused run (Spikes, Red Card, Eject Button, U-turn and the
+  like) found the Eject Button order.
 
 ## Known remaining mismatches
 

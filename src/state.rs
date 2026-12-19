@@ -587,6 +587,27 @@ pub struct SideConditions {
     pub stealth_rock: bool,
     pub sticky_web: bool,
     pub lucky_chant: u8,
+    /// When each hazard (Stealth Rock, Spikes, Toxic Spikes, Sticky Web) was set, for the order they act on a
+    /// switch-in (Showdown sorts the tied SwitchIn handlers by effectOrder, the order they were created).
+    pub hz_order: [u16; 4],
+}
+
+impl SideConditions {
+    pub fn has_hazard(&self, i: usize) -> bool {
+        match i {
+            0 => self.stealth_rock,
+            1 => self.spikes > 0,
+            2 => self.toxic_spikes > 0,
+            _ => self.sticky_web,
+        }
+    }
+
+    /// Notes a hazard being set: a new one goes after the ones already there (a layer added keeps its place).
+    pub fn hazard_added(&mut self, i: usize) {
+        if !self.has_hazard(i) {
+            self.hz_order[i] = self.hz_order.iter().copied().max().unwrap_or(0).saturating_add(1);
+        }
+    }
 }
 
 #[derive(Copy, Clone, Debug)]

@@ -1373,6 +1373,7 @@ impl Battle {
             if self.sides[foe].cond.stealth_rock {
                 false
             } else {
+                self.sides[foe].cond.hazard_added(0);
                 self.sides[foe].cond.stealth_rock = true;
                 true
             }
@@ -1380,6 +1381,7 @@ impl Battle {
             if self.sides[foe].cond.spikes >= 3 {
                 false
             } else {
+                self.sides[foe].cond.hazard_added(1);
                 self.sides[foe].cond.spikes += 1;
                 true
             }
@@ -1387,6 +1389,7 @@ impl Battle {
             if self.sides[foe].cond.toxic_spikes >= 2 {
                 false
             } else {
+                self.sides[foe].cond.hazard_added(2);
                 self.sides[foe].cond.toxic_spikes += 1;
                 true
             }
@@ -1394,6 +1397,7 @@ impl Battle {
             if self.sides[foe].cond.sticky_web {
                 false
             } else {
+                self.sides[foe].cond.hazard_added(3);
                 self.sides[foe].cond.sticky_web = true;
                 true
             }
@@ -2304,72 +2308,117 @@ impl Battle {
             cx.add(|| "|-ohko".to_string());
         }
         self.update_all(cx);
-        // AfterMoveSecondary (per target): Eject Button, Red Card (Champions: not suppressed by Sheer Force)
+        // AfterMoveSecondary (Champions: not suppressed by Sheer Force). Showdown gathers every hit target's handlers
+        // first (by the ability, item and status they hold then: a fainted target's too) and speed-sorts them
+        // together: priority (Eject Button 2), the holder's speed, then status before ability before item; ties are
+        // shuffled. Each then checks its own conditions as it runs.
         {
-            for (j, &(t, dmg)) in damage_by_target.iter().enumerate() {
-                if !did[j] || !self.is_active_alive(t) || t == p || am.category == Category::Status
-                    || self.no_after_mask & (1 << (t.side * 2 + t.slot)) != 0
-                {
+            const FRZ: u8 = 0;
+            const COLORCHANGE: u8 = 1;
+            const BERSERK: u8 = 2;
+            const PICKPOCKET: u8 = 3;
+            const EJECTBUTTON: u8 = 4;
+            const REDCARD: u8 = 5;
+            // (priority, speed, subOrder, target index, kind)
+            let mut hs: Vec<(i8, i32, u8, usize, u8)> = vec![];
+            for (j, &(t, _)) in damage_by_target.iter().enumerate() {
+                if !did[j] || self.mon(t).is_none() || self.no_after_mask & (1 << (t.side * 2 + t.slot)) != 0 {
                     continue;
                 }
-                // Color Change: the target takes the move's type
-                if self.ability(t) == k.a_colorchange && am.typ != Type::Typeless && !self.m(t).has_type(am.typ) {
-                    let mm = self.mm(t);
-                    mm.types = [am.typ, Type::Typeless];
-                    mm.added_type = Type::Typeless;
-                    cx.add(|| format!("|-start|{}|typechange|{:?}|[from] ability: Color Change", self.ident(t), am.typ));
+                let m = self.m(t);
+                let spd = if m.fainted { m.faint_speed } else { self.action_speed(t) };
+                if m.status == Status::Frz {
+                    hs.push((0, spd, 2, j, FRZ));
                 }
-                // Berserk / Anger Shell (onAfterMoveSecondary; Champions runs it under Sheer Force too)
-                let ta = self.ability(t);
-                if ta == k.a_berserk || ta == k.a_angershell {
-                    self.mm(t).vol.berserk_hold = false;
-                    let d = if multi && !smart { total_damage } else { dmg };
-                    let m = self.m(t);
-                    if total_damage > 0 && 2 * m.hp as u32 <= m.maxhp as u32 && 2 * (m.hp as u32 + d) > m.maxhp as u32 {
-                        if ta == k.a_berserk {
-                            self.boost(cx, t, &[0, 0, 1, 0, 0, 0, 0], Some(t), None, false);
-                        } else {
-                            self.boost(cx, t, &[1, -1, 1, -1, 1, 0, 0], Some(t), None, false);
+                let ab = m.ability;
+                if ab == k.a_colorchange {
+                    hs.push((0, spd, 7, j, COLORCHANGE));
+                } else if ab == k.a_berserk || ab == k.a_angershell {
+                    hs.push((0, spd, 7, j, BERSERK));
+                } else if ab == k.a_pickpocket {
+                    hs.push((0, spd, 7, j, PICKPOCKET));
+                }
+                if m.item == k.i_ejectbutton {
+                    hs.push((2, spd, 8, j, EJECTBUTTON));
+                } else if m.item == k.i_redcard {
+                    hs.push((0, spd, 8, j, REDCARD));
+                }
+            }
+            super::speed_sort(cx, &mut hs, |a, b| b.0.cmp(&a.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
+            for &(_, _, _, j, kind) in hs.iter() {
+                let (t, dmg) = damage_by_target[j];
+                if !self.is_active_alive(t) || t == p || am.category == Category::Status {
+                    continue;
+                }
+                match kind {
+                    // Color Change: the target takes the move's type
+                    COLORCHANGE => {
+                        if self.ability(t) == k.a_colorchange && am.typ != Type::Typeless && !self.m(t).has_type(am.typ) {
+                            let mm = self.mm(t);
+                            mm.types = [am.typ, Type::Typeless];
+                            mm.added_type = Type::Typeless;
+                            cx.add(|| format!("|-start|{}|typechange|{:?}|[from] ability: Color Change", self.ident(t), am.typ));
                         }
                     }
-                }
-                // frz's onAfterMoveSecondary: Scald and the like thaw the target
-                if self.m(t).status == Status::Frz && mv.thaws_target {
-                    self.cure_status(cx, t);
-                }
-                // the event's handlers are gathered before any of them runs: an item Pickpocket takes now doesn't
-                // answer this hit (a stolen Red Card)
-                let had_item = self.m(t).item != NO_ITEM;
-                // Pickpocket: an empty-handed target takes a contact attacker's item
-                if self.ability(t) == k.a_pickpocket && am.has(flags::CONTACT) && self.m(t).item == NO_ITEM
-                    && !self.m(t).switch_flag && !self.m(t).force_switch && self.mon(p).is_some()
-                    && !(self.m(p).switch_flag && !self.m(p).switch_by_move)
-                    && self.m(p).item != NO_ITEM && self.item_removable(p)
-                    // Sticky Hold doesn't keep a fainted holder's item (a recoil KO)
-                    && (self.ability(p) != k.a_stickyhold || self.m(p).hp == 0)
-                {
-                    let it = self.take_item(p);
-                    self.mm(t).item = it;
-                    cx.add(|| format!("|-enditem|{}|{}|[silent]|[from] ability: Pickpocket|[of] {}", self.ident(p), dex().item(it).name, self.ident(p)));
-                    cx.add(|| format!("|-item|{}|{}|[from] ability: Pickpocket|[of] {}", self.ident(t), dex().item(it).name, self.ident(p)));
-                    self.item_gained(cx, t);
-                }
-                if !had_item {
-                } else if self.item(t) == k.i_ejectbutton
-                    && !mv.has(flags::FUTUREMOVE)
-                    && self.can_switch(t.side as usize)
-                    && !self.m(t).force_switch
-                    && !self.m(t).vol.commanding
-                    && self.m(t).vol.commanded.is_none()
-                    && !self.any_switch_flag()
-                {
-                    let m = self.mm(t);
-                    m.switch_flag = true;
-                    m.switch_by_move = false;
-                    self.consume_item(cx, t);
-                } else if self.item(t) == k.i_redcard && self.is_active_alive(p) && !self.future_src_inactive && self.can_switch(p.side as usize) && !self.m(p).force_switch && !self.m(t).force_switch {
-                    self.consume_item(cx, t);
-                    self.drag_out(cx, p, t, None);
+                    // Berserk / Anger Shell (onAfterMoveSecondary; Champions runs it under Sheer Force too)
+                    BERSERK => {
+                        let ta = self.ability(t);
+                        if ta == k.a_berserk || ta == k.a_angershell {
+                            self.mm(t).vol.berserk_hold = false;
+                            let d = if multi && !smart { total_damage } else { dmg };
+                            let m = self.m(t);
+                            if total_damage > 0 && 2 * m.hp as u32 <= m.maxhp as u32 && 2 * (m.hp as u32 + d) > m.maxhp as u32 {
+                                if ta == k.a_berserk {
+                                    self.boost(cx, t, &[0, 0, 1, 0, 0, 0, 0], Some(t), None, false);
+                                } else {
+                                    self.boost(cx, t, &[1, -1, 1, -1, 1, 0, 0], Some(t), None, false);
+                                }
+                            }
+                        }
+                    }
+                    // frz's onAfterMoveSecondary: Scald and the like thaw the target
+                    FRZ => {
+                        if self.m(t).status == Status::Frz && mv.thaws_target {
+                            self.cure_status(cx, t);
+                        }
+                    }
+                    // Pickpocket: an empty-handed target takes a contact attacker's item
+                    PICKPOCKET => {
+                        if self.ability(t) == k.a_pickpocket && am.has(flags::CONTACT) && self.m(t).item == NO_ITEM
+                            && !self.m(t).switch_flag && !self.m(t).force_switch && self.mon(p).is_some()
+                            && !(self.m(p).switch_flag && !self.m(p).switch_by_move)
+                            && self.m(p).item != NO_ITEM && self.item_removable(p)
+                            // Sticky Hold doesn't keep a fainted holder's item (a recoil KO)
+                            && (self.ability(p) != k.a_stickyhold || self.m(p).hp == 0)
+                        {
+                            let it = self.take_item(p);
+                            self.mm(t).item = it;
+                            cx.add(|| format!("|-enditem|{}|{}|[silent]|[from] ability: Pickpocket|[of] {}", self.ident(p), dex().item(it).name, self.ident(p)));
+                            cx.add(|| format!("|-item|{}|{}|[from] ability: Pickpocket|[of] {}", self.ident(t), dex().item(it).name, self.ident(p)));
+                            self.item_gained(cx, t);
+                        }
+                    }
+                    EJECTBUTTON => {
+                        if self.item(t) == k.i_ejectbutton
+                            && !mv.has(flags::FUTUREMOVE)
+                            && self.can_switch(t.side as usize)
+                            && !self.m(t).force_switch
+                            && !self.m(t).vol.commanding
+                            && self.m(t).vol.commanded.is_none()
+                            && !self.any_switch_flag()
+                        {
+                            let m = self.mm(t);
+                            m.switch_flag = true;
+                            m.switch_by_move = false;
+                            self.consume_item(cx, t);
+                        }
+                    }
+                    _ => {
+                        if self.item(t) == k.i_redcard && self.is_active_alive(p) && !self.future_src_inactive && self.can_switch(p.side as usize) && !self.m(p).force_switch && !self.m(t).force_switch {
+                            self.consume_item(cx, t);
+                            self.drag_out(cx, p, t, None);
+                        }
+                    }
                 }
             }
         }
@@ -4284,8 +4333,10 @@ impl Battle {
         } else if !am.sheer_force && alive && (am.id == k.m_ceaselessedge || am.id == k.m_stoneaxe) {
             let c = &mut self.sides[1 - p.side as usize].cond;
             if am.id == k.m_stoneaxe {
+                c.hazard_added(0);
                 c.stealth_rock = true;
             } else if c.spikes < 3 {
+                c.hazard_added(1);
                 c.spikes += 1;
             }
         } else if !am.sheer_force && alive && (am.id == k.m_rapidspin || am.id == k.m_mortalspin) {
@@ -4345,8 +4396,10 @@ impl Battle {
         if !am.sheer_force && (am.id == k.m_ceaselessedge || am.id == k.m_stoneaxe) {
             let c = &mut self.sides[1 - p.side as usize].cond;
             if am.id == k.m_stoneaxe {
+                c.hazard_added(0);
                 c.stealth_rock = true;
             } else if c.spikes < 3 {
+                c.hazard_added(1);
                 c.spikes += 1;
             }
         }
@@ -4504,6 +4557,7 @@ impl Battle {
             if ta == k.a_toxicdebris && am.category == Category::Physical {
                 let s = if p.side == t.side { 1 - p.side as usize } else { p.side as usize };
                 if self.sides[s].cond.toxic_spikes < 2 {
+                    self.sides[s].cond.hazard_added(2);
                     self.sides[s].cond.toxic_spikes += 1;
                 }
             }
@@ -4623,9 +4677,11 @@ impl Battle {
         };
         if self.mon(t).map_or(false, |m| m.hp == 0) && self.is_active_alive(p) && foe_left_after() > 0 {
             let mut sa = self.ability(p);
-            // a Receiver that knocks out its own ally takes over its ability before AfterFaint runs
-            if sa == k.a_receiver && t.side == p.side && t == p.ally() {
-                let ta = self.m(t).ability;
+            // a Receiver whose ally goes down in the same batch (knocked out by this move) takes over its ability
+            // before AfterFaint runs (Showdown runs AfterFaint once, after every faint of the batch)
+            let pa = p.ally();
+            if sa == k.a_receiver && self.mon(pa).map_or(false, |m| m.hp == 0 && !m.fainted) {
+                let ta = self.m(pa).ability;
                 if ta != NO_ABILITY && !dex().ability(ta).no_receiver {
                     sa = ta;
                 }
