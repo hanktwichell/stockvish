@@ -457,6 +457,11 @@ impl Battle {
         m.item = NO_ITEM;
         m.used_item_this_turn = true;
         self.mark_item_lost(p);
+        // Ripen's onEatItem: whether the berry the holder just ate was a resist berry (another berry clears it)
+        if berry && self.ability(p) == ids().a_ripen {
+            let it = self.m(p).last_item;
+            self.mm(p).vol.berry_weaken = super::damage::resist_berry(it).is_some();
+        }
         // Cheek Pouch's onEatItem (a third of its HP on top of the berry's own effect)
         if berry && self.ability(p) == ids().a_cheekpouch && self.m(p).hp > 0 {
             let h = self.m(p).maxhp as u32 / 3;
@@ -656,6 +661,11 @@ impl Battle {
         if pouch && self.ability(p) == k.a_cheekpouch {
             let h = self.m(p).maxhp as u32 / 3;
             self.heal(cx, p, h);
+        }
+        // the berry's own Eat is an item event: nothing while the eater ignores items (Magic Room, Klutz)
+        // (Cud Chew's second helping; the other eaters check it themselves)
+        if self.ignoring_item(p) {
+            return;
         }
         let m = *self.m(p);
         let cure = (it == k.i_lumberry && m.status != Status::None)

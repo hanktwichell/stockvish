@@ -227,6 +227,25 @@ impl Battle {
         self.qlen -= 1;
         a.arg = ms;
         a.target_loc = 0;
+        a.orig = 0xFF;
+        // resolveAction gives the new choice no target: a random foe for a move that needs one (also its original
+        // target, which a Stalwart user tracks)
+        {
+            use crate::dex::Target;
+            let nm = self.m(p).moves[ms as usize];
+            if matches!(dex().mv(nm).target, Target::Normal | Target::Any | Target::AdjacentFoe) {
+                let foes: Vec<Pos> = self.foes_alive(p).filter(|&q| !self.m(q).vol.commanding).collect();
+                let t = match foes.len() {
+                    0 => None,
+                    1 => Some(foes[0]),
+                    _ => Some(foes[cx.random(2) as usize]),
+                };
+                if let Some(t) = t {
+                    a.target_loc = p.loc_of(t);
+                    a.orig = ((t.side as u8) << 4) | self.m(t).team_index;
+                }
+            }
+        }
         let (pri, frac) = self.move_priority(p, ms, cx);
         a.priority = pri;
         a.frac_priority = frac;
@@ -680,7 +699,8 @@ impl Battle {
         if let (Some(&p), Some(h)) = (ins.first(), hp0) {
             self.emergency_exit(cx, p, h);
         }
-        if self.mid_turn && self.request_flagged_switches() {
+        // (also for the end-of-turn replacements: an Emergency Exit on hazards asks for a switch before the turn)
+        if self.request_flagged_switches() {
             return;
         }
         self.request = RequestKind::Move;
@@ -1768,6 +1788,11 @@ impl Battle {
     /// End-of-turn effects in Showdown's residual order.
     fn residual(&mut self, cx: &mut Ctx) {
         self.residual_terrain = self.field.terrain;
+        // the field, side and slot conditions Showdown's fieldEvent collects with the Pokémon's handlers (they run
+        // apart here, but take part in its selection sort, whose swaps decide how later speed ties come out)
+        let had_weather = self.field.weather != Weather::None;
+        let had_future = [0, 1].map(|s| [0, 1].map(|sl| self.sides[s].future[sl].0 > 0));
+        let had_wish = [0, 1].map(|s| [0, 1].map(|sl| self.sides[s].wish[sl].0 > 0));
         // (fieldEvent collects the status handlers first; one whose status changed since is skipped)
         for p in Battle::all_positions() {
             self.residual_status[p.side as usize][p.slot as usize] =
@@ -1787,6 +1812,7 @@ impl Battle {
                 m.vol.quash = false;
                 m.vol.round_boost = false;
                 m.vol.round_ignore = false;
+                m.vol.round_pending = 0;
                 if !m.vol.stall_active {
                     m.vol.stall_counter = 1;
                 }
@@ -1891,28 +1917,98 @@ impl Battle {
             (5, 2), (5, 3), (5, 4), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (12, 0), (13, 0), (13, 1), (14, 0), (14, 1), (15, 0), (16, 0), (17, 0), (18, 0), (20, 0), (22, 0), (23, 0),
             (24, 0), (28, 1), (28, 2), (28, 3), (29, 0),
         ];
-        // only handlers that apply take part in Showdown's sort (and its tie shuffles)
-        let mut entries = [(0u8, 0i32, 0u8, Pos::new(0, 0)); 4 * HANDLERS.len()];
+        // Showdown's fieldEvent list, in its collection order: the field's conditions, then per side its
+        // conditions and per active Pokémon its status, volatiles, ability, item, slot conditions and the terrain's
+        // per-Pokémon handler. Entries: (order, speed, Showdown's subOrder, position, handler key's sub, runs).
+        // Only the Pokémon handlers run from this list; the rest only take part in the sort.
+        const NO_ORDER: u8 = 255;
+        let mut entries = [(0u8, 0i32, 0u8, Pos::new(0, 0), 0u8, false); 4 * HANDLERS.len() + 40];
         let mut ne = 0;
-        for p in Battle::all_positions() {
-            if !self.is_active_alive(p) {
-                // a fainted Pokémon still in its slot: its handlers are sorted too (and skipped as they come up)
-                if let Some(m) = self.mon(p).filter(|m| m.fainted).copied() {
-                    let keep_status = !self.can_switch(p.side as usize);
-                    for &(order, sub) in &HANDLERS {
-                        if self.residual_applies_fainted(&m, keep_status, order, sub) {
-                            entries[ne] = (order, m.faint_speed, sub, p);
-                            ne += 1;
+        let mut put = |e: &mut [(u8, i32, u8, Pos, u8, bool)], o: u8, sp: i32, so: u8, p: Pos, sub: u8, run: bool| {
+            e[ne] = (o, sp, so, p, sub, run);
+            ne += 1;
+        };
+        let p0 = Pos::new(0, 0);
+        {
+            let f = &self.field;
+            for (t, so) in [(f.trick_room, 1u8), (f.gravity, 2), (f.wonder_room, 5), (f.magic_room, 6)] {
+                if t > 0 {
+                    put(&mut entries, 27, 0, so, p0, 0, false);
+                }
+            }
+            if f.fairy_lock > 0 {
+                put(&mut entries, NO_ORDER, 0, 0, p0, 0, false);
+            }
+            if had_weather {
+                put(&mut entries, 1, 0, 5, p0, 0, false);
+            }
+            if self.residual_terrain != Terrain::None {
+                put(&mut entries, 27, 0, 7, p0, 0, false);
+            }
+        }
+        for s in 0..2usize {
+            let c = self.sides[s].cond;
+            for (t, so) in [
+                (c.reflect, 1u8), (c.light_screen, 2), (c.safeguard, 3), (c.mist, 4), (c.tailwind, 5), (c.lucky_chant, 6),
+                (c.aurora_veil, 10),
+            ] {
+                if t > 0 {
+                    put(&mut entries, 26, 0, so, p0, 0, false);
+                }
+            }
+            for slot in 0..2usize {
+                let p = Pos::new(s, slot);
+                let Some(m) = self.mon(p).copied() else { continue };
+                let alive = self.is_active_alive(p);
+                if !alive && !m.fainted {
+                    continue;
+                }
+                let sp = if alive { self.action_speed(p) } else { m.faint_speed };
+                let keep_status = !self.can_switch(s);
+                // Showdown's subOrders: a volatile 2, an ability 7, an item 8, unless the effect names one
+                let ab_29 = {
+                    let k = ids();
+                    let a = if alive { self.ability(p) } else { m.ability };
+                    a == k.a_hungerswitch || a == k.a_opportunist
+                };
+                let groups: [&[(u8, u8, u8)]; 4] = [
+                    &[(9, 0, 2), (10, 0, 2)],
+                    &[(6, 0, 2), (7, 0, 2), (8, 0, 2), (12, 0, 2), (13, 0, 2), (13, 1, 2), (14, 0, 2), (14, 1, 2), (15, 0, 2),
+                        (16, 0, 2), (17, 0, 2), (18, 0, 2), (20, 0, 2), (22, 0, 2), (23, 0, 2), (24, 0, 2), (28, 1, 1)],
+                    &[(5, 3, 3), (28, 2, 2)],
+                    &[(5, 4, 4), (28, 3, 3)],
+                ];
+                for (gi, g) in groups.iter().enumerate() {
+                    for &(o, sub, so) in g.iter() {
+                        let applies =
+                            if alive { self.residual_applies(p, o, sub) } else { self.residual_applies_fainted(&m, keep_status, o, sub) };
+                        if applies {
+                            put(&mut entries, o, sp, so, p, sub, true);
+                        }
+                    }
+                    // order 29: Hunger Switch and Opportunist with the ability, the herbs with the item
+                    if (gi == 2 && ab_29) || (gi == 3 && !ab_29) {
+                        let applies =
+                            if alive { self.residual_applies(p, 29, 0) } else { self.residual_applies_fainted(&m, keep_status, 29, 0) };
+                        if applies {
+                            put(&mut entries, 29, sp, if gi == 2 { 7 } else { 8 }, p, 0, true);
                         }
                     }
                 }
-                continue;
-            }
-            let sp = self.action_speed(p);
-            for &(order, sub) in &HANDLERS {
-                if self.residual_applies(p, order, sub) {
-                    entries[ne] = (order, sp, sub, p);
-                    ne += 1;
+                // slot conditions: Future Sight (3), Wish (4), Revival Blessing (no order)
+                if had_future[s][slot] {
+                    put(&mut entries, 3, sp, 3, p, 0, false);
+                }
+                if had_wish[s][slot] {
+                    put(&mut entries, 4, sp, 3, p, 0, false);
+                }
+                if self.sides[s].revival[slot] {
+                    put(&mut entries, NO_ORDER, sp, 3, p, 0, false);
+                }
+                // the terrain's per-Pokémon handler (Grassy Terrain's heal)
+                let applies = if alive { self.residual_applies(p, 5, 2) } else { self.residual_applies_fainted(&m, keep_status, 5, 2) };
+                if applies {
+                    put(&mut entries, 5, sp, 2, p, 2, true);
                 }
             }
         }
@@ -1920,7 +2016,10 @@ impl Battle {
         super::speed_sort(cx, entries, |a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
         // side conditions (26) and field conditions (27) go between orders 25 and 28
         let mut did_side_field = false;
-        for &mut (order, _, sub, p) in entries {
+        for &mut (order, _, _, p, sub, run) in entries {
+            if !run {
+                continue;
+            }
             if order >= 28 && !did_side_field {
                 self.end_roost();
                 self.residual_side_field(cx);

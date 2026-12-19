@@ -194,6 +194,9 @@ pub struct Volatiles {
     /// The Round that moved this one up ignored abilities (Mold Breaker): Showdown copies the sourceEffect's
     /// ignoreAbility onto this Round.
     pub round_ignore: bool,
+    /// Round's prioritizeAction marks this Pokémon's queued action (1, 2 with ignoreAbility); the action takes it
+    /// as it starts, so a Round already running for it (an instructed one) isn't doubled.
+    pub round_pending: u8,
     /// Ripen's abilityState.berryWeaken: it ate a resist berry (outside the damage step, e.g. through Teatime), so
     /// the next damage it takes is halved.
     pub berry_weaken: bool,
@@ -325,6 +328,7 @@ impl Default for Volatiles {
             attract: None,
             round_boost: false,
             round_ignore: false,
+            round_pending: 0,
             berry_weaken: false,
             moves_used: 0,
             focus_punch: false,

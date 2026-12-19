@@ -44,6 +44,10 @@ impl Battle {
         {
             let m = self.mm(p);
             m.move_actions = m.move_actions.saturating_add(1);
+            // the action Round moved up (its sourceEffect)
+            let rp = std::mem::take(&mut m.vol.round_pending);
+            m.vol.round_boost = rp > 0;
+            m.vol.round_ignore = rp > 1;
         }
         let mut m = *self.m(p);
         // locked / charging moves take over
@@ -112,6 +116,7 @@ impl Battle {
                 } else {
                     cx.add(|| format!("|cant|{}|frz", self.ident(p)));
                     self.mm(p).move_this_turn_failed = true;
+                    self.clear_lock_on_fail(p, mid);
                     return;
                 }
             }
@@ -130,20 +135,24 @@ impl Battle {
             // Disable stops the move even mid-charge (MoveAborted ends the charge; a rampage lock stays)
             cx.add(|| format!("|cant|{}|Disable", self.ident(p)));
             self.mm(p).move_this_turn_failed = true;
-            self.mm(p).vol.charging = None;
+            self.clear_lock_on_fail(p, mid);
             return;
         }
+        // (each of these BeforeMove failures aborts the move: MoveAborted ends a charge)
         if m.vol.throat_chop > 0 && mv.has(flags::SOUND) {
             self.mm(p).move_this_turn_failed = true;
+            self.clear_lock_on_fail(p, mid);
             return;
         }
         if m.vol.heal_block > 0 && mv.has(flags::HEAL) {
             self.mm(p).move_this_turn_failed = true;
+            self.clear_lock_on_fail(p, mid);
             return;
         }
         if m.vol.taunt_turns > 0 && mv.is_status() && mid != k.m_struggle {
             cx.add(|| format!("|cant|{}|move: Taunt", self.ident(p)));
             self.mm(p).move_this_turn_failed = true;
+            self.clear_lock_on_fail(p, mid);
             return;
         }
         // Imprison: onFoeBeforeMove of an active foe that knows the move
@@ -152,10 +161,12 @@ impl Battle {
         {
             cx.add(|| format!("|cant|{}|move: Imprison", self.ident(p)));
             self.mm(p).move_this_turn_failed = true;
+            self.clear_lock_on_fail(p, mid);
             return;
         }
         if self.field.gravity > 0 && mv.has(flags::GRAVITY) {
             self.mm(p).move_this_turn_failed = true;
+            self.clear_lock_on_fail(p, mid);
             return;
         }
         if m.vol.confusion > 0 {
@@ -372,6 +383,10 @@ impl Battle {
         }
         if t != Target::RandomNormal {
             if let Some(q) = p.from_loc(loc) {
+                if q == p && dex().mv(am.id).has(flags::FUTUREMOVE) {
+                    // getTarget: a future move aimed at its own position goes at the user's own slot
+                    return Some(p);
+                }
                 if q == p && am.id == ids().m_dragondarts {
                     // smartTarget: getAtLoc even at the user's own position (after an Ally Switch)
                     return Some(p);
@@ -747,7 +762,9 @@ impl Battle {
         };
         // onMoveFail: Steel Beam's recoil, High Jump Kick's and Jump Kick's crash
         if !result && self.is_active_alive(p) {
-            if mid == k.m_steelbeam {
+            // (none once Parental Bond's PrepareHit, before the accuracy check, has made it a two-hit move)
+            let pb = self.ability(p) == k.a_parentalbond && !am.spread_hit;
+            if mid == k.m_steelbeam && !pb {
                 let d = (self.m(p).maxhp as f64 / 2.0).round() as u32;
                 self.damage(cx, p, d.max(1), Cause::Other);
             } else if mid == k.m_highjumpkick || mid == k.m_jumpkick || mid == k.m_supercellslam || mid == k.m_axekick {
@@ -1065,8 +1082,7 @@ impl Battle {
                 let sa = self.ability(p);
                 let ign = sa == k.a_moldbreaker || sa == k.a_teravolt || sa == k.a_turboblaze || self.m(p).vol.round_ignore;
                 let v = &mut self.sides[a.side as usize].mons[a.mon as usize].vol;
-                v.round_boost = true;
-                v.round_ignore = ign;
+                v.round_pending = if ign { 2 } else { 1 };
             }
         }
         // Upper Hand: the target must be about to use a damaging move of raised priority
@@ -2649,6 +2665,10 @@ impl Battle {
             &mv.secondaries
         };
         let own_secondaries = if am.sheer_force { 0 } else { mv.secondaries.len() };
+        // (no Update between the secondaries and DamagingHit: a status berry waits, Lum Berry's AfterSetStatus
+        // doesn't)
+        let saved_defer = self.defer_item_update;
+        self.defer_item_update = true;
         if !secondaries.is_empty() {
             for (j, &t) in targets.iter().enumerate() {
                 // Showdown rolls secondaries even for a target the hit knocked out (its self effects still apply)
@@ -2685,7 +2705,7 @@ impl Battle {
                         self.try_set_status(cx, t, st, Some(p), Some(mid));
                     }
                     if let Some(v) = sec.volatile.as_deref() {
-                        self.add_target_volatile(cx, p, t, v, mid, true);
+                        self.add_target_volatile(cx, p, t, v, mid, true, p);
                     }
                     if let Some(b) = sec.boosts {
                         self.boost(cx, t, &b, Some(p), Some(mid), true);
@@ -2697,6 +2717,7 @@ impl Battle {
                 }
             }
         }
+        self.defer_item_update = saved_defer;
         // force switch (Dragon Tail, Circle Throw)
         if mv.force_switch && am.category != Category::Status {
             for (j, &t) in targets.iter().enumerate() {
@@ -2869,7 +2890,7 @@ impl Battle {
             }
         }
         if let Some(v) = mv.volatile.as_deref() {
-            if self.add_target_volatile(cx, p, t, v, mid, false) {
+            if self.add_target_volatile(cx, p, t, v, mid, false, p) {
                 did_something = true;
             } else if am.category == Category::Status && !did_something {
                 return false;
@@ -2915,12 +2936,13 @@ impl Battle {
     }
 
     /// Volatile statuses from moves (main effect or secondary). Returns whether it was applied.
-    fn add_target_volatile(&mut self, cx: &mut Ctx, p: Pos, t: Pos, v: &str, mid: MoveId, secondary: bool) -> bool {
+    /// `user`: the active move's user (Cute Charm's volatile comes from the target of that move).
+    fn add_target_volatile(&mut self, cx: &mut Ctx, p: Pos, t: Pos, v: &str, mid: MoveId, secondary: bool, user: Pos) -> bool {
         let k = ids();
         // Aroma Veil's onAllyTryAddVolatile: the holder and its ally are spared these (Mold Breaker gets past it)
         if matches!(v, "attract" | "disable" | "encore" | "healblock" | "taunt" | "torment") {
             let holder = [Some(t), self.ally_alive(t)].into_iter().flatten().find(|&q| {
-                self.is_active_alive(q) && self.ability(q) == k.a_aromaveil && !self.ability_ignored(q, Some(p), Some(mid))
+                self.is_active_alive(q) && self.ability(q) == k.a_aromaveil && !self.ability_ignored(q, Some(user), Some(mid))
             });
             if let Some(h) = holder {
                 // the -block message only when a move adds it (Cute Charm and Cursed Body are blocked silently)
@@ -3115,8 +3137,14 @@ impl Battle {
                 // onStart: addVolatile('trapped') must work (not already trapped; a Ghost gets it too, though it
                 // can still switch: trapped has no type immunity, only the trapping moves' onTryHit checks Ghosts)
                 let m = self.m(t);
-                if m.vol.no_retreat || m.vol.trapped {
+                if m.vol.no_retreat {
                     return false;
+                }
+                // Champions' onStart returns nothing when the Pokémon is already trapped: the volatile stays,
+                // silently (a later No Retreat fails)
+                if m.vol.trapped {
+                    self.mm(t).vol.no_retreat = true;
+                    return true;
                 }
                 let mm = self.mm(t);
                 mm.vol.trapped = true;
@@ -4387,12 +4415,15 @@ impl Battle {
             }
             // Cute Charm: 30% to infatuate a contact attacker (attract's own gender and Oblivious checks)
             if contact && ta == k.a_cutecharm && self.is_active_alive(p) && cx.chance(3, 10) {
-                self.add_target_volatile(cx, t, p, "attract", am.id, true);
+                self.add_target_volatile(cx, t, p, "attract", am.id, true, p);
             }
             // these four don't check the target's HP in Showdown
             if ta == k.a_cursedbody && self.is_active_alive(p) && self.m(p).vol.disable_turns == 0 && am.id != k.m_struggle
                 && !dex().mv(am.id).has(flags::FUTUREMOVE) && cx.chance(3, 10)
-                && ![Some(p), self.ally_alive(p)].into_iter().flatten().any(|q| self.is_active_alive(q) && self.ability(q) == k.a_aromaveil)
+                && ![Some(p), self.ally_alive(p)].into_iter().flatten().any(|q| {
+                    // Aroma Veil is breakable: the attacker's Mold Breaker move gets past its ally's
+                    self.is_active_alive(q) && self.ability(q) == k.a_aromaveil && !self.ability_ignored(q, Some(p), Some(am.id))
+                })
             {
                 // disable's onStart: the attacker's lastMove (the calling move for one Copycat called), not if it
                 // hasn't moved or that move is out of PP

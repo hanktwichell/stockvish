@@ -872,8 +872,8 @@ impl Battle {
             if let Some(bt) = resist_berry(tit) {
                 let unnerved = self.foes_alive(target).any(|q| self.ability(q) == k.a_unnerve);
                 if bt == am.typ && (tm > 0 || bt == Type::Normal) && !unnerved && am.category != Category::Status {
-                    let ripen = self.ability(target) == k.a_ripen;
-                    m = chain(m, if ripen { 1024 } else { 2048 });
+                    // (Ripen's onEatItem marks it: its own handler below halves the hit again)
+                    m = chain(m, 2048);
                     cx.add(|| format!("|-enditem|{}|{}|[eat]", self.ident(target), dex().item(tit).name));
                     self.consume_item(cx, target);
                 }

@@ -51,6 +51,7 @@ value f.
 | batch 33 | 18 | 200 | 200 | 199 |
 | batch 34 | 18 | 200 | 200 | 200 |
 | batch 35 | 18 | 200 | 200 | 200 |
+| batch 36 | 18 | 200 | 200 | 200 |
 
 ## Fixed so far
 
@@ -478,12 +479,35 @@ value f.
   conditions (not Wide Guard, Quick Guard, Mat Block or Crafty Shield) and fails when neither side has one (a
   failed Court Change doubles the next Temper Flare).
 
+- Batch 36: coverage-fuzz seeds 231 to 270, and the batch-35 seeds' late failures. First runs: 212 (199 / 199 /
+  200), 214 (200 / 200 / 199), 216 (200 / 199 / 200), 224 (200 / 200 / 199), 243 (200 / 200 / 199), 251
+  (199 / 200 / 199) and 255 (199 / 200 / 200); all now 200. 211 (0.999), 262 (0.999) and 158 are the Imprison
+  quirk below.
+  Fixed: Round moved up by an instructed Round isn't doubled (the boost goes on the queued action, not on the
+  Pokémon, so the Round already running stays at 60). Aroma Veil is breakable: a Mold Breaker attacker's move
+  gets past its ally's Aroma Veil when Cursed Body disables it. The end-of-turn handlers are sorted as Showdown
+  collects them (the field's conditions, each side's, then per Pokémon its status, volatiles, ability, item,
+  slot conditions and the terrain's heal): a Future Sight or Wish waiting in a slot takes part in the selection
+  sort and changes how a later speed tie comes out (two Whirlpools between a Ditto and the Pokémon it copied).
+  Ripen's flag follows every berry its holder eats (a Lum Berry after a resist berry clears it). A future move
+  aimed at its user's own position (after an Ally Switch) goes at that slot. An Emergency Exit on hazards during
+  the end-of-turn replacements asks for another switch before the next turn. A status from a move's secondary
+  effect waits for the hit's Update before a status berry cures it, so the attacker's Poison Touch still sees it
+  (Lum Berry, eaten on AfterSetStatus, doesn't wait). Steel Beam made two hits by Parental Bond takes no recoil
+  when it misses. Freeze, Disable, Throat Chop, Heal Block, Taunt, Imprison and Gravity stopping a move end its
+  charge (MoveAborted): a Solar Beam imprisoned on its second turn leaves its user free to choose. Champions'
+  No Retreat on a Pokémon already trapped keeps its volatile silently (its onStart returns nothing), so the next
+  No Retreat fails. The berry Cud Chew brings back does nothing under Magic Room (the item's Eat is suppressed).
+  Encore that changes the target's chosen move gives the new action a random target (resolveAction), which a
+  Stalwart user then tracks.
+  The rerun also turned up 247 (200 / 200 / 199), 251 (another game at 0.999) and 287 (199 / 200 / 200).
+
 ## Known remaining mismatches
 
-One shows up in the 200-game coverage-fuzz runs of seeds 1 to 230 (seed 158, 0.999, game 88; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+Three show up in the 200-game coverage-fuzz runs of seeds 1 to 270 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
-- Imprison on the last active Pokémon (seed 158): Showdown's request hides Imprison's disable from the side's last
+- Imprison on the last active Pokémon (seeds 158, 211 and 262): Showdown's request hides Imprison's disable from the side's last
   active Pokémon (getMoves with restrictData), so a Pokémon whose only move with PP left is imprisoned isn't
   offered Struggle, yet choosing that move is rejected (the validation's getMoves treats it as disabled). It has
   no legal move at all, and Showdown waits; the sim lets it Struggle. Not matched on purpose: it's Showdown's
