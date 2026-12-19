@@ -525,10 +525,13 @@ value f.
   this way still answers a special hit. A second Throat Chop doesn't restart the first's two turns (no
   onRestart). Electric and Psychic Terrain don't boost a semi-invulnerable attacker's move: a Future Sight
   landing while its user is underwater.
+  Seeds 351 to 370: one game, 367 at 0.5. Scrappy's (and Mind's Eye's) ignoring of Ghost immunity is set on the
+  move as it starts (onModifyMove): a Scrappy Double Hit whose user Mummy changes after the first hit still hits
+  the Ghost a second time.
 
 ## Known remaining mismatches
 
-Three show up in the 200-game coverage-fuzz runs of seeds 1 to 350 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
+Three show up in the 200-game coverage-fuzz runs of seeds 1 to 370 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in
 the random games to have shown a mismatch:
 
 - Imprison on the last active Pokémon (seeds 158, 211 and 262): Showdown's request hides Imprison's disable from the side's last

@@ -25,6 +25,8 @@ pub struct ActiveMove {
     pub type_changer: bool,
     pub prankster: bool,
     pub ignore_immunity: bool,
+    /// Scrappy's or Mind's Eye's onModifyMove: Normal and Fighting hit Ghosts for the rest of the move
+    pub scrappy: bool,
     pub will_crit: bool,
     pub sheer_force: bool,
     pub infiltrates: bool,
@@ -61,6 +63,7 @@ impl ActiveMove {
             type_changer: false,
             prankster: false,
             ignore_immunity: m.ignore_immunity.unwrap_or(m.category == Category::Status),
+            scrappy: false,
             will_crit: m.will_crit,
             sheer_force: false,
             infiltrates: false,
@@ -102,7 +105,8 @@ impl Battle {
         }
         let m = self.m(target);
         let sa = self.ability(src);
-        let scrappy = (sa == k.a_scrappy || sa == k.a_mindseye) && matches!(am.typ, Type::Normal | Type::Fighting);
+        // (set on the move: a Scrappy user that Mummy changes after the first hit keeps hitting the Ghost)
+        let scrappy = (am.scrappy || sa == k.a_scrappy || sa == k.a_mindseye) && matches!(am.typ, Type::Normal | Type::Fighting);
         for t in m.cur_types() {
             if t == Type::Typeless {
                 continue;

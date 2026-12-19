@@ -637,6 +637,9 @@ impl Battle {
         if mid == k.m_expandingforce && self.field.terrain == Terrain::Psychic && self.is_grounded(p) {
             am.target = Target::AllAdjacentFoes;
         }
+        if sa == k.a_scrappy || sa == k.a_mindseye {
+            am.scrappy = true;
+        }
         if mid == k.m_curse {
             // onModifyMove: self for non-Ghosts; a Ghost aimed at its own side picks a random foe
             if !self.m(p).has_type(Type::Ghost) {
