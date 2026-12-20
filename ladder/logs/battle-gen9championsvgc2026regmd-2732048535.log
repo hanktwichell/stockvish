@@ -1,0 +1,122 @@
+|t:|1797800632
+|gametype|doubles
+|player|p1|Stockvishy|101|1300
+|player|p2|Opponent|101|1440
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797800657
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797800668
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|178/207
+|move|p1a: Salamence|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|10/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|cant|p1b: Rillaboom|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|15/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|190/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797800678
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|87/100
+|move|p1a: Salamence|Hyper Voice|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Froslass|84/100
+|-damage|p2b: Rillaboom|68/100
+|move|p2a: Froslass|Blizzard|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|2
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|50/207
+|faint|p1a: Salamence
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|90/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|74/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|62/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800678
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|turn|3
+|
+|t:|1797800684
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|121/157
+|move|p1b: Rillaboom|Grassy Glide|p2a: Froslass
+|-damage|p2a: Froslass|65/100
+|cant|p1a: Sneasler|flinch
+|move|p2a: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-crit|p1a: Sneasler
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|71/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|80/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800684
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|turn|4
+|
+|t:|1797800688
+|move|p2a: Froslass|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|125/198
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-crit|p1a: Heatran
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Opponent

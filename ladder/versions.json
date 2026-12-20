@@ -35,6 +35,34 @@
    "evidence": "Showdown's sim, closed sheets, held-out ladder teams: the 2 s search with the new networks beat A 36-24 (60 games); the same with pick=max beat it 50-30 (80 games, 62.5%, CI 51.5-72.3)"
   },
   {
+   "version": "1.2",
+   "start": null,
+   "end": null,
+   "accounts": [],
+   "engine": "f732bc5",
+   "player": "The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior",
+   "arms": {
+    "greedy": "style greedy",
+    "lookahead": "style lookahead",
+    "minimax": "style minimax",
+    "aggressive": "style aggressive",
+    "cautious": "style cautious",
+    "erratic": "style erratic"
+   },
+   "pilots": {
+    "greedy": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=MEM:pick=max:style=greedy",
+    "lookahead": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=MEM:style=lookahead",
+    "minimax": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=MEM:style=minimax",
+    "aggressive": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=MEM:style=aggressive",
+    "cautious": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=MEM:style=cautious",
+    "erratic": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=MEM:style=erratic"
+   },
+   "team": "rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck",
+   "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious",
+   "evidence": "Engine agent: each style against the teambuilder's version of the same style in Showdown's simulator (closed sheets, 40 games): cautious 34-6, erratic 34-6, lookahead 31-9, aggressive 30-10, greedy 29-11, minimax 25-15. greedy (v1.2) against 1.1's candidate on four repeat opponents: 148-52 against 136-64. Local check: 5-1 against the harness heuristic, 0 fallbacks",
+   "notes": "Not started yet."
+  },
+  {
    "version": "pilots",
    "kind": "pilots",
    "label": "Pilot campaign",
