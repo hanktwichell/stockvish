@@ -26,6 +26,19 @@ export interface FinderOptions {
   include?: string[];
   /** Species to leave out. */
   exclude?: string[];
+  /**
+   * Test this exact team instead of searching (testTeam()): it plays every metagame team, and the
+   * result lists each matchup and the metagame Pokémon that threaten it most.
+   */
+  mine?: PokemonSet[];
+}
+export interface Threat {
+  species: string;
+  /** Your Pokémon that lose the 1-on-1 to it / beat it. */
+  beats: string[];
+  answers: string[];
+  /** Share of metagame teams that bring it (0-100). */
+  share: number;
 }
 export interface FoundTeam {
   species: string[];
@@ -37,6 +50,8 @@ export interface FoundTeam {
   highlights: string[];
   bestMatchups: string[];
   worstMatchups: string[];
+  /** Every metagame team played, worst first (testTeam() only). */
+  matchups?: { species: string[]; source: string; win: number }[];
 }
 export interface FinderResult {
   format: string;
@@ -45,6 +60,8 @@ export interface FinderResult {
   meta: string[][];
   /** Where each metagame team came from: "Tzegu, 1st at METAVGC ARENA #8 (2026-12-19)", or "" if sampled from usage. */
   metaSource?: string[];
+  /** The metagame Pokémon your team handles worst (testTeam() only). */
+  threats?: Threat[];
   games: number;
   ms: number;
 }
@@ -272,8 +289,6 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     return pool.findIndex(p => p.species === sp.name || (p.base === factory.baseSpeciesOf(sp.name) && !sp.isMega));
   }).filter(i => i >= 0);
 
-  onProgress?.('Calculating matchups across the metagame', 0.06);
-  const { m } = poolTable(format.id, pool);
   const rng = makeRng(20261219);
   // Metagame: up to half recent tournament teams (newest first, no repeats), the rest sampled from
   // usage, interleaved so the test games (the first simMeta) cover both kinds.
@@ -295,6 +310,19 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     if (i < real.length) { meta.push(real[i]); metaSource.push(realSource[i]); metaShort.push(realShort[i]); }
     if (i < sampled.length) { meta.push(sampled[i]); metaSource.push(''); metaShort.push(''); }
   }
+  // Testing a given team: its exact sets join the pool (after the metagame is drawn, so they're not in it).
+  const mineIdx: number[] = [];
+  for (const [k, set] of (opts.mine || []).entries()) {
+    const sp = factory.dex.species.get(set.species);
+    if (!sp.exists) throw new Error(`Unknown Pokémon: ${set.species}`);
+    const entry = factory.entriesFor(sp.name)[0];
+    pool.push({ key: `mine:${k}`, species: set.species, base: factory.baseSpeciesOf(sp.name), set, usage: entry?.usage || 0.001,
+      entry: entry || { species: sp.name, usage: 0.001, abilities: [], items: [], spreads: [], moves: [], teras: [], teammates: [] }, mega: !!sp.isMega, restricted: isRestricted(factory.dex, sp.name), speed: 0 });
+    mineIdx.push(pool.length - 1);
+  }
+
+  onProgress?.('Calculating matchups across the metagame', 0.06);
+  const { m } = poolTable(format.id, pool);
 
   // Fast fitness: average heuristic advantage against the metagame teams + composition.
   const fitCache = new Map<string, number>();
@@ -363,7 +391,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       return best;
     });
   };
-  const anchors = includeIdx.length ? [includeIdx] : [[] as number[], ...pool.map((_, i) => [i]).slice(0, Q.top * 2)];
+  const testing = mineIdx.length > 0;
+  const anchors = testing ? [] : includeIdx.length ? [includeIdx] : [[] as number[], ...pool.map((_, i) => [i]).slice(0, Q.top * 2)];
   const found = new Map<string, number[]>();
   anchors.forEach((anchor, k) => {
     for (const t of beamSearch(anchor, includeIdx.length ? Q.beam * 2 : Q.beam)) found.set([...t].sort((a, b) => a - b).join(','), t);
@@ -371,8 +400,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   });
   const teams = [...found.values()].sort((a, b) => fitness(b) - fitness(a));
   // Keep the finalists diverse: no two teams sharing 5 of 6 members.
-  const finalists: number[][] = [];
-  for (const t of teams) {
+  const finalists: number[][] = testing ? [mineIdx] : [];
+  for (const t of testing ? [] : teams) {
     if (finalists.some(f => f.filter(x => t.includes(x)).length >= 4)) continue;
     finalists.push(t);
     if (finalists.length >= Q.top) break;
@@ -380,12 +409,13 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
 
   // Simulated games against the metagame, with both sides picking by the preview heuristic.
   onProgress?.('Playing test games against the metagame', 0.4);
-  const simMeta = meta.slice(0, Q.simMeta);
+  const simMeta = testing ? meta : meta.slice(0, Q.simMeta);
+  const gamesPer = testing ? Q.games * 2 : Q.games;
   const items: GameItem[] = [];
   const index: { t: number; o: number }[] = [];
   let seed = 1;
   const itemsFixed = (team: number[]) => fixItems(factory, pool, team);
-  const finalistSets = finalists.map(itemsFixed);
+  const finalistSets = testing ? [opts.mine!.map(x => ({ ...x, name: x.name || x.species }))] : finalists.map(itemsFixed);
   const metaSets = simMeta.map(itemsFixed);
   for (const [ti, t] of finalists.entries()) {
     for (const [oi, o] of simMeta.entries()) {
@@ -395,7 +425,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       metaSets[oi].forEach((s, k) => speed.set(s, pool[o[k]].speed));
       const { myOpts, theirOpts, heur } = heuristicMatrix(mSub, finalistSets[ti], metaSets[oi], s => speed.get(s) || 100, format.pickedTeamSize);
       const nash = solveZeroSum(heur, 400);
-      for (let g = 0; g < Q.games; g++) {
+      for (let g = 0; g < gamesPer; g++) {
         const r = makeRng(seed * 31);
         const pickIdx = (probs: number[]) => { let x = r(); let i = 0; while (i < probs.length - 1 && (x -= probs[i]) > 0) i++; return i; };
         const mo = myOpts[pickIdx(nash.row)], po = theirOpts[pickIdx(nash.col)];
@@ -428,6 +458,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       highlights: composition(pool, t).notes,
       bestMatchups: sorted.slice(0, 2).map(x => `${Math.round(x.w * 100)}% vs ${name(x.o)}`),
       worstMatchups: sorted.slice(-2).reverse().map(x => `${Math.round(x.w * 100)}% vs ${name(x.o)}`),
+      ...(testing ? { matchups: [...per].sort((a, b) => a.w - b.w).map(x => ({ species: x.o.map(i => pool[i].species), source: metaSource[meta.indexOf(x.o)] || '', win: Math.round(x.w * 1000) / 10 })) } : {}),
     };
   }).sort((a, b) => b.winRate + 20 * b.fitness - (a.winRate + 20 * a.fitness));
   return {
@@ -436,9 +467,33 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     teams: out,
     meta: meta.map(o => o.map(i => pool[i].species)),
     metaSource,
+    ...(testing ? { threats: threatsTo(pool, m, mineIdx, meta) } : {}),
     games: items.length,
     ms: Date.now() - t0,
   };
+}
+
+/**
+ * The metagame Pokémon a team handles worst: for each one the metagame brings, which of the team's
+ * Pokémon lose the 1-on-1 to it and which beat it (from the damage and speed table), ranked by
+ * losers minus answers, weighted by how often the metagame brings it.
+ */
+function threatsTo(pool: PoolMon[], m: number[][], team: number[], meta: number[][]): Threat[] {
+  const count = new Map<number, number>();
+  for (const o of meta) for (const j of new Set(o)) count.set(j, (count.get(j) || 0) + 1);
+  const out = [...count.entries()].map(([j, n]) => {
+    const beats = team.filter(i => m[i][j] < -0.3).map(i => pool[i].species);
+    const answers = team.filter(i => m[i][j] > 0.3).map(i => pool[i].species);
+    return { species: pool[j].species, beats, answers, share: Math.round(n / meta.length * 100), danger: (beats.length - answers.length) * Math.sqrt(n / meta.length) };
+  });
+  return out.filter(t => t.beats.length > t.answers.length).sort((a, b) => b.danger - a.danger).slice(0, 8)
+    .map(({ danger, ...t }) => t);
+}
+
+/** How a given team does against the regulation's metagame (recent tournament teams included). */
+export function testTeam(formatId: string, mine: PokemonSet[], quality: FinderOptions['quality'], onProgress?: (msg: string, frac: number) => void) {
+  if (mine.length < 4) throw new Error('Paste at least four Pokémon to test a team.');
+  return findTeams(formatId, { quality, mine }, onProgress);
 }
 
 /** Resolve Item Clause conflicts by giving later members their next most common item. */

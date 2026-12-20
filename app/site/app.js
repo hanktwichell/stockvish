@@ -101,6 +101,7 @@ async function init() {
   renderSavedTeams();
   $('#opp-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.oppPaste', $('#opp-paste').value); parseOpp(); }, 400));
   $('#find-teams').addEventListener('click', findTeams);
+  $('#test-team').addEventListener('click', testMyTeam);
   $('#analyse-preview').addEventListener('click', analysePreview);
   $('#best-move').addEventListener('click', bestMove);
   $('#replay-load').addEventListener('click', loadReplay);
@@ -110,6 +111,7 @@ async function init() {
   $('#player-name').value = localStorage.getItem('vgc.player') || '';
   $('#next-turn').addEventListener('click', nextTurn);
   $('#share-position').addEventListener('click', sharePosition);
+  $$('[data-record]').forEach(b => b.addEventListener('click', () => recordBoardGame(b.dataset.record)));
   $('#compare-engines').addEventListener('click', compareEngines);
   $('#opp-notes').addEventListener('input', debounce(saveOppNotes, 400));
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
@@ -271,18 +273,112 @@ function renderOppNotes() {
   S.oppNotesKey = key;
   const n = allOppNotes()[key];
   $('#opp-notes').value = n?.text || '';
-  $('#opp-notes-status').textContent = n?.text ? `saved ${new Date(n.at).toLocaleDateString()}` : '';
+  const games = n?.games || [];
+  $('#opp-notes-status').textContent = [games.length ? `${games.length} game${games.length > 1 ? 's' : ''} logged` : '', n?.text ? `saved ${new Date(n.at).toLocaleDateString()}` : ''].filter(Boolean).join(' · ');
+  $('#opp-history').innerHTML = historyHtml(games);
+  $$('[data-del-game]', $('#opp-history')).forEach(b => b.addEventListener('click', () => deleteOppGame(Number(b.dataset.delGame))));
   // Seen this team before: open the notes so they're not missed.
-  if (n?.text) $('#opp-notes-wrap').open = true;
+  if (n?.text || games.length) $('#opp-notes-wrap').open = true;
 }
 function saveOppNotes() {
   const key = S.oppNotesKey;
   if (!key) return;
   const all = allOppNotes();
   const text = $('#opp-notes').value;
-  if (text.trim()) all[key] = { text, at: Date.now() }; else delete all[key];
+  const games = all[key]?.games || [];
+  if (text.trim() || games.length) all[key] = { text, at: Date.now(), games }; else delete all[key];
   localStorage.setItem('vgc.oppNotes', JSON.stringify(all));
   $('#opp-notes-status').textContent = text.trim() ? 'saved' : '';
+}
+
+/*
+ * Opponent history: what this team brought and led in your past games against it, from the board
+ * ("I won" / "I lost" under the board) or from an imported replay. Team preview shows their usual
+ * lead and starts the board with it.
+ */
+function addOppGame(key, game) {
+  if (!key) return;
+  const all = allOppNotes();
+  const e = all[key] || { text: '', at: Date.now() };
+  e.games = [...(e.games || []), game].slice(-30);
+  e.at = Date.now();
+  all[key] = e;
+  localStorage.setItem('vgc.oppNotes', JSON.stringify(all));
+  if (key === oppNotesKey()) renderOppNotes();
+}
+function deleteOppGame(i) {
+  const key = S.oppNotesKey, all = allOppNotes();
+  if (!all[key]?.games) return;
+  all[key].games.splice(i, 1);
+  if (!all[key].games.length && !all[key].text?.trim()) delete all[key];
+  localStorage.setItem('vgc.oppNotes', JSON.stringify(all));
+  renderOppNotes();
+}
+/** Their leads by how often they used them, and how often each Pokémon came, over the logged games. */
+function oppTendencies(games) {
+  const leads = new Map(), brought = new Map();
+  for (const g of games) {
+    if (g.theirLead?.length) {
+      const k = [...g.theirLead].sort().join(' + ');
+      leads.set(k, { lead: g.theirLead, n: (leads.get(k)?.n || 0) + 1 });
+    }
+    for (const sp of g.theirBrought || []) brought.set(sp, (brought.get(sp) || 0) + 1);
+  }
+  return { games: games.length, leads: [...leads.values()].sort((a, b) => b.n - a.n), brought: [...brought.entries()].sort((a, b) => b[1] - a[1]) };
+}
+function historyHtml(games) {
+  if (!games.length) return '';
+  const t = oppTendencies(games);
+  const won = games.filter(g => g.result === 'W').length, lost = games.filter(g => g.result === 'L').length;
+  const res = { W: 'won', L: 'lost' };
+  return `<div class="opp-history small">
+    <p><b>${games.length} game${games.length > 1 ? 's' : ''} against this team</b>${won + lost ? ` · you ${won}–${lost}` : ''}</p>
+    ${t.leads.length ? `<p>Their leads: ${t.leads.map(l => `${l.lead.map(esc).join(' + ')} <span class="muted">×${l.n}</span>`).join(', ')}</p>` : ''}
+    ${t.brought.length ? `<p>Brought: ${t.brought.map(([sp, n]) => `${esc(sp)} <span class="muted">${n}/${games.length}</span>`).join(', ')}</p>` : ''}
+    <details><summary>Each game</summary><ul class="game-log">${games.map((g, i) => `<li>${new Date(g.at).toLocaleDateString()}${g.vs ? ` vs ${esc(g.vs)}` : ''}: they led ${(g.theirLead || []).map(esc).join(' + ') || '?'}${g.theirBrought?.length ? `, brought ${g.theirBrought.map(esc).join(', ')}` : ''}; you led ${(g.myLead || []).map(esc).join(' + ') || '?'}${res[g.result] ? ` — you ${res[g.result]}` : ''} <button class="small link" data-del-game="${i}" title="Remove this game from the log">×</button></li>`).join('')}</ul></details>
+  </div>`;
+}
+/** The preview cards' line on past games, and the lead the board should start them with. */
+function historyForPreview() {
+  const games = allOppNotes()[oppNotesKey()]?.games || [];
+  if (!games.length) return { html: '', lead: null };
+  const t = oppTendencies(games);
+  const names = S.opp.team.map(x => x.species);
+  const usual = t.leads.find(l => l.lead.every(sp => names.some(n => samePokemon(n, sp))));
+  const lead = usual ? usual.lead.map(sp => names.find(n => samePokemon(n, sp))) : null;
+  return {
+    lead,
+    html: `<p class="notice small">From your notes: ${games.length} game${games.length > 1 ? 's' : ''} against this team.${usual ? ` They led <b>${usual.lead.map(esc).join(' + ')}</b> in ${usual.n} of ${games.length}; “Start with this” puts that lead on the board.` : ''}${t.brought.length ? ` Usually brought: ${t.brought.filter(([, n]) => n * 2 >= games.length).map(([sp]) => esc(sp)).join(', ')}.` : ''}</p>`,
+  };
+}
+const actives = mons => [0, 1].map(slot => mons.find(m => m.slot === slot && !m.fainted)?.species).filter(Boolean);
+/** Log the game on the board against this opponent team: both leads (from turn 1) and what they've shown. */
+function recordBoardGame(result) {
+  const b = S.board;
+  if (!b) return;
+  const leads = b.leads || { mine: actives(b.mine.mons), opp: actives(b.opp.mons) };
+  const seen = m => m.brought === true || m.slot !== null || m.fainted || m.hp < 100;
+  addOppGame(oppNotesKey(), {
+    at: Date.now(), source: 'board', result,
+    theirLead: leads.opp, theirBrought: b.opp.mons.filter(seen).map(m => m.species),
+    myLead: leads.mine, myBrought: b.mine.mons.filter(m => m.brought).map(m => m.species),
+  });
+  $('#record-status').textContent = 'Logged in your notes on this opponent.';
+  setTimeout(() => { $('#record-status').textContent = ''; }, 4000);
+}
+/** Log an imported replay's game against the opponent's team (from the chosen player's side). */
+function recordReplayGame() {
+  const r = S.replay, me = S.replaySide, opp = 1 - me;
+  const first = r.turns[0], last = r.turns[r.turns.length - 1];
+  const lead = side => first.sides[side].mons.filter(m => m.slot !== null).sort((a, b) => a.slot - b.slot).map(m => m.species);
+  const brought = side => last.sides[side].mons.filter(m => m.brought).map(m => m.species);
+  const key = `${r.formatId}:${r.teams[opp].map(baseId).sort().join(',')}`;
+  addOppGame(key, {
+    at: Date.now(), source: 'replay', vs: r.players[opp], result: r.winner ? (r.winner === r.players[me] ? 'W' : 'L') : '',
+    theirLead: lead(opp), theirBrought: brought(opp), myLead: lead(me), myBrought: brought(me),
+  });
+  $('#replay-note').textContent = 'Saved to notes ✓';
+  $('#replay-note').disabled = true;
 }
 
 /* ---------------- replay import ---------------- */
@@ -411,6 +507,7 @@ function renderReplay() {
       <label class="field-inline">Turn <input id="replay-turn" type="range" min="1" max="${r.turns.length}" value="${k}"> <b>${k}</b> / ${r.turns.length}</label>
       <button id="replay-apply" class="primary">Put turn ${k} on the board</button>
       <button id="replay-review" title="Run the engine on every turn and grade each play, like a chess engine's game review">Review ${esc(r.players[me] || 'this player')}'s game</button>
+      <button id="replay-note" title="Log this game's leads and brought Pokémon in your notes on ${esc(r.players[1 - me] || 'the opponent')}'s team">Save to notes on ${esc(r.players[1 - me] || 'opponent')}'s team</button>
     </div>
     <div class="two-col small">
       <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out.</span>'}</div>
@@ -421,6 +518,7 @@ function renderReplay() {
   $('#replay-turn').addEventListener('input', e => { S.replayTurn = Number(e.target.value); renderReplay(); });
   $('#replay-apply').addEventListener('click', applyReplayTurn);
   $('#replay-review').addEventListener('click', reviewReplay);
+  $('#replay-note').addEventListener('click', recordReplayGame);
 }
 
 const GRADES = {
@@ -595,6 +693,8 @@ async function applyReplayTurn() {
   };
   S.board = { turn: snap.turn, leadTurn: false, field: snap.field, mine: sideBoard(snap.sides[me], S.my.team, true), opp: sideBoard(snap.sides[opp], S.opp.team, false) };
   S.board.fromReplay = { turn: snap.turn, actions: snap.actions[me], player: r.players[me] };
+  const lead = side => r.turns[0].sides[side].mons.filter(m => m.slot !== null).sort((a, b) => a.slot - b.slot).map(m => m.species);
+  S.board.leads = { mine: lead(me), opp: lead(opp) };
   const notes = [];
   if (everMine.size < 4) notes.push(`Only ${everMine.size} of your Pokémon came out in this game. Set the others you brought to “Bench (brought)”.`);
   $('#board-card').classList.remove('hidden');
@@ -643,6 +743,48 @@ async function findTeams() {
 }
 
 /* ---------------- tournament teams (from teambuilder/) ---------------- */
+
+/**
+ * Test the team in "Your team" (Battle Assistant) against this regulation's metagame: its win rate
+ * against every metagame team (recent tournament teams included), worst first, and the metagame
+ * Pokémon it handles worst.
+ */
+async function testMyTeam() {
+  const out = $('#finder-results');
+  if (!S.my.team.length) {
+    out.innerHTML = `<div class="card error">Paste your team under <b>Your team</b> in the Battle Assistant first; this tests that team.</div>`;
+    return;
+  }
+  out.innerHTML = '';
+  let r;
+  try {
+    r = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, team: S.my.team }, $('#finder-progress'), $('#test-team'));
+  } catch { return; }
+  const t = r.teams[0];
+  const pctClass = w => w >= 60 ? 'good' : w <= 40 ? 'bad' : '';
+  out.innerHTML = `<div class="card test-team">
+    <h2>Your team against the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame</h2>
+    <div class="row"><span class="big-num">${t.winRate}%</span><span class="muted">simulated win rate over ${r.games} games against ${t.matchups.length} metagame teams</span></div>
+    <div class="team-strip">${t.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
+    <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
+    <div class="result-grid">
+      <div>
+        <h3>Biggest threats</h3>
+        ${r.threats.length ? `<table><tr><th>Their Pokémon</th><th>Beats</th><th>Your answers</th><th class="num">Teams</th></tr>
+        ${r.threats.map(x => `<tr><td>${showdownSprite(x.species)}${esc(x.species)}</td><td class="small">${x.beats.map(esc).join(', ')}</td><td class="small">${x.answers.map(esc).join(', ') || '<span class="bad-text">none</span>'}</td><td class="num">${x.share}%</td></tr>`).join('')}
+        </table>
+        <p class="muted small">From one-on-one damage and speed: “Beats” = your Pokémon that lose to it, “answers” = yours that win. Teams = share of the metagame teams that bring it.</p>` : '<p class="muted">Nothing in this metagame beats more of your team than it answers.</p>'}
+      </div>
+      <div>
+        <h3>Every matchup <span class="muted small">worst first</span></h3>
+        <table><tr><th>Team</th><th class="num">You win</th></tr>
+        ${t.matchups.map(x => `<tr><td class="small">${x.species.map(esc).join(', ')}<div class="muted">${x.source ? esc(x.source) : 'sampled from usage'}</div></td><td class="num"><span class="pill ${pctClass(x.win)}">${x.win}%</span></td></tr>`).join('')}
+        </table>
+        <p class="muted small">Win rates come from simulated games with both sides picking their bring and lead by the preview model; ${t.matchups.length ? Math.round(r.games / t.matchups.length) : 0} games per matchup, so treat single matchups as rough. Deeper search depth plays more.</p>
+      </div>
+    </div>
+  </div>`;
+}
 
 async function loadCurated() {
   const out = $('#curated');
@@ -750,11 +892,13 @@ async function analysePreview() {
     r = await runJob('/api/jobs/preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team, quality: $('#quality').value }, $('#preview-progress'), $('#analyse-preview'));
   } catch { return; }
   const best = r.mine[0];
+  const hist = historyForPreview();
   const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.winChance}%</td><td class="num">${p.mix}%</td>${mine ? `<td><button class="small" data-lead="${i}">Start with this</button></td>` : ''}</tr>`;
   out.innerHTML = `
   <div class="card">
     <h2>Team preview</h2>
     <p class="recommend">Bring <b>${[...best.lead, ...best.back].map(esc).join(', ')}</b> and lead <b>${best.lead.map(esc).join(' + ')}</b> <span class="muted">(simulated win chance ${best.winChance}%)</span></p>
+    ${hist.html}
     <div class="result-grid">
       <div>
         <h3>Your options</h3>
@@ -768,7 +912,7 @@ async function analysePreview() {
     </div>
     ${matchupDetails(r.table)}
   </div>`;
-  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], r.opponent[0])));
+  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0])));
 }
 
 /* ---------------- battle board ---------------- */
@@ -790,6 +934,7 @@ function startBoard(pick, oppPick) {
   S.board = { turn: 1, leadTurn: true, field: { weather: '', weatherTurns: 5, terrain: '', terrainTurns: 5, trickRoom: 0, gravity: 0 },
     mine: { mons: mine, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 },
     opp: { mons: opp, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 } };
+  S.board.leads = { mine: actives(mine), opp: actives(opp) };
   $('#board-card').classList.remove('hidden');
   renderBoard();
   $('#board-card').scrollIntoView({ behavior: 'smooth' });
@@ -954,6 +1099,7 @@ function setPosition(side, i, pos) {
     m.slot = null;
     m.brought = false;
   }
+  if (S.board.turn === 1) S.board.leads = { mine: actives(S.board.mine.mons), opp: actives(S.board.opp.mons) };
   renderBoard();
 }
 
@@ -1308,10 +1454,12 @@ async function rustPreview() {
   const oppPicks = theirs && !theirs.error ? pickList(theirs, pos.theirs.team) : [];
   const best = teamPick(r.choice, pos.team);
   const pct = v => `${Math.round(v * 1000) / 10}%`;
+  const hist = historyForPreview();
   out.innerHTML = `
   <div class="card">
     <h2>Team preview <span class="tag la">Rust engine</span></h2>
     <p class="recommend">Bring <b>${[...best.lead, ...best.back].map(esc).join(', ')}</b> and lead <b>${best.lead.map(esc).join(' + ')}</b> <span class="muted">(win chance ${pct(r.value ?? r.p1_win)})</span></p>
+    ${hist.html}
     <div class="result-grid">
       <div>
         <h3>Your options</h3>
@@ -1330,7 +1478,7 @@ async function rustPreview() {
     </div>
     ${matchupDetails(pos.table)}
   </div>`;
-  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], oppPicks[0])));
+  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
 }
 
 async function rustBestMove() {
@@ -1557,6 +1705,7 @@ async function bestMove() {
     <h2>Best move — turn ${S.board.turn}</h2>
     <p class="recommend">${top.labels.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
     ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+    ${top.worstReply && top.score - top.worst >= 3 ? `<p class="small risk">Watch out for: <b>${top.worstReply.map(esc).join(' / ')}</b>. Against that reply this play drops to ${top.worst} (from ${top.score} on average).</p>` : ''}
     ${r.notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join('')}
     ${replayCompare(r)}
     <div class="result-grid">
@@ -1564,9 +1713,9 @@ async function bestMove() {
         <h3>Your options</h3>
         <table><tr><th>Play</th><th class="num">Position</th><th class="num">Worst case</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${r.best.map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}${a.lookahead ? '<span class="tag la" title="Scored two turns deep: this turn plus the best replies on the next">2 turns</span>' : ''}</td>
-          <td class="num">${bar(a.score)}${a.score}</td><td class="num">${a.worst}</td><td class="num">${a.winChance !== undefined ? a.winChance + '%' : '—'}</td><td class="num">${a.mix}%</td></tr>`).join('')}
+          <td class="num">${bar(a.score)}${a.score}</td><td class="num"${a.worstReply ? ` title="If they play ${esc(a.worstReply.join(' / '))}"` : ''}>${a.worst}</td><td class="num">${a.winChance !== undefined ? a.winChance + '%' : '—'}</td><td class="num">${a.mix}%</td></tr>`).join('')}
         </table>
-        <p class="muted small">Position = expected board score after the turn (50 = even) against the opponent's best mix of replies. Worst case = the score against their most punishing likely reply. Win chance = games played out from there by the engine's own players. Mix = how often the game-theory optimal strategy picks this play. Plays tagged “2 turns” were also scored on the turn after, against both sides' best follow-ups. ${r.sims.toLocaleString()} simulations, ${(r.ms / 1000).toFixed(1)}s.</p>
+        <p class="muted small">Position = expected board score after the turn (50 = even) against the opponent's best mix of replies. Worst case = the score against their most punishing likely reply (hover it to see which). Win chance = games played out from there by the engine's own players. Mix = how often the game-theory optimal strategy picks this play. Plays tagged “2 turns” were also scored on the turn after, against both sides' best follow-ups. ${r.sims.toLocaleString()} simulations, ${(r.ms / 1000).toFixed(1)}s.</p>
       </div>
       <div>
         <h3>Opponent's likely plays</h3>

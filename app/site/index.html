@@ -51,6 +51,7 @@
             <input id="exclude" list="species-list" placeholder="e.g. Incineroar">
           </label>
           <button id="find-teams" class="primary">Find best teams</button>
+          <button id="test-team" title="Test the team pasted under “Your team” in the Battle Assistant against this metagame">Test my team</button>
         </div>
         <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
@@ -108,6 +109,7 @@
             <div id="opp-team" class="team-strip"></div>
             <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
               <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)."></textarea>
+              <div id="opp-history"></div>
             </details>
           </div>
         </div>
@@ -136,6 +138,13 @@
           <span id="share-status" class="muted small"></span>
         </div>
         <p class="muted small">After each turn, update HP, boosts and the field, then ask again. “Next turn” counts down durations for you.</p>
+        <div class="row small">
+          <span class="muted">Game over? Log it in your notes on this opponent:</span>
+          <button class="small" data-record="W">I won</button>
+          <button class="small" data-record="L">I lost</button>
+          <button class="small" data-record="">Unfinished</button>
+          <span id="record-status" class="muted"></span>
+        </div>
         <div id="move-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
       <div id="move-results"></div>
