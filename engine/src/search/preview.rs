@@ -92,6 +92,49 @@ impl PreviewResult {
     }
 }
 
+thread_local! {
+    // What this opponent did at earlier team previews with this team (the client's per-opponent memory): their
+    // games, and how often each pair of preview indexes led and each index was brought. `preview_search` mixes the
+    // distribution it implies into its model of the opponent's choice, by n / (n + 3).
+    pub static OPP_PREVIEW_HISTORY: std::cell::RefCell<Option<PreviewHistory>> = const { std::cell::RefCell::new(None) };
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct PreviewHistory {
+    pub n: f32,
+    pub leads: Vec<((u8, u8), f32)>,
+    pub brought: [f32; 6],
+}
+
+impl PreviewHistory {
+    /// The opponent's choices as the history predicts them: each option's lead pair by how often it led
+    /// (+0.25 for a pair never seen), times the odds of its four being the ones brought.
+    pub fn probs(&self, opts: &[TeamChoice]) -> Vec<f32> {
+        let n = self.n.max(0.0);
+        let rate = |i: u8| ((self.brought.get(i as usize).copied().unwrap_or(0.0) + 2.0 / 3.0) / (n + 1.0)).clamp(0.02, 0.98);
+        let lead_w = |a: u8, b: u8| {
+            let (x, y) = (a.min(b), a.max(b));
+            0.25 + self.leads.iter().filter(|(p, _)| (p.0.min(p.1), p.0.max(p.1)) == (x, y)).map(|(_, c)| *c).sum::<f32>()
+        };
+        let mut q: Vec<f32> = opts
+            .iter()
+            .map(|t| {
+                let t = t.0;
+                let mut w = lead_w(t[0], t[1]);
+                for i in 0..6u8 {
+                    w *= if t.contains(&i) { rate(i) } else { 1.0 - rate(i) };
+                }
+                w
+            })
+            .collect();
+        let z: f32 = q.iter().sum();
+        if z > 0.0 {
+            q.iter_mut().for_each(|x| *x /= z);
+        }
+        q
+    }
+}
+
 /// `horizon`: turns a playout runs before the evaluation scores it (30: in effect to the end).
 /// With `human` > 0, the opponent brings and leads as human players do (`human::HumanModel::preview_probs`) with that
 /// probability, and plays its best otherwise (a restricted Nash response, as in the turn search).
@@ -100,10 +143,21 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
     let (rows, cols) = (mine.len(), theirs.len());
-    let q_human: Vec<f32> = match super::human::model() {
+    let mut q_human: Vec<f32> = match super::human::model() {
         Some(hm) if human > 0.0 => hm.preview_probs_search(b, 1 - side, &theirs),
         _ => vec![],
     };
+    if let Some(h) = OPP_PREVIEW_HISTORY.with(|x| x.borrow().clone()) {
+        if h.n > 0.0 && b.sides[1 - side].n == 6 && human > 0.0 {
+            let qh = h.probs(&theirs);
+            let w = h.n / (h.n + 3.0);
+            q_human = if q_human.len() == qh.len() {
+                q_human.iter().zip(&qh).map(|(a, c)| (1.0 - w) * a + w * c).collect()
+            } else {
+                qh
+            };
+        }
+    }
     let lam = if q_human.is_empty() { 0.0 } else { human.min(1.0) };
     let n = rows * cols;
     let mut sum = vec![0f64; n];
@@ -255,4 +309,25 @@ pub fn heuristic_preview(b: &Battle, side: usize, rng: &mut Xoshiro) -> TeamChoi
         pick[k] = k as u8;
     }
     TeamChoice(pick)
+}
+
+#[cfg(test)]
+mod history_tests {
+    use super::*;
+
+    #[test]
+    fn history_favours_the_leads_and_picks_seen() {
+        // 4 games: led 0+1 every time, brought 0, 1, 2, 3 every time
+        let h = PreviewHistory { n: 4.0, leads: vec![((0, 1), 4.0)], brought: [4.0, 4.0, 4.0, 4.0, 0.0, 0.0] };
+        let opts = preview_options(6);
+        let q = h.probs(&opts);
+        let (best, _) = q.iter().enumerate().max_by(|a, b| a.1.partial_cmp(b.1).unwrap()).unwrap();
+        let t = opts[best].0;
+        assert!((t[0], t[1]) == (0, 1) || (t[0], t[1]) == (1, 0));
+        let mut back = [t[2], t[3]];
+        back.sort();
+        assert_eq!(back, [2, 3]);
+        assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+        assert!(q[best] > 0.2, "{}", q[best]);
+    }
 }

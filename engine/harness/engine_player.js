@@ -183,6 +183,19 @@ function legalize(choice, request) {
 const toIDLocal = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** The opponent's name and their six at team preview, from the room's log (null before the preview). */
+/** A memory entry's leads and brought counts by the opponent's preview indexes (`oppPreview` for the engine). */
+function previewHistory(entry, pokemon) {
+  const {baseId} = require('./opp_memory');
+  const idx = new Map(pokemon.map((p, i) => [baseId(p.baseSpecies || p.species), i]));
+  const leads = [];
+  for (const [pair, c] of Object.entries(entry.leads || {})) {
+    const [a, b] = pair.split('+').map(x => idx.get(x));
+    if (a !== undefined && b !== undefined) leads.push([a, b, c]);
+  }
+  const brought = pokemon.map(p => (entry.brought || {})[baseId(p.baseSpecies || p.species)] || 0);
+  return {n: entry.n, leads, brought};
+}
+
 function oppIdentity(ctx) {
   const lines = (ctx.log && ctx.log()) || [];
   const foe = ctx.side === 'p1' ? 'p2' : 'p1';
@@ -254,6 +267,11 @@ function enginePlayer(o = {}) {
     const state = m.sb.build(request, m.inf ? m.inf.forState(m.sb.tracker) : null);
     if (!state) return {why: 'no state'};
     const e = await engine();
+    // v1.2: what this opponent did at earlier previews with this team, as preview indexes of their side
+    if (request.teamPreview && m.memEntry && m.memEntry.n > 0) {
+      const opp = state.sides && state.sides[ctx.side === 'p1' ? 1 : 0];
+      if (opp && opp.pokemon) state.oppPreview = previewHistory(m.memEntry, opp.pokemon);
+    }
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;

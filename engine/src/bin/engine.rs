@@ -190,6 +190,10 @@ fn main() {
                 } else if cmd == "teampreview" {
                     log_odds = prior_odds;
                     last = None;
+                    // the client's memory of this opponent's earlier previews (`oppPreview`: n, leads [[i, j, count]...],
+                    // brought [count per preview index])
+                    let hist = state_hist(parsed.as_ref().ok());
+                    vgc::search::preview::OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = hist);
                     let words: Vec<&str> = tail.split_whitespace().collect();
                     let human = arg(&words, "human", default_human);
                     go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
@@ -270,6 +274,24 @@ fn main() {
         }
         out.flush().ok();
     }
+}
+
+/// The per-opponent preview history in a team preview's JSON (`oppPreview`), if any.
+fn state_hist(v: Option<&Value>) -> Option<vgc::search::preview::PreviewHistory> {
+    let h = v?.get("oppPreview")?;
+    let n = h.get("n")?.as_f64()? as f32;
+    let mut out = vgc::search::preview::PreviewHistory { n, ..Default::default() };
+    for l in h.get("leads").and_then(|x| x.as_array()).into_iter().flatten() {
+        let a = l.as_array()?;
+        let (i, j, c) = (a.first()?.as_u64()? as u8, a.get(1)?.as_u64()? as u8, a.get(2)?.as_f64()? as f32);
+        if i < 6 && j < 6 {
+            out.leads.push(((i, j), c));
+        }
+    }
+    for (i, c) in h.get("brought").and_then(|x| x.as_array()).into_iter().flatten().enumerate().take(6) {
+        out.brought[i] = c.as_f64().unwrap_or(0.0) as f32;
+    }
+    Some(out)
 }
 
 /// Weight of the human policy in the opponent's play when `go` doesn't give one (`go ... human X`; docs/ENGINE.md,
