@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-20",
+  "text": "Move and item search by simulation for all six teams (every single move and item change, preparation and seeds held fixed, winners re-tested on fresh seeds). Sun's Regidrago carries Sitrus Berry over Life Orb (Dragon Energy scales with HP): with Kingambit it rose from 55.6% to 61.7% (#5), 57.4% against the strongest half. Both Mega Salamence teams run Dragon Pulse over Draco Meteor: Raichu 61.5% → 63.9% (#2), Kingambit 61.3% → 62.5% and #1 against the strongest half. Floette, Sand and Gardevoir TR kept their moves and items. Perish Song is now in the simulator; a Mega Gengar Perish trap peaked at about 53% and did as well without Perish Song, so it does not make the list."
+ },
+ {
   "date": "2026-12-19",
   "text": "Member search by simulation (scripts/member-search.mjs): every legal single swap screened against the strongest half of the gauntlet, the best confirmed against all 17 lists on new seeds, and every adoption re-checked on fresh seeds. Gardevoir Trick Room gets Fake Out Sneasler and fast Incineroar over Terrakion and Talonflame (42.5% → 55.9% across the gauntlet). Kingambit gets Annihilape over Sneasler and a bulky Modest 32 HP / 32 SpA Gholdengo (strongest half 57.7% → 62.7% from the Gholdengo alone). Raichu gets the Floette team's Grassy Seed Sneasler and the same bulky Gholdengo (56.0% → 62.3% on fresh seeds). Sun swaps Mega Metagross for Black Glasses Kingambit (strongest half 49.4% → 51.8%, weakest 58.7% → 63.8%). Floette and Sand searched and kept: no swap beat them. A Follow Me AI change was tested and dropped (no effect)."
  },

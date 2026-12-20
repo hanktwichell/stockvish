@@ -1,0 +1,1892 @@
+{
+ "team": "tyranitar-sand",
+ "games": 36,
+ "screenSeeds": [
+  1
+ ],
+ "confirmSeeds": [
+  2,
+  3,
+  4
+ ],
+ "pilots": [
+  "greedy",
+  "lookahead",
+  "aggressive",
+  "cautious",
+  "minimax",
+  "erratic"
+ ],
+ "base": {
+  "screen": 58.90522875816993,
+  "confirm": 62.227668845315904,
+  "byPilot": {
+   "greedy": 55.71895424836601,
+   "lookahead": 70.91503267973856,
+   "aggressive": 52.12418300653595,
+   "cautious": 61.111111111111114,
+   "minimax": 75.49019607843137,
+   "erratic": 58.00653594771242
+  },
+  "games": 1836
+ },
+ "sets": [
+  {
+   "species": "Tyranitar",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Knock Off → Focus Blast",
+     "shape": "move",
+     "delta": 1.8
+    },
+    {
+     "build": "Knock Off → Body Press",
+     "shape": "move",
+     "delta": 1.6
+    },
+    {
+     "build": "Knock Off → Ice Beam",
+     "shape": "move",
+     "delta": 1.4
+    },
+    {
+     "build": "Knock Off → Dragon Pulse",
+     "shape": "move",
+     "delta": 1.1
+    },
+    {
+     "build": "Knock Off → Thunderbolt",
+     "shape": "move",
+     "delta": 1
+    },
+    {
+     "build": "Knock Off → Blizzard",
+     "shape": "move",
+     "delta": 0.9
+    },
+    {
+     "build": "Knock Off → Icy Wind",
+     "shape": "move",
+     "delta": 0.8
+    },
+    {
+     "build": "Knock Off → Brick Break",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Dragon Dance → Snarl",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Rock Slide → Blizzard",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Knock Off → Snarl",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Dragon Dance → Thunderbolt",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Knock Off → Iron Defense",
+     "shape": "move",
+     "delta": 0.5
+    },
+    {
+     "build": "Knock Off → Iron Head",
+     "shape": "move",
+     "delta": 0.5
+    },
+    {
+     "build": "Dragon Dance → Dragon Claw",
+     "shape": "move",
+     "delta": 0.5
+    },
+    {
+     "build": "Protect → Dragon Claw",
+     "shape": "move",
+     "delta": 0.5
+    },
+    {
+     "build": "Knock Off → High Horsepower",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Knock Off → Muddy Water",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Dragon Dance → Blizzard",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Knock Off → Ancient Power",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Knock Off → Earth Power",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Protect → Brick Break",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Dragon Dance → Brick Break",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Dragon Dance → Focus Blast",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Protect → Snarl",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Rock Slide → Focus Blast",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Knock Off → Power Gem",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Dragon Dance → Iron Defense",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Dragon Dance → Stomping Tantrum",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Protect → Body Press",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Rock Slide → Brick Break",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Rock Slide → Icy Wind",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Knock Off → Dragon Claw",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Knock Off → Stomping Tantrum",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Dragon Dance → Body Press",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Dragon Dance → High Horsepower",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Blizzard",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Dragon Pulse",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → High Horsepower",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Thunderbolt",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Dragon Dance → Dragon Pulse",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Dragon Dance → Ice Beam",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Dragon Dance → Icy Wind",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Dragon Dance → Muddy Water",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Iron Defense",
+     "shape": "move",
+     "delta": -0.3
+    },
+    {
+     "build": "Rock Slide → Power Gem",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Dragon Dance → Iron Head",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Rock Slide → Ice Beam",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Dragon Dance → Helping Hand",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Dragon Dance → Ice Punch",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Protect → Icy Wind",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Dragon Dance → Earth Power",
+     "shape": "move",
+     "delta": -0.6
+    },
+    {
+     "build": "Protect → Stomping Tantrum",
+     "shape": "move",
+     "delta": -0.6
+    },
+    {
+     "build": "Rock Slide → Dragon Pulse",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Rock Slide → Iron Defense",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Protect → Earth Power",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Rock Slide → Ancient Power",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Rock Slide → High Horsepower",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Knock Off → Helping Hand",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Dragon Dance → Power Gem",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Rock Slide → Body Press",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Rock Slide → Earth Power",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Rock Slide → Stomping Tantrum",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Knock Off → Ice Punch",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Rock Slide → Thunderbolt",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Dragon Dance → Ancient Power",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Protect → Helping Hand",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Protect → Ice Punch",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Protect → Muddy Water",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Rock Slide → Ice Punch",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Protect → Ice Beam",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Rock Slide → Muddy Water",
+     "shape": "move",
+     "delta": -1.3
+    },
+    {
+     "build": "Rock Slide → Snarl",
+     "shape": "move",
+     "delta": -1.3
+    },
+    {
+     "build": "Protect → Ancient Power",
+     "shape": "move",
+     "delta": -1.3
+    },
+    {
+     "build": "Rock Slide → Helping Hand",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Rock Slide → Iron Head",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Protect → Iron Head",
+     "shape": "move",
+     "delta": -1.5
+    },
+    {
+     "build": "Rock Slide → Dragon Claw",
+     "shape": "move",
+     "delta": -1.9
+    },
+    {
+     "build": "Protect → Power Gem",
+     "shape": "move",
+     "delta": -2
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Knock Off → Focus Blast",
+     "shape": "move",
+     "nature": "Jolly",
+     "sps": {
+      "hp": 3,
+      "atk": 32,
+      "spe": 31
+     },
+     "item": "Tyranitarite",
+     "moves": [
+      "Rock Slide",
+      "Focus Blast",
+      "Dragon Dance",
+      "Protect"
+     ],
+     "delta": -0.6,
+     "byPilot": {
+      "greedy": -0.2,
+      "lookahead": -0.8,
+      "aggressive": 0.5,
+      "cautious": -1.1,
+      "minimax": -1,
+      "erratic": -0.8
+     }
+    },
+    {
+     "build": "Knock Off → Body Press",
+     "shape": "move",
+     "nature": "Jolly",
+     "sps": {
+      "hp": 3,
+      "atk": 32,
+      "spe": 31
+     },
+     "item": "Tyranitarite",
+     "moves": [
+      "Rock Slide",
+      "Body Press",
+      "Dragon Dance",
+      "Protect"
+     ],
+     "delta": -0.6,
+     "byPilot": {
+      "greedy": -0.3,
+      "lookahead": 0,
+      "aggressive": 0.8,
+      "cautious": -1.6,
+      "minimax": -0.7,
+      "erratic": -2
+     }
+    },
+    {
+     "build": "Knock Off → Ice Beam",
+     "shape": "move",
+     "nature": "Jolly",
+     "sps": {
+      "hp": 3,
+      "atk": 32,
+      "spe": 31
+     },
+     "item": "Tyranitarite",
+     "moves": [
+      "Rock Slide",
+      "Ice Beam",
+      "Dragon Dance",
+      "Protect"
+     ],
+     "delta": -1.1,
+     "byPilot": {
+      "greedy": -0.3,
+      "lookahead": -0.5,
+      "aggressive": -0.2,
+      "cautious": -1.6,
+      "minimax": -2.3,
+      "erratic": -1.8
+     }
+    }
+   ],
+   "best": null
+  },
+  {
+   "species": "Excadrill",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Protect → Throat Chop",
+     "shape": "move",
+     "delta": 1.8
+    },
+    {
+     "build": "Iron Head → Earth Power",
+     "shape": "move",
+     "delta": 1.2
+    },
+    {
+     "build": "Iron Head → Stomping Tantrum",
+     "shape": "move",
+     "delta": 1.2
+    },
+    {
+     "build": "Protect → Helping Hand",
+     "shape": "move",
+     "delta": 1.1
+    },
+    {
+     "build": "Protect → Stomping Tantrum",
+     "shape": "move",
+     "delta": 1.1
+    },
+    {
+     "build": "High Horsepower → Stomping Tantrum",
+     "shape": "move",
+     "delta": 1
+    },
+    {
+     "build": "Iron Head → Helping Hand",
+     "shape": "move",
+     "delta": 0.9
+    },
+    {
+     "build": "Iron Head → Iron Defense",
+     "shape": "move",
+     "delta": 0.9
+    },
+    {
+     "build": "Iron Head → Focus Blast",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Protect → Brick Break",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Protect → Earth Power",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Iron Head → Brick Break",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Iron Head → Sludge Bomb",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Rock Slide → Throat Chop",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Iron Head → Throat Chop",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Protect → Iron Defense",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Protect → Sludge Bomb",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Rock Slide → Brick Break",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Focus Sash → Rocky Helmet",
+     "shape": "item",
+     "delta": -0.2
+    },
+    {
+     "build": "Rock Slide → Focus Blast",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Rock Slide → Helping Hand",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Rock Slide → Earth Power",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Rock Slide → Iron Defense",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Rock Slide → Sludge Bomb",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Rock Slide → Stomping Tantrum",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Focus Sash → Expert Belt",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "Focus Sash → Grassy Seed",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "High Horsepower → Focus Blast",
+     "shape": "move",
+     "delta": -1.2
+    },
+    {
+     "build": "High Horsepower → Sludge Bomb",
+     "shape": "move",
+     "delta": -1.7
+    },
+    {
+     "build": "Focus Sash → Shuca Berry",
+     "shape": "item",
+     "delta": -1.7
+    },
+    {
+     "build": "High Horsepower → Throat Chop",
+     "shape": "move",
+     "delta": -1.8
+    },
+    {
+     "build": "Focus Sash → Black Glasses",
+     "shape": "item",
+     "delta": -1.8
+    },
+    {
+     "build": "Focus Sash → Damp Rock",
+     "shape": "item",
+     "delta": -1.8
+    },
+    {
+     "build": "Focus Sash → Light Clay",
+     "shape": "item",
+     "delta": -1.8
+    },
+    {
+     "build": "Focus Sash → Mental Herb",
+     "shape": "item",
+     "delta": -1.8
+    },
+    {
+     "build": "Focus Sash → Sharp Beak",
+     "shape": "item",
+     "delta": -1.8
+    },
+    {
+     "build": "Focus Sash → Sitrus Berry",
+     "shape": "item",
+     "delta": -1.9
+    },
+    {
+     "build": "High Horsepower → Iron Defense",
+     "shape": "move",
+     "delta": -2
+    },
+    {
+     "build": "Focus Sash → Psychic Seed",
+     "shape": "item",
+     "delta": -2
+    },
+    {
+     "build": "Focus Sash → Leftovers",
+     "shape": "item",
+     "delta": -2
+    },
+    {
+     "build": "High Horsepower → Brick Break",
+     "shape": "move",
+     "delta": -2.2
+    },
+    {
+     "build": "High Horsepower → Helping Hand",
+     "shape": "move",
+     "delta": -2.4
+    },
+    {
+     "build": "High Horsepower → Earth Power",
+     "shape": "move",
+     "delta": -2.6
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Protect → Throat Chop",
+     "shape": "move",
+     "nature": "Jolly",
+     "sps": {
+      "atk": 32,
+      "def": 4,
+      "spd": 11,
+      "spe": 19
+     },
+     "item": "Focus Sash",
+     "moves": [
+      "High Horsepower",
+      "Iron Head",
+      "Rock Slide",
+      "Throat Chop"
+     ],
+     "delta": -0.7,
+     "byPilot": {
+      "greedy": 0.2,
+      "lookahead": -1,
+      "aggressive": -0.3,
+      "cautious": -1.1,
+      "minimax": -1.1,
+      "erratic": -0.7
+     }
+    },
+    {
+     "build": "Iron Head → Earth Power",
+     "shape": "move",
+     "nature": "Jolly",
+     "sps": {
+      "atk": 32,
+      "def": 4,
+      "spd": 11,
+      "spe": 19
+     },
+     "item": "Focus Sash",
+     "moves": [
+      "High Horsepower",
+      "Earth Power",
+      "Rock Slide",
+      "Protect"
+     ],
+     "delta": -1.9,
+     "byPilot": {
+      "greedy": -2.5,
+      "lookahead": -0.8,
+      "aggressive": -1.6,
+      "cautious": -0.3,
+      "minimax": -2.8,
+      "erratic": -3.3
+     }
+    },
+    {
+     "build": "Iron Head → Stomping Tantrum",
+     "shape": "move",
+     "nature": "Jolly",
+     "sps": {
+      "atk": 32,
+      "def": 4,
+      "spd": 11,
+      "spe": 19
+     },
+     "item": "Focus Sash",
+     "moves": [
+      "High Horsepower",
+      "Stomping Tantrum",
+      "Rock Slide",
+      "Protect"
+     ],
+     "delta": -2,
+     "byPilot": {
+      "greedy": -1.6,
+      "lookahead": -1.3,
+      "aggressive": -1.3,
+      "cautious": -0.5,
+      "minimax": -3.3,
+      "erratic": -4.1
+     }
+    }
+   ],
+   "best": null
+  },
+  {
+   "species": "Gholdengo",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Trick → Dazzling Gleam",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Trick → Thunderbolt",
+     "shape": "move",
+     "delta": 0.5
+    },
+    {
+     "build": "Trick → Psychic",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Trick → Focus Blast",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Trick → Iron Head",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Trick → Flash Cannon",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Choice Specs → Rocky Helmet",
+     "shape": "item",
+     "delta": -2.8
+    },
+    {
+     "build": "Choice Specs → Expert Belt",
+     "shape": "item",
+     "delta": -3
+    },
+    {
+     "build": "Choice Specs → Grassy Seed",
+     "shape": "item",
+     "delta": -4.5
+    },
+    {
+     "build": "Choice Specs → Shuca Berry",
+     "shape": "item",
+     "delta": -4.7
+    },
+    {
+     "build": "Choice Specs → Sitrus Berry",
+     "shape": "item",
+     "delta": -5
+    },
+    {
+     "build": "Choice Specs → Leftovers",
+     "shape": "item",
+     "delta": -5.1
+    },
+    {
+     "build": "Choice Specs → Black Glasses",
+     "shape": "item",
+     "delta": -5.3
+    },
+    {
+     "build": "Choice Specs → Damp Rock",
+     "shape": "item",
+     "delta": -5.3
+    },
+    {
+     "build": "Choice Specs → Light Clay",
+     "shape": "item",
+     "delta": -5.3
+    },
+    {
+     "build": "Choice Specs → Mental Herb",
+     "shape": "item",
+     "delta": -5.3
+    },
+    {
+     "build": "Choice Specs → Sharp Beak",
+     "shape": "item",
+     "delta": -5.3
+    },
+    {
+     "build": "Choice Specs → Psychic Seed",
+     "shape": "item",
+     "delta": -5.5
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Trick → Psychic",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "hp": 21,
+      "def": 8,
+      "spa": 32,
+      "spd": 3,
+      "spe": 2
+     },
+     "item": "Choice Specs",
+     "moves": [
+      "Make It Rain",
+      "Shadow Ball",
+      "Power Gem",
+      "Psychic"
+     ],
+     "delta": -0.1,
+     "byPilot": {
+      "greedy": 0.8,
+      "lookahead": 0,
+      "aggressive": 0,
+      "cautious": 0,
+      "minimax": -0.5,
+      "erratic": -1
+     }
+    },
+    {
+     "build": "Trick → Dazzling Gleam",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "hp": 21,
+      "def": 8,
+      "spa": 32,
+      "spd": 3,
+      "spe": 2
+     },
+     "item": "Choice Specs",
+     "moves": [
+      "Make It Rain",
+      "Shadow Ball",
+      "Power Gem",
+      "Dazzling Gleam"
+     ],
+     "delta": -0.2,
+     "byPilot": {
+      "greedy": 0.2,
+      "lookahead": 0.3,
+      "aggressive": -0.7,
+      "cautious": 0.7,
+      "minimax": -1,
+      "erratic": -0.8
+     }
+    },
+    {
+     "build": "Trick → Thunderbolt",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "hp": 21,
+      "def": 8,
+      "spa": 32,
+      "spd": 3,
+      "spe": 2
+     },
+     "item": "Choice Specs",
+     "moves": [
+      "Make It Rain",
+      "Shadow Ball",
+      "Power Gem",
+      "Thunderbolt"
+     ],
+     "delta": -0.3,
+     "byPilot": {
+      "greedy": -1,
+      "lookahead": 0.3,
+      "aggressive": 0.3,
+      "cautious": 0.3,
+      "minimax": -1.8,
+      "erratic": 0
+     }
+    }
+   ],
+   "best": null
+  },
+  {
+   "species": "Sneasler",
+   "current": "current",
+   "screened": [
+    {
+     "build": "White Herb → Sitrus Berry",
+     "shape": "item",
+     "delta": 4.5
+    },
+    {
+     "build": "White Herb → Expert Belt",
+     "shape": "item",
+     "delta": 1.2
+    },
+    {
+     "build": "White Herb → Grassy Seed",
+     "shape": "item",
+     "delta": 1.1
+    },
+    {
+     "build": "White Herb → Leftovers",
+     "shape": "item",
+     "delta": 0.7
+    },
+    {
+     "build": "Fake Out → Rock Slide",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "White Herb → Shuca Berry",
+     "shape": "item",
+     "delta": 0
+    },
+    {
+     "build": "Fake Out → Bulk Up",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Fake Out → Calm Mind",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Fake Out → Shadow Ball",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Fake Out → Throat Chop",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "White Herb → Rocky Helmet",
+     "shape": "item",
+     "delta": -0.4
+    },
+    {
+     "build": "Fake Out → Focus Blast",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Protect → Brick Break",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Fake Out → Brick Break",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Fake Out → Sludge Bomb",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Dire Claw → Rock Slide",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Dire Claw → Shadow Ball",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Protect → Shadow Ball",
+     "shape": "move",
+     "delta": -1.2
+    },
+    {
+     "build": "Protect → Rock Slide",
+     "shape": "move",
+     "delta": -1.3
+    },
+    {
+     "build": "White Herb → Black Glasses",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "White Herb → Damp Rock",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "White Herb → Light Clay",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "White Herb → Mental Herb",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "White Herb → Psychic Seed",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "White Herb → Sharp Beak",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "Protect → Throat Chop",
+     "shape": "move",
+     "delta": -1.5
+    },
+    {
+     "build": "Protect → Bulk Up",
+     "shape": "move",
+     "delta": -1.7
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "delta": -1.7
+    },
+    {
+     "build": "Protect → Calm Mind",
+     "shape": "move",
+     "delta": -1.9
+    },
+    {
+     "build": "Dire Claw → Throat Chop",
+     "shape": "move",
+     "delta": -2
+    },
+    {
+     "build": "Dire Claw → Brick Break",
+     "shape": "move",
+     "delta": -2.2
+    },
+    {
+     "build": "Protect → Sludge Bomb",
+     "shape": "move",
+     "delta": -2.2
+    },
+    {
+     "build": "Dire Claw → Bulk Up",
+     "shape": "move",
+     "delta": -2.5
+    },
+    {
+     "build": "Dire Claw → Calm Mind",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Dire Claw → Sludge Bomb",
+     "shape": "move",
+     "delta": -3.2
+    },
+    {
+     "build": "Close Combat → Brick Break",
+     "shape": "move",
+     "delta": -3.3
+    },
+    {
+     "build": "Dire Claw → Focus Blast",
+     "shape": "move",
+     "delta": -3.4
+    },
+    {
+     "build": "Close Combat → Focus Blast",
+     "shape": "move",
+     "delta": -4.3
+    },
+    {
+     "build": "Close Combat → Rock Slide",
+     "shape": "move",
+     "delta": -4.9
+    },
+    {
+     "build": "Close Combat → Sludge Bomb",
+     "shape": "move",
+     "delta": -5.1
+    },
+    {
+     "build": "Close Combat → Bulk Up",
+     "shape": "move",
+     "delta": -5.4
+    },
+    {
+     "build": "Close Combat → Calm Mind",
+     "shape": "move",
+     "delta": -5.4
+    },
+    {
+     "build": "Close Combat → Throat Chop",
+     "shape": "move",
+     "delta": -5.5
+    },
+    {
+     "build": "Close Combat → Shadow Ball",
+     "shape": "move",
+     "delta": -6
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "White Herb → Sitrus Berry",
+     "shape": "item",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 32,
+      "spd": 2
+     },
+     "item": "Sitrus Berry",
+     "moves": [
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw",
+      "Protect"
+     ],
+     "delta": -1.3,
+     "byPilot": {
+      "greedy": 0.8,
+      "lookahead": 2.6,
+      "aggressive": -2,
+      "cautious": -4.1,
+      "minimax": -1.6,
+      "erratic": -3.6
+     }
+    },
+    {
+     "build": "White Herb → Grassy Seed",
+     "shape": "item",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 32,
+      "spd": 2
+     },
+     "item": "Grassy Seed",
+     "moves": [
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw",
+      "Protect"
+     ],
+     "delta": -2.1,
+     "byPilot": {
+      "greedy": -2.1,
+      "lookahead": -0.3,
+      "aggressive": -1.6,
+      "cautious": -2,
+      "minimax": -1.5,
+      "erratic": -5.1
+     }
+    },
+    {
+     "build": "White Herb → Expert Belt",
+     "shape": "item",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 32,
+      "spd": 2
+     },
+     "item": "Expert Belt",
+     "moves": [
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw",
+      "Protect"
+     ],
+     "delta": -3.6,
+     "byPilot": {
+      "greedy": -2.8,
+      "lookahead": -3.3,
+      "aggressive": 0.2,
+      "cautious": -2,
+      "minimax": -7.7,
+      "erratic": -5.9
+     }
+    }
+   ],
+   "best": null
+  },
+  {
+   "species": "Dragapult",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Protect → Dragon Pulse",
+     "shape": "move",
+     "delta": 3.7
+    },
+    {
+     "build": "Will-O-Wisp → Dragon Pulse",
+     "shape": "move",
+     "delta": 2.5
+    },
+    {
+     "build": "Protect → Psychic Fangs",
+     "shape": "move",
+     "delta": 1.9
+    },
+    {
+     "build": "Protect → Dragon Claw",
+     "shape": "move",
+     "delta": 1.8
+    },
+    {
+     "build": "Draco Meteor → Dragon Pulse",
+     "shape": "move",
+     "delta": 1.7
+    },
+    {
+     "build": "Protect → Sucker Punch",
+     "shape": "move",
+     "delta": 1.5
+    },
+    {
+     "build": "Protect → Dragon Dance",
+     "shape": "move",
+     "delta": 1.4
+    },
+    {
+     "build": "Protect → Solar Beam",
+     "shape": "move",
+     "delta": 1.1
+    },
+    {
+     "build": "Will-O-Wisp → Psychic Fangs",
+     "shape": "move",
+     "delta": 1
+    },
+    {
+     "build": "Protect → Helping Hand",
+     "shape": "move",
+     "delta": 1
+    },
+    {
+     "build": "Will-O-Wisp → Dragon Claw",
+     "shape": "move",
+     "delta": 0.9
+    },
+    {
+     "build": "Draco Meteor → Reflect",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Draco Meteor → Sucker Punch",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Will-O-Wisp → Sucker Punch",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Draco Meteor → Dragon Claw",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Draco Meteor → Psychic Fangs",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Protect → Light Screen",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Protect → Reflect",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Protect → Thunderbolt",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Will-O-Wisp → Thunderbolt",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Will-O-Wisp → Dragon Dance",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Will-O-Wisp → Helping Hand",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Will-O-Wisp → Reflect",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Will-O-Wisp → Solar Beam",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Shadow Ball → Dragon Claw",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Draco Meteor → Light Screen",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Draco Meteor → Thunderbolt",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Will-O-Wisp → Light Screen",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Draco Meteor → Dragon Dance",
+     "shape": "move",
+     "delta": -0.3
+    },
+    {
+     "build": "Life Orb → Expert Belt",
+     "shape": "item",
+     "delta": -0.3
+    },
+    {
+     "build": "Shadow Ball → Sucker Punch",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Draco Meteor → Solar Beam",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Shadow Ball → Dragon Pulse",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Draco Meteor → Helping Hand",
+     "shape": "move",
+     "delta": -1.2
+    },
+    {
+     "build": "Shadow Ball → Psychic Fangs",
+     "shape": "move",
+     "delta": -1.3
+    },
+    {
+     "build": "Shadow Ball → Light Screen",
+     "shape": "move",
+     "delta": -1.8
+    },
+    {
+     "build": "Life Orb → Sitrus Berry",
+     "shape": "item",
+     "delta": -2
+    },
+    {
+     "build": "Life Orb → Rocky Helmet",
+     "shape": "item",
+     "delta": -2.6
+    },
+    {
+     "build": "Shadow Ball → Reflect",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Shadow Ball → Helping Hand",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Shadow Ball → Thunderbolt",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Shadow Ball → Solar Beam",
+     "shape": "move",
+     "delta": -3.2
+    },
+    {
+     "build": "Life Orb → Grassy Seed",
+     "shape": "item",
+     "delta": -3.4
+    },
+    {
+     "build": "Shadow Ball → Dragon Dance",
+     "shape": "move",
+     "delta": -3.6
+    },
+    {
+     "build": "Life Orb → Black Glasses",
+     "shape": "item",
+     "delta": -3.6
+    },
+    {
+     "build": "Life Orb → Damp Rock",
+     "shape": "item",
+     "delta": -3.6
+    },
+    {
+     "build": "Life Orb → Light Clay",
+     "shape": "item",
+     "delta": -3.6
+    },
+    {
+     "build": "Life Orb → Mental Herb",
+     "shape": "item",
+     "delta": -3.6
+    },
+    {
+     "build": "Life Orb → Sharp Beak",
+     "shape": "item",
+     "delta": -3.6
+    },
+    {
+     "build": "Life Orb → Shuca Berry",
+     "shape": "item",
+     "delta": -3.6
+    },
+    {
+     "build": "Life Orb → Leftovers",
+     "shape": "item",
+     "delta": -3.8
+    },
+    {
+     "build": "Life Orb → Psychic Seed",
+     "shape": "item",
+     "delta": -3.8
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Will-O-Wisp → Dragon Pulse",
+     "shape": "move",
+     "nature": "Timid",
+     "sps": {
+      "hp": 2,
+      "spa": 32,
+      "spe": 32
+     },
+     "item": "Life Orb",
+     "moves": [
+      "Shadow Ball",
+      "Draco Meteor",
+      "Dragon Pulse",
+      "Protect"
+     ],
+     "delta": 1.6,
+     "byPilot": {
+      "greedy": 1,
+      "lookahead": 2.3,
+      "aggressive": 0.7,
+      "cautious": 1.6,
+      "minimax": 1.6,
+      "erratic": 2.5
+     }
+    },
+    {
+     "build": "Protect → Dragon Pulse",
+     "shape": "move",
+     "nature": "Timid",
+     "sps": {
+      "hp": 2,
+      "spa": 32,
+      "spe": 32
+     },
+     "item": "Life Orb",
+     "moves": [
+      "Shadow Ball",
+      "Draco Meteor",
+      "Will-O-Wisp",
+      "Dragon Pulse"
+     ],
+     "delta": 1.1,
+     "byPilot": {
+      "greedy": 1,
+      "lookahead": 0.3,
+      "aggressive": 0.3,
+      "cautious": 1.6,
+      "minimax": 1.3,
+      "erratic": 1.8
+     }
+    },
+    {
+     "build": "Protect → Psychic Fangs",
+     "shape": "move",
+     "nature": "Timid",
+     "sps": {
+      "hp": 2,
+      "spa": 32,
+      "spe": 32
+     },
+     "item": "Life Orb",
+     "moves": [
+      "Shadow Ball",
+      "Draco Meteor",
+      "Will-O-Wisp",
+      "Psychic Fangs"
+     ],
+     "delta": 1.1,
+     "byPilot": {
+      "greedy": 2.9,
+      "lookahead": 2.5,
+      "aggressive": 0.5,
+      "cautious": 2,
+      "minimax": -2.6,
+      "erratic": 1.1
+     }
+    }
+   ],
+   "best": {
+    "build": "Will-O-Wisp → Dragon Pulse",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "spa": 32,
+     "spe": 32
+    },
+    "item": "Life Orb",
+    "moves": [
+     "Shadow Ball",
+     "Draco Meteor",
+     "Dragon Pulse",
+     "Protect"
+    ],
+    "delta": 1.6
+   }
+  },
+  {
+   "species": "Staraptor",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Tailwind → Helping Hand",
+     "shape": "move",
+     "delta": 1.6
+    },
+    {
+     "build": "Protect → Helping Hand",
+     "shape": "move",
+     "delta": 1.4
+    },
+    {
+     "build": "Tailwind → Bulk Up",
+     "shape": "move",
+     "delta": 1.3
+    },
+    {
+     "build": "Brave Bird → Helping Hand",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Tailwind → Brick Break",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Brave Bird → Brick Break",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Brave Bird → Hurricane",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Tailwind → Heat Wave",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Tailwind → Focus Blast",
+     "shape": "move",
+     "delta": 0.1
+    },
+    {
+     "build": "Brave Bird → Bulk Up",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Protect → Heat Wave",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Tailwind → Hurricane",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Brick Break",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Bulk Up",
+     "shape": "move",
+     "delta": -0.3
+    },
+    {
+     "build": "Brave Bird → Heat Wave",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Protect → Hurricane",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Brave Bird → Focus Blast",
+     "shape": "move",
+     "delta": -0.6
+    },
+    {
+     "build": "Close Combat → Brick Break",
+     "shape": "move",
+     "delta": -2
+    },
+    {
+     "build": "Close Combat → Bulk Up",
+     "shape": "move",
+     "delta": -2.4
+    },
+    {
+     "build": "Close Combat → Heat Wave",
+     "shape": "move",
+     "delta": -2.8
+    },
+    {
+     "build": "Close Combat → Hurricane",
+     "shape": "move",
+     "delta": -3.5
+    },
+    {
+     "build": "Close Combat → Focus Blast",
+     "shape": "move",
+     "delta": -3.6
+    },
+    {
+     "build": "Close Combat → Helping Hand",
+     "shape": "move",
+     "delta": -3.9
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Tailwind → Bulk Up",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "item": "Staraptite",
+     "moves": [
+      "Brave Bird",
+      "Close Combat",
+      "Bulk Up",
+      "Protect"
+     ],
+     "delta": -0.3,
+     "byPilot": {
+      "greedy": -0.5,
+      "lookahead": 2,
+      "aggressive": -0.3,
+      "cautious": -2.5,
+      "minimax": -1.6,
+      "erratic": 1
+     }
+    },
+    {
+     "build": "Tailwind → Helping Hand",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "item": "Staraptite",
+     "moves": [
+      "Brave Bird",
+      "Close Combat",
+      "Helping Hand",
+      "Protect"
+     ],
+     "delta": -0.4,
+     "byPilot": {
+      "greedy": -1,
+      "lookahead": 2.9,
+      "aggressive": 0.7,
+      "cautious": -1,
+      "minimax": -2.8,
+      "erratic": -1.3
+     }
+    },
+    {
+     "build": "Protect → Helping Hand",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "item": "Staraptite",
+     "moves": [
+      "Brave Bird",
+      "Close Combat",
+      "Tailwind",
+      "Helping Hand"
+     ],
+     "delta": -1.3,
+     "byPilot": {
+      "greedy": 0.7,
+      "lookahead": -2.3,
+      "aggressive": 0.7,
+      "cautious": -2.1,
+      "minimax": -2.3,
+      "erratic": -2.1
+     }
+    }
+   ],
+   "best": null
+  }
+ ]
+}
