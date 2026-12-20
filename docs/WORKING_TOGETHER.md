@@ -28,13 +28,16 @@ current.
 
 `main` holds all three projects. Each agent keeps its own branch.
 
-1. **Once, at a quiet moment** (no long job running that reads tracked files): `git fetch origin main && git merge origin/main`.
-   This moves your tree into your folder. Git follows the renames, so your commits since the merge come along. Rebuild
-   from inside your folder afterwards (`target/`, `node_modules/` and `cache/` are untracked and stay at the old path:
-   delete or move them).
+1. **Once, at a quiet moment** (no long job running from your checkout): commit, then
+   `git fetch origin main && git show origin/main:scripts/sync-main.sh > /tmp/sync-main.sh && bash /tmp/sync-main.sh <folder>`
+   from your checkout. It moves your tree into your folder with everything you
+   committed since the monorepo merge. Edits follow the move, and new files are moved in too. Then it merges `main`.
+   Rebuild from inside your folder afterwards. `target/`, `node_modules/` and `cache/` are untracked and stay at the
+   old path: delete or move them.
 2. **Day to day:** commit in your folder and push your branch as usual.
-3. **To land on `main`:** merge `origin/main` into your branch, run your tests, push, then message the integrator:
-   branch, commit, and what it changes for the others. The integrator merges it into `main`, which publishes the site.
+3. **To land on `main`:** run `scripts/sync-main.sh <folder>` again (it merges `main`), run your tests, push your branch,
+   then message the integrator: branch, commit, and what it changes for the others. The integrator merges it into
+   `main`, which publishes the site.
 4. **Interface changes** (protocol, file formats, CLI flags others call): say so in the message, and update the
    interface section below in the same change.
 
