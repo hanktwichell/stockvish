@@ -21,7 +21,7 @@ use crate::sim::choice::{Choice, SlotChoice};
 use crate::sim::damage::ActiveMove;
 use crate::sim::Ctx;
 use crate::state::*;
-use std::time::Instant;
+use crate::clock::Instant;
 
 /// The move's type as the user's ability makes it (-ate abilities), for pruning.
 fn move_type_for(b: &Battle, p: Pos, mid: MoveId) -> Type {

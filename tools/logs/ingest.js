@@ -13,14 +13,11 @@
 //    fainted first, or nothing seen)}.
 // Battles with a species, move, item or ability our dex lacks are skipped.
 
-const fs = require('fs');
-const readline = require('readline');
-const path = require('path');
-const H = path.join(__dirname, '../../harness');
-const {Tracker} = require(path.join(H, 'tracker'));
-const {Teams, toID} = require(path.join(H, 'lib/sd'));
+// Static requires, so that web/build.js can bundle this file for the browser (with a stand-in for lib/sd).
+const {Tracker} = require('../../harness/tracker');
+const {Teams, toID} = require('../../harness/lib/sd');
 
-const dexData = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/dex.json'), 'utf8'));
+const dexData = require('../../data/dex.json');
 const known = {
   species: new Set(dexData.species.map(s => toID(s.name))),
   moves: new Set(dexData.moves.map(s => toID(s.name))),
@@ -153,7 +150,9 @@ function actions(evs, activeAtStart) {
   return [acts.p1, acts.p2];
 }
 
-function ingest(rec, out) {
+/** One battle into per-turn records (pushed to `out` as JSON lines); returns why it was skipped, or null. With
+ * `opts.unfinished`, a game without a winner is kept (its records' winner is null): the web review takes any game. */
+function ingest(rec, out, opts = {}) {
   const lines = rec.log.split('\n');
   const sheets = parseSheets(lines);
   if (!sheets) return 'no sheets';
@@ -162,10 +161,10 @@ function ingest(rec, out) {
   // hindsight pass: winner, names, which species each side brought
   const all = new Tracker({perspective: null});
   for (const l of lines) all.feed(l);
-  if (!all.ended || !all.winner) return 'no winner';
+  if ((!all.ended || !all.winner) && !opts.unfinished) return 'no winner';
   const names = {p1: all.sides.p1.name, p2: all.sides.p2.name};
   const winner = all.winner === names.p1 ? 0 : all.winner === names.p2 ? 1 : null;
-  if (winner === null) return 'winner name';
+  if (winner === null && !opts.unfinished) return 'winner name';
   const brought = {};
   for (const s of ['p1', 'p2']) brought[s] = new Set(all.sides[s].mons.map(m => baseOf.get(speciesId(m.species))).filter(Boolean));
   const rating = ratings(lines, names);
@@ -197,6 +196,8 @@ function ingest(rec, out) {
 }
 
 async function main() {
+  const fs = require('fs');
+  const readline = require('readline');
   const [inp, outp] = process.argv.slice(2);
   const max = process.argv.includes('--max') ? +process.argv[process.argv.indexOf('--max') + 1] : Infinity;
   const ws = fs.createWriteStream(outp);
@@ -229,4 +230,5 @@ async function main() {
   process.stderr.write(`${inp}: ${games} battles, ${ok} used, ${rows} turns; skipped ${JSON.stringify(why)}\n`);
 }
 
-main();
+module.exports = {ingest};
+if (require.main === module) main();

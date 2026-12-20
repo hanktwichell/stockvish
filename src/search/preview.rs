@@ -8,7 +8,7 @@ use crate::sim::choice::TeamChoice;
 use crate::sim::Ctx;
 use crate::state::*;
 use crate::dex::{ATK, DEF, HP, SPA, SPD, SPE};
-use std::time::Instant;
+use crate::clock::Instant;
 
 /// All (lead pair, back pair) choices for a team of `n`.
 pub fn preview_options(n: usize) -> Vec<TeamChoice> {
@@ -130,7 +130,18 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
             pri[..k].iter().map(|x| x.1).collect()
         };
         let chunk = work.len().div_ceil(threads);
-        let res: Vec<(usize, f32)> = std::thread::scope(|s| {
+        let one = |ti: usize, w: &[usize]| -> Vec<(usize, f32)> {
+            let mut rng = Xoshiro::new(seed ^ (round << 20) ^ ((ti as u64 + 1) << 44));
+            w.iter()
+                .map(|&idx| {
+                    let (i, j) = (idx / cols, idx % cols);
+                    let picks = if side == 0 { [mine[i], theirs[j]] } else { [theirs[j], mine[i]] };
+                    let v = playout(b, picks, &mut rng, horizon);
+                    (idx, if side == 0 { v } else { 1.0 - v })
+                })
+                .collect()
+        };
+        let res: Vec<(usize, f32)> = if threads <= 1 { one(0, &work) } else { std::thread::scope(|s| {
             let hs: Vec<_> = work
                 .chunks(chunk.max(1))
                 .enumerate()
@@ -151,7 +162,7 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
                 })
                 .collect();
             hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
-        });
+        }) };
         for (idx, v) in res {
             sum[idx] += v as f64;
             cnt[idx] += 1;

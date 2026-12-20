@@ -217,7 +217,7 @@ impl Tree {
 /// A whole search by SM-MCTS from the root, over one or more determinizations (our side's options must match in
 /// all; each guess has its own opponent statistics, ours are shared).
 pub fn search_mcts(dets: &[Battle], side: usize, time_ms: u64, max_iters: u64, seed: u64, params: &MctsParams) -> super::SearchResult {
-    let t0 = std::time::Instant::now();
+    let t0 = crate::clock::Instant::now();
     let mut rng = Xoshiro::new(seed);
     let mine = candidates(&dets[0], side);
     let mut mine_s = SideStats::new(mine.clone());

@@ -10,7 +10,9 @@
 //!
 //! With LOGACTS_SIDE_RATING=LO[:HI] set, only the choices of a side whose own rating is in [LO, HI) (0 for an
 //! unrated player).
-//! With --score, only the current model's log loss on the choices.
+//! With --score, only the current model's log loss on the choices, and its top-1 accuracy: per Pokémon (the
+//! option it gave the most probability) and per side's turn (the likeliest legal joint choice, when both slots'
+//! acts matched).
 //! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
 //! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
 //! probability of each, summed, then `human::PN` pair features) and OUT_PREFIX.pg (decision number, chosen).
@@ -36,6 +38,7 @@ fn main() {
     a.retain(|x| x != "--pairs" && x != "--score");
     let hm = if pairs || score { model() } else { None };
     let (mut ll_sum, mut ll_n) = (0f64, 0u64);
+    let (mut top1, mut joint_n, mut joint_top1, mut joint_opts) = (0u64, 0u64, 0u64, 0u64);
     let keep: u64 = a.get(3).and_then(|s| s.parse().ok()).unwrap_or(1).max(1);
     let min_rating: Option<i64> = a.get(4).and_then(|s| s.parse().ok());
     let side_rating: Option<(i64, i64)> = std::env::var("LOGACTS_SIDE_RATING").ok().map(|x| {
@@ -121,6 +124,9 @@ fn main() {
                     let q = hm.expect("data/human_policy.json").probs(b, p, &opts);
                     ll_sum -= (q[c].max(1e-12) as f64).ln();
                     ll_n += 1;
+                    let am = (0..q.len()).max_by(|&x, &y| q[x].partial_cmp(&q[y]).unwrap()).unwrap();
+                    top1 += (am == c) as u64;
+                    matched.push((k, opts, c));
                     continue;
                 }
                 if pairs {
@@ -145,6 +151,27 @@ fn main() {
                     rows += 1;
                 }
                 decisions += 1;
+            }
+            if score && hm.is_some() {
+                // the side's joint choice, when every slot that had a choice matched
+                let need = (0..2).filter(|&k| b.is_active_alive(Pos::new(s, k)) && b.slot_options(s, k, false).len() >= 2).count();
+                if need == matched.len() && need > 0 {
+                    let legal = b.legal_choices(s, false);
+                    let q = hm.unwrap().joint_probs(b, s, &legal);
+                    let act: Vec<SlotChoice> = (0..2)
+                        .map(|k| match matched.iter().find(|m| m.0 == k) {
+                            Some(m) => m.1[m.2],
+                            None => b.slot_options(s, k, false)[0],
+                        })
+                        .collect();
+                    if let Some(ai) = legal.iter().position(|c| c.slots[0] == act[0] && c.slots[1] == act[1]) {
+                        let am = (0..q.len()).max_by(|&x, &y| q[x].partial_cmp(&q[y]).unwrap()).unwrap();
+                        joint_top1 += (am == ai) as u64;
+                        joint_n += 1;
+                        joint_opts += legal.len() as u64;
+                    }
+                }
+                continue;
             }
             if let (true, Some(hm), Some(px), Some(pg)) = (matched.len() == 2, hm, opx.as_mut(), opg.as_mut()) {
                 let (q0, f0) = hm.probs_and_features(b, Pos::new(s, 0), &matched[0].1);
@@ -172,7 +199,14 @@ fn main() {
         }
     }
     if score {
-        eprintln!("{}: log loss {:.4} over {ll_n} choices", a[1], ll_sum / ll_n.max(1) as f64);
+        eprintln!(
+            "{}: log loss {:.4} over {ll_n} choices, top-1 {:.1}%; joint top-1 {:.1}% over {joint_n} side-turns ({:.1} legal choices each)",
+            a[1],
+            ll_sum / ll_n.max(1) as f64,
+            100.0 * top1 as f64 / ll_n.max(1) as f64,
+            100.0 * joint_top1 as f64 / joint_n.max(1) as f64,
+            joint_opts as f64 / joint_n.max(1) as f64
+        );
     }
     if pairs {
         eprintln!("{}: {pair_decisions} pair decisions ({PN} pair features)", a[1]);

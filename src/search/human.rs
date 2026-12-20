@@ -391,18 +391,23 @@ fn move_key(name: &str) -> Option<i32> {
 pub fn model() -> Option<&'static HumanModel> {
     static M: OnceLock<Option<HumanModel>> = OnceLock::new();
     M.get_or_init(|| {
-        let path = std::env::var("VGC_HUMAN").unwrap_or_else(|_| {
-            let root = env!("CARGO_MANIFEST_DIR");
-            format!("{root}/data/human_policy.json")
-        });
-        HumanModel::load(&path)
+        match std::env::var("VGC_HUMAN") {
+            Ok(path) => HumanModel::load(&path),
+            // the repository's file, else the policy built in (WebAssembly has no files)
+            Err(_) => HumanModel::load(&format!("{}/data/human_policy.json", env!("CARGO_MANIFEST_DIR")))
+                .or_else(|| HumanModel::from_str(include_str!("../../data/human_policy.json"))),
+        }
     })
     .as_ref()
 }
 
 impl HumanModel {
     pub fn load(path: &str) -> Option<HumanModel> {
-        let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()?;
+        HumanModel::from_str(&std::fs::read_to_string(path).ok()?)
+    }
+
+    pub fn from_str(text: &str) -> Option<HumanModel> {
+        let v: serde_json::Value = serde_json::from_str(text).ok()?;
         let a = v.get("w")?.as_array()?;
         if a.len() != N {
             return None;
