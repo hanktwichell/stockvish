@@ -1,0 +1,112 @@
+|t:|1797791793
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1607
+|player|p2|Stockvishy|101|1604
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797791797
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|1
+|
+|t:|1797791808
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Primarina|Aqua Jet|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|80/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|-enditem|p1b: Armarouge|Weakness Policy
+|-boost|p1b: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1b: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p2b: Regieleki|Thunderbolt|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-crit|p1a: Primarina
+|-damage|p1a: Primarina|16/100
+|-status|p1a: Primarina|par
+|move|p1b: Armarouge|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-enditem|p2b: Regieleki|Focus Sash
+|-damage|p2b: Regieleki|1/157
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797791811
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|turn|2
+|
+|t:|1797791822
+|cant|p1a: Primarina|par
+|move|p2b: Regieleki|Electroweb|p1a: Primarina|[spread] p1a,p1b
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|-damage|p1b: Armarouge|57/100
+|-unboost|p1b: Armarouge|spe|1
+|faint|p1a: Primarina
+|move|p1b: Armarouge|Stored Power|p2a: Garchomp
+|-crit|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797791823
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797791835
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2b: Regieleki|Thunderbolt|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|move|p1a: Indeedee|Psychic|p2b: Regieleki
+|-damage|p2b: Regieleki|0 fnt
+|faint|p2b: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Armarouge|62/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797791847
+|move|p1b: Armarouge|Heat Wave|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

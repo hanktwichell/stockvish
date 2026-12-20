@@ -1,0 +1,170 @@
+|t:|1797792272
+|gametype|doubles
+|player|p1|Stockvishy|101|1642
+|player|p2|Opponent|101|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797792291
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Grassy Surge|Trace|[from] ability: Trace|[of] p2b: Rillaboom
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Gardevoir
+|turn|1
+|
+|t:|1797792307
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-crit|p2b: Rillaboom
+|-damage|p2a: Heatran|89/100
+|-damage|p2b: Rillaboom|45/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Gardevoir
+|-damage|p1a: Gardevoir|8/171
+|-damage|p2b: Rillaboom|19/100|[from] Recoil
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-heal|p2b: Rillaboom|25/100|[from] Grassy Terrain
+|-heal|p1a: Gardevoir|18/171|[from] Grassy Terrain
+|-heal|p2a: Heatran|95/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797792325
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|detailschange|p2a: Heatran|Heatran-Mega, L50, F
+|-mega|p2a: Heatran|Heatran|Heatranite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Heatran|Heat Wave|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-crit|p1b: Indeedee
+|-damage|p1a: Regidrago|224/275
+|-damage|p1b: Indeedee|55/154
+|
+|-heal|p1a: Regidrago|241/275|[from] Grassy Terrain
+|-heal|p1b: Indeedee|64/154|[from] Grassy Terrain
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797792340
+|move|p1b: Indeedee|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Regidrago|[spread] 
+|-activate|p2a: Heatran|move: Protect
+|-activate|p2b: Regidrago|move: Protect
+|
+|-heal|p1a: Regidrago|258/275|[from] Grassy Terrain
+|-heal|p1b: Indeedee|73/154|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797792346
+|switch|p2b: Rillaboom|Rillaboom, L50, F|25/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|61/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Regidrago|231/275|[from] item: Life Orb
+|move|p2a: Heatran|Heat Wave|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|179/275
+|-damage|p1b: Indeedee|1/154
+|-status|p1a: Regidrago|brn
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldend|move: Trick Room
+|
+|-heal|p2a: Heatran|67/100|[from] Grassy Terrain
+|-heal|p1b: Indeedee|10/154|[from] Grassy Terrain
+|-heal|p1a: Regidrago|196/275 brn|[from] Grassy Terrain
+|-damage|p1a: Regidrago|179/275 brn|[from] brn
+|upkeep
+|
+|t:|1797792346
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1797792350
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2b: Regidrago|Dragon Energy|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Indeedee
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Regidrago|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797792351
+|switch|p1b: Gardevoir|Gardevoir-Mega, L50, F|18/171
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|6
+|
+|t:|1797792353
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1b: Gardevoir|Hyper Voice|p2b: Regidrago|[spread] 
+|-activate|p2a: Whimsicott|move: Protect
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797792356
+|move|p2a: Whimsicott|Moonblast|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p1a: Incineroar|Throat Chop|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|68/100
+|-start|p2a: Whimsicott|Throat Chop|[silent]
+|move|p2b: Regidrago|Dragon Energy|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2b: Regidrago|86/100|[from] item: Life Orb
+|
+|win|Opponent
