@@ -21,6 +21,7 @@ h3 { font-size: 14px; margin: 12px 0 6px; }
 .hidden { display: none !important; }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 10px 20px; background: #0b1015; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; }
+a.brand { text-decoration: none; color: inherit; }
 .brand img { width: 40px; height: 40px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
 .wordmark { font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1; }
 .wordmark .a { color: #f2f6fa; }

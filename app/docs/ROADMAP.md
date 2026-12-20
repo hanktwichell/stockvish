@@ -27,6 +27,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Crits toggle** in the damage panel.
 - **Saved teams** in the browser, per regulation.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
+- **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
 
 ## Next up
 
@@ -34,7 +35,11 @@ This is a living plan. Move items between sections as they land or get repriorit
    - **Behavioural priors:** learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
    - **Per-player adaptation** during a match: shift the opponent's mix toward what this player has done so far (moved up from "Later").
    - Benchmark Reg I and both players' sides, to check the findings carry over.
-2. **Player review follow-ups.**
+2. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
+3. **Web build follow-ups.**
+   - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
+   - An engine switch that runs the Engine's Rust/WASM simulator for Champions formats, once its position input is settled.
+4. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 
 ## Later
@@ -46,7 +51,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.
 - **Better win chances:** calibrate the playout policy against replay outcomes, so the reported chances become closer to real odds.
 - **Team Finder:** lock a core, then fill the rest. Add "teams that beat X". Export a ladder-ready Showdown paste with EV/SP explanations.
-- **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node.
+- **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node. The web build covers most of this need now; a desktop build would mainly add more threads.
 
 ## Ideas parking lot
 

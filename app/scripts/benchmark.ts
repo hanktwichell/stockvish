@@ -49,7 +49,9 @@ async function replaySet(): Promise<string[]> {
   const given = arg('set', '');
   if (given) {
     const text = await readFile(given, 'utf8');
-    const raw: string[] = text.trim().startsWith('[') ? JSON.parse(text) : text.split(/\s+/);
+    // A JSON array, or one replay per line: its id or URL first, then anything (e.g. a rating).
+    const raw: string[] = text.trim().startsWith('[') ? JSON.parse(text)
+      : text.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => l.split(/\s+/)[0]);
     return raw.map(x => x.trim().replace(/^https?:\/\/replay\.pokemonshowdown\.com\//, '').replace(/\.json$/, ''))
       .filter(x => x && !x.startsWith('#')).slice(0, count);
   }

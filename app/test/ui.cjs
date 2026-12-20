@@ -1,4 +1,6 @@
 // Browser test of the main flows: npm run test:ui
+// With --site <dir> it tests the static web build instead (npm run test:web): same flows, with the
+// engine running in Web Workers and a plain static file server in place of the app's server.
 // Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium); skips if missing.
 // Starts its own server on a spare port and uses fixtures, so it needs no network once usage stats are cached.
 const { spawn } = require('node:child_process');
@@ -14,7 +16,28 @@ const fixture = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'
 const PORT = 3400 + Math.floor(Math.random() * 400);
 const base = `http://127.0.0.1:${PORT}`;
 
+const siteArg = process.argv.indexOf('--site');
+const SITE = siteArg > 0 ? path.resolve(process.argv[siteArg + 1]) : null;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+
+/** A static file server for the web build, like GitHub Pages. */
+function serveStatic(dir) {
+  const server = require('node:http').createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, base).pathname).replace(/\/$/, '/index.html');
+    const file = path.join(dir, path.normalize(rel));
+    if (!file.startsWith(dir)) { res.writeHead(403); return res.end(); }
+    fs.readFile(file, (err, data) => {
+      if (err) { res.writeHead(404); return res.end('Not found'); }
+      res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
+      res.end(data);
+    });
+  });
+  server.listen(PORT, '127.0.0.1');
+  return { kill: () => server.close() };
+}
+
 async function waitForServer() {
+  if (SITE) return;
   for (let i = 0; i < 120; i++) {
     try { if ((await fetch(`${base}/api/formats`)).ok) return; } catch { /* not up yet */ }
     await new Promise(r => setTimeout(r, 500));
@@ -23,7 +46,8 @@ async function waitForServer() {
 }
 
 (async () => {
-  const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: String(PORT), NO_OPEN: '1' }, stdio: 'ignore' });
+  const server = SITE ? serveStatic(SITE)
+    : spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: String(PORT), NO_OPEN: '1' }, stdio: 'ignore' });
   const errors = [];
   let browser;
   try {
@@ -31,8 +55,11 @@ async function waitForServer() {
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
     page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); if (process.env.UI_DEBUG) console.log('  [console]', m.type(), m.text()); });
+    if (SITE) await page.goto(base + '/');
     page.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
-    await page.goto(base);
+    if (!SITE) await page.goto(base);
+    await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
     await page.selectOption('#format', 'gen9championsvgc2026regmc');
     await page.selectOption('#quality', 'fast');
 
@@ -98,7 +125,7 @@ async function waitForServer() {
     console.log(`  finder: ${teams} teams, best: ${(await page.locator('#finder-results .team-card .team-strip').first().innerText()).replace(/\n/g, ', ')}`);
 
     assert.deepEqual(errors, [], 'no page errors');
-    console.log('UI test passed.');
+    console.log(SITE ? 'Web build test passed.' : 'UI test passed.');
   } finally {
     if (browser) await browser.close();
     server.kill();

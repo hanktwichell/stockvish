@@ -34,6 +34,12 @@ const showdownSprite = name => {
 };
 
 async function api(path, body) {
+  if (window.stockvishApi) {
+    // Static web build: the engine runs in a worker in this tab (web-src/web-api.js).
+    const { status, body: data } = await window.stockvishApi(path, body);
+    if (status >= 400 || data?.error) throw new Error(data?.error || `Request failed (${status})`);
+    return data;
+  }
   const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok || data.error) throw new Error(data.error || `Request failed (${res.status})`);
