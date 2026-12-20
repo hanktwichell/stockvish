@@ -166,7 +166,7 @@ Choices:
   - Scores all 90 × 90 bring/lead pairs with a 1-on-1 damage/speed matrix.
   - Solves that matrix game, then plays simulated games between the best candidates.
 - **Team finder (`teamfinder.ts`).**
-  - Metagame teams are sampled by teammate lift.
+  - The metagame is up to half real teams: the most recent tournament top cuts for the regulation (`teambuilder/meta/events`, newest first, no repeats, each Pokémon as its Mega forme when it Mega Evolved in that run). Their Pokémon join the candidate pool even when usage stats rank them low. The rest are sampled by teammate lift. The two kinds alternate, so the simulated games cover both, and results name the event teams ("Tzegu's team (1st)").
   - A pool-wide matchup table feeds a fast fitness score.
   - Several beam searches are each anchored on a different popular Pokémon, so results don't all collapse to one core.
   - A diversity filter keeps finalists sharing fewer than 4 members. Finalists then play simulated games.

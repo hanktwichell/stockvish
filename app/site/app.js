@@ -587,7 +587,7 @@ async function findTeams() {
       </div>
       <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
     </div>`).join('') +
-    `<details class="card"><summary>Metagame teams used for testing</summary>${r.meta.map(t => `<div class="small">${t.map(esc).join(', ')}</div>`).join('')}</details>`;
+    `<details class="card"><summary>Metagame teams used for testing${(r.metaSource || []).some(Boolean) ? ` (${r.metaSource.filter(Boolean).length} from recent tournaments)` : ''}</summary>${r.meta.map((t, i) => `<div class="small">${t.map(esc).join(', ')}${r.metaSource?.[i] ? ` <span class="muted">— ${esc(r.metaSource[i])}</span>` : ' <span class="muted">— sampled from usage</span>'}</div>`).join('')}</details>`;
   $$('[data-copy]', out).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(r.teams[Number(b.dataset.copy)].paste); b.textContent = 'Copied'; }));
   $$('[data-use]', out).forEach(b => b.addEventListener('click', () => {
     $('#my-paste').value = r.teams[Number(b.dataset.use)].paste;
