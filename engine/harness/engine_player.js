@@ -11,6 +11,7 @@
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
 //   pick=mix|max|br   how the move is taken from the search; pvpick=mix|max the same for team preview
+//   crn        common random numbers in the search's samples
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
 // e.g. engine:500:cts:t2, stub-cts, eng:300:ots:t1 (agent 1's tools/engine_player.js syntax works too).
 // The binary is $VGC_ENGINE, else target/release/engine (or target/release/vgc-engine).
@@ -347,6 +348,7 @@ function single(spec) {
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
     else if (/^pv=\d+$/.test(p)) o.previewTime = +p.slice(3);
+    else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
     else if (/^(u|h|w|pick|pvpick)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
       const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];

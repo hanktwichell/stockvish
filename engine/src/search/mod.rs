@@ -427,6 +427,12 @@ pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
 /// Search over several guesses at the opponent's hidden information (determinizations, equally likely; our own
 /// side must be the same in all). The opponent picks a strategy per guess, we pick one against them all
 /// (a Bayesian matrix game, `nash::solve_blocks`). The opponent's choices and policy returned are the first guess's.
+/// Common random numbers in the search's samples (`$VGC_CRN=1`; see `search_multi_with`).
+fn crn_on() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("VGC_CRN").map(|x| x == "1").unwrap_or(false))
+}
+
 pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchResult {
     search_multi_with(dets, side, p, &[])
 }
@@ -489,12 +495,21 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         }
     };
     let cost = std::sync::atomic::AtomicU64::new(0);
-    let run = |work: &[usize], round: u64, deep: bool| -> Vec<(usize, f32)> {
+    // Common random numbers ($VGC_CRN=1): a cell's k-th sample draws from a stream fixed by k (and the phase), not by
+    // the cell, so every choice is tried against the same damage rolls, accuracy checks and speed ties, and the
+    // differences between choices, which the equilibrium is made of, carry less noise.
+    let crn = crn_on();
+    let crn_rng = |k: u32, deep: bool| Xoshiro::new(p.seed ^ 0xC0FF_EE00_D15E_A5E5 ^ (k as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ if deep { 0xDEE9 } else { 0 });
+    let run = |work: &[(usize, u32)], round: u64, deep: bool| -> Vec<(usize, f32)> {
         if threads == 1 || (work.len() < 64 && !deep) {
             let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15));
-            return work.iter().map(|&idx| {
+            return work.iter().map(|&(idx, k)| {
                 let (d, a, c) = pair(idx);
-                let (v, n) = sample_pair_r(d, a, c, &mut rng, deep, p.rollout);
+                let (v, n) = if crn {
+                    sample_pair_r(d, a, c, &mut crn_rng(k, deep), deep, p.rollout)
+                } else {
+                    sample_pair_r(d, a, c, &mut rng, deep, p.rollout)
+                };
                 cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
                 (idx, v)
             }).collect();
@@ -507,11 +522,16 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                 .map(|(ti, w)| {
                     let pair = &pair;
                     let cost = &cost;
+                    let crn_rng = &crn_rng;
                     s.spawn(move || {
                         let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40));
-                        w.iter().map(|&idx| {
+                        w.iter().map(|&(idx, k)| {
                             let (d, a, c) = pair(idx);
-                            let (v, n) = sample_pair_r(d, a, c, &mut rng, deep, p.rollout);
+                            let (v, n) = if crn {
+                                sample_pair_r(d, a, c, &mut crn_rng(k, deep), deep, p.rollout)
+                            } else {
+                                sample_pair_r(d, a, c, &mut rng, deep, p.rollout)
+                            };
                             cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
                             (idx, v)
                         }).collect::<Vec<_>>()
@@ -592,7 +612,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         (nash::solve_blocks(&m, rows, &blocks, iters), m)
     };
     // first pass: every pair twice
-    let all: Vec<usize> = (0..n).flat_map(|i| [i, i]).collect();
+    let all: Vec<(usize, u32)> = (0..n).flat_map(|i| [(i, 0), (i, 1)]).collect();
     for (idx, v) in run(&all, round, false) {
         sum[idx] += v as f64;
         cnt[idx] += 1;
@@ -628,7 +648,12 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             };
             pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
             let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
-            let res = if p.tree_depth > 0 { run_tree(&work, round) } else { run(&work, round, true) };
+            let res = if p.tree_depth > 0 {
+                run_tree(&work, round)
+            } else {
+                let wk: Vec<(usize, u32)> = work.iter().map(|&i| (i, dcnt[i])).collect();
+                run(&wk, round, true)
+            };
             for (idx, v) in res {
                 dsum[idx] += v as f64;
                 dcnt[idx] += 1;
@@ -650,9 +675,9 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             .collect();
         let k = (n / 6).max(128).min(n);
         pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
-        let mut work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
+        let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
         // two samples each, to keep the thread overhead low
-        work = work.into_iter().flat_map(|i| [i, i]).collect();
+        let work: Vec<(usize, u32)> = work.into_iter().flat_map(|i| [(i, cnt[i]), (i, cnt[i] + 1)]).collect();
         for (idx, v) in run(&work, round, false) {
             sum[idx] += v as f64;
             cnt[idx] += 1;
