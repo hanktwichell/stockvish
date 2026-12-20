@@ -30,7 +30,7 @@ const canon = s => Dex.species(s)?.name ?? s;
 export function loadEvents(dir) {
 	return fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => {
 		const e = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-		return { ...e, file: f, teams: (e.teams || []).filter(t => t.pokemon?.length >= 4).map(t => ({ ...t, pokemon: t.pokemon.map(canon), megas: t.megas?.map(canon) })) };
+		return { ...e, file: f, teams: (e.teams || []).filter(t => t.pokemon?.length >= 4).map(t => ({ ...t, pokemon: t.pokemon.map(canon), megas: (t.megaForms ?? t.megas)?.map(canon) })) };
 	}).sort((a, b) => a.date.localeCompare(b.date) || a.file.localeCompare(b.file));
 }
 
@@ -72,8 +72,9 @@ export function assignArchetypes(events, { minShared = 4 } = {}) {
 }
 
 function archName(a) {
-	const megas = (a.megas || []).map(m => `Mega ${m}`);
-	const rest = a.rep.filter(x => !(a.megas || []).includes(x));
+	const megas = (a.megas || []).map(m => /-Mega/.test(m) ? `Mega ${m.replace(/-Mega-?/, ' ').trim()}` : `Mega ${m}`);
+	const base = m => m.replace(/-Mega.*$/, '');
+	const rest = a.rep.filter(x => !(a.megas || []).map(base).includes(x));
 	return [...megas, ...rest].slice(0, 4).join(' / ');
 }
 
