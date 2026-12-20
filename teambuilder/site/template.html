@@ -100,7 +100,7 @@ a{color:inherit}
 <body>
 <header class="band">
 <div class="wrap">
-<p class="kicker">Pokémon Champions · VGC Regulation M-D doubles · <span id="upd"></span></p>
+<p class="kicker"><a id="home" href="../" hidden>← Stockvish</a> Pokémon Champions · VGC Regulation M-D doubles · <span id="upd"></span></p>
 <h1 id="title">Reg M-D team ratings</h1>
 <p class="lede" id="lede">Every team below played the same 17 real tournament lists in a doubles battle simulator, under six AI pilot styles. Teams are ranked by their win rate across all of them.</p>
 <div class="figs" id="figs"></div>
@@ -292,6 +292,8 @@ if (D.holdouts?.length) {
 	<ul style="margin-top:12px;font-size:13px">${H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('')}</ul>`).join('');
 }
 
+// On the Stockvish site (served at /teams/), link back to the overview.
+if (/\/teams\/(index\.html)?$/.test(location.pathname)) $('home').hidden = false;
 $('log').innerHTML = D.changelog.map(c => `<li><time>${esc(date(c.date))}</time><span>${esc(c.text)}</span></li>`).join('');
 
 addEventListener('claude:export', e => e.detail.setRows('#board', T.map(t => ({
