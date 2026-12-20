@@ -1,0 +1,149 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732076018-uo93pnypgha2pfvgjp0jrwuw2c0u676pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T22:17:43.000Z",
+ "version": "pilots",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1240,
+  "ratingAfter": 1260,
+  "preview": [
+   "Raichu",
+   "Sneasler",
+   "Salamence",
+   "Primarina",
+   "Rillaboom",
+   "Heatran"
+  ],
+  "brought": [
+   "Salamence",
+   "Sneasler",
+   "Primarina"
+  ],
+  "leads": [
+   "Salamence",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Draco Meteor"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1168,
+  "preview": [
+   "Chandelure",
+   "Weavile",
+   "Whimsicott",
+   "Mamoswine",
+   "Cobalion",
+   "Latias"
+  ],
+  "brought": [
+   "Weavile",
+   "Mamoswine",
+   "Whimsicott",
+   "Chandelure"
+  ],
+  "leads": [
+   "Weavile",
+   "Mamoswine"
+  ],
+  "revealed": [
+   {
+    "species": "Weavile",
+    "moves": [
+     "Fake Out",
+     "Icy Wind",
+     "Triple Axel"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Mamoswine",
+    "moves": [
+     "Ice Shard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Energy Ball",
+     "Tailwind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Chandelure",
+    "moves": [
+     "Heat Wave"
+    ],
+    "item": "Chandelurite",
+    "ability": null,
+    "mega": "Chandelure-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:lookahead",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": null
+}
