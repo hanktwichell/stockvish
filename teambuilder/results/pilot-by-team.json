@@ -1,0 +1,533 @@
+{
+ "source": "results/tournament-pool.json",
+ "generated": "2026-12-20T21:29:39.233Z",
+ "pilots": [
+  "greedy",
+  "lookahead",
+  "aggressive",
+  "cautious",
+  "minimax",
+  "erratic"
+ ],
+ "gauntlet": [
+  "g01-zard-whimsicott",
+  "g02-froslass-eleki-chomp",
+  "g03-froslass-eleki-sneasler",
+  "g04-raichu-salamence",
+  "g05-camerupt-tr",
+  "g06-salamence-arcanine",
+  "g07-floette-chomp-mega",
+  "g08-floette-basculegion",
+  "g09-whimsi-floette-zard",
+  "g10-heatran-mega-tr",
+  "g11-salamence-basculegion",
+  "g12-latios-ape-veil",
+  "g13-sun-rain-swampert",
+  "g14-zard-metagross-indeedee",
+  "g15-raichu-regirock",
+  "g16-gardevoir-gengar-tr",
+  "g17-rain-golisopod"
+ ],
+ "rows": [
+  {
+   "id": "floette-goodstuff",
+   "name": "Mega Floette Goodstuff",
+   "overall": 66.71,
+   "best": "minimax",
+   "cells": {
+    "greedy": {
+     "w": 389,
+     "l": 218,
+     "d": 5,
+     "n": 612,
+     "wr": 63.970588235294116
+    },
+    "lookahead": {
+     "w": 458,
+     "l": 151,
+     "d": 3,
+     "n": 612,
+     "wr": 75.08169934640523
+    },
+    "aggressive": {
+     "w": 371,
+     "l": 239,
+     "d": 2,
+     "n": 612,
+     "wr": 60.78431372549019
+    },
+    "cautious": {
+     "w": 400,
+     "l": 210,
+     "d": 2,
+     "n": 612,
+     "wr": 65.52287581699346
+    },
+    "minimax": {
+     "w": 460,
+     "l": 150,
+     "d": 2,
+     "n": 612,
+     "wr": 75.32679738562092
+    },
+    "erratic": {
+     "w": 363,
+     "l": 246,
+     "d": 3,
+     "n": 612,
+     "wr": 59.55882352941177
+    }
+   }
+  },
+  {
+   "id": "tyranitar-sand",
+   "name": "Mega Tyranitar Sand",
+   "overall": 61.06,
+   "best": "minimax",
+   "cells": {
+    "greedy": {
+     "w": 320,
+     "l": 288,
+     "d": 4,
+     "n": 612,
+     "wr": 52.61437908496732
+    },
+    "lookahead": {
+     "w": 460,
+     "l": 148,
+     "d": 4,
+     "n": 612,
+     "wr": 75.49019607843137
+    },
+    "aggressive": {
+     "w": 322,
+     "l": 287,
+     "d": 3,
+     "n": 612,
+     "wr": 52.85947712418301
+    },
+    "cautious": {
+     "w": 357,
+     "l": 252,
+     "d": 3,
+     "n": 612,
+     "wr": 58.57843137254902
+    },
+    "minimax": {
+     "w": 466,
+     "l": 146,
+     "d": 0,
+     "n": 612,
+     "wr": 76.14379084967321
+    },
+    "erratic": {
+     "w": 308,
+     "l": 300,
+     "d": 4,
+     "n": 612,
+     "wr": 50.65359477124183
+    }
+   }
+  },
+  {
+   "id": "sun-psyterrain-tailwind",
+   "name": "Charizard-Y / Kingambit Psychic Terrain Tailwind",
+   "overall": 60.51,
+   "best": "minimax",
+   "cells": {
+    "greedy": {
+     "w": 316,
+     "l": 295,
+     "d": 1,
+     "n": 612,
+     "wr": 51.71568627450981
+    },
+    "lookahead": {
+     "w": 471,
+     "l": 140,
+     "d": 1,
+     "n": 612,
+     "wr": 77.04248366013071
+    },
+    "aggressive": {
+     "w": 283,
+     "l": 328,
+     "d": 1,
+     "n": 612,
+     "wr": 46.3235294117647
+    },
+    "cautious": {
+     "w": 337,
+     "l": 273,
+     "d": 2,
+     "n": 612,
+     "wr": 55.22875816993464
+    },
+    "minimax": {
+     "w": 482,
+     "l": 129,
+     "d": 1,
+     "n": 612,
+     "wr": 78.83986928104575
+    },
+    "erratic": {
+     "w": 330,
+     "l": 282,
+     "d": 0,
+     "n": 612,
+     "wr": 53.92156862745098
+    }
+   }
+  },
+  {
+   "id": "froslass-eleki-veil",
+   "name": "Mega Froslass / Regieleki Aurora Veil",
+   "overall": 57.35,
+   "best": "minimax",
+   "cells": {
+    "greedy": {
+     "w": 293,
+     "l": 314,
+     "d": 5,
+     "n": 612,
+     "wr": 48.28431372549019
+    },
+    "lookahead": {
+     "w": 436,
+     "l": 174,
+     "d": 2,
+     "n": 612,
+     "wr": 71.40522875816994
+    },
+    "aggressive": {
+     "w": 302,
+     "l": 304,
+     "d": 6,
+     "n": 612,
+     "wr": 49.83660130718954
+    },
+    "cautious": {
+     "w": 333,
+     "l": 277,
+     "d": 2,
+     "n": 612,
+     "wr": 54.57516339869281
+    },
+    "minimax": {
+     "w": 441,
+     "l": 170,
+     "d": 1,
+     "n": 612,
+     "wr": 72.140522875817
+    },
+    "erratic": {
+     "w": 292,
+     "l": 318,
+     "d": 2,
+     "n": 612,
+     "wr": 47.87581699346405
+    }
+   }
+  },
+  {
+   "id": "salamence-kingambit-arcanine",
+   "name": "Mega Salamence / Kingambit / Arcanine-Hisui",
+   "overall": 55.46,
+   "best": "minimax",
+   "cells": {
+    "greedy": {
+     "w": 327,
+     "l": 284,
+     "d": 1,
+     "n": 612,
+     "wr": 53.51307189542484
+    },
+    "lookahead": {
+     "w": 427,
+     "l": 184,
+     "d": 1,
+     "n": 612,
+     "wr": 69.8529411764706
+    },
+    "aggressive": {
+     "w": 248,
+     "l": 359,
+     "d": 5,
+     "n": 612,
+     "wr": 40.931372549019606
+    },
+    "cautious": {
+     "w": 294,
+     "l": 315,
+     "d": 3,
+     "n": 612,
+     "wr": 48.28431372549019
+    },
+    "minimax": {
+     "w": 445,
+     "l": 167,
+     "d": 0,
+     "n": 612,
+     "wr": 72.7124183006536
+    },
+    "erratic": {
+     "w": 290,
+     "l": 321,
+     "d": 1,
+     "n": 612,
+     "wr": 47.467320261437905
+    }
+   }
+  },
+  {
+   "id": "gardevoir-trickroom",
+   "name": "Mega Gardevoir / Indeedee Trick Room",
+   "overall": 53.39,
+   "best": "lookahead",
+   "cells": {
+    "greedy": {
+     "w": 260,
+     "l": 347,
+     "d": 5,
+     "n": 612,
+     "wr": 42.8921568627451
+    },
+    "lookahead": {
+     "w": 421,
+     "l": 187,
+     "d": 4,
+     "n": 612,
+     "wr": 69.11764705882354
+    },
+    "aggressive": {
+     "w": 282,
+     "l": 325,
+     "d": 5,
+     "n": 612,
+     "wr": 46.48692810457516
+    },
+    "cautious": {
+     "w": 313,
+     "l": 294,
+     "d": 5,
+     "n": 612,
+     "wr": 51.552287581699346
+    },
+    "minimax": {
+     "w": 394,
+     "l": 215,
+     "d": 3,
+     "n": 612,
+     "wr": 64.62418300653594
+    },
+    "erratic": {
+     "w": 277,
+     "l": 330,
+     "d": 5,
+     "n": 612,
+     "wr": 45.669934640522875
+    }
+   }
+  },
+  {
+   "id": "raichu-salamence-offense",
+   "name": "Mega Raichu-Y / Mega Salamence Offense",
+   "overall": 50.54,
+   "best": "lookahead",
+   "cells": {
+    "greedy": {
+     "w": 263,
+     "l": 347,
+     "d": 2,
+     "n": 612,
+     "wr": 43.13725490196079
+    },
+    "lookahead": {
+     "w": 397,
+     "l": 215,
+     "d": 0,
+     "n": 612,
+     "wr": 64.86928104575163
+    },
+    "aggressive": {
+     "w": 244,
+     "l": 367,
+     "d": 1,
+     "n": 612,
+     "wr": 39.950980392156865
+    },
+    "cautious": {
+     "w": 303,
+     "l": 307,
+     "d": 2,
+     "n": 612,
+     "wr": 49.673202614379086
+    },
+    "minimax": {
+     "w": 384,
+     "l": 227,
+     "d": 1,
+     "n": 612,
+     "wr": 62.826797385620914
+    },
+    "erratic": {
+     "w": 261,
+     "l": 349,
+     "d": 2,
+     "n": 612,
+     "wr": 42.810457516339866
+    }
+   }
+  },
+  {
+   "id": "zard-aerodactyl-hybrid",
+   "name": "Mega Charizard-Y / Mega Aerodactyl Sun, Tailwind and Trick Room (Quiroga)",
+   "overall": 50.23,
+   "best": "minimax",
+   "cells": {
+    "greedy": {
+     "w": 246,
+     "l": 361,
+     "d": 5,
+     "n": 612,
+     "wr": 40.60457516339869
+    },
+    "lookahead": {
+     "w": 402,
+     "l": 207,
+     "d": 3,
+     "n": 612,
+     "wr": 65.93137254901961
+    },
+    "aggressive": {
+     "w": 248,
+     "l": 362,
+     "d": 2,
+     "n": 612,
+     "wr": 40.68627450980392
+    },
+    "cautious": {
+     "w": 260,
+     "l": 349,
+     "d": 3,
+     "n": 612,
+     "wr": 42.72875816993464
+    },
+    "minimax": {
+     "w": 408,
+     "l": 201,
+     "d": 3,
+     "n": 612,
+     "wr": 66.91176470588235
+    },
+    "erratic": {
+     "w": 270,
+     "l": 337,
+     "d": 5,
+     "n": 612,
+     "wr": 44.52614379084967
+    }
+   }
+  },
+  {
+   "id": "delphox-floette-balance",
+   "name": "Mega Delphox / Mega Floette Balance (Vasquez)",
+   "overall": 46.64,
+   "best": "minimax",
+   "cells": {
+    "greedy": {
+     "w": 247,
+     "l": 363,
+     "d": 2,
+     "n": 612,
+     "wr": 40.52287581699346
+    },
+    "lookahead": {
+     "w": 369,
+     "l": 241,
+     "d": 2,
+     "n": 612,
+     "wr": 60.45751633986928
+    },
+    "aggressive": {
+     "w": 232,
+     "l": 377,
+     "d": 3,
+     "n": 612,
+     "wr": 38.15359477124183
+    },
+    "cautious": {
+     "w": 241,
+     "l": 370,
+     "d": 1,
+     "n": 612,
+     "wr": 39.46078431372549
+    },
+    "minimax": {
+     "w": 374,
+     "l": 236,
+     "d": 2,
+     "n": 612,
+     "wr": 61.27450980392157
+    },
+    "erratic": {
+     "w": 242,
+     "l": 365,
+     "d": 5,
+     "n": 612,
+     "wr": 39.950980392156865
+    }
+   }
+  },
+  {
+   "id": "raichu-staraptor-tailwind",
+   "name": "Mega Raichu-Y / Mega Staraptor Tailwind (Pereira)",
+   "overall": 46.02,
+   "best": "lookahead",
+   "cells": {
+    "greedy": {
+     "w": 234,
+     "l": 373,
+     "d": 5,
+     "n": 612,
+     "wr": 38.6437908496732
+    },
+    "lookahead": {
+     "w": 383,
+     "l": 227,
+     "d": 2,
+     "n": 612,
+     "wr": 62.745098039215684
+    },
+    "aggressive": {
+     "w": 214,
+     "l": 393,
+     "d": 5,
+     "n": 612,
+     "wr": 35.37581699346405
+    },
+    "cautious": {
+     "w": 260,
+     "l": 347,
+     "d": 5,
+     "n": 612,
+     "wr": 42.8921568627451
+    },
+    "minimax": {
+     "w": 353,
+     "l": 253,
+     "d": 6,
+     "n": 612,
+     "wr": 58.169934640522875
+    },
+    "erratic": {
+     "w": 232,
+     "l": 375,
+     "d": 5,
+     "n": 612,
+     "wr": 38.31699346405229
+    }
+   }
+  }
+ ]
+}

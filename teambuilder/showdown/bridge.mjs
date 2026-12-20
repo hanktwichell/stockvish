@@ -30,7 +30,20 @@ const SIDE_COND = { tailwind: ['tailwind', 4], auroraveil: ['auroraVeil', 5], re
 
 // ---------------------------------------------------------------------------------------------------------
 // Protocol
-const speciesOf = details => String(details).split(',')[0].trim();
+// Cosmetic and alternate formes this simulator does not list (Sinistcha-Masterpiece, Polteageist-Antique,
+// Vivillon-Fancy, Maushold-Four, the team preview's Urshifu-*) play as the base species: drop trailing
+// "-Forme" parts until the name is one the simulator knows.
+const KNOWN = new Map();
+export function knownSpecies(name) {
+	name = String(name).trim();
+	if (!KNOWN.has(name)) {
+		let n = name.replace(/-\*$/, '');
+		while (!Dex.species(n) && n.includes('-')) n = n.slice(0, n.lastIndexOf('-'));
+		KNOWN.set(name, Dex.species(n) ? n : name);
+	}
+	return KNOWN.get(name);
+}
+const speciesOf = details => knownSpecies(String(details).split(',')[0]);
 const parseIdent = s => { const m = /^(p[12])([ab])?: ?(.*)$/.exec(String(s).trim()); return m ? { side: m[1], slot: m[2] ? 'ab'.indexOf(m[2]) : -1, nick: m[3] } : null; };
 function parseCond(s) {
 	const [hpPart, status] = String(s ?? '').trim().split(/\s+/);
