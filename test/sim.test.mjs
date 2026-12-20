@@ -238,3 +238,18 @@ test('Hyper Beam makes the user skip its next turn', () => {
 	assert.equal(hits(), 1);
 	assert.match(b.lines.join('\n'), /Sylveon must recharge/);
 });
+
+test('Yawn puts the target to sleep at the end of the next turn; Beat Up hits once per healthy party member', () => {
+	const A = [mk('Sylveon', ['Yawn']), mk('Farigiraf', ['Beat Up']), mk('Heatran', ['Helping Hand']), mk('Garchomp', ['Helping Hand'])];
+	const B = [mk('Kingambit', ['Helping Hand']), mk('Gholdengo', ['Helping Hand']), mk('Incineroar', ['Helping Hand']), mk('Whimsicott', ['Helping Hand'])];
+	const yawn = { move: 'yawn', target: { side: 1, slot: 0 } }, beat = { move: 'beatup', target: { side: 1, slot: 1 } };
+	const b = new Battle([A, B], [new Scripted([[yawn, beat], [{ move: 'yawn', target: { side: 1, slot: 1 } }, beat]]), new Scripted([])], { seed: 1, log: true });
+	b.start();
+	b.turn();
+	const k = b.sides[1].active[0];
+	assert.equal(k.status, null);
+	assert.equal(k.volatiles.yawn, 1);
+	b.turn();
+	assert.equal(k.status, 'slp');
+	assert.match(b.lines.join('\n'), /Gholdengo took/);
+});

@@ -885,6 +885,11 @@ export class Battle {
 		for (const t of targets) {
 			if (!t.alive || this.blocked(mon, t, mv, moveId)) continue;
 			if (!this.accuracyHit(mon, t, mv, moveId)) { this.log(`  missed ${t.name}`); continue; }
+			if (moveId === 'yawn') {
+				// Drowsy: falls asleep at the end of the next turn unless it switches out first.
+				if (t.status || t.volatiles.yawn) { this.log('  but it failed'); continue; }
+				t.volatiles.yawn = 2; this.log(`  ${t.name} grew drowsy`); continue;
+			}
 			if (mv.status) {
 				const type = this.moveType(mon, mv);
 				if (Dex.effectiveness(type, t.types) === 0 && !['toxic'].includes(moveId)) { this.log(`  it doesn't affect ${t.name}`); continue; }
@@ -911,6 +916,7 @@ export class Battle {
 			if (f.terrain === 'grassy' && isGrounded(m)) this.heal(m, Math.floor(m.maxhp / 16), 'Grassy Terrain');
 			if (m.item === 'leftovers') this.heal(m, Math.floor(m.maxhp / 16), 'Leftovers');
 			if (m.ability === 'raindish' && f.weather === 'rain') this.heal(m, Math.floor(m.maxhp / 16), 'Rain Dish');
+			if (m.ability === 'icebody' && f.weather === 'snow') this.heal(m, Math.floor(m.maxhp / 16), 'Ice Body');
 		}
 		for (const m of order) {
 			if (!m.alive || m.ability === 'magicguard') continue;
@@ -923,6 +929,10 @@ export class Battle {
 			}
 			if (m.item === 'flameorb' && !m.status) this.trySetStatus(m, 'brn', m);
 			if (m.item === 'toxicorb' && !m.status) this.trySetStatus(m, 'tox', m);
+		}
+		for (const m of order) {
+			if (!m.alive || !m.volatiles.yawn) continue;
+			if (--m.volatiles.yawn <= 0) { delete m.volatiles.yawn; this.trySetStatus(m, 'slp', m); }
 		}
 		// Perish Song counts
 		for (const m of order) {

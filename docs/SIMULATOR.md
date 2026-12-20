@@ -68,6 +68,7 @@ evidence from a model, with the limits listed below.
   - Quick Guard blocks the foes' priority moves into its side for the turn, including Fake Out and Prankster moves. The pilots value it by the priority moves the foes have: Fake Out on a foe's first turn, priority attacks by how much they hurt, and Prankster moves.
   - Hyper Beam and other recharge moves cost the user its next turn if they hit.
   - Glaive Rush makes the user take double damage, and moves always hit it, until it moves again.
+- Yawn, Beat Up, Ice Body and Coaching (Dec 2026): Yawn puts the target to sleep at the end of the next turn unless it switches out; Beat Up hits once per healthy party member (5 + base Attack / 10 each, averaged); Ice Body heals 1/16 in snow; the pilots value Coaching for a physical partner. Beat Up's use on a Rage Fist partner is not modeled.
 
 ## What is not modeled (known gaps)
 

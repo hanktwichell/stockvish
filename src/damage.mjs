@@ -126,6 +126,13 @@ function resolveMove(attacker, defender, moveName, field, opts) {
 		mv.basePower = Math.max(1, tr(150 * attacker.hpPercent / 100)); break;
 	case 'lastrespects':
 		mv.basePower = 50 + 50 * (opts.faintedAllies || 0); break;
+	case 'beatup': {
+		// One hit per healthy party member, each 5 + its base Attack / 10 (averaged here).
+		const party = attacker.side?.mons?.filter(x => x.alive && !x.status) ?? [attacker];
+		const n = Math.max(1, party.length);
+		mv.basePower = Math.max(1, tr(party.reduce((a, x) => a + 5 + Math.floor(((x.baseSpeciesData ?? (typeof x.species === 'object' ? x.species : Dex.species(x.species)))?.baseStats.atk ?? 100) / 10), 0) / n));
+		mv.multihit = n; break;
+	}
 	case 'ragefist':
 		mv.basePower = 50 + 50 * (opts.timesHit || 0); break;
 	case 'heavyslam': case 'heatcrash': {

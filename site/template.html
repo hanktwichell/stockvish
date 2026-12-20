@@ -153,11 +153,9 @@ a{color:inherit}
 
 <section class="band" aria-labelledby="ho-h" id="ho-band" hidden>
 <div class="wrap">
-<h2 id="ho-h">Out of sample: new tournament lists</h2>
-<p>The 17 gauntlet lists are what the engine-built teams were tuned against, so they could be overfit to them. As a check, every team also plays <span id="ho-n"></span> lists that placed in Reg M-D events after the gauntlet was fetched, and that no team was ever tuned against. Their items, abilities, natures and moves come from open team sheets; their Stat Point spreads are guessed. If our teams were only good against the gauntlet, they would lose their lead here.</p>
-<p id="ho-note"></p>
-<div class="scroll" style="margin-top:12px"><table id="ho" class="plain"></table></div>
-<ul id="ho-src" style="margin-top:12px;font-size:13px"></ul>
+<h2 id="ho-h">Out of sample: teams the engine never saw</h2>
+<p>The 17 gauntlet lists are what the engine-built teams were tuned against, so they could be overfit to them. As a check, every team also plays real tournament teams that no team was ever tuned against. Their items, abilities, natures and moves come from open team sheets; their Stat Point spreads are guessed. If our teams were only good against the gauntlet, they would lose their lead here.</p>
+<div id="ho-sets"></div>
 </div>
 </section>
 
@@ -285,17 +283,14 @@ $('board').addEventListener('click', async e => {
 });
 
 const cell = v => `<td style="${tint(v)}">${Math.round(v)}</td>`;
-if (D.holdout) {
-	const H = D.holdout;
+if (D.holdouts?.length) {
 	$('ho-band').hidden = false;
-	$('ho-n').textContent = H.lists.length;
-	$('ho-note').textContent = H.note;
-	$('ho').innerHTML = `<thead><tr><th>Team</th><th>vs new lists</th><th>Main rating</th>${H.lists.map(l => `<th title="${esc(l.name)}">${esc(l.short)}</th>`).join('')}</tr></thead>
-	<tbody>${H.rows.map((r, i) => `<tr${r.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${i + 1}. ${esc(r.name)}</th>${cellv(r.wr)}<td>${r.gauntlet == null ? '—' : pct(r.gauntlet)}</td>${H.lists.map(l => cell(r.per[l.id])).join('')}</tr>`).join('')}</tbody>`;
-	$('ho-src').innerHTML = H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('');
+	$('ho-sets').innerHTML = D.holdouts.map(H => `<h3 style="margin-top:20px">${esc(H.title)} (${H.lists.length})</h3>
+	<p>${esc(H.note)}</p>
+	<div class="scroll" style="margin-top:12px"><table class="plain"><thead><tr><th>Team</th><th>vs these lists</th><th>Main rating</th>${H.lists.map(l => `<th title="${esc(l.name)}">${esc(l.short)}</th>`).join('')}</tr></thead>
+	<tbody>${H.rows.map((r, i) => `<tr${r.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${i + 1}. ${esc(r.name)}</th>${cellv(r.wr)}<td>${r.gauntlet == null ? '—' : pct(r.gauntlet)}</td>${H.lists.map(l => cell(r.per[l.id])).join('')}</tr>`).join('')}</tbody></table></div>
+	<ul style="margin-top:12px;font-size:13px">${H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('')}</ul>`).join('');
 }
-$('grid').innerHTML = `<thead><tr><th style="writing-mode:horizontal-tb;transform:none;height:auto"></th>${D.gauntlet.map(g => `<th scope="col" title="${esc(g.name)}">${esc(g.short)}</th>`).join('')}</tr></thead>
-<tbody>${ours.map(t => `<tr><th scope="row">${esc(t.name)}</th>${D.gauntlet.map(g => cell(t.vs[g.id])).join('')}</tr>`).join('')}</tbody>`;
 
 $('log').innerHTML = D.changelog.map(c => `<li><time>${esc(date(c.date))}</time><span>${esc(c.text)}</span></li>`).join('');
 

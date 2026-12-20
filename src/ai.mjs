@@ -458,6 +458,18 @@ export class HeuristicAI {
 			const spreadThreat = ctx.foes.some(x => x.moves.some(mid => SPREAD.has(Dex.move(mid)?.target) && Dex.move(mid).category !== 'Status'));
 			return spreadThreat ? { kind: 'move', move: id, score: 14 } : null;
 		}
+		case 'yawn': {
+			// Sleep at the end of next turn unless the foe switches: worth less than direct sleep.
+			const sleeps = t => !t.status && !t.volatiles.yawn && !t.volatiles.substitute && !['insomnia', 'vitalspirit', 'sweetveil', 'purifyingsalt', 'comatose'].includes(t.ability) &&
+				!(isGrounded(t) && ['electric', 'misty'].includes(f.terrain)) && !prankBlocked(t) && t.ability !== 'goodasgold';
+			return ctx.foes.filter(sleeps).map(t => ({ kind: 'move', move: id, target: tgt(t), score: battle.bench(t.side).length && battle.canSwitch(t) ? 16 : 26 }));
+		}
+		case 'coaching': {
+			// +1 Atk / +1 Def to the partner: worth it for a physical attacker.
+			if (!ally || !ally.alive) return null;
+			const phys = ally.moves.some(x => Dex.move(x)?.category === 'Physical');
+			return phys ? { kind: 'move', move: id, score: Math.max(0, 22 - 10 * ally.boosts.atk) } : null;
+		}
 		case 'quickguard': {
 			// Blocks the foes' priority moves into our side this turn: Fake Out on their first turn,
 			// priority attacks (weighted by how much they hurt) and Prankster moves.

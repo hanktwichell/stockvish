@@ -115,21 +115,26 @@ for (const id of ours) {
 	L('</details>');
 	L('');
 }
-// Holdout test (scripts/holdout.mjs): lists nothing was tuned against.
-const HOF = path.join(ROOT, 'results/holdout.json');
-if (fs.existsSync(HOF)) {
+// Holdout tests (scripts/holdout.mjs): lists nothing was tuned against.
+const HOLDOUTS = [
+	['holdout', 'Holdout test: new online tournament lists', 'Reg M-D lists from large online events after the gauntlet was fetched'],
+	['holdout-official', 'Holdout test: official Play! Pokémon event teams', 'top-cut teams from official Play! Pokémon events (Latin America International, Stuttgart and Las Vegas Regionals, Buenos Aires Special; Nov–Dec 2026, played under Reg M-C, whose teams are all legal in M-D)'],
+];
+for (const [set, title, what] of HOLDOUTS) {
+	const HOF = path.join(ROOT, `results/${set}.json`);
+	if (!fs.existsSync(HOF)) continue;
 	const H = JSON.parse(fs.readFileSync(HOF, 'utf8'));
 	const main = Object.fromEntries(R.summary.map(x => [x.id, x.simWR]));
-	L('## Holdout test: new tournament lists nothing was tuned against');
+	L(`## ${title}`);
 	L('');
-	L(`Every team plays ${H.holdout.length} Reg M-D lists from events after the gauntlet was fetched (\`meta/holdout/\`; sources in \`meta/holdout/SOURCES.md\`; items, abilities, natures and moves from open team sheets, spreads guessed), ${H.games} games per pairing on each of seeds ${H.seeds.join(', ')}, pilot pool, normal preparation. "Main" is the team's win rate in the main tournament above, for comparison.`);
+	L(`Every team plays ${H.holdout.length} ${what} (\`meta/${set}/\`; sources in \`meta/${set}/SOURCES.md\`; items, abilities, natures and moves from open team sheets, spreads guessed), ${H.games} games per pairing on each of seeds ${H.seeds.join(', ')}, pilot pool, normal preparation. "Main" is the team's win rate in the main tournament above, for comparison.`);
 	L('');
 	const ho = H.holdout.map(h => h.id.split('-')[0]);
 	L(`| # | Team | vs holdout | 95% CI | Main | ${ho.join(' | ')} |`);
 	L(`|---|---|---|---|---|${ho.map(() => '---').join('|')}|`);
 	H.rows.forEach((r, k) => L(`| ${k + 1} | ${r.ours ? `★ **${r.id}**` : r.id} | ${r.wr} | ${r.lo}–${r.hi} | ${main[r.id] == null ? '—' : pct(main[r.id])} | ${H.holdout.map(h => r.per[h.id]).join(' | ')} |`));
 	L('');
-	L(`Holdout lists: ${H.holdout.map(h => `**${h.id.split('-')[0]}** ${h.name}`).join('; ')}.`);
+	L(`Lists: ${H.holdout.map(h => `**${h.id.split('-')[0]}** ${h.name}`).join('; ')}.`);
 	L('');
 }
 // Spread search (scripts/spread-search.mjs) and the whole-team tests of its winners.
