@@ -20,6 +20,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.
 - **Game review** ("Stockvish analysis"): every turn of a replay graded from Best to Blunder, with an accuracy score.
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
+- **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 
 ## Next up
@@ -28,7 +29,9 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Tune `stallFactor`, the threat weight and the lookahead sizes with `VGC_TUNE` sweeps.
    - Use a larger replay set (30+ games) and Reg I as well, so differences of a few points stop being noise.
    - Try 2 seeds per lookahead cell on `fast` now that common random numbers make them cheap to compare.
-2. **Review across many games.** Batch-review a player's recent replays: average accuracy, the most common mistake types (e.g. "Protects into setup"), and the worst turns to study.
+2. **Player review follow-ups.**
+   - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
+   - Track a player's accuracy over time (save profiles locally).
 
 ## Later
 

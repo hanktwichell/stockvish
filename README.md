@@ -59,6 +59,10 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
      - Each turn shows the engine's preferred play and an overall accuracy score.
      - An **eval graph** plots how good the position was turn by turn, with the inaccuracies, mistakes and blunders marked. Click a point to load that turn.
      - **Board** on any turn loads it onto the battle board.
+   - **Review player** takes a Showdown username and reviews their most recent public games in the regulation (3 to 20). You get:
+     - overall accuracy and their record
+     - **What to work on**: the mistake patterns they repeat (Protected when attacking was better, stayed in when a switch was better, wrong target...), ranked by how many position points they cost
+     - the costliest turns, each with an **Open** button that loads it onto the board
 1. **Teams.** Choose **Open** or **Closed** team sheets.
    - Paste your team in Showdown export format.
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
@@ -102,6 +106,7 @@ What the numbers mean:
 | Heuristic player | `src/engine/policy.ts` | A fast rule-and-damage-based player used for playouts and as the default opponent. |
 | Move search | `src/engine/search.ts` | For each scenario: enumerate both sides' joint actions, screen them by simulation, build a payoff matrix, solve for the Nash equilibrium and expand it with best responses. Then look a second turn ahead for the leading plays, and play out the top options for win chances. |
 | Game review | `src/engine/review.ts` | Runs the search on every turn of a replay and grades each play by how much position the engine thinks it gave up. |
+| Player review | `src/engine/profile.ts` | Reviews a player's recent games and groups their mistakes into patterns. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |

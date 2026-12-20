@@ -16,6 +16,7 @@ import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame } from './engine/review.ts';
+import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
 import { getPool } from './engine/pool.ts';
 import { toID, type PokemonSet } from './ps.ts';
@@ -206,6 +207,24 @@ async function api(req: http.IncomingMessage, res: http.ServerResponse, url: URL
     const { replay, factory } = await loadReplay(String(body.source || ''));
     const side = body.side === 1 ? 1 : 0;
     const job = startJob('review', prog => reviewGame(replay, side, factory, body.quality || 'fast', prog));
+    return send(res, 200, { id: job.id });
+  }
+  if (req.method === 'POST' && p === '/api/jobs/player-review') {
+    // Review a player's most recent public games in a regulation and sum up their habits.
+    const body = await readBody(req);
+    const player = String(body.player || '').trim();
+    const user = player.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!user) throw new Error('Type a Showdown username.');
+    const format = getFormat(String(body.format || '')).id;
+    const count = Math.min(20, Math.max(1, Number(body.count) || 5));
+    const job = startJob('player-review', async prog => {
+      prog('Finding their games', 0);
+      const r = await fetch(`https://replay.pokemonshowdown.com/search.json?user=${encodeURIComponent(user)}&format=${format}`);
+      if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
+      const found = ((await r.json()) as any[]).filter(x => !x.password && !x.private).slice(0, count);
+      if (!found.length) throw new Error(`No public ${getFormat(format).name} replays found for ${player}.`);
+      return reviewPlayer(player, found.map(x => ({ id: x.id, load: () => loadReplay(x.id) })), body.quality || 'fast', prog);
+    });
     return send(res, 200, { id: job.id });
   }
   if (req.method === 'POST' && p === '/api/report') {

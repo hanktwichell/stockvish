@@ -182,3 +182,6 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .eg-cross { stroke: var(--muted); stroke-width: 1; }
 .eg-hit { fill: transparent; cursor: pointer; }
 .eg-tip { position: absolute; top: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; pointer-events: none; white-space: nowrap; font-size: 13px; }
+
+.player-name { width: 180px; }
+#player-box h3 { margin-top: 14px; }

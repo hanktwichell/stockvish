@@ -207,6 +207,28 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **Lookahead noise.** When the opponent's likely replies are fewer than `laCols` (a near-certain double Protect, for example), the lookahead spends the unused column budget on extra seeds per cell, up to 4. The cost stays the same and the remaining cells are less noisy. A review grade once hinged on a single two-turn sample.
 - **Brought Pokémon.** For the reviewed (or benchmarked) side, "brought" comes from the whole game, since a player knows their own 4. Before this fix, a switch to a Pokémon that hadn't appeared yet was impossible for the engine.
 
+## Player review
+
+`src/engine/profile.ts` and `POST /api/jobs/player-review`.
+
+- **Input.** A Showdown username, a regulation and a game count (3 to 20). The server asks Showdown's replay search for the player's most recent public games in that format and runs the game review on each, from the player's side. Games that fail to load or parse are listed as skipped instead of failing the whole job.
+- **Accuracy** is turn-weighted over every graded turn of every game, not an average of per-game scores, so a 4-turn game doesn't count as much as a 15-turn one.
+- **Mistake patterns.** Each Inaccuracy, Mistake and Blunder is classified by comparing the played play with the engine's best, Pokémon by Pokémon:
+
+  | Pattern | Played vs engine |
+  |---|---|
+  | Protected when attacking was better | Protect-type move vs anything else |
+  | Didn't Protect when it was needed | the reverse |
+  | Switched out when staying in was better | switch vs a move |
+  | Stayed in when a switch was better | the reverse |
+  | Right move, wrong target | same move (or a switch to a different Pokémon), different target |
+  | Mega Evolution / Tera timing | same move, Mega/Tera differs |
+  | Picked a weaker move | any other difference |
+
+  Patterns are ranked by total cost (position points given up), not by count: one 15-point blunder matters more than three 1-point slips.
+- **Why labels and not actions.** The review already stores the played and engine labels, and the labels carry everything the patterns need. Parsing them (`parseLabel`) keeps the profile independent of the simulator's choice format. `test/profile.ts` pins the label format.
+- **Cost.** A review is one search per turn. On `fast` that's roughly a minute per game on a 4-core laptop, so the default is 5 games and the job shows progress per game.
+
 ## Benchmark and tuning
 
 - **Why a benchmark.** There is no ground truth for "best move" in doubles, but agreement with top-rated players over many positions is a useful, cheap signal. It found three real problems on its first run: Protect bias, switches cut by screening, and a Floette set-inference bug.
@@ -216,8 +238,9 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 
 ## Testing
 
-- `npm test` runs three tests:
+- `npm test` runs four tests:
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
+  - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
 - `npm run test:ui` (`test/ui.cjs`) drives the real UI in Chromium against its own server on a spare port, using fixtures (`test/fixtures/`), so it needs no network once stats are cached. It covers:

@@ -91,6 +91,9 @@ async function init() {
   $('#best-move').addEventListener('click', bestMove);
   $('#replay-load').addEventListener('click', loadReplay);
   $('#replay-browse').addEventListener('click', browseReplays);
+  $('#player-review').addEventListener('click', reviewPlayer);
+  $('#player-name').addEventListener('keydown', e => { if (e.key === 'Enter') reviewPlayer(); });
+  $('#player-name').value = localStorage.getItem('vgc.player') || '';
   $('#next-turn').addEventListener('click', nextTurn);
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
@@ -191,6 +194,59 @@ async function browseReplays() {
   } catch (e) {
     el.innerHTML = `<p class="error small">${esc(e.message)}</p>`;
   }
+}
+
+/** Review a player's recent games: accuracy, record, repeated mistake kinds and the costliest turns. */
+async function reviewPlayer() {
+  const player = $('#player-name').value.trim();
+  if (!player) { $('#player-name').focus(); return; }
+  localStorage.setItem('vgc.player', player);
+  const box = $('#player-box');
+  box.innerHTML = '';
+  let p;
+  try {
+    p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), quality: $('#quality').value }, $('#player-progress'), $('#player-review'));
+  } catch { return; }
+  const badge = g => `<span class="grade g-${g}">${GRADES[g].sym} ${GRADES[g].label}</span>`;
+  const lines = ls => ls.map(l => `<span class="play-line">${esc(l)}</span>`).join('');
+  const open = (id, side, turn, label = 'Open') => `<button class="small" data-open-game="${esc(id)}" data-side="${side}" data-turn="${turn}">${esc(label)}</button>`;
+  const games = p.games.map(g => `<tr><td>${esc(g.opponent)}</td><td>${g.won == null ? '—' : g.won ? 'Won' : 'Lost'}</td>
+    <td class="num">${g.accuracy ?? '—'}</td><td class="num">${g.graded}/${g.turns}</td><td>${open(g.id, g.side, 1)}</td></tr>`).join('');
+  const mistakes = p.mistakes.map(m => `<tr><td>${esc(m.text)}</td><td class="num">${m.count}</td><td class="num">−${m.cost}</td>
+    <td>${m.examples.map(x => open(x.gameId, x.side, x.turn, `vs ${x.opponent}, turn ${x.turn}`)).join(' ')}</td></tr>`).join('');
+  const worst = p.worst.map(t => `<tr><td>${esc(t.opponent)}<div class="muted small">turn ${t.turn}</div></td><td>${lines(t.played)}</td><td>${lines(t.engine)}</td>
+    <td>${badge(t.grade)}</td><td class="num">−${t.regret}</td><td>${open(t.gameId, t.side, t.turn)}</td></tr>`).join('');
+  box.innerHTML = `<div class="review">
+    <div class="review-head">
+      <div><div class="muted small">Stockvish analysis · ${p.games.length} game${p.games.length === 1 ? '' : 's'}</div><b>${esc(p.player)}</b>
+        <div class="muted small">${p.record.won}–${p.record.lost}</div></div>
+      <div class="accuracy"><span class="big-num">${p.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
+      <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${p.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
+    </div>
+    ${mistakes ? `<h3>What to work on</h3>
+    <table><tr><th>Pattern</th><th class="num">Times</th><th class="num">Cost</th><th>Examples</th></tr>${mistakes}</table>
+    <p class="muted small">From the Inaccuracies, Mistakes and Blunders, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No inaccuracies or worse in these games.</p>'}
+    ${worst ? `<h3>Costliest turns</h3>
+    <table><tr><th>Game</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th></th></tr>${worst}</table>` : ''}
+    <h3>Games</h3>
+    <table><tr><th>Opponent</th><th>Result</th><th class="num">Accuracy</th><th class="num">Graded turns</th><th></th></tr>${games}</table>
+    ${p.failed.length ? `<p class="muted small">Skipped ${p.failed.length}: ${p.failed.map(f => esc(f.error)).join('; ')}</p>` : ''}
+    <p class="muted small">${(p.ms / 1000).toFixed(0)}s.</p>
+  </div>`;
+  $$('[data-open-game]', box).forEach(b => b.addEventListener('click', () => openReviewedTurn(b.dataset.openGame, Number(b.dataset.side), Number(b.dataset.turn))));
+}
+
+/** Load a game from the player review onto the board at a turn, from the reviewed player's side. */
+async function openReviewedTurn(id, side, turn) {
+  $('#replay-source').value = `https://replay.pokemonshowdown.com/${id}`;
+  $('#review-box').innerHTML = '';
+  await loadReplay();
+  if (!S.replay || S.replay.id !== id) return;
+  S.replaySide = side;
+  S.replayTurn = Math.min(turn, S.replay.turns.length);
+  renderReplay();
+  await applyReplayTurn();
+  $('#replay-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function loadReplay() {

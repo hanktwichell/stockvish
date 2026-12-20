@@ -59,7 +59,13 @@
           <textarea id="replay-source" rows="2" placeholder="Paste a replay link (https://replay.pokemonshowdown.com/…) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
           <button id="replay-load">Load</button>
         </div>
-        <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button></div>
+        <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
+          <span class="muted small">or review a player's recent games:</span>
+          <input id="player-name" class="player-name" placeholder="Showdown username" autocomplete="off">
+          <select id="player-count" title="How many of their most recent games"><option value="3">3 games</option><option value="5" selected>5 games</option><option value="10">10 games</option><option value="20">20 games</option></select>
+          <button id="player-review" class="small">Review player</button></div>
+        <div id="player-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+        <div id="player-box"></div>
         <div id="replay-list"></div>
         <div id="replay-view"></div>
         <div id="review-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
