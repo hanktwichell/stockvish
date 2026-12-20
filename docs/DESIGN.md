@@ -80,12 +80,17 @@ In the order they're likely to pay:
 1. **Screen the rated ladder teams with the search player** (running, Dec 20): 1,157 teams rated 1200+, 48 games
    each against the build gauntlet; the best 30 again at 600 paired games beside S. Any that beats S on both the
    tournament and the ladder sets becomes a candidate, then a `teambuild start=` refinement with `hof=0`.
-2. **Stat points for team S.** Its spreads are guesses (the replays show none). A spread search: the builder with a
-   pool of S's six species in many spreads (speed tiers against the meta's commonest Speeds, bulk against its
-   commonest attacks), S's moves and items fixed, scored by the search player.
-3. **Refit the human model on Reg M-D.** 18,423 Bo3 replays are now on hand; the model fitted on M-B predicts M-D
-   as well as M-B (1.733 per choice), so a refit may gain little, but species- and move-level habits of the new
-   meta (Mega Raichu Y, Regidrago, the Regis) are only in M-D data. Adopt only if it wins games.
+2. **Stat points for team S** (in progress, Dec 20). Its spreads are guesses (the replays show none). Games can't
+   resolve a spread's 1-2 points inside a team build's noise, so spreads come from calcs first: `spreadopt` scores
+   every spread and nature of one member by 1v1 races against the meta's sets (who KOs first, Speed breaking ties,
+   with the leads' Intimidate, weather and Mega Evolution applied), then paired games (S against S with one member
+   changed) decide. The race model is a proposer, not a judge: it ignores focus fire, priority, accuracy and support
+   roles, and it leans to bulk. Its first answer for Raichu (bulk over Sp. Atk) is what ladder players already run.
+3. **Refit the human model on Reg M-D** (low priority). 18,423 Bo3 replays are now on hand; the model fitted on M-B
+   predicts M-D as well as M-B (1.733 per choice), and a 2% better prediction (the embeddings, Dec 18) won nothing
+   in play, so a refit is unlikely to pay. Worth it only if live play shows the engine misreading M-D habits (Mega
+   Raichu Y, Regidrago, the Regis). The pipeline: `tools/logs/ingest.js`, `logacts`, `tools/train/fit_human_mlp.py`,
+   then `fit_pairs.py`.
 4. **Value network on M-D human positions.** The gen 2 network learned from M-A/M-B human games and self-play; M-D
    ladder games are a new source of positions with real results.
 5. **Team choice as a game.** Teams beat each other in cycles (S beats A 84%, the Volcarona family beats S 62%). For
