@@ -22,11 +22,11 @@ mechanic.
 | `src/` | agent 1 | Rust engine: dex, fast simulator, search (simultaneous-move MCTS), evaluation, CLI/protocol |
 | `data/dex.json` | `tools/extract_dex.js` | Showdown's resolved data for the format (species, moves, items, abilities, learnsets, types) |
 | `data/usage_chaos.json` | `tools/usage.py` | Smogon chaos stats → per-species distributions (abilities, items, moves, spreads, teammates) |
-| `data/usage.json` | `tools/blend_real.py` | The chaos stats blended with the real tournament teams in `teams/real`: the engine's priors |
+| `data/usage.json` | `tools/blend_real.py` | The chaos stats blended with the real tournament teams in `teams/real` and the ladder teams in `teams/ladder`: the engine's priors |
 | `data/eval_weights.json` | `train_eval` | The learned evaluation's weights (`src/search/features.rs`'s features) |
 | `data/synth_sets.json` | `tools/synth_sets.js` | Heuristic sets for Pokémon with no usage data |
 | `harness/` | agent 2 | Node: Showdown battle runner, state export, CTS tracker/inference, baselines, diff tests, ladder client |
-| `teams/` | agent 2 (`real`, `generated`, `sample`), agent 1 (`pool`, `built`, `recommended.txt`) | Teams in Showdown paste format: real tournament teams, generated usage teams, the builder's set pool, built and recommended teams |
+| `teams/` | agent 2 (`real`, `generated`, `sample`), agent 1 (`ladder`, `pool`, `built`, `recommended.txt`) | Teams in Showdown paste format: real tournament teams, Reg M-D ladder teams from Bo3 replays, generated usage teams, the builder's set pool, built and recommended teams |
 
 ## Engine state JSON (the interface between harness and engine)
 

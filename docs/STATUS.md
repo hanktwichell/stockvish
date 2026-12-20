@@ -48,6 +48,9 @@ regularly (`docs/agent2/STATUS.md`).
 
 ## Next steps
 
+The full plan, with the reasoning behind it, is in `docs/DESIGN.md`.
+
+
 1. Live games against people (Showdown ladder through `harness/ladder.js`, or the owner on Champions with
    `advise.py`) to measure what the simulator can't: how the engine does against human play.
 2. Self-play headroom is measured, not assumed (`docs/ENGINE.md`, headroom audit, Dec 17-18): more time,
