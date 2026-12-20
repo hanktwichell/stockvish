@@ -1,0 +1,179 @@
+|t:|1797789278
+|gametype|doubles
+|player|p1|Opponent|gentleman-gen4|1222
+|player|p2|Stockvishy|101|1376
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Registeel, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Indeedee, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797789287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Registeel|Registeel, L50|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Registeel|Grassy Seed
+|-boost|p1a: Registeel|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797789297
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1797789299
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Registeel|unboost|[from] ability: Clear Body|[of] p1a: Registeel
+|-unboost|p1b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1797789310
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|48/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Earth Power|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|14/100
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|upkeep
+|turn|3
+|
+|t:|1797789329
+|move|p1b: Indeedee|Expanding Force|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-supereffective|p2b: Staraptor|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Staraptor|37/189
+|move|p2b: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Indeedee
+|move|p2a: Glimmora|Earth Power|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|0 fnt
+|faint|p1a: Registeel
+|
+|upkeep
+|
+|t:|1797789341
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1a: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1797789346
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Rillaboom|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1a: Metagross|Bullet Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|183/207
+|
+|-heal|p2a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|93/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|195/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797789356
+|move|p1a: Metagross|Bullet Punch|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|93/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|32/100
+|
+|-heal|p1b: Rillaboom|38/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|105/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797789359
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|37/189
+|turn|6
+|
+|t:|1797789369
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Metagross|Bullet Punch|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Kingambit|117/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797789373
+|move|p1a: Metagross|Bullet Punch|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|21/100
+|
+|-heal|p1a: Metagross|27/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|129/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797789381
+|move|p1a: Metagross|Steel Roller|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|53/207
+|-fieldend|move: Grassy Terrain
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|win|Stockvishy
