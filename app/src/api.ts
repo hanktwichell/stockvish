@@ -8,6 +8,7 @@ import { loadUsage } from './data/usage.ts';
 import { loadCurated } from './data/curated.ts';
 import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts';
 import { findTeams, testTeam } from './engine/teamfinder.ts';
+import { speedTiers } from './engine/speed.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
@@ -176,6 +177,13 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
       return set;
     });
     return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
+  }
+  if (method === 'POST' && p === '/api/speed-tiers') {
+    // Speed tiers: both teams and the metagame's most-used Pokémon (calcs only, quick).
+    const format = getFormat(String(body.format || ''));
+    const usage = await loadUsage(format.id);
+    if (!usage) throw new Error(`No usage statistics are available for ${format.name}.`);
+    return send(200, speedTiers(format.id, await factoryFor(format.id), usage, body.mine || [], body.opp || []));
   }
   if (method === 'POST' && p === '/api/jobs/test-team') {
     // Test the user's own team against the metagame.

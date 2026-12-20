@@ -90,7 +90,7 @@ async function init() {
   $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
   localStorage.setItem('vgc.sheets', S.sheets);
 
-  sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); });
+  sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); renderSavedTeams($('#my-saved').value); });
   $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; localStorage.setItem('vgc.sheets', S.sheets); renderSheetsMode(); parseOpp(); }));
@@ -103,10 +103,13 @@ async function init() {
   $('#find-teams').addEventListener('click', () => findTeams());
   $('#beat-team').addEventListener('click', () => findTeams(true));
   $('#test-team').addEventListener('click', testMyTeam);
+  $('#speed-wrap').addEventListener('toggle', () => { if ($('#speed-wrap').open) loadSpeedTiers(); });
+  $$('[data-speed-mode]').forEach(b => b.addEventListener('click', () => { S.speedMode = b.dataset.speedMode; renderSpeedTiers(); }));
   $('#analyse-preview').addEventListener('click', analysePreview);
   $('#best-move').addEventListener('click', bestMove);
   $('#replay-load').addEventListener('click', loadReplay);
   $('#replay-browse').addEventListener('click', browseReplays);
+  $('#puzzle-start').addEventListener('click', () => startPuzzle(false));
   $('#player-review').addEventListener('click', reviewPlayer);
   $('#player-name').addEventListener('keydown', e => { if (e.key === 'Enter') reviewPlayer(); });
   $('#player-name').value = localStorage.getItem('vgc.player') || '';
@@ -189,6 +192,8 @@ function renderSavedTeams(selected = '') {
   $('#my-saved').innerHTML = `<option value="">${list.length ? 'Saved teams…' : 'No saved teams yet'}</option>${here.map(opt).join('')}` +
     (other.length ? `<optgroup label="Other regulations">${other.map(t => `<option value="${esc(t.name)}"${t.name === selected ? ' selected' : ''}>${esc(t.name)} (${esc(formatLabel(t.format))})</option>`).join('')}</optgroup>` : '');
   $('#my-delete').disabled = !selected;
+  const cur = $('#compare-with').value;
+  $('#compare-with').innerHTML = `<option value="">${here.length ? 'Compare with a saved team…' : 'No saved teams for this regulation'}</option>${here.map(t => `<option value="${esc(t.name)}"${t.name === cur ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}`;
 }
 
 function saveTeam() {
@@ -226,6 +231,7 @@ async function parseMine() {
     const r = await api('/api/parse-team', { format: S.format, paste });
     S.my = r;
     teamStrip($('#my-team'), r.summaries, r.problems);
+    if ($('#speed-wrap').open) loadSpeedTiers();
   } catch (e) {
     $('#my-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
   }
@@ -240,6 +246,7 @@ async function parseOpp() {
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       teamStrip($('#opp-team'), r.summaries);
       renderOppNotes();
+      if ($('#speed-wrap').open) loadSpeedTiers();
     } else {
       const species = S.opp.species.filter(Boolean);
       if (!species.length) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
@@ -249,10 +256,44 @@ async function parseOpp() {
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats)</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
       renderOppNotes();
+      if ($('#speed-wrap').open) loadSpeedTiers();
     }
   } catch (e) {
     $('#opp-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
   }
+}
+
+/* ---------------- speed tiers ---------------- */
+
+/** Speed tiers for both teams and the metagame's most-used Pokémon (calcs only, quick). */
+async function loadSpeedTiers() {
+  const box = $('#speed-tiers');
+  box.innerHTML = '<p class="muted small">Working out speeds…</p>';
+  try {
+    S.speedRows = await api('/api/speed-tiers', { format: S.format, mine: S.my.team, opp: S.opp.team });
+    renderSpeedTiers();
+  } catch (e) {
+    box.innerHTML = `<p class="error small">${esc(e.message)}</p>`;
+  }
+}
+function renderSpeedTiers() {
+  const mode = S.speedMode || 'normal';
+  $$('[data-speed-mode]').forEach(b => b.classList.toggle('active', b.dataset.speedMode === mode));
+  const rows = (S.speedRows || []).map(r => {
+    const theirs = r.who !== 'mine';
+    const x2 = (mode === 'tw-mine' && !theirs) || (mode === 'tw-opp' && theirs);
+    return { ...r, eff: x2 ? r.speed * 2 : r.speed, effBefore: r.before != null ? (x2 ? r.before * 2 : r.before) : null };
+  }).sort((a, b) => (mode === 'tr' ? a.eff - b.eff : b.eff - a.eff));
+  const tag = { mine: '<span class="tag both">yours</span>', opp: '<span class="tag la">theirs</span>', meta: '' };
+  $('#speed-tiers').innerHTML = rows.length ? `<table class="speed-table">
+    <tr><th class="num">Speed</th><th>Pokémon</th><th></th><th class="num">Usage</th></tr>
+    ${rows.map(r => `<tr class="${r.who === 'mine' ? 'mine-row' : ''}">
+      <td class="num"><b>${r.eff}</b>${r.effBefore != null && r.effBefore !== r.eff ? `<div class="muted small">${r.effBefore} before Mega</div>` : ''}</td>
+      <td>${showdownSprite(r.species)}${esc(r.species)}${r.scarf ? ' <span class="pill">Scarf</span>' : ''}</td>
+      <td>${tag[r.who]}</td>
+      <td class="num muted">${r.usage != null ? r.usage + '%' : ''}</td></tr>`).join('')}
+    </table>
+    <p class="muted small">Level 50 Speed with each set: your and their sheets, the most common spread for the rest. Megas show their Mega Speed, which counts from the turn they Mega Evolve. ${mode === 'tr' ? 'Trick Room: slowest moves first.' : mode === 'tw-mine' ? 'Tailwind doubles your side.' : mode === 'tw-opp' ? "Tailwind doubles their side (and the metagame's)." : ''} Ties are random.</p>` : '<p class="muted small">Paste a team to see speed tiers.</p>';
 }
 
 /* ---------------- opponent notes ---------------- */
@@ -508,6 +549,7 @@ function renderReplay() {
       <label class="field-inline">Turn <input id="replay-turn" type="range" min="1" max="${r.turns.length}" value="${k}"> <b>${k}</b> / ${r.turns.length}</label>
       <button id="replay-apply" class="primary">Put turn ${k} on the board</button>
       <button id="replay-review" title="Run the engine on every turn and grade each play, like a chess engine's game review">Review ${esc(r.players[me] || 'this player')}'s game</button>
+      <button id="replay-puzzle" title="A random turn of this game as a puzzle: guess the play before you see it">Puzzle from this game</button>
       <button id="replay-note" title="Log this game's leads and brought Pokémon in your notes on ${esc(r.players[1 - me] || 'the opponent')}'s team">Save to notes on ${esc(r.players[1 - me] || 'opponent')}'s team</button>
     </div>
     <div class="two-col small">
@@ -520,6 +562,7 @@ function renderReplay() {
   $('#replay-apply').addEventListener('click', applyReplayTurn);
   $('#replay-review').addEventListener('click', reviewReplay);
   $('#replay-note').addEventListener('click', recordReplayGame);
+  $('#replay-puzzle').addEventListener('click', () => startPuzzle(true));
 }
 
 const GRADES = {
@@ -753,6 +796,33 @@ async function findTeams(target = false) {
 /* ---------------- tournament teams (from teambuilder/) ---------------- */
 
 /**
+ * Two tested teams side by side: the same metagame teams (the draw doesn't depend on the tested
+ * team), so each matchup compares directly.
+ */
+function compareTeamsHtml(a, b, nameB) {
+  const ta = a.teams[0], tb = b.teams[0];
+  const key = x => x.species.join(',');
+  const bBy = new Map(tb.matchups.map(x => [key(x), x]));
+  const rows = ta.matchups.map(x => ({ x, y: bBy.get(key(x)) })).filter(r => r.y)
+    .map(r => ({ ...r, d: Math.round((r.y.win - r.x.win) * 10) / 10 })).sort((p, q) => q.d - p.d);
+  const d = Math.round((tb.winRate - ta.winRate) * 10) / 10;
+  const sign = v => `<span class="${v > 0 ? 'good-text' : v < 0 ? 'bad-text' : 'muted'}">${v > 0 ? '+' : ''}${v}</span>`;
+  const threats = r => (r.threats || []).slice(0, 5).map(x => esc(x.species)).join(', ') || 'none';
+  return `<div class="card compare-teams">
+    <h2>Your team vs “${esc(nameB)}”</h2>
+    <p class="recommend">Your team <b>${ta.winRate}%</b> · ${esc(nameB)} <b>${tb.winRate}%</b> (${sign(d)} points)</p>
+    <div class="result-grid">
+      <div><h3>Your team</h3><div class="small">${ta.species.map(esc).join(', ')}</div><p class="small">Top threats: ${threats(a)}</p></div>
+      <div><h3>${esc(nameB)}</h3><div class="small">${tb.species.map(esc).join(', ')}</div><p class="small">Top threats: ${threats(b)}</p></div>
+    </div>
+    <table><tr><th>Metagame team</th><th class="num">Yours</th><th class="num">${esc(nameB)}</th><th class="num">Change</th></tr>
+    ${rows.map(r => `<tr><td class="small">${r.x.species.map(esc).join(', ')}${r.x.source ? `<div class="muted">${esc(r.x.source)}</div>` : ''}</td><td class="num">${r.x.win}%</td><td class="num">${r.y.win}%</td><td class="num">${sign(r.d)}</td></tr>`).join('')}
+    </table>
+    <p class="muted small">Both teams played the same metagame teams. Change = ${esc(nameB)} minus yours, biggest gains first. Each matchup is a handful of games, so read the overall rate and the clear swings, not single points.</p>
+  </div>`;
+}
+
+/**
  * Test the team in "Your team" (Battle Assistant) against this regulation's metagame: its win rate
  * against every metagame team (recent tournament teams included), worst first, and the metagame
  * Pokémon it handles worst.
@@ -764,13 +834,19 @@ async function testMyTeam() {
     return;
   }
   out.innerHTML = '';
-  let r;
+  const otherName = $('#compare-with').value;
+  const saved = otherName ? savedTeams().find(x => x.name === otherName) : null;
+  let r, other = null;
   try {
     r = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, team: S.my.team }, $('#finder-progress'), $('#test-team'));
+    if (saved) {
+      const parsed = await api('/api/parse-team', { format: S.format, paste: saved.paste });
+      other = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, team: parsed.team }, $('#finder-progress'), $('#test-team'));
+    }
   } catch { return; }
   const t = r.teams[0];
   const pctClass = w => w >= 60 ? 'good' : w <= 40 ? 'bad' : '';
-  out.innerHTML = `<div class="card test-team">
+  out.innerHTML = (other ? compareTeamsHtml(r, other, otherName) : '') + `<div class="card test-team">
     <h2>Your team against the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame</h2>
     <div class="row"><span class="big-num">${t.winRate}%</span><span class="muted">simulated win rate over ${r.games} games against ${t.matchups.length} metagame teams</span></div>
     <div class="team-strip">${t.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
@@ -1268,21 +1344,23 @@ function renderReport(r) {
 }
 
 /** If the board came from a replay turn, show what was actually played and where it ranks. */
+/** Does an engine label ("Charizard-Mega-Y: Mega Evolve + Heat Wave (spread)") describe a replay action? */
+function labelMatchesAction(label, x) {
+  const [who, ...rest] = label.split(': ');
+  if (!samePokemon(who, x.species)) return false;
+  const what = rest.join(': ');
+  if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo);
+  const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
+  if (!m || toID(m[3]) !== toID(x.move) || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
+  return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
+}
+const playedBy = (labels, actions) => actions.every(x => labels.some(l => labelMatchesAction(l, x)));
+
 function replayCompare(r) {
   const rp = S.board && S.board.fromReplay;
   if (!rp || rp.turn !== S.board.turn || !rp.actions.length) return '';
-  const text = rp.actions.map(x => x.kind === 'switch' ? `${x.species}: switch to ${x.switchTo}` : `${x.species}: ${x.mega ? 'Mega Evolve + ' : ''}${x.tera ? 'Terastallize + ' : ''}${x.move}${x.targetSpecies ? ' → ' + x.targetSpecies : ''}`);
-  // Does an engine label ("Charizard-Mega-Y: Mega Evolve + Heat Wave (spread)") describe a replay action?
-  const matches = (label, x) => {
-    const [who, ...rest] = label.split(': ');
-    if (!samePokemon(who, x.species)) return false;
-    const what = rest.join(': ');
-    if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo);
-    const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
-    if (!m || toID(m[3]) !== toID(x.move) || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
-    return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
-  };
-  const rank = r.best.findIndex(a => rp.actions.every(x => a.labels.some(l => matches(l, x))));
+  const text = rp.actions.map(actionText);
+  const rank = r.best.findIndex(a => playedBy(a.labels, rp.actions));
   return `<p class="replay-compare">In the replay, ${esc(rp.player)} played: <b>${text.map(esc).join(' / ')}</b> — ${rank === 0 ? 'the engine agrees ✔' : rank > 0 ? `the engine ranks it #${rank + 1}` : 'not in the engine\'s top list'}</p>`;
 }
 
@@ -1572,6 +1650,134 @@ async function rustBestMove() {
       </div>` : ''}
     </div>
   </div>`;
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ---------------- puzzles ---------------- */
+
+/**
+ * Puzzles: a turn from a top-rated game (or the loaded one), from the winner's side. You pick
+ * among the engine's best plays and the play the player really made, shuffled; then every option's
+ * engine value is shown. Score: 2 for the engine's pick, 1 for the player's (3 when they're the same).
+ */
+const puzzleStats = () => { try { return JSON.parse(localStorage.getItem('vgc.puzzles')) || { n: 0, points: 0, engine: 0, player: 0 }; } catch { return { n: 0, points: 0, engine: 0, player: 0 }; } };
+
+/** The engine's ranking of the board's plays (Rust or TS, whichever is picked), best first. */
+async function rankBoard(button) {
+  if (useRust()) {
+    const ms = rustMs();
+    let pos;
+    const r = await withRustProgress($('#move-progress'), button, ms, async () => {
+      pos = await api('/api/engine-position', { board: engineBoard() });
+      return askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top: 60 }, 0);
+    });
+    if (!r) return null;
+    const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
+    const rows = [];
+    for (const [c, v] of [...(r.values || [])].sort((a, b) => b[1] - a[1])) {
+      const labels = labelsOf(c);
+      if (!rows.some(x => x.labels.join(' / ') === labels.join(' / '))) rows.push({ labels, value: Math.round(v * 1000) / 10 });
+    }
+    return { rows, unit: '% to win', engine: 'Rust engine' };
+  }
+  const r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value }, $('#move-progress'), button);
+  return { rows: r.best.map(a => ({ labels: a.labels, value: a.score })), unit: 'position', engine: 'Stockvish TS' };
+}
+
+async function startPuzzle(fromLoaded) {
+  const out = $('#move-results');
+  const button = fromLoaded ? $('#replay-puzzle') : $('#puzzle-start');
+  out.innerHTML = '';
+  try {
+    if (!fromLoaded) {
+      out.innerHTML = '<div class="card muted">Picking a top-rated game…</div>';
+      const list = await api(`/api/replays?format=${S.format}`);
+      if (!list.length) throw new Error('No public replays for this regulation yet.');
+      const pick = list[Math.floor(Math.random() * list.length)];
+      $('#replay-source').value = `https://replay.pokemonshowdown.com/${pick.id}`;
+      S.replay = await api('/api/import-replay', { source: $('#replay-source').value });
+      // No spoilers: the replay view (with what was played) stays closed for a random game.
+      $('#replay-view').innerHTML = `<p class="muted small">Puzzle game loaded: ${esc(S.replay.players.join(' vs '))}. <button class="small" id="replay-show">Show the replay controls</button></p>`;
+      $('#replay-show').addEventListener('click', renderReplay);
+    }
+    const r = S.replay;
+    if (!r) throw new Error('Load a replay first.');
+    // The winner's side when known (the stronger play to learn from), else the chosen side.
+    const side = r.winner ? Math.max(0, r.players.indexOf(r.winner)) : S.replaySide;
+    const turns = r.turns.map((t, i) => ({ t, n: i + 1 })).filter(({ t }) => {
+      const actors = t.sides[side].mons.filter(m => m.slot !== null && !m.fainted).length;
+      return actors && t.actions[side].length >= actors;
+    });
+    if (!turns.length) throw new Error('This game has no turn with a full recorded choice to guess.');
+    const { n } = turns[Math.floor(Math.random() * turns.length)];
+    S.replaySide = side;
+    S.replayTurn = n;
+    await applyReplayTurn();
+    out.innerHTML = '';
+    const ranking = await rankBoard(button);
+    if (!ranking) return;
+    renderPuzzle(ranking, r, side, n, fromLoaded);
+  } catch (e) {
+    out.innerHTML = `<div class="card error">${esc(e.message)}</div>`;
+  }
+}
+
+function renderPuzzle({ rows, unit, engine }, r, side, turn, fromLoaded) {
+  const out = $('#move-results');
+  const played = r.turns[turn - 1].actions[side];
+  const playedIdx = rows.findIndex(x => playedBy(x.labels, played));
+  // Up to five options: the engine's pick, the real play, then the strongest plays that differ most
+  // from those already chosen (so the choice isn't four versions of one Pokémon's move).
+  const pickIdx = [...new Set([0, playedIdx].filter(i => i >= 0))];
+  const differs = (i, j) => rows[i].labels.filter(l => !rows[j].labels.includes(l)).length;
+  while (pickIdx.length < 5) {
+    let bestI = -1, bestD = -1;
+    for (let i = 1; i < Math.min(rows.length, 15); i++) {
+      if (pickIdx.includes(i)) continue;
+      const d = Math.min(...pickIdx.map(j => differs(i, j)));
+      if (d > bestD) { bestD = d; bestI = i; }
+    }
+    if (bestI < 0) break;
+    pickIdx.push(bestI);
+  }
+  const options = pickIdx.map(i => ({ ...rows[i], rank: i, played: i === playedIdx }));
+  if (playedIdx < 0) options.push({ labels: played.map(actionText), value: null, rank: -1, played: true });
+  for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; }
+  const who = esc(r.players[side]);
+  const rating = r.ratings[side] ? ` (${r.ratings[side]})` : '';
+  out.innerHTML = `<div class="card puzzle">
+    <h2>Puzzle — turn ${turn}</h2>
+    <p>You're <b>${who}</b>${rating}${r.winner === r.players[side] ? ', who went on to win' : ''}. The board above is the position. What do you click?</p>
+    <div class="puzzle-options">${options.map((o, i) => `<button class="puzzle-option" data-opt="${i}">${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</button>`).join('')}</div>
+    <div id="puzzle-reveal"></div>
+  </div>`;
+  $$('[data-opt]', out).forEach(b => b.addEventListener('click', () => {
+    const pick = options[Number(b.dataset.opt)];
+    const engineBest = pick.rank === 0, playerPick = pick.played;
+    const points = (engineBest ? 2 : 0) + (playerPick ? 1 : 0);
+    const st = puzzleStats();
+    st.n++; st.points += points; st.engine += engineBest ? 1 : 0; st.player += playerPick ? 1 : 0;
+    localStorage.setItem('vgc.puzzles', JSON.stringify(st));
+    const best = rows[0].value;
+    const verdict = engineBest && playerPick ? `Perfect: the engine's pick, and what ${who} played.`
+      : engineBest ? `The engine's pick. ${who} played something else.`
+      : playerPick ? `What ${who} played. The engine prefers another play.`
+      : pick.value != null && best - pick.value <= 2 ? 'Close: within 2 points of the engine\'s best.' : 'Not this time.';
+    $$('[data-opt]', out).forEach(x => { x.disabled = true; });
+    b.classList.add('picked');
+    const sorted = [...options].sort((a, c) => (c.value ?? -1) - (a.value ?? -1));
+    $('#puzzle-reveal').innerHTML = `
+      <p class="recommend">${verdict} <span class="muted">+${points}</span></p>
+      <table><tr><th>Play</th><th class="num">${engine}: ${unit}</th><th></th></tr>
+      ${sorted.map(o => `<tr class="${o === pick ? 'best' : ''}"><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
+        <td class="num">${o.value ?? '—'}</td>
+        <td>${o.rank === 0 ? '<span class="tag">engine\'s pick</span> ' : ''}${o.played ? `<span class="tag la">${who} played</span> ` : ''}${o === pick ? '<span class="tag both">your pick</span>' : ''}</td></tr>`).join('')}
+      </table>
+      <p class="muted small">Your puzzles: ${st.points} points from ${st.n} (engine's pick ${st.engine}, player's pick ${st.player}). 2 points for the engine's pick, 1 for the player's. Strong players and the engine disagree often; both can be right in a guessing game.</p>
+      <div class="row"><button class="primary" id="puzzle-next">Next puzzle</button>${fromLoaded ? '' : ' <button id="puzzle-same">Another turn of this game</button>'}</div>`;
+    $('#puzzle-next').addEventListener('click', () => startPuzzle(fromLoaded));
+    $('#puzzle-same')?.addEventListener('click', () => startPuzzle(true));
+  }));
   out.scrollIntoView({ behavior: 'smooth' });
 }
 

@@ -95,6 +95,18 @@ async function waitForServer() {
     console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
 
+    // Speed tiers: both teams and the metagame, re-sorted for Trick Room.
+    await page.click('#speed-wrap > summary');
+    await page.waitForSelector('#speed-tiers .speed-table');
+    const fastest = await page.locator('#speed-tiers .speed-table tr').nth(1).innerText();
+    await page.click('[data-speed-mode="tr"]');
+    const slowest = await page.locator('#speed-tiers .speed-table tr').nth(1).innerText();
+    assert.notEqual(fastest, slowest, 'Trick Room reverses the order');
+    assert.ok(await page.locator('#speed-tiers .mine-row').count() >= 4, 'your team is in the speed tiers');
+    console.log(`  speed tiers: fastest ${fastest.replace(/\s+/g, ' ').trim()}; under Trick Room ${slowest.replace(/\s+/g, ' ').trim()}`);
+    await page.click('[data-speed-mode="normal"]');
+    await page.click('#speed-wrap > summary');
+
     // 2. Replay import from a raw log → turn 9 → board → best move with the replay comparison.
     await page.click('#import-card summary');
     await page.fill('#replay-source', fixture('regmc-sample.log'));
@@ -139,9 +151,19 @@ async function waitForServer() {
     const teams = await page.locator('#finder-results .team-card').count();
     assert.ok(teams >= 3, 'team finder returns several teams');
     console.log(`  finder: ${teams} teams, best: ${(await page.locator('#finder-results .team-card .team-strip').first().innerText()).replace(/\n/g, ', ')}`);
-    // Test my team: the Battle Assistant's team against every metagame team.
+    // Test my team: the Battle Assistant's team against every metagame team, compared with a saved team.
+    await page.evaluate(paste => {
+      localStorage.setItem('vgc.savedTeams', JSON.stringify([{ name: 'Alt team', paste, format: S.format, at: Date.now() }]));
+      renderSavedTeams();
+    }, fixture('team-opp.txt'));
+    await page.selectOption('#compare-with', 'Alt team');
     await page.click('#test-team');
     await page.waitForSelector('#finder-results .test-team', { timeout: 300000 });
+    await page.waitForSelector('#finder-results .compare-teams');
+    const cmpRows = await page.locator('#finder-results .compare-teams table tr').count();
+    assert.ok(cmpRows > 5, 'comparison lists the shared matchups');
+    console.log(`  compare teams: ${(await page.locator('#finder-results .compare-teams .recommend').innerText()).trim()} over ${cmpRows - 1} matchups`);
+    await page.selectOption('#compare-with', '');
     const matchups = await page.locator('#finder-results .test-team h3:has-text("Every matchup") + table tr').count();
     assert.ok(matchups > 5, 'test my team lists the matchups');
     console.log(`  test my team: ${await page.locator('#finder-results .test-team .big-num').innerText()} over ${matchups - 1} matchups; top threat ${(await page.locator('#finder-results .test-team h3:has-text("threats") + table tr').nth(1).locator('td').first().innerText().catch(() => 'none'))}`);
@@ -229,6 +251,18 @@ async function waitForServer() {
     assert.ok(!(await page2.evaluate(() => location.hash)), 'link hash cleared after opening');
     console.log(`  share position: ${link.length}-character link opens the same board`);
     await ctx2.close();
+
+    // Puzzle from the loaded replay (offline): pick an option, then every option's value is shown.
+    await page.locator('#import-card').evaluate(d => { d.open = true; });
+    if (!(await page.locator('#replay-puzzle').count())) { await page.click('#replay-load'); await page.waitForSelector('#replay-puzzle'); }
+    await page.click('#replay-puzzle');
+    await page.waitForSelector('#move-results .puzzle-option', { timeout: 240000 });
+    const opts = await page.locator('#move-results .puzzle-option').count();
+    assert.ok(opts >= 3, 'puzzle offers several plays');
+    await page.locator('#move-results .puzzle-option').first().click();
+    await page.waitForSelector('#puzzle-reveal table');
+    assert.ok(await page.locator('#puzzle-reveal .tag.la').count(), "puzzle reveals the player's play");
+    console.log(`  puzzle: turn ${await page.locator('#turn').inputValue()}, ${opts} options — ${(await page.locator('#puzzle-reveal .recommend').innerText()).trim()}`);
 
     // 8. Opponent notes: kept per opponent team across reloads.
     if (!(await page.locator('#opp-notes-wrap[open]').count())) await page.click('#opp-notes-wrap > summary');

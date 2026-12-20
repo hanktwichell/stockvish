@@ -32,6 +32,9 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Watch out for:** the TS search names the opponent reply behind each play's worst case.
 - **Test my team:** your own team against the metagame, with every matchup, its biggest threats and the swaps worth trying.
 - **Beat their team:** teams built to beat a given opponent's team.
+- **Compare two versions** of a team against the same metagame.
+- **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
+- **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
 - **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
@@ -69,5 +72,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 
 - "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
 - Game log, next steps: revealed sets (moves, items) from replays into the notes, and a per-player view across teams.
-- Test my team, next steps: compare two saved versions of a team side by side, and swap moves or items, not just Pokémon.
+- Test my team, next steps: swap moves or items, not just Pokémon.
+- Puzzles, next steps: a daily puzzle (the same turn for everyone, from the date), and puzzles picked for turns where the engine and the player agree, so the answer is clear.
 - Share links for a whole game (replay + turn + review), not just one board.
