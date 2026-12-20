@@ -83,54 +83,35 @@ export const TEAMS = [
 	{
 		id: 'raichu-salamence-offense',
 		name: 'Mega Raichu-Y / Mega Salamence Offense',
-		summary: 'Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, Heatran/Rillaboom/Gholdengo core.',
+		summary: 'The source list, played as published (Dec 2026 Engine check): Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, White Herb Fake Out Sneasler, Calm Mind Primarina, Heatran and Rillaboom.',
 		members: [
 			{
-				tune: true,
 				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Fake Out', 'Zap Cannon', 'Focus Blast', 'Protect'] },
-				notes: 'No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss. Lightning Rod before Mega-evolving draws Regieleki\'s Electric attacks.',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Zap Cannon', 'Focus Blast', 'Fake Out', 'Protect'] },
+				notes: 'Why the team is back to its source list: our tuned build (Specs Gholdengo for Primarina, Grassy Seed Sneasler, Dragon Pulse Salamence) beat this list in this simulator, but in the Engine (a Showdown-accurate simulator whose ratings track real tournament results) it lost to it: 41.1% vs 64.5% on 22 lists neither was tuned on, 49.4% vs 61.9% on the 8 online M-D lists. One change at a time on 30 unseen lists (results/engine/raichu-ablation.md): Gholdengo for Primarina 65.3% → 54.3%, Dragon Pulse for Draco Meteor → 58.0%, the Grassy Seed Sneasler → 64.0%, our Raichu spread → 66.7% (noise). No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss; Lightning Rod before Mega-evolving draws Regieleki\'s Electric attacks.',
 			},
 			{
-				tune: true,
+				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Fake Out', 'Protect'] },
+				notes: 'Second Fake Out. White Herb restores the Close Combat drops and triggers Unburden.',
+			},
+			{
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Dragon Pulse', 'Tailwind', 'Protect'] },
-				notes: 'Dragon Pulse over Draco Meteor (Dec 2026 move and item search, results/edits/raichu-salamence-offense.md): +0.7 on the screen and +1.4 on confirmation, then against the strongest half of the gauntlet 60.9% → 61.4% and against the weakest 62.0% → 66.3% on fresh seeds. Draco Meteor\'s −2 SpA cost the spread Hyper Voices that are this set\'s real job.',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+				notes: 'Draco Meteor, not Dragon Pulse: the Engine rated the Dragon Pulse version 7 points lower.',
 			},
 			{
-				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',
-					moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
-				optimize: {
-					natures: ['Adamant'], vary: ['hp', 'atk', 'def', 'spe'], objective: 'atk',
-					benches: [
-						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
-						{ survive: { attacker: T('Salamence'), move: 'Hyper Voice' } },
-						{ survive: { attacker: T('Sneasler'), move: 'Dire Claw' } },
-					],
-				},
+				set: { species: 'Primarina', item: 'Leftovers', ability: 'Liquid Voice', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Hyper Voice', 'Moonblast', 'Calm Mind', 'Protect'] },
+				notes: 'Liquid Voice turns Hyper Voice into a Water spread move; Calm Mind wins long games. Worth 11 points over Specs Gholdengo in the Engine.',
 			},
 			{
-				set: { species: 'Heatran', item: 'Shuca Berry', ability: 'Flash Fire',
-					moves: ['Heat Wave', 'Earth Power', 'Flash Cannon', 'Protect'] },
-				optimize: {
-					natures: ['Modest'], vary: ['hp', 'spa', 'spd', 'spe'], objective: 'spa',
-					benches: [
-						{ survive: { attacker: T('Rillaboom'), move: 'High Horsepower', field: GRASSY } },
-						{ survive: { attacker: T('Primarina'), move: 'Hyper Voice' } },
-						{ survive: { attacker: T('Garchomp-MegaZ'), move: 'Earth Power' } },
-						{ outspeed: 97, label: 'uninvested Heatran (mirror)' },
-					],
-				},
+				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
 			},
 			{
-				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
-					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
-				notes: 'The Floette team\'s set (Dec 2026 member search, results/members/raichu-salamence-offense.md). Our Rillaboom\'s Grassy Terrain fires the seed on turn 1: +1 Def and Unburden doubles its Speed (140 → 280), so the Speed points go to HP. Over the Jolly White Herb set, against the strongest half of the gauntlet 53.5% → 62.2%, then 53.9% → 58.1% on fresh seeds (all 17 lists 58.3% → 62.3% and 56.0% → 59.6%). Lead it with Rillaboom.',
-			},
-			{
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
-					sps: { hp: 32, spa: 32, spe: 2 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				notes: 'Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively. Modest 32 HP / 32 SpA (the most-used Zard / Whimsicott list\'s spread) over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread: positive in all three tests of the Dec 2026 member search, and with the Grassy Seed Sneasler the team went from 56.0% to 62.3% on fresh seeds (strongest half 53.9% → 60.4%, weakest 57.8% → 64.0%).',
+				set: { species: 'Heatran', item: 'Shuca Berry', ability: 'Flash Fire', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Heat Wave', 'Earth Power', 'Flash Cannon', 'Protect'] },
 			},
 		],
 	},
