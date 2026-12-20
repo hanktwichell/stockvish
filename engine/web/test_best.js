@@ -2,7 +2,8 @@
 'use strict';
 // Checks the worker's `best` op (web/dist/worker.js, after web/build.js) on real positions: plays a local battle in
 // Showdown's simulator, and at some of p1's decisions asks the worker as the App would (the log so far as p1 sees it,
-// p1's request), on closed and open sheets. Each answer must be one of the request's legal choices.
+// p1's request), on closed and open sheets. Each answer must be one of the request's legal choices, and so must the
+// likeliest choice of the `policy` op (the human model, no search) for p1; the opponent's policy must answer too.
 //
 //   node web/test_best.js [TEAMS.txt] [MS]
 const fs = require('fs');
@@ -48,8 +49,14 @@ async function main() {
         const t0 = Date.now();
         const out = await ask(msg);
         const lg = out.choice ? legalize(out.choice, request) : {ok: false};
-        asked.push({id: n, preview: !!request.teamPreview, sheets: out.sheets, ok: !!lg.ok, choice: out.choice,
-          p1_win: out.p1_win, top: (out.values || []).slice(0, 2), err: out.error, ms: Date.now() - t0});
+        const pol = await ask({...msg, op: 'policy', who: 'self', top: 3});
+        const pc = pol.policy && pol.policy[0] && pol.policy[0][0];
+        const plg = pc ? legalize(pc, request) : {ok: false};
+        const opp = request.teamPreview ? null : await ask({...msg, op: 'policy', who: 'opp', top: 2});
+        const oppOk = !opp || (Array.isArray(opp.policy) && opp.policy.length > 0);
+        asked.push({id: n, preview: !!request.teamPreview, sheets: out.sheets, ok: !!lg.ok && !!plg.ok && oppOk,
+          choice: out.choice, p1_win: out.p1_win, top: (out.values || []).slice(0, 2), err: out.error || pol.error,
+          human: pol.policy && pol.policy[0], opp: opp && opp.policy && opp.policy[0], ms: Date.now() - t0});
         if (lg.ok) return lg.choice;
       }
       return fb.choose(request, ctx);

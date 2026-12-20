@@ -603,6 +603,11 @@ See the log at the end of this file.
     preview policy with `bring` and `pn`), against C with priors that also leave the test teams out: 51-65 after
     116 of 320 games (44%), stopped there. With the `bring` test also pointing down, the preview-side changes stay
     out; the next candidate (E) is C with 8 guesses and the M-D-only priors.
+  - Candidate E, C with 8 guesses and the M-D-only priors (test teams left out of both sides' priors), 320 games
+    against C: 166-154 (51.9%, CI 46-57, +13 Elo, -25 to +51), with the legality fixes below: 0 fallbacks and 0
+    rejected choices in 5,547 decisions. Pooled with the single tests (d8 44-36, priors 85-75) everything leans
+    the same small way, but no test separates it from C. Engine against engine, C sits where these settings stop
+    showing: the gains left there are under about 30 Elo, which takes over 1,000 games each to see.
   - Fallbacks and rejected choices in the Showdown arena (a few per 80 games): logged with `ENGINE_DEBUG=1`, every
     case was the engine choosing something the request didn't allow. A Choice-locked Dragapult mid-Phantom Force
     was offered switches: the position didn't read the tracker's `twoturnmove`. Disabled moves the sim didn't know

@@ -44,6 +44,9 @@ esbuild.build({
   entryPoints: [path.join(__dirname, 'src/worker.js')],
   bundle: true, format: 'iife', platform: 'browser', target: 'es2020',
   outfile: path.join(DIST, 'worker.js'), plugins: [redirect], logLevel: 'warning',
+  // the bundled CommonJS files test `require.main === module` at load: in a browser Worker `module` is otherwise
+  // an undefined global, and the worker throws before it starts
+  banner: {js: 'var module = {exports: {}};'},
 }).then(() => {
   execFileSync('cargo', ['rustc', '--lib', '--release', '--target', 'wasm32-unknown-unknown', '--crate-type', 'cdylib',
     '--', '-C', 'debuginfo=0', '-C', 'strip=symbols'], {cwd: ROOT, stdio: 'inherit'});

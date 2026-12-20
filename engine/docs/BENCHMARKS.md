@@ -55,6 +55,11 @@ The human model (`search::human`) predicts what a ladder player will click. On 3
 joebuzz-22 reports 22.7% joint top-1 on Reg M-C. Their test set and definition may differ (unpublished), so it is
 not a like-for-like comparison, but it is ahead of ours and it is the one number here where another agent leads.
 
+Repeatability (Dec 20): the same review with seeds 1, 2 and 3 (1.5 s, 4 threads, on a machine shared with other
+runs) gives top-1 30.3%, 32.4% and 29.7% on the winner's side, and two runs name the same best choice in 72-76%
+of the 333 side-turns (76-80% ignoring targets; 92% where the search's mix gives the played choice over 0.95, 70%
+elsewhere). So a single run's top-1 carries about 2 points of search noise beside the sample's.
+
 ### The shared set: engine and App side by side
 
 The 30 games of `bench/shared_regmd_30.txt` (the App's definitions, `bench/README.md`). Top-1 is the whole turn's
