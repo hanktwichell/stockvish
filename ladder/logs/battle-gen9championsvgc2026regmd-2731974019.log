@@ -1,0 +1,184 @@
+|t:|1797789080
+|gametype|doubles
+|player|p1|Stockvishy|101|1362
+|player|p2|Opponent|cynthia-gen4|1320
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797789083
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1797789086
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|78/100
+|cant|p2a: Sneasler|flinch
+|move|p1a: Glimmora|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1797789090
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|2
+|
+|t:|1797789093
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Regidrago|13/100
+|-damage|p2b: Kingambit|80/100
+|move|p2a: Regidrago|Earth Power|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789095
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797789097
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Glimmora|Earth Power|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789098
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|turn|4
+|
+|t:|1797789101
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797789104
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Gengar|Shadow Ball|p1a: Glimmora
+|-damage|p1a: Glimmora|55/160
+|move|p1a: Glimmora|Earth Power|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797789106
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|59/100
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797789108
+|move|p2b: Kingambit|Sucker Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|24/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797789110
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|2/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|157/207
+|
+|upkeep
+|turn|9
+|
+|t:|1797789112
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797789114
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|120/207
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Stockvishy

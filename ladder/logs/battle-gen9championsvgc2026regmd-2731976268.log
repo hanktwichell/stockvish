@@ -1,0 +1,162 @@
+|t:|1797789430
+|gametype|doubles
+|player|p1|Opponent|miku-ghost|1317
+|player|p2|Stockvishy|101|1376
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797789435
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797789437
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|94/137
+|move|p1a: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|ability: Lightning Rod
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|move|p2b: Glimmora|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|102/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797789438
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1797789440
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Glimmora|Sludge Bomb|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|110/137|[from] Grassy Terrain
+|-heal|p2b: Glimmora|11/160|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797789442
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|15/100
+|-status|p1a: Primarina|psn
+|move|p1a: Primarina|Hyper Voice|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|21/100 psn|[from] Grassy Terrain
+|-heal|p1a: Primarina|27/100 psn|[from] item: Leftovers
+|-damage|p1a: Primarina|14/100 psn|[from] psn
+|upkeep
+|
+|t:|1797789444
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797789448
+|move|p2a: Ninetales|Blizzard|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Primarina|0 fnt
+|-damage|p1b: Rillaboom|39/100
+|faint|p1a: Primarina
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789449
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|-status|p1a: Arcanine|psn
+|turn|5
+|
+|t:|1797789452
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Arcanine
+|-damage|p1a: Arcanine|73/100 psn
+|move|p2a: Ninetales|Blizzard|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|42/100 psn
+|move|p1a: Arcanine|Head Smash|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|none
+|-heal|p1a: Arcanine|48/100 psn|[from] Grassy Terrain
+|-damage|p1a: Arcanine|36/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797789453
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-damage|p1a: Arcanine|23/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797789456
+|move|p2a: Ninetales|Blizzard|p1a: Arcanine|[miss]
+|-miss|p2a: Ninetales|p1a: Arcanine
+|move|p1a: Arcanine|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

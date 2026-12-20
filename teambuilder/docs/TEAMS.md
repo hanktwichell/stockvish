@@ -40,7 +40,7 @@ Three kinds of evidence, in order of weight: real tournament results, out-of-sam
 | # | Team | Real-world evidence | Simulation: this simulator vs the gauntlet / three out-of-sample sets / Engine |
 |---|---|---|---|
 | 1 | **Mega Floette Goodstuff** (`floette-goodstuff`) | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **64.4%, #1 of 24**; out of sample 63.8 / 59.2 / 64.1; **Engine 73.5%**, level with the Engine's own ladder team (70.3%). The one team that is strong everywhere. Worst matchup: Rain / Mega Golisopod (34%) |
-| 2 | **Mega Tyranitar Sand** (`tyranitar-sand`) *(rebuilt Dec 20)* | Ryan Loseto's list: 4th of 280 (9-2) at VR December Challenge #1, then 7-1 after eight rounds of #2; we changed two of the six (see below) | 61.2% (#4); out of sample 58.1 / 58.2 / 57.6, the steadiest of the Sand builds tested. The Engine rated the previous build 75.3% (#1 of all teams); the rebuild is in its queue |
+| 2 | **Mega Tyranitar Sand** (`tyranitar-sand`) *(rebuilt Dec 20)* | Ryan Loseto's list: 4th of 280 (9-2) at VR December Challenge #1, then 7-1 after eight rounds of #2; we changed two of the six (see below) | 61.2% (#4); out of sample 58.1 / 58.2 / 57.6; **Engine 74.6%** against the gauntlet and 62.8% against the online M-D lists (the old build: 43.4%) |
 | 3 | **Mega Raichu-Y / Mega Salamence** (`raichu-salamence-offense`) | The Primarina version went 12-0 and 7-0; the Basculegion version is 90-52 (63%). We run Gholdengo over Primarina | 63.2% (#2); out of sample 61.5 / 60.5 / 58.5; Engine 54.1%, the best of the rest there |
 | 4 | **Mega Froslass / Regieleki Aurora Veil** (`froslass-eleki-veil`) *(new)* | Built from the Pikalytics Froslass / Regieleki / Garchomp list (46.8% over 109 lists); its sibling with Sneasler is in the gauntlet too | 60.3% (#6); out of sample **66.5 / 68.8** / 61.3, the best of ours against official top cuts; Engine 50.6% |
 | 5 | **Mega Salamence / Kingambit / Arcanine-H** (`salamence-kingambit-arcanine`) | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players). We run Specs Gholdengo and Annihilape over its Mega Raichu-Y and Sneasler | 59.0% (#8), but #3 strength-adjusted and it beats every other team of ours except Floette (49%); out of sample 66.6 / 62.9 / 61.6; **Engine 43.8%**, the lowest of ours there |
@@ -204,7 +204,15 @@ This departs from the exact 12-0 list, which ran Primarina; the original six is 
 
 On the unseen lists the builds are close (a 1.6-point lead), so the case for this one is that it is the only build at or near the top on every set. The source list is one of the 22 unseen lists; this build scores 58% against it. Details: `results/members/sand-from-q09.md`, `results/members/sand-from-current.md`, `results/candidates/sand-final2.md`.
 
-The Engine's simulator (a separate engine that matches Showdown) rated the old build 75% against the gauntlet with its search player, the best of our teams. It has not yet played this build or the newer lists; that check is queued.
+**Checked in the Engine** (the Showdown-accurate simulator, `results/engine/sand-candidates.md` and `sand-online.md`; search player, 320–780 games per build):
+
+| Build | Gauntlet (17) | Online M-D lists (8) | Official top cuts (10) | Top-16 / December (12) | All 47 |
+|---|---|---|---|---|---|
+| **This build** | 74.6 | **62.8** | 46.3 | 63.1 | 63.6 |
+| Old build | 74.3 | 43.4 | 53.7 | 65.3 | 62.4 |
+| Loseto's exact list | 65.8 | — | 51.6 | 56.8 | — |
+
+The two builds are level overall. The old build does better against the official-event sets, which are mostly Reg M-C teams, and much worse against the current Reg M-D online field (43% vs 63%, a gap the Engine confirms independently of this simulator). We keep this build for M-D. The online lists helped pick its swaps, so some of that gap may be fit to them, but 19 points is far beyond what that explains.
 
 **Key numbers**
 - Mega Tyranitar Knock Off OHKOs Mega Raichu-Y in sand (113–134%).
@@ -279,7 +287,7 @@ The Engine's simulator (a separate engine that matches Showdown) rated the old b
 
 ## 7. Mega Froslass / Regieleki Aurora Veil — `teams/froslass-eleki-veil.txt` *(new Dec 2026)*
 
-**Where it comes from:** the Pikalytics Froslass / Regieleki / Garchomp veil list (gauntlet g02, 46.8% over 109 lists), the strongest list in this simulator's out-of-sample tests. It was added as our own team with the source sets unchanged, so it could be tuned and compared like the others. A member search is running.
+**Where it comes from:** the Pikalytics Froslass / Regieleki / Garchomp veil list (gauntlet g02, 46.8% over 109 lists), the strongest list in this simulator's out-of-sample tests. It was added as our own team with the source sets unchanged, so it could be tuned and compared like the others. **The source sets stay.** The member search here found that the Floette team's Grassy Seed Sneasler over Garchomp lifted it from 59.3% to 66.0% against the gauntlet (67.8% with Regidrago over Primarina). In the Engine (`results/engine/froslass-candidates.md`, 780 games per build over 39 lists) that swap gained 9 points on the gauntlet but lost 4–5 on both sets of lists nothing was tuned on (official top cuts 53.7 → 49.5, top-16 and December lists 56.4 → 51.7): overfit to the gauntlet. The two-swap builds did worse still.
 
 **Identity:**
 - Mega Froslass sets snow on entry (Snow Warning), so Aurora Veil goes up and Blizzard never misses.

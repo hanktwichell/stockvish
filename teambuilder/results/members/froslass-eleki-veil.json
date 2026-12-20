@@ -1,0 +1,1420 @@
+{
+ "team": "froslass-eleki-veil",
+ "keep": [
+  "Froslass",
+  "Regieleki"
+ ],
+ "base": null,
+ "holdout": [],
+ "strongest": [
+  "g02-froslass-eleki-chomp",
+  "g03-froslass-eleki-sneasler",
+  "g01-zard-whimsicott",
+  "g08-floette-basculegion",
+  "g11-salamence-basculegion",
+  "g06-salamence-arcanine",
+  "g17-rain-golisopod",
+  "g12-latios-ape-veil"
+ ],
+ "screen": {
+  "games": 36,
+  "seeds": [
+   1
+  ]
+ },
+ "confirm": {
+  "games": 72,
+  "seeds": [
+   5,
+   6,
+   7
+  ]
+ },
+ "screened": [
+  {
+   "name": "current",
+   "strong": 55.2
+  },
+  {
+   "name": "Primarina → Sneasler @ Grassy Seed (floette-goodstuff)",
+   "strong": 69.1
+  },
+  {
+   "name": "Garchomp → Sneasler @ Grassy Seed (floette-goodstuff)",
+   "strong": 67.2
+  },
+  {
+   "name": "Primarina → Sneasler @ Psychic Seed (sun-psyterrain-tailwind)",
+   "strong": 63.9
+  },
+  {
+   "name": "Primarina → Basculegion @ Choice Scarf (floette-goodstuff)",
+   "strong": 61.6
+  },
+  {
+   "name": "Primarina → Gholdengo @ Choice Specs (tyranitar-sand)",
+   "strong": 59.9
+  },
+  {
+   "name": "Primarina → Gholdengo @ Choice Specs (g01-zard-whimsicott)",
+   "strong": 59.4
+  },
+  {
+   "name": "Primarina → Annihilape @ Sitrus Berry (g12-latios-ape-veil)",
+   "strong": 59.4
+  },
+  {
+   "name": "Primarina → Regidrago @ Sitrus Berry (sun-psyterrain-tailwind)",
+   "strong": 59
+  },
+  {
+   "name": "Heatran → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "strong": 58.9
+  },
+  {
+   "name": "Primarina → Terrakion @ Expert Belt (g16-gardevoir-gengar-tr)",
+   "strong": 58.7
+  },
+  {
+   "name": "Garchomp → Sneasler @ White Herb (gardevoir-trickroom)",
+   "strong": 58.5
+  },
+  {
+   "name": "Primarina → Sneasler @ White Herb (g06-salamence-arcanine)",
+   "strong": 58.5
+  },
+  {
+   "name": "Primarina → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "strong": 58.5
+  },
+  {
+   "name": "Primarina → Charizard @ Charizardite Y (sun-psyterrain-tailwind)",
+   "strong": 58.5
+  },
+  {
+   "name": "Primarina → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "strong": 58.3
+  },
+  {
+   "name": "Rillaboom → Sneasler @ Grassy Seed (floette-goodstuff)",
+   "strong": 58
+  },
+  {
+   "name": "Heatran → Sneasler @ Grassy Seed (floette-goodstuff)",
+   "strong": 58
+  },
+  {
+   "name": "Garchomp → Sneasler @ White Herb (g06-salamence-arcanine)",
+   "strong": 57.6
+  },
+  {
+   "name": "Rillaboom → Sneasler @ White Herb (g06-salamence-arcanine)",
+   "strong": 57.6
+  },
+  {
+   "name": "Primarina → Metagross @ Metagrossite (g14-zard-metagross-indeedee)",
+   "strong": 57.6
+  },
+  {
+   "name": "Heatran → Heatran @ Shuca Berry (raichu-salamence-offense)",
+   "strong": 57.5
+  },
+  {
+   "name": "Primarina → Basculegion @ Choice Scarf (g08-floette-basculegion)",
+   "strong": 57.1
+  },
+  {
+   "name": "Primarina → Staraptor @ Staraptite (g10-heatran-mega-tr)",
+   "strong": 56.9
+  },
+  {
+   "name": "Heatran → Basculegion @ Choice Scarf (floette-goodstuff)",
+   "strong": 56.8
+  },
+  {
+   "name": "Primarina → Sneasler @ White Herb (g01-zard-whimsicott)",
+   "strong": 56.6
+  },
+  {
+   "name": "Primarina → Latias @ Latiasite (sets-extra)",
+   "strong": 56.6
+  },
+  {
+   "name": "Garchomp → Annihilape @ Sitrus Berry (salamence-kingambit-arcanine)",
+   "strong": 56.4
+  },
+  {
+   "name": "Primarina → Indeedee-F @ Rocky Helmet (g16-gardevoir-gengar-tr)",
+   "strong": 56.4
+  },
+  {
+   "name": "Garchomp → Dragapult @ Life Orb (tyranitar-sand)",
+   "strong": 56.3
+  },
+  {
+   "name": "Primarina → Indeedee-F @ Rocky Helmet (gardevoir-trickroom)",
+   "strong": 56.1
+  },
+  {
+   "name": "Primarina → Annihilape @ Sitrus Berry (salamence-kingambit-arcanine)",
+   "strong": 56.1
+  },
+  {
+   "name": "Heatran → Sneasler @ White Herb (g06-salamence-arcanine)",
+   "strong": 56.1
+  },
+  {
+   "name": "Heatran → Gholdengo @ Choice Specs (salamence-kingambit-arcanine)",
+   "strong": 56.1
+  },
+  {
+   "name": "Heatran → Regidrago @ Sitrus Berry (sun-psyterrain-tailwind)",
+   "strong": 56.1
+  },
+  {
+   "name": "Garchomp → Farigiraf @ Sitrus Berry (g10-heatran-mega-tr)",
+   "strong": 55.9
+  },
+  {
+   "name": "Primarina → Farigiraf @ Sitrus Berry (g10-heatran-mega-tr)",
+   "strong": 55.9
+  },
+  {
+   "name": "Primarina → Staraptor @ Staraptite (tyranitar-sand)",
+   "strong": 55.9
+  },
+  {
+   "name": "Heatran → Gholdengo @ Choice Specs (g01-zard-whimsicott)",
+   "strong": 55.4
+  },
+  {
+   "name": "Heatran → Annihilape @ Sitrus Berry (salamence-kingambit-arcanine)",
+   "strong": 55.4
+  },
+  {
+   "name": "Heatran → Charizard @ Charizardite Y (sun-psyterrain-tailwind)",
+   "strong": 55.2
+  },
+  {
+   "name": "Garchomp → Terrakion @ Expert Belt (g16-gardevoir-gengar-tr)",
+   "strong": 55
+  },
+  {
+   "name": "Primarina → Floette-Eternal @ Floettite (g07-floette-chomp-mega)",
+   "strong": 54.9
+  },
+  {
+   "name": "Primarina → Sneasler @ White Herb (gardevoir-trickroom)",
+   "strong": 54.9
+  },
+  {
+   "name": "Garchomp → Annihilape @ Sitrus Berry (g12-latios-ape-veil)",
+   "strong": 54.7
+  },
+  {
+   "name": "Primarina → Charizard @ Charizardite Y (g01-zard-whimsicott)",
+   "strong": 54.7
+  },
+  {
+   "name": "Primarina → Farigiraf @ Mental Herb (g05-camerupt-tr)",
+   "strong": 54.7
+  },
+  {
+   "name": "Garchomp → Regidrago @ Sitrus Berry (sun-psyterrain-tailwind)",
+   "strong": 54.3
+  },
+  {
+   "name": "Primarina → Pelipper @ Damp Rock (g13-sun-rain-swampert)",
+   "strong": 54.3
+  },
+  {
+   "name": "Rillaboom → Salamence @ Salamencite (raichu-salamence-offense)",
+   "strong": 54.2
+  },
+  {
+   "name": "Garchomp → Basculegion @ Choice Scarf (floette-goodstuff)",
+   "strong": 53.8
+  },
+  {
+   "name": "Primarina → Salamence @ Salamencite (g04-raichu-salamence)",
+   "strong": 53.8
+  },
+  {
+   "name": "Primarina → Gholdengo @ Choice Specs (salamence-kingambit-arcanine)",
+   "strong": 53.8
+  },
+  {
+   "name": "Heatran → Annihilape @ Sitrus Berry (g12-latios-ape-veil)",
+   "strong": 53.8
+  },
+  {
+   "name": "Primarina → Talonflame @ Sharp Beak (g16-gardevoir-gengar-tr)",
+   "strong": 53.6
+  },
+  {
+   "name": "Heatran → Sneasler @ White Herb (g01-zard-whimsicott)",
+   "strong": 53.5
+  },
+  {
+   "name": "Heatran → Terrakion @ Expert Belt (g16-gardevoir-gengar-tr)",
+   "strong": 53.5
+  },
+  {
+   "name": "Primarina → Ninetales-Alola @ Light Clay (g12-latios-ape-veil)",
+   "strong": 53.3
+  },
+  {
+   "name": "Garchomp → Basculegion @ Choice Scarf (g08-floette-basculegion)",
+   "strong": 53.1
+  },
+  {
+   "name": "Garchomp → Regidrago @ Life Orb (gardevoir-trickroom)",
+   "strong": 53.1
+  },
+  {
+   "name": "Rillaboom → Sneasler @ White Herb (g01-zard-whimsicott)",
+   "strong": 53.1
+  },
+  {
+   "name": "Primarina → Salamence @ Salamencite (raichu-salamence-offense)",
+   "strong": 53.1
+  },
+  {
+   "name": "Primarina → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "strong": 53
+  },
+  {
+   "name": "Heatran → Sneasler @ Psychic Seed (sun-psyterrain-tailwind)",
+   "strong": 52.8
+  },
+  {
+   "name": "Rillaboom → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "strong": 52.6
+  },
+  {
+   "name": "Primarina → Gengar @ Gengarite (g16-gardevoir-gengar-tr)",
+   "strong": 52.6
+  },
+  {
+   "name": "Rillaboom → Basculegion @ Choice Scarf (floette-goodstuff)",
+   "strong": 52.4
+  },
+  {
+   "name": "Rillaboom → Gholdengo @ Choice Specs (tyranitar-sand)",
+   "strong": 52.3
+  },
+  {
+   "name": "Primarina → Gengar @ Gengarite (gardevoir-trickroom)",
+   "strong": 52.3
+  },
+  {
+   "name": "Rillaboom → Annihilape @ Sitrus Berry (salamence-kingambit-arcanine)",
+   "strong": 52.1
+  },
+  {
+   "name": "Primarina → Raichu @ Raichunite X (g17-rain-golisopod)",
+   "strong": 52.1
+  },
+  {
+   "name": "Garchomp → Salamence @ Salamencite (raichu-salamence-offense)",
+   "strong": 51.9
+  },
+  {
+   "name": "Rillaboom → Gholdengo @ Choice Specs (g01-zard-whimsicott)",
+   "strong": 51.9
+  },
+  {
+   "name": "Rillaboom → Rillaboom @ Assault Vest (floette-goodstuff)",
+   "strong": 51.9
+  },
+  {
+   "name": "Heatran → Incineroar @ Sitrus Berry (g05-camerupt-tr)",
+   "strong": 51.9
+  },
+  {
+   "name": "Heatran → Talonflame @ Sharp Beak (g16-gardevoir-gengar-tr)",
+   "strong": 51.9
+  },
+  {
+   "name": "Garchomp → Gengar @ Gengarite (gardevoir-trickroom)",
+   "strong": 51.7
+  },
+  {
+   "name": "Rillaboom → Staraptor @ Staraptite (tyranitar-sand)",
+   "strong": 51.7
+  },
+  {
+   "name": "Primarina → Grimmsnarl @ Light Clay (g13-sun-rain-swampert)",
+   "strong": 51.7
+  },
+  {
+   "name": "Primarina → Floette-Eternal @ Floettite (floette-goodstuff)",
+   "strong": 51.6
+  },
+  {
+   "name": "Rillaboom → Regidrago @ Sitrus Berry (sun-psyterrain-tailwind)",
+   "strong": 51.4
+  },
+  {
+   "name": "Primarina → Golisopod @ Golisopite (g17-rain-golisopod)",
+   "strong": 51.4
+  },
+  {
+   "name": "Heatran → Basculegion @ Choice Scarf (g08-floette-basculegion)",
+   "strong": 51.4
+  },
+  {
+   "name": "Garchomp → Gholdengo @ Choice Specs (g01-zard-whimsicott)",
+   "strong": 51.2
+  },
+  {
+   "name": "Rillaboom → Talonflame @ Sharp Beak (g16-gardevoir-gengar-tr)",
+   "strong": 51.2
+  },
+  {
+   "name": "Primarina → Indeedee-F @ Rocky Helmet (g14-zard-metagross-indeedee)",
+   "strong": 51.2
+  },
+  {
+   "name": "Heatran → Gholdengo @ Choice Specs (tyranitar-sand)",
+   "strong": 51.2
+  },
+  {
+   "name": "Rillaboom → Sneasler @ White Herb (gardevoir-trickroom)",
+   "strong": 50.7
+  },
+  {
+   "name": "Garchomp → Sneasler @ White Herb (g01-zard-whimsicott)",
+   "strong": 50.3
+  },
+  {
+   "name": "Garchomp → Regidrago @ Life Orb (g01-zard-whimsicott)",
+   "strong": 50.3
+  },
+  {
+   "name": "Garchomp → Kingambit @ Life Orb (g06-salamence-arcanine)",
+   "strong": 50.3
+  },
+  {
+   "name": "Primarina → Camerupt @ Cameruptite (g05-camerupt-tr)",
+   "strong": 50.2
+  },
+  {
+   "name": "Garchomp → Raichu @ Raichunite Y (g04-raichu-salamence)",
+   "strong": 50
+  },
+  {
+   "name": "Rillaboom → Annihilape @ Sitrus Berry (g12-latios-ape-veil)",
+   "strong": 50
+  },
+  {
+   "name": "Garchomp → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "strong": 49.8
+  },
+  {
+   "name": "Primarina → Tyranitar @ Tyranitarite (tyranitar-sand)",
+   "strong": 49.8
+  },
+  {
+   "name": "Garchomp → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "strong": 49.7
+  },
+  {
+   "name": "Rillaboom → Golisopod @ Golisopite (g17-rain-golisopod)",
+   "strong": 49.7
+  },
+  {
+   "name": "Garchomp → Garchomp @ Garchompite (g07-floette-chomp-mega)",
+   "strong": 49.5
+  },
+  {
+   "name": "Garchomp → Garchomp @ Garchompite Z (g08-floette-basculegion)",
+   "strong": 49.5
+  },
+  {
+   "name": "Heatran → Sneasler @ White Herb (gardevoir-trickroom)",
+   "strong": 49.5
+  },
+  {
+   "name": "Garchomp → Farigiraf @ Mental Herb (g05-camerupt-tr)",
+   "strong": 49.3
+  },
+  {
+   "name": "Heatran → Staraptor @ Staraptite (tyranitar-sand)",
+   "strong": 49.3
+  },
+  {
+   "name": "Garchomp → Staraptor @ Staraptite (g10-heatran-mega-tr)",
+   "strong": 49.1
+  },
+  {
+   "name": "Garchomp → Gengar @ Gengarite (g16-gardevoir-gengar-tr)",
+   "strong": 49.1
+  },
+  {
+   "name": "Rillaboom → Terrakion @ Expert Belt (g16-gardevoir-gengar-tr)",
+   "strong": 49.1
+  },
+  {
+   "name": "Rillaboom → Salamence @ Salamencite (g04-raichu-salamence)",
+   "strong": 49
+  },
+  {
+   "name": "Garchomp → Golisopod @ Golisopite (g17-rain-golisopod)",
+   "strong": 48.8
+  },
+  {
+   "name": "Primarina → Gardevoir @ Gardevoirite (gardevoir-trickroom)",
+   "strong": 48.8
+  },
+  {
+   "name": "Garchomp → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "strong": 48.6
+  },
+  {
+   "name": "Garchomp → Sneasler @ Psychic Seed (sun-psyterrain-tailwind)",
+   "strong": 48.6
+  },
+  {
+   "name": "Garchomp → Latias @ Latiasite (sets-extra)",
+   "strong": 48.6
+  },
+  {
+   "name": "Rillaboom → Staraptor @ Staraptite (g10-heatran-mega-tr)",
+   "strong": 48.6
+  },
+  {
+   "name": "Rillaboom → Farigiraf @ Mental Herb (g05-camerupt-tr)",
+   "strong": 48.4
+  },
+  {
+   "name": "Garchomp → Gholdengo @ Choice Specs (tyranitar-sand)",
+   "strong": 48.3
+  },
+  {
+   "name": "Primarina → Incineroar @ Sitrus Berry (g05-camerupt-tr)",
+   "strong": 48.3
+  },
+  {
+   "name": "Heatran → Golisopod @ Golisopite (g17-rain-golisopod)",
+   "strong": 48.3
+  },
+  {
+   "name": "Garchomp → Indeedee-F @ Rocky Helmet (g14-zard-metagross-indeedee)",
+   "strong": 47.9
+  },
+  {
+   "name": "Garchomp → Talonflame @ Sharp Beak (g16-gardevoir-gengar-tr)",
+   "strong": 47.9
+  },
+  {
+   "name": "Garchomp → Tyranitar @ Tyranitarite (tyranitar-sand)",
+   "strong": 47.9
+  },
+  {
+   "name": "Primarina → Indeedee-F @ Rocky Helmet (sun-psyterrain-tailwind)",
+   "strong": 47.9
+  },
+  {
+   "name": "Garchomp → Terrakion @ Life Orb (sets-extra)",
+   "strong": 47.7
+  },
+  {
+   "name": "Rillaboom → Indeedee-F @ Rocky Helmet (g16-gardevoir-gengar-tr)",
+   "strong": 47.7
+  },
+  {
+   "name": "Rillaboom → Sneasler @ Psychic Seed (sun-psyterrain-tailwind)",
+   "strong": 47.7
+  },
+  {
+   "name": "Garchomp → Garchomp @ Garchompite Z (floette-goodstuff)",
+   "strong": 47.6
+  },
+  {
+   "name": "Rillaboom → Charizard @ Charizardite Y (g01-zard-whimsicott)",
+   "strong": 47.6
+  },
+  {
+   "name": "Rillaboom → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "strong": 47.4
+  },
+  {
+   "name": "Primarina → Swampert @ Swampertite (g13-sun-rain-swampert)",
+   "strong": 47.4
+  },
+  {
+   "name": "Heatran → Pelipper @ Damp Rock (g13-sun-rain-swampert)",
+   "strong": 47.4
+  },
+  {
+   "name": "Rillaboom → Floette-Eternal @ Floettite (g07-floette-chomp-mega)",
+   "strong": 47
+  },
+  {
+   "name": "Heatran → Charizard @ Charizardite Y (g01-zard-whimsicott)",
+   "strong": 47
+  },
+  {
+   "name": "Garchomp → Raichu @ Raichunite Y (raichu-salamence-offense)",
+   "strong": 46.9
+  },
+  {
+   "name": "Heatran → Ninetales-Alola @ Light Clay (g12-latios-ape-veil)",
+   "strong": 46.9
+  },
+  {
+   "name": "Garchomp → Charizard @ Charizardite Y (sun-psyterrain-tailwind)",
+   "strong": 46.7
+  },
+  {
+   "name": "Garchomp → Indeedee-F @ Rocky Helmet (sun-psyterrain-tailwind)",
+   "strong": 46.7
+  },
+  {
+   "name": "Heatran → Metagross @ Metagrossite (g14-zard-metagross-indeedee)",
+   "strong": 46.7
+  },
+  {
+   "name": "Rillaboom → Farigiraf @ Sitrus Berry (g10-heatran-mega-tr)",
+   "strong": 46.5
+  },
+  {
+   "name": "Heatran → Tyranitar @ Tyranitarite (tyranitar-sand)",
+   "strong": 46.5
+  },
+  {
+   "name": "Garchomp → Ninetales-Alola @ Light Clay (g12-latios-ape-veil)",
+   "strong": 46.4
+  },
+  {
+   "name": "Primarina → Raichu @ Raichunite Y (raichu-salamence-offense)",
+   "strong": 46.4
+  },
+  {
+   "name": "Heatran → Heatran @ Heatranite (g10-heatran-mega-tr)",
+   "strong": 46.4
+  },
+  {
+   "name": "Rillaboom → Basculegion @ Choice Scarf (g08-floette-basculegion)",
+   "strong": 46.2
+  },
+  {
+   "name": "Rillaboom → Incineroar @ Sitrus Berry (g05-camerupt-tr)",
+   "strong": 46
+  },
+  {
+   "name": "Heatran → Latias @ Latiasite (sets-extra)",
+   "strong": 45.8
+  },
+  {
+   "name": "Garchomp → Incineroar @ Sitrus Berry (g05-camerupt-tr)",
+   "strong": 45.5
+  },
+  {
+   "name": "Primarina → Gardevoir @ Gardevoirite (g16-gardevoir-gengar-tr)",
+   "strong": 45.3
+  },
+  {
+   "name": "Heatran → Gengar @ Gengarite (g16-gardevoir-gengar-tr)",
+   "strong": 45.3
+  },
+  {
+   "name": "Garchomp → Pelipper @ Damp Rock (g13-sun-rain-swampert)",
+   "strong": 45.1
+  },
+  {
+   "name": "Garchomp → Metagross @ Metagrossite (g14-zard-metagross-indeedee)",
+   "strong": 45
+  },
+  {
+   "name": "Rillaboom → Indeedee-F @ Rocky Helmet (g14-zard-metagross-indeedee)",
+   "strong": 44.8
+  },
+  {
+   "name": "Rillaboom → Indeedee-F @ Rocky Helmet (sun-psyterrain-tailwind)",
+   "strong": 44.8
+  },
+  {
+   "name": "Rillaboom → Metagross @ Metagrossite (g14-zard-metagross-indeedee)",
+   "strong": 44.4
+  },
+  {
+   "name": "Garchomp → Salamence @ Salamencite (g04-raichu-salamence)",
+   "strong": 44.3
+  },
+  {
+   "name": "Garchomp → Indeedee-F @ Rocky Helmet (gardevoir-trickroom)",
+   "strong": 44.3
+  },
+  {
+   "name": "Garchomp → Kingambit @ Life Orb (salamence-kingambit-arcanine)",
+   "strong": 44.3
+  },
+  {
+   "name": "Rillaboom → Gholdengo @ Choice Specs (salamence-kingambit-arcanine)",
+   "strong": 44.3
+  },
+  {
+   "name": "Primarina → Raichu @ Raichunite Y (g04-raichu-salamence)",
+   "strong": 44.3
+  },
+  {
+   "name": "Rillaboom → Grimmsnarl @ Light Clay (g13-sun-rain-swampert)",
+   "strong": 44.1
+  },
+  {
+   "name": "Rillaboom → Latias @ Latiasite (sets-extra)",
+   "strong": 44.1
+  },
+  {
+   "name": "Rillaboom → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "strong": 43.9
+  },
+  {
+   "name": "Garchomp → Grimmsnarl @ Light Clay (g13-sun-rain-swampert)",
+   "strong": 43.8
+  },
+  {
+   "name": "Garchomp → Gholdengo @ Choice Specs (salamence-kingambit-arcanine)",
+   "strong": 43.8
+  },
+  {
+   "name": "Rillaboom → Indeedee-F @ Rocky Helmet (gardevoir-trickroom)",
+   "strong": 43.1
+  },
+  {
+   "name": "Garchomp → Camerupt @ Cameruptite (g05-camerupt-tr)",
+   "strong": 42.7
+  },
+  {
+   "name": "Heatran → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "strong": 42.7
+  },
+  {
+   "name": "Heatran → Gengar @ Gengarite (gardevoir-trickroom)",
+   "strong": 42.7
+  },
+  {
+   "name": "Rillaboom → Charizard @ Charizardite Y (sun-psyterrain-tailwind)",
+   "strong": 42.4
+  },
+  {
+   "name": "Garchomp → Gardevoir @ Gardevoirite (gardevoir-trickroom)",
+   "strong": 42.2
+  },
+  {
+   "name": "Garchomp → Floette-Eternal @ Floettite (g07-floette-chomp-mega)",
+   "strong": 42
+  },
+  {
+   "name": "Garchomp → Indeedee-F @ Rocky Helmet (g16-gardevoir-gengar-tr)",
+   "strong": 42
+  },
+  {
+   "name": "Garchomp → Staraptor @ Staraptite (tyranitar-sand)",
+   "strong": 42
+  },
+  {
+   "name": "Rillaboom → Pelipper @ Damp Rock (g13-sun-rain-swampert)",
+   "strong": 41.8
+  },
+  {
+   "name": "Rillaboom → Floette-Eternal @ Floettite (floette-goodstuff)",
+   "strong": 41.7
+  },
+  {
+   "name": "Rillaboom → Gengar @ Gengarite (gardevoir-trickroom)",
+   "strong": 41.7
+  },
+  {
+   "name": "Garchomp → Latios @ Life Orb (g12-latios-ape-veil)",
+   "strong": 41.5
+  },
+  {
+   "name": "Garchomp → Floette-Eternal @ Floettite (floette-goodstuff)",
+   "strong": 41.5
+  },
+  {
+   "name": "Rillaboom → Archaludon @ Assault Vest (g13-sun-rain-swampert)",
+   "strong": 41.5
+  },
+  {
+   "name": "Heatran → Grimmsnarl @ Light Clay (g13-sun-rain-swampert)",
+   "strong": 41.3
+  },
+  {
+   "name": "Garchomp → Raichu @ Raichunite X (g17-rain-golisopod)",
+   "strong": 41
+  },
+  {
+   "name": "Heatran → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "strong": 40.8
+  },
+  {
+   "name": "Heatran → Raichu @ Raichunite X (g17-rain-golisopod)",
+   "strong": 40.6
+  },
+  {
+   "name": "Heatran → Farigiraf @ Mental Herb (g05-camerupt-tr)",
+   "strong": 40.5
+  },
+  {
+   "name": "Heatran → Swampert @ Swampertite (g13-sun-rain-swampert)",
+   "strong": 40.5
+  },
+  {
+   "name": "Rillaboom → Tyranitar @ Tyranitarite (tyranitar-sand)",
+   "strong": 40.1
+  },
+  {
+   "name": "Heatran → Camerupt @ Cameruptite (g05-camerupt-tr)",
+   "strong": 40.1
+  },
+  {
+   "name": "Heatran → Floette-Eternal @ Floettite (floette-goodstuff)",
+   "strong": 40.1
+  },
+  {
+   "name": "Rillaboom → Ninetales-Alola @ Light Clay (g12-latios-ape-veil)",
+   "strong": 39.4
+  },
+  {
+   "name": "Heatran → Raichu @ Raichunite Y (raichu-salamence-offense)",
+   "strong": 39.4
+  },
+  {
+   "name": "Garchomp → Charizard @ Charizardite Y (g01-zard-whimsicott)",
+   "strong": 39.2
+  },
+  {
+   "name": "Rillaboom → Gengar @ Gengarite (g16-gardevoir-gengar-tr)",
+   "strong": 39.2
+  },
+  {
+   "name": "Heatran → Raichu @ Raichunite Y (g04-raichu-salamence)",
+   "strong": 38.4
+  },
+  {
+   "name": "Rillaboom → Camerupt @ Cameruptite (g05-camerupt-tr)",
+   "strong": 38.2
+  },
+  {
+   "name": "Rillaboom → Raichu @ Raichunite X (g17-rain-golisopod)",
+   "strong": 37.8
+  },
+  {
+   "name": "Heatran → Indeedee-F @ Rocky Helmet (sun-psyterrain-tailwind)",
+   "strong": 37.8
+  },
+  {
+   "name": "Rillaboom → Raichu @ Raichunite Y (raichu-salamence-offense)",
+   "strong": 37.7
+  },
+  {
+   "name": "Rillaboom → Swampert @ Swampertite (g13-sun-rain-swampert)",
+   "strong": 37.3
+  },
+  {
+   "name": "Heatran → Salamence @ Salamencite (raichu-salamence-offense)",
+   "strong": 37.3
+  },
+  {
+   "name": "Heatran → Salamence @ Salamencite (g04-raichu-salamence)",
+   "strong": 37.2
+  },
+  {
+   "name": "Heatran → Gardevoir @ Gardevoirite (gardevoir-trickroom)",
+   "strong": 37.2
+  },
+  {
+   "name": "Heatran → Staraptor @ Staraptite (g10-heatran-mega-tr)",
+   "strong": 37
+  },
+  {
+   "name": "Heatran → Indeedee-F @ Rocky Helmet (g14-zard-metagross-indeedee)",
+   "strong": 36.8
+  },
+  {
+   "name": "Rillaboom → Raichu @ Raichunite Y (g04-raichu-salamence)",
+   "strong": 36.6
+  },
+  {
+   "name": "Rillaboom → Gardevoir @ Gardevoirite (gardevoir-trickroom)",
+   "strong": 36.6
+  },
+  {
+   "name": "Heatran → Farigiraf @ Sitrus Berry (g10-heatran-mega-tr)",
+   "strong": 35.9
+  },
+  {
+   "name": "Garchomp → Swampert @ Swampertite (g13-sun-rain-swampert)",
+   "strong": 35.1
+  },
+  {
+   "name": "Heatran → Indeedee-F @ Rocky Helmet (gardevoir-trickroom)",
+   "strong": 35.1
+  },
+  {
+   "name": "Heatran → Indeedee-F @ Rocky Helmet (g16-gardevoir-gengar-tr)",
+   "strong": 34.7
+  },
+  {
+   "name": "Garchomp → Gardevoir @ Gardevoirite (g16-gardevoir-gengar-tr)",
+   "strong": 34.4
+  },
+  {
+   "name": "Heatran → Gardevoir @ Gardevoirite (g16-gardevoir-gengar-tr)",
+   "strong": 34.2
+  },
+  {
+   "name": "Heatran → Floette-Eternal @ Floettite (g07-floette-chomp-mega)",
+   "strong": 33.5
+  },
+  {
+   "name": "Rillaboom → Gardevoir @ Gardevoirite (g16-gardevoir-gengar-tr)",
+   "strong": 31.3
+  }
+ ],
+ "confirmed": [
+  {
+   "name": "current",
+   "screen": 55.2,
+   "strong": 52.6,
+   "weak": 65.3,
+   "all": 59.3,
+   "per": {
+    "g02-froslass-eleki-chomp": 53.7,
+    "g03-froslass-eleki-sneasler": 39.8,
+    "g01-zard-whimsicott": 62,
+    "g04-raichu-salamence": 47.2,
+    "g07-floette-chomp-mega": 53.7,
+    "g06-salamence-arcanine": 56.3,
+    "g08-floette-basculegion": 49.1,
+    "g05-camerupt-tr": 67.4,
+    "g09-whimsi-floette-zard": 67.4,
+    "g11-salamence-basculegion": 48.4,
+    "g12-latios-ape-veil": 53.5,
+    "g10-heatran-mega-tr": 63.7,
+    "g13-sun-rain-swampert": 85.2,
+    "g14-zard-metagross-indeedee": 75,
+    "g15-raichu-regirock": 62.5,
+    "g16-gardevoir-gengar-tr": 65.7,
+    "g17-rain-golisopod": 57.9
+   },
+   "sets": []
+  },
+  {
+   "name": "Garchomp → Sneasler @ Grassy Seed (floette-goodstuff) + Primarina → Annihilape @ Sitrus Berry (g12-latios-ape-veil)",
+   "screen": null,
+   "strong": 65.8,
+   "weak": 67.3,
+   "all": 66.6,
+   "per": {
+    "g03-froslass-eleki-sneasler": 69.4,
+    "g02-froslass-eleki-chomp": 66.2,
+    "g01-zard-whimsicott": 52.5,
+    "g04-raichu-salamence": 75.9,
+    "g06-salamence-arcanine": 69,
+    "g07-floette-chomp-mega": 76.2,
+    "g08-floette-basculegion": 78.7,
+    "g05-camerupt-tr": 57.4,
+    "g09-whimsi-floette-zard": 65.5,
+    "g11-salamence-basculegion": 67.1,
+    "g10-heatran-mega-tr": 62.3,
+    "g12-latios-ape-veil": 62.5,
+    "g13-sun-rain-swampert": 85,
+    "g14-zard-metagross-indeedee": 59.7,
+    "g15-raichu-regirock": 78.9,
+    "g16-gardevoir-gengar-tr": 44.9,
+    "g17-rain-golisopod": 60.6
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Garchomp",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Annihilape @ Sitrus Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Rage Fist\n- Drain Punch\n- Bulk Up\n- Protect",
+     "src": "g12-latios-ape-veil"
+    }
+   ]
+  },
+  {
+   "name": "Garchomp → Sneasler @ Grassy Seed (floette-goodstuff) + Primarina → Basculegion @ Choice Scarf (floette-goodstuff)",
+   "screen": null,
+   "strong": 64.9,
+   "weak": 69.2,
+   "all": 67.1,
+   "per": {
+    "g02-froslass-eleki-chomp": 66.9,
+    "g01-zard-whimsicott": 61.1,
+    "g03-froslass-eleki-sneasler": 63,
+    "g04-raichu-salamence": 79.2,
+    "g06-salamence-arcanine": 56.9,
+    "g07-floette-chomp-mega": 69.9,
+    "g08-floette-basculegion": 71.8,
+    "g05-camerupt-tr": 62.3,
+    "g09-whimsi-floette-zard": 60.9,
+    "g11-salamence-basculegion": 65.7,
+    "g10-heatran-mega-tr": 66,
+    "g12-latios-ape-veil": 69.2,
+    "g13-sun-rain-swampert": 83.8,
+    "g14-zard-metagross-indeedee": 68.8,
+    "g15-raichu-regirock": 76.2,
+    "g16-gardevoir-gengar-tr": 55.6,
+    "g17-rain-golisopod": 64.4
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Garchomp",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Basculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 10 HP / 32 Atk / 24 Spe\nJolly Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Flip Turn",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Garchomp → Sneasler @ Grassy Seed (floette-goodstuff) + Primarina → Regidrago @ Sitrus Berry (sun-psyterrain-tailwind)",
+   "screen": null,
+   "strong": 64.6,
+   "weak": 70.8,
+   "all": 67.8,
+   "per": {
+    "g02-froslass-eleki-chomp": 65.5,
+    "g03-froslass-eleki-sneasler": 60.4,
+    "g01-zard-whimsicott": 49.5,
+    "g04-raichu-salamence": 76.9,
+    "g07-floette-chomp-mega": 70.4,
+    "g06-salamence-arcanine": 69.4,
+    "g08-floette-basculegion": 65.7,
+    "g05-camerupt-tr": 77.1,
+    "g09-whimsi-floette-zard": 64.4,
+    "g10-heatran-mega-tr": 78.2,
+    "g11-salamence-basculegion": 74.8,
+    "g12-latios-ape-veil": 61.6,
+    "g13-sun-rain-swampert": 83.6,
+    "g14-zard-metagross-indeedee": 54.4,
+    "g16-gardevoir-gengar-tr": 52.3,
+    "g15-raichu-regirock": 79.6,
+    "g17-rain-golisopod": 69.4
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Garchomp",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Regidrago @ Sitrus Berry\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 SpD\nModest Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Protect",
+     "src": "sun-psyterrain-tailwind"
+    }
+   ]
+  },
+  {
+   "name": "Garchomp → Sneasler @ Grassy Seed (floette-goodstuff) + Primarina → Gholdengo @ Choice Specs (tyranitar-sand)",
+   "screen": null,
+   "strong": 62.2,
+   "weak": 64.2,
+   "all": 63.2,
+   "per": {
+    "g02-froslass-eleki-chomp": 63.2,
+    "g01-zard-whimsicott": 44.2,
+    "g03-froslass-eleki-sneasler": 70.6,
+    "g04-raichu-salamence": 65.5,
+    "g07-floette-chomp-mega": 73.4,
+    "g06-salamence-arcanine": 63,
+    "g08-floette-basculegion": 74.3,
+    "g05-camerupt-tr": 50.5,
+    "g09-whimsi-floette-zard": 62.3,
+    "g12-latios-ape-veil": 59.3,
+    "g11-salamence-basculegion": 56.5,
+    "g10-heatran-mega-tr": 64.4,
+    "g13-sun-rain-swampert": 80.6,
+    "g14-zard-metagross-indeedee": 56,
+    "g15-raichu-regirock": 71.5,
+    "g16-gardevoir-gengar-tr": 53.5,
+    "g17-rain-golisopod": 66.7
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Garchomp",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Gholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 21 HP / 8 Def / 32 SpA / 3 SpD / 2 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Trick",
+     "src": "tyranitar-sand"
+    }
+   ]
+  },
+  {
+   "name": "Garchomp → Sneasler @ Grassy Seed (floette-goodstuff)",
+   "screen": 67.2,
+   "strong": 61.9,
+   "weak": 69.7,
+   "all": 66,
+   "per": {
+    "g02-froslass-eleki-chomp": 69.2,
+    "g03-froslass-eleki-sneasler": 57.9,
+    "g01-zard-whimsicott": 52.8,
+    "g04-raichu-salamence": 65,
+    "g07-floette-chomp-mega": 67.1,
+    "g06-salamence-arcanine": 62.5,
+    "g08-floette-basculegion": 62.3,
+    "g05-camerupt-tr": 67.1,
+    "g09-whimsi-floette-zard": 70.6,
+    "g10-heatran-mega-tr": 66.4,
+    "g11-salamence-basculegion": 60.6,
+    "g12-latios-ape-veil": 59.7,
+    "g13-sun-rain-swampert": 85.9,
+    "g14-zard-metagross-indeedee": 68.1,
+    "g15-raichu-regirock": 76.4,
+    "g16-gardevoir-gengar-tr": 60.2,
+    "g17-rain-golisopod": 70.4
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Garchomp",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Sneasler @ Grassy Seed (floette-goodstuff)",
+   "screen": 69.1,
+   "strong": 60.9,
+   "weak": 67.4,
+   "all": 64.3,
+   "per": {
+    "g02-froslass-eleki-chomp": 65.5,
+    "g03-froslass-eleki-sneasler": 59.7,
+    "g01-zard-whimsicott": 59.7,
+    "g04-raichu-salamence": 67.6,
+    "g06-salamence-arcanine": 61.1,
+    "g07-floette-chomp-mega": 72.2,
+    "g08-floette-basculegion": 67.1,
+    "g05-camerupt-tr": 55.3,
+    "g09-whimsi-floette-zard": 69.7,
+    "g11-salamence-basculegion": 61.1,
+    "g10-heatran-mega-tr": 66.4,
+    "g12-latios-ape-veil": 58.8,
+    "g13-sun-rain-swampert": 83.6,
+    "g14-zard-metagross-indeedee": 62,
+    "g15-raichu-regirock": 78.7,
+    "g16-gardevoir-gengar-tr": 50.9,
+    "g17-rain-golisopod": 53.9
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Regidrago @ Sitrus Berry (sun-psyterrain-tailwind)",
+   "screen": 59,
+   "strong": 60.5,
+   "weak": 64.1,
+   "all": 62.4,
+   "per": {
+    "g02-froslass-eleki-chomp": 55.8,
+    "g03-froslass-eleki-sneasler": 59.7,
+    "g01-zard-whimsicott": 58.8,
+    "g04-raichu-salamence": 63.4,
+    "g07-floette-chomp-mega": 54.6,
+    "g06-salamence-arcanine": 70.8,
+    "g08-floette-basculegion": 51.4,
+    "g05-camerupt-tr": 73.6,
+    "g09-whimsi-floette-zard": 49.1,
+    "g11-salamence-basculegion": 64.8,
+    "g10-heatran-mega-tr": 69.4,
+    "g12-latios-ape-veil": 57.6,
+    "g13-sun-rain-swampert": 81.9,
+    "g14-zard-metagross-indeedee": 57.2,
+    "g16-gardevoir-gengar-tr": 51.9,
+    "g15-raichu-regirock": 75.5,
+    "g17-rain-golisopod": 65
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Regidrago @ Sitrus Berry\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 SpD\nModest Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Protect",
+     "src": "sun-psyterrain-tailwind"
+    }
+   ]
+  },
+  {
+   "name": "Garchomp → Sneasler @ Grassy Seed (floette-goodstuff) + Primarina → Gholdengo @ Choice Specs (g01-zard-whimsicott)",
+   "screen": null,
+   "strong": 60.2,
+   "weak": 66,
+   "all": 63.3,
+   "per": {
+    "g02-froslass-eleki-chomp": 61.3,
+    "g01-zard-whimsicott": 38.2,
+    "g04-raichu-salamence": 68.5,
+    "g03-froslass-eleki-sneasler": 63.2,
+    "g08-floette-basculegion": 77.8,
+    "g06-salamence-arcanine": 66.2,
+    "g07-floette-chomp-mega": 74.3,
+    "g05-camerupt-tr": 54.4,
+    "g09-whimsi-floette-zard": 61.6,
+    "g11-salamence-basculegion": 54.6,
+    "g12-latios-ape-veil": 60,
+    "g10-heatran-mega-tr": 69.9,
+    "g14-zard-metagross-indeedee": 57.4,
+    "g13-sun-rain-swampert": 81.7,
+    "g15-raichu-regirock": 69.2,
+    "g16-gardevoir-gengar-tr": 57.4,
+    "g17-rain-golisopod": 60.2
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Garchomp",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Gholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Trick",
+     "src": "g01-zard-whimsicott"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Annihilape @ Sitrus Berry (g12-latios-ape-veil)",
+   "screen": 59.4,
+   "strong": 59.7,
+   "weak": 60.9,
+   "all": 60.3,
+   "per": {
+    "g02-froslass-eleki-chomp": 61.6,
+    "g03-froslass-eleki-sneasler": 55.1,
+    "g01-zard-whimsicott": 59.3,
+    "g04-raichu-salamence": 69.9,
+    "g07-floette-chomp-mega": 62.5,
+    "g06-salamence-arcanine": 69.9,
+    "g08-floette-basculegion": 53.2,
+    "g05-camerupt-tr": 56,
+    "g09-whimsi-floette-zard": 57.6,
+    "g11-salamence-basculegion": 64.4,
+    "g12-latios-ape-veil": 49.8,
+    "g10-heatran-mega-tr": 52.8,
+    "g13-sun-rain-swampert": 80.3,
+    "g14-zard-metagross-indeedee": 57.4,
+    "g15-raichu-regirock": 65.5,
+    "g16-gardevoir-gengar-tr": 46.1,
+    "g17-rain-golisopod": 64.4
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Annihilape @ Sitrus Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Rage Fist\n- Drain Punch\n- Bulk Up\n- Protect",
+     "src": "g12-latios-ape-veil"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Sneasler @ Grassy Seed (floette-goodstuff) + Heatran → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "screen": null,
+   "strong": 58.7,
+   "weak": 60.8,
+   "all": 59.8,
+   "per": {
+    "g02-froslass-eleki-chomp": 62.3,
+    "g03-froslass-eleki-sneasler": 66.9,
+    "g01-zard-whimsicott": 57.9,
+    "g04-raichu-salamence": 73.6,
+    "g06-salamence-arcanine": 51.4,
+    "g07-floette-chomp-mega": 73.6,
+    "g08-floette-basculegion": 71.1,
+    "g05-camerupt-tr": 56.5,
+    "g09-whimsi-floette-zard": 50.9,
+    "g11-salamence-basculegion": 53.5,
+    "g12-latios-ape-veil": 48.8,
+    "g10-heatran-mega-tr": 53.2,
+    "g13-sun-rain-swampert": 81,
+    "g14-zard-metagross-indeedee": 37.7,
+    "g16-gardevoir-gengar-tr": 50,
+    "g15-raichu-regirock": 70.1,
+    "g17-rain-golisopod": 58.1
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Sneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 5,
+     "replaces": "Heatran",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Sneasler @ Psychic Seed (sun-psyterrain-tailwind)",
+   "screen": 63.9,
+   "strong": 58.6,
+   "weak": 60.6,
+   "all": 59.7,
+   "per": {
+    "g03-froslass-eleki-sneasler": 52.3,
+    "g02-froslass-eleki-chomp": 59.5,
+    "g01-zard-whimsicott": 62,
+    "g04-raichu-salamence": 58.3,
+    "g06-salamence-arcanine": 53.9,
+    "g07-floette-chomp-mega": 66,
+    "g08-floette-basculegion": 65,
+    "g05-camerupt-tr": 62.3,
+    "g09-whimsi-floette-zard": 45.8,
+    "g11-salamence-basculegion": 58.1,
+    "g12-latios-ape-veil": 53.7,
+    "g10-heatran-mega-tr": 60.2,
+    "g13-sun-rain-swampert": 76.9,
+    "g14-zard-metagross-indeedee": 62.7,
+    "g15-raichu-regirock": 70.4,
+    "g16-gardevoir-gengar-tr": 42.6,
+    "g17-rain-golisopod": 64.4
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Sneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect",
+     "src": "sun-psyterrain-tailwind"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Gholdengo @ Choice Specs (tyranitar-sand)",
+   "screen": 59.9,
+   "strong": 57.9,
+   "weak": 62.4,
+   "all": 60.3,
+   "per": {
+    "g02-froslass-eleki-chomp": 47.2,
+    "g03-froslass-eleki-sneasler": 42.6,
+    "g01-zard-whimsicott": 59.3,
+    "g04-raichu-salamence": 49.1,
+    "g06-salamence-arcanine": 65.3,
+    "g07-floette-chomp-mega": 63.4,
+    "g08-floette-basculegion": 66.4,
+    "g05-camerupt-tr": 68.5,
+    "g09-whimsi-floette-zard": 57.9,
+    "g11-salamence-basculegion": 61.3,
+    "g12-latios-ape-veil": 57.9,
+    "g10-heatran-mega-tr": 66.4,
+    "g13-sun-rain-swampert": 67.1,
+    "g14-zard-metagross-indeedee": 73.6,
+    "g15-raichu-regirock": 66.2,
+    "g16-gardevoir-gengar-tr": 49.1,
+    "g17-rain-golisopod": 63
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Gholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 21 HP / 8 Def / 32 SpA / 3 SpD / 2 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Trick",
+     "src": "tyranitar-sand"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Basculegion @ Choice Scarf (floette-goodstuff)",
+   "screen": 61.6,
+   "strong": 57.8,
+   "weak": 63.4,
+   "all": 60.8,
+   "per": {
+    "g02-froslass-eleki-chomp": 55.1,
+    "g01-zard-whimsicott": 63.9,
+    "g03-froslass-eleki-sneasler": 49.5,
+    "g04-raichu-salamence": 69,
+    "g06-salamence-arcanine": 61.8,
+    "g07-floette-chomp-mega": 56.3,
+    "g08-floette-basculegion": 51.6,
+    "g05-camerupt-tr": 64.1,
+    "g09-whimsi-floette-zard": 56.9,
+    "g12-latios-ape-veil": 59.7,
+    "g11-salamence-basculegion": 52.3,
+    "g10-heatran-mega-tr": 47.7,
+    "g13-sun-rain-swampert": 85.9,
+    "g14-zard-metagross-indeedee": 62.7,
+    "g15-raichu-regirock": 67.8,
+    "g16-gardevoir-gengar-tr": 60.4,
+    "g17-rain-golisopod": 68.5
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Basculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 10 HP / 32 Atk / 24 Spe\nJolly Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Flip Turn",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Primarina → Gholdengo @ Choice Specs (g01-zard-whimsicott)",
+   "screen": 59.4,
+   "strong": 57.8,
+   "weak": 59.7,
+   "all": 58.8,
+   "per": {
+    "g03-froslass-eleki-sneasler": 48.6,
+    "g02-froslass-eleki-chomp": 55.1,
+    "g01-zard-whimsicott": 64.6,
+    "g04-raichu-salamence": 47,
+    "g06-salamence-arcanine": 61.1,
+    "g07-floette-chomp-mega": 63.7,
+    "g08-floette-basculegion": 59,
+    "g05-camerupt-tr": 52.8,
+    "g09-whimsi-floette-zard": 55.1,
+    "g11-salamence-basculegion": 56.5,
+    "g12-latios-ape-veil": 63.9,
+    "g10-heatran-mega-tr": 63.9,
+    "g13-sun-rain-swampert": 70.4,
+    "g14-zard-metagross-indeedee": 65.3,
+    "g15-raichu-regirock": 68.1,
+    "g16-gardevoir-gengar-tr": 51.2,
+    "g17-rain-golisopod": 53.7
+   },
+   "sets": [
+    {
+     "slot": 4,
+     "replaces": "Primarina",
+     "set": "Gholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Trick",
+     "src": "g01-zard-whimsicott"
+    }
+   ]
+  }
+ ]
+}

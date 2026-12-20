@@ -1,0 +1,139 @@
+|t:|1797789335
+|gametype|doubles
+|player|p1|Stockvishy|101|1369
+|player|p2|Opponent|1|1239
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797789340
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|1
+|
+|t:|1797789352
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1b: Raichu|Zap Cannon|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Glimmora|Sludge Bomb|p2b: Grimmsnarl
+|-supereffective|p2b: Grimmsnarl|1
+|-damage|p2b: Grimmsnarl|48/100
+|-status|p2b: Grimmsnarl|psn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Grimmsnarl|35/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797789362
+|move|p2b: Grimmsnarl|Parting Shot|p1a: Glimmora
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1a: Glimmora|spa|1
+|
+|t:|1797789377
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1b: Raichu|Zap Cannon|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p1a: Glimmora|Power Gem|p2b: Pelipper
+|-supereffective|p2b: Pelipper|1
+|-damage|p2b: Pelipper|42/100
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|67/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797789390
+|switch|p2a: Grimmsnarl|Grimmsnarl, L50, M|35/100 psn
+|turn|3
+|
+|t:|1797789403
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Grimmsnarl|Reflect|p2a: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1b: Raichu|Zap Cannon|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|78/100
+|-status|p2b: Archaludon|par
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Glimmora|Sludge Bomb|p2a: Grimmsnarl
+|-supereffective|p2a: Grimmsnarl|1
+|-damage|p2a: Grimmsnarl|1/100 psn
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|84/100 par|[from] item: Leftovers
+|-damage|p2a: Grimmsnarl|0 fnt|[from] psn
+|faint|p2a: Grimmsnarl
+|upkeep
+|
+|t:|1797789405
+|switch|p2a: Pelipper|Pelipper, L50, M|67/100
+|turn|4
+|
+|t:|1797789414
+|move|p1b: Raichu|Zap Cannon|p2a: Pelipper
+|-supereffective|p2a: Pelipper|2
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p1a: Glimmora|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|59/100 par
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Raichu
+|-resisted|p1b: Raichu|1
+|-damage|p1b: Raichu|84/137
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|65/100 par|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797789419
+|move|p1b: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|8/100 par
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Glimmora|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

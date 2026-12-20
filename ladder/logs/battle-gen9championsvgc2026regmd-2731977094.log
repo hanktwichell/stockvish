@@ -1,0 +1,207 @@
+|t:|1797789559
+|gametype|doubles
+|player|p1|Opponent|265|1516
+|player|p2|Stockvishy|101|1371
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797789580
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Grimmsnarl|atk|1
+|turn|1
+|
+|t:|1797789618
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Staraptor|Close Combat|p1a: Swampert
+|-damage|p1a: Swampert|48/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|36/100
+|-status|p1b: Grimmsnarl|psn
+|move|p1a: Swampert|Ice Punch|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|135/189
+|
+|-damage|p1b: Grimmsnarl|24/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797789640
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Staraptor|Close Combat|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|-damage|p1b: Grimmsnarl|11/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797789661
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Swampert
+|-damage|p1a: Swampert|10/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Swampert|Ice Punch|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|93/189
+|-status|p2b: Staraptor|frz
+|
+|-damage|p1b: Grimmsnarl|0 fnt|[from] psn
+|faint|p1b: Grimmsnarl
+|upkeep
+|
+|t:|1797789661
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1797789675
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|cant|p2b: Staraptor|frz
+|move|p2a: Glimmora|Power Gem|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|27/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|52/100|[from] item: Sitrus Berry
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Glimmora
+|-damage|p2a: Glimmora|43/160
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797789692
+|cant|p2b: Staraptor|frz
+|move|p2a: Glimmora|Power Gem|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797789695
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1a: Swampert|Swampert-Mega, L50, F|10/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|6
+|
+|t:|1797789708
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Archaludon|[spread] p1b
+|-activate|p1a: Swampert|move: Protect
+|-damage|p1b: Archaludon|84/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Glimmora|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|57/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Flash Cannon|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789710
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1797789724
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Swampert
+|-crit|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p1b: Archaludon|Flash Cannon|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797789730
+|move|p2a: Glimmora|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|27/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Flash Cannon|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|15/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|9
+|
+|t:|1797789735
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|Stockvishy

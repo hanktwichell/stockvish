@@ -1,0 +1,103 @@
+|t:|1797788880
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1454
+|player|p2|Stockvishy|101|1463
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797788883
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797788895
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|33/100
+|-status|p1b: Indeedee|par
+|move|p2a: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|88/100
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|90/150
+|-damage|p2b: Raichu|67/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797788895
+|switch|p1b: Armarouge|Armarouge, L50, F|100/100
+|turn|2
+|
+|t:|1797788907
+|move|p1a: Primarina|Aqua Jet|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-crit|p1b: Armarouge
+|-damage|p1b: Armarouge|73/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|-enditem|p1b: Armarouge|Weakness Policy
+|-boost|p1b: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1b: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p1b: Armarouge|Expanding Force|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797788909
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797788921
+|move|p1b: Armarouge|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Glimmora|94/160
+|-damage|p2b: Kingambit|0 fnt
+|-status|p2a: Glimmora|brn
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|31/100
+|-status|p1a: Primarina|psn
+|move|p1a: Primarina|Hyper Voice|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent

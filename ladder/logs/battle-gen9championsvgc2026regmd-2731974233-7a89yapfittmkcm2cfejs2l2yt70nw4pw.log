@@ -1,0 +1,161 @@
+|t:|1797789116
+|gametype|doubles
+|player|p1|Stockvishy|101|1366
+|player|p2|Opponent|elesa|1330
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1797789130
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797789140
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1b: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|18/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Glimmora
+|-damage|p1b: Glimmora|60/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797789153
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-status|p2b: Dragapult|psn
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Glimmora|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Dragapult|87/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797789162
+|move|p2a: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|6/100
+|-status|p2a: Kingambit|par
+|move|p2b: Dragapult|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Raichu
+|-damage|p2b: Dragapult|78/100 psn|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Dragapult|66/100 psn|[from] psn
+|upkeep
+|
+|t:|1797789166
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797789182
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-damage|p1a: Ninetales|117/150
+|move|p2b: Dragapult|Shadow Ball|p1a: Ninetales
+|-damage|p1a: Ninetales|74/150
+|-damage|p2b: Dragapult|56/100 psn|[from] item: Life Orb
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragapult|0 fnt
+|-start|p1a: Ninetales|Disable|Blizzard|[from] ability: Cursed Body|[of] p2b: Dragapult
+|faint|p2a: Kingambit
+|faint|p2b: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789185
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|18/100
+|-status|p2a: Raichu|tox
+|-status|p2b: Primarina|tox
+|turn|5
+|
+|t:|1797789202
+|move|p2a: Raichu|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|61/150
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|cant|p1a: Ninetales|flinch
+|move|p2b: Primarina|Hydro Cannon|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|-mustrecharge|p2b: Primarina
+|faint|p1b: Ceruledge
+|
+|-weather|none
+|-damage|p2b: Primarina|93/100 tox|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797789205
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|54/100 tox
+|cant|p2b: Primarina|recharge
+|
+|-damage|p2b: Primarina|42/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797789209
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|5/100 tox
+|move|p2b: Primarina|Hyper Voice|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|win|Opponent
