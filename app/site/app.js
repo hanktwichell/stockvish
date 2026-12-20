@@ -774,6 +774,13 @@ async function testMyTeam() {
         ${r.threats.map(x => `<tr><td>${showdownSprite(x.species)}${esc(x.species)}</td><td class="small">${x.beats.map(esc).join(', ')}</td><td class="small">${x.answers.map(esc).join(', ') || '<span class="bad-text">none</span>'}</td><td class="num">${x.share}%</td></tr>`).join('')}
         </table>
         <p class="muted small">From one-on-one damage and speed: “Beats” = your Pokémon that lose to it, “answers” = yours that win. Teams = share of the metagame teams that bring it.</p>` : '<p class="muted">Nothing in this metagame beats more of your team than it answers.</p>'}
+        ${r.swaps?.length ? `<h3>Swaps worth trying</h3>
+        <table><tr><th>Swap</th><th class="num">Win rate</th><th></th></tr>
+        ${r.swaps.map((x, i) => `<tr><td>${esc(x.out)} → ${showdownSprite(x.in)}<b>${esc(x.in)}</b>${x.answers.length ? `<div class="muted small">answers ${x.answers.map(esc).join(', ')}</div>` : ''}</td>
+          <td class="num">${x.winRate}% <span class="${x.delta > 0 ? 'good-text' : x.delta < 0 ? 'bad-text' : 'muted'}">(${x.delta > 0 ? '+' : ''}${x.delta})</span></td>
+          <td><button class="small" data-swap="${i}" title="Put this version of the team under “Your team”">Use this version</button></td></tr>`).join('')}
+        </table>
+        <p class="muted small">The single swaps the team-building model likes best, each played against the same teams with the newcomer's most common set. Each matchup is only a few games, so a few points either way is noise; Normal or Deep plays more.</p>` : ''}
       </div>
       <div>
         <h3>Every matchup <span class="muted small">worst first</span></h3>
@@ -784,6 +791,24 @@ async function testMyTeam() {
       </div>
     </div>
   </div>`;
+  $$('[data-swap]', out).forEach(b => b.addEventListener('click', () => {
+    const x = r.swaps[Number(b.dataset.swap)];
+    // Replace the outgoing Pokémon's block in the pasted team with the newcomer's set.
+    const blocks = $('#my-paste').value.trim().split(/\n\s*\n/);
+    const speciesOf = block => {
+      const head = block.split('\n')[0].replace(/\s*@.*$/, '').replace(/\s*\([MF]\)\s*$/, '').trim();
+      const nick = head.match(/\(([^)]+)\)\s*$/);
+      return nick ? nick[1] : head;
+    };
+    const k = blocks.findIndex(bl => samePokemon(speciesOf(bl), x.out));
+    if (k < 0) { b.textContent = 'Not found in your paste'; return; }
+    blocks[k] = x.paste.trim();
+    $('#my-paste').value = blocks.join('\n\n') + '\n';
+    localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+    parseMine();
+    b.textContent = 'Now your team ✓';
+    b.disabled = true;
+  }));
 }
 
 async function loadCurated() {

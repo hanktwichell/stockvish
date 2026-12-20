@@ -62,6 +62,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 - its simulated win rate
 - **Biggest threats:** the metagame Pokémon that beat most of your team one-on-one, with your answers to each (or "none") and how many metagame teams bring them
 - **Every matchup**, worst first, naming each tournament team's player, placing and event
+- **Swaps worth trying:** the three single swaps the model likes best, each played against the same teams, with the win-rate change and which threats the newcomer answers. **Use this version** puts it under **Your team**.
 
 **Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
 

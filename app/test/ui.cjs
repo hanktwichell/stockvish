@@ -145,6 +145,18 @@ async function waitForServer() {
     const matchups = await page.locator('#finder-results .test-team h3:has-text("Every matchup") + table tr').count();
     assert.ok(matchups > 5, 'test my team lists the matchups');
     console.log(`  test my team: ${await page.locator('#finder-results .test-team .big-num').innerText()} over ${matchups - 1} matchups; top threat ${(await page.locator('#finder-results .test-team h3:has-text("threats") + table tr').nth(1).locator('td').first().innerText().catch(() => 'none'))}`);
+    // Swaps worth trying: "Use this version" rewrites the pasted team (then put it back for the later steps).
+    const swaps = await page.locator('[data-swap]').count();
+    if (swaps) {
+      const before = await page.locator('#my-paste').inputValue();
+      const row = (await page.locator('[data-swap="0"]').locator('xpath=ancestor::tr').innerText()).split('\n')[0];
+      await page.click('[data-swap="0"]');
+      assert.match(await page.locator('[data-swap="0"]').innerText(), /Now your team/, 'swap applied to the paste');
+      assert.notEqual(await page.locator('#my-paste').inputValue(), before, 'paste changed');
+      console.log(`  swaps: ${swaps}, first ${row.trim()}`);
+      await page.evaluate(v => { const t = document.querySelector('#my-paste'); t.value = v; t.dispatchEvent(new Event('input')); }, before);
+      await page.waitForTimeout(800);
+    } else console.log('  swaps: none better by the model');
 
     // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
     if (await page.locator('#curated .event-table').count()) {
