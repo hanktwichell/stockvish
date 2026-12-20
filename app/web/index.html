@@ -24,6 +24,12 @@
         <option value="deep">Deep</option>
       </select>
     </label>
+    <label class="field-inline hidden" id="engine-field" title="Which engine answers “Best move” (Champions regulations)">Engine
+      <select id="engine">
+        <option value="ts">Stockvish</option>
+        <option value="rust">Engine project (Rust)</option>
+      </select>
+    </label>
     <span id="source" class="muted small"></span>
     <nav class="tabs">
       <button data-tab="finder" class="tab active">Team Finder</button>
@@ -49,6 +55,7 @@
         <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
       <div id="finder-results"></div>
+      <div id="curated"></div>
     </section>
 
     <!-- BATTLE ASSISTANT -->

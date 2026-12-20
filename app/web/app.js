@@ -85,6 +85,7 @@ async function init() {
   $('#my-paste').value = localStorage.getItem('vgc.myPaste') || '';
   $('#opp-paste').value = localStorage.getItem('vgc.oppPaste') || '';
   try { S.opp.species = JSON.parse(localStorage.getItem('vgc.oppSpecies')) || S.opp.species; } catch { /* ignore */ }
+  try { S.opp.itemHints = JSON.parse(localStorage.getItem('vgc.oppHints')) || {}; } catch { /* ignore */ }
 
   sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); });
   $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
@@ -107,6 +108,16 @@ async function init() {
   $('#next-turn').addEventListener('click', nextTurn);
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
+
+  // The Engine project's simulator, when this build ships it (the static web build does).
+  fetch('engine/boot.js', { method: 'HEAD' }).then(r => {
+    if (!r.ok) return;
+    S.rustAvailable = true;
+    $('#engine').value = localStorage.getItem('vgc.engine') || 'ts';
+    $('#engine').addEventListener('change', e => localStorage.setItem('vgc.engine', e.target.value));
+    renderEngineField();
+  }).catch(() => {});
+  sel.addEventListener('change', renderEngineField);
 
   renderSheetsMode();
   await loadSpecies();
@@ -132,6 +143,7 @@ async function loadSpecies() {
   } catch (e) {
     $('#source').textContent = `Could not load usage stats: ${e.message}`;
   }
+  loadCurated();
 }
 
 function renderSheetsMode() {
@@ -217,7 +229,9 @@ async function parseOpp() {
     } else {
       const species = S.opp.species.filter(Boolean);
       if (!species.length) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
-      const r = await api('/api/likely-sets', { format: S.format, species });
+      // Known Mega Stones from a tournament team sheet (setOpponent), if any.
+      const hints = S.opp.itemHints || {};
+      const r = await api('/api/likely-sets', { format: S.format, species, known: species.map(sp => (hints[sp] ? { item: hints[sp] } : {})) });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats)</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
     }
@@ -578,6 +592,85 @@ async function findTeams() {
     parseMine();
     showTab('battle');
   }));
+}
+
+/* ---------------- tournament teams (from teambuilder/) ---------------- */
+
+async function loadCurated() {
+  const out = $('#curated');
+  const format = S.format;
+  let c;
+  try { c = await api(`/api/curated?format=${format}`); } catch { c = null; }
+  if (format !== S.format) return;
+  S.curated = c;
+  if (!c) { out.innerHTML = ''; return; }
+  const strip = (species, megas = []) => species.map(sp => {
+    const mega = megas.some(f => toID(f).startsWith(toID(sp)));
+    return `<span class="mon-chip${mega ? ' mega' : ''}" title="${mega ? 'Mega Evolves' : ''}">${showdownSprite(sp)}${esc(sp)}</span>`;
+  }).join('');
+  const teams = c.teams.map((t, i) => `
+    <div class="team-card">
+      <div class="head">
+        <div>${t.rank ? `<span class="muted">#${t.rank}</span> ` : ''}<b>${esc(t.name)}</b></div>
+        <div class="row">
+          <button class="small" data-cur-copy="${i}">Copy team</button>
+          <button class="small" data-cur-mine="${i}">Use as my team</button>
+          <button class="small" data-cur-opp="${i}">Use as opponent</button>
+        </div>
+      </div>
+      ${t.blurb ? `<p class="muted small">${esc(t.blurb)}</p>` : ''}
+      <div class="team-strip">${strip(t.species)}</div>
+      <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
+    </div>`).join('');
+  const events = c.events.map((e, ei) => `
+    <details class="event"${ei === 0 ? ' open' : ''}>
+      <summary><b>${esc(e.name)}</b> <span class="muted small">${esc(e.date)} · ${esc(e.kind)}${e.players ? ` · ${e.players} players` : ''}</span></summary>
+      <table class="event-table">${e.teams.map((t, ti) => `<tr>
+        <td class="num">${t.place}</td><td class="nowrap">${esc(t.player)}<br><span class="muted small">${esc(t.record)}</span></td>
+        <td class="team-strip">${strip(t.pokemon, t.megaForms)}</td>
+        <td><button class="small" data-ev-opp="${ei}:${ti}" title="Closed sheet: sets filled in from usage stats, with this player's Mega Stones">Use as opponent</button></td></tr>`).join('')}
+      </table>
+      ${/^https?:/.test(e.source) ? `<p class="small"><a href="${esc(e.source)}" target="_blank" rel="noopener">Full standings</a></p>` : ''}
+    </details>`).join('');
+  out.innerHTML = `<div class="card curated">
+    <h2>Tournament teams <span class="muted small">Reg ${esc(c.regulation)}</span></h2>
+    ${teams ? `<h3>Tested teams</h3><p class="muted small">Built from archetypes that won events and tested in simulated tournaments by the project's team builder (<code>teambuilder/docs/TEAMS.md</code>), ranked by real results first.</p>${teams}` : ''}
+    ${events ? `<h3>Recent event top cuts</h3>${events}` : ''}
+  </div>`;
+  $$('[data-cur-copy]', out).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(c.teams[Number(b.dataset.curCopy)].paste); b.textContent = 'Copied'; }));
+  $$('[data-cur-mine]', out).forEach(b => b.addEventListener('click', () => {
+    $('#my-paste').value = c.teams[Number(b.dataset.curMine)].paste;
+    localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+    parseMine();
+    showTab('battle');
+  }));
+  $$('[data-cur-opp]', out).forEach(b => b.addEventListener('click', () => {
+    setOpponent({ paste: c.teams[Number(b.dataset.curOpp)].paste });
+  }));
+  $$('[data-ev-opp]', out).forEach(b => b.addEventListener('click', () => {
+    const [ei, ti] = b.dataset.evOpp.split(':').map(Number);
+    const t = c.events[ei].teams[ti];
+    setOpponent({ species: t.pokemon, items: t.items });
+  }));
+}
+
+/** Fill the opponent from a full paste (open sheets) or a species list (closed sheets). */
+function setOpponent({ paste, species, items }) {
+  if (paste) {
+    S.sheets = 'open';
+    $('#opp-paste').value = paste;
+    localStorage.setItem('vgc.oppPaste', paste);
+  } else {
+    S.sheets = 'closed';
+    S.opp.species = [...species, '', '', '', '', '', ''].slice(0, 6);
+    S.opp.itemHints = Object.fromEntries(species.map((sp, i) => [sp, items?.[i] || '']).filter(([, it]) => it));
+    localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
+    localStorage.setItem('vgc.oppHints', JSON.stringify(S.opp.itemHints));
+  }
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  renderSheetsMode();
+  parseOpp();
+  showTab('battle');
 }
 
 /* ---------------- team preview ---------------- */
@@ -1013,7 +1106,90 @@ async function whyLines(labels) {
   return out;
 }
 
+/* ---------------- the Engine project's simulator (Rust → WebAssembly) ---------------- */
+
+function renderEngineField() {
+  $('#engine-field').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
+}
+const useRust = () => S.rustAvailable && fmt()?.champions && $('#engine').value === 'rust';
+
+/** Same spelling for "move 1 mega, move 1 2" and "move 1 2 mega" (src/engine/position-log.ts). */
+function canonicalChoice(choice, withTargets = true) {
+  return choice.split(',').map(part => {
+    const t = part.trim().split(/\s+/);
+    if (t[0] !== 'move') return t.join(' ');
+    const rest = t.slice(2);
+    const target = withTargets ? rest.find(x => /^-?\d+$/.test(x)) || '' : '';
+    const flags = rest.filter(x => !/^-?\d+$/.test(x)).sort().join('+');
+    return ['move', t[1], target, flags].filter(Boolean).join(' ');
+  }).join(', ');
+}
+
+let rust = null;
+/** One question to the Rust worker; a new question while one runs restarts the worker. */
+function askRust(msg) {
+  if (rust?.busy) { rust.worker.terminate(); rust.reject(new Error('Cancelled')); rust = null; }
+  if (!rust) {
+    const worker = new Worker(new URL('engine/boot.js', document.baseURI));
+    rust = { worker, busy: false };
+    worker.onmessage = e => { const r = rust; if (!r || !r.busy) return; r.busy = false; r.resolve(e.data); };
+    worker.onerror = e => { const r = rust; rust = null; worker.terminate(); r?.reject(new Error(e.message || 'The Rust engine failed to load.')); };
+  }
+  return new Promise((resolve, reject) => {
+    Object.assign(rust, { busy: true, resolve, reject });
+    rust.worker.postMessage(msg);
+  });
+}
+
+async function rustBestMove() {
+  const out = $('#move-results');
+  out.innerHTML = '';
+  const progress = $('#move-progress'), bar = $('.bar', progress), label = $('.label', progress);
+  const ms = { fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000;
+  progress.classList.remove('hidden');
+  $('#best-move').disabled = true;
+  const t0 = performance.now();
+  const tick = setInterval(() => {
+    const frac = Math.min(0.97, (performance.now() - t0) / (ms + 800));
+    bar.style.width = `${Math.round(frac * 100)}%`;
+    label.textContent = `Rust engine searching (${Math.round(frac * 100)}%)`;
+  }, 150);
+  let pos, r;
+  try {
+    pos = await api('/api/engine-position', { board: engineBoard() });
+    r = await askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 });
+    if (r.error) throw new Error(r.error);
+    progress.classList.add('hidden');
+  } catch (e) {
+    label.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+    bar.style.width = '0';
+    return;
+  } finally {
+    clearInterval(tick);
+    $('#best-move').disabled = false;
+  }
+  const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
+  const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), p]));
+  const rows = (r.values || []).map(([c, v]) => ({ c, labels: labelsOf(c), win: Math.round(v * 1000) / 10, mix: Math.round((mix.get(canonicalChoice(c)) || 0) * 1000) / 10 }));
+  const top = labelsOf(r.choice);
+  const why = await whyLines(top);
+  const pct = v => `${Math.round(v * 1000) / 10}%`;
+  out.innerHTML = `<div class="card">
+    <h2>Best move — turn ${S.board.turn} <span class="tag la">Rust engine</span></h2>
+    <p class="recommend">${top.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
+    ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+    <p>Win chance: <b>${pct(r.value)}</b></p>
+    <h3>Your options</h3>
+    <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
+    ${rows.map((a, i) => `<tr class="${canonicalChoice(a.c) === canonicalChoice(r.choice) ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
+    </table>
+    <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+  </div>`;
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
 async function bestMove() {
+  if (useRust()) return rustBestMove();
   const out = $('#move-results');
   out.innerHTML = '';
   let r;

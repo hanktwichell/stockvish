@@ -124,6 +124,29 @@ async function waitForServer() {
     assert.ok(teams >= 3, 'team finder returns several teams');
     console.log(`  finder: ${teams} teams, best: ${(await page.locator('#finder-results .team-card .team-strip').first().innerText()).replace(/\n/g, ', ')}`);
 
+    // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
+    if (await page.locator('#curated .event-table').count()) {
+      await page.locator('#curated [data-ev-opp]').first().click();
+      await page.waitForFunction(() => document.querySelector('input[name=sheets][value=closed]').checked);
+      await page.waitForSelector('#opp-team details pre', { state: 'attached' });
+      const sets = await page.locator('#opp-team details pre').textContent();
+      assert.match(sets, /@ [\w ]+ite( [XYZ])? *\n/, 'event team keeps its Mega Stone');
+      console.log(`  tournament teams: opponent from ${await page.locator('#curated .event summary b').first().innerText()}`);
+    } else console.log('  tournament teams: none for this regulation (teambuilder/ missing?)');
+
+    // 5. The Engine project's Rust engine (web build only), on the replay board still loaded.
+    if (await page.locator('#engine-field:not(.hidden)').count()) {
+      await page.selectOption('#engine', 'rust');
+      await page.click('text=Battle Assistant');
+      await page.click('#best-move');
+      await page.waitForSelector('#move-results h2:has-text("Rust engine")', { timeout: 120000 });
+      const rec = await page.locator('#move-results .recommend').innerText();
+      assert.match(await page.locator('#move-results h2').innerText(), /Rust engine/);
+      assert.ok(rec.trim() && !/^move \d/.test(rec), `Rust engine's play has our labels: ${rec}`);
+      console.log(`  rust engine: ${rec.split('\n').join(' / ')} (${await page.locator('#move-results p:has-text("Win chance")').first().innerText()})`);
+      await page.selectOption('#engine', 'ts');
+    }
+
     assert.deepEqual(errors, [], 'no page errors');
     console.log(SITE ? 'Web build test passed.' : 'UI test passed.');
   } finally {

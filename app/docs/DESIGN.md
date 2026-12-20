@@ -57,6 +57,30 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 | `worker_threads` pool, cores − 1 | Simulation is CPU-bound and embarrassingly parallel. | Single thread (5–10× slower) |
 | Battles are cloned through a JSON string | Restoring from the serialized object shared arrays between clones and caused "infinite loop" errors. | Structured clone (same sharing problem) |
 
+## Tournament teams
+
+The Team Finder shows the Teams project's work next to the engine's own (`src/data/curated.ts`, `GET /api/curated`):
+
+- **Tested teams** come from `teambuilder/teams/*.txt`. A file's `#` comment lines give its name and blurb, and its rank comes from the ranking table in `teambuilder/docs/TEAMS.md`. The table names teams a little differently from the files, so each row goes to the file whose name shares the most of its words. They are shown only for the regulation TEAMS.md names (Reg M-D today).
+- **Event top cuts** are the top 8 of the 12 most recent events of the regulation, from `teambuilder/meta/events/*.json`.
+- **"Use as opponent" on an event team** sets closed sheets with those six species and passes each Mega's stone (the Mega forme's `requiredItem`) to set inference as a known item. Without it, a two-Mega team such as Tyranitar + Staraptor would get whatever item usage favours.
+- **Read-only, and optional.** The app reads `../teambuilder` (or `VGC_TEAMBUILDER_DIR`) when it exists and shows nothing otherwise. The web build bakes the data into `site/data/curated/` at build time, so rebuild the site when the Teams project adds events.
+
+## Two engines: Stockvish and the Engine project's simulator
+
+For Champions regulations, an **Engine** selector in the top bar switches **Best move** to the Engine project's simulator (`engine/`, Rust compiled to WebAssembly). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
+
+**Position format.** The Engine reads a position the way its ladder bot does: the battle log as the player saw it plus the player's `|request|` (agreed with the Engine agent; their `best` op in `engine/docs/ENGINE.md`). Imported games have a real log. A board typed in by hand doesn't, so `src/engine/position-log.ts` writes one (`POST /api/engine-position`):
+
+- It is generated from the same Showdown battle our own search builds from the board, so both engines see the same position. The request is that battle's own request for player 1.
+- It reveals only what the player could know: all six species from team preview; Pokémon seen earlier (switched in and out, fainted ones fainted); and on closed sheets only the board's known moves, item and ability. Known moves are shown as `[from]move: Sleep Talk` uses, so showing them doesn't count as a move action and doesn't use up Fake Out.
+- **Durations.** The reader counts timers down at each `|upkeep|`, so an effect with r of its D turns left starts D − r upkeeps before the current turn: Trick Room, Tailwind, screens, weather, terrain, Taunt, Encore, Disable, Yawn and Throat Chop. Durations past the no-item length (a rock, Light Clay) are capped, because the reader would need the holder's item.
+- "Protected last turn" is a successful Protect in the previous turn, and "not its first turn" is one move action (Struggle, which reveals nothing), so Fake Out and Protect odds come out right. `|teamsize|` is the number brought (4), as in real VGC logs. Otherwise the reader assumes the opponent brought all six.
+- **Checked against the Engine's own reader**, by feeding the log to their tracker and state builder in Node and comparing every field with the board. That check found the two subtle points above: Encore needs the encored move in an earlier turn, and `|teamsize|` must be the brought count. Their WASM worker answered legally at 10 of 10 replay positions, open and closed.
+- **Labels.** The Engine answers with Showdown choice strings. The endpoint also returns our labels for every legal joint choice, keyed by a canonical spelling ("move 1 mega, move 1 2" = "move 1 2 mega"), so its answer is shown in the app's own words, with the "Why this play" lines.
+
+What's not wired up yet: team preview and game review with the Rust engine. Its worker can do both, but the app's preview table and review grades need values the two engines report differently. The bundle also needs a CommonJS `module` global, so `web-src/engine-boot.js` defines one before loading it (reported to the Engine).
+
 ## Static web build (`/app/`)
 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.

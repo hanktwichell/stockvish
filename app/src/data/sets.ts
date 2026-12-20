@@ -191,6 +191,20 @@ export class SetFactory {
     return { nature: physical ? 'Adamant' : 'Modest', evs };
   }
 
+  /**
+   * The most likely stat spread for a species when everything else is known, e.g. from an open
+   * team sheet (Showdown's sheets show the nature but not EVs / SP). Prefers spreads with the given
+   * nature; the nature itself is never changed.
+   */
+  likelySpread(species: string, known: KnownInfo = {}): StatsTable {
+    const entry = this.chooseEntry(species, { item: known.item }, null);
+    const spreads = entry?.spreads || [];
+    const natureId = toID(known.nature || '');
+    const match = spreads.find(([k]) => toID(k.split(':')[0]) === natureId) || spreads[0];
+    if (match) return parseSpread(match[0], this.champions).evs;
+    return this.defaultSpread(this.dex.species.get(species).name).evs;
+  }
+
   /** The single most likely set for a species (or a sensible generated one). */
   likelySet(species: string, known: KnownInfo = {}, forbiddenItems: Set<string> = new Set()): PokemonSet {
     return this.buildSet(species, known, forbiddenItems, null);

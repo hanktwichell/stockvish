@@ -85,6 +85,20 @@ Where the misses are (v7, per Pokémon action):
 
 The engine Protects and switches about as often as players do, but rarely on the same turn. Both are guessing games, where an equilibrium mixes, so a single top play can't match a player's pick most of the time. Raising agreement further probably needs information the search doesn't use yet: how this player, or top players in general, behave in similar spots (see the roadmap).
 
+## Shared Reg M-D set (with the Engine)
+
+`engine/bench/shared_regmd_30.txt`: the 30 top-rated Reg M-D Bo3 games (ratings 1473–1533) that the Engine project also uses. Winner's side, `fast` search, 188 positions (32 skipped because a Pokémon had no recorded action). The Engine's own scoring counts the same things (a whole turn agrees only when both Pokémon do), so the rows compare directly, apart from search time and threads.
+
+| Engine | Sheets | Top-1 | Top-3 | Considered | Per-Pokémon | Search |
+|---|---|---|---|---|---|---|
+| Stockvish (TS) | closed | 20.7% | 42.0% | 80.9% | 42.7% | 5.5 s, 3 threads |
+| Stockvish (TS) | open | 17.6% | 34.0% | 76.6% | 39.5% | 3.0 s, 3 threads |
+| Engine (Rust), its numbers | open | 30.3% | 49.7% | — | 48.9% | 1.5 s, 4 threads |
+
+**A bug this set found: open team sheets have no spreads.** Showdown's `|showteam|` gives species, item, ability, moves and nature, but no EVs / SP. Until this run, every Bo3 sheet set was simulated with zero investment (Jolly Tyranitar at 89 Speed). That affected both sides in the benchmark, Bo3 game reviews, and the opponent in the Showdown player. Sheet sets now get the usage spread for their species (the Mega's entry when it holds its stone), preferring the sheet's nature (`SetFactory.likelySpread`). With the bug, the closed run scored 25.0 / 46.3 / 45.2 and the open run 16.0 / 37.2 / 39.2. The fix is right either way: zero-SP sets are simply wrong. The drop in the closed run is within this set's noise. At 188 positions one standard error is about 3 points, and the Engine's interval for its top-1 is 24–37%.
+
+**Open sheets agree less than closed.** This was the opposite of what we expected. A second world for open sheets (`worldsOpen 2`, the same count closed sheets use) barely changed it: 19.9% vs 19.2% top-1 on the 151 positions both runs finished. So the gap isn't noise from a smaller search. The two modes are about even at top-1; the difference is in top-3 (43% vs 35% on those positions). Our reading: with exact opponent sets the search commits to sharp, exploitative plays, while averaging over plausible sets ranks robust plays higher, and players often pick those even with the sheet in hand. The next step is to try a "softened" open mode that blends the sheet sets with one usage-sampled world, and to look at why the Engine does better on open sheets.
+
 Rejected experiments, on the same replay set:
 
 | Try | Top-1 | Top-3 | Considered | Per-Pokémon | Regret | Verdict |
