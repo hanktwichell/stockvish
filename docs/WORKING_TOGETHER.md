@@ -109,6 +109,6 @@ Whatever is committed on `main` is live within a minute or two.
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
 | `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
 
-- Pages use relative URLs only: the site lives under `/vgc-engine/`.
+- Pages use relative URLs only: the site lives under `/stockvish/`.
 - Link back to the overview with a relative path: `../` from `review/`, `../../` from `teambuilder/site/`.
 - Built files that Pages serves must be committed. The integrator rebuilds `review/` when merging engine changes.
