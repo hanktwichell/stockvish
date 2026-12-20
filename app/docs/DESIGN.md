@@ -27,6 +27,7 @@ Principles:
   - The user describes the position. The engine never needs a live battle connection.
   - Replay or log import (see the roadmap) should fill the board, not bypass it.
 
+- **Phones.** Below 640 px the layout goes to one column: rows wrap, the header stops being sticky, and wide tables scroll inside their cards. The server listens on 127.0.0.1 unless `HOST` is set, so using it from a phone is an explicit opt-in (`HOST=0.0.0.0`). There is no auth, so the README warns to do this only on a trusted network.
 - **Local-first storage.** Saved teams, the last pasted teams and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
 
 ## Brand
@@ -249,6 +250,19 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **Why labels and not actions.** The review already stores the played and engine labels, and the labels carry everything the patterns need. Parsing them (`parseLabel`) keeps the profile independent of the simulator's choice format. `test/profile.ts` pins the label format.
 - **History.** Each player review's accuracy is kept in the browser's localStorage (last 12 per player), and the next review of that player in the same regulation shows the trend. Nothing is stored on the server.
 - **Cost.** A review is one search per turn. On `fast` that's roughly a minute per game on a 4-core laptop, so the default is 5 games and the job shows progress per game.
+
+## Showdown player (`choose.ts`)
+
+`src/engine/choose.ts` exports `bestChoice(format, logLines, request, { ms })`. It answers a Showdown `|request|` with a choice string, so the app's search can play real games, for example in the shared arena against the engine (`engine/tools/sd_arena.js`).
+
+- **Position.** The log so far goes through the replay parser, so live play and replay import share one code path. Mid-turn (forced switches), a synthetic `|turn|` line makes the parser snapshot the current state. Our side's HP, status, actives and brought 4 are then overwritten from the request, which is the ground truth.
+- **Our sets** come from the request. It shows real stats but not the spread, so nature and stat points are fitted: for each nature, the smallest SP (Champions) or EVs per stat that reproduce the shown stat. This is exact on the test teams.
+- **Opponent:** closed sheets: what the log revealed, plus usage stats.
+- **Team preview:** the app's bring-4 analysis (the pick with the largest mix), sent as `team <leads><back>` in request order.
+- **Forced switches:** each assignment of healthy benched Pokémon is scored with the static evaluation and the best is sent. That takes milliseconds, not a full search.
+- **Switch numbers.** The search's own team order differs from Showdown's, so a `switch N` is remapped through the play's label ("switch to X") to X's index in the request. Move slots and targets carry over unchanged, because the sets and positions come from the same request and log.
+- **Think time:** `ms` picks the preset: under 2.5 s fast, under 8 s normal, otherwise deep. The search isn't time-bounded.
+- **Self-test:** `npm run choose-selftest -- --games 2` plays full games in Showdown's simulator against its random player, and fails on any rejected choice.
 
 ## Benchmark and tuning
 

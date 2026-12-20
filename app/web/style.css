@@ -194,3 +194,25 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .why { margin: -4px 0 10px; padding-left: 18px; color: var(--muted); font-size: 13px; }
 .why b { color: var(--text); font-weight: 600; }
 .why li { margin: 2px 0; }
+
+/* Narrow windows and phones */
+.import .row { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .topbar { position: static; gap: 8px 12px; padding: 8px 12px; }
+  .tabs { margin-left: 0; }
+  main { padding: 10px 8px 40px; }
+  .card { padding: 12px; }
+  .row, .field-inline { flex-wrap: wrap; }
+  .row > * { max-width: 100%; }
+  .import .field-inline { flex: 1 1 100%; }
+  .import input[type=range] { flex: 1; width: auto; min-width: 160px; }
+  .replay-list, .calc-blocks { grid-template-columns: 1fr; }
+  .player-name { flex: 1 1 140px; width: auto; }
+  .result-grid > div, .review, #player-box, .calc-block { overflow-x: auto; }
+  .review-head { gap: 12px; }
+  .mon .boosts { flex-wrap: wrap; }
+  .two-col, .actives, .result-grid, .report-grid { grid-template-columns: minmax(0, 1fr); }
+  .two-col > *, .actives > *, .result-grid > *, .report-grid > * { min-width: 0; }
+  .team-strip { flex-wrap: wrap; }
+  .species-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

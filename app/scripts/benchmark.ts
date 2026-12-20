@@ -2,6 +2,7 @@
  * Benchmark: how often does Stockvish pick what strong players actually clicked?
  *
  *   npm run benchmark -- --format gen9championsvgc2026regmc --replays 20 --quality fast
+ *   npm run benchmark -- --format gen9championsvgc2026regmd --set ../engine/bench/shared_regmd_30.txt --replays 30 --sheets open
  *
  * Downloads the highest-rated public replays for the format (cached in cache/replays), then for each
  * turn, from the winner's side (or both with --side both), rebuilds the board under closed team
@@ -30,6 +31,8 @@ const count = Number(arg('replays', '20'));
 const quality = arg('quality', 'fast') as Quality;
 const sides = arg('side', 'winner');
 const maxTurns = Number(arg('turns', '99'));
+/** closed (default): the engine knows what the player knew. open: both sides' sets, from the log's open team sheets. */
+const sheets = arg('sheets', 'closed') as 'open' | 'closed';
 const CACHE = path.join(process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache'), 'replays');
 
 async function cached(file: string, url: string): Promise<any> {
@@ -42,29 +45,40 @@ async function cached(file: string, url: string): Promise<any> {
   return data;
 }
 
+async function replaySet(): Promise<string[]> {
+  const given = arg('set', '');
+  if (given) {
+    const text = await readFile(given, 'utf8');
+    const raw: string[] = text.trim().startsWith('[') ? JSON.parse(text) : text.split(/\s+/);
+    return raw.map(x => x.trim().replace(/^https?:\/\/replay\.pokemonshowdown\.com\//, '').replace(/\.json$/, ''))
+      .filter(x => x && !x.startsWith('#')).slice(0, count);
+  }
+  const setFile = path.join(CACHE, `set-${formatId}-${count}.json`);
+  if (!process.argv.includes('--fresh')) {
+    try { return JSON.parse(await readFile(setFile, 'utf8')); } catch { /* not frozen yet */ }
+  }
+  const list: any[] = [];
+  for (let page = 1; list.length < count * 1.5 && page <= 4; page++) {
+    const more: any[] = await (await fetch(`https://replay.pokemonshowdown.com/search.json?format=${formatId}&sort=rating&page=${page}`)).json();
+    list.push(...more);
+    if (more.length < 50) break;
+  }
+  const ids = list.filter(x => !x.password && !x.private).slice(0, count).map(x => x.id);
+  await writeFile(setFile, JSON.stringify(ids));
+  return ids;
+}
+
 async function main() {
   await mkdir(CACHE, { recursive: true });
   const usage = await loadUsage(formatId);
   const factory = new SetFactory(formatId, usage);
   // The replay set is frozen the first time it's fetched (cache/replays/set-<format>-<count>.json), so
   // runs on different days compare the same positions. --fresh refetches the current top games.
-  const setFile = path.join(CACHE, `set-${formatId}-${count}.json`);
-  let ids: string[];
-  try {
-    if (process.argv.includes('--fresh')) throw new Error('fresh');
-    ids = JSON.parse(await readFile(setFile, 'utf8'));
-  } catch {
-    const list: any[] = [];
-    for (let page = 1; list.length < count * 1.5 && page <= 4; page++) {
-      const more: any[] = await (await fetch(`https://replay.pokemonshowdown.com/search.json?format=${formatId}&sort=rating&page=${page}`)).json();
-      list.push(...more);
-      if (more.length < 50) break;
-    }
-    ids = list.filter(x => !x.password && !x.private).slice(0, count).map(x => x.id);
-    await writeFile(setFile, JSON.stringify(ids));
-  }
-  console.log(`Stockvish benchmark — ${formatId}, ${ids.length} top-rated replays, ${quality} search, ${sides === 'both' ? 'both players' : "winner's side"}\n`);
+  // --set <file> uses a given list instead (one replay id or URL per line, or a JSON array), e.g. the shared set.
+  const ids = await replaySet();
+  console.log(`Stockvish benchmark — ${formatId}, ${ids.length} top-rated replays, ${quality} search, ${sides === 'both' ? 'both players' : "winner's side"}, ${sheets} sheets\n`);
 
+  let closedFallback = 0;
   let positions = 0, top1 = 0, top3 = 0, found = 0, monTotal = 0, monAgree = 0, regretSum = 0, regretN = 0, skipped = 0, ms = 0;
   const rows: any[] = [];
   for (const id of ids) {
@@ -84,7 +98,9 @@ async function main() {
         const actors = snap.sides[me].mons.filter(m => m.slot !== null && !m.fainted).length;
         if (!played.length || played.length < actors) { skipped++; line += '·'; continue; }
         try {
-          const res = await bestMove(boardFromReplay(r, t, me, sets, 'closed'), quality, undefined, { top: 50 });
+          const mode = sheets === 'open' && r.sets[1 - me] ? 'open' : 'closed';
+          if (sheets === 'open' && mode === 'closed') closedFallback++;
+          const res = await bestMove(boardFromReplay(r, t, me, sets, mode), quality, undefined, { top: 50 });
           ms += res.ms;
           positions++;
           const rank = rankOfPlayed(res.best, played);
@@ -113,7 +129,7 @@ async function main() {
   Avg search time      ${positions ? (ms / positions / 1000).toFixed(1) : '—'}s
 `);
   const out = arg('out', '') || path.join(process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache'), `benchmark-${formatId}-${new Date().toISOString().slice(0, 10)}.json`);
-  await writeFile(out, JSON.stringify({ formatId, quality, sides, positions, top1, top3, found, monAgree, monTotal, regret: regretN ? regretSum / regretN : null, rows }, null, 1));
+  await writeFile(out, JSON.stringify({ formatId, quality, sides, sheets, closedFallback, positions, top1, top3, found, monAgree, monTotal, regret: regretN ? regretSum / regretN : null, rows }, null, 1));
   console.log(`  Details: ${out}`);
   process.exit(0);
 }
