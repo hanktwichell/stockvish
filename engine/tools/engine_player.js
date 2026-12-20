@@ -170,7 +170,11 @@ function single(spec) {
           require('fs').appendFileSync('/tmp/engine_illegal.jsonl', JSON.stringify({choice, legal, request, state: sb.build(request)}) + '\n');
         }
         const fb = (await fallback.choose(request, ctx)).split(',').map(s => s.trim());
-        choice = mine.map((c, i) => (legal[i] && legal[i].includes(c)) ? c : fb[i]).join(', ');
+        const merged = mine.map((c, i) => (legal[i] && legal[i].includes(c)) ? c : fb[i]);
+        // a kept slot and the fallback's slot can't switch to the same Pokémon (or both Mega Evolve)
+        const sw = merged.filter(c => c.startsWith('switch'));
+        const clash = new Set(sw).size < sw.length || merged.filter(c => c.endsWith(' mega')).length > 1;
+        choice = (clash ? fb : merged).join(', ');
         stats.fallbacks++;
       }
     }
