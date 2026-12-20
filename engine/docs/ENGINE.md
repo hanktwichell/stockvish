@@ -569,6 +569,10 @@ See the log at the end of this file.
     included), on a loaded machine: moves 2.0-2.2 s, team preview 2.6 s, all inside the 1-3 s window.
   - C with 8 guesses at the hidden sets (`d8`) instead of 4, 80 games against C in Showdown: 44-36 (55%, CI
     44-65, +35 Elo, -41 to +111). Not significant; C stays at 4 until a replication says otherwise.
+  - C with common random numbers (`crn`: each cell's k-th sample of a pair draws the same dice across pairs), 80
+    games against C: 39-41 (48.8%, CI 38-60). No gain in play, as the stability proxy (0.762 against 0.725 modal
+    agreement) suggested; `VGC_CRN` stays off. The run had 4 choices Showdown rejected (of about 1,400; the harness
+    asks again), with no logs kept to say why; none of the 39 ladder games had one.
   - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
     features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
     and a whole turn about 5%: not worth giving up a portable binary now.
