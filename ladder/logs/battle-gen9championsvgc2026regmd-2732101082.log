@@ -1,0 +1,146 @@
+|t:|1797809253
+|gametype|doubles
+|player|p1|Opponent|102|1281
+|player|p2|Stockvishy|101|1364
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797809256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|1
+|
+|t:|1797809262
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Sneasler|Fake Out|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|85/100
+|cant|p1b: Grimmsnarl|flinch
+|move|p1a: Charizard|Heat Wave|p2b: Heatran|[spread] p2a
+|-start|p2b: Heatran|ability: Flash Fire
+|-damage|p2a: Sneasler|28/157
+|move|p2b: Heatran|Flash Cannon|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|4/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797809267
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Sneasler|Dire Claw|p1a: Charizard
+|-damage|p1a: Charizard|40/100
+|-status|p1a: Charizard|par
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1b
+|-miss|p2b: Heatran|p1a: Charizard
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p1a: Charizard|Heat Wave|p2b: Heatran|[spread] p2a
+|-immune|p2b: Heatran|[from] ability: Flash Fire
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797809269
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|3
+|
+|t:|1797809275
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Archaludon|Dragon Pulse|p2a: Raichu
+|-damage|p2a: Raichu|56/137
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-damage|p1b: Archaludon|47/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|53/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797809280
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Archaludon|Dragon Pulse|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Heatran|Heat Wave|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797809281
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|5
+|
+|t:|1797809283
+|move|p2b: Heatran|Flash Cannon|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|76/100
+|move|p1b: Pelipper|Weather Ball|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|16/198
+|move|p2a: Primarina|Moonblast|p1b: Pelipper
+|-damage|p1b: Pelipper|20/100y
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|45/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797809285
+|move|p2b: Heatran|Flash Cannon|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|22/100
+|move|p1b: Pelipper|Hurricane|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Primarina|Moonblast|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|win|Stockvishy

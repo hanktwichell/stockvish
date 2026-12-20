@@ -1,0 +1,165 @@
+|t:|1797809124
+|gametype|doubles
+|player|p1|Stockvishy|101|1294
+|player|p2|Opponent|102|1422
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, M, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797809125
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797809127
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|33/100
+|move|p2b: Raichu|Zap Cannon|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Gengar|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|13/207
+|-status|p1b: Rillaboom|psn
+|
+|-heal|p2b: Raichu|39/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|25/207 psn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|0 fnt|[from] psn
+|faint|p1b: Rillaboom
+|upkeep
+|
+|t:|1797809127
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|2
+|
+|t:|1797809128
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Gengar|Shadow Ball|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|upkeep
+|
+|t:|1797809129
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|turn|3
+|
+|t:|1797809130
+|switch|p2b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Kommo-o
+|-resisted|p2b: Kommo-o|1
+|-crit|p2b: Kommo-o
+|-damage|p2b: Kommo-o|56/100
+|move|p1a: Gholdengo|Shadow Ball|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-heal|p2b: Kommo-o|62/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|68/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797809131
+|switch|p2a: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|36/100
+|
+|-heal|p2b: Kommo-o|42/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797809132
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|turn|5
+|
+|t:|1797809133
+|move|p2b: Kommo-o|Clanging Scales|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|109/164
+|-damage|p1b: Arcanine|51/172
+|-unboost|p2b: Kommo-o|def|1
+|move|p1b: Arcanine|Flare Blitz|p2a: Gengar
+|-damage|p2a: Gengar|12/100
+|move|p1a: Gholdengo|Make It Rain|p2b: Kommo-o|[spread] p2a,p2b
+|-damage|p2a: Gengar|0 fnt
+|-damage|p2b: Kommo-o|1/100
+|-unboost|p1a: Gholdengo|spa|2
+|-start|p1a: Gholdengo|Disable|Make It Rain|[from] ability: Cursed Body|[of] p2a: Gengar
+|faint|p2a: Gengar
+|-damage|p1a: Gholdengo|93/164|[from] item: Life Orb
+|
+|-heal|p2b: Kommo-o|7/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|13/100|[from] item: Leftovers
+|-heal|p1b: Arcanine|61/172|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|103/164|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797809134
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-heal|p2b: Kommo-o|19/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797809134
+|move|p2b: Kommo-o|Protect||[still]
+|-fail|p2b: Kommo-o
+|move|p1b: Arcanine|Flare Blitz|p2b: Kommo-o
+|-resisted|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|
+|win|Stockvishy
