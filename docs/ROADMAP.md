@@ -22,6 +22,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
 - **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
 - **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
+- **Crits toggle** in the damage panel.
 - **Saved teams** in the browser, per regulation.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 
@@ -37,7 +38,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 ## Later
 
 - **Damage panel follow-ups:**
-  - Crit and min/max-roll toggles.
   - Let a user pin an opponent's set for the whole match.
 - **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.
 - **Deeper lookahead** in endgames (3+ turns when few Pokémon remain), for Perish Song endgames, Trick Room turn counts and Protect stalling.

@@ -65,13 +65,13 @@ export interface BoardReport {
 
 const pct = (n: number, p: PSPokemon) => Math.round((n / p.maxhp) * 1000) / 10;
 
-function attackLines(battle: PSBattle, a: PSPokemon, d: PSPokemon, foes: PSPokemon[], tera: boolean): CalcLine[] {
+function attackLines(battle: PSBattle, a: PSPokemon, d: PSPokemon, foes: PSPokemon[], tera: boolean, crit = false): CalcLine[] {
   const out: CalcLine[] = [];
   for (const slot of a.moveSlots) {
     const move = battle.dex.moves.get(slot.id);
     if (!move.exists || move.category === 'Status') continue;
     const spread = isSpread(move.target) && foes.length > 1;
-    const est = estimateDamage(battle, a, d, move.id, { spread, tera });
+    const est = estimateDamage(battle, a, d, move.id, { spread, tera, crit });
     const line: CalcLine = {
       move: move.name, type: move.type, category: move.category, spread,
       min: pct(est.min, d), max: pct(est.max, d), ko: Math.round(est.koChance * 100), effectiveness: est.effectiveness,
@@ -139,7 +139,13 @@ function intimidateOnEntry(d: PSPokemon, a: PSPokemon): () => void {
   return () => { Object.assign(a.boosts, old); };
 }
 
-export function boardReport(board: Board, factory: SetFactory): BoardReport {
+export interface ReportOptions {
+  /** Every hit is a critical hit (ignores the attacker's drops, the target's boosts and screens). */
+  crit?: boolean;
+}
+
+export function boardReport(board: Board, factory: SetFactory, opts: ReportOptions = {}): BoardReport {
+  const crit = !!opts.crit;
   const world = buildWorlds(board, factory, 1)[0];
   const battle = createBattle(world);
   const closed = board.sheets === 'closed';
@@ -156,13 +162,13 @@ export function boardReport(board: Board, factory: SetFactory): BoardReport {
       const mega = megaClone(battle, sideIdx, pos);
       for (const d of foes) {
         const base = { attackerSide: sideIdx, attacker: a.species.name, defender: d.species.name, defenderHp: Math.round((d.hp / d.maxhp) * 100) };
-        calcs.push({ ...base, variant: '', lines: attackLines(battle, a, d, foes, false) });
+        calcs.push({ ...base, variant: '', lines: attackLines(battle, a, d, foes, false, crit) });
         if (mega) {
           const md = mega.battle.sides[1 - sideIdx].active[d.position];
           const mFoes = mega.battle.sides[1 - sideIdx].active.filter((p: PSPokemon) => p && !p.fainted);
-          calcs.push({ ...base, attacker: mega.mon.species.name, variant: 'mega', lines: attackLines(mega.battle, mega.mon, md, mFoes, false) });
+          calcs.push({ ...base, attacker: mega.mon.species.name, variant: 'mega', lines: attackLines(mega.battle, mega.mon, md, mFoes, false, crit) });
         } else if (a.canTerastallize && !a.terastallized) {
-          calcs.push({ ...base, variant: 'tera', lines: attackLines(battle, a, d, foes, true) });
+          calcs.push({ ...base, variant: 'tera', lines: attackLines(battle, a, d, foes, true, crit) });
         }
       }
       const entry: SpeedEntry = { side: sideIdx, species: a.species.name, speed: a.getStat('spe', false, false), priority: priorityMoves(battle, a) };
@@ -192,7 +198,7 @@ export function boardReport(board: Board, factory: SetFactory): BoardReport {
         hits = attackers.map((a: PSPokemon) => {
           const undo = intimidateOnEntry(d, a);
           try {
-            const best = attackLines(battle, a, d, foesOfAttackers.length ? foesOfAttackers : [d], false)[0];
+            const best = attackLines(battle, a, d, foesOfAttackers.length ? foesOfAttackers : [d], false, crit)[0];
             return best ? { attacker: a.species.name, move: best.move, min: best.min, max: best.max, ko: best.ko, effectiveness: best.effectiveness } : null;
           } finally { undo(); }
         }).filter(Boolean) as SwitchIn['hits'];

@@ -189,3 +189,4 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 
 .saved-row { margin-bottom: 6px; gap: 6px; }
 .saved-row select { flex: 1; min-width: 0; }
+.crit-toggle { float: right; font-weight: 400; color: var(--muted); }

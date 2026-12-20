@@ -866,9 +866,10 @@ const refreshReport = debounce(async () => {
   const seq = ++reportSeq;
   $('#report-status').textContent = 'updating…';
   try {
-    const r = await api('/api/report', { board: engineBoard() });
+    const r = await api('/api/report', { board: engineBoard(), crit: !!S.reportCrit });
     if (seq !== reportSeq) return;
     $('#board-report').innerHTML = renderReport(r);
+    $('#report-crit')?.addEventListener('change', e => { S.reportCrit = e.target.checked; refreshReport(); });
     $('#report-status').textContent = '';
   } catch (e) {
     if (seq !== reportSeq) return;
@@ -925,7 +926,8 @@ function renderReport(r) {
       ${r.notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join('')}
       ${r.assumed.length ? `<p class="muted small">Assumed: ${r.assumed.map(a => `${esc(a.species)} @ ${esc(a.item || 'no item')} (${esc(a.nature)}, ${a.spe} Spe)`).join('; ')}</p>` : ''}
     </div>
-    <div><h3>Damage <span class="muted small">(after current boosts, field and effects; no crits)</span></h3>
+    <div><h3>Damage <span class="muted small">(after current boosts, field and effects; ${S.reportCrit ? 'every hit a critical hit' : 'no crits'})</span>
+      <label class="small crit-toggle"><input type="checkbox" id="report-crit"${S.reportCrit ? ' checked' : ''}> Crits</label></h3>
       <div class="calc-blocks">${blocks.join('') || '<p class="muted">No damaging moves on the field.</p>'}</div>
       ${switches ? `<h3>Switch-ins <span class="muted small">(the strongest hit each benched Pokémon would take from each attacker on the field)</span></h3><div class="calc-blocks">${switches}</div>` : ''}
     </div>

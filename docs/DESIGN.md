@@ -134,6 +134,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   - Each opponent also gets an "up to" Speed: max Speed investment plus a +Spe nature, with the same item, boosts and field.
   - The assumed sets are listed, so the user knows what the numbers rest on.
 - **KO blockers:** a KO blocked by Focus Sash, Sturdy or a Substitute is labelled with the reason.
+- **Crits toggle:** reruns every calc with `willCrit`, so Showdown applies the crit rules itself: ×1.5, the attacker's drops and the target's boosts and screens ignored, Battle Armor and Shell Armor respected. The ranges already show the min and max roll, so there's no roll toggle.
 - **Switch-ins:** for every healthy benched Pokémon on both sides, the strongest hit each opposing active Pokémon would land on it if it came in now.
   - One cell per attacker (best move, range, KO) instead of full move lists, because the question is "can this take a hit", not "which move".
   - The simulator ignores the ability and item of a Pokémon that isn't on the field, so the benched Pokémon is marked active for the calc. Without that, Multiscale, Assault Vest, Thick Fat and the like were silently missing.

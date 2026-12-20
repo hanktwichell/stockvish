@@ -231,7 +231,7 @@ async function api(req: http.IncomingMessage, res: http.ServerResponse, url: URL
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.
     const body = await readBody(req);
     const board: Board = body.board;
-    return send(res, 200, boardReport(board, await factoryFor(board.formatId)));
+    return send(res, 200, boardReport(board, await factoryFor(board.formatId), { crit: !!body.crit }));
   }
   const m = /^\/api\/jobs\/([\w-]+)$/.exec(p);
   if (req.method === 'GET' && m) {
