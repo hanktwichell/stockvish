@@ -15,6 +15,7 @@ import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame } from './engine/review.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
+import { positionLog } from './engine/position-log.ts';
 import { toID, type PokemonSet } from './ps.ts';
 import type { Board } from './engine/types.ts';
 
@@ -221,6 +222,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
       return reviewPlayer(player, found.map(x => ({ id: x.id, load: () => loadReplay(x.id) })), body.quality || 'fast', prog);
     });
     return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/engine-position') {
+    // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
+    const board: Board = body.board;
+    return send(200, positionLog(board, await factoryFor(board.formatId)));
   }
   if (method === 'POST' && p === '/api/report') {
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.

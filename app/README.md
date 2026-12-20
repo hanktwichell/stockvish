@@ -21,6 +21,8 @@ Stockvish also runs entirely in the browser, from the project site's [`/app/`](h
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
+- **Two engines.** For Champions regulations, the **Engine** menu in the top bar switches **Best move** to the Engine project's simulator (Rust, compiled to WebAssembly), which also runs in your tab. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own engine (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+
 ## Install and run
 
 You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
@@ -31,6 +33,8 @@ cd vgc-engine/app
 npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
 npm start        # opens http://localhost:3000 in your browser
 ```
+
+The **Engine** menu (the Engine project's Rust simulator) also appears in the desktop app once that project is built next door: `cd ../engine/web && npm install && node build.js` (needs Rust with the `wasm32-unknown-unknown` target).
 
 Stop the app with `Ctrl+C`. In Chrome or Edge you can also install it as a desktop app (address bar → **Install Stockvish**). It still needs `npm start` running. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
 

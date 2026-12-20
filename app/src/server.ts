@@ -13,11 +13,12 @@ import { getPool } from './engine/pool.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = path.join(ROOT, 'web');
+const ENGINE_DIST = process.env.VGC_ENGINE_DIST || path.join(ROOT, '..', 'engine', 'web', 'dist');
 const PORT = Number(process.env.PORT || 3000);
 /** 127.0.0.1 by default (this computer only). HOST=0.0.0.0 lets a phone on the same Wi-Fi use it. */
 const HOST = process.env.HOST || '127.0.0.1';
 
-const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm' };
 
 function send(res: http.ServerResponse, status: number, body: unknown) {
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -41,6 +42,17 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   try {
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
+    // The Engine project's simulator, when it has been built next door (cd ../engine/web && node build.js).
+    if (url.pathname.startsWith('/engine/')) {
+      const name = url.pathname.slice('/engine/'.length);
+      const file = name === 'boot.js' ? path.join(ROOT, 'web-src/engine-boot.js')
+        : ['worker.js', 'vgc.wasm'].includes(name) ? path.join(ENGINE_DIST, name) : '';
+      if (!file) { res.writeHead(404); return res.end(); }
+      await readFile(path.join(ENGINE_DIST, 'worker.js')); // 404 (ENOENT below) when the Engine isn't built
+      const data = await readFile(file);
+      res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
+      return res.end(data);
+    }
     const rel = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     const file = path.join(WEB, path.normalize(rel));
     if (!file.startsWith(WEB)) { res.writeHead(403); return res.end(); }

@@ -109,6 +109,16 @@ async function init() {
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
 
+  // The Engine project's simulator, when this build ships it (the static web build does).
+  fetch('engine/boot.js', { method: 'HEAD' }).then(r => {
+    if (!r.ok) return;
+    S.rustAvailable = true;
+    $('#engine').value = localStorage.getItem('vgc.engine') || 'ts';
+    $('#engine').addEventListener('change', e => localStorage.setItem('vgc.engine', e.target.value));
+    renderEngineField();
+  }).catch(() => {});
+  sel.addEventListener('change', renderEngineField);
+
   renderSheetsMode();
   await loadSpecies();
   parseMine();
@@ -1096,7 +1106,90 @@ async function whyLines(labels) {
   return out;
 }
 
+/* ---------------- the Engine project's simulator (Rust → WebAssembly) ---------------- */
+
+function renderEngineField() {
+  $('#engine-field').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
+}
+const useRust = () => S.rustAvailable && fmt()?.champions && $('#engine').value === 'rust';
+
+/** Same spelling for "move 1 mega, move 1 2" and "move 1 2 mega" (src/engine/position-log.ts). */
+function canonicalChoice(choice, withTargets = true) {
+  return choice.split(',').map(part => {
+    const t = part.trim().split(/\s+/);
+    if (t[0] !== 'move') return t.join(' ');
+    const rest = t.slice(2);
+    const target = withTargets ? rest.find(x => /^-?\d+$/.test(x)) || '' : '';
+    const flags = rest.filter(x => !/^-?\d+$/.test(x)).sort().join('+');
+    return ['move', t[1], target, flags].filter(Boolean).join(' ');
+  }).join(', ');
+}
+
+let rust = null;
+/** One question to the Rust worker; a new question while one runs restarts the worker. */
+function askRust(msg) {
+  if (rust?.busy) { rust.worker.terminate(); rust.reject(new Error('Cancelled')); rust = null; }
+  if (!rust) {
+    const worker = new Worker(new URL('engine/boot.js', document.baseURI));
+    rust = { worker, busy: false };
+    worker.onmessage = e => { const r = rust; if (!r || !r.busy) return; r.busy = false; r.resolve(e.data); };
+    worker.onerror = e => { const r = rust; rust = null; worker.terminate(); r?.reject(new Error(e.message || 'The Rust engine failed to load.')); };
+  }
+  return new Promise((resolve, reject) => {
+    Object.assign(rust, { busy: true, resolve, reject });
+    rust.worker.postMessage(msg);
+  });
+}
+
+async function rustBestMove() {
+  const out = $('#move-results');
+  out.innerHTML = '';
+  const progress = $('#move-progress'), bar = $('.bar', progress), label = $('.label', progress);
+  const ms = { fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000;
+  progress.classList.remove('hidden');
+  $('#best-move').disabled = true;
+  const t0 = performance.now();
+  const tick = setInterval(() => {
+    const frac = Math.min(0.97, (performance.now() - t0) / (ms + 800));
+    bar.style.width = `${Math.round(frac * 100)}%`;
+    label.textContent = `Rust engine searching (${Math.round(frac * 100)}%)`;
+  }, 150);
+  let pos, r;
+  try {
+    pos = await api('/api/engine-position', { board: engineBoard() });
+    r = await askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 });
+    if (r.error) throw new Error(r.error);
+    progress.classList.add('hidden');
+  } catch (e) {
+    label.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+    bar.style.width = '0';
+    return;
+  } finally {
+    clearInterval(tick);
+    $('#best-move').disabled = false;
+  }
+  const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
+  const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), p]));
+  const rows = (r.values || []).map(([c, v]) => ({ c, labels: labelsOf(c), win: Math.round(v * 1000) / 10, mix: Math.round((mix.get(canonicalChoice(c)) || 0) * 1000) / 10 }));
+  const top = labelsOf(r.choice);
+  const why = await whyLines(top);
+  const pct = v => `${Math.round(v * 1000) / 10}%`;
+  out.innerHTML = `<div class="card">
+    <h2>Best move — turn ${S.board.turn} <span class="tag la">Rust engine</span></h2>
+    <p class="recommend">${top.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
+    ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+    <p>Win chance: <b>${pct(r.value)}</b></p>
+    <h3>Your options</h3>
+    <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
+    ${rows.map((a, i) => `<tr class="${canonicalChoice(a.c) === canonicalChoice(r.choice) ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
+    </table>
+    <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+  </div>`;
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
 async function bestMove() {
+  if (useRust()) return rustBestMove();
   const out = $('#move-results');
   out.innerHTML = '';
   let r;
