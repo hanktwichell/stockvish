@@ -1,0 +1,146 @@
+|t:|1797810669
+|gametype|doubles
+|player|p1|Opponent|gentleman|1357
+|player|p2|Stockvishy|101|1409
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797810676
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797810680
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|152/162
+|move|p2b: Rillaboom|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|83/100
+|cant|p2a: Staraptor|flinch
+|cant|p1b: Regidrago|flinch
+|
+|-heal|p1b: Regidrago|89/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797810684
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|63/100
+|move|p2a: Staraptor|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|16/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-heal|p1a: Whimsicott|22/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|95/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797810687
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|30/162
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Regidrago|85/100|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|16/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-heal|p1b: Regidrago|22/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797810690
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|4
+|
+|t:|1797810694
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Regidrago|Draco Meteor|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|54/164
+|-unboost|p1b: Regidrago|spa|2
+|-damage|p1b: Regidrago|12/100|[from] item: Life Orb
+|move|p2b: Gholdengo|Make It Rain|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|58/100
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Regidrago
+|-damage|p2b: Gholdengo|38/164|[from] item: Life Orb
+|
+|-heal|p1a: Raichu|64/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|48/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797810698
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797810702
+|move|p2a: Arcanine|Extreme Speed|p1a: Raichu
+|-damage|p1a: Raichu|20/100y
+|move|p1b: Basculegion|Last Respects|p2a: Arcanine
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-heal|p1a: Raichu|26/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|11/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797810706
+|move|p1b: Basculegion|Last Respects|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent
