@@ -1,0 +1,143 @@
+|t:|1797794591
+|gametype|doubles
+|player|p1|Stockvishy|101|1597
+|player|p2|Opponent|1|1601
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1797794594
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1797794598
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Whimsicott|[spread] 
+|-activate|p2a: Whimsicott|move: Protect
+|-activate|p2b: Charizard|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797794601
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Sneasler|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Whimsicott|58/100
+|-damage|p2b: Garchomp|86/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2a: Whimsicott
+|-damage|p2a: Whimsicott|10/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797794604
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Basculegion
+|-damage|p1a: Basculegion|101/210
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797794605
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|turn|4
+|
+|t:|1797794607
+|switch|p2b: Glimmora|Glimmora, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Charizard|Heat Wave|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Basculegion|20/210
+|-damage|p1b: Dragonite|143/168
+|move|p1b: Dragonite|Dragon Pulse|p2b: Glimmora
+|-damage|p2b: Glimmora|28/100
+|move|p1a: Basculegion|Liquidation|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|14/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797794610
+|move|p1a: Basculegion|Aqua Jet|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Stockvishy|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p2a: Charizard|Heat Wave|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Dragonite|89/168
+|faint|p1a: Basculegion
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797794611
+|switch|p2b: Garchomp|Garchomp, L50, F|86/100
+|switch|p1a: Sneasler|Sneasler, L50, F|140/155
+|-sideend|p1: Stockvishy|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|6
+|
+|t:|1797794612
+|move|p1a: Sneasler|Close Combat|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Charizard
+|-damage|p1a: Sneasler|125/155|[from] item: Life Orb
+|move|p1b: Dragonite|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Stockvishy
