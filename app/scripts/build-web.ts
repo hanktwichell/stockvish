@@ -10,12 +10,14 @@
  *  - Smogon usage stats are pre-baked into site/data/usage/<format>.json (smogon.com has no CORS).
  */
 import { build, type Plugin } from 'esbuild';
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { listVgcFormats } from '../src/data/formats.ts';
 import { loadUsage } from '../src/data/usage.ts';
+import { loadCurated } from '../src/data/curated.ts';
 import { Dex } from '../src/ps.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -96,6 +98,7 @@ const webPlugin: Plugin = {
       [/(^|\/)ps\.ts$/, 'ps-web.ts'],
       [/(^|\/)pool\.ts$/, 'pool-web.ts'],
       [/(^|\/)usage\.ts$/, 'usage-web.ts'],
+      [/(^|\/)curated\.ts$/, 'curated-web.ts'],
     ];
     b.onResolve({ filter: /\.ts$/ }, a => {
       if (a.importer.startsWith(WEB_SRC) || a.kind === 'entry-point') return undefined;
@@ -171,8 +174,26 @@ async function main() {
     writeFileSync(path.join(OUT, 'data/usage', `${f.id}.json`), JSON.stringify(data));
   }
 
+  // The Engine project's simulator (Rust → WebAssembly), as an alternative engine for Champions
+  // formats: its built worker.js + vgc.wasm from engine/web/dist (or --engine-dist <dir>).
+  const engineDist = path.resolve(ROOT, opt('engine-dist', '../engine/web/dist'));
+  let engineFrom = '';
+  if (!flag('no-engine') && existsSync(path.join(engineDist, 'worker.js')) && existsSync(path.join(engineDist, 'vgc.wasm'))) {
+    mkdirSync(path.join(OUT, 'engine'), { recursive: true });
+    for (const f of ['worker.js', 'vgc.wasm']) cpSync(path.join(engineDist, f), path.join(OUT, 'engine', f));
+    cpSync(path.join(WEB_SRC, 'engine-boot.js'), path.join(OUT, 'engine/boot.js'));
+    let commit = '';
+    try { commit = execFileSync('git', ['-C', engineDist, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
+    engineFrom = `${path.relative(ROOT, engineDist)}${commit ? ` @ ${commit}` : ''}`;
+    writeFileSync(path.join(OUT, 'engine/SOURCE.txt'), `Built by the Engine project's engine/web/build.js; copied from ${engineFrom}.\n`);
+  } else console.warn(`  no Engine build at ${path.relative(ROOT, engineDist)}: the web app will offer only the TypeScript engine`);
+
+  // Tournament teams from teambuilder/ (read at build time, like usage).
+  mkdirSync(path.join(OUT, 'data/curated'), { recursive: true });
+  for (const f of formats) writeFileSync(path.join(OUT, 'data/curated', `${f.id}.json`), JSON.stringify(await loadCurated(f.id)));
+
   // Offline support (web-src/sw.js): precache everything but the other regulations' usage stats.
-  const files = listFiles(OUT).filter(f => !f.startsWith('data/usage/') || f === `data/usage/${formats[0].id}.json`);
+  const files = listFiles(OUT).filter(f => !f.startsWith('engine/') && (!/^data\/(usage|curated)\//.test(f) || f.endsWith(`/${formats[0].id}.json`)));
   const buildId = createHash('sha256').update(files.map(f => f + readFileSync(path.join(OUT, f)).length).join()).digest('hex').slice(0, 12);
   writeFileSync(path.join(OUT, 'sw.js'), readFileSync(path.join(WEB_SRC, 'sw.js'), 'utf8')
     .replace('__BUILD_ID__', buildId)
@@ -180,6 +201,7 @@ async function main() {
 
   const outputs = Object.entries(result.metafile!.outputs).map(([f, o]) => [path.relative(ROOT, f), o.bytes] as const);
   for (const [f, bytes] of outputs) console.log(`  ${f}  ${(bytes / 1e6).toFixed(2)} MB`);
+  if (engineFrom) console.log(`  Rust engine: ${engineFrom}`);
   console.log(`  formats: ${formats.map(f => f.id).join(', ')}; mods: ${[...mods].join(', ')}`);
   console.log(`Built ${path.relative(ROOT, OUT) || '.'} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 }

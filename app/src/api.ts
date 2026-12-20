@@ -5,15 +5,17 @@
  */
 import { listVgcFormats, getFormat } from './data/formats.ts';
 import { loadUsage } from './data/usage.ts';
+import { loadCurated } from './data/curated.ts';
 import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts';
 import { findTeams } from './engine/teamfinder.ts';
-import { analysePreview } from './engine/preview.ts';
+import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame } from './engine/review.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
+import { previewPosition, positionLog } from './engine/position-log.ts';
 import { toID, type PokemonSet } from './ps.ts';
 import type { Board } from './engine/types.ts';
 
@@ -124,6 +126,25 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
       source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom } : null,
     });
   }
+  if (method === 'GET' && p === '/api/curated') {
+    // Tournament teams for the regulation (from teambuilder/), with each Mega's stone filled in so
+    // "use as opponent" starts from the right item.
+    const formatId = getFormat(query.get('format') || '').id;
+    const c = await loadCurated(formatId);
+    if (!c) return send(200, null);
+    const dex = (await factoryFor(formatId)).dex;
+    const events = c.events.map(e => ({
+      ...e,
+      teams: e.teams.map(t => ({
+        ...t,
+        items: t.pokemon.map(sp => {
+          const forme = t.megaForms.find(f => dex.species.get(f).baseSpecies === dex.species.get(sp).baseSpecies);
+          return forme ? dex.species.get(forme).requiredItem || '' : '';
+        }),
+      })),
+    }));
+    return send(200, { ...c, events });
+  }
   if (method === 'POST' && p === '/api/parse-team') {
         return send(200, await parseTeamFor(body.format, body.paste || ''));
   }
@@ -142,7 +163,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
         const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, exclude: body.exclude }, prog));
     return send(200, { id: job.id });
   }
-  if (method === 'POST' && p === '/api/jobs/preview') {
+  if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {
         const f = await factoryFor(body.format);
     const mine: PokemonSet[] = body.myTeam;
     let theirs: PokemonSet[] = body.oppTeam;
@@ -153,6 +174,12 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
         if (set.item) used.add(toID(set.item));
         return set;
       });
+    }
+    if (p === '/api/engine-preview') {
+      // Team preview for the Engine project's simulator, plus our matchup table (fast: calcs only).
+      // `theirs` is the same preview from the opponent's chair (their likely sets on closed sheets), for their likely pick.
+      const sheets = body.sheets === 'closed' ? 'closed' : 'open';
+      return send(200, { ...previewPosition(body.format, mine, theirs, sheets, f), theirs: previewPosition(body.format, theirs, mine, sheets, f), table: tableForUi(matchupTable(body.format, mine, theirs)) });
     }
     const job = startJob('preview', prog => analysePreview(body.format, mine, theirs, body.quality, prog));
     return send(200, { id: job.id });
@@ -201,6 +228,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
       return reviewPlayer(player, found.map(x => ({ id: x.id, load: () => loadReplay(x.id) })), body.quality || 'fast', prog);
     });
     return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/engine-position') {
+    // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
+    const board: Board = body.board;
+    return send(200, positionLog(board, await factoryFor(board.formatId)));
   }
   if (method === 'POST' && p === '/api/report') {
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.

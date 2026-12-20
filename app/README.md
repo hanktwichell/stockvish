@@ -21,6 +21,8 @@ Stockvish also runs entirely in the browser, from the project site's [`/app/`](h
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
+- **Two engines.** For Champions regulations, **Best move** and **Team preview** use the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for its full analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick.
+
 ## Install and run
 
 You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
@@ -31,6 +33,8 @@ cd vgc-engine/app
 npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
 npm start        # opens http://localhost:3000 in your browser
 ```
+
+The **Engine** menu (the Engine project's Rust simulator) also appears in the desktop app once that project is built next door: `cd ../engine/web && npm install && node build.js` (needs Rust with the `wasm32-unknown-unknown` target).
 
 Stop the app with `Ctrl+C`. In Chrome or Edge you can also install it as a desktop app (address bar → **Install Stockvish**). It still needs `npm start` running. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
 
@@ -53,6 +57,11 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 - a Showdown export
 
 **Use as my team** loads a result into the Battle Assistant.
+
+**Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
+
+- **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
+- **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones; usage stats supply the rest of each set.
 
 ### Battle Assistant
 
@@ -145,7 +154,7 @@ It needs Playwright with Chromium (`npm i -D playwright && npx playwright instal
 
 `npm run build:web` builds the static web version into `site/` (served by the project site at `/app/`). Commit `site/` after rebuilding: Pages serves it as it is. `npm run test:web` builds into `scratch/` and runs the browser test against that build.
 
-`npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Add `--engine rust` to score the Engine project's simulator on the same positions.
 
 ## Design and roadmap
 

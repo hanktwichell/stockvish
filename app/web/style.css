@@ -217,3 +217,18 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
   .team-strip { flex-wrap: wrap; }
   .species-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Tournament teams (Team Finder) */
+.curated h3 { margin: 16px 0 6px; }
+.curated .event { border-top: 1px solid var(--line); padding: 8px 0; }
+.curated .event summary { cursor: pointer; }
+.event-table { width: 100%; margin-top: 6px; }
+.event-table td { vertical-align: middle; padding: 4px 6px; }
+.event-table .team-strip { display: flex; flex-wrap: wrap; gap: 4px; }
+.mon-chip.mega { box-shadow: inset 0 0 0 1px #c9a2ff; }
+.curated a { color: #7cc4ec; }
+@media (max-width: 640px) {
+  .event-table tr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .event-table td.team-strip { grid-column: 1 / -1; grid-row: 2; }
+  .curated .team-card .head { flex-wrap: wrap; }
+}
