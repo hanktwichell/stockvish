@@ -1,0 +1,159 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731833705",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T09:56:43.000Z",
+ "version": "1.0",
+ "arm": null,
+ "result": "win",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvish 1.0",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1111,
+  "ratingAfter": null,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge"
+  ],
+  "leads": [
+   "Glimmora",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade",
+     "Shadow Sneak"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1202,
+  "preview": [
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom",
+   "Incineroar",
+   "Salamence",
+   "Milotic"
+  ],
+  "brought": [
+   "Gholdengo",
+   "Milotic",
+   "Rillaboom",
+   "Salamence"
+  ],
+  "leads": [
+   "Gholdengo",
+   "Milotic"
+  ],
+  "revealed": [
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Make It Rain",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Milotic",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Draco Meteor",
+     "Hyper Voice",
+     "Protect"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "engine-cts:800",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": null
+}

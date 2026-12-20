@@ -1,0 +1,205 @@
+|t:|1797794162
+|gametype|doubles
+|player|p1|Stockvishy|101|1586
+|player|p2|Opponent|102|1636
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797794189
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797794202
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Indeedee|Psychic|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797794216
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Primarina|Grassy Seed
+|-boost|p2b: Primarina|def|1|[from] item: Grassy Seed
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|38/100
+|move|p2b: Primarina|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|112/187
+|-damage|p1b: Indeedee|88/154
+|
+|-heal|p1a: Sneasler|123/187|[from] Grassy Terrain
+|-heal|p1b: Indeedee|97/154|[from] Grassy Terrain
+|-heal|p2b: Primarina|44/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797794229
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p1a: Sneasler|134/187|[from] Grassy Terrain
+|-heal|p1b: Indeedee|106/154|[from] Grassy Terrain
+|-heal|p2b: Primarina|51/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797794246
+|move|p2a: Incineroar|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|108/187
+|cant|p1a: Sneasler|flinch
+|move|p1b: Indeedee|Psychic|p2b: Primarina
+|-damage|p2b: Primarina|34/100
+|move|p2b: Primarina|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|39/187
+|-damage|p1b: Indeedee|43/154
+|
+|-heal|p1a: Sneasler|50/187|[from] Grassy Terrain
+|-heal|p1b: Indeedee|52/154|[from] Grassy Terrain
+|-heal|p2b: Primarina|40/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797794264
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p1a: Sneasler|61/187|[from] Grassy Terrain
+|-heal|p1b: Indeedee|61/154|[from] Grassy Terrain
+|-heal|p2b: Primarina|46/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797794279
+|move|p1b: Indeedee|Helping Hand|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|19/187
+|cant|p1a: Sneasler|flinch
+|move|p2b: Primarina|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Indeedee
+|
+|-heal|p2b: Primarina|52/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797794280
+|switch|p1a: Charizard|Charizard, L50, F|185/185
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|7
+|
+|t:|1797794291
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-damage|p2a: Incineroar|35/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|60/100|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797794302
+|move|p2a: Incineroar|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|163/185
+|cant|p1a: Charizard|flinch
+|move|p1b: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a
+|-immune|p2b: Primarina
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Primarina|Moonblast|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797794309
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|100/100
+|turn|9
+|
+|t:|1797794315
+|move|p2a: Raichu|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|144/185
+|cant|p1a: Charizard|flinch
+|move|p2b: Primarina|Hyper Voice|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|48/185
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1797794317
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|Opponent

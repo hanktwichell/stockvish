@@ -1,5 +1,7 @@
 //! Scores the human preview model (`search::human`, `preview_net` or the per-species rates) on preview_data.py's
-//! rows: `previewcheck DATA.jsonl [POLICY.json]` prints the mean log loss of the actual bring and leads.
+//! rows: `previewcheck DATA.jsonl [POLICY.json]` prints the mean log loss of the actual bring and leads, and given
+//! the actual leads, the log loss and top-1 of the back pair (against a uniform guess over the six pairs: what the
+//! engine assumes at turn 1 with closed sheets).
 use std::io::BufRead;
 use vgc::dex::{dex, NO_ITEM};
 use vgc::search::human::HumanModel;
@@ -25,6 +27,7 @@ fn main() {
         }
     }
     let (mut tot, mut n) = (0f64, 0usize);
+    let (mut bl, mut btop) = (0f64, 0usize);
     for line in std::io::BufReader::new(std::fs::File::open(pos[0]).unwrap()).lines() {
         let v: serde_json::Value = serde_json::from_str(&line.unwrap()).unwrap();
         let names = |k: &str| -> Vec<String> { v[k].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect() };
@@ -51,6 +54,14 @@ fn main() {
         let k = opts.iter().position(|o| o.0 == [lead[0], lead[1], back[0], back[1]]).unwrap();
         tot += -(p[k].max(1e-9) as f64).ln();
         n += 1;
+        // the back pair given the leads
+        let same: Vec<usize> = (0..opts.len()).filter(|&i| opts[i].0[..2] == opts[k].0[..2]).collect();
+        let z: f64 = same.iter().map(|&i| p[i] as f64).sum();
+        bl += -((p[k] as f64 / z.max(1e-12)).max(1e-9)).ln();
+        let best = *same.iter().max_by(|&&x, &&y| p[x].partial_cmp(&p[y]).unwrap()).unwrap();
+        btop += (best == k) as usize;
     }
     println!("{n} previews, log loss {:.4}", tot / n as f64);
+    println!("back pair given the leads: log loss {:.4} (uniform {:.4}), top-1 {:.1}% (uniform 16.7%)", bl / n as f64,
+             6f64.ln(), 100.0 * btop as f64 / n as f64);
 }

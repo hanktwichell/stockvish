@@ -1,4 +1,6 @@
 // Browser test of the main flows: npm run test:ui
+// With --site <dir> it tests the static web build instead (npm run test:web): same flows, with the
+// engine running in Web Workers and a plain static file server in place of the app's server.
 // Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium); skips if missing.
 // Starts its own server on a spare port and uses fixtures, so it needs no network once usage stats are cached.
 const { spawn } = require('node:child_process');
@@ -14,7 +16,28 @@ const fixture = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'
 const PORT = 3400 + Math.floor(Math.random() * 400);
 const base = `http://127.0.0.1:${PORT}`;
 
+const siteArg = process.argv.indexOf('--site');
+const SITE = siteArg > 0 ? path.resolve(process.argv[siteArg + 1]) : null;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+
+/** A static file server for the web build, like GitHub Pages. */
+function serveStatic(dir) {
+  const server = require('node:http').createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, base).pathname).replace(/\/$/, '/index.html');
+    const file = path.join(dir, path.normalize(rel));
+    if (!file.startsWith(dir)) { res.writeHead(403); return res.end(); }
+    fs.readFile(file, (err, data) => {
+      if (err) { res.writeHead(404); return res.end('Not found'); }
+      res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
+      res.end(data);
+    });
+  });
+  server.listen(PORT, '127.0.0.1');
+  return { kill: () => server.close() };
+}
+
 async function waitForServer() {
+  if (SITE) return;
   for (let i = 0; i < 120; i++) {
     try { if ((await fetch(`${base}/api/formats`)).ok) return; } catch { /* not up yet */ }
     await new Promise(r => setTimeout(r, 500));
@@ -23,7 +46,8 @@ async function waitForServer() {
 }
 
 (async () => {
-  const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: String(PORT), NO_OPEN: '1' }, stdio: 'ignore' });
+  const server = SITE ? serveStatic(SITE)
+    : spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: String(PORT), NO_OPEN: '1' }, stdio: 'ignore' });
   const errors = [];
   let browser;
   try {
@@ -31,8 +55,11 @@ async function waitForServer() {
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
     page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); if (process.env.UI_DEBUG) console.log('  [console]', m.type(), m.text()); });
+    if (SITE) await page.goto(base + '/');
     page.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
-    await page.goto(base);
+    if (!SITE) await page.goto(base);
+    await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
     await page.selectOption('#format', 'gen9championsvgc2026regmc');
     await page.selectOption('#quality', 'fast');
 
@@ -44,6 +71,11 @@ async function waitForServer() {
     await page.waitForSelector('#opp-team .mon-chip');
     await page.click('#analyse-preview');
     await page.waitForSelector('#preview-results .card', { timeout: 240000 });
+    const previewEngine = /Rust engine/.test(await page.locator('#preview-results h2').innerText()) ? 'Rust' : 'TS';
+    const lead = await page.locator('#preview-results .recommend').innerText();
+    assert.match(lead, /Bring .+ and lead .+ \+ /, `preview recommends a bring and a lead: ${lead}`);
+    assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
+    console.log(`  preview [${previewEngine}]: ${lead}`);
     await page.click('[data-lead="0"]');
     await page.waitForSelector('#board-report .report-grid', { timeout: 30000 });
     assert.ok((await page.locator('#board-report .calc-block').count()) >= 4, 'damage panel shows matchups');
@@ -59,7 +91,8 @@ async function waitForServer() {
     await page.waitForSelector('#move-results .card', { timeout: 240000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
     const mine = rec.find(l => l.startsWith(who.split('-')[0]));
-    console.log(`  open sheets: ${rec.join(' / ')} (${who} Encored into ${encored})`);
+    const engineName = async () => /Rust engine/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
+    console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
 
     // 2. Replay import from a raw log → turn 9 → board → best move with the replay comparison.
@@ -74,12 +107,13 @@ async function waitForServer() {
     await page.waitForSelector('#board-report .report-grid', { timeout: 30000 });
     await page.click('#best-move');
     await page.waitForSelector('#move-results .replay-compare', { timeout: 240000 });
-    console.log('  replay: ' + (await page.locator('.replay-compare').innerText()));
+    console.log(`  replay [${await engineName()}]: ` + (await page.locator('.replay-compare').innerText()));
     await page.click('#replay-review');
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();
     assert.ok(grades >= 3, 'review grades several turns');
-    console.log(`  review: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
+    const reviewEngine = /Rust engine/.test(await page.locator('#review-box .review-head').innerText()) ? 'Rust' : 'TS';
+    console.log(`  review [${reviewEngine}]: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
     // Eval graph: a line across the turns, and hovering shows a tooltip with the score.
     assert.ok(await page.locator('#review-box .eval-graph .eg-line').count() === 1, 'eval graph drawn');
     const g = await page.locator('#review-box .eval-graph svg').boundingBox();
@@ -97,8 +131,77 @@ async function waitForServer() {
     assert.ok(teams >= 3, 'team finder returns several teams');
     console.log(`  finder: ${teams} teams, best: ${(await page.locator('#finder-results .team-card .team-strip').first().innerText()).replace(/\n/g, ', ')}`);
 
+    // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
+    if (await page.locator('#curated .event-table').count()) {
+      await page.locator('#curated [data-ev-opp]').first().click();
+      await page.waitForFunction(() => document.querySelector('input[name=sheets][value=closed]').checked);
+      await page.waitForSelector('#opp-team details pre', { state: 'attached' });
+      const sets = await page.locator('#opp-team details pre').textContent();
+      assert.match(sets, /@ [\w ]+ite( [XYZ])? *\n/, 'event team keeps its Mega Stone');
+      console.log(`  tournament teams: opponent from ${await page.locator('#curated .event summary b').first().innerText()}`);
+    } else console.log('  tournament teams: none for this regulation (teambuilder/ missing?)');
+
+    // 5. Two engines (web build): Rust answers Best move by default, Stockvish's TS search on request.
+    if (await page.locator('#engine-field:not(.hidden)').count()) {
+      assert.equal(await page.locator('#engine').inputValue(), 'rust', 'Rust is the default engine');
+      await page.click('text=Battle Assistant');
+      await page.click('#best-move');
+      await page.waitForSelector('#move-results h2:has-text("Rust engine")', { timeout: 120000 });
+      const rec = await page.locator('#move-results .recommend').innerText();
+      assert.ok(rec.trim() && !/^move \d/.test(rec), `Rust engine's play has our labels: ${rec}`);
+      assert.ok(await page.locator('#move-results .replay-compare').count(), 'Rust card ranks the replay play');
+      const oppRows = await page.locator('#move-results h3:has-text("Opponent") + table tr').count();
+      assert.ok(oppRows > 1, "Rust card shows the opponent's likely plays (policy op)");
+      console.log(`  rust engine: ${rec.split('\n').join(' / ')} (${await page.locator('#move-results p:has-text("Win chance")').first().innerText()})`);
+      await page.selectOption('#engine', 'ts');
+      await page.click('#best-move');
+      await page.waitForSelector('#move-results h3:has-text("Opponent")', { timeout: 240000 });
+      assert.ok(!/Rust engine/.test(await page.locator('#move-results h2').innerText()), 'TS engine on request');
+      const withPrior = await page.locator('#move-results p:has-text("model of how people play")').count();
+      console.log(`  ts engine${withPrior ? ' + human prior' : ''}: ${(await page.locator('#move-results .recommend').innerText()).split('\n').join(' / ')}`);
+      await page.selectOption('#engine', 'rust');
+    }
+
+    // 6. Compare engines (when the Rust engine is there): both searches side by side.
+    if (await page.locator('#compare-engines:not(.hidden)').count()) {
+      await page.click('#compare-engines');
+      await page.waitForSelector('#move-results h2:has-text("Engines compared")', { timeout: 240000 });
+      assert.equal(await page.locator('#move-results .result-grid table').count(), 2, 'both engines listed');
+      console.log(`  compare engines: ${(await page.locator('#move-results .recommend').innerText()).trim()}`);
+    }
+
+    // 7. Share position: the link opens the same board and teams in a fresh browser.
+    await page.click('text=Battle Assistant');
+    await page.locator('#turn').fill('5');
+    await page.locator('#turn').dispatchEvent('change');
+    await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.__copied = t; } }, configurable: true }); });
+    await page.click('#share-position');
+    await page.waitForFunction(() => window.__copied);
+    const link = await page.evaluate(() => window.__copied);
+    assert.match(link, /#pos=[\w-]+$/, 'share link');
+    const ctx2 = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
+    const page2 = await ctx2.newPage();
+    page2.on('pageerror', e => errors.push('shared page: ' + e.message));
+    await page2.goto(link);
+    await page2.waitForSelector('#board-card:not(.hidden) .notice', { timeout: 60000 });
+    assert.equal(await page2.locator('#turn').inputValue(), '5', 'shared board keeps the turn');
+    const sameActive = await page.evaluate(() => JSON.stringify(S.board)) === await page2.evaluate(() => JSON.stringify(S.board));
+    assert.ok(sameActive, 'shared board is identical');
+    assert.ok(!(await page2.evaluate(() => location.hash)), 'link hash cleared after opening');
+    console.log(`  share position: ${link.length}-character link opens the same board`);
+    await ctx2.close();
+
+    // 8. Opponent notes: kept per opponent team across reloads.
+    await page.locator('#opp-notes-wrap summary').click();
+    await page.fill('#opp-notes', 'Leads Kingambit + Basculegion; Protects turn 2.');
+    await page.waitForTimeout(700);
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('#opp-notes')?.value.includes('Kingambit'), null, { timeout: 60000 });
+    assert.ok(await page.locator('#opp-notes-wrap[open]').count(), 'notes open when the team has some');
+    console.log('  opponent notes: kept for this team after a reload');
+
     assert.deepEqual(errors, [], 'no page errors');
-    console.log('UI test passed.');
+    console.log(SITE ? 'Web build test passed.' : 'UI test passed.');
   } finally {
     if (browser) await browser.close();
     server.kill();

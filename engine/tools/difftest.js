@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 const readline = require('readline');
 
-const SD_DIR = process.env.SHOWDOWN_DIR || path.join(__dirname, '..', '..', 'smogon', 'pokemon-showdown');
+const SD_DIR = process.env.SHOWDOWN_DIR || path.join(__dirname, '..', '..', '..', 'smogon', 'pokemon-showdown');
 const sim = require(path.join(SD_DIR, 'dist', 'sim'));
 const FORMAT = process.env.VGC_FORMAT || 'gen9championsvgc2026regmd';
 const args = process.argv.slice(2);

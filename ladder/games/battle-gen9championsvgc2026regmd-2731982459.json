@@ -1,0 +1,322 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731982459",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:13:24.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "win",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731982459",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1527,
+  "ratingAfter": 1546,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Ceruledge",
+   "Kingambit",
+   "Staraptor"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Ceruledge"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Shadow Sneak",
+     "Protect",
+     "Ally Switch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch",
+     "Kowtow Cleave",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1541,
+  "preview": [
+   "Whimsicott",
+   "Glimmora",
+   "Kingambit",
+   "Garchomp",
+   "Charizard",
+   "Metagross"
+  ],
+  "brought": [
+   "Whimsicott",
+   "Glimmora",
+   "Kingambit",
+   "Metagross"
+  ],
+  "leads": [
+   "Whimsicott",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Low Kick",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Metagross",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 10,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1546",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.757",
+    "oppbring {\"mons\":[{\"name\":\"Whimsicott\",\"lead\":0.793,\"bring\":0.971},{\"name\":\"Glimmora\",\"lead\":0.321,\"bring\":0.543},{\"name\":\"Kingambit\",\"lead\":0.156,\"bring\":0.811},{\"name\":\"Garchomp\",\"lead\":0.205,\"bring\":0.754},{\"name\":\"Charizard\",\"lead\":0.098,\"bring\":0.260},{\"name\":\"Metagross\",\"lead\":0.428,\"bring\":0.661}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Metagross\"],\"p\":0.316},{\"lead\":[\"Whimsicott\",\"Glimmora\"],\"p\":0.239},{\"lead\":[\"Whimsicott\",\"Garchomp\"],\"p\":0.118},{\"lead\":[\"Whimsicott\",\"Charizard\"],\"p\":0.061},{\"lead\":[\"Whimsicott\",\"Kingambit\"],\"p\":0.058}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2314",
+     "p": 0.573
+    },
+    {
+     "choice": "team 1546",
+     "p": 0.232
+    },
+    {
+     "choice": "team 2315",
+     "p": 0.194
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 32249 rows 54 cols 61 dets 4 value 0.610 time 809 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.862
+    },
+    {
+     "choice": "move 1, move 1",
+     "p": 0.136
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 48556 rows 2 cols 1 dets 4 value 0.295 time 802 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 37490 rows 55 cols 46 dets 4 value 0.562 time 831 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 4",
+   "engine": true,
+   "info": [
+    "sims 42450 rows 55 cols 55 dets 4 value 0.866 time 813 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 2, move 1",
+   "engine": true,
+   "info": [
+    "sims 42366 rows 47 cols 47 dets 4 value 0.843 time 827 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 28220 rows 55 cols 47 dets 4 value 0.806 time 824 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1 1, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 40625 rows 55 cols 42 dets 4 value 0.931 time 806 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "move 1 2 mega, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 56464 rows 16 cols 7 dets 4 value 1.000 time 800 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 3 2",
+     "p": 0.499
+    },
+    {
+     "choice": "move 1 2 mega, move 1",
+     "p": 0.499
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731972727",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:48:00.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "loss",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731972727",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1422,
+  "ratingAfter": 1404,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu",
+   "Kingambit",
+   "Glimmora"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1454,
+  "preview": [
+   "Primarina",
+   "Armarouge",
+   "Indeedee-F",
+   "Salamence",
+   "Sneasler",
+   "Regidrago"
+  ],
+  "brought": [
+   "Primarina",
+   "Indeedee-F",
+   "Armarouge"
+  ],
+  "leads": [
+   "Primarina",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Primarina",
+    "moves": [
+     "Hyper Voice",
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Armarouge",
+    "moves": [
+     "Expanding Force",
+     "Heat Wave"
+    ],
+    "item": "Weakness Policy",
+    "ability": "Weak Armor",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1324",
+   "engine": true,
+   "info": [
+    "playouts 15184 value 0.861",
+    "oppbring {\"mons\":[{\"name\":\"Primarina\",\"lead\":0.148,\"bring\":0.623},{\"name\":\"Armarouge\",\"lead\":0.282,\"bring\":0.574},{\"name\":\"Indeedee-F\",\"lead\":0.343,\"bring\":0.689},{\"name\":\"Salamence\",\"lead\":0.343,\"bring\":0.689},{\"name\":\"Sneasler\",\"lead\":0.509,\"bring\":0.707},{\"name\":\"Regidrago\",\"lead\":0.375,\"bring\":0.718}],\"leads\":[{\"lead\":[\"Armarouge\",\"Sneasler\"],\"p\":0.124},{\"lead\":[\"Sneasler\",\"Regidrago\"],\"p\":0.118},{\"lead\":[\"Salamence\",\"Sneasler\"],\"p\":0.101},{\"lead\":[\"Indeedee-F\",\"Sneasler\"],\"p\":0.101},{\"lead\":[\"Salamence\",\"Regidrago\"],\"p\":0.086}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1324",
+     "p": 0.995
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 84706 rows 61 cols 47 dets 4 value 0.764 time 2064 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2 mega",
+     "p": 0.646
+    },
+    {
+     "choice": "move 1, move 1 1 mega",
+     "p": 0.353
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 83076 rows 47 cols 41 dets 4 value 0.893 time 2039 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, switch 4",
+   "engine": true,
+   "info": [
+    "sims 141814 rows 2 cols 1 dets 4 value 0.124 time 2008 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, switch 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 99402 rows 49 cols 41 dets 4 value 0.245 time 2015 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.992
+    }
+   ]
+  }
+ ]
+}

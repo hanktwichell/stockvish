@@ -45,6 +45,7 @@ All runs: Reg M-C, the 12 top-rated replays as of December 2026 (ladder ratings 
 | v4 | **Second-turn lookahead** for the top 4 plays against the likeliest 4 replies (blend 0.85), and **common random numbers** in the matrix and lookahead. Searches take about 3.5 s. | 23.6% | 33.7% | 74.2% | 44.9% | n/a* |
 | v5 | The benchmarked side's "brought" 4 come from the whole game, so a switch to a Pokémon that hadn't appeared yet is possible (a correctness fix found by the game review). Searches take about 4.9 s here, with the test suite running alongside. | 22.5% | 37.1% | 74.2% | 43.2% | n/a* |
 | v6 | When the opponent's likely replies are fewer than the lookahead's column budget, the spare budget goes to extra seeds per cell (up to 4). Same cost, less noise. | 22.5% | 37.1% | 74.2% | 43.8% | n/a* |
+| v7 | **30-game set** (228 positions, frozen) and a **deterministic engine**: the damage cache key covers all state that changes damage, and the cache is cleared per task. Not comparable with the rows above (different set). | 20.2% | 39.5% | 77.2% | 40.9% | n/a* |
 
 \* Regret isn't comparable once the lookahead is on. Refined plays are scored two turns deep and the rest one turn deep, so the gap between them mixes scales. Use the game review's regret, which evaluates the played move the same way as the best.
 
@@ -59,6 +60,115 @@ Lookahead experiments, with v3 as the starting point:
 | **Lookahead 0.85 + common random numbers** | **23.6%** | 33.7% | **44.9%** | Shipped as v4. Best per-Pokémon agreement, which has twice the samples and is the steadiest metric. |
 
 **From v7 on, results use the frozen 30-game set** (`cache/replays/set-<format>-30.json`, which includes the 12 games above) and a deterministic engine. Before that, the same build could differ by a position or two between runs, so differences under about 3 points were noise.
+
+Sweep on the 30-game set (v7 baseline), one change at a time with `VGC_TUNE`:
+
+| Try | Top-1 | Top-3 | Considered | Per-Pokémon | Verdict |
+|---|---|---|---|---|---|
+| v7 baseline | 20.2% | 39.5% | 77.2% | 40.9% | |
+| 2 seeds per lookahead cell (`laSeeds 2`) | 19.3% | 38.2% | 77.2% | 38.1% | Rejected. Worse, and 25% slower. |
+| 6 lookahead rows instead of 4 (`laRows 6`) | 18.9% | 39.0% | 77.2% | 38.1% | Rejected. Plays ranked 5th–6th after one turn get two-turn scores and leapfrog better plays. |
+| Speed control worth twice as much (`speedCtl 0.12`) | 20.6% | 39.9% | 77.6% | 40.4% | Neutral overall, but it helps where it should: 8 of the 14 Tailwind / Trick Room turns rank better, several reaching #1. The engine's top play then uses speed control 23 times against the players' 14, so it overshoots elsewhere. |
+| Tailwind scaled by the speed matchups it flips (`tailwindFlip 1, speedCtl 0.1`) | 20.2% | 40.4% | 77.6% | 40.2% | Neutral. |
+| 6 more candidates per side (`kBonus 6`) | 20.2% | 38.2% | 80.7% | 41.1% | Neutral. More played turns get considered (+3.5), but they don't rank higher. |
+| Lighter lookahead blend (`lookaheadWeight 0.6`) | 20.2% | 38.2% | 77.2% | 39.5% | Neutral to slightly worse. The blend weight isn't the bottleneck. |
+
+The pattern: every change that leans harder on the lookahead (more seeds, more rows) lowers agreement, and a lighter blend doesn't help either. These knobs have reached a plateau within about a point. The defaults stay.
+
+Where the misses are (v7, per Pokémon action):
+
+| Action played | Times | Engine's top play had the same move |
+|---|---|---|
+| Attack or other move | 354 | 53% |
+| Protect | 54 | 35% (engine's top plays Protect 48 times) |
+| Switch | 30 | 27% (engine's top plays switch 39 times) |
+
+The engine Protects and switches about as often as players do, but rarely on the same turn. Both are guessing games, where an equilibrium mixes, so a single top play can't match a player's pick most of the time. Raising agreement further probably needs information the search doesn't use yet: how this player, or top players in general, behave in similar spots (see the roadmap).
+
+## Shared Reg M-D set (with the Engine)
+
+`engine/bench/shared_regmd_30.txt`: the 30 top-rated Reg M-D Bo3 games (ratings 1473–1533) that the Engine project also uses. Winner's side, `fast` search, 188 positions (32 skipped because a Pokémon had no recorded action). The Engine's own scoring counts the same things (a whole turn agrees only when both Pokémon do), so the rows compare directly, apart from search time and threads.
+
+| Engine | Sheets | Top-1 | Top-3 | Considered | Per-Pokémon | Search |
+|---|---|---|---|---|---|---|
+| Stockvish (TS) | closed | 20.7% | 42.0% | 80.9% | 42.7% | 5.5 s, 3 threads |
+| Stockvish (TS) | open | 17.6% | 34.0% | 76.6% | 39.5% | 3.0 s, 3 threads |
+| Engine (Rust), its numbers | open | 30.3% | 49.7% | — | 48.9% | 1.5 s, 4 threads |
+| Engine (Rust) via our converter | open | 26.6% | 46.8% | (78.7%) | 50.0% | 1.5 s, 1 thread (WASM) |
+| Engine (Rust) via our converter | closed | 29.3% | 49.5% | (78.7%) | 52.4% | 1.5 s, 1 thread (WASM) |
+
+The last two rows run the Engine's WebAssembly build in Node (`--engine rust`, `scripts/rust-host.cjs`) on boards rebuilt by our replay reader and turned into a log by `positionLog`. This is exactly what the app does when you press Best move. Their "Considered" isn't comparable: the worker returns only the choices its search kept, not every legal one.
+
+**A bug this set found: open team sheets have no spreads.** Showdown's `|showteam|` gives species, item, ability, moves and nature, but no EVs / SP. Until this run, every Bo3 sheet set was simulated with zero investment (Jolly Tyranitar at 89 Speed). That affected both sides in the benchmark, Bo3 game reviews, and the opponent in the Showdown player. Sheet sets now get the usage spread for their species (the Mega's entry when it holds its stone), preferring the sheet's nature (`SetFactory.likelySpread`). With the bug, the closed run scored 25.0 / 46.3 / 45.2 and the open run 16.0 / 37.2 / 39.2. The fix is right either way: zero-SP sets are simply wrong. The drop in the closed run is within this set's noise. At 188 positions one standard error is about 3 points, and the Engine's interval for its top-1 is 24–37%.
+
+**Open sheets agree less than closed.** This was the opposite of what we expected. A second world for open sheets (`worldsOpen 2`, the same count closed sheets use) barely changed it: 19.9% vs 19.2% top-1 on the 151 positions both runs finished. So the gap isn't noise from a smaller search. The two modes are about even at top-1; the difference is in top-3 (43% vs 35% on those positions). Our reading: with exact opponent sets the search commits to sharp, exploitative plays, while averaging over plausible sets ranks robust plays higher, and players often pick those even with the sheet in hand. The next step is to try a "softened" open mode that blends the sheet sets with one usage-sampled world, and to look at why the Engine does better on open sheets.
+
+**Why the Engine agrees more: a model of human play.** The Engine's search mixes a policy learned from human games (Reg M-A/M-B, so no leak) into both sides' play, with weight 0.9. Its per-turn rows (`engine/bench/results/shared_regmd_30_open_review.jsonl`) show the effect through `played_policy`, its search's final mix weight on the played choice:
+- Where that weight is above 0.95 (25% of positions), its top choice is the played one 99% of the time.
+- Everywhere else, its top-1 is about 4%, well below our 17–21%.
+
+The field is the search's mix, not the human prior itself, but the prior drives many of those confident turns: turn-1 Fake Out and Tailwind, Mega Evolving and attacking rather than Mega + Protect, Rock Slide into Fake Out. Our search had no such prior. It plays the game-theory mix on position value and favours hedges (Protect on turn 1, attack into the slot that can't Protect).
+
+**Same engine, two front ends.** The Rust engine on our converted positions picks the same top move as its own review in 49.7% of turns on open sheets and 44.3% on closed. (These numbers normalize formes; without that, Floette-Eternal/Floette and Ninetales-Alola/Ninetales count as false mismatches.) Our TS search matches its review in 18.9%. The Engine's own runs at different seeds agree 72–80%, and so do two of ours (78%, at 1.5 s and 6 s). So the difference is systematic, not noise, and the usual suspects aren't it:
+
+| Variant (open sheets, 1.5 s unless noted) | Top-1 | Top-3 | Same best as its review |
+|---|---|---|---|
+| Our converter (the app) | 26.6% | 46.8% | 49.7% |
+| 6 s instead of 1.5 s (about the samples of its 4 threads) | 27.7% | 45.2% | 49.7% |
+| Teams without EVs, so it fills spreads itself | 23.9% | 42.6% | 42.2% |
+| The replay's real log up to the turn instead of our synthetic one | 28.7% | 50.0% | 49.7% |
+
+Our best guess is that its `review` op ranks every legal choice, while the `best` op the app uses reports only the choices its search kept. Top-1 through our converter is within noise of its own number, so the converter isn't losing what matters.
+
+**Decision:** the app now uses the Rust engine for Best move and Team preview by default where it's available (Champions regulations, web build or with `engine/` built). Stockvish's TS search stays one click away. It's the "full analysis" view (worst case, opponent's likely plays, two-turn tags) and is still what game review and the Team Finder use.
+
+### Human-play prior in the TS search
+
+The Engine's worker now has a `policy` op: its human model's distribution over one side's joint choices, with no search. Stockvish's search can use it as a prior (`SearchOptions.prior`, `npm run benchmark -- --prior rust --prior-opp W --prior-self W`):
+- **Opponent:** their mix becomes (1 − W) × equilibrium + W × the model, in the one-turn ranking, the second-turn lookahead and the playouts. The model's likeliest plays are always among their candidates.
+- **Self:** our plays get W × 100 × p score points.
+
+The two sides are mapped differently. Our side's choices are matched by Showdown choice string, because the sets are identical. The opponent's are matched by what they do in words ("Protect, High Horsepower 1"), because on closed sheets "move 3" can be a different move in the Engine's guess than in our sampled sets.
+
+Shared set, open sheets, `fast`, winner's side:
+
+| Prior (opp, self) | Top-1 | Top-3 | Per-Pokémon |
+|---|---|---|---|
+| none | 17.6% | 34.0% | 39.5% |
+| 0, 0.3 | 17.6% | 37.8% | 40.9% |
+| 0.5, 0.3 | 22.9% | 40.4% | 47.6% |
+| 0.9, 0.3 | 22.3% | 43.1% | 47.8% |
+| **0.7, 0** | 21.8% | 44.7% | 48.4% |
+| 0.7, 1 | 21.3% | 43.6% | 46.8% |
+
+The opponent prior does the work; the self bonus adds nothing, so it's off. Validated on the held-out set (`engine/bench/heldout_regmd_30.txt`, 165 positions), which wasn't used for tuning:
+
+| Held-out | Top-1 | Top-3 | Per-Pokémon |
+|---|---|---|---|
+| no prior | 16.4% | 36.4% | 37.2% |
+| prior 0.7, 0 | 19.4% | 37.0% | 40.7% |
+
+Closed sheets, same weights (prior 0.7, 0), both sets:
+
+| Closed sheets | Top-1 | Top-3 | Per-Pokémon |
+|---|---|---|---|
+| shared, no prior | 20.7% | 42.0% | 42.7% |
+| shared, prior | 20.2% | 44.7% | 46.0% |
+| held-out, no prior | 16.4% | 32.7% | 32.8% |
+| held-out, prior | 20.0% | 39.4% | 37.5% |
+
+Paired by position (same replay, turn and side), counting positions where only one of the two runs has the played choice in its top-1 or top-3:
+
+| Run | Positions | Top-1 +/− | Top-3 +/− |
+|---|---|---|---|
+| shared, open (tuning set) | 188 | +20 / −12 | +29 / −9 |
+| held-out, open | 165 | +15 / −10 | +18 / −17 |
+| shared, closed | 188 | +15 / −16 | +20 / −15 |
+| held-out, closed | 165 | +12 / −6 | +20 / −9 |
+| **all four** | 706 | **+62 / −44** (p = 0.10) | **+87 / −50** (p = 0.002) |
+| held-out only | 330 | +27 / −16 (p = 0.13) | +38 / −26 (p = 0.17) |
+
+Seven of the eight comparisons favour the prior; shared closed top-1 is a wash. Top-3 and per-Pokémon gains are the steadier ones. On closed sheets the per-Pokémon match rises by 3–5 points. The prior costs no search time. So it's on in the app, open and closed, whenever the Engine build has the op (`engine/features.json`), and off otherwise.
 
 Rejected experiments, on the same replay set:
 

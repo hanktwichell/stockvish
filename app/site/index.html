@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockvish — VGC Engine</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/icon-16.png">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b1015">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" title="Stockvish project home"><img src="img/dracovish.png" alt=""><span class="wordmark"><span class="a">Stock</span><span class="b">vish</span></span><span class="tagline">VGC Engine</span></a>
+    <label class="field-inline">Regulation
+      <select id="format"></select>
+    </label>
+    <label class="field-inline">Search depth
+      <select id="quality">
+        <option value="fast">Fast</option>
+        <option value="normal" selected>Normal</option>
+        <option value="deep">Deep</option>
+      </select>
+    </label>
+    <label class="field-inline hidden" id="engine-field" title="Which engine answers Best move, team preview and reviews (Champions regulations)">Engine
+      <select id="engine">
+        <option value="rust">Rust (recommended)</option>
+        <option value="ts">Stockvish TS (full analysis)</option>
+      </select>
+    </label>
+    <span id="source" class="muted small"></span>
+    <nav class="tabs">
+      <button data-tab="finder" class="tab active">Team Finder</button>
+      <button data-tab="battle" class="tab">Battle Assistant</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TEAM FINDER -->
+    <section id="tab-finder" class="tab-panel">
+      <div class="card">
+        <h2>Find the best teams for this regulation</h2>
+        <p class="muted">Builds teams from the most-used Pokémon and their most common sets, scores them against a model of the current metagame, then plays simulated games against metagame teams to rank them.</p>
+        <div class="row wrap">
+          <label class="grow">Build around (optional)
+            <input id="include" list="species-list" placeholder="e.g. Sneasler, Kingambit">
+          </label>
+          <label class="grow">Leave out (optional)
+            <input id="exclude" list="species-list" placeholder="e.g. Incineroar">
+          </label>
+          <button id="find-teams" class="primary">Find best teams</button>
+        </div>
+        <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+      </div>
+      <div id="finder-results"></div>
+      <div id="curated"></div>
+    </section>
+
+    <!-- BATTLE ASSISTANT -->
+    <section id="tab-battle" class="tab-panel hidden">
+      <details id="import-card" class="card import">
+        <summary><b>Import a replay or battle log</b> <span class="muted small">— fill the teams and board from any turn of a Showdown game</span></summary>
+        <div class="row">
+          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (https://replay.pokemonshowdown.com/…) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
+          <button id="replay-load">Load</button>
+        </div>
+        <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
+          <span class="muted small">or review a player's recent games:</span>
+          <input id="player-name" class="player-name" placeholder="Showdown username" autocomplete="off">
+          <select id="player-count" title="How many of their most recent games"><option value="3">3 games</option><option value="5" selected>5 games</option><option value="10">10 games</option><option value="20">20 games</option></select>
+          <button id="player-review" class="small">Review player</button></div>
+        <div id="player-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+        <div id="player-box"></div>
+        <div id="replay-list"></div>
+        <div id="replay-view"></div>
+        <div id="review-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+        <div id="review-box"></div>
+      </details>
+      <div class="card">
+        <h2>1. Teams</h2>
+        <div class="row">
+          <span>Team sheets:</span>
+          <label class="radio"><input type="radio" name="sheets" value="open" checked> Open (opponent's sets known)</label>
+          <label class="radio"><input type="radio" name="sheets" value="closed"> Closed (sets inferred from usage)</label>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3>Your team <span class="muted small">(Showdown export)</span></h3>
+            <div class="row saved-row">
+              <select id="my-saved" title="Teams saved in this browser"><option value="">Saved teams…</option></select>
+              <button id="my-save" class="small" title="Save this team in this browser">Save</button>
+              <button id="my-delete" class="small" title="Delete the selected saved team" disabled>Delete</button>
+            </div>
+            <textarea id="my-paste" rows="14" placeholder="Paste your team in Showdown export format"></textarea>
+            <div id="my-team" class="team-strip"></div>
+          </div>
+          <div>
+            <h3>Opponent's team</h3>
+            <div id="opp-open">
+              <textarea id="opp-paste" rows="14" placeholder="Paste the opponent's open team sheet (moves, items, abilities). Stat spreads are filled in from usage data if missing."></textarea>
+            </div>
+            <div id="opp-closed" class="hidden">
+              <p class="muted small">Enter the six Pokémon from team preview. Their sets are inferred from usage statistics; add anything revealed during the game on the battle board.</p>
+              <div id="opp-species" class="species-grid"></div>
+            </div>
+            <div id="opp-team" class="team-strip"></div>
+            <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
+              <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)."></textarea>
+            </details>
+          </div>
+        </div>
+        <div class="row">
+          <button id="analyse-preview" class="primary">Analyse team preview (best bring &amp; lead)</button>
+        </div>
+        <div id="preview-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+      </div>
+      <div id="preview-results"></div>
+
+      <div id="board-card" class="card hidden">
+        <div class="row space">
+          <h2>2. Battle board</h2>
+          <div class="row">
+            <label class="field-inline">Turn <input id="turn" type="number" min="1" value="1" class="tiny"></label>
+            <label class="checkbox"><input id="lead-turn" type="checkbox" checked> Lead turn (apply switch-in effects like Intimidate)</label>
+          </div>
+        </div>
+        <div id="board"></div>
+        <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
+        <div class="row">
+          <button id="best-move" class="primary">Find best move</button>
+          <button id="compare-engines" class="hidden" title="Run the Rust engine and Stockvish's own search on this board, side by side">Compare engines</button>
+          <button id="next-turn">Next turn ▸</button>
+          <button id="share-position" title="Copy a link that opens this board and both teams">Share position</button>
+          <span id="share-status" class="muted small"></span>
+        </div>
+        <p class="muted small">After each turn, update HP, boosts and the field, then ask again. “Next turn” counts down durations for you.</p>
+        <div id="move-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+      </div>
+      <div id="move-results"></div>
+    </section>
+  </main>
+
+  <datalist id="species-list"></datalist>
+  <script src="web-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

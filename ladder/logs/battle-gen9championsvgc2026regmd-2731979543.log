@@ -1,0 +1,196 @@
+|t:|1797789951
+|gametype|doubles
+|player|p1|Opponent|101|1372
+|player|p2|Stockvishy|101|1476
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797789954
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797789957
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|11/100
+|move|p1a: Heatran|Flash Cannon|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797789960
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2a: Ninetales|Blizzard|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Heatran|91/100
+|-damage|p1b: Primarina|84/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|57/100
+|move|p1a: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|44/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|81/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|63/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797789963
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Heatran
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|62/100
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|8/100
+|move|p1a: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales
+|-damage|p2a: Ninetales|69/150
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|14/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797789965
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|4
+|
+|t:|1797789968
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Primarina|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789969
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1797789972
+|move|p1b: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|163/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Heatran|55/100
+|-damage|p1b: Rillaboom|44/100
+|move|p1a: Heatran|Heat Wave|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Staraptor|82/189
+|faint|p2a: Ninetales
+|
+|-weather|none
+|-heal|p1b: Rillaboom|50/100g|[from] Grassy Terrain
+|-heal|p1a: Heatran|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797789974
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|6
+|
+|t:|1797789977
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Glimmora
+|-damage|p2a: Glimmora|87/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Glimmora|97/160|[from] Grassy Terrain
+|-heal|p1a: Heatran|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797789978
+|switch|p1b: Sneasler|Sneasler, L50, M|11/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|turn|7
+|
+|t:|1797789981
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|55/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Glimmora|Power Gem|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Heatran|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|52/160
+|-damage|p2b: Staraptor|0 fnt
+|-status|p2a: Glimmora|brn
+|faint|p2b: Staraptor
+|
+|-heal|p2a: Glimmora|62/160 brn|[from] Grassy Terrain
+|-heal|p1a: Heatran|73/100|[from] Grassy Terrain
+|-damage|p2a: Glimmora|52/160 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797789983
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|21/100
+|move|p1a: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent

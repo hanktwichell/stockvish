@@ -80,7 +80,9 @@ pub fn actual_choice(b: &Battle, side: usize, acts: &serde_json::Value) -> Optio
 
 /// The review of one record: a JSON object per side that chose (`only_side` to review one), with `g`, `turn`,
 /// `side`, `p1_win` (player 1's win chance, both sides at equilibrium), `value` (the side's, against the
-/// opponent's likely play), `played`, `played_value`, `best`, `best_value`, `loss`, `verdict`, `sims`. Empty when the
+/// opponent's likely play), `played`, `played_value`, `best`, `best_value`, `loss`, `verdict`, `sims`, `rank` (the
+/// played choice's rank among the `choices` searched, 1 = the top play), `slot_match` (per Pokémon that chose,
+/// whether its action matches the top play's). Empty when the
 /// record's state can't be read or nobody chose.
 pub fn review_record(v: &Value, params: &SearchParams, only_side: Option<usize>) -> Vec<Value> {
     let mut out = vec![];
@@ -101,12 +103,20 @@ pub fn review_record(v: &Value, params: &SearchParams, only_side: Option<usize>)
         let (bi, &bv) = r.row_values.iter().enumerate().max_by(|x, y| x.1.partial_cmp(y.1).unwrap()).unwrap();
         let av = r.row_values[ai];
         let loss = (bv - av).max(0.0);
+        // the played choice's rank among the searched choices (1: the engine's top play), and per Pokémon slot
+        // whether it matches the top play (for agreement benchmarks)
+        let rank = 1 + r.row_values.iter().filter(|x| **x > av).count();
+        let slots: Vec<bool> = (0..2)
+            .filter(|&k| b.is_active_alive(Pos::new(s, k)))
+            .map(|k| act.slots[k] == r.choices[bi].slots[k])
+            .collect();
         out.push(json!({
             "g": g, "turn": turn, "side": s, "value": r.value,
             "p1_win": if s == 0 { r.eq_value } else { 1.0 - r.eq_value },
             "played": describe(b, s, &act), "played_value": av, "played_policy": r.policy[ai],
             "best": describe(b, s, &r.choices[bi]), "best_value": bv, "same": bi == ai,
             "loss": loss, "verdict": verdict(loss), "sims": r.sims,
+            "rank": rank, "choices": r.choices.len(), "slot_match": slots,
         }));
     }
     out

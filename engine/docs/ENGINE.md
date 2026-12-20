@@ -111,6 +111,41 @@ node tools/sd_arena.js --p1 eng:300:ots --p2 heuristic --games 100 --jobs 1
 `eng[:MS][:ots|cts][:tN]` is the engine through `tools/engine_player.js` (agent 2's harness builds the state from
 the protocol). A choice Showdown would reject falls back to the harness's heuristic player (counted).
 
+## Browser (WebAssembly)
+
+`web/build.js` builds `web/dist/`: `vgc.wasm` (the library, one thread, its clock from the host's `env.now_ms`) and
+`worker.js` (a Web Worker bundling the log reader, `tools/logs/ingest.js`, and the WASM loader). The site's
+`/review/` and the App's browser build talk to the worker with messages.
+
+Today (the review page):
+
+| Message in | Messages out |
+|---|---|
+| `{log, ms}`: a finished Showdown log with both sheets (`|showteam|`), think time a turn | `start {teams, winner, names}`, then per turn `rows {turn, rows: [...]}` (the review rows of `review --json`: `p1_win`, `played`, `best`, `loss`, `verdict`, `rank`, `slot_match`...), then `done`, or `error {error}` |
+
+For the App (built Dec 20, `web/test_best.js` checks it on live positions):
+
+| Message in | Answer |
+|---|---|
+| `{op: "best", id, log, request, ms, sheets: "open" \| "closed", teams?: [p1Export, p2Export], top?: 10, seed?}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON (an object or its text) | `{op: "best", id, choice, policy: [[choice, p]...], values: [[choice, win]...], value, p1_win, sims, dets, sheets}` or `{op: "best", id, error}` |
+
+- `choice` is Showdown's choice string (`"move 1 2, move 3 -1 mega"`, `"switch 4, pass"`, `"team 1234"`): the
+  likeliest choice of the search's mix (`pick=max`, which beat drawing from the mix 50-30 in Showdown). `policy` is
+  that mix. `values` holds the `top` choices with the highest win chance against the opponent's predicted play,
+  best first. `value` is the player's own win chance and `p1_win` player 1's. A team preview request answers the
+  same way, with `playouts` in place of `sims`, `dets` and `values`. A request with a single legal choice answers
+  at once (`forced: true`).
+- The position is built from the log and the request as the ladder player builds it (`harness/state.js`, bundled).
+  Our sets come from `teams` when given (for stat points; Champions' "EVs:" lines are stat points), else from the
+  request. On open sheets the opponent's come from `teams`, else from the log's `|showteam|`. With neither, or with
+  `sheets: "closed"`, the engine fills what wasn't seen from usage (4 guesses). The browser build doesn't run
+  `harness/infer.js` (it needs the damage calculator), so on closed sheets it plays a little weaker than the ladder
+  player.
+- `ms` is the search's time for moves. Team preview may take longer (its playouts have a minimum). Calls are
+  answered in order. The worker can't be interrupted: to cancel, terminate it and start a new one.
+- Review is unchanged (above). The engine side is `wasm::vgc_best` (`advise::best`), which takes the position JSON
+  the engine's `position` command takes.
+
 ## Results so far
 
 See the log at the end of this file.
@@ -487,3 +522,102 @@ See the log at the end of this file.
   `FG_OLD` = 10 load with zero weights there and evaluate exactly as before (checked: same values), and
   `train_vnet.py --init` pads them the same way. All data is regenerated with the new inputs (`logfeat --vnet` on
   every human record; `vgen` 150,000 quick-vs-quick games on M-D ladder teams).
+
+  Results: on the 2,564 held-out M-D positions, the network trained from scratch with the new inputs
+  (`w12_scratch`) has log loss 0.451 and accuracy 77.7%; one fine-tuned from gen 2 (`w12_init`) 0.450 and 77.3%. In
+  the arena (40 ms, held-out ladder teams, 1,000 games against gen 2) `w12_scratch` won 516-484 (+11, CI -10 to
+  +33) and `w12_init` 515-485. On the snow-stall position, the one-ply values for [double Protect, Matcha +
+  Protect, Matcha + Gunk Shot] are gen 2 [0.21, 0.33, 0.44] and `w12_scratch` [0.47, 0.53, 0.51]: the network now
+  sees that stalling is close, where gen 2 saw it as a big loss. `w12_scratch` is the ladder candidate
+  (`data/candidates/vnet_md_weather.json`).
+- Dec 20, the first ladder games (ladder/RESULTS.md on main). The bot went 32-7 at `eng:800:cts`, with a 1541 rating,
+  but only 12-7 above 1450. To review the losses, `tools/logs/fill_closed.js` makes a closed-sheet game reviewable:
+  it adds |showteam| lines, ours from the team file and theirs as each Pokémon's likeliest set given everything it
+  revealed (`harness/infer.js`, in hindsight). Reviewing our side of the 7 losses (1.5 s a turn) flagged:
+  - a Ceruledge Ally Switch at 87% to win, into the Shadow Ball that KO'd it;
+  - in two Kingambit-vs-Kingambit endgames, Protect and Iron Head over Kowtow Cleave (four verdicts of 9-22
+    points);
+  - two weather-war turns (Blizzard in sand, 11-12 points).
+  Searched again from the review's position, the Kingambit endgame gives Kowtow Cleave a pure policy (p = 1.0,
+  four runs out of four). The ladder games had no thinking logs, so the cause isn't confirmed. The likely one is
+  the closed-sheet search's mixed policy across its guesses at the hidden sets, together with drawing the move from
+  that mix (`SearchResult::pick`: every choice with at least 3% weight).
+  - `$VGC_PICK` (spec `pick=`) now sets how the move is taken: `mix` (the draw, as before), `max` (the likeliest)
+    or `br` (the choice worth most against the opponent's predicted play, `row_values`). Against Bo1 ladder
+    players, who can't see our mix within a game, a draw only adds the search's noise. Against the mix at 150 ms,
+    engine against engine, `max` was +30 (not significant).
+  - The next ladder candidate is 2 s of search, the weather-aware M-D network and the M-D human policy
+    (`eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json`). In
+    Showdown, closed sheets, held-out ladder teams, it beat the ladder player (`eng:800:cts`) 36-24 (60%, CI 47-71)
+    with 0 errors. A spec with '|' runs a ladder A/B, one arm per game, and each game's JSON records `arm` and the
+    engine's `thinking` for every decision.
+  - `pick=max` against the draw: B + `pick=max` beat B 50-30 in Showdown (80 games, closed sheets, held-out ladder
+    teams; 62.5%, CI 51.5-72.3, +89 Elo; 0 errors in 1,406 decisions). That is significant even against an engine
+    opponent, which could in principle exploit a predictable player. The search's mix holds a few points of noise
+    on dominated choices, and drawing from it plays them. The ladder's arm C is B + `pick=max`. Team preview keeps
+    its draw unless `pvpick=max` (`$VGC_PICK_PREVIEW`), which is tested on its own.
+  - The ladder client builds its player through `harness/players.js` and `harness/engine_player.js`, not
+    `tools/engine_player.js` (sd_arena's). That player now takes the same A/B and settings syntax, and records
+    `thinking`. It also runs `harness/infer.js` on closed sheets (Bayesian set inference from damage and speed),
+    which sd_arena's player doesn't, so the sim tests understate the ladder player a little.
+  - On a loaded machine, the search's first pass (every pair twice: rows × columns × guesses, about 55,000 turns
+    with 4 guesses) can overrun a short budget: 1.2-1.6 s against 120 ms. At 2 s it fits.
+  - Two variants of C, 80 games each against C in Showdown: `pick=br` (the choice worth most against the
+    predicted play, instead of the likeliest) 39-41, and `pvpick=max` (the likeliest team preview too) 39-41.
+    Neither helps; C stays as it is.
+  - C's decision times through the ladder's own player (`harness/engine_player.js`, closed-sheet inference
+    included), on a loaded machine: moves 2.0-2.2 s, team preview 2.6 s, all inside the 1-3 s window.
+  - C with 8 guesses at the hidden sets (`d8`) instead of 4, 80 games against C in Showdown: 44-36 (55%, CI
+    44-65, +35 Elo, -41 to +111). Not significant; C stays at 4 until a replication says otherwise.
+  - C with common random numbers (`crn`: each cell's k-th sample of a pair draws the same dice across pairs), 80
+    games against C: 39-41 (48.8%, CI 38-60). No gain in play, as the stability proxy (0.762 against 0.725 modal
+    agreement) suggested; `VGC_CRN` stays off. The run had 4 choices Showdown rejected (of about 1,400; the harness
+    asks again), with no logs kept to say why; none of the 39 ladder games had one.
+  - The usage priors are Smogon's Reg M-C statistics blended with the Reg M-D teams at weight 0.6 n/(n+3), so even
+    the commonest species keep 40% of the old format (Rillaboom's Assault Vest 50% against 83% in the M-D teams;
+    Garchomp's moves differ by a total variation of 0.51). `tools/blend_real.py --cap 1.0` lets the M-D teams
+    take over, and `--exclude` leaves the arena's test teams out (all 2,345 were in the priors' source). Both
+    sides with test teams excluded, C with cap 1.0 against C with 0.6: 85-75 in 160 games (53.1%, CI 45-61, +22
+    Elo, -32 to +75). Not significant alone; it goes into a combined candidate.
+  - Which of the opponent's unseen Pokémon were brought. With closed sheets the engine guessed uniformly among the
+    unrevealed entries. `bring` (`$VGC_BRING=1`) keeps the human preview model's distribution over the opponent's
+    bring and leads from team preview and, at each move, conditions it on the actual leads and every entry seen
+    (`info bring` shows the odds). `previewcheck` now also scores the back pair given the leads:
+
+    | Preview model | Held-out Reg M-D previews (466) | Back pair top-1 | Back pair log loss |
+    |---|---|---|---|
+    | uniform (the engine until now) | | 16.7% | 1.792 |
+    | per-species rates, fitted on Reg M-A/M-B | log loss 4.425 | 22.5% | 1.755 |
+    | per-species rates, refitted on Reg M-D (22,685 previews) | 4.271 | 33.3% | 1.676 |
+    | preview network, fitted on Reg M-A/M-B (the default) | 4.225 | 27.9% | 1.631 |
+    | preview network, refitted on Reg M-D | **4.014** | **37.3%** | **1.517** |
+
+    `data/candidates/human_policy_md_pv.json` is the M-D human policy with both refits (the preview search reads
+    the rates; `bring` and the human bots read the network). The held-out games are the 400 `rev_games` left out
+    of every Reg M-D fit.
+    In play, against an opponent that brings and leads as the refitted network draws (the engine's search player,
+    300 ms, human prior 0.9, `pv=h`, the same network: the best case for `bring`), 160 games, same seed and team
+    pairs: C with the refitted policy and `bring` 101-59 (63.1%), C as it is 110-50 (68.8%). No gain, if anything
+    a loss (the gap is about one standard error); neither goes to the ladder on its own.
+  - Candidate D, everything that leaned positive or predicted better (8 guesses, M-D-only priors, the refitted
+    preview policy with `bring` and `pn`), against C with priors that also leave the test teams out: 51-65 after
+    116 of 320 games (44%), stopped there. With the `bring` test also pointing down, the preview-side changes stay
+    out; the next candidate (E) is C with 8 guesses and the M-D-only priors.
+  - Candidate E, C with 8 guesses and the M-D-only priors (test teams left out of both sides' priors), 320 games
+    against C: 166-154 (51.9%, CI 46-57, +13 Elo, -25 to +51), with the legality fixes below: 0 fallbacks and 0
+    rejected choices in 5,547 decisions. Pooled with the single tests (d8 44-36, priors 85-75) everything leans
+    the same small way, but no test separates it from C. Engine against engine, C sits where these settings stop
+    showing: the gains left there are under about 30 Elo, which takes over 1,000 games each to see.
+  - Fallbacks and rejected choices in the Showdown arena (a few per 80 games): logged with `ENGINE_DEBUG=1`, every
+    case was the engine choosing something the request didn't allow. A Choice-locked Dragapult mid-Phantom Force
+    was offered switches: the position didn't read the tracker's `twoturnmove`. Disabled moves the sim didn't know
+    about (Gigaton Hammer twice in a row, Fake Out after the first turn). And a test team's two-move Mega Alakazam
+    was padded to four moves from usage. sd_arena's player then kept the legal slot and took the fallback
+    player's other slot, which could make "switch 4, switch 4" (the rejections). Fixed: `twoturnmove` sets the
+    charging move, our own sets are never padded, the engine drops any choice outside the state's per-slot
+    `options` from its mix (`info masked`), and the merge never doubles a switch or a Mega. The ladder's player
+    checks whole joint choices (no merge), but an illegal answer there also meant the heuristic's move for the
+    turn, so the fix reaches the ladder through the engine binary.
+  - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
+    features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
+    and a whole turn about 5%: not worth giving up a portable binary now.

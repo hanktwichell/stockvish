@@ -1,0 +1,127 @@
+|t:|1797760736
+|gametype|doubles
+|player|p1|Opponent|102|1218
+|player|p2|Stockvish 1.0|2|1323
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797760739
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797760743
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2a: Ninetales|Blizzard|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|70/100
+|move|p1a: Gholdengo|Shadow Ball|p2b: Raichu
+|-damage|p2b: Raichu|24/137
+|-damage|p1a: Gholdengo|60/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797760743
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797760747
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Gholdengo|40/100
+|-damage|p1b: Rillaboom|42/100
+|move|p1a: Gholdengo|Make It Rain|p2a: Ninetales|[miss]
+|-miss|p1a: Gholdengo|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gholdengo|46/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797760750
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797760753
+|move|p2a: Ninetales|Blizzard|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Gholdengo|25/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|2
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Kingambit|110/207
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Ninetales
+|-damage|p1a: Gholdengo|15/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|122/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797760754
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1797760756
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Kingambit|Sucker Punch|p1a: Salamence
+|-damage|p1a: Salamence|40/100
+|move|p1a: Salamence|Draco Meteor|p2a: Glimmora
+|-damage|p2a: Glimmora|24/160
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Glimmora|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Stockvish 1.0

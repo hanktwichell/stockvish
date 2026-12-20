@@ -1,6 +1,8 @@
 'use strict';
 // A harness player that asks the Rust engine (target/release/engine) for each decision.
-// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE]" (dK: K guesses at hidden sets; u=FILE: priors other than data/usage.json) e.g. eng:500:ots:t1. One engine process per player object.
+// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE][:h=FILE][:w=FILE][:pick=mix|max|br][:pvpick=mix|max][:pv=MS][:crn][:bring][:pn]" (dK: K guesses at hidden sets; u=FILE: priors other
+// than data/usage.json; h=FILE: a human policy file; w=FILE: a value network file) e.g. eng:500:ots:t1. One engine
+// process per player object. "SPEC_A|SPEC_B" plays an A/B test: one arm drawn at random per game (ctx.memo.arm).
 // The engine's choice is checked against the request's legal options per slot; an illegal slot falls back to the
 // harness's heuristic choice (counted in `fallbacks`).
 const {spawn} = require('child_process');
@@ -73,17 +75,42 @@ function oppDid(lines, oppSide, turn) {
   return out;
 }
 
+/** "SPEC_A|SPEC_B": an A/B test, one arm drawn at random per game (ctx.memo.arm, "A" or "B", saved with the game). */
+function abPlayer(specs) {
+  // one arm per game, uniformly: 'A', 'B', 'C', ... in the order given
+  const arms = specs.map(single);
+  const names = specs.map((_, i) => String.fromCharCode(65 + i));
+  const choose = (request, ctx) => {
+    if (!ctx.memo.arm) ctx.memo.arm = names[Math.floor(Math.random() * arms.length)];
+    return arms[names.indexOf(ctx.memo.arm)].choose(request, ctx);
+  };
+  return {name: specs.join('|'), choose, stats: Object.fromEntries(names.map((n, i) => [n, arms[i].stats])),
+    close: () => Promise.all(arms.map(a => a.close()))};
+}
+
 function fromSpec(spec) {
+  const specs = spec.split('|');
+  return specs.length > 1 ? abPlayer(specs) : single(spec);
+}
+
+function single(spec) {
   const parts = spec.split(':').slice(1);
-  let ms = 300, mode = 'ots', threads = 1, dets = '', env = {};
+  let ms = 300, pvMs = null, mode = 'ots', threads = 1, dets = '', env = {};
   for (const p of parts) {
     if (/^\d+$/.test(p)) ms = +p;
+    else if (/^pv=\d+$/.test(p)) pvMs = +p.slice(3);   // team preview's search time (default 3 x MS)
     else if (p === 'ots' || p === 'cts') mode = p;
     else if (/^t\d+$/.test(p)) threads = +p.slice(1);
     else if (/^d\d+$/.test(p)) dets = ` dets ${p.slice(1)}`;
     else if (p.startsWith('u=')) env.VGC_USAGE = p.slice(2);   // this player's priors (closed sheets)
-    else if (p.startsWith('player=')) env.VGC_PLAYER = p.slice(7);
-    else if (p.startsWith('h=')) env.VGC_HUMAN = p.slice(2);   // this player's human policy file   // a fixed player instead of the search (mbp, sh)
+    else if (p.startsWith('player=')) env.VGC_PLAYER = p.slice(7).replace(/\//g, ':');   // '/' for ':' (search/300/pv=h)
+    else if (p.startsWith('h=')) env.VGC_HUMAN = p.slice(2);   // this player's human policy file
+    else if (p.startsWith('w=')) env.VGC_EVAL_WEIGHTS = p.slice(2);   // this player's value network file
+    else if (p.startsWith('pick=')) env.VGC_PICK = p.slice(5);   // mix | max | br: how the turn's choice is taken
+    else if (p.startsWith('pvpick=')) env.VGC_PICK_PREVIEW = p.slice(7);   // mix | max: the same for team preview
+    else if (p === 'crn') env.VGC_CRN = '1';   // common random numbers in the search's samples
+    else if (p === 'bring') env.VGC_BRING = '1';   // the preview model's odds for the opponent's unseen picks
+    else if (p === 'pn') env.VGC_PREVIEW_NET = '1';   // the preview search reads the human preview network
   }
   const eng = new Engine(env);
   const stats = {fallbacks: 0, decisions: 0, errors: 0};
@@ -111,13 +138,17 @@ function fromSpec(spec) {
         }
         ctx.memo.askedTurn = turn;
       }
-      const cmd = request.teamPreview ? `teampreview ${JSON.stringify(state)} movetime ${ms * 3} threads ${threads}`
+      const cmd = request.teamPreview ? `teampreview ${JSON.stringify(state)} movetime ${pvMs === null ? ms * 3 : pvMs} threads ${threads}`
         : `position ${JSON.stringify(state)}\ngo movetime ${ms} threads ${threads}${dets}`;
       const out = await eng.ask(cmd);
       const err = out.find(l => l.startsWith('info error'));
       if (err) { stats.errors++; if (process.env.ENGINE_DEBUG) console.error(err, JSON.stringify(state)); }
       const best = out.find(l => l.startsWith('bestmove'));
       choice = best ? best.slice(9).trim() : null;
+      // what the engine thought, per decision, for the game's record (ctx.memo.thinking: the ladder client saves it)
+      const turnLine = ctx.log().filter(l => l.startsWith('|turn|')).pop();
+      (ctx.memo.thinking ||= []).push({turn: turnLine ? +turnLine.slice(6) : 0, preview: !!request.teamPreview,
+        choice, info: out.filter(l => l.startsWith('info'))});
       if (choice === 'default') choice = null;
     } catch (e) {
       stats.errors++;
@@ -139,7 +170,11 @@ function fromSpec(spec) {
           require('fs').appendFileSync('/tmp/engine_illegal.jsonl', JSON.stringify({choice, legal, request, state: sb.build(request)}) + '\n');
         }
         const fb = (await fallback.choose(request, ctx)).split(',').map(s => s.trim());
-        choice = mine.map((c, i) => (legal[i] && legal[i].includes(c)) ? c : fb[i]).join(', ');
+        const merged = mine.map((c, i) => (legal[i] && legal[i].includes(c)) ? c : fb[i]);
+        // a kept slot and the fallback's slot can't switch to the same Pokémon (or both Mega Evolve)
+        const sw = merged.filter(c => c.startsWith('switch'));
+        const clash = new Set(sw).size < sw.length || merged.filter(c => c.endsWith(' mega')).length > 1;
+        choice = (clash ? fb : merged).join(', ');
         stats.fallbacks++;
       }
     }

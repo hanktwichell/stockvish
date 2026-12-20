@@ -4,15 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VGC game review</title>
-<meta name="claude:search" content="A game review tool for Pokémon VGC doubles (Champions, Regulation M-D): paste a Pokémon Showdown battle log and an engine replays every turn, charts each player's chance to win, and marks blunders, mistakes and inaccuracies beside the move it would have made. Like a chess engine's game analysis, for Showdown replays with open team sheets. White page with a yellow-highlighted key figure, a win-chance line chart and a turn-by-turn table.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A game review tool for Pokémon VGC doubles (Champions, Regulation M-D): paste a Pokémon Showdown battle log and an engine replays every turn, charts each player's chance to win, and marks blunders, mistakes and inaccuracies beside the move it would have made. Like a chess engine's game analysis, for Showdown replays with open team sheets. Part of Stockvish: a dark page with a blue key figure, a win-chance line chart and a turn-by-turn table.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--slate:light-dark(#55616d,#9aa7b3);--line:light-dark(#dde3e8,#2a333c);--panel:light-dark(#f3f5f7,#182028);--yel:#ffd84a;--p1:light-dark(#1f5fbf,#6ea3ff);--p2:light-dark(#c0392b,#ff7a6b);--bad:light-dark(#c0392b,#ff7a6b);--mid:light-dark(#d9822b,#ffb35c);--soft:light-dark(#9a7d0a,#e8c94a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0f1419;--ink:#e6edf3;--slate:#8b98a7;--line:#2b3643;--panel:#171e26;--panel2:#1e2731;--blue:#7cc4ec;--key:#7cc4ec;--p1:#7cc4ec;--p2:#e0505a;--bad:#e0505a;--mid:#f0a04b;--soft:#d9c46a;--good:#2fb67c}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;margin:0 0 6px;font-weight:700}
@@ -20,28 +17,28 @@ h2{font-size:24px;line-height:1.2;margin:0 0 12px}
 p{margin:0 0 10px;max-width:70ch}
 .sub{color:var(--slate)}
 #chart{width:100%;height:clamp(220px,38vh,380px);display:block}
-#chart text{font:13px Manrope,system-ui,sans-serif;fill:var(--slate)}
+#chart text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--slate)}
 .finding{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
 .finding h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .fig{padding:14px 16px;border-top:3px solid var(--line)}
 .fig b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05}
-.fig.key{background:var(--yel);color:#101418;border-top-color:var(--yel)}
+.fig.key{background:var(--key);color:#08121a;border-top-color:var(--key)}
 .fig small{display:block;color:inherit;opacity:.8;font-size:14px}
 .p1{color:var(--p1)}.p2{color:var(--p2)}
 form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
 textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;resize:vertical}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-select,button,label.file{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);cursor:pointer}
+select,button,label.file{background:var(--panel);font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.go{background:var(--blue);color:#08121a;border-color:var(--blue);cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 label.file{display:inline-flex;align-items:center;cursor:pointer}
 label.file input{position:absolute;opacity:0;width:1px;height:1px}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .prog{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-top:10px}
-.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.prog i{display:block;height:100%;width:0;background:var(--blue)}
 #status{color:var(--slate);font-size:14px;margin-top:6px;min-height:1.4em}
-.drop{outline:3px dashed var(--yel)}
+.drop{outline:3px dashed var(--blue)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;color:var(--slate);font-size:14px;border-bottom:2px solid var(--line);padding:8px 10px}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -54,12 +51,26 @@ i.blunder{background:var(--bad)}i.mistake{background:var(--mid)}i.inaccuracy{bac
 .teams{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--slate);font-size:14px;margin-top:4px}
 .note{font-size:14px;color:var(--slate)}
 footer{border-top:1px solid var(--line)}
+a{color:var(--blue)}
+header.top{border-bottom:1px solid var(--line);background:#0b1015;padding-inline:max(5vw,16px)}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand img{width:36px;height:36px}
+.wordmark{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1;color:#f2f6fa}
+.wordmark b{font-weight:800;color:var(--blue)}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+header nav a{color:var(--slate);text-decoration:none}
+header nav a:hover,header nav a[aria-current]{color:var(--ink)}
 @media(max-width:700px){.finding{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--slate)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../app/web/img/dracovish.png" alt=""><span class="wordmark">Stock<b>vish</b></span></a>
+  <nav><a href="../">Overview</a><a href="./" aria-current="page">Game review</a><a href="../teams/">Team ratings</a></nav>
+</div></header>
 <section class="band"><div class="wrap">
   <h1>VGC game review</h1>
   <p class="sub" id="lede">Player 1's chance to win, turn by turn, with every choice checked by the engine.</p>

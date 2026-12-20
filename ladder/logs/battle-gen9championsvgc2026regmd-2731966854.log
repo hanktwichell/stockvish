@@ -1,0 +1,136 @@
+|t:|1797787961
+|gametype|doubles
+|player|p1|Stockvishy|101|1519
+|player|p2|Opponent|102|1556
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1797787964
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|turn|1
+|
+|t:|1797787966
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1b: Raichu|Fake Out|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|move|p1a: Glimmora|Earth Power|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797787968
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Kommo-o
+|-resisted|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|60/100
+|-status|p2b: Kommo-o|par
+|move|p2a: Raichu|Zap Cannon|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|27/100 par
+|
+|-heal|p2b: Kommo-o|33/100 par|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797787971
+|move|p1b: Raichu|Focus Blast|p2b: Kommo-o
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|move|p2a: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|25/160
+|-status|p1a: Glimmora|par
+|move|p1a: Glimmora|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|3/100
+|
+|upkeep
+|
+|t:|1797787972
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1797787974
+|move|p1b: Raichu|Zap Cannon|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|73/100
+|-status|p2b: Rillaboom|par
+|move|p2a: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|42/137
+|move|p1a: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Raichu|50/137|[from] Grassy Terrain
+|-heal|p2a: Raichu|9/100|[from] Grassy Terrain
+|-heal|p1a: Glimmora|35/160 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797787974
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-enditem|p2b: Primarina|Grassy Seed
+|-boost|p2b: Primarina|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797787976
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Raichu|Zap Cannon|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Raichu|Focus Blast|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|
+|-heal|p1b: Raichu|58/137|[from] Grassy Terrain
+|-heal|p2a: Raichu|15/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797787980
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Raichu|Zap Cannon|p2a: Raichu
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Stockvishy

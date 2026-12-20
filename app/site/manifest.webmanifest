@@ -1,0 +1,15 @@
+{
+  "name": "Stockvish — VGC Engine",
+  "short_name": "Stockvish",
+  "description": "Pokémon VGC team finder, lead advisor and best-move engine.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1015",
+  "theme_color": "#0b1015",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,281 @@
+/**
+ * The app's JSON API, independent of transport: the local server (src/server.ts) calls it over
+ * HTTP, and the static web build calls it inside a Web Worker. Long-running work (team search,
+ * previews, move search, reviews) runs as jobs the UI polls.
+ */
+import { listVgcFormats, getFormat } from './data/formats.ts';
+import { loadUsage } from './data/usage.ts';
+import { loadCurated } from './data/curated.ts';
+import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts';
+import { findTeams } from './engine/teamfinder.ts';
+import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
+import { boardReport } from './engine/report.ts';
+import { parseReplay, loadReplaySource } from './data/replay.ts';
+import { inferReplaySets } from './engine/replay-board.ts';
+import { reviewGame, type RustReview } from './engine/review.ts';
+import type { RustEngine } from './engine/rust-search.ts';
+import { reviewPlayer } from './engine/profile.ts';
+import { bestMove } from './engine/search.ts';
+import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
+import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
+import { toID, type PokemonSet } from './ps.ts';
+import type { Board } from './engine/types.ts';
+
+export { loadUsage, listVgcFormats };
+
+/**
+ * Where reviews get the Engine project's simulator: the local server hands over a child process
+ * (RustHost), the web build a nested Worker. Null when no engine build is around.
+ */
+let rustProvider: (() => Promise<RustEngine | null>) | null = null;
+export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
+const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
+/** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
+async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
+  if (body.engine !== 'rust') return undefined;
+  if (!getFormat(formatId).champions) throw new Error('The Rust engine covers Pokémon Champions regulations only. Pick the Stockvish TS engine for this game.');
+  const engine = await rustProvider?.();
+  if (!engine) throw new Error("The Rust engine isn't built here. Pick the Stockvish TS engine, or build it (cd engine/web && node build.js).");
+  return { engine, ms: Number(body.ms) || RUST_MS[body.quality] || RUST_MS.fast };
+}
+
+interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number }
+const jobs = new Map<string, Job>();
+let queue: Promise<void> = Promise.resolve();
+let jobCounter = 0;
+
+function startJob(kind: string, fn: (progress: (msg: string, frac: number) => void) => Promise<unknown>): Job {
+  const job: Job = { id: `${Date.now().toString(36)}-${++jobCounter}`, kind, status: 'queued', progress: 0, message: 'Waiting…', created: Date.now() };
+  jobs.set(job.id, job);
+  // One job at a time: they all share the simulation workers.
+  queue = queue.then(async () => {
+    job.status = 'running';
+    job.message = 'Starting…';
+    try {
+      job.result = await fn((msg, frac) => { job.message = msg; job.progress = frac; });
+      job.status = 'done';
+      job.progress = 1;
+    } catch (e) {
+      job.status = 'error';
+      job.error = (e as Error).message;
+      if (typeof process !== 'undefined' && process.env?.VGC_DEBUG) console.error(e);
+    }
+  });
+  // Forget old jobs.
+  for (const [id, j] of jobs) if (Date.now() - j.created > 3600e3) jobs.delete(id);
+  return job;
+}
+
+/** Parsed replays by source text, so loading and reviewing the same game doesn't fetch it twice. */
+const replays = new Map<string, Promise<{ replay: ReturnType<typeof parseReplay>; formatId: string; factory: SetFactory }>>();
+function loadReplay(source: string) {
+  const key = source.trim();
+  if (!replays.has(key)) {
+    const p = (async () => {
+      const src = await loadReplaySource(key);
+      const replay = parseReplay(src.log, src);
+      let format;
+      try { format = getFormat(replay.formatId); } catch {
+        try { format = getFormat(replay.formatId.replace(/bo3$/, '')); } catch {
+          throw new Error(`Stockvish doesn't support ${replay.formatName || replay.formatId || 'this format'} (only VGC regulations from 2024 on).`);
+        }
+      }
+      if (!replay.turns.length) throw new Error('That log has no turns yet.');
+      replay.formatId = format.id;
+      return { replay, formatId: format.id, factory: await factoryFor(format.id) };
+    })();
+    p.catch(() => replays.delete(key));
+    replays.set(key, p);
+    if (replays.size > 20) replays.delete(replays.keys().next().value!);
+  }
+  return replays.get(key)!;
+}
+
+const replayLists = new Map<string, { at: number; list: unknown[] }>();
+const factories = new Map<string, SetFactory>();
+async function factoryFor(formatId: string): Promise<SetFactory> {
+  const id = getFormat(formatId).id;
+  let f = factories.get(id);
+  if (!f) {
+    f = new SetFactory(id, await loadUsage(id));
+    factories.set(id, f);
+  }
+  return f;
+}
+
+function setSummary(s: PokemonSet, dex: any) {
+  const sp = dex.species.get(s.species);
+  const item = s.item ? dex.items.get(s.item) : null;
+  const megaForme = item?.megaStone ? (item.megaStone[sp.name] || Object.values(item.megaStone)[0]) : null;
+  return {
+    species: sp.name, item: s.item, ability: s.ability, moves: s.moves, teraType: s.teraType, nature: s.nature, evs: s.evs,
+    types: sp.types, megaForme, canMega: !!megaForme, spriteId: sp.spriteid,
+  };
+}
+
+async function parseTeamFor(formatId: string, paste: string) {
+  const f = await factoryFor(formatId);
+  const team = importTeam(paste).map(s => ({ ...s, name: s.name || s.species }));
+  const problems = validateTeam(formatId, team);
+  return { team, summaries: team.map(s => setSummary(s, f.dex)), problems };
+}
+
+/**
+ * One API call. `query` carries GET parameters; `body` the parsed JSON of a POST. Returns the
+ * response status and JSON body; anything thrown becomes a 500 with its message.
+ */
+export async function handleApi(method: string, p: string, query: URLSearchParams, body: any = {}): Promise<{ status: number; body: unknown }> {
+  const send = (status: number, b: unknown) => ({ status, body: b });
+  if (method === 'GET' && p === '/api/formats') {
+    return send(200, listVgcFormats().map(f => ({ id: f.id, name: f.name, tera: f.tera, mega: f.mega, champions: f.champions })));
+  }
+  if (method === 'GET' && p === '/api/species') {
+    const formatId = query.get('format') || listVgcFormats()[0].id;
+    const f = await factoryFor(formatId);
+    const usage = f.usage;
+    const popular = (usage?.entries || []).map(e => ({ name: e.species, usage: Math.round(e.usage * 1000) / 10 })).slice(0, 200);
+    const all: string[] = [];
+    for (const sp of f.dex.species.all()) {
+      if (!sp.exists || sp.isNonstandard && sp.isNonstandard !== 'Past' || sp.battleOnly) continue;
+      if (f.isLegalSpecies(sp.name)) all.push(sp.name);
+    }
+    return send(200, {
+      popular, all,
+      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom } : null,
+    });
+  }
+  if (method === 'GET' && p === '/api/curated') {
+    // Tournament teams for the regulation (from teambuilder/), with each Mega's stone filled in so
+    // "use as opponent" starts from the right item.
+    const formatId = getFormat(query.get('format') || '').id;
+    const c = await loadCurated(formatId);
+    if (!c) return send(200, null);
+    const dex = (await factoryFor(formatId)).dex;
+    const events = c.events.map(e => ({
+      ...e,
+      teams: e.teams.map(t => ({
+        ...t,
+        items: t.pokemon.map(sp => {
+          const forme = t.megaForms.find(f => dex.species.get(f).baseSpecies === dex.species.get(sp).baseSpecies);
+          return forme ? dex.species.get(forme).requiredItem || '' : '';
+        }),
+      })),
+    }));
+    return send(200, { ...c, events });
+  }
+  if (method === 'POST' && p === '/api/parse-team') {
+        return send(200, await parseTeamFor(body.format, body.paste || ''));
+  }
+  if (method === 'POST' && p === '/api/likely-sets') {
+    // Closed team sheets: most likely sets for a list of species (with any revealed info).
+        const f = await factoryFor(body.format);
+    const used = new Set<string>();
+    const sets = (body.species as string[]).map((name, i) => {
+      const set = f.likelySet(name, body.known?.[i] || {}, used);
+      if (set.item) used.add(toID(set.item));
+      return set;
+    });
+    return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
+  }
+  if (method === 'POST' && p === '/api/jobs/teams') {
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, exclude: body.exclude }, prog));
+    return send(200, { id: job.id });
+  }
+  if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {
+        const f = await factoryFor(body.format);
+    const mine: PokemonSet[] = body.myTeam;
+    let theirs: PokemonSet[] = body.oppTeam;
+    if (body.sheets === 'closed') {
+      const used = new Set<string>();
+      theirs = theirs.map(s => {
+        const set = f.likelySet(s.species, {}, used);
+        if (set.item) used.add(toID(set.item));
+        return set;
+      });
+    }
+    if (p === '/api/engine-preview') {
+      // Team preview for the Engine project's simulator, plus our matchup table (fast: calcs only).
+      // `theirs` is the same preview from the opponent's chair (their likely sets on closed sheets), for their likely pick.
+      const sheets = body.sheets === 'closed' ? 'closed' : 'open';
+      return send(200, { ...previewPosition(body.format, mine, theirs, sheets, f), theirs: previewPosition(body.format, theirs, mine, sheets, f), table: tableForUi(matchupTable(body.format, mine, theirs)) });
+    }
+    const job = startJob('preview', prog => analysePreview(body.format, mine, theirs, body.quality, prog));
+    return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/jobs/move') {
+        const board: Board = body.board;
+    // body.policy: the Engine's human-play model for both sides ({self, opp}: its `policy` answers),
+    // used as a prior. Mapped to our labels here, from the same position the page sent the Engine.
+    let prior: SearchOptions['prior'];
+    if (body.policy?.self || body.policy?.opp) {
+      const pos = positionLog(board, await factoryFor(board.formatId));
+      prior = {
+        self: body.policy.self ? priorFromPolicy(pos, 'self', body.policy.self) : undefined,
+        opp: body.policy.opp ? priorFromPolicy(pos, 'opp', body.policy.opp) : undefined,
+        oppWeight: PRIOR_WEIGHTS.opp, selfWeight: PRIOR_WEIGHTS.self,
+      };
+    }
+    const job = startJob('move', prog => bestMove(board, body.quality, prog, { prior }));
+    return send(200, { id: job.id });
+  }
+  if (method === 'GET' && p === '/api/replays') {
+    // Highest-rated public replays for a regulation, from Showdown's replay search (cached 10 minutes).
+    const format = getFormat(query.get('format') || '').id;
+    const hit = replayLists.get(format);
+    if (hit && Date.now() - hit.at < 600_000) return send(200, hit.list);
+    const r = await fetch(`https://replay.pokemonshowdown.com/search.json?format=${format}&sort=rating`);
+    if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
+    const list = ((await r.json()) as any[]).filter(x => !x.password && !x.private).slice(0, 30)
+      .map(x => ({ id: x.id, players: x.players, rating: x.rating || null, uploadtime: x.uploadtime }));
+    replayLists.set(format, { at: Date.now(), list });
+    return send(200, list);
+  }
+  if (method === 'POST' && p === '/api/import-replay') {
+        const { replay, formatId, factory } = await loadReplay(String(body.source || ''));
+    const pastes = inferReplaySets(replay, factory).map(exportTeam);
+    return send(200, { ...replay, formatId, pastes, inferred: [!replay.sets[0], !replay.sets[1]] });
+  }
+  if (method === 'POST' && p === '/api/jobs/review') {
+        const { replay, factory } = await loadReplay(String(body.source || ''));
+    const side = body.side === 1 ? 1 : 0;
+    const rust = await rustFor(body, replay.formatId);
+    const job = startJob('review', prog => reviewGame(replay, side, factory, body.quality || 'fast', prog, Infinity, rust));
+    return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/jobs/player-review') {
+    // Review a player's most recent public games in a regulation and sum up their habits.
+        const player = String(body.player || '').trim();
+    const user = player.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!user) throw new Error('Type a Showdown username.');
+    const format = getFormat(String(body.format || '')).id;
+    const count = Math.min(20, Math.max(1, Number(body.count) || 5));
+    const rust = await rustFor(body, format);
+    const job = startJob('player-review', async prog => {
+      prog('Finding their games', 0);
+      const r = await fetch(`https://replay.pokemonshowdown.com/search.json?user=${encodeURIComponent(user)}&format=${format}`);
+      if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
+      const found = ((await r.json()) as any[]).filter(x => !x.password && !x.private).slice(0, count);
+      if (!found.length) throw new Error(`No public ${getFormat(format).name} replays found for ${player}.`);
+      return reviewPlayer(player, found.map(x => ({ id: x.id, load: () => loadReplay(x.id) })), body.quality || 'fast', prog, rust);
+    });
+    return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/engine-position') {
+    // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
+    const board: Board = body.board;
+    return send(200, positionLog(board, await factoryFor(board.formatId)));
+  }
+  if (method === 'POST' && p === '/api/report') {
+    // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.
+        const board: Board = body.board;
+    return send(200, boardReport(board, await factoryFor(board.formatId), { crit: !!body.crit }));
+  }
+  const m = /^\/api\/jobs\/([\w-]+)$/.exec(p);
+  if (method === 'GET' && m) {
+    const job = jobs.get(m[1]);
+    if (!job) return send(404, { error: 'No such job' });
+    return send(200, job);
+  }
+  return send(404, { error: 'Not found' });
+}
+

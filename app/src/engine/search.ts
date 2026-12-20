@@ -12,6 +12,7 @@ import { createBattle, serializeBattle } from './state.ts';
 import { jointActions, describeAction, type JointAction } from './choices.ts';
 import { policyChoice } from './policy.ts';
 import { solveZeroSum } from './nash.ts';
+import { labelKey } from './position-log.ts';
 import { getPool } from './pool.ts';
 import { buildWorlds, validateBoard } from './worlds.ts';
 import { SetFactory, makeRng } from '../data/sets.ts';
@@ -22,6 +23,12 @@ import { clearDamageCache } from './eval.ts';
 import type { PairItem } from './sim.ts';
 
 export type Quality = 'fast' | 'normal' | 'deep';
+
+/**
+ * Weights for a human-play prior (SearchOptions.prior) when the caller gives none, from the shared
+ * Reg M-D benchmark (docs/BENCHMARKS.md, "Human-play prior").
+ */
+export const PRIOR_WEIGHTS = { opp: 0.7, self: 0 };
 interface Preset {
   worldsOpen: number; worldsClosed: number; k: number; seeds: number; oracle: number; rollouts: number;
   /** Second-turn lookahead: how many of our top plays, against how many likely replies, with k×k turn-2 games. */
@@ -52,6 +59,13 @@ export interface SearchOptions {
   top?: number;
   /** Always evaluate plays whose labels satisfy this (e.g. the play made in a replay), even if screening would drop them. */
   include?: (labels: string[]) => boolean;
+  /**
+   * A model of human play (e.g. the Engine project's policy op), keyed by labelKey(labels).
+   * opp: the opponent's mix becomes (1 - oppWeight) x equilibrium + oppWeight x this.
+   * self: each of our plays gets selfWeight x its probability (x100, in score points) when ranking.
+   * Its likeliest plays are added to the candidates.
+   */
+  prior?: { opp?: Record<string, number>; self?: Record<string, number>; oppWeight?: number; selfWeight?: number };
 }
 export interface OppPrediction { labels: string[]; prob: number }
 export interface SearchResult {
@@ -76,6 +90,9 @@ interface WorldState {
   cols: string[];
   cells: Map<string, number>;
   nash?: { row: number[]; col: number[]; value: number };
+  /** Human prior over the opponent's plays (by label key) and its weight in their mix. */
+  prior?: Record<string, number>;
+  priorWeight?: number;
 }
 
 const toScore = (v: number) => Math.round((v + 1) * 500) / 10;
@@ -93,6 +110,8 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   const concrete = buildWorlds(board, factory, nWorlds, (board.turn || 1) * 31 + 7);
   const pool = getPool();
   const notes: string[] = [];
+  if (opts.prior?.opp && opts.prior.oppWeight) notes.push(`The opponent's likely plays blend the game-theory mix (${Math.round((1 - opts.prior.oppWeight) * 100)}%) with a model of how people play (${Math.round(opts.prior.oppWeight * 100)}%, the Engine project's).`);
+  if (opts.prior?.self && opts.prior.selfWeight) notes.push('Plays people usually pick in this spot get a small bonus (the same model).');
   if (usage?.borrowedFrom) notes.push(`No usage stats for this regulation yet; opponent sets inferred from ${usage.borrowedFrom}.`);
   let sims = 0;
   let seedCounter = 1;
@@ -115,7 +134,8 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     const opp = jointActions(battle, 1);
     const lab = (side: number, js: JointAction[]) => new Map(js.map(j => [j.choice, j.actions.map(a => describeAction(battle, side, a))]));
     const json = serializeBattle(battle);
-    return { json, key: `w${t0}-${i}`, mine, opp, labelsMine: lab(0, mine), labelsOpp: lab(1, opp), rows: [], cols: [], cells: new Map() };
+    return { json, key: `w${t0}-${i}`, mine, opp, labelsMine: lab(0, mine), labelsOpp: lab(1, opp), rows: [], cols: [], cells: new Map(),
+      prior: opts.prior?.opp, priorWeight: opts.prior?.oppWeight ?? 0 };
   });
 
   const totalSteps = worlds.length * (2 + preset.oracle) + 2;
@@ -176,6 +196,14 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     w.rows = pickCandidates(mineScores, preset.k + TUNE.kBonus, d0);
     if (opts.include) for (const j of w.mine) if (!w.rows.includes(j.choice) && opts.include(w.labelsMine.get(j.choice) || [])) w.rows.push(j.choice);
     w.cols = pickCandidates(oppScores, preset.k, d1);
+    // The human model's likeliest plays on both sides are always in the game.
+    const addLikely = (prior: Record<string, number> | undefined, js: JointAction[], labels: Map<string, string[]>, list: string[]) => {
+      if (!prior) return;
+      js.map(j => ({ c: j.choice, p: prior[labelKeyOf(labels.get(j.choice))] || 0 })).filter(x => x.p >= 0.03)
+        .sort((a, b) => b.p - a.p).slice(0, 4).forEach(x => { if (!list.includes(x.c)) list.push(x.c); });
+    };
+    addLikely(opts.prior?.opp, w.opp, w.labelsOpp, w.cols);
+    addLikely(opts.prior?.self, w.mine, w.labelsMine, w.rows);
 
     // 2. Payoff matrix + 3. double oracle.
     await fillMatrix(w, runPairs, preset.seeds);
@@ -207,9 +235,10 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     let exp = 0, worst = Infinity, mix = 0;
     for (const w of worlds) {
       const support = supportCols(w);
+      const probs = oppProbs(w);
       let v = 0, tot = 0;
       for (const c of support) {
-        const p = w.nash!.col[w.cols.indexOf(c)];
+        const p = probs[w.cols.indexOf(c)];
         const cell = w.cells.get(`${r}|${c}`);
         if (cell === undefined || Number.isNaN(cell)) continue;
         v += p * cell; tot += p;
@@ -225,7 +254,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   }).sort((a, b) => b.score - a.score || b.mix - a.mix);
 
   // 4. Second-turn lookahead for the leading plays.
-  let oppMix = worlds.map(w => ({ w, cols: w.cols, probs: w.nash!.col }));
+  let oppMix = worlds.map(w => ({ w, cols: w.cols, probs: oppProbs(w) }));
   const forced = opts.include ? ranked.filter(r => opts.include!(r.labels)).map(r => r.choice) : [];
   const la = await lookahead(worlds, ranked, preset, pool, (c, s) => TUNE.crn ? crnSeed(c, s + 101) : seedCounter++, () => progress('Looking two turns ahead'), forced);
   if (la) {
@@ -233,6 +262,13 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     oppMix = la.oppMix;
     ranked = la.ranked;
     notes.push(`Looked two turns ahead for the top ${la.rows} plays against the opponent's ${la.cols} likeliest replies.`);
+  }
+
+  // Human prior on our own plays: a bonus in score points, then re-rank.
+  const selfPrior = opts.prior?.self, beta = opts.prior?.selfWeight ?? 0;
+  if (selfPrior && beta > 0) {
+    const adj = (r: RankedAction) => r.score + beta * 100 * (selfPrior[labelKeyOf(r.labels)] || 0);
+    ranked = [...ranked].sort((a, b) => adj(b) - adj(a));
   }
 
   // 5. Win chances for the leading options by playing games out.
@@ -243,7 +279,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     const per = Math.max(4, Math.round(preset.rollouts / worlds.length));
     for (const w of worlds) {
       const rng = makeRng(seedCounter++);
-      const cols = w.cols, probs = w.nash!.col;
+      const cols = w.cols, probs = oppProbs(w);
       for (let i = 0; i < per; i++) {
         let x = rng(), ci = 0;
         while (ci < probs.length - 1 && (x -= probs[ci]) > 0) ci++;
@@ -289,8 +325,20 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   };
 }
 
+/** The opponent's mix in a world: its equilibrium, blended with the human prior when one is given. */
+function oppProbs(w: WorldState): number[] {
+  const nash = w.nash!.col;
+  const pr = w.prior, lam = w.priorWeight || 0;
+  if (!pr || lam <= 0) return nash;
+  const raw = w.cols.map(c => pr[labelKeyOf(w.labelsOpp.get(c))] || 0);
+  const tot = raw.reduce((a, b) => a + b, 0);
+  if (!tot) return nash;
+  return nash.map((p, i) => (1 - lam) * p + lam * raw[i] / tot);
+}
+const labelKeyOf = (l: string[] | undefined) => labelKey(l || []);
+
 function supportCols(w: WorldState): string[] {
-  const idx = w.nash!.col.map((p, i) => [p, i] as [number, number]).filter(([p]) => p > 0).sort((a, b) => b[0] - a[0]).slice(0, 6);
+  const idx = oppProbs(w).map((p, i) => [p, i] as [number, number]).filter(([p]) => p > 0).sort((a, b) => b[0] - a[0]).slice(0, 6);
   return idx.map(([, i]) => w.cols[i]);
 }
 
@@ -374,6 +422,10 @@ async function lookahead(worlds: WorldState[], ranked: RankedAction[], preset: P
       return v1 === undefined || Number.isNaN(v1) ? v2 : (1 - lam) * v1 + lam * v2;
     }));
     const sub = solveZeroSum(m, 2000);
+    if (w.prior && w.priorWeight) {
+      const raw = cols.map(c => w.prior![labelKeyOf(w.labelsOpp.get(c))] || 0), tot = raw.reduce((a, b) => a + b, 0);
+      if (tot) sub.col = sub.col.map((p, j) => (1 - w.priorWeight!) * p + w.priorWeight! * raw[j] / tot);
+    }
     R.forEach((r, i) => {
       const a = agg.get(r)!;
       a.exp += cols.reduce((t, _, j) => t + sub.col[j] * m[i][j], 0);

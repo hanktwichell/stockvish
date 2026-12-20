@@ -1,0 +1,298 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731960820",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:16:34.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731960820",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1356,
+  "ratingAfter": 1380,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Kingambit",
+   "Staraptor",
+   "Glimmora",
+   "Ninetales-Alola"
+  ],
+  "leads": [
+   "Kingambit",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Spiky Shield",
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1422,
+  "preview": [
+   "Blaziken",
+   "Latios",
+   "Rillaboom",
+   "Farigiraf",
+   "Primarina",
+   "Kingambit"
+  ],
+  "brought": [
+   "Blaziken",
+   "Farigiraf",
+   "Primarina",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Blaziken",
+   "Farigiraf"
+  ],
+  "revealed": [
+   {
+    "species": "Blaziken",
+    "moves": [
+     "Detect",
+     "Close Combat"
+    ],
+    "item": "Blazikenite",
+    "ability": "Speed Boost",
+    "mega": "Blaziken-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Thunderbolt"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Dazzling Gleam",
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "High Horsepower",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4612",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.759",
+    "oppbring {\"mons\":[{\"name\":\"Blaziken\",\"lead\":0.544,\"bring\":0.874},{\"name\":\"Latios\",\"lead\":0.443,\"bring\":0.639},{\"name\":\"Rillaboom\",\"lead\":0.301,\"bring\":0.580},{\"name\":\"Farigiraf\",\"lead\":0.478,\"bring\":0.734},{\"name\":\"Primarina\",\"lead\":0.127,\"bring\":0.675},{\"name\":\"Kingambit\",\"lead\":0.106,\"bring\":0.497}],\"leads\":[{\"lead\":[\"Blaziken\",\"Latios\"],\"p\":0.206},{\"lead\":[\"Blaziken\",\"Farigiraf\"],\"p\":0.142},{\"lead\":[\"Latios\",\"Farigiraf\"],\"p\":0.142},{\"lead\":[\"Blaziken\",\"Rillaboom\"],\"p\":0.114},{\"lead\":[\"Rillaboom\",\"Farigiraf\"],\"p\":0.109}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4612",
+     "p": 0.516
+    },
+    {
+     "choice": "team 1624",
+     "p": 0.464
+    },
+    {
+     "choice": "team 2645",
+     "p": 0.018
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2, move 3 1 mega",
+   "engine": true,
+   "info": [
+    "sims 49425 rows 70 cols 46 dets 4 value 0.806 time 2036 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 1 mega",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 56647 rows 70 cols 35 dets 4 value 0.520 time 2028 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.943
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.049
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 145360 rows 2 cols 1 dets 4 value 0.974 time 2000 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, move 4",
+   "engine": true,
+   "info": [
+    "sims 112216 rows 55 cols 40 dets 4 value 0.969 time 2005 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 111469 rows 41 cols 30 dets 4 value 0.988 time 2004 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 3, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 164424 rows 24 cols 6 dets 4 value 1.000 time 2001 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.2
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.2
+    },
+    {
+     "choice": "move 3 -2, move 2 1",
+     "p": 0.2
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.2
+    },
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 0.2
+    }
+   ]
+  }
+ ]
+}

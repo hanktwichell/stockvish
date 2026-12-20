@@ -1,0 +1,145 @@
+|t:|1797792419
+|gametype|doubles
+|player|p1|Opponent|169|1417
+|player|p2|Stockvishy|101|1570
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Meowscarada, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Runerigus, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797792423
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Meowscarada|Meowscarada, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797792426
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Meowscarada|Triple Axel|p2b: Garchomp
+|-start|p1a: Meowscarada|typechange|Ice|[from] ability: Protean
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|147/183
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|73/183
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-hitcount|p2: Garchomp|3
+|move|p2a: Basculegion|Wave Crash|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1797792427
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1797792428
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Meowscarada|Triple Axel|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|194/205
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|171/205
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|134/205
+|-hitcount|p2a: Basculegion|3
+|move|p2a: Basculegion|Wave Crash|p1b: Indeedee
+|-damage|p1b: Indeedee|27/100
+|-damage|p2a: Basculegion|100/205|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-damage|p2a: Basculegion|58/205|[from] Recoil
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797792431
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Meowscarada|Triple Axel|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|41/205
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|17/205
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-hitcount|p2: Basculegion|3
+|move|p2b: Floette|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1797792432
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1797792434
+|move|p2a: Rillaboom|Fake Out|p1a: Meowscarada
+|-damage|p1a: Meowscarada|77/100
+|cant|p1a: Meowscarada|flinch
+|move|p1b: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|25/204
+|-damage|p2b: Floette|125/173
+|-damage|p1b: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Floette|Moonblast|p1a: Meowscarada
+|-damage|p1a: Meowscarada|0 fnt
+|faint|p1a: Meowscarada
+|
+|-heal|p1b: Heatran|96/100|[from] Grassy Terrain
+|-heal|p2b: Floette|135/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|37/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797792434
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-block|p2a: Rillaboom|ability: Flower Veil|[of] p2b: Floette
+|-unboost|p2b: Floette|atk|1
+|turn|5
+|
+|t:|1797792435
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Brave Bird|p2b: Floette
+|-damage|p2b: Floette|14/173
+|-damage|p1a: Staraptor|79/100|[from] Recoil
+|move|p1b: Heatran|Heat Wave|p2b: Floette|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Floette|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Floette
+|-damage|p1b: Heatran|86/100|[from] item: Life Orb
+|
+|win|Opponent

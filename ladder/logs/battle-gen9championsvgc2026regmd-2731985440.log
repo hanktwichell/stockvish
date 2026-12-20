@@ -1,0 +1,122 @@
+|t:|1797790869
+|gametype|doubles
+|player|p1|Stockvishy|101|1511
+|player|p2|Opponent|265|1589
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797790912
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|170/170
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1797790931
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|83/100
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797790950
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Annihilape|Rage Fist|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|upkeep
+|
+|t:|1797790951
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|3
+|
+|t:|1797790969
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Milotic|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Milotic|75/100
+|move|p1b: Annihilape|Drain Punch|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|upkeep
+|
+|t:|1797790970
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|4
+|
+|t:|1797790985
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Excadrill|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|17/100
+|move|p1b: Annihilape|Drain Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|turn|5
+|
+|t:|1797790990
+|move|p1a: Salamence|Hyper Voice|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|64/100
+|move|p1b: Annihilape|Drain Punch|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Stockvishy

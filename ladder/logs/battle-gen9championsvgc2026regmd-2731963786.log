@@ -1,0 +1,132 @@
+|t:|1797787481
+|gametype|doubles
+|player|p1|Opponent|akari|1451
+|player|p2|Stockvishy|101|1450
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Zoroark-Hisui, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Rotom-Heat, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797787537
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797787549
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|23/100
+|-status|p1b: Indeedee|par
+|move|p2a: Glimmora|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Raichu|4/137
+|
+|upkeep
+|
+|t:|1797787570
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|2
+|
+|t:|1797787588
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Glimmora
+|-resisted|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|32/100
+|-status|p1b: Sneasler|par
+|
+|upkeep
+|
+|t:|1797787591
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1797787605
+|move|p2b: Raichu|Zap Cannon|p1a: Gardevoir
+|-damage|p1a: Gardevoir|48/100
+|-status|p1a: Gardevoir|par
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|16/150
+|move|p2a: Ninetales|Blizzard|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|18/100 par
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p1a: Gardevoir|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797787616
+|switch|p1b: Rotom|Rotom-Heat, L50|100/100
+|turn|4
+|
+|t:|1797787628
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Rotom
+|-damage|p1b: Rotom|31/100
+|move|p1b: Rotom|Electroweb|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797787631
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|5
+|
+|t:|1797787644
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Rotom
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Rotom|0 fnt
+|faint|p1b: Rotom
+|move|p2a: Ninetales|Blizzard|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|win|Stockvishy

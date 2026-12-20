@@ -1,0 +1,233 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731959341-lsva5s7ngnd0mj12svlfie5b6f03v50pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:12:30.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1227,
+  "ratingAfter": 1249,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Staraptor"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power",
+     "Spiky Shield"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1189,
+  "preview": [
+   "Regidrago",
+   "Regieleki",
+   "Sneasler",
+   "Absol",
+   "Heatran",
+   "Greninja"
+  ],
+  "brought": [
+   "Regieleki",
+   "Sneasler",
+   "Regidrago",
+   "Greninja"
+  ],
+  "leads": [
+   "Regieleki",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Explosion"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide"
+    ],
+    "item": "Chilan Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Greninja",
+    "moves": [
+     "Dark Pulse"
+    ],
+    "item": "Greninjite",
+    "ability": null,
+    "mega": "Greninja-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1256",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.503",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.331,\"bring\":0.707},{\"name\":\"Regieleki\",\"lead\":0.306,\"bring\":0.650},{\"name\":\"Sneasler\",\"lead\":0.466,\"bring\":0.741},{\"name\":\"Absol\",\"lead\":0.281,\"bring\":0.574},{\"name\":\"Heatran\",\"lead\":0.259,\"bring\":0.550},{\"name\":\"Greninja\",\"lead\":0.357,\"bring\":0.777}],\"leads\":[{\"lead\":[\"Sneasler\",\"Absol\"],\"p\":0.124},{\"lead\":[\"Sneasler\",\"Greninja\"],\"p\":0.107},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.103},{\"lead\":[\"Regieleki\",\"Greninja\"],\"p\":0.078},{\"lead\":[\"Regieleki\",\"Sneasler\"],\"p\":0.076}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1256",
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 58348 rows 61 cols 70 dets 4 value 0.476 time 2030 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.542
+    },
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.227
+    },
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.198
+    },
+    {
+     "choice": "move 1, move 4",
+     "p": 0.033
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 153056 rows 2 cols 2 dets 4 value 0.662 time 2000 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2 mega, move 4",
+   "engine": true,
+   "info": [
+    "sims 81545 rows 55 cols 35 dets 4 value 0.777 time 2008 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 4",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 83528 rows 19 cols 5 dets 4 value 0.970 time 2001 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 1
+    }
+   ]
+  }
+ ]
+}

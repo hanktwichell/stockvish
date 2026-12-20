@@ -1,0 +1,300 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732000080",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:59:15.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732000080",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1563,
+  "ratingAfter": 1553,
+  "preview": [
+   "Raichu",
+   "Salamence",
+   "Rillaboom",
+   "Heatran",
+   "Sneasler",
+   "Gholdengo"
+  ],
+  "brought": [
+   "Raichu",
+   "Heatran",
+   "Salamence",
+   "Gholdengo"
+  ],
+  "leads": [
+   "Raichu",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Flash Cannon",
+     "Heat Wave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Tailwind",
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Make It Rain"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1755,
+  "preview": [
+   "Regidrago",
+   "Metagross",
+   "Kingambit",
+   "Dragonite",
+   "Whimsicott",
+   "Gengar"
+  ],
+  "brought": [
+   "Regidrago",
+   "Gengar",
+   "Dragonite",
+   "Kingambit"
+  ],
+  "leads": [
+   "Regidrago",
+   "Gengar"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [
+     "Shadow Ball"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Extreme Speed"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1426",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.863",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.395,\"bring\":0.890},{\"name\":\"Metagross\",\"lead\":0.262,\"bring\":0.474},{\"name\":\"Kingambit\",\"lead\":0.260,\"bring\":0.889},{\"name\":\"Dragonite\",\"lead\":0.190,\"bring\":0.376},{\"name\":\"Whimsicott\",\"lead\":0.573,\"bring\":0.937},{\"name\":\"Gengar\",\"lead\":0.320,\"bring\":0.434}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Gengar\"],\"p\":0.146},{\"lead\":[\"Metagross\",\"Whimsicott\"],\"p\":0.134},{\"lead\":[\"Regidrago\",\"Whimsicott\"],\"p\":0.133},{\"lead\":[\"Regidrago\",\"Gengar\"],\"p\":0.086},{\"lead\":[\"Dragonite\",\"Whimsicott\"],\"p\":0.086}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1426",
+     "p": 0.466
+    },
+    {
+     "choice": "team 1456",
+     "p": 0.286
+    },
+    {
+     "choice": "team 1425",
+     "p": 0.246
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2 mega, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 34155 rows 54 cols 54 dets 4 value 0.483 time 828 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1 mega, move 1",
+     "p": 0.366
+    },
+    {
+     "choice": "move 2 2 mega, move 3 1",
+     "p": 0.35
+    },
+    {
+     "choice": "move 2 1 mega, move 3 1",
+     "p": 0.239
+    },
+    {
+     "choice": "move 1 1 mega, switch 3",
+     "p": 0.045
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 53514 rows 2 cols 1 dets 4 value 0.052 time 805 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3, move 1",
+   "engine": true,
+   "info": [
+    "sims 36460 rows 30 cols 47 dets 4 value 0.105 time 811 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 39318 rows 29 cols 47 dets 4 value 0.111 time 814 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 1",
+   "engine": true,
+   "info": [
+    "sims 37139 rows 32 cols 33 dets 4 value 0.053 time 803 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.591
+    },
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.368
+    },
+    {
+     "choice": "move 2 2, move 1",
+     "p": 0.041
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 1",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  }
+ ]
+}

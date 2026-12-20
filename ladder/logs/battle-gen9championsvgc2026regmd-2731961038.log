@@ -1,0 +1,163 @@
+|t:|1797787031
+|gametype|doubles
+|player|p1|Stockvishy|101|1403
+|player|p2|Opponent|101|1402
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797787034
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797787038
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|8/100
+|move|p2a: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|40/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|77/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797787042
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-damage|p2a: Heatran|81/100
+|move|p1a: Ninetales|Blizzard|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Heatran|73/100
+|-damage|p2b: Primarina|84/100
+|-status|p2b: Primarina|frz
+|move|p2a: Heatran|Heat Wave|p1a: Ninetales|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|90/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1797787044
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1797787047
+|cant|p2b: Primarina|frz
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-damage|p2a: Heatran|53/100
+|move|p1a: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|97/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1797787048
+|switch|p2a: Sneasler|Sneasler, L50, M|8/100
+|turn|4
+|
+|t:|1797787050
+|move|p2a: Sneasler|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|148/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|cant|p1a: Glimmora|flinch
+|cant|p2b: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|100/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1797787051
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-status|p2a: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797787054
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Rillaboom|87/100 psn|[from] Spiky Shield|[of] p1a: Glimmora
+|move|p1b: Ceruledge|Bitter Blade|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|-curestatus|p2b: Primarina|frz|[msg]
+|move|p2b: Primarina|Hyper Voice|p1a: Glimmora|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|52/150
+|
+|-weather|none
+|-heal|p1a: Glimmora|158/160|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|61/150|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797787057
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Glimmora|Sludge Bomb|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p1a: Glimmora|160/160|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|70/150|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797787060
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Primarina
+|-damage|p2b: Primarina|77/100
+|move|p1a: Glimmora|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy

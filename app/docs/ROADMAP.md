@@ -22,18 +22,33 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
 - **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
 - **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
+- **Phone layout**, and `HOST=0.0.0.0` to open the app from a phone on the same Wi-Fi.
 - **Why this play:** the calc and speed facts behind each recommended action.
 - **Crits toggle** in the damage panel.
 - **Saved teams** in the browser, per regulation.
+- **Share position:** a link that opens a board and both teams in anyone's Stockvish (nothing uploaded).
+- **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
+- **Opponent notes** per opponent team, in the browser.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
+- **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
+- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
+- **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
 
 ## Next up
 
-1. **Raise benchmark agreement further.**
-   - Tune `stallFactor`, the threat weight and the lookahead sizes with `VGC_TUNE` sweeps.
-   - Use a larger replay set (30+ games) and Reg I as well, so differences of a few points stop being noise.
-   - Try 2 seeds per lookahead cell on `fast` now that common random numbers make them cheap to compare.
-2. **Player review follow-ups.**
+1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
+   - **Behavioural priors** (the main reason the Engine agrees more; see BENCHMARKS): learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
+   - **Per-player adaptation** during a match: shift the opponent's mix toward what this player has done so far (moved up from "Later").
+   - Benchmark Reg I and both players' sides, to check the findings carry over.
+2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). The gap is its human-play policy. Its policy is now our opponent prior, validated on open and closed sheets: across four runs, top-1 is +62 / −44 and top-3 +87 / −50 positions (p = 0.10 and 0.002). Next:
+   - Use the prior in the TS team preview and game review too.
+   - Fit our own policy on Reg M-A/M-B replays, for formats the Engine doesn't cover.
+   - Try a softened open-sheet mode (sheet sets plus a usage-sampled world).
+3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
+4. **Web build follow-ups.**
+   - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
+   - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
+5. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 
 ## Later
@@ -43,13 +58,12 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.
 - **Deeper lookahead** in endgames (3+ turns when few Pokémon remain), for Perish Song endgames, Trick Room turn counts and Protect stalling.
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.
-- **Learning the opponent's strategy** from an imported log: shift the opponent's mix toward what this player has done so far.
 - **Better win chances:** calibrate the playout policy against replay outcomes, so the reported chances become closer to real odds.
-- **Team Finder:** lock a core, then fill the rest. Add "teams that beat X". Export a ladder-ready Showdown paste with EV/SP explanations.
-- **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node.
+- **Team Finder:** show which tested team does best into each event's top cut, and weight event teams by recency and placing (today they fill up to half the metagame, newest first, equally weighted). Lock a core, then fill the rest. Add "teams that beat X". Export a ladder-ready Showdown paste with EV/SP explanations.
+- **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node. The web build covers most of this need now; a desktop build would mainly add more threads.
 
 ## Ideas parking lot
 
 - "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
-- Opponent notes (sets and habits seen), stored locally next to saved teams.
-- Mobile layout for checking plays between games at events.
+- Opponent notes, next step: fill them automatically from an imported replay (their leads and revealed sets).
+- Share links for a whole game (replay + turn + review), not just one board.

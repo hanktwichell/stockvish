@@ -1,4 +1,4 @@
-//! Scores each team of a file against a gauntlet: `teameval TEAMS GAUNTLET [games=200] [threads=4] [player=quick]
+//! Scores each team of a file against a gauntlet: `teameval TEAMS GAUNTLET [games=200] [threads=4] [player=quick] [matrix=FILE]
 //! [seed=1] [opp=SPEC]`. `opp` plays the gauntlet's side (default: `player`), e.g. `human` for opponents who play
 //! like the human games. Every team meets the same opponents with the same seeds, on both sides in turn; prints the score with
 //! a 95% interval, best first.
@@ -46,6 +46,8 @@ fn main() {
     let jobs: Vec<(usize, usize)> = (0..teams.len()).flat_map(|t| (0..games).map(move |g| (t, g))).collect();
     let next = AtomicUsize::new(0);
     let scores = Mutex::new(vec![0f64; teams.len()]);
+    // per (team, gauntlet team): score and games, for `matrix=FILE`
+    let cells = Mutex::new(vec![(0f64, 0u32); teams.len() * gauntlet.len()]);
     std::thread::scope(|s| {
         for _ in 0..threads {
             s.spawn(|| loop {
@@ -65,10 +67,31 @@ fn main() {
                     1.0 - play(pb.as_mut(), pa.as_mut(), &gauntlet[o].1, &teams[t].1, sd)
                 };
                 scores.lock().unwrap()[t] += v as f64;
+                let mut c = cells.lock().unwrap();
+                c[t * gauntlet.len() + o].0 += v as f64;
+                c[t * gauntlet.len() + o].1 += 1;
             });
         }
     });
     let scores = scores.into_inner().unwrap();
+    if let Some(f) = args.iter().find_map(|a| a.strip_prefix("matrix=")) {
+        // one row per team, one column per gauntlet team: "score/games"
+        let cells = cells.into_inner().unwrap();
+        let mut out = String::from("team");
+        for g in &gauntlet {
+            out += &format!("\t{}", g.0);
+        }
+        out += "\n";
+        for (t, team) in teams.iter().enumerate() {
+            out += &team.0;
+            for o in 0..gauntlet.len() {
+                let (w, n) = cells[t * gauntlet.len() + o];
+                out += &format!("\t{}/{}", w, n);
+            }
+            out += "\n";
+        }
+        std::fs::write(f, out).unwrap();
+    }
     let mut order: Vec<usize> = (0..teams.len()).collect();
     order.sort_by(|&a, &b| scores[b].partial_cmp(&scores[a]).unwrap());
     for i in order {

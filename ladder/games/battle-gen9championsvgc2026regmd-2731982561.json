@@ -1,0 +1,201 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731982561",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:13:44.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731982561",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1576,
+  "ratingAfter": 1587,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out",
+     "Protect",
+     "Focus Blast"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1409,
+  "preview": [
+   "Tyranitar",
+   "Excadrill",
+   "Staraptor",
+   "Gholdengo",
+   "Regieleki",
+   "Grimmsnarl"
+  ],
+  "brought": [
+   "Excadrill",
+   "Regieleki",
+   "Tyranitar"
+  ],
+  "leads": [
+   "Excadrill",
+   "Regieleki"
+  ],
+  "revealed": [
+   {
+    "species": "Excadrill",
+    "moves": [
+     "Protect",
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regieleki",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Rock Slide"
+    ],
+    "item": "Tyranitarite",
+    "ability": null,
+    "mega": "Tyranitar-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3412",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.808",
+    "oppbring {\"mons\":[{\"name\":\"Tyranitar\",\"lead\":0.225,\"bring\":0.678},{\"name\":\"Excadrill\",\"lead\":0.168,\"bring\":0.607},{\"name\":\"Staraptor\",\"lead\":0.504,\"bring\":0.784},{\"name\":\"Gholdengo\",\"lead\":0.195,\"bring\":0.473},{\"name\":\"Regieleki\",\"lead\":0.271,\"bring\":0.716},{\"name\":\"Grimmsnarl\",\"lead\":0.637,\"bring\":0.742}],\"leads\":[{\"lead\":[\"Staraptor\",\"Grimmsnarl\"],\"p\":0.367},{\"lead\":[\"Gholdengo\",\"Grimmsnarl\"],\"p\":0.133},{\"lead\":[\"Tyranitar\",\"Excadrill\"],\"p\":0.106},{\"lead\":[\"Regieleki\",\"Grimmsnarl\"],\"p\":0.083},{\"lead\":[\"Staraptor\",\"Regieleki\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3412",
+     "p": 0.407
+    },
+    {
+     "choice": "team 1246",
+     "p": 0.376
+    },
+    {
+     "choice": "team 1324",
+     "p": 0.118
+    },
+    {
+     "choice": "team 1346",
+     "p": 0.094
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 1 mega, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 34720 rows 70 cols 62 dets 4 value 0.645 time 1168 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1 mega, move 3 2",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 30621 rows 52 cols 47 dets 4 value 0.661 time 826 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.579
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.42
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 28221 rows 43 cols 54 dets 4 value 0.957 time 827 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 1
+    }
+   ]
+  }
+ ]
+}

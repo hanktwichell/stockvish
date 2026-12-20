@@ -5,7 +5,8 @@
 #
 # Run it on your own branch with everything committed. It is safe to run again, for example after resolving a conflict.
 #  1. Merges the commit on main that moved your project into its folder. Your edits since then follow the move.
-#  2. Moves files you added in new places since then (git leaves those at the root) into your folder.
+#  2. Moves files you added in new places since then (git leaves those at the root) into your folder; files that
+#     came from main are left alone, also ones main has since removed.
 #  3. Merges origin/main.
 set -euo pipefail
 F="${1:-}"
@@ -32,7 +33,12 @@ while IFS= read -r p; do
   mkdir -p "$(dirname "$F/$p")"; git mv -k "$p" "$F/$p"; echo "  moved $p -> $F/$p"; moved=1
   rmdir -p "$(dirname "$p")" 2>/dev/null || true
 done < <(git diff --name-only --no-renames --diff-filter=A "$MOVE" HEAD -- . ":(exclude)$F" \
-         | while IFS= read -r p; do git cat-file -e "origin/main:$p" 2>/dev/null || echo "$p"; done)
+         | while IFS= read -r p; do
+             git cat-file -e "origin/main:$p" 2>/dev/null && continue           # main has it there: not yours
+             c=$(git log --diff-filter=A -1 --format=%H HEAD -- "$p")
+             [ -n "$c" ] && git merge-base --is-ancestor "$c" origin/main && continue   # main added it (and since removed it)
+             echo "$p"
+           done)
 if [ $moved = 1 ]; then git commit -q -m "Move files added since the monorepo merge into $F/"; fi
 
 # 3. main

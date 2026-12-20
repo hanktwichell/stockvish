@@ -27,22 +27,29 @@ ROW = 8 * MF + 2 * SG + FG
 
 def load(paths, test_frac, vblend=0.0):
     """Train and test rows, and the train targets: the game result, blended with the searches' own values
-    (`vgen` with VGEN_VALUES, the file beside the data's `.v`) by `vblend` where there is one. Test is on results."""
-    tr, te, tt = [], [], []
-    for p in paths:
-        a = np.fromfile(p, dtype='<f4')
-        a = a[: len(a) // (ROW + 2) * (ROW + 2)].reshape(-1, ROW + 2)
-        k = int(len(a) * (1 - test_frac))
+    (`vgen` with VGEN_VALUES, the file beside the data's `.v`) by `vblend` where there is one. Test is on results.
+    The train rows go straight into one array (no concatenated copy), so the data needs about its own size in memory
+    plus its largest file."""
+    w = ROW + 2
+    sizes = [os.path.getsize(p) // 4 // w for p in paths]
+    ks = [int(n * (1 - test_frac)) for n in sizes]
+    tr = np.empty((sum(ks), w), dtype=np.float32)
+    te, tt = [], []
+    at = 0
+    for p, n, k in zip(paths, sizes, ks):
+        a = np.fromfile(p, dtype='<f4', count=n * w).reshape(-1, w)
         t = a[:k, 0].copy()
         if vblend > 0 and os.path.exists(p + '.v'):
             v = np.fromfile(p + '.v', dtype='<f4')[:len(a)][:k]
             ok = np.isfinite(v)
             t[ok] = (1 - vblend) * t[ok] + vblend * np.clip(v[ok], 0, 1)
             print(f'{p}: {ok.sum()} of {k} targets blended with search values', file=sys.stderr)
-        tr.append(a[:k])
-        te.append(a[k:])
+        tr[at:at + k] = a[:k]
+        at += k
+        te.append(a[k:].copy())
         tt.append(t)
-    return np.concatenate(tr), np.concatenate(te), np.concatenate(tt)
+        del a
+    return tr, np.concatenate(te), np.concatenate(tt)
 
 
 class Net(nn.Module):
@@ -70,7 +77,9 @@ class Net(nn.Module):
 
 
 def stats(x):
-    """Standardization shared where the network shares weights: every Pokémon slot, both sides' features."""
+    """Standardization shared where the network shares weights: every Pokémon slot, both sides' features (from at
+    most about 400,000 rows, evenly spaced)."""
+    x = x[:: max(1, len(x) // 400_000)]
     mons = x[:, : 8 * MF].reshape(-1, MF)
     alive = mons[:, 0] > 0
     mm, ms = mons[alive].mean(0), mons[alive].std(0)
@@ -155,7 +164,7 @@ def main():
             net.head.weight.copy_(torch.tensor(w['w2']).T)
             net.head.bias.copy_(torch.tensor(w['b2']))
             net.v.weight.copy_(torch.tensor(w['v']).unsqueeze(0))
-    xtr = torch.from_numpy(tr[:, 2:].copy())
+    xtr = torch.from_numpy(tr[:, 2:])  # a view: no second copy of the training data
     ytr = torch.from_numpy(ttr)
     xte = torch.from_numpy(te[:, 2:].copy())
     yte = torch.from_numpy(te[:, 0].copy())

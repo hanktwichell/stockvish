@@ -511,7 +511,10 @@ impl HumanModel {
 
     /// The preview search's view of the opponent's bring: `preview_net` only with `PREVIEW_NET_IN_SEARCH` set.
     pub fn preview_probs_search(&self, b: &Battle, side: usize, options: &[TeamChoice]) -> Vec<f32> {
-        self.preview_probs_with(b, side, options, PREVIEW_NET_IN_SEARCH.with(|f| f.get()))
+        // `$VGC_PREVIEW_NET=1` (spec `pn`): the engine's preview search reads the network too
+        static ENV: OnceLock<bool> = OnceLock::new();
+        let env = *ENV.get_or_init(|| std::env::var("VGC_PREVIEW_NET").map(|x| x == "1").unwrap_or(false));
+        self.preview_probs_with(b, side, options, env || PREVIEW_NET_IN_SEARCH.with(|f| f.get()))
     }
 
     fn preview_probs_with(&self, b: &Battle, side: usize, options: &[TeamChoice], use_net: bool) -> Vec<f32> {

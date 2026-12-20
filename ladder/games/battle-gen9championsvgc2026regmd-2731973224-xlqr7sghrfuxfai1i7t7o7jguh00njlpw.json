@@ -1,0 +1,236 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731973224-xlqr7sghrfuxfai1i7t7o7jguh00njlpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:49:18.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "loss",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1379,
+  "ratingAfter": 1358,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Glimmora",
+   "Staraptor",
+   "Raichu",
+   "Kingambit"
+  ],
+  "leads": [
+   "Glimmora",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Power Gem"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Focus Blast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1358,
+  "preview": [
+   "Sceptile",
+   "Jolteon",
+   "Tyranitar",
+   "Indeedee-F",
+   "Armarouge",
+   "Sneasler"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Armarouge",
+   "Sneasler"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Armarouge"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Armarouge",
+    "moves": [
+     "Expanding Force"
+    ],
+    "item": "Weakness Policy",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2634",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.839",
+    "oppbring {\"mons\":[{\"name\":\"Sceptile\",\"lead\":0.172,\"bring\":0.431},{\"name\":\"Jolteon\",\"lead\":0.360,\"bring\":0.620},{\"name\":\"Tyranitar\",\"lead\":0.280,\"bring\":0.728},{\"name\":\"Indeedee-F\",\"lead\":0.322,\"bring\":0.726},{\"name\":\"Armarouge\",\"lead\":0.319,\"bring\":0.720},{\"name\":\"Sneasler\",\"lead\":0.545,\"bring\":0.776}],\"leads\":[{\"lead\":[\"Armarouge\",\"Sneasler\"],\"p\":0.179},{\"lead\":[\"Jolteon\",\"Sneasler\"],\"p\":0.123},{\"lead\":[\"Tyranitar\",\"Sneasler\"],\"p\":0.108},{\"lead\":[\"Indeedee-F\",\"Sneasler\"],\"p\":0.105},{\"lead\":[\"Jolteon\",\"Indeedee-F\"],\"p\":0.077}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2634",
+     "p": 0.822
+    },
+    {
+     "choice": "team 2614",
+     "p": 0.141
+    },
+    {
+     "choice": "team 2613",
+     "p": 0.036
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 31778 rows 70 cols 54 dets 4 value 0.713 time 819 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 1 mega",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 49638 rows 2 cols 1 dets 4 value 0.086 time 819 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 2, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 38028 rows 63 cols 54 dets 4 value 0.270 time 826 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 2 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, pass",
+   "engine": true,
+   "info": [
+    "sims 63900 rows 7 cols 15 dets 4 value 0.007 time 801 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1",
+     "p": 1
+    }
+   ]
+  }
+ ]
+}

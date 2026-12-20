@@ -1,0 +1,90 @@
+|t:|1797789433
+|gametype|doubles
+|player|p1|Opponent|169|1331
+|player|p2|Stockvishy|101|1350
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, M, shiny|
+|poke|p1|Sneasler, L50, F, shiny|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797789456
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Fig|Farigiraf, L50, F, shiny|100/100
+|switch|p1b: Harambe|Rillaboom, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Harambe
+|turn|1
+|
+|t:|1797789468
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Harambe|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|196/207
+|move|p2b: Ceruledge|Bitter Blade|p1b: Harambe
+|-supereffective|p1b: Harambe|1
+|-damage|p1b: Harambe|6/100
+|move|p1a: Fig|Trick Room|p1a: Fig
+|-fieldstart|move: Trick Room|[of] p1a: Fig
+|
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p1b: Harambe|12/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797789476
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Harambe
+|-damage|p1b: Harambe|0 fnt
+|faint|p1b: Harambe
+|move|p1a: Fig|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|156/207
+|move|p2b: Ceruledge|Bitter Blade|p1a: Fig
+|-damage|p1a: Fig|51/100
+|
+|-heal|p2a: Kingambit|168/207|[from] Grassy Terrain
+|-heal|p1a: Fig|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797789479
+|switch|p1b: Burpy|Charizard, L50, F, shiny|100/100
+|turn|3
+|
+|t:|1797789527
+|detailschange|p1b: Burpy|Charizard-Mega-Y, L50, F, shiny
+|-mega|p1b: Burpy|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Burpy
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Burpy
+|-damage|p1b: Burpy|34/100
+|move|p1a: Fig|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|113/150
+|move|p2b: Ceruledge|Bitter Blade|p1b: Burpy
+|-resisted|p1b: Burpy|1
+|-damage|p1b: Burpy|0 fnt
+|-heal|p2b: Ceruledge|145/150|[from] drain|[of] p1b: Burpy
+|faint|p1b: Burpy
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Kingambit|180/207|[from] Grassy Terrain
+|-heal|p1a: Fig|63/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|150/150|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

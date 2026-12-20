@@ -55,6 +55,26 @@ The human model (`search::human`) predicts what a ladder player will click. On 3
 joebuzz-22 reports 22.7% joint top-1 on Reg M-C. Their test set and definition may differ (unpublished), so it is
 not a like-for-like comparison, but it is ahead of ours and it is the one number here where another agent leads.
 
+Repeatability (Dec 20): the same review with seeds 1, 2 and 3 (1.5 s, 4 threads, on a machine shared with other
+runs) gives top-1 30.3%, 32.4% and 29.7% on the winner's side, and two runs name the same best choice in 72-76%
+of the 333 side-turns (76-80% ignoring targets; 92% where the search's mix gives the played choice over 0.95, 70%
+elsewhere). So a single run's top-1 carries about 2 points of search noise beside the sample's.
+
+### The shared set: engine and App side by side
+
+The 30 games of `bench/shared_regmd_30.txt` (the App's definitions, `bench/README.md`). Top-1 is the whole turn's
+choice; "considered" is how often the played choice was among the ones the analyser scored at all.
+
+| Analyser | Sheets | Side | Top-1 | Top-3 | Considered | Per-Pokémon | Time a turn |
+|---|---|---|---|---|---|---|---|
+| engine (search 1.5 s, 4 threads) | open | winner | **30.3%** | **49.7%** | - | **48.9%** | 1.5 s |
+| engine (search 1.5 s, 4 threads) | open | both | 26.7% | 46.8% | - | 45.2% | 1.5 s |
+| App (its own analyser) | open | both | 17.6% | 34.0% | 76.6% | 39.5% | 3.0 s |
+| App (its own analyser) | closed | both | 20.7% | 42.0% | 80.9% | 42.7% | 5.5 s |
+
+The App's figures are its own report (Dec 20), not rerun here. The engine leads on every shared column at half the
+time a turn. `review --json` doesn't report "considered", so that column is blank for the engine.
+
 ## Game review
 
 `review` (and `tools/review.py`, and the web page in `web/`) values every choice in a logged game. Is that value

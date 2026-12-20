@@ -1,0 +1,156 @@
+|t:|1797793779
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1609
+|player|p2|Stockvishy|101|1502
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797793783
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1797793795
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1b: Armarouge
+|-damage|p1b: Armarouge|17/100
+|move|p1b: Armarouge|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|167/224
+|-damage|p2b: Dragonite|156/168
+|move|p1a: Primarina|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|16/168
+|-unboost|p2b: Dragonite|spa|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797793807
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Farigiraf|Psychic|p1a: Primarina
+|-damage|p1a: Primarina|79/100
+|move|p1a: Primarina|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|109/224
+|-damage|p2b: Dragonite|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|165/224|[from] item: Sitrus Berry
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1797793809
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1797793820
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|65/100
+|
+|upkeep
+|
+|t:|1797793821
+|switch|p1a: Armarouge|Armarouge, L50, M|17/100
+|turn|4
+|
+|t:|1797793833
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Armarouge|[spread] p1b
+|-activate|p1a: Armarouge|move: Protect
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|38/100
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|10/100
+|
+|upkeep
+|turn|5
+|
+|t:|1797793844
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Salamence|Double-Edge|p2a: Farigiraf
+|-damage|p2a: Farigiraf|21/224
+|-damage|p1b: Salamence|0 fnt|[from] Recoil
+|faint|p1b: Salamence
+|move|p2b: Sneasler|Rock Slide|p1a: Indeedee
+|-damage|p1a: Indeedee|76/100
+|-damage|p2b: Sneasler|110/155|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797793845
+|switch|p1b: Armarouge|Armarouge, L50, M|17/100
+|turn|6
+|
+|t:|1797793857
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Farigiraf|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|53/100
+|move|p2b: Sneasler|Rock Slide|p1b: Armarouge|[spread] p1a,p1b
+|-supereffective|p1b: Armarouge|1
+|-damage|p1a: Indeedee|35/100
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|-damage|p2b: Sneasler|95/155|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1797793868
+|move|p2b: Sneasler|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Indeedee
+|-damage|p2b: Sneasler|80/155|[from] item: Life Orb
+|
+|win|Stockvishy

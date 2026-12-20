@@ -21,6 +21,91 @@ fn arg<T: std::str::FromStr>(words: &[&str], key: &str, default: T) -> T {
     words.iter().position(|w| *w == key).and_then(|i| words.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(default)
 }
 
+/// The human preview model's view of the opponent's team choice, kept from this game's team preview: each
+/// option's four picks (preview list indexes) and probability, with the opponent's species at preview.
+struct BringPrior {
+    species: Vec<String>,
+    opts: Vec<[u8; 4]>,
+    q: Vec<f32>,
+    /// the opponent's leads, from the game's first move request
+    leads: Option<[u8; 2]>,
+}
+
+/// `$VGC_BRING=1`, closed sheets: each unrevealed opponent entry's chance of having been brought, from the preview
+/// model's distribution over the opponent's picks given which entries have been seen (in place of a uniform
+/// guess), written into the state's `brought` fields before the position is built.
+fn apply_bring(v: &mut Value, bp: &mut BringPrior) -> Vec<(String, f64)> {
+    let mut out = vec![];
+    let side = v.get("side").and_then(|x| x.as_u64()).unwrap_or(0) as usize;
+    let turn = v.get("turn").and_then(|x| x.as_u64()).unwrap_or(99);
+    let Some(list) = v.pointer_mut(&format!("/sides/{}/pokemon", 1 - side)).and_then(|x| x.as_array_mut()) else { return out };
+    let id = |p: &Value, k: &str| p.get(k).and_then(|x| x.as_str()).unwrap_or("").to_string();
+    // each entry's index in the preview list
+    let idx: Vec<Option<usize>> = list
+        .iter()
+        .map(|p| {
+            let (a, b) = (id(p, "species"), id(p, "baseSpecies"));
+            bp.species.iter().position(|s| !s.is_empty() && (*s == a || *s == b))
+        })
+        .collect();
+    let seen = |p: &Value| {
+        p.get("revealed").and_then(|x| x.as_bool()).unwrap_or(false)
+            || p.get("active").map_or(false, |a| !a.is_null())
+            || p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false)
+    };
+    if bp.leads.is_none() && turn <= 1 {
+        let act: Vec<u8> = list
+            .iter()
+            .zip(&idx)
+            .filter(|(p, _)| p.get("active").map_or(false, |a| !a.is_null()))
+            .filter_map(|(_, i)| i.map(|i| i as u8))
+            .collect();
+        if act.len() == 2 {
+            bp.leads = Some([act[0], act[1]]);
+        }
+    }
+    let mut known = [false; 6];
+    for (p, i) in list.iter().zip(&idx) {
+        if let (true, Some(i)) = (seen(p), i) {
+            if *i < 6 {
+                known[*i] = true;
+            }
+        }
+    }
+    if known.iter().filter(|&&k| k).count() >= 4 {
+        return out;
+    }
+    let mut marg = [0f64; 6];
+    let mut z = 0f64;
+    for (o, &q) in bp.opts.iter().zip(&bp.q) {
+        if (0..6).any(|i| known[i] && !o.contains(&(i as u8))) {
+            continue;
+        }
+        if let Some(l) = bp.leads {
+            if !(o[..2].contains(&l[0]) && o[..2].contains(&l[1])) {
+                continue;
+            }
+        }
+        z += q as f64;
+        for &i in o {
+            marg[i as usize] += q as f64;
+        }
+    }
+    if z <= 0.0 {
+        return out;
+    }
+    for (p, i) in list.iter_mut().zip(&idx) {
+        if let (false, Some(i), Some(m)) = (seen(p), i, p.as_object_mut()) {
+            if *i < 6 {
+                let b = (marg[*i] / z).clamp(0.0, 1.0);
+                m.insert("brought".into(), serde_json::json!(b));
+                out.push((bp.species[*i].clone(), b));
+            }
+        }
+    }
+    out
+}
+
 fn main() {
     let stdin = std::io::stdin();
     let mut out = std::io::stdout();
@@ -37,6 +122,8 @@ fn main() {
     // VGC_PLAYER=SPEC: answer with that player instead of the search (`mbp`, `sh`, `greedy`...: a reference
     // opponent in real Showdown, tools/sd_arena.js's `eng:player=SPEC`)
     let mut fixed = std::env::var("VGC_PLAYER").ok().map(|s| vgc::search::player::from_spec(&s, rng.next_u64()));
+    let use_bring = std::env::var("VGC_BRING").map(|x| x == "1").unwrap_or(false);
+    let mut bring: Option<BringPrior> = None;
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
         let line = line.trim();
@@ -55,9 +142,39 @@ fn main() {
                     Some(i) => (&rest[..=i], &rest[i + 1..]),
                     None => (rest, ""),
                 };
-                let parsed = serde_json::from_str::<Value>(json).map_err(|e| e.to_string());
+                let mut parsed = serde_json::from_str::<Value>(json).map_err(|e| e.to_string());
+                if cmd == "teampreview" {
+                    bring = None;
+                }
+                if let (true, Some(bp), Ok(v)) = (use_bring && cmd == "position", bring.as_mut(), parsed.as_mut()) {
+                    if v.get("cts").and_then(|x| x.as_bool()).unwrap_or(false) {
+                        let b = apply_bring(v, bp);
+                        if !b.is_empty() {
+                            let js: Vec<String> = b.iter().map(|(sp, x)| format!("{sp:?}:{x:.3}")).collect();
+                            writeln!(out, "info bring {{{}}}", js.join(",")).ok();
+                        }
+                    }
+                }
                 match parsed.clone().and_then(|v| from_json(&v)) {
-                    Ok(p) => pos = Some(p),
+                    Ok(p) => {
+                        if use_bring && cmd == "teampreview" {
+                            if let (Some(hm), Ok(v)) = (vgc::search::human::model(), parsed.as_ref()) {
+                                let o = 1 - p.side;
+                                let n = p.battle.sides[o].n as usize;
+                                let list = v.pointer(&format!("/sides/{o}/pokemon")).and_then(|x| x.as_array());
+                                if let (6, Some(list)) = (n, list) {
+                                    let opts = vgc::search::preview::preview_options(n);
+                                    let q = hm.preview_probs(&p.battle, o, &opts);
+                                    let species = list
+                                        .iter()
+                                        .map(|x| x.get("species").and_then(|y| y.as_str()).unwrap_or("").to_string())
+                                        .collect();
+                                    bring = Some(BringPrior { species, opts: opts.iter().map(|t| t.0).collect(), q, leads: None });
+                                }
+                            }
+                        }
+                        pos = Some(p)
+                    }
                     Err(e) => {
                         writeln!(out, "info error {e}").ok();
                         pos = None;
@@ -92,6 +209,7 @@ fn main() {
                 last = go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), human, &mut rng);
             }
             "newgame" => {
+                bring = None;
                 log_odds = prior_odds;
                 last = None;
             }
@@ -125,6 +243,54 @@ const DEFAULT_HUMAN_WEIGHT: f32 = 0.9;
 /// The adaptive prior's starting belief that the opponent plays like the human games.
 const ADAPT_PRIOR: f32 = 0.8;
 
+/// How the turn's choice is taken from the search (`$VGC_PICK`): `mix` (default) draws from the mixed strategy,
+/// `max` plays its likeliest choice, `br` the choice worth most against the opponent's predicted play (its
+/// strategy mixed with the human policy: `row_values`), the likeliest when those are missing. Against players who
+/// cannot see the mix within a game (the ladder's Bo1), a draw only adds the search's noise: a dominated choice
+/// with a few points of weight is played that often.
+fn pick_choice(r: &vgc::search::SearchResult, rng: &mut Xoshiro) -> vgc::sim::choice::Choice {
+    match std::env::var("VGC_PICK").as_deref() {
+        Ok("max") => r.best(),
+        Ok("br") if r.row_values.len() == r.choices.len() && !r.choices.is_empty() => {
+            let i = (0..r.choices.len()).max_by(|&a, &b| r.row_values[a].partial_cmp(&r.row_values[b]).unwrap()).unwrap();
+            r.choices[i]
+        }
+        Ok("br") => r.best(),
+        _ => r.pick(rng),
+    }
+}
+
+/// Which of the search's choices the request allows, by the state's `options` (each slot's legal choice strings
+/// from Showdown's request): the sim can miss a disabled move (Taunt, Disable, an unseen lock). None without
+/// options.
+fn allowed_choices(b: &vgc::state::Battle, side: usize, choices: &[vgc::sim::choice::Choice], json: &Value) -> Option<Vec<bool>> {
+    let opts: Vec<Vec<String>> = json
+        .get("options")?
+        .as_array()?
+        .iter()
+        .map(|l| l.as_array().map(|x| x.iter().filter_map(|y| y.as_str().map(|z| z.to_string())).collect()).unwrap_or_default())
+        .collect();
+    if opts.is_empty() {
+        return None;
+    }
+    Some(
+        choices
+            .iter()
+            .map(|c| {
+                let s = b.choice_string(side, c);
+                let mut parts = s.split(", ").map(|x| x.trim().to_string());
+                // a slot whose only option is "pass" may be left out of the engine's string
+                opts.iter().all(|l| {
+                    if l.len() == 1 && l[0] == "pass" {
+                        return true;
+                    }
+                    parts.next().map_or(false, |p| l.contains(&p))
+                })
+            })
+            .collect(),
+    )
+}
+
 /// Returns the board and side searched and the search's result, for `oppdid`.
 fn go(
     out: &mut impl Write,
@@ -143,7 +309,14 @@ fn go(
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
         let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3, human);
-        let pick = r.pick(rng);
+        // `$VGC_PICK_PREVIEW=max`: the likeliest team choice instead of a draw from the mix
+        let greedy = std::env::var("VGC_PICK_PREVIEW").as_deref() == Ok("max");
+        let pick = if greedy {
+            let i = (0..r.policy.len()).max_by(|&a, &c| r.policy[a].partial_cmp(&r.policy[c]).unwrap()).unwrap();
+            r.options[i]
+        } else {
+            r.pick(rng)
+        };
         writeln!(out, "info playouts {} value {:.3}", r.playouts, r.value).ok();
         let mut pol: Vec<(f32, String)> =
             r.options.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(o, &q)| (q, team_choice_string(p, &o.0))).collect();
@@ -195,7 +368,43 @@ fn go(
         }
     }
     let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human });
-    let pick = r.pick(rng);
+    let mut r = r;
+    // keep to what Showdown's request allows: drop the rest from the mix (the best allowed when nothing is left)
+    if let Some(ok) = allowed_choices(b, p.side, &r.choices, json) {
+        if ok.iter().any(|&x| x) && ok.iter().any(|&x| !x) {
+            let dropped: f32 = r.policy.iter().zip(&ok).filter(|(_, &k)| !k).map(|(q, _)| *q).sum();
+            for (q, &k) in r.policy.iter_mut().zip(&ok) {
+                if !k {
+                    *q = 0.0;
+                }
+            }
+            let tot: f32 = r.policy.iter().sum();
+            if tot > 0.0 {
+                r.policy.iter_mut().for_each(|q| *q /= tot);
+            } else {
+                // every allowed choice had no weight: the allowed one worth most, else the first
+                let i = (0..r.choices.len())
+                    .filter(|&i| ok[i])
+                    .max_by(|&a, &c| {
+                        let v = |i: usize| r.row_values.get(i).copied().unwrap_or(0.0);
+                        v(a).partial_cmp(&v(c)).unwrap()
+                    })
+                    .unwrap();
+                r.policy[i] = 1.0;
+            }
+            if r.row_values.len() == ok.len() {
+                for (v, &k) in r.row_values.iter_mut().zip(&ok) {
+                    if !k {
+                        *v = f32::MIN;
+                    }
+                }
+            }
+            if dropped > 0.0 {
+                writeln!(out, "info masked {:.3}", dropped).ok();
+            }
+        }
+    }
+    let pick = pick_choice(&r, rng);
     writeln!(
         out,
         "info sims {} rows {} cols {} dets {} value {:.3} time {} human {:.3}",

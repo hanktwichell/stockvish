@@ -34,6 +34,12 @@ const showdownSprite = name => {
 };
 
 async function api(path, body) {
+  if (window.stockvishApi) {
+    // Static web build: the engine runs in a worker in this tab (web-src/web-api.js).
+    const { status, body: data } = await window.stockvishApi(path, body);
+    if (status >= 400 || data?.error) throw new Error(data?.error || `Request failed (${status})`);
+    return data;
+  }
   const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok || data.error) throw new Error(data.error || `Request failed (${res.status})`);
@@ -79,11 +85,15 @@ async function init() {
   $('#my-paste').value = localStorage.getItem('vgc.myPaste') || '';
   $('#opp-paste').value = localStorage.getItem('vgc.oppPaste') || '';
   try { S.opp.species = JSON.parse(localStorage.getItem('vgc.oppSpecies')) || S.opp.species; } catch { /* ignore */ }
+  try { S.opp.itemHints = JSON.parse(localStorage.getItem('vgc.oppHints')) || {}; } catch { /* ignore */ }
+  S.sheets = localStorage.getItem('vgc.sheets') === 'closed' ? 'closed' : 'open';
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
 
   sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); });
   $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; renderSheetsMode(); parseOpp(); }));
+  $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; localStorage.setItem('vgc.sheets', S.sheets); renderSheetsMode(); parseOpp(); }));
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -99,13 +109,30 @@ async function init() {
   $('#player-name').addEventListener('keydown', e => { if (e.key === 'Enter') reviewPlayer(); });
   $('#player-name').value = localStorage.getItem('vgc.player') || '';
   $('#next-turn').addEventListener('click', nextTurn);
+  $('#share-position').addEventListener('click', sharePosition);
+  $('#compare-engines').addEventListener('click', compareEngines);
+  $('#opp-notes').addEventListener('input', debounce(saveOppNotes, 400));
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
 
+  // The Engine project's simulator, when this build ships it (the static web build does).
+  // engine/features.json lists what the build answers; the desktop app sends 204 when there's no build.
+  fetch('engine/features.json').then(r => r.status === 200 ? r.json() : null).then(f => {
+    if (!f) return;
+    S.rustAvailable = true;
+    S.rustOps = f.ops || ['best'];
+    // Rust by default: it agrees with strong players' choices more often (docs/BENCHMARKS.md, shared Reg M-D set).
+    $('#engine').value = localStorage.getItem('vgc.engine') || 'rust';
+    $('#engine').addEventListener('change', e => localStorage.setItem('vgc.engine', e.target.value));
+    renderEngineField();
+  }).catch(() => {});
+  sel.addEventListener('change', renderEngineField);
+
   renderSheetsMode();
   await loadSpecies();
-  parseMine();
-  parseOpp();
+  // A shared position (#pos=...) replaces the teams and board; otherwise pick up where we left off.
+  if (location.hash.startsWith('#pos=')) await openSharedPosition(location.hash.slice(5));
+  else { parseMine(); parseOpp(); }
 }
 
 function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -126,6 +153,7 @@ async function loadSpecies() {
   } catch (e) {
     $('#source').textContent = `Could not load usage stats: ${e.message}`;
   }
+  loadCurated();
 }
 
 function renderSheetsMode() {
@@ -208,16 +236,53 @@ async function parseOpp() {
       const r = await api('/api/parse-team', { format: S.format, paste });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       teamStrip($('#opp-team'), r.summaries);
+      renderOppNotes();
     } else {
       const species = S.opp.species.filter(Boolean);
       if (!species.length) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
-      const r = await api('/api/likely-sets', { format: S.format, species });
+      // Known Mega Stones from a tournament team sheet (setOpponent), if any.
+      const hints = S.opp.itemHints || {};
+      const r = await api('/api/likely-sets', { format: S.format, species, known: species.map(sp => (hints[sp] ? { item: hints[sp] } : {})) });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats)</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
+      renderOppNotes();
     }
   } catch (e) {
     $('#opp-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
   }
+}
+
+/* ---------------- opponent notes ---------------- */
+
+/**
+ * Notes on an opponent's team (their leads, sets they revealed, habits), kept in this browser and
+ * keyed by the team's six species, so they come back when the same team shows up again: game 2 of
+ * a Bo3, or the same player later in a tournament.
+ */
+const oppNotesKey = () => {
+  const names = S.opp.team.length ? S.opp.team.map(t => t.species) : S.opp.species.filter(Boolean);
+  return names.length ? `${S.format}:${names.map(baseId).sort().join(',')}` : '';
+};
+const allOppNotes = () => { try { return JSON.parse(localStorage.getItem('vgc.oppNotes')) || {}; } catch { return {}; } };
+function renderOppNotes() {
+  const key = oppNotesKey();
+  $('#opp-notes-wrap').classList.toggle('hidden', !key);
+  if (!key) return;
+  S.oppNotesKey = key;
+  const n = allOppNotes()[key];
+  $('#opp-notes').value = n?.text || '';
+  $('#opp-notes-status').textContent = n?.text ? `saved ${new Date(n.at).toLocaleDateString()}` : '';
+  // Seen this team before: open the notes so they're not missed.
+  if (n?.text) $('#opp-notes-wrap').open = true;
+}
+function saveOppNotes() {
+  const key = S.oppNotesKey;
+  if (!key) return;
+  const all = allOppNotes();
+  const text = $('#opp-notes').value;
+  if (text.trim()) all[key] = { text, at: Date.now() }; else delete all[key];
+  localStorage.setItem('vgc.oppNotes', JSON.stringify(all));
+  $('#opp-notes-status').textContent = text.trim() ? 'saved' : '';
 }
 
 /* ---------------- replay import ---------------- */
@@ -254,7 +319,7 @@ async function reviewPlayer() {
   box.innerHTML = '';
   let p;
   try {
-    p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), quality: $('#quality').value }, $('#player-progress'), $('#player-review'));
+    p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), quality: $('#quality').value, engine: reviewEngine(S.format) }, $('#player-progress'), $('#player-review'));
   } catch { return; }
   // Past reviews of this player (this browser only), so progress shows over time.
   const histKey = `vgc.playerHistory.${baseId(p.player)}`;
@@ -442,7 +507,7 @@ async function reviewReplay() {
   box.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, quality: $('#quality').value }, $('#review-progress'), $('#replay-review'));
+    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, quality: $('#quality').value, engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
   } catch { return; }
   S.review = r;
   const badge = g => `<span class="grade g-${g}">${GRADES[g].sym} ${GRADES[g].label}</span>`;
@@ -458,13 +523,15 @@ async function reviewReplay() {
       <td><button class="small" data-review-turn="${t.turn}">Board</button></td></tr>`).join('');
   box.innerHTML = `<div class="review">
     <div class="review-head">
-      <div><div class="muted small">Stockvish analysis</div><b>${esc(r.player)}</b></div>
+      <div><div class="muted small">Stockvish analysis${r.engine === 'rust' ? ' · Rust engine' : ''}</div><b>${esc(r.player)}</b></div>
       <div class="accuracy"><span class="big-num">${r.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
       <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${r.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
     </div>
     ${evalGraph(r)}
     <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
-    <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. Cost = position points the engine thinks the play gave up against its best, looking two turns ahead. In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
+    <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. ${r.engine === 'rust'
+      ? "Cost = win-chance points the Rust engine's search thinks the play gave up against its best. A play its search didn't explore isn't graded."
+      : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
   </div>`;
   const pick = turn => {
     S.replayTurn = turn;
@@ -504,6 +571,7 @@ async function applyReplayTurn() {
     localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
   }
   $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
   renderSheetsMode();
   await parseOpp();
 
@@ -564,7 +632,7 @@ async function findTeams() {
       </div>
       <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
     </div>`).join('') +
-    `<details class="card"><summary>Metagame teams used for testing</summary>${r.meta.map(t => `<div class="small">${t.map(esc).join(', ')}</div>`).join('')}</details>`;
+    `<details class="card"><summary>Metagame teams used for testing${(r.metaSource || []).some(Boolean) ? ` (${r.metaSource.filter(Boolean).length} from recent tournaments)` : ''}</summary>${r.meta.map((t, i) => `<div class="small">${t.map(esc).join(', ')}${r.metaSource?.[i] ? ` <span class="muted">— ${esc(r.metaSource[i])}</span>` : ' <span class="muted">— sampled from usage</span>'}</div>`).join('')}</details>`;
   $$('[data-copy]', out).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(r.teams[Number(b.dataset.copy)].paste); b.textContent = 'Copied'; }));
   $$('[data-use]', out).forEach(b => b.addEventListener('click', () => {
     $('#my-paste').value = r.teams[Number(b.dataset.use)].paste;
@@ -574,6 +642,86 @@ async function findTeams() {
   }));
 }
 
+/* ---------------- tournament teams (from teambuilder/) ---------------- */
+
+async function loadCurated() {
+  const out = $('#curated');
+  const format = S.format;
+  let c;
+  try { c = await api(`/api/curated?format=${format}`); } catch { c = null; }
+  if (format !== S.format) return;
+  S.curated = c;
+  if (!c) { out.innerHTML = ''; return; }
+  const strip = (species, megas = []) => species.map(sp => {
+    const mega = megas.some(f => toID(f).startsWith(toID(sp)));
+    return `<span class="mon-chip${mega ? ' mega' : ''}" title="${mega ? 'Mega Evolves' : ''}">${showdownSprite(sp)}${esc(sp)}</span>`;
+  }).join('');
+  const teams = c.teams.map((t, i) => `
+    <div class="team-card">
+      <div class="head">
+        <div>${t.rank ? `<span class="muted">#${t.rank}</span> ` : ''}<b>${esc(t.name)}</b></div>
+        <div class="row">
+          <button class="small" data-cur-copy="${i}">Copy team</button>
+          <button class="small" data-cur-mine="${i}">Use as my team</button>
+          <button class="small" data-cur-opp="${i}">Use as opponent</button>
+        </div>
+      </div>
+      ${t.blurb ? `<p class="muted small">${esc(t.blurb)}</p>` : ''}
+      <div class="team-strip">${strip(t.species)}</div>
+      <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
+    </div>`).join('');
+  const events = c.events.map((e, ei) => `
+    <details class="event"${ei === 0 ? ' open' : ''}>
+      <summary><b>${esc(e.name)}</b> <span class="muted small">${esc(e.date)} · ${esc(e.kind)}${e.players ? ` · ${e.players} players` : ''}</span></summary>
+      <table class="event-table">${e.teams.map((t, ti) => `<tr>
+        <td class="num">${t.place}</td><td class="nowrap">${esc(t.player)}<br><span class="muted small">${esc(t.record)}</span></td>
+        <td class="team-strip">${strip(t.pokemon, t.megaForms)}</td>
+        <td><button class="small" data-ev-opp="${ei}:${ti}" title="Closed sheet: sets filled in from usage stats, with this player's Mega Stones">Use as opponent</button></td></tr>`).join('')}
+      </table>
+      ${/^https?:/.test(e.source) ? `<p class="small"><a href="${esc(e.source)}" target="_blank" rel="noopener">Full standings</a></p>` : ''}
+    </details>`).join('');
+  out.innerHTML = `<div class="card curated">
+    <h2>Tournament teams <span class="muted small">Reg ${esc(c.regulation)}</span></h2>
+    ${teams ? `<h3>Tested teams</h3><p class="muted small">Built from archetypes that won events and tested in simulated tournaments by the project's team builder (<code>teambuilder/docs/TEAMS.md</code>), ranked by real results first.</p>${teams}` : ''}
+    ${events ? `<h3>Recent event top cuts</h3>${events}` : ''}
+  </div>`;
+  $$('[data-cur-copy]', out).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(c.teams[Number(b.dataset.curCopy)].paste); b.textContent = 'Copied'; }));
+  $$('[data-cur-mine]', out).forEach(b => b.addEventListener('click', () => {
+    $('#my-paste').value = c.teams[Number(b.dataset.curMine)].paste;
+    localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+    parseMine();
+    showTab('battle');
+  }));
+  $$('[data-cur-opp]', out).forEach(b => b.addEventListener('click', () => {
+    setOpponent({ paste: c.teams[Number(b.dataset.curOpp)].paste });
+  }));
+  $$('[data-ev-opp]', out).forEach(b => b.addEventListener('click', () => {
+    const [ei, ti] = b.dataset.evOpp.split(':').map(Number);
+    const t = c.events[ei].teams[ti];
+    setOpponent({ species: t.pokemon, items: t.items });
+  }));
+}
+
+/** Fill the opponent from a full paste (open sheets) or a species list (closed sheets). */
+function setOpponent({ paste, species, items }) {
+  if (paste) {
+    S.sheets = 'open';
+    $('#opp-paste').value = paste;
+    localStorage.setItem('vgc.oppPaste', paste);
+  } else {
+    S.sheets = 'closed';
+    S.opp.species = [...species, '', '', '', '', '', ''].slice(0, 6);
+    S.opp.itemHints = Object.fromEntries(species.map((sp, i) => [sp, items?.[i] || '']).filter(([, it]) => it));
+    localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
+    localStorage.setItem('vgc.oppHints', JSON.stringify(S.opp.itemHints));
+  }
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
+  renderSheetsMode();
+  parseOpp();
+  showTab('battle');
+}
+
 /* ---------------- team preview ---------------- */
 
 function ensureTeams() {
@@ -581,9 +729,21 @@ function ensureTeams() {
   if (!S.opp.team.length) throw new Error(S.sheets === 'open' ? "Paste the opponent's team sheet first." : "Enter the opponent's Pokémon first.");
 }
 
+/** The one-on-one matchup heat table (both engines' preview cards). */
+function matchupDetails(t) {
+  const heat = v => { const g = Math.round(120 * (v + 1) / 2); return `background: hsla(${g}, 60%, 38%, ${0.25 + Math.abs(v) * 0.5})`; };
+  return `<details open><summary>One-on-one matchups (your damage → their HP / their damage → your HP)</summary>
+      <table class="heat"><tr><th></th>${t.theirs.map(n => `<th>${showdownSprite(n)}<br>${esc(n)}</th>`).join('')}</tr>
+      ${t.mine.map((n, i) => `<tr><th>${showdownSprite(n)} ${esc(n)}</th>${t.theirs.map((_, j) => `<td style="${heat(t.m[i][j])}" title="${esc(t.myBest[i][j])} / ${esc(t.theirBest[j][i])}">${t.myDmg[i][j]}% / ${t.theirDmg[j][i]}%</td>`).join('')}</tr>`).join('')}
+      </table>
+      <p class="muted small">Green = you win the 1-on-1 (KO first, counting speed); red = they do. Hover a cell for the moves used.</p>
+    </details>`;
+}
+
 async function analysePreview() {
   const out = $('#preview-results');
   try { ensureTeams(); } catch (e) { out.innerHTML = `<div class="card error">${esc(e.message)}</div>`; return; }
+  if (useRust()) return rustPreview();
   out.innerHTML = '';
   let r;
   try {
@@ -591,8 +751,6 @@ async function analysePreview() {
   } catch { return; }
   const best = r.mine[0];
   const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.winChance}%</td><td class="num">${p.mix}%</td>${mine ? `<td><button class="small" data-lead="${i}">Start with this</button></td>` : ''}</tr>`;
-  const t = r.table;
-  const heat = v => { const g = Math.round(120 * (v + 1) / 2); return `background: hsla(${g}, 60%, 38%, ${0.25 + Math.abs(v) * 0.5})`; };
   out.innerHTML = `
   <div class="card">
     <h2>Team preview</h2>
@@ -608,12 +766,7 @@ async function analysePreview() {
         <table><tr><th>Lead</th><th>Back</th><th class="num">Their win</th><th class="num">Likelihood</th></tr>${r.opponent.map((p, i) => pickRow(p, i, false)).join('')}</table>
       </div>
     </div>
-    <details open><summary>One-on-one matchups (your damage → their HP / their damage → your HP)</summary>
-      <table class="heat"><tr><th></th>${t.theirs.map(n => `<th>${showdownSprite(n)}<br>${esc(n)}</th>`).join('')}</tr>
-      ${t.mine.map((n, i) => `<tr><th>${showdownSprite(n)} ${esc(n)}</th>${t.theirs.map((_, j) => `<td style="${heat(t.m[i][j])}" title="${esc(t.myBest[i][j])} / ${esc(t.theirBest[j][i])}">${t.myDmg[i][j]}% / ${t.theirDmg[j][i]}%</td>`).join('')}</tr>`).join('')}
-      </table>
-      <p class="muted small">Green = you win the 1-on-1 (KO first, counting speed); red = they do. Hover a cell for the moves used.</p>
-    </details>
+    ${matchupDetails(r.table)}
   </div>`;
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], r.opponent[0])));
 }
@@ -1007,12 +1160,395 @@ async function whyLines(labels) {
   return out;
 }
 
+/* ---------------- the Engine project's simulator (Rust → WebAssembly) ---------------- */
+
+function renderEngineField() {
+  $('#engine-field').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
+  $('#compare-engines').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
+}
+const useRust = () => S.rustAvailable && fmt()?.champions && $('#engine').value === 'rust';
+/** The engine a game or player review asks for: the engine picker's choice, when it applies to that regulation. */
+const reviewEngine = formatId => S.rustAvailable && S.formats.find(f => f.id === formatId)?.champions && $('#engine').value === 'rust' ? 'rust' : 'ts';
+
+/** Same spelling for "move 1 mega, move 1 2" and "move 1 2 mega" (src/engine/position-log.ts). */
+function canonicalChoice(choice, withTargets = true) {
+  return choice.split(',').map(part => {
+    const t = part.trim().split(/\s+/);
+    if (t[0] !== 'move') return t.join(' ');
+    const rest = t.slice(2);
+    const target = withTargets ? rest.find(x => /^-?\d+$/.test(x)) || '' : '';
+    const flags = rest.filter(x => !/^-?\d+$/.test(x)).sort().join('+');
+    return ['move', t[1], target, flags].filter(Boolean).join(' ');
+  }).join(', ');
+}
+
+/** What a joint choice does, in one spelling for both engines (src/engine/position-log.ts actionWords). */
+function actionWords(engineLabel) {
+  return engineLabel.split(',').map(part => {
+    const t = part.trim().split(/\s+/);
+    if (t[0] === 'switch') return 'switch ' + toID(t.slice(1).join(''));
+    const flags = [];
+    let target = '';
+    while (t.length > 1 && /^(-?\d+|mega|tera|terastallize)$/i.test(t[t.length - 1])) {
+      const x = t.pop().toLowerCase();
+      if (/^-?\d+$/.test(x)) target = x; else flags.push(x.startsWith('tera') ? 'tera' : x);
+    }
+    return [toID(t.join('')), target, ...flags.sort()].filter(Boolean).join(' ');
+  }).join(' | ');
+}
+
+/** Rust workers by slot: slot 0 answers the main question, slot 1 a second one in parallel (e.g. the opponent's preview). */
+const rustSlots = [];
+/** One question to a Rust worker; a new question to a busy slot restarts that worker. */
+function askRust(msg, slot = 0) {
+  let w = rustSlots[slot];
+  if (w?.busy) { w.worker.terminate(); w.reject(new Error('Cancelled')); w = rustSlots[slot] = null; }
+  if (!w) {
+    const worker = new Worker(new URL('engine/worker.js', document.baseURI));
+    w = rustSlots[slot] = { worker, busy: false };
+    worker.onmessage = e => { const r = rustSlots[slot]; if (!r || r.worker !== worker || !r.busy) return; r.busy = false; r.resolve(e.data); };
+    worker.onerror = e => { const r = rustSlots[slot]; if (r?.worker === worker) rustSlots[slot] = null; worker.terminate(); r?.reject(new Error(e.message || 'The Rust engine failed to load.')); };
+  }
+  return new Promise((resolve, reject) => {
+    Object.assign(w, { busy: true, resolve, reject });
+    w.worker.postMessage(msg);
+  });
+}
+/** Stop a slot's worker (a question that ran too long). */
+function killRust(slot = 0) {
+  const w = rustSlots[slot];
+  rustSlots[slot] = null;
+  w?.worker.terminate();
+  w?.reject?.(new Error('Stopped'));
+}
+
+const rustMs = () => ({ fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000);
+
+/**
+ * The Engine project's model of human play for both sides of this board (its `policy` op: no
+ * search, so quick), for Stockvish's own search to use as a prior. Undefined when the Rust engine
+ * isn't available or its build has no policy op yet.
+ */
+async function humanPolicy() {
+  if (!S.rustAvailable || !fmt()?.champions || !(S.rustOps || []).includes('policy') || S.noPolicyOp) return undefined;
+  try {
+    const pos = await api('/api/engine-position', { board: engineBoard() });
+    // Builds without the op treat it as something else (a review of the log), so give up after a
+    // few seconds, and for the rest of the session if the answer isn't a policy.
+    const ask = async who => {
+      let timer;
+      const timeout = new Promise(res => { timer = setTimeout(() => { killRust(0); res(null); }, 4000); });
+      const r = await Promise.race([askRust({ op: 'policy', who, id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, top: 30 }).catch(() => null), timeout]);
+      clearTimeout(timer);
+      if (!r || r.op !== 'policy' || r.error || !Array.isArray(r.policy)) { S.noPolicyOp = true; throw new Error('no policy op'); }
+      return r.policy;
+    };
+    const self = await ask('self'), opp = await ask('opp');
+    return self || opp ? { self, opp } : undefined;
+  } catch { return undefined; }
+}
+
+/** Runs fn (which asks the Rust worker) behind a time-based progress bar; null (error shown) on failure. */
+async function withRustProgress(progress, button, ms, fn, searches = 1) {
+  const bar = $('.bar', progress), label = $('.label', progress);
+  progress.classList.remove('hidden');
+  button.disabled = true;
+  const t0 = performance.now();
+  const tick = setInterval(() => {
+    const frac = Math.min(0.97, (performance.now() - t0) / ((ms + 800) * searches));
+    bar.style.width = `${Math.round(frac * 100)}%`;
+    label.textContent = `Rust engine searching (${Math.round(frac * 100)}%)`;
+  }, 150);
+  try {
+    const r = await fn();
+    if (r.error) throw new Error(r.error);
+    progress.classList.add('hidden');
+    return r;
+  } catch (e) {
+    label.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+    bar.style.width = '0';
+    return null;
+  } finally {
+    clearInterval(tick);
+    button.disabled = false;
+  }
+}
+
+/** "team 3426" or "team 3, 4, 2, 6": lead #3 + #4, then #2 and #6 in the back (1-based, the request's order). */
+function teamPick(choice, team) {
+  const rest = choice.replace(/^team\s*/, '');
+  const idx = (rest.includes(',') || rest.includes(' ') ? rest.split(/[\s,]+/) : [...rest]).filter(Boolean).map(Number);
+  const names = idx.map(i => team[i - 1]).filter(Boolean);
+  return { lead: names.slice(0, 2), back: names.slice(2, 4) };
+}
+
+/** Team preview with the Engine project's simulator: its pick, its mix over picks, and our matchup table. */
+async function rustPreview() {
+  const out = $('#preview-results');
+  out.innerHTML = '';
+  const ms = rustMs();
+  let pos, theirs;
+  const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms, async () => {
+    pos = await api('/api/engine-preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team });
+    // The same preview from the opponent's chair, in a second worker at the same time: their likely
+    // picks, and the lead the board starts with.
+    const t = pos.theirs;
+    const [mine, opp] = await Promise.all([
+      askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 }, 0),
+      askRust({ op: 'best', id: Date.now() + 1, log: t.log, request: t.request, ms, sheets: t.sheets, teams: t.teams, top: 10 }, 1).catch(e => ({ error: e.message })),
+    ]);
+    theirs = opp;
+    return mine;
+  });
+  if (!r) return;
+  const pickList = (res, team) => (res.policy && res.policy.length ? res.policy : [[res.choice, 1]])
+    .map(([c, p]) => ({ ...teamPick(c, team), mix: Math.round(p * 1000) / 10 }))
+    .sort((a, b) => b.mix - a.mix);
+  const picks = pickList(r, pos.team);
+  const oppPicks = theirs && !theirs.error ? pickList(theirs, pos.theirs.team) : [];
+  const best = teamPick(r.choice, pos.team);
+  const pct = v => `${Math.round(v * 1000) / 10}%`;
+  out.innerHTML = `
+  <div class="card">
+    <h2>Team preview <span class="tag la">Rust engine</span></h2>
+    <p class="recommend">Bring <b>${[...best.lead, ...best.back].map(esc).join(', ')}</b> and lead <b>${best.lead.map(esc).join(' + ')}</b> <span class="muted">(win chance ${pct(r.value ?? r.p1_win)})</span></p>
+    <div class="result-grid">
+      <div>
+        <h3>Your options</h3>
+        <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
+        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.mix}%</td><td><button class="small" data-lead="${i}">Start with this</button></td></tr>`).join('')}
+        </table>
+        <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${(ms / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
+      </div>
+      <div>
+        <h3>Opponent's likely picks</h3>
+        ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
+        ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.mix}%</td></tr>`).join('')}
+        </table>
+        <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available.</p>'}
+      </div>
+    </div>
+    ${matchupDetails(pos.table)}
+  </div>`;
+  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], oppPicks[0])));
+}
+
+async function rustBestMove() {
+  const out = $('#move-results');
+  out.innerHTML = '';
+  const ms = rustMs();
+  let pos, oppPolicy;
+  const r = await withRustProgress($('#move-progress'), $('#best-move'), ms, async () => {
+    pos = await api('/api/engine-position', { board: engineBoard() });
+    const msg = { log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams };
+    // The opponent's likely plays from the Engine's model of human play, in a second worker meanwhile.
+    const opp = (S.rustOps || []).includes('policy')
+      ? askRust({ ...msg, op: 'policy', who: 'opp', id: Date.now() + 1, top: 30 }, 1).catch(() => null) : null;
+    const best = await askRust({ ...msg, op: 'best', id: Date.now(), ms, top: 30 }, 0);
+    oppPolicy = await opp;
+    return best;
+  });
+  if (!r) return;
+  // Merge the model's choices by our labels (several Showdown choices can read the same, e.g. targets).
+  const oppPlays = new Map();
+  for (const [, p, words] of (oppPolicy && !oppPolicy.error && oppPolicy.policy) || []) {
+    const labels = pos.wordsOpp[actionWords(words || '')];
+    if (!labels) continue;
+    const k = labels.join(' / ');
+    oppPlays.set(k, { labels, p: (oppPlays.get(k)?.p || 0) + p });
+  }
+  const oppTotal = [...oppPlays.values()].reduce((a, x) => a + x.p, 0);
+  const oppTop = [...oppPlays.values()].sort((a, b) => b.p - a.p).slice(0, 6);
+  const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
+  const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), p]));
+  const chosen = canonicalChoice(r.choice);
+  // The recommendation first, then by win chance (all of them rank the replay's play; the table shows ten).
+  const rows = (r.values || []).map(([c, v]) => ({ c, labels: labelsOf(c), win: Math.round(v * 1000) / 10, mix: Math.round((mix.get(canonicalChoice(c)) || 0) * 1000) / 10 }))
+    .sort((a, b) => (canonicalChoice(b.c) === chosen) - (canonicalChoice(a.c) === chosen) || b.win - a.win);
+  const top = labelsOf(r.choice);
+  const why = await whyLines(top);
+  const pct = v => `${Math.round(v * 1000) / 10}%`;
+  out.innerHTML = `<div class="card">
+    <h2>Best move — turn ${S.board.turn} <span class="tag la">Rust engine</span></h2>
+    <p class="recommend">${top.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
+    ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+    <p>Win chance: <b>${pct(r.value)}</b></p>
+    ${replayCompare({ best: rows })}
+    <div class="result-grid">
+      <div>
+        <h3>Your options</h3>
+        <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
+        ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
+        </table>
+        <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+      </div>
+      ${oppTop.length ? `<div>
+        <h3>Opponent's likely plays</h3>
+        <table><tr><th>Play</th><th class="num">Likelihood</th></tr>
+        ${oppTop.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${Math.round(o.p / oppTotal * 1000) / 10}%</td></tr>`).join('')}
+        </table>
+        <p class="muted small">How people tend to play here, from the Engine project's model of human play (no search).</p>
+      </div>` : ''}
+    </div>
+  </div>`;
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ---------------- share a position ---------------- */
+
+const b64url = bytes => { let t = ''; for (const x of bytes) t += String.fromCharCode(x); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const fromB64url = str => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function deflate(text) {
+  return new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+}
+async function inflate(bytes) {
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+}
+
+/** The teams, sheets and board as a link (#pos=...): everything travels in the link, nothing is uploaded. */
+async function sharePosition() {
+  if (!S.board) return;
+  const pos = {
+    v: 1, format: S.format, sheets: S.sheets, my: $('#my-paste').value,
+    ...(S.sheets === 'open' ? { opp: $('#opp-paste').value } : { species: S.opp.species, hints: S.opp.itemHints || {} }),
+    board: S.board,
+  };
+  const url = `${location.origin}${location.pathname}#pos=${b64url(await deflate(JSON.stringify(pos)))}`;
+  const status = $('#share-status');
+  try {
+    await navigator.clipboard.writeText(url);
+    status.textContent = 'Link copied.';
+  } catch {
+    // No clipboard access (an insecure origin, or the browser said no): show the link to copy by hand.
+    status.innerHTML = `<input class="share-link" readonly value="${esc(url)}">`;
+    $('.share-link', status).select();
+  }
+  status.title = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)
+    ? 'This link opens this computer\'s Stockvish, so it works for others only on the same network. Links from the web version work anywhere.' : '';
+  setTimeout(() => { if (status.textContent === 'Link copied.') status.textContent = ''; }, 4000);
+}
+
+/** Open a position from a link: its teams and board replace the current ones. */
+async function openSharedPosition(packed) {
+  let pos;
+  try {
+    pos = JSON.parse(await inflate(fromB64url(packed)));
+    if (pos.v !== 1 || !pos.board) throw new Error('unknown link version');
+  } catch (e) {
+    document.querySelector('main').insertAdjacentHTML('afterbegin', `<div class="card error">That position link is damaged or from a newer Stockvish (${esc(e.message)}).</div>`);
+    parseMine(); parseOpp();
+    return;
+  }
+  if (S.formats.some(f => f.id === pos.format) && pos.format !== S.format) {
+    S.format = pos.format;
+    $('#format').value = S.format;
+    localStorage.setItem('vgc.format', S.format);
+    renderEngineField();
+    await loadSpecies();
+  }
+  S.sheets = pos.sheets === 'closed' ? 'closed' : 'open';
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
+  $('#my-paste').value = pos.my || '';
+  localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+  if (S.sheets === 'open') {
+    $('#opp-paste').value = pos.opp || '';
+    localStorage.setItem('vgc.oppPaste', $('#opp-paste').value);
+  } else {
+    S.opp.species = [...(pos.species || []), '', '', '', '', '', ''].slice(0, 6);
+    S.opp.itemHints = pos.hints || {};
+    localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
+    localStorage.setItem('vgc.oppHints', JSON.stringify(S.opp.itemHints));
+  }
+  renderSheetsMode();
+  await parseMine();
+  await parseOpp();
+  S.board = pos.board;
+  $('#board-card').classList.remove('hidden');
+  showTab('battle');
+  renderBoard();
+  // The link has done its job: a reload shouldn't bring it back over later changes.
+  history.replaceState(null, '', location.pathname + location.search);
+  $('#board-card').insertAdjacentHTML('afterbegin', `<p class="notice small">Opened a shared position (turn ${Number(S.board.turn) || 1}). Teams saved in this browser are unchanged.</p>`);
+  $('#board-card').scrollIntoView();
+}
+
+/* ---------------- compare engines ---------------- */
+
+/**
+ * Both engines on the same board: the Engine project's simulator (Rust) and Stockvish's own search,
+ * side by side, with where they agree. A disagreement is a position worth a closer look.
+ */
+async function compareEngines() {
+  const out = $('#move-results');
+  out.innerHTML = '';
+  const button = $('#compare-engines');
+  button.disabled = true;
+  const ms = rustMs();
+  let rust, ts, pos;
+  try {
+    const board = engineBoard();
+    const policy = await humanPolicy();
+    pos = await api('/api/engine-position', { board });
+    const rustRun = askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top: 30 }, 0)
+      .then(r => { if (r.error) throw new Error(r.error); return r; });
+    [rust, ts] = await Promise.all([rustRun, runJob('/api/jobs/move', { board, quality: $('#quality').value, policy }, $('#move-progress'), null)]);
+  } catch (e) {
+    out.innerHTML = `<div class="card error">${esc(e.message)}</div>`;
+    return;
+  } finally {
+    button.disabled = false;
+  }
+  const key = labels => labels.join(' / ');
+  const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
+  // Rust: its recommendation first, then by win chance; merged by label (targets can read the same).
+  const chosen = canonicalChoice(rust.choice);
+  const rRows = [];
+  for (const [c, v] of [...(rust.values || [])].sort((a, b) => (canonicalChoice(b[0]) === chosen) - (canonicalChoice(a[0]) === chosen) || b[1] - a[1])) {
+    const labels = labelsOf(c);
+    if (!rRows.some(x => key(x.labels) === key(labels))) rRows.push({ labels, win: Math.round(v * 1000) / 10 });
+  }
+  const tRows = ts.best;
+  const rTop = rRows[0], tTop = tRows[0];
+  const rRank = new Map(rRows.map((x, i) => [key(x.labels), i]));
+  const tRank = new Map(tRows.map((x, i) => [key(x.labels), i]));
+  const agree = key(rTop.labels) === key(tTop.labels);
+  // Per Pokémon: do the two picks give it the same action?
+  const sameMon = rTop.labels.filter(l => tTop.labels.includes(l)).length;
+  const lines = labels => labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('');
+  const where = (rank, name) => rank === undefined ? `not in ${name}'s top ${name === 'Rust' ? rRows.length : tRows.length}` : `#${rank + 1} for ${name}`;
+  const both = (labels, other) => other.has(key(labels)) ? ` <span class="tag both" title="Also in the other engine's list (#${other.get(key(labels)) + 1})">both #${other.get(key(labels)) + 1}</span>` : '';
+  out.innerHTML = `<div class="card">
+    <h2>Engines compared — turn ${S.board.turn}</h2>
+    ${agree
+      ? `<p class="recommend">Both engines pick ${rTop.labels.map(l => `<b>${esc(l)}</b>`).join(' + ')}</p>`
+      : `<p class="recommend">The engines disagree${sameMon ? ` on ${rTop.labels.length - sameMon} of ${rTop.labels.length} Pokémon` : ''}. Rust's pick is ${where(tRank.get(key(rTop.labels)), 'Stockvish')}; Stockvish's is ${where(rRank.get(key(tTop.labels)), 'Rust')}.</p>`}
+    <div class="result-grid">
+      <div>
+        <h3>Rust engine <span class="muted small">win chance ${Math.round(rust.value * 1000) / 10}%</span></h3>
+        <table><tr><th>Play</th><th class="num">Win chance</th></tr>
+        ${rRows.slice(0, 6).map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${lines(a.labels)}${both(a.labels, tRank)}</td><td class="num">${a.win}%</td></tr>`).join('')}
+        </table>
+      </div>
+      <div>
+        <h3>Stockvish TS <span class="muted small">position ${tTop.score}</span></h3>
+        <table><tr><th>Play</th><th class="num">Position</th><th class="num">Mix</th></tr>
+        ${tRows.slice(0, 6).map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${lines(a.labels)}${both(a.labels, rRank)}</td><td class="num">${a.score}</td><td class="num">${a.mix}%</td></tr>`).join('')}
+        </table>
+      </div>
+    </div>
+    <p class="muted small">Rust = the Engine project's simulator (${(rust.sims || 0).toLocaleString()} simulations, ${(ms / 1000).toFixed(1)}s); its win chance is against the opponent's predicted play. Stockvish TS = this app's own search (${ts.sims.toLocaleString()} simulations, ${(ts.ms / 1000).toFixed(1)}s); position is the expected board score after the turn (50 = even). The scales differ, so compare the orderings, not the numbers. On the benchmark the Rust engine agrees with top players more often; when the two disagree, it's a close or tricky turn. “Find best move” gives either engine's full card.</p>
+  </div>`;
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
 async function bestMove() {
+  if (useRust()) return rustBestMove();
   const out = $('#move-results');
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value }, $('#move-progress'), $('#best-move'));
+    r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value, policy: await humanPolicy() }, $('#move-progress'), $('#best-move'));
   } catch { return; }
   const top = r.best[0];
   const bar = v => `<span class="score-bar" style="width:${Math.max(2, v * 0.6)}px"></span>`;

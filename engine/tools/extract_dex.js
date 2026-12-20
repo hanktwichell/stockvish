@@ -3,7 +3,7 @@
 // Usage: SHOWDOWN_DIR=/path/to/pokemon-showdown (built with `node build`) node tools/extract_dex.js [format] [outdir]
 const path = require('path');
 const fs = require('fs');
-const SD = process.env.SHOWDOWN_DIR || path.join(__dirname, '..', '..', 'smogon', 'pokemon-showdown');
+const SD = process.env.SHOWDOWN_DIR || path.join(__dirname, '..', '..', '..', 'smogon', 'pokemon-showdown');
 const {Dex} = require(path.join(SD, 'dist', 'sim'));
 const formatId = process.argv[2] || 'gen9championsvgc2026regmd';
 const outDir = process.argv[3] || path.join(__dirname, '..', 'data');

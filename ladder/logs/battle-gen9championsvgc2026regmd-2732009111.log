@@ -1,0 +1,137 @@
+|t:|1797794540
+|gametype|doubles
+|player|p1|Stockvishy|101|1620
+|player|p2|Opponent|101|1842
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1797794557
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|170/170
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Charizard|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797794560
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|148/170
+|cant|p1a: Salamence|flinch
+|move|p1b: Arcanine|Flare Blitz|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|57/100
+|-damage|p1b: Arcanine|177/202|[from] ability: Rough Skin|[of] p2b: Garchomp
+|
+|upkeep
+|turn|2
+|
+|t:|1797794564
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|move|p1a: Salamence|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Regidrago|55/100
+|-damage|p2b: Garchomp|29/100
+|move|p2b: Garchomp|Dragon Claw|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|16/170
+|
+|upkeep
+|turn|3
+|
+|t:|1797794568
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Annihilape|127/187
+|faint|p1a: Salamence
+|move|p2b: Garchomp|Dragon Claw|p1b: Annihilape
+|-damage|p1b: Annihilape|31/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|77/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Drain Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-heal|p1b: Annihilape|107/187|[from] drain|[of] p2b: Garchomp
+|-damage|p1b: Annihilape|84/187|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797794571
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|177/202
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1797794573
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-damage|p1b: Annihilape|18/187
+|move|p2b: Sneasler|Dire Claw|p1b: Annihilape
+|-resisted|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|upkeep
+|
+|t:|1797794573
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797794575
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Arcanine
+|
+|upkeep
+|turn|6
+|
+|t:|1797794577
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|42/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|Opponent

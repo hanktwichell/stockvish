@@ -27,7 +27,8 @@ Principles:
   - The user describes the position. The engine never needs a live battle connection.
   - Replay or log import (see the roadmap) should fill the board, not bypass it.
 
-- **Local-first storage.** Saved teams, the last pasted teams and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
+- **Phones.** Below 640 px the layout goes to one column: rows wrap, the header stops being sticky, and wide tables scroll inside their cards. The server listens on 127.0.0.1 unless `HOST` is set, so using it from a phone is an explicit opt-in (`HOST=0.0.0.0`). There is no auth, so the README warns to do this only on a trusted network.
+- **Local-first storage.** Saved teams, the last pasted teams, the sheets mode, opponent notes and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
 
 ## Brand
 
@@ -50,11 +51,67 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 | Decision | Why | Alternatives considered |
 |---|---|---|
 | Showdown is pinned to a git commit, not npm | The npm release lacked Champions Reg M-C/M-D. Pinning keeps results reproducible. | Tracking master (breaks without warning), forking (maintenance cost) |
-| TypeScript run by `tsx`, no build step | Laptop users run one command. Type-checking is a separate `npm run typecheck`. | A bundled build (more steps, slower iteration) |
+| TypeScript run by `tsx`, no build step | Laptop users run one command. Type-checking is a separate `npm run typecheck`. The web build is the one bundled output (see below), and the desktop app doesn't need it. | A bundled build for the desktop app too (more steps, slower iteration) |
 | Plain JS + HTML front end, no framework | No build, small, easy to hack on. The UI is mostly forms and result cards. | React/Svelte (would need a bundler) |
 | Long tasks run as jobs (`POST /api/jobs/*` + polling) | Searches take 3–30 s and the UI needs progress updates. Jobs queue one at a time so they don't fight over CPU. | WebSockets (more moving parts for little gain) |
 | `worker_threads` pool, cores − 1 | Simulation is CPU-bound and embarrassingly parallel. | Single thread (5–10× slower) |
 | Battles are cloned through a JSON string | Restoring from the serialized object shared arrays between clones and caused "infinite loop" errors. | Structured clone (same sharing problem) |
+
+## Tournament teams
+
+The Team Finder shows the Teams project's work next to the engine's own (`src/data/curated.ts`, `GET /api/curated`):
+
+- **Tested teams** come from `teambuilder/teams/*.txt`. A file's `#` comment lines give its name and blurb, and its rank comes from the ranking table in `teambuilder/docs/TEAMS.md`. The table names teams a little differently from the files, so each row goes to the file whose name shares the most of its words. They are shown only for the regulation TEAMS.md names (Reg M-D today).
+- **Event top cuts** are the top 8 of the 12 most recent events of the regulation, from `teambuilder/meta/events/*.json`.
+- **"Use as opponent" on an event team** sets closed sheets with those six species and passes each Mega's stone (the Mega forme's `requiredItem`) to set inference as a known item. Without it, a two-Mega team such as Tyranitar + Staraptor would get whatever item usage favours.
+- **Read-only, and optional.** The app reads `../teambuilder` (or `VGC_TEAMBUILDER_DIR`) when it exists and shows nothing otherwise. The web build bakes the data into `site/data/curated/` at build time, so rebuild the site when the Teams project adds events.
+
+## Two engines: Stockvish and the Engine project's simulator
+
+For Champions regulations, an **Engine** selector in the top bar switches **Best move**, **Team preview** and the **game and player reviews** between the Engine project's simulator (the default, since it agrees with strong players more often: [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)) and Stockvish's own search. The Engine project's simulator is Rust compiled to WebAssembly (`engine/`). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
+
+**Position format.** The Engine reads a position the way its ladder bot does: the battle log as the player saw it plus the player's `|request|` (agreed with the Engine agent; their `best` op in `engine/docs/ENGINE.md`). Imported games have a real log. A board typed in by hand doesn't, so `src/engine/position-log.ts` writes one (`POST /api/engine-position`):
+
+- It is generated from the same Showdown battle our own search builds from the board, so both engines see the same position. The request is that battle's own request for player 1.
+- It reveals only what the player could know: all six species from team preview; Pokémon seen earlier (switched in and out, fainted ones fainted); and on closed sheets only the board's known moves, item and ability. Known moves are shown as `[from]move: Sleep Talk` uses, so showing them doesn't count as a move action and doesn't use up Fake Out.
+- **Durations.** The reader counts timers down at each `|upkeep|`, so an effect with r of its D turns left starts D − r upkeeps before the current turn: Trick Room, Tailwind, screens, weather, terrain, Taunt, Encore, Disable, Yawn and Throat Chop. Durations past the no-item length (a rock, Light Clay) are capped, because the reader would need the holder's item.
+- "Protected last turn" is a successful Protect in the previous turn, and "not its first turn" is one move action (Struggle, which reveals nothing), so Fake Out and Protect odds come out right. `|teamsize|` is the number brought (4), as in real VGC logs. Otherwise the reader assumes the opponent brought all six.
+- **Checked against the Engine's own reader**, by feeding the log to their tracker and state builder in Node and comparing every field with the board. That check found the two subtle points above: Encore needs the encored move in an earlier turn, and `|teamsize|` must be the brought count. Their WASM worker answered legally at 10 of 10 replay positions, open and closed.
+- **Labels.** The Engine answers with Showdown choice strings. The endpoint also returns our labels for every legal joint choice, keyed by a canonical spelling ("move 1 mega, move 1 2" = "move 1 2 mega"), so its answer is shown in the app's own words, with the "Why this play" lines.
+
+Its card ranks a replay's actual play the same way the TS card does. The benchmark runs the same worker in Node (`scripts/rust-host.cjs`, `src/engine/rust-host.ts`, `npm run benchmark -- --engine rust`), so both engines are scored on identical positions.
+
+**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). The two searches run at once in two workers (the page keeps worker slots for this), so preview takes about as long as one search.
+
+**Opponent's likely plays on the Rust card.** While its search runs, a second worker answers the `policy` op for the opponent: how people tend to play in this spot, mapped to our labels by what they do. That fills the same panel the Stockvish card has, at no extra wait.
+
+**Human-play prior for Stockvish's search.** When the build has the Engine's `policy` op, the page asks it for both sides' human-model distributions (no search, so quick) and sends them with the move job. The server maps them to our labels: our side by choice string, the opponent's by what they do in words (`priorFromPolicy`, `actionWords`). The search then blends the opponent's equilibrium mix 30/70 with that model (`PRIOR_WEIGHTS`; see [BENCHMARKS.md](BENCHMARKS.md#human-play-prior-in-the-ts-search)), and the card says so. Older builds would treat an unknown op as a request for a review. So the build publishes the ops its worker answers in `engine/features.json` (the desktop server computes it on the fly), and the page only asks when `policy` is listed. The same file is the page's check that a build exists at all.
+
+**Game and player review** use it too (`body.engine: 'rust'` on the review jobs). The review loop runs inside the API, so the API gets the simulator through `provideRust()`: the local server hands it a child process (`RustHost`, started on first use), and the web build's API worker a nested Worker on `engine/worker.js` (`web-src/rust-web.ts`). `rustRanking()` (`src/engine/rust-search.ts`, no Node imports) turns the worker's `best` answer into labelled, ranked choices, for the reviews and the benchmark alike. Each turn's ranking comes from `positionLog()` of the replay board, and the played choice is found among the ranked ones by label.
+- The worker can't be asked about one given play, as `bestMove()`'s `include` can. A play its search didn't explore therefore isn't graded; the turn says so. That's about 1 in 5 turns.
+- Its values are win chances, not position points, but over top players' plays the two regret scales match (mean 4.0 vs 4.3 on the shared closed-sheet set; median 0.1 vs 0.5). So the review uses the same grade limits for both.
+- Values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun.
+
+## Static web build (`/app/`)
+
+The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.
+
+| Piece | Desktop app | Web build |
+|---|---|---|
+| API | `src/api.ts` over HTTP (`src/server.ts`) | `src/api.ts` in a Web Worker (`web-src/api-worker.ts`); `app.js`'s `api()` posts to it through `web-src/web-api.js` |
+| Simulation pool | `worker_threads`, cores − 1 | Module Web Workers (`web-src/pool-web.ts`), at most 6, or 2 when `navigator.deviceMemory` ≤ 4 GB |
+| Showdown | the package, `require`d | its `sim/` modules bundled directly, with `sim/dex.js`'s data loader patched to a static table of the data files the formats need |
+| Usage stats | downloaded from Smogon and cached in `./cache` | baked into `site/data/usage/<format>.json` at build time, because smogon.com sends no CORS headers |
+| Replays | fetched by the server | fetched by the worker; replay.pokemonshowdown.com allows CORS |
+
+Choices:
+- **One API module for both.** `server.ts` is now only HTTP. Every endpoint, the job queue and the replay cache live in `api.ts`, so the two builds cannot drift apart. The engine code is unchanged: the build swaps `ps.ts`, `pool.ts` and `usage.ts` for their `web-src/*-web.ts` twins with an esbuild plugin.
+- **The whole API runs in a worker,** not on the page, so a forced-switch scan or a team search never freezes scrolling. The worker spawns the simulation workers itself (nested workers work in current Chrome, Firefox and Safari).
+- **Only the data the formats use.** Showdown's `dist/data` is 108 MB, mostly random-battle sets and other generations. The build bundles the base gen9 data plus the mods the supported formats need (today `champions` and `championsregmb`). Formats whose mod isn't bundled are dropped from the format list instead of failing it. The simulator and engine come to 5.4 MB minified, about 0.9 MB gzipped.
+- **`keepNames`.** Showdown's battle serializer tells objects apart by `constructor.name`, so minification must keep class names. Without them every cloned battle broke ("getMoveRequestData is not a function").
+- **The patches fail loudly.** Each source patch checks that it still applies, so a Showdown upgrade that moves the code stops the build instead of shipping a broken bundle.
+- **Offline.** A service worker (`web-src/sw.js`) precaches the page, the engine and the newest regulation's usage stats on the first visit; other regulations are cached when first used. Files are network-first with the cache as the fallback, so a new build is picked up on the next online load. Content-hashed chunks and images are cache-first. Each build has its own cache, named from a hash of its files, and older caches are deleted on activation.
+- **Tests.** `npm run test:web` builds into `scratch/` and runs the same browser test as `test:ui` (open sheets, replay import, review, team finder) against a plain static server. Both builds give identical answers on it.
 
 ## Engine choices
 
@@ -112,7 +169,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   - Scores all 90 × 90 bring/lead pairs with a 1-on-1 damage/speed matrix.
   - Solves that matrix game, then plays simulated games between the best candidates.
 - **Team finder (`teamfinder.ts`).**
-  - Metagame teams are sampled by teammate lift.
+  - The metagame is up to half real teams: the most recent tournament top cuts for the regulation (`teambuilder/meta/events`, newest first, no repeats, each Pokémon as its Mega forme when it Mega Evolved in that run). Their Pokémon join the candidate pool even when usage stats rank them low. The rest are sampled by teammate lift. The two kinds alternate, so the simulated games cover both, and results name the event teams ("Tzegu's team (1st)").
   - A pool-wide matchup table feeds a fast fitness score.
   - Several beam searches are each anchored on a different popular Pokémon, so results don't all collapse to one core.
   - A diversity filter keeps finalists sharing fewer than 4 members. Finalists then play simulated games.
@@ -250,6 +307,19 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **History.** Each player review's accuracy is kept in the browser's localStorage (last 12 per player), and the next review of that player in the same regulation shows the trend. Nothing is stored on the server.
 - **Cost.** A review is one search per turn. On `fast` that's roughly a minute per game on a 4-core laptop, so the default is 5 games and the job shows progress per game.
 
+## Showdown player (`choose.ts`)
+
+`src/engine/choose.ts` exports `bestChoice(format, logLines, request, { ms })`. It answers a Showdown `|request|` with a choice string, so the app's search can play real games, for example in the shared arena against the engine (`engine/tools/sd_arena.js`).
+
+- **Position.** The log so far goes through the replay parser, so live play and replay import share one code path. Mid-turn (forced switches), a synthetic `|turn|` line makes the parser snapshot the current state. Our side's HP, status, actives and brought 4 are then overwritten from the request, which is the ground truth.
+- **Our sets** come from the request. It shows real stats but not the spread, so nature and stat points are fitted: for each nature, the smallest SP (Champions) or EVs per stat that reproduce the shown stat. This is exact on the test teams.
+- **Opponent:** closed sheets: what the log revealed, plus usage stats.
+- **Team preview:** the app's bring-4 analysis (the pick with the largest mix), sent as `team <leads><back>` in request order.
+- **Forced switches:** each assignment of healthy benched Pokémon is scored with the static evaluation and the best is sent. That takes milliseconds, not a full search.
+- **Switch numbers.** The search's own team order differs from Showdown's, so a `switch N` is remapped through the play's label ("switch to X") to X's index in the request. Move slots and targets carry over unchanged, because the sets and positions come from the same request and log.
+- **Think time:** `ms` picks the preset: under 2.5 s fast, under 8 s normal, otherwise deep. The search isn't time-bounded.
+- **Self-test:** `npm run choose-selftest -- --games 2` plays full games in Showdown's simulator against its random player, and fails on any rejected choice.
+
 ## Benchmark and tuning
 
 - **Why a benchmark.** There is no ground truth for "best move" in doubles, but agreement with top-rated players over many positions is a useful, cheap signal. It found three real problems on its first run: Protect bias, switches cut by screening, and a Floette set-inference bug.
@@ -268,4 +338,11 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - open sheets → preview → board → damage panel → Encore → best move
   - replay import → turn 9 → best move with the replay comparison
   - the Team Finder
+- `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
+
+## Sharing, comparing, notes
+
+- **Position links.** `#pos=` + base64url of the deflate-compressed JSON `{v: 1, format, sheets, my, opp | species + hints, board}`. The board is the page's own board object, so a link restores exactly what was on screen. A typical link is about 1.7 KB, well within what browsers and chat apps accept. Opening one replaces the current pastes (saved teams are untouched), then clears the hash so a reload doesn't bring it back over later edits. Nothing goes to a server: the web build has none, and the link only needs the page.
+- **Compare engines.** The Rust worker (slot 0) and the TS move job run at once, after the quick human-policy call the TS search uses as a prior. Plays are matched by their labels, so "both #3" means the other engine ranks the same play third. The two scales differ (win chance vs position score), so the card compares orderings, not numbers.
+- **Opponent notes.** Keyed by regulation plus the opponent's six base species, sorted. A team with a different Mega or set still matches, which is the point for closed sheets. Notes open by themselves when the team has some.

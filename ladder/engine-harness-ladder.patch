@@ -1,0 +1,198 @@
+--- a/engine/harness/ladder.js
++++ b/engine/harness/ladder.js
+@@ -63,13 +63,15 @@
+    *        loginUrl, log (fn), verbose, WebSocket (class, for tests)}
+    */
+   constructor(opts) {
+-    this.opts = {format: FORMAT, games: 1, ots: 'accept', otsWait: 15000, settle: 3000, loginUrl: LOGIN_URL,
++    this.opts = {format: FORMAT, games: 1, concurrent: 1, ots: 'accept', otsWait: 15000, settle: 3000, loginUrl: LOGIN_URL,
+       server: DEFAULT_SERVER, ...opts};
+     this.log = this.opts.log || (s => console.log(s));
+     this.player = this.opts.player;
+     this.games = new Map();
+     this.finished = new Set(); // rooms whose game is over (the server still sends a few lines after |win|)
+     this.results = [];
++    this.statsLog = [];
++    this.searching = false;
+     this.loggedIn = false;
+     this.closed = false;
+   }
+@@ -83,7 +85,7 @@
+       this.resolve = resolve;
+       this.reject = reject;
+       const WS = this.opts.WebSocket || WebSocket;
+-      this.ws = new WS(this.opts.server);
++      this.ws = this.opts.agent ? new WS(this.opts.server, {agent: this.opts.agent}) : new WS(this.opts.server);
+       this.ws.on('message', data => {
+         try { this.onFrame(String(data)); } catch (e) { this.fail(e); }
+       });
+@@ -109,10 +111,12 @@
+   }
+ 
+   async done() {
+-    if (this.closed) return;
++    if (this.closed || this.finishing) return;
++    this.finishing = true;
++    while (this.closing && this.closing.size) await new Promise(r => setTimeout(r, 250));   // games still being saved
+     this.closed = true;
+     clearTimeout(this.challengeTimer);
+-    if (this.player.close) await this.player.close();
++    if (this.player && this.player.close) await this.player.close();
+     try { this.ws.close(); } catch {}
+     this.resolve(this.results);
+   }
+@@ -153,7 +157,14 @@
+       break;
+     case 'popup': {
+       const msg = parts.slice(2).join('|').replace(/\|\|/g, '\n');
+-      this.log(`popup: ${msg}`);
++      const rep = msg.match(/https:\/\/replay\.pokemonshowdown\.com\/([a-z0-9-]+)/);
++      if (rep) {
++        const room = 'battle-' + rep[1].replace(/-[a-z0-9]{20,}pw$/, '');
++        (this.replays ||= {})[room] = rep[0];
++        this.log(`[${room}] replay: ${rep[0]}`);
++        break;
++      }
++      this.log(`popup: ${msg.slice(0, 160)}`);
+       if (/team was rejected|could not be validated|isn't a valid format|format .* not found/i.test(msg)) {
+         this.fail(new Error(msg));
+       } else if (/challenged less than \d+ seconds after/i.test(msg) && this.opts.mode === 'challenge') {
+@@ -205,13 +216,16 @@
+   /** Starts the next game: a ladder search or a challenge; in accept mode waits for a challenge. */
+   next() {
+     if (this.closed) return;
+-    if (this.results.length >= this.opts.games) { this.done(); return; }
+-    if (this.games.size) return;
++    if (this.results.length >= this.opts.games) { if (!this.games.size) this.done(); return; }
++    if (this.stopFile && fs.existsSync(this.stopFile)) { if (!this.games.size) this.done(); return; }
++    if (this.games.size >= this.opts.concurrent || this.searching) return;
++    if (this.results.length + this.games.size >= this.opts.games) return;
+     const {mode, format} = this.opts;
+     if (mode === 'search') {
+       this.send(`|/utm ${Teams.pack(this.opts.team)}`);
+       this.send(`|/search ${format}`);
+-      this.log(`searching for a ${format} game (${this.results.length + 1}/${this.opts.games})`);
++      this.searching = true;
++      this.log(`searching for a ${format} game (${this.results.length + this.games.size + 1}/${this.opts.games}, ${this.games.size} in progress)`);
+     } else if (mode === 'challenge') {
+       // the server cancels a challenge sent less than 10 s after the previous one
+       const wait = (this.lastChallenge || 0) + CHALLENGE_GAP - Date.now();
+@@ -247,11 +261,14 @@
+   game(room) {
+     let g = this.games.get(room);
+     if (g) return g;
++    this.searching = false;
++    setTimeout(() => this.next(), 1000);   // room for another game: search again
+     g = {room, lines: [], raw: [], side: null, ctx: null, request: null, pending: null, busy: false, started: false,
+       ended: false, error: null, attempts: 0, last: null, choices: [], errors: [], names: {}, ratings: {},
+       ots: 'none', oppSheet: [], otsSince: 0, timers: {},
+       // when a request is ready to answer (its log has arrived): see ready()
+       order: null, sawPreview: false, turnLines: 0, turnDecided: 0, linesAtRequest: 0, linesAtDecision: 0};
++    g.player = this.opts.playerFactory ? this.opts.playerFactory() : this.player;
+     this.games.set(room, g);
+     return g;
+   }
+@@ -262,7 +279,11 @@
+   }
+ 
+   onBattleFrame(room, lines) {
+-    if (this.finished.has(room)) return;
++    if (this.finished.has(room)) {   // after the end: keep the server's closing lines (rating changes) for the record
++      const done = this.closing && this.closing.get(room);
++      if (done) for (const l of lines) done.raw.push(l);
++      return;
++    }
+     // a battle we play in: |init|battle, or a request for a room we are already in
+     if (!this.games.has(room) && !lines.some(l => l === '|init|battle' || l.startsWith('|request|'))) return;
+     const g = this.game(room);
+@@ -418,11 +439,20 @@
+         ctx.oppSheet = g.oppSheet;
+         this.log(`[${g.room}] ${g.side} vs ${g.names[g.side === 'p1' ? 'p2' : 'p1'] || '?'}` +
+           ` (open team sheets: ${g.ots === 'shown' ? 'yes' : 'no'})`);
+-        if (this.player.startGame) await this.player.startGame(ctx);
++        if (g.player.startGame) await g.player.startGame(ctx);
+       }
+       if (g.attempts >= 3) choice = 'default';
+       else if (g.attempts >= 2) choice = randomChoice(req, ctx.rng);
+-      else choice = await this.player.choose(req, ctx);
++      else {
++        const t0 = Date.now();
++        choice = await g.player.choose(req, ctx);
++        // pace the answer: a random moment between --think MIN and MAX ms after the request
++        if (this.opts.thinkMax) {
++          const target = this.opts.thinkMin + Math.random() * (this.opts.thinkMax - this.opts.thinkMin);
++          const wait = target - (Date.now() - t0);
++          if (wait > 0) await new Promise(r => setTimeout(r, wait));
++        }
++      }
+     } catch (e) {
+       this.log(`[${g.room}] player error: ${e.message}`);
+       choice = randomChoice(req, ctx.rng);
+@@ -445,20 +475,34 @@
+     const foe = g.side === 'p1' ? 'p2' : 'p1';
+     const rec = {room: g.room, format: this.opts.format, side: g.side, opponent: g.names[foe] || '', result, winner,
+       turns: g.turn || 0, ots: g.ots === 'shown', ratings: g.ratings, choices: g.choices, errors: g.errors,
+-      player: this.player.name || ''};
+-    if (this.player.endGame && g.ctx) {
+-      try { await this.player.endGame(g.ctx, {winner, turns: rec.turns, room: g.room}); } catch {}
+-    }
+-    if (this.opts.logDir) {
+-      fs.mkdirSync(this.opts.logDir, {recursive: true});
+-      fs.writeFileSync(path.join(this.opts.logDir, `${g.room}.json`), JSON.stringify({...rec, log: g.lines, raw: g.raw}));
+-    }
++      player: g.player.name || ''};
++    if (g.player.endGame && g.ctx) {
++      try { await g.player.endGame(g.ctx, {winner, turns: rec.turns, room: g.room}); } catch {}
++    }
++    (this.closing ||= new Map()).set(g.room, g);
++    if (this.opts.saveReplay) try { this.send(`${g.room}|/savereplay`); } catch {}
++    setTimeout(() => {   // wait for the rating lines, then save the game and leave the room
++      this.closing.delete(g.room);
++      if (this.opts.logDir) {
++        fs.mkdirSync(this.opts.logDir, {recursive: true});
++        fs.writeFileSync(path.join(this.opts.logDir, `${g.room}.json`),
++          JSON.stringify({...rec, replay: (this.replays || {})[g.room] || null, log: g.lines, raw: g.raw}));
++      }
++      if (!this.closed) try { this.send(`|/leave ${g.room}`); } catch {}
++    }, 8000);
+     this.results.push(rec);
+     this.log(`[${g.room}] ${result} vs ${rec.opponent} in ${rec.turns} turns` +
+       (g.errors.length ? ` (${g.errors.length} rejected choices)` : ''));
+-    this.send(`|/leave ${g.room}`);
+     this.games.delete(g.room);
+     this.finished.add(g.room);
++    if (g.player !== this.player) {
++      if (g.player.stats) {
++        this.statsLog.push(g.player.stats);
++        const st = g.player.stats;
++        this.log(`[${g.room}] engine decided ${st.engine}/${st.decisions}, fallbacks ${st.fallbacks}, timeouts ${st.timeouts}, crashes ${st.crashes}`);
++      }
++      if (g.player.close) Promise.resolve(g.player.close()).catch(() => {});
++    }
+     setTimeout(() => this.next(), 500);
+   }
+ }
+@@ -486,6 +530,10 @@
+       a.mode = 'accept';
+       if (argv[i + 1] && !argv[i + 1].startsWith('--')) a.opponent = v();
+     } else if (k === '--games') a.games = +v();
++    else if (k === '--concurrent') a.concurrent = +v();
++    else if (k === '--save-replay') a.saveReplay = true;
++    else if (k === '--think') { const [lo, hi] = v().split('-').map(Number); a.thinkMin = lo; a.thinkMax = hi; }
++    else if (k === '--stop-file') a.stopFile = v();
+     else if (k === '--server') a.server = v();
+     else if (k === '--main') a.server = MAIN_SERVER;
+     else if (k === '--format') a.format = v();
+@@ -530,7 +578,11 @@
+   if (problems.length) { console.error(`team ${t.name} is not legal:\n  ${problems.join('\n  ')}`); process.exit(2); }
+   const {makePlayer} = require('./players');
+   const player = makePlayer(a.player);
+-  const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, team: t.sets});
++  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
++  const agent = proxy && !isLocal(a.server) ? new (require('https-proxy-agent').HttpsProxyAgent)(proxy) : null;
++  const playerFactory = (a.concurrent || 1) > 1 ? () => makePlayer(a.player) : null;
++  const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets});
++  client.stopFile = a.stopFile || null;
+   const stop = () => { console.error('interrupted'); process.exit(130); };
+   process.on('SIGINT', stop);
+   try {
