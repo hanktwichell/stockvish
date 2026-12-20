@@ -232,3 +232,10 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
   .event-table td.team-strip { grid-column: 1 / -1; grid-row: 2; }
   .curated .team-card .head { flex-wrap: wrap; }
 }
+
+/* Share position, opponent notes */
+.share-link { width: 22em; font-size: 12px; }
+.notice { background: rgba(80, 160, 255, 0.12); border-radius: 6px; padding: 6px 10px; margin: 0 0 8px; }
+.opp-notes { margin-top: 8px; }
+.opp-notes textarea { width: 100%; margin-top: 6px; }
+.tag.both { margin-left: 6px; background: #2f4d3b; color: #cff3dc; }

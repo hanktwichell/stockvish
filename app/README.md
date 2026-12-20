@@ -87,6 +87,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
    - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
+   - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
 2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
@@ -105,6 +106,8 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - A **Crits** toggle redoes every calc as a critical hit.
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
+   - **Compare engines** (Champions regulations, when the Rust engine is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
+   - **Share position** copies a link that opens this board and both teams in anyone's Stockvish. Everything travels inside the link; nothing is uploaded. Links from the web version work anywhere; links from the desktop app open that computer's app.
 
 What the numbers mean:
 

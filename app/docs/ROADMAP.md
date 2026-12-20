@@ -26,6 +26,9 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Why this play:** the calc and speed facts behind each recommended action.
 - **Crits toggle** in the damage panel.
 - **Saved teams** in the browser, per regulation.
+- **Share position:** a link that opens a board and both teams in anyone's Stockvish (nothing uploaded).
+- **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
+- **Opponent notes** per opponent team, in the browser.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
 - **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
@@ -44,7 +47,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
-   - A side-by-side view: both engines' plays for the same board.
    - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
 5. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
@@ -63,4 +65,5 @@ This is a living plan. Move items between sections as they land or get repriorit
 ## Ideas parking lot
 
 - "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
-- Opponent notes (sets and habits seen), stored locally next to saved teams.
+- Opponent notes, next step: fill them automatically from an imported replay (their leads and revealed sets).
+- Share links for a whole game (replay + turn + review), not just one board.
