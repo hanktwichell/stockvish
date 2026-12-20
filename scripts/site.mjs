@@ -65,6 +65,22 @@ const data = {
 	// Average win rate of all rated teams under each pilot style (cells are coloured against it).
 	field: Object.fromEntries(R.pilotNames.map(p => [p, +(teams.reduce((a, t) => a + t.pilots[p], 0) / teams.length).toFixed(1)])),
 	teams, gauntlet,
+	holdout: (() => {
+		// Out-of-sample check (scripts/holdout.mjs): every team against lists nothing was tuned on.
+		const f = path.join(ROOT, 'results/holdout.json');
+		if (!fs.existsSync(f)) return null;
+		const H = JSON.parse(fs.readFileSync(f, 'utf8'));
+		const lists = H.holdout.map(h => {
+			const hd = header(path.join(ROOT, 'meta/holdout', h.id + '.txt'));
+			return { id: h.id, name: hd[0], short: hd[0].split(' (')[0].split(' / ').slice(0, 2).join(' / '), source: (hd[1] ?? '').replace(/^Source: \S+, /, '') };
+		});
+		const rows = H.rows.map(r => ({ id: r.id, ours: r.ours, name: teams.find(t => t.id === r.id)?.name ?? r.id, wr: r.wr, gauntlet: S[r.id]?.simWR ?? null, per: r.per }));
+		const ours = rows.filter(r => r.ours), lists_ = rows.filter(r => !r.ours);
+		const mean = a => a.reduce((x, r) => x + r.wr, 0) / a.length;
+		const top = rows.findIndex(r => !r.ours);
+		const note = `Engine-built teams average ${mean(ours).toFixed(1)}% against the new lists; the gauntlet lists average ${mean(lists_).toFixed(1)}%. ${top === ours.length ? `All ${ours.length} engine-built teams rank above every gauntlet list.` : `${rows.slice(0, top).length} engine-built team${top === 1 ? '' : 's'} rank above every gauntlet list.`} ${H.games} games per pairing per seed, seeds ${H.seeds.join(', ')}.`;
+		return { lists, rows, note };
+	})(),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
