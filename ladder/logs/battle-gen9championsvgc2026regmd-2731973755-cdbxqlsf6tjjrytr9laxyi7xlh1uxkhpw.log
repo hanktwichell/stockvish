@@ -1,0 +1,145 @@
+|t:|1797789038
+|gametype|doubles
+|player|p1|Opponent|caitlin|1353
+|player|p2|Stockvishy|101|1358
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797789057
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797789067
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1a: Talonflame|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-damage|p1a: Talonflame|39/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797789086
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Talonflame|Brave Bird|p2a: Ninetales
+|-damage|p2a: Ninetales|93/150
+|-damage|p1a: Talonflame|27/100|[from] Recoil
+|move|p1b: Garchomp|Rock Slide|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|44/150
+|-damage|p2b: Staraptor|158/189
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1a: Talonflame|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|2
+|-damage|p1a: Talonflame|0 fnt
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1a: Talonflame
+|faint|p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789099
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|-ability|p1b: Gardevoir|Snow Warning|Trace|[from] ability: Trace|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|3
+|
+|t:|1797789114
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Gardevoir|[spread] p1a
+|-activate|p1b: Gardevoir|move: Protect
+|-damage|p1a: Indeedee|66/100
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797789124
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Gardevoir|Hyper Voice|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797789127
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1797789134
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p1b: Gardevoir|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|73/207
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797789135
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1797789144
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|win|Stockvishy

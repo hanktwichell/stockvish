@@ -1,0 +1,300 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731973755-cdbxqlsf6tjjrytr9laxyi7xlh1uxkhpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:50:38.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1366,
+  "ratingAfter": 1385,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Staraptor",
+   "Kingambit"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Tailwind",
+     "Brave Bird",
+     "Protect"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1353,
+  "preview": [
+   "Regidrago",
+   "Talonflame",
+   "Basculegion",
+   "Indeedee-F",
+   "Gardevoir",
+   "Garchomp"
+  ],
+  "brought": [
+   "Talonflame",
+   "Garchomp",
+   "Indeedee-F",
+   "Gardevoir"
+  ],
+  "leads": [
+   "Talonflame",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Talonflame",
+    "moves": [
+     "Tailwind",
+     "Brave Bird"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Protect",
+     "Rock Slide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Trick Room",
+     "Helping Hand",
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Protect",
+     "Hyper Voice"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Snow Warning",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1246",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.778",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.270,\"bring\":0.575},{\"name\":\"Talonflame\",\"lead\":0.660,\"bring\":0.780},{\"name\":\"Basculegion\",\"lead\":0.170,\"bring\":0.646},{\"name\":\"Indeedee-F\",\"lead\":0.244,\"bring\":0.538},{\"name\":\"Gardevoir\",\"lead\":0.351,\"bring\":0.769},{\"name\":\"Garchomp\",\"lead\":0.305,\"bring\":0.692}],\"leads\":[{\"lead\":[\"Talonflame\",\"Garchomp\"],\"p\":0.201},{\"lead\":[\"Talonflame\",\"Gardevoir\"],\"p\":0.189},{\"lead\":[\"Regidrago\",\"Talonflame\"],\"p\":0.110},{\"lead\":[\"Talonflame\",\"Indeedee-F\"],\"p\":0.091},{\"lead\":[\"Talonflame\",\"Basculegion\"],\"p\":0.070}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1246",
+     "p": 0.629
+    },
+    {
+     "choice": "team 1624",
+     "p": 0.371
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, switch 4",
+   "engine": true,
+   "info": [
+    "sims 73877 rows 54 cols 62 dets 4 value 0.798 time 2123 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 2 mega",
+   "engine": true,
+   "info": [
+    "sims 74972 rows 54 cols 33 dets 4 value 0.908 time 2037 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 mega",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 76271 rows 47 cols 25 dets 4 value 0.980 time 2004 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 4",
+   "engine": true,
+   "info": [
+    "sims 95576 rows 47 cols 20 dets 4 value 0.940 time 2008 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 162464 rows 2 cols 1 dets 4 value 0.980 time 2000 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 113756 rows 47 cols 16 dets 4 value 0.996 time 2005 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 3 2, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 244982 rows 16 cols 4 dets 4 value 1.000 time 2001 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 2",
+     "p": 0.5
+    },
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.5
+    }
+   ]
+  }
+ ]
+}
