@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:19:25.305Z",
+ "updated": "2026-12-20T21:32:58.308Z",
  "versions": [
   {
    "version": "1.0",
@@ -36,9 +36,11 @@
   },
   {
    "version": "1.2",
-   "start": null,
+   "start": "2026-12-20T21:31:32Z",
    "end": null,
-   "accounts": [],
+   "accounts": [
+    "Stockvishy"
+   ],
    "engine": "f732bc5",
    "player": "The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior",
    "arms": {
@@ -96,6 +98,44 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732059220",
+   "date": "2026-12-20T21:31:58.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "pilots",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Mega Froslass + Regieleki Aurora Veil",
+   "teamId": "froslass-eleki-veil",
+   "rating": 1043,
+   "ratingAfter": 1031,
+   "oppRating": 1146,
+   "ourBrought": [
+    "Froslass",
+    "Rillaboom",
+    "Garchomp",
+    "Heatran"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Heatran",
+    "Rillaboom",
+    "Kingambit",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Heatran",
+    "Rillaboom",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732059220",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732059220.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732059220.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2732053736",
    "date": "2026-12-20T21:17:25.000Z",
