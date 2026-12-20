@@ -13,6 +13,7 @@ import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts
 import { findTeams } from './engine/teamfinder.ts';
 import { analysePreview } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
+import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { bestMove } from './engine/search.ts';
 import { getPool } from './engine/pool.ts';
 import { toID, type PokemonSet } from './ps.ts';
@@ -153,6 +154,39 @@ async function api(req: http.IncomingMessage, res: http.ServerResponse, url: URL
     const board: Board = body.board;
     const job = startJob('move', prog => bestMove(board, body.quality, prog));
     return send(res, 200, { id: job.id });
+  }
+  if (req.method === 'POST' && p === '/api/import-replay') {
+    const body = await readBody(req);
+    const src = await loadReplaySource(String(body.source || ''));
+    const r = parseReplay(src.log, src);
+    let format;
+    try { format = getFormat(r.formatId); } catch {
+      try { format = getFormat(r.formatId.replace(/bo3$/, '')); } catch {
+        throw new Error(`Stockvish doesn't support ${r.formatName || r.formatId || 'this format'} (only VGC regulations from 2024 on).`);
+      }
+    }
+    if (!r.turns.length) throw new Error('That log has no turns yet.');
+    const f = await factoryFor(format.id);
+    const last = r.turns[r.turns.length - 1];
+    // Full sets per side: the open team sheet if there was one, else the most likely sets given everything revealed.
+    const pastes = [0, 1].map(s => {
+      let sets = r.sets[s];
+      if (!sets) {
+        const used = new Set<string>();
+        sets = r.teams[s].map(species => {
+          const seen = last.sides[s].mons.find(m => m.species === species);
+          const known = seen ? { item: seen.known.item || undefined, ability: seen.known.ability || undefined, moves: seen.known.moves, teraType: seen.known.tera || undefined } : {};
+          // Infer from the battle forme when it has its own usage entry (Zamazenta-Crowned, Megas).
+          const forme = seen && seen.forme !== species && f.entriesFor(seen.forme).length ? seen.forme : species;
+          let set: PokemonSet;
+          try { set = f.likelySet(forme, known, used); } catch { set = f.likelySet(species, {}, used); }
+          if (set.item) used.add(toID(set.item));
+          return set;
+        });
+      }
+      return exportTeam(sets);
+    });
+    return send(res, 200, { ...r, formatId: format.id, pastes, inferred: [!r.sets[0], !r.sets[1]] });
   }
   if (req.method === 'POST' && p === '/api/report') {
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.

@@ -53,6 +53,14 @@
 
     <!-- BATTLE ASSISTANT -->
     <section id="tab-battle" class="tab-panel hidden">
+      <details id="import-card" class="card import">
+        <summary><b>Import a replay or battle log</b> <span class="muted small">— fill the teams and board from any turn of a Showdown game</span></summary>
+        <div class="row">
+          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (https://replay.pokemonshowdown.com/…) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
+          <button id="replay-load">Load</button>
+        </div>
+        <div id="replay-view"></div>
+      </details>
       <div class="card">
         <h2>1. Teams</h2>
         <div class="row">

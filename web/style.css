@@ -139,3 +139,9 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .eff.se { color: #9be39b; }
 .eff.nve { color: var(--muted); }
 .nowrap { white-space: nowrap; }
+
+/* Replay import */
+.import > summary { cursor: pointer; }
+.import textarea#replay-source { flex: 1; min-height: 40px; font-family: inherit; }
+.import input[type=range] { width: 240px; vertical-align: middle; }
+.replay-compare { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }

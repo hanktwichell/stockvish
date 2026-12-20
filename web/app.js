@@ -89,6 +89,7 @@ async function init() {
   $('#find-teams').addEventListener('click', findTeams);
   $('#analyse-preview').addEventListener('click', analysePreview);
   $('#best-move').addEventListener('click', bestMove);
+  $('#replay-load').addEventListener('click', loadReplay);
   $('#next-turn').addEventListener('click', nextTurn);
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
@@ -164,6 +165,118 @@ async function parseOpp() {
   } catch (e) {
     $('#opp-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
   }
+}
+
+/* ---------------- replay import ---------------- */
+
+const baseId = name => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i, ''));
+
+async function loadReplay() {
+  const view = $('#replay-view');
+  const source = $('#replay-source').value.trim();
+  if (!source) return;
+  view.innerHTML = '<p class="muted">Loading…</p>';
+  try {
+    S.replay = await api('/api/import-replay', { source });
+  } catch (e) {
+    view.innerHTML = `<p class="error">${esc(e.message)}</p>`;
+    return;
+  }
+  const r = S.replay;
+  // Default perspective: the side whose team matches the pasted team, else player 1.
+  const mineIds = new Set(S.my.team.map(t => baseId(t.species)));
+  const overlap = s => r.teams[s].filter(sp => mineIds.has(baseId(sp))).length;
+  S.replaySide = overlap(1) > overlap(0) ? 1 : 0;
+  S.replayTurn = 1;
+  renderReplay();
+}
+
+function renderReplay() {
+  const r = S.replay, me = S.replaySide, k = S.replayTurn;
+  const t = r.turns[k - 1];
+  const name = s => esc(r.players[s] || `Player ${s + 1}`) + (r.ratings[s] ? ` <span class="muted small">(${r.ratings[s]})</span>` : '');
+  const fmtOk = S.formats.find(f => f.id === r.formatId);
+  const prev = r.turns[k - 2];
+  const played = a => a.map(x => x.kind === 'switch' ? `${esc(x.species)} → switch to ${esc(x.switchTo)}`
+    : `${esc(x.species)}: ${x.mega ? 'Mega Evolve + ' : ''}${x.tera ? 'Tera + ' : ''}${esc(x.move)}${x.targetSpecies ? ' → ' + esc(x.targetSpecies) : ''}`).join('<br>') || '<span class="muted">—</span>';
+  $('#replay-view').innerHTML = `
+    <p>${esc(fmtOk ? fmtOk.name : r.formatName)} · ${name(0)} vs ${name(1)}${r.winner ? ` · winner <b>${esc(r.winner)}</b>` : ''} · ${r.turns.length} turns
+      ${r.inferred[1 - me] ? '<span class="muted small">· closed sheets: opponent sets inferred from what they revealed + usage</span>' : '<span class="muted small">· open team sheets</span>'}</p>
+    <div class="row">
+      <span>Play as:</span>
+      ${[0, 1].map(s => `<label class="radio"><input type="radio" name="replay-side" value="${s}" ${s === me ? 'checked' : ''}> ${name(s)}</label>`).join('')}
+    </div>
+    <div class="row">
+      <label class="field-inline">Turn <input id="replay-turn" type="range" min="1" max="${r.turns.length}" value="${k}"> <b>${k}</b> / ${r.turns.length}</label>
+      <button id="replay-apply" class="primary">Put turn ${k} on the board</button>
+    </div>
+    <div class="two-col small">
+      <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out.</span>'}</div>
+      <div><details><summary><b>What was played on turn ${k}</b> <span class="muted">(spoiler: compare with the engine)</span></summary>
+        <p><b>${name(me)}</b><br>${played(t.actions[me])}</p><p><b>${name(1 - me)}</b><br>${played(t.actions[1 - me])}</p></details></div>
+    </div>`;
+  $$('input[name=replay-side]').forEach(x => x.addEventListener('change', () => { S.replaySide = Number(x.value); renderReplay(); }));
+  $('#replay-turn').addEventListener('input', e => { S.replayTurn = Number(e.target.value); renderReplay(); });
+  $('#replay-apply').addEventListener('click', applyReplayTurn);
+}
+
+async function applyReplayTurn() {
+  const r = S.replay, me = S.replaySide, opp = 1 - me;
+  const snap = r.turns[S.replayTurn - 1];
+  if (S.formats.some(f => f.id === r.formatId) && S.format !== r.formatId) {
+    S.format = r.formatId;
+    $('#format').value = S.format;
+    localStorage.setItem('vgc.format', S.format);
+    await loadSpecies();
+  }
+  // Your team: keep the pasted one if it has every Pokémon that played, else use the replay's.
+  const seenMine = snap.sides[me].mons.filter(m => m.brought).map(m => baseId(m.species));
+  const pasted = new Set(S.my.team.map(t => baseId(t.species)));
+  if (!seenMine.length || !seenMine.every(id => pasted.has(id)) || pasted.size < r.teams[me].length) {
+    if (!r.teams[me].every(sp => pasted.has(baseId(sp)))) {
+      $('#my-paste').value = r.pastes[me];
+      localStorage.setItem('vgc.myPaste', r.pastes[me]);
+    }
+  }
+  await parseMine();
+  if (!r.inferred[opp]) {
+    S.sheets = 'open';
+    $('#opp-paste').value = r.pastes[opp];
+    localStorage.setItem('vgc.oppPaste', r.pastes[opp]);
+  } else {
+    S.sheets = 'closed';
+    S.opp.species = [...r.teams[opp], '', '', '', '', '', ''].slice(0, 6);
+    localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
+  }
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  renderSheetsMode();
+  await parseOpp();
+
+  const sideBoard = (ss, team, mine) => {
+    const seen = ss.mons.filter(m => m.brought).length;
+    return {
+      tailwind: ss.tailwind, reflect: ss.reflect, lightScreen: ss.lightScreen, auroraVeil: ss.auroraVeil,
+      mons: team.map((set, i) => {
+        const m = ss.mons.find(x => baseId(x.species) === baseId(set.species));
+        if (!m || !m.brought) return newMon(set.species, i, { brought: seen >= (fmt().pickedTeamSize || 4) ? false : undefined, known: m ? { ...m.known } : { moves: [], item: '', ability: '' } });
+        return newMon(set.species, i, {
+          slot: m.slot, hp: m.hp, status: m.status, boosts: Object.fromEntries(Object.entries(m.boosts).filter(([, v]) => v)), fainted: m.fainted,
+          brought: true, mega: m.mega, tera: m.tera, itemConsumed: m.itemConsumed, protectedLastTurn: m.protectedLastTurn,
+          notFirstTurn: m.notFirstTurn, fx: { ...FX_DEFAULTS, ...m.fx }, showFx: Object.keys(m.fx).some(key => m.fx[key] && m.fx[key] !== FX_DEFAULTS[key]),
+          known: { moves: m.known.moves, item: m.known.item, ability: m.known.ability },
+        });
+      }),
+    };
+  };
+  S.board = { turn: snap.turn, leadTurn: false, field: snap.field, mine: sideBoard(snap.sides[me], S.my.team, true), opp: sideBoard(snap.sides[opp], S.opp.team, false) };
+  S.board.fromReplay = { turn: snap.turn, actions: snap.actions[me], player: r.players[me] };
+  const notes = [];
+  const seenMine2 = snap.sides[me].mons.filter(m => m.brought).length;
+  if (seenMine2 < 4) notes.push(`Only ${seenMine2} of your Pokémon have come out so far. Set the rest you brought to “Bench (brought)”.`);
+  $('#board-card').classList.remove('hidden');
+  renderBoard();
+  if (notes.length) $('#board').insertAdjacentHTML('afterbegin', notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join(''));
+  $('#board-card').scrollIntoView({ behavior: 'smooth' });
 }
 
 /* ---------------- team finder ---------------- */
@@ -545,6 +658,25 @@ function renderReport(r) {
   </div>`;
 }
 
+/** If the board came from a replay turn, show what was actually played and where it ranks. */
+function replayCompare(r) {
+  const rp = S.board && S.board.fromReplay;
+  if (!rp || rp.turn !== S.board.turn || !rp.actions.length) return '';
+  const text = rp.actions.map(x => x.kind === 'switch' ? `${x.species}: switch to ${x.switchTo}` : `${x.species}: ${x.mega ? 'Mega Evolve + ' : ''}${x.tera ? 'Terastallize + ' : ''}${x.move}${x.targetSpecies ? ' → ' + x.targetSpecies : ''}`);
+  // Does an engine label ("Charizard-Mega-Y: Mega Evolve + Heat Wave (spread)") describe a replay action?
+  const matches = (label, x) => {
+    const [who, ...rest] = label.split(': ');
+    if (baseId(who) !== baseId(x.species)) return false;
+    const what = rest.join(': ');
+    if (x.kind === 'switch') return what.startsWith('switch to ') && baseId(what.slice(10)) === baseId(x.switchTo);
+    const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
+    if (!m || toID(m[3]) !== toID(x.move) || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
+    return !m[4] || !x.targetSpecies || baseId(m[4]) === baseId(x.targetSpecies);
+  };
+  const rank = r.best.findIndex(a => rp.actions.every(x => a.labels.some(l => matches(l, x))));
+  return `<p class="replay-compare">In the replay, ${esc(rp.player)} played: <b>${text.map(esc).join(' / ')}</b> — ${rank === 0 ? 'the engine agrees ✔' : rank > 0 ? `the engine ranks it #${rank + 1}` : 'not in the engine\'s top list'}</p>`;
+}
+
 async function bestMove() {
   const out = $('#move-results');
   out.innerHTML = '';
@@ -558,6 +690,7 @@ async function bestMove() {
     <h2>Best move — turn ${S.board.turn}</h2>
     <p class="recommend">${top.labels.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
     ${r.notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join('')}
+    ${replayCompare(r)}
     <div class="result-grid">
       <div>
         <h3>Your options</h3>

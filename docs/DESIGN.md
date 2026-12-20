@@ -117,6 +117,32 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   - The assumed sets are listed, so the user knows what the numbers rest on.
 - **KO blockers:** a KO blocked by Focus Sash, Sturdy or a Substitute is labelled with the reason.
 
+## Replay import
+
+`src/data/replay.ts` and `POST /api/import-replay`. The input is a replay link, a replay id or a raw log.
+
+- **The log is replayed, not simulated.**
+  - We walk the protocol lines (`|switch|`, `|-damage|`, `|-start|`, `|-sidestart|`...) and keep a light per-Pokémon state.
+  - At each `|turn|N` we take a snapshot. Simulating would need the hidden sets and RNG, which we don't have.
+- **Snapshots use the UI's board shape.**
+  - HP %, boosts, positions, `fx` effects and `known` reveals, so the UI can load any turn without translation.
+  - This couples the parser to the UI model. We accepted that because the board shape is the app's lingua franca.
+- **Turns left are counted.**
+  - Conditions start at their normal duration and tick at each `|upkeep|`.
+  - If one is still up when its count runs out, it was extended (Heat Rock, Light Clay, Terrain Extender), so it gets 3 more.
+- **Team species vs battle formes.**
+  - `-*` wildcards in team preview (Urshifu-*, Zamazenta-*) and battle-only formes (Megas, Crowned, Hero) map back to the team species through `battleOnly`.
+  - Set inference uses the battle forme when usage stats list it separately (Zamazenta-Crowned uses the Rusted Shield set).
+- **Revealed info is per turn.** Each snapshot only knows what had been revealed by then, so closed-sheet analysis of turn 3 doesn't peek at turn 7.
+- **Abilities are checked.** A revealed ability only feeds set inference if the species can actually have it. That excludes As One's Grim Neigh, a Mega's ability and Traced abilities.
+- **"Brought".**
+  - Once 4 Pokémon on a side have appeared, the other two are marked "Not brought".
+  - Before that, unseen Pokémon stay "Back / unknown", and the engine samples them for the opponent.
+- **Actions.**
+  - Each turn records what each side clicked: the move and target, Mega or Tera, or a switch.
+  - A `|switch|` counts as a switch action only when it comes before any move that turn. Later ones are pivots (U-turn, Eject Button) or replacements after a faint.
+  - This is what the replay comparison and the benchmark use.
+
 ## Board effects
 
 These can be edited per active Pokémon, under **Effects**:

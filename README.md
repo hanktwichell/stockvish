@@ -45,6 +45,15 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 
 ### Battle Assistant
 
+0. **Import a replay (optional).** Paste a Showdown replay link or a whole battle log, choose which player you are and pick a turn.
+   - **Put turn N on the board** fills both teams and the board as they stood at the start of that turn:
+     - HP, status, boosts and positions
+     - Mega/Tera, items used up and Protect last turn
+     - Effects such as Encore, Substitute and Perish Song
+     - Weather, terrain, Trick Room, Tailwind and screens, with turns left
+     - Everything each Pokémon revealed so far
+   - Sets nobody showed are inferred from what was revealed plus usage stats. Games with open team sheets use the real sets.
+   - After **Find best move**, the result shows what the player actually clicked on that turn and where the engine ranks it.
 1. **Teams.** Choose **Open** or **Closed** team sheets.
    - Paste your team in Showdown export format.
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
@@ -79,6 +88,7 @@ What the numbers mean:
 |---|---|---|
 | Formats | `src/data/formats.ts` | Lists VGC regulations from Showdown (rules, Mega/Tera, restricted limits). |
 | Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats. |
+| Replay import | `src/data/replay.ts` | Replays a Showdown protocol log into per-turn board snapshots, plus what each side did each turn. |
 | Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |
 | Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility, volatile effects, and the move restrictions they cause. |
 | Damage | `src/engine/calc.ts` | Runs Showdown's damage formula with a fixed roll and no crits, so every modifier applies. |

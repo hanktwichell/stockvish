@@ -12,17 +12,17 @@ This is a living plan. Move items between sections as they land or get repriorit
 - Live **Damage & speed** panel under the board:
   - Every active matchup, with damage ranges, KO chances and "if Mega" / "if Tera" variants.
   - The speed order, with Mega Speed, closed-sheet max Speed, priority moves and ties.
+- **Replay / battle-log import:**
+  - Load any turn of a Showdown game onto the board, with inferred sets.
+  - Compare the engine's pick with what the player clicked.
 
 ## Next up
 
-1. **Import a Showdown replay or battle log to fill the board.**
-   - Paste a replay URL or the raw log, then pick a turn. The board is filled with HP, status, boosts, field, revealed sets and effects.
-   - The replay search API (`replay.pokemonshowdown.com/search.json`) is reachable.
-   - Why: typing a mid-game board by hand is the main friction in the Battle Assistant.
-2. **Benchmark against high-rated replays.**
+1. **Benchmark against high-rated replays.**
    - For each turn in top-ladder replays, ask how often the engine's top play, or its top 3, matches what the winner clicked.
    - Track this number per release, and use it to tune the eval weights (volatile multipliers, threat weight).
-3. **Promote the Playwright UI flow into `test/`.**
+   - The building blocks exist now: `parseReplay` gives the board and the clicked actions for every turn, and the UI comparison already ranks a played action.
+2. **Promote the Playwright UI flow into `test/`.**
    - Behind a flag, so `npm test` stays fast.
 
 ## Later
@@ -31,6 +31,9 @@ This is a living plan. Move items between sections as they land or get repriorit
   - Crit and min/max-roll toggles.
   - Calcs against the opponent's bench, for switch-ins.
   - Let a user pin an opponent's set for the whole match.
+- **Replay import follow-ups:**
+  - Fetch the top replays for a regulation from the app.
+  - Step through a game turn by turn with the engine's verdict on each click: "Stockvish analysis" of a replay, like a chess game review.
 - **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.
 - **Two-turn lookahead** for the top candidate plays. This matters most for Perish Song endgames, Trick Room turn counts and Protect stalling.
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.

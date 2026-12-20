@@ -3,7 +3,7 @@
  * sets drawn from the usage distribution (for closed team sheets), and fallback sets for species
  * with no usage data. Also parsing / exporting Showdown team pastes.
  */
-import { Teams, TeamValidator, toID, type PokemonSet, type StatsTable, STATS } from '../ps.ts';
+import { Dex, Teams, TeamValidator, toID, type PokemonSet, type StatsTable, STATS } from '../ps.ts';
 import { getFormat, formatDex } from './formats.ts';
 import type { UsageData, UsageEntry, Dist } from './usage.ts';
 
@@ -236,7 +236,8 @@ export class SetFactory {
 
     // Ability (must be one the base forme can have; megas change it on evolution anyway).
     const legalAbilities: string[] = Object.values(baseSp.abilities || {}).map(a => toID(a));
-    if (known.ability) set.ability = known.ability;
+    // A revealed ability only counts if this species can have it (not As One's Grim Neigh, a Mega's or a Traced one).
+    if (known.ability && legalAbilities.some(a => toID(a) === toID(known.ability))) set.ability = this.dex.abilities.get(known.ability).name;
     else if (entry) {
       const a = top(entry.abilities, k => legalAbilities.includes(k));
       if (a) set.ability = this.dex.abilities.get(a).name;
@@ -339,7 +340,12 @@ export function importTeam(paste: string): PokemonSet[] {
 }
 
 export function exportTeam(team: PokemonSet[]): string {
-  return Teams.export(team.map(s => ({ ...s, level: 50 })));
+  // Drop "nicknames" that are just the base species (Calyrex (Calyrex-Shadow) → Calyrex-Shadow).
+  return Teams.export(team.map(s => {
+    const sp = Dex.species.get(s.species);
+    const plainName = !s.name || toID(s.name) === toID(s.species) || (sp.exists && toID(s.name) === toID(sp.baseSpecies));
+    return { ...s, name: plainName ? '' : s.name, level: 50 };
+  }));
 }
 
 export function validateTeam(formatId: string, team: PokemonSet[]): string[] {
