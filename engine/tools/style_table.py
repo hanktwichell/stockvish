@@ -3,6 +3,9 @@
 
     python3 -I tools/style_table.py LADDER_GAMES_DIR [--sim DIR] [--version V ...]
 
+--version pilots+1.2 fits both versions' styles together (style = version/arm), so each team's twelve styles are
+ranked in one table.
+
 Ladder: each game is one of our teams played by one style (the game's `arm`: the heuristic pilots' styles under
 version "pilots", the engine's under "1.2", the A/B arms under "1.1"). A team x style cell has a handful of games,
 so the table fits one model to all of a version's games instead of reading each cell alone:
@@ -68,8 +71,13 @@ def ladder(games_dir, versions):
     by = defaultdict(list)
     for g in games:
         v = g.get('version') or '?'
-        if versions and v not in versions:
-            continue
+        arm = g.get('arm') or '-'
+        if versions:
+            group = next((x for x in versions if v in x.split('+')), None)
+            if group is None:
+                continue
+            if '+' in group:  # several versions in one fit: style = version/arm
+                arm, v = f'{v}/{arm}', group
         us, them = g.get('us') or {}, g.get('them') or {}
         team = g.get('teamName') or us.get('teamName') or us.get('team')
         if not isinstance(team, str) or not team:
@@ -78,7 +86,7 @@ def ladder(games_dir, versions):
             d = (float(us.get('ratingBefore')) - float(them.get('rating'))) * math.log(10) / 400
         except (TypeError, ValueError):
             d = 0.0
-        by[v].append((team.replace('Stockvish/', ''), g.get('arm') or '-', d, g.get('result') == 'win'))
+        by[v].append((team.replace('Stockvish/', ''), arm, d, g.get('result') == 'win'))
     for v, gs in sorted(by.items()):
         teams = sorted({t for t, _, _, _ in gs})
         styles = sorted({s for _, s, _, _ in gs})
@@ -108,6 +116,36 @@ def ladder(games_dir, versions):
             print(f'| {t} | ' + ' | '.join(cells) + f' | **{best[1]}** |')
         print('\nStyles overall: ' + ', '.join(
             f'{s} {100 / (1 + math.exp(-beta[nt + si[s]])):.0f}%' for s in styles))
+        decide(beta, cov, teams, styles, cnt)
+
+
+SETTLE = 0.9   # a team's best style is settled when it is the best in this share of the posterior's draws
+TIE = 0.03     # ... or when the runner-up is within this many win-chance points of it in this share of draws
+
+
+def decide(beta, cov, teams, styles, cnt):
+    """Is each team's best style settled yet? Draws from the fit's posterior (normal, at the MAP): P(best) is the
+    share of draws where the style is the team's best; 'tie' when best and runner-up are within TIE of each other in
+    SETTLE of the draws (more games would not separate them by enough to matter)."""
+    nt, ns = len(teams), len(styles)
+    draws = np.random.default_rng(1).multivariate_normal(beta, cov, 4000, method='cholesky')
+    print('\nIs the best style settled? (P(best) from the fit\'s posterior; settled at '
+          f'{SETTLE:.0%}, a tie when the top two stay within {100 * TIE:.0f} points)\n')
+    print('| Team | Games | Best | P(best) | Runner-up | Gap (points) | Verdict |')
+    print('|---|---|---|---|---|---|---|')
+    for i, t in enumerate(teams):
+        eta = np.stack([draws[:, i] + draws[:, nt + j] + draws[:, nt + ns + i * ns + j] for j in range(ns)], 1)
+        pw = 1 / (1 + np.exp(-eta))
+        pbest = np.bincount(pw.argmax(1), minlength=ns) / len(pw)
+        order = np.argsort(-pbest)
+        a, b = order[0], order[1]
+        gap = pw[:, a] - pw[:, b]
+        lo, hi = np.percentile(gap, [5, 95])
+        verdict = ('settled' if pbest[a] >= SETTLE else
+                   'tie' if np.mean(np.abs(gap) < TIE) >= SETTLE else 'open')
+        n = sum(cnt[(t, s)][1] for s in styles)
+        print(f'| {t} | {n} | **{styles[a]}** | {pbest[a]:.0%} | {styles[b]} ({pbest[b]:.0%}) | '
+              f'{100 * gap.mean():+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}] | {verdict} |')
 
 
 SIM_LINE = re.compile(r'^\s*([\d.]+)\s+±([\d.]+)\s+(\S.*?)\s{2,}')
