@@ -16,7 +16,7 @@ for f in dracovish.png icon-32.png icon-180.png icon-512.png; do cp "$ROOT/app/w
 cp "$ROOT/teambuilder/site/index.html" "$OUT/teams/index.html"
 
 if [ "${SKIP_REVIEW:-0}" != 1 ]; then
-  (cd "$ROOT/engine/web" && npm ci --silent --no-audit --no-fund 2>/dev/null || npm install --silent --no-audit --no-fund)
+  (cd "$ROOT/engine/web" && npm install --silent --no-audit --no-fund --no-package-lock)
   # build the WASM first and put it where engine/web/build.js copies it from (deps/), whatever the cargo version
   (cd "$ROOT/engine" && cargo rustc --lib --release --target wasm32-unknown-unknown --crate-type cdylib -- -C debuginfo=0 -C strip=symbols)
   W="$ROOT/engine/target/wasm32-unknown-unknown/release"
