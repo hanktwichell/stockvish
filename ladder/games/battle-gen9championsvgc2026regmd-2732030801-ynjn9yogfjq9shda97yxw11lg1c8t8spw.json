@@ -1,0 +1,159 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732030801-ynjn9yogfjq9shda97yxw11lg1c8t8spw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T20:18:14.000Z",
+ "version": "pilots",
+ "arm": "erratic",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1126,
+  "ratingAfter": 1103,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Staraptor",
+   "Ninetales-Alola",
+   "Kingambit",
+   "Ceruledge"
+  ],
+  "leads": [
+   "Staraptor",
+   "Ninetales-Alola"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Protect",
+     "Freeze-Dry"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Shadow Sneak"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1149,
+  "preview": [
+   "Raichu",
+   "Primarina",
+   "Heatran",
+   "Rillaboom",
+   "Flamigo",
+   "Latias"
+  ],
+  "brought": [
+   "Flamigo",
+   "Primarina",
+   "Heatran",
+   "Latias"
+  ],
+  "leads": [
+   "Flamigo",
+   "Primarina"
+  ],
+  "revealed": [
+   {
+    "species": "Flamigo",
+    "moves": [],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Moonblast",
+     "Hyper Voice"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Heat Wave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Latias",
+    "moves": [
+     "Mist Ball"
+    ],
+    "item": "Latiasite",
+    "ability": null,
+    "mega": "Latias-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:erratic",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": null
+}

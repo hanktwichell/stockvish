@@ -10,12 +10,13 @@
  ],
  "candidates": [
   "floette-goodstuff",
-  "froslass-eleki-veil",
-  "gardevoir-trickroom",
-  "raichu-salamence-offense",
+  "tyranitar-sand",
+  "raichu-staraptor-tailwind",
   "salamence-kingambit-arcanine",
-  "sun-psyterrain-tailwind",
-  "tyranitar-sand"
+  "raichu-salamence-offense",
+  "gardevoir-trickroom",
+  "froslass-eleki-veil",
+  "sun-psyterrain-tailwind"
  ],
  "seconds": 1008,
  "engineStdout": [
@@ -148,6 +149,67 @@
     "q10-imstone-golisopod-zard-politoed": "13/14",
     "q11-kimura-salamence-armarouge-psyterrain": "8/8",
     "q12-kelsch-tatsugiri-mega-tr": "8/8"
+   }
+  },
+  {
+   "id": "raichu-staraptor-tailwind",
+   "wr": 66.2,
+   "sd": 2.2,
+   "games": 470,
+   "bySet": {
+    "gauntlet": 68.9,
+    "holdout": 62.8,
+    "holdout-official": 61.1,
+    "holdout-extra": 67.9
+   },
+   "per": {
+    "g01-zard-whimsicott": "6/6",
+    "g02-froslass-eleki-chomp": "10/20",
+    "g03-froslass-eleki-sneasler": "10/16",
+    "g04-raichu-salamence": "9/14",
+    "g05-camerupt-tr": "12/12",
+    "g06-salamence-arcanine": "6/8",
+    "g07-floette-chomp-mega": "6/6",
+    "g08-floette-basculegion": "13/16",
+    "g09-whimsi-floette-zard": "5/8",
+    "g10-heatran-mega-tr": "2/10",
+    "g11-salamence-basculegion": "0/0",
+    "g12-latios-ape-veil": "5/16",
+    "g13-sun-rain-swampert": "9/10",
+    "g14-zard-metagross-indeedee": "10/10",
+    "g15-raichu-regirock": "11/12",
+    "g16-gardevoir-gengar-tr": "9/16",
+    "g17-rain-golisopod": "8/10",
+    "h01-maruki-whimsi-ghold-raichu": "4/6",
+    "h02-darxzy-zard-sun-tr": "6/12",
+    "h03-braydenthe-staraptor-baxcalibur": "14/18",
+    "h04-tzegu-ttar-sand": "3/8",
+    "h05-wbvg-rain-metagross": "8/14",
+    "h06-disciplined-froslass-talonflame": "6/6",
+    "h07-ibrahim-latias-mega": "6/6",
+    "h08-jspecs-psyterrain-tr": "2/8",
+    "p01-taoka-perish-rain-gengar-swampert": "2/2",
+    "p02-malaviya-delphox-chompz-sun-tr": "8/10",
+    "p03-kinugawa-ttar-salamence-sand": "2/10",
+    "p04-pereira-raichu-staraptor-arcanine": "8/14",
+    "p05-nunez-raichu-dragonite-sylveon": "4/6",
+    "p06-holdeman-froslass-milotic-chomp": "7/10",
+    "p07-pietrusinski-froslass-salamence-volcarona": "6/14",
+    "p08-ugarte-zard-sylveon-chomp-tr": "7/10",
+    "p09-hojnielsen-zard-annihilape-primarina": "2/2",
+    "p10-bustamante-raichu-baxcalibur-volcarona": "9/12",
+    "q01-vasquez-delphox-floette-sinistcha": "6/12",
+    "q02-rauchwerk-froslass-raichu-armarouge": "11/14",
+    "q03-ghisini-staraptor-glimmora-volcarona": "11/14",
+    "q04-irwin-zard-dragapult-milotic": "4/4",
+    "q05-grissmer-blastoise-gardevoir-tr": "4/4",
+    "q06-singh-zard-salamence-whimsicott": "6/8",
+    "q07-quiroga-zard-aerodactyl-sylveon": "2/4",
+    "q08-minami-gengar-raichu-kommoo": "4/12",
+    "q09-loseto-ttar-salamence-primarina": "5/10",
+    "q10-imstone-golisopod-zard-politoed": "12/14",
+    "q11-kimura-salamence-armarouge-psyterrain": "6/8",
+    "q12-kelsch-tatsugiri-mega-tr": "5/8"
    }
   },
   {
@@ -455,5 +517,6 @@
     "q12-kelsch-tatsugiri-mega-tr": "1/8"
    }
   }
- ]
+ ],
+ "note": "raichu-staraptor-tailwind row from sun-replacements (same seed, games and lists; it played there as p04-pereira-raichu-staraptor-arcanine)"
 }

@@ -1,0 +1,83 @@
+|t:|1797797885
+|gametype|doubles
+|player|p1|Opponent|sailor|1071
+|player|p2|Stockvishy|101|1157
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Garchomp, L50, F, shiny|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797797897
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garg|Regieleki, L50|100/100
+|switch|p1b: Mark|Sylveon, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797797911
+|move|p1a: Garg|Round|p2a: Farigiraf
+|-damage|p2a: Farigiraf|192/226
+|move|p1b: Mark|Round|p2b: Kingambit|[from] move: Round
+|-damage|p2b: Kingambit|60/207
+|move|p2b: Kingambit|Low Kick|p1a: Garg
+|-crit|p1a: Garg
+|-enditem|p1a: Garg|Focus Sash
+|-damage|p1a: Garg|1/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1797797928
+|move|p1a: Garg|Protect|p1a: Garg
+|-singleturn|p1a: Garg|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Mark
+|-supereffective|p1b: Mark|1
+|-damage|p1b: Mark|0 fnt
+|faint|p1b: Mark
+|move|p2a: Farigiraf|Psychic|p1a: Garg
+|-activate|p1a: Garg|move: Protect
+|
+|upkeep
+|
+|t:|1797797936
+|switch|p1b: Nickie|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1797797948
+|detailschange|p1b: Nickie|Froslass-Mega, L50, F
+|-mega|p1b: Nickie|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Nickie
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Nickie
+|-supereffective|p1b: Nickie|1
+|-damage|p1b: Nickie|0 fnt
+|faint|p1b: Nickie
+|move|p2a: Farigiraf|Thunderbolt|p1a: Garg
+|-resisted|p1a: Garg|1
+|-damage|p1a: Garg|0 fnt
+|faint|p1a: Garg
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,145 @@
+|t:|1797800751
+|gametype|doubles
+|player|p1|Opponent|miku-flying|1205
+|player|p2|Stockvishy|101|1211
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Chandelure, L50, M, shiny|
+|poke|p1|Weavile, L50, M|
+|poke|p1|Whimsicott, L50, F, shiny|
+|poke|p1|Mamoswine, L50, M|
+|poke|p1|Cobalion, L50, shiny|
+|poke|p1|Latias, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797800814
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Weavile|Weavile, L50, M|100/100
+|switch|p1b: Mamoswine|Mamoswine, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797800832
+|move|p1a: Weavile|Knock Off|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|44/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[from] move: Knock Off|[of] p1a: Weavile
+|move|p1b: Mamoswine|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|79/207
+|move|p2b: Kingambit|Iron Head|p1a: Weavile
+|-supereffective|p1a: Weavile|1
+|-crit|p1a: Weavile
+|-enditem|p1a: Weavile|Focus Sash
+|-damage|p1a: Weavile|1/100
+|-enditem|p2b: Kingambit|Chople Berry|[silent]|[from] ability: Pickpocket|[of] p2b: Kingambit
+|-item|p1a: Weavile|Chople Berry|[from] ability: Pickpocket|[of] p2b: Kingambit
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1797800867
+|move|p2b: Kingambit|Iron Head|p1b: Mamoswine
+|-supereffective|p1b: Mamoswine|1
+|-damage|p1b: Mamoswine|35/100
+|move|p2a: Farigiraf|Thunderbolt|p1a: Weavile
+|-damage|p1a: Weavile|0 fnt
+|faint|p1a: Weavile
+|move|p1b: Mamoswine|High Horsepower|p2b: Kingambit|[miss]
+|-miss|p1b: Mamoswine|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797800873
+|switch|p1a: Chandelure|Chandelure, L50, M, shiny|100/100
+|turn|3
+|
+|t:|1797800882
+|move|p1a: Chandelure|Protect|p1a: Chandelure
+|-singleturn|p1a: Chandelure|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Chandelure
+|-activate|p1a: Chandelure|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Mamoswine
+|-damage|p1b: Mamoswine|8/100
+|move|p1b: Mamoswine|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797800882
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1797800927
+|detailschange|p1a: Chandelure|Chandelure-Mega, L50, M, shiny
+|-mega|p1a: Chandelure|Chandelure|Chandelurite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Farigiraf|Psychic|p1b: Mamoswine
+|-damage|p1b: Mamoswine|0 fnt
+|faint|p1b: Mamoswine
+|move|p1a: Chandelure|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Dragonite|149/168
+|-status|p2b: Dragonite|brn
+|faint|p2a: Farigiraf
+|move|p2b: Dragonite|Heat Wave|p1a: Chandelure|[miss]
+|-miss|p2b: Dragonite|p1a: Chandelure
+|
+|-damage|p2b: Dragonite|139/168 brn|[from] brn
+|upkeep
+|
+|t:|1797800941
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Latias|Latias, L50, F|100/100
+|turn|5
+|
+|t:|1797800950
+|move|p1a: Chandelure|Protect|p1a: Chandelure
+|-singleturn|p1a: Chandelure|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Chandelure
+|-activate|p1a: Chandelure|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Latias
+|-supereffective|p1b: Latias|1
+|-damage|p1b: Latias|1/100
+|move|p1b: Latias|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-unboost|p1b: Latias|spa|2
+|faint|p2b: Dragonite
+|-damage|p1b: Latias|0 fnt|[from] item: Life Orb
+|faint|p1b: Latias
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797800964
+|move|p1a: Chandelure|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|move|p2a: Basculegion|Liquidation|p1a: Chandelure
+|-supereffective|p1a: Chandelure|1
+|-damage|p1a: Chandelure|0 fnt
+|faint|p1a: Chandelure
+|
+|win|Stockvishy

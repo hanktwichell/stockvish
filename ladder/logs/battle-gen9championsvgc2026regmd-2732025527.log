@@ -1,0 +1,150 @@
+|t:|1797797079
+|gametype|doubles
+|player|p1|Opponent|2|1156
+|player|p2|Stockvishy|101|1098
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Oranguru, L50, M|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Toxtricity-Low-Key, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Mawile, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797797091
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-fail|p1b: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1b: Kangaskhan
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797797095
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Kangaskhan|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|160/207
+|-damage|p1b: Kangaskhan|90/100|[from] item: Life Orb
+|move|p2b: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|57/100
+|-damage|p1b: Kangaskhan|52/100
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|63/100|[from] Grassy Terrain
+|-heal|p1b: Kangaskhan|58/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|172/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797797105
+|move|p1a: Farigiraf|Helping Hand|p1b: Kangaskhan
+|-singleturn|p1b: Kangaskhan|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kangaskhan|Last Resort|p2b: Salamence
+|-damage|p2b: Salamence|4/172
+|-damage|p1b: Kangaskhan|49/100|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1b: Kangaskhan
+|-damage|p1b: Kangaskhan|0 fnt
+|faint|p1b: Kangaskhan
+|-damage|p2a: Rillaboom|138/207|[from] Recoil
+|move|p2b: Salamence|Hyper Voice|p1a: Farigiraf
+|-damage|p1a: Farigiraf|13/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|37/100|[from] item: Sitrus Berry
+|
+|-heal|p1a: Farigiraf|44/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|150/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797797112
+|switch|p1b: Camerupt|Camerupt, L50, F|100/100
+|turn|3
+|
+|t:|1797797116
+|detailschange|p1b: Camerupt|Camerupt-Mega, L50, F
+|-mega|p1b: Camerupt|Camerupt|Cameruptite
+|move|p1a: Farigiraf|Helping Hand|p1b: Camerupt
+|-singleturn|p1b: Camerupt|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Camerupt|Eruption|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Farigiraf|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797797116
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|turn|4
+|
+|t:|1797797130
+|move|p1b: Camerupt|Eruption|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Sneasler|3/157
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1a: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1a: Farigiraf|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797797130
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|turn|5
+|
+|t:|1797797136
+|move|p1a: Farigiraf|Helping Hand|p1b: Camerupt
+|-singleturn|p1b: Camerupt|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Camerupt|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1a: Farigiraf|62/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797797144
+|switch|p1b: Toxtricity|Toxtricity-Low-Key, L50, F|100/100
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1797797157
+|move|p1a: Farigiraf|Helping Hand|p1b: Toxtricity
+|-singleturn|p1b: Toxtricity|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Toxtricity|Overdrive|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent

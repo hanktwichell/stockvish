@@ -1,0 +1,179 @@
+|t:|1797800690
+|gametype|doubles
+|player|p1|Stockvishy|101|1285
+|player|p2|Opponent|265|1285
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797800692
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Grimmsnarl|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797800699
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|37/100
+|-damage|p1b: Rillaboom|162/204|[from] Recoil
+|move|p2a: Charizard|Weather Ball|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Grimmsnarl|43/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800700
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|2
+|
+|t:|1797800706
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Salamence|Draco Meteor|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797800715
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|turn|3
+|
+|t:|1797800722
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Arcanine|Head Smash|p2a: Pelipper
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|20/100y
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|45/100|[from] item: Sitrus Berry
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Arcanine
+|-damage|p1b: Arcanine|95/202
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Arcanine|107/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797800729
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1a: Salamence|Draco Meteor|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Pelipper
+|move|p1b: Arcanine|Head Smash|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|79/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Arcanine|119/202|[from] Grassy Terrain
+|-heal|p2b: Archaludon|85/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|91/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797800730
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|5
+|
+|t:|1797800736
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Arcanine|Head Smash|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p2b: Archaludon|Dragon Pulse|p1b: Arcanine
+|-damage|p1b: Arcanine|11/202
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Arcanine|23/202|[from] Grassy Terrain
+|-heal|p2b: Archaludon|97/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|100/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797800743
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|62/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Charizard|Heat Wave|p1a: Raichu|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Raichu|4/137
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|69/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797800745
+|move|p2a: Charizard|Weather Ball|p1b: Arcanine
+|-resisted|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent

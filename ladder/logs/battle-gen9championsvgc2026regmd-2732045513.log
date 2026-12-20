@@ -1,0 +1,122 @@
+|t:|1797800148
+|gametype|doubles
+|player|p1|Opponent|1|1321
+|player|p2|Stockvishy|101|1212
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797800151
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797800155
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|180/207
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|3/100
+|-damage|p2a: Staraptor|105/162|[from] Recoil
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Rillaboom|9/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800155
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|2
+|
+|t:|1797800160
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Gholdengo|Make It Rain|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|
+|t:|1797800161
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797800165
+|move|p1b: Basculegion|Aqua Jet|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Gholdengo|124/164
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-damage|p2a: Gholdengo|108/164|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|118/164|[from] Grassy Terrain
+|-heal|p1b: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797800168
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|67/164
+|move|p2a: Gholdengo|Make It Rain|p1a: Salamence|[spread] p1a
+|-miss|p2a: Gholdengo|p1b: Basculegion
+|-damage|p1a: Salamence|28/100
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|51/164|[from] item: Life Orb
+|move|p1b: Basculegion|Liquidation|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent

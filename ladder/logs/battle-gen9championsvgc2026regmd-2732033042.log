@@ -1,0 +1,55 @@
+|t:|1797798231
+|gametype|doubles
+|player|p1|Stockvishy|101|1153
+|player|p2|Opponent|hilbert-wonderlauncher|1236
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Porygon-Z, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797798251
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|switch|p2b: Porygon-Z|Porygon-Z, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Porygon-Z|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797798272
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Salamence|Draco Meteor|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Porygon-Z
+|-damage|p2b: Porygon-Z|0 fnt
+|faint|p2b: Porygon-Z
+|-damage|p1b: Rillaboom|152/207|[from] Recoil
+|
+|-heal|p1b: Rillaboom|164/207|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

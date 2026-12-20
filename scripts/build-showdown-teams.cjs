@@ -10,7 +10,9 @@ for (const b of fs.readFileSync(`${R}/engine/teams/recommended.txt`, 'utf8').spl
   const orig = head.replace(/^=+\s*(\[[^\]]*\]\s*)?|\s*=+\s*$/g, '');
   teams.push({name, paste: rest.join('\n').trim(), id: 'engine/recommended/' + (orig.match(/^Recommended (\S+)/) || [, orig])[1], source: 'engine/teams/recommended.txt', orig});
 }
-for (const f of fs.readdirSync(`${R}/teambuilder/teams`).filter(f => f.endsWith('.txt')).sort()) {
+// retired from the rotation (still in teambuilder/teams/): Sun, replaced by Pereira's Raichu / Staraptor Tailwind (Engine 38.7% vs 66.2% on all 47 lists)
+const RETIRED = ['sun-psyterrain-tailwind'];
+for (const f of fs.readdirSync(`${R}/teambuilder/teams`).filter(f => f.endsWith('.txt') && !RETIRED.includes(f.replace(/\.txt$/, ''))).sort()) {
   const t = fs.readFileSync(`${R}/teambuilder/teams/${f}`, 'utf8');
   teams.push({id: f.replace(/\.txt$/, ''), source: `teambuilder/teams/${f}`, orig: t.match(/^# (.*)/)[1].trim(), name: t.match(/^# (.*)/)[1].trim(), paste: t.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()});
 }

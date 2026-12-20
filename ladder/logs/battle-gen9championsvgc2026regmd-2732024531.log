@@ -1,0 +1,185 @@
+|t:|1797796923
+|gametype|doubles
+|player|p1|Opponent|266|1161
+|player|p2|Stockvishy|101|1114
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farfetch’d, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Espathra, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797796956
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Charizard|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797796964
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Rillaboom|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|158/172
+|move|p2b: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|86/100
+|cant|p2a: Salamence|flinch
+|cant|p1b: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797796978
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|30/100
+|-damage|p1b: Charizard|51/100
+|move|p1b: Charizard|Ancient Power|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|66/172
+|move|p1a: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|137/207
+|
+|t:|1797796989
+|switch|p1a: Farfetch’d|Farfetch’d, L50, F|100/100|[from] U-turn
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farfetch’d
+|-resisted|p1a: Farfetch’d|1
+|-damage|p1a: Farfetch’d|26/100
+|-damage|p2b: Rillaboom|98/207|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|110/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797797012
+|move|p2b: Rillaboom|Grassy Glide|p1a: Farfetch’d
+|-resisted|p1a: Farfetch’d|1
+|-damage|p1a: Farfetch’d|0 fnt
+|faint|p1a: Farfetch’d
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard
+|-crit|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|122/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797797028
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|30/100
+|turn|4
+|
+|t:|1797797037
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|91/207
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Basculegion|56/100
+|faint|p1a: Rillaboom
+|move|p1b: Basculegion|Last Respects|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Basculegion|63/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|103/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797797037
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|turn|5
+|
+|t:|1797797057
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|none
+|-heal|p1b: Basculegion|69/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|115/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797797087
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion|[miss]
+|-miss|p2a: Raichu|p1b: Basculegion
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1797797087
+|switch|p2b: Sneasler|Sneasler, L50, M|157/157
+|turn|7
+|
+|t:|1797797113
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797797165
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|41/137
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|41/100
+|-status|p1b: Basculegion|psn
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion|[miss]
+|-miss|p2a: Raichu|p1b: Basculegion
+|
+|-damage|p1b: Basculegion|29/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1797797177
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|2/100 psn
+|
+|-damage|p1b: Basculegion|0 fnt|[from] psn
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

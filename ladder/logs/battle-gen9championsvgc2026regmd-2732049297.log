@@ -1,0 +1,123 @@
+|t:|1797800749
+|gametype|doubles
+|player|p1|Opponent|rocketgrunt|1133
+|player|p2|Stockvishy|101|1211
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Altaria, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Talonflame, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797800812
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Stamina|Trace|[from] ability: Trace|[of] p1a: Archaludon
+|turn|1
+|
+|t:|1797800836
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|move|p1a: Archaludon|Flash Cannon|p2a: Regidrago
+|-damage|p2a: Regidrago|185/275
+|move|p1b: Heatran|Flash Cannon|p2a: Regidrago
+|-damage|p2a: Regidrago|80/275
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797800858
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Regidrago|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|39/100
+|-damage|p2a: Regidrago|53/275|[from] item: Life Orb
+|move|p1b: Heatran|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|11/275
+|-damage|p2b: Indeedee|100/154
+|move|p1a: Archaludon|Dragon Pulse|p2b: Indeedee
+|-damage|p2b: Indeedee|40/154
+|
+|upkeep
+|turn|3
+|
+|t:|1797800882
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Archaludon
+|-damage|p2a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|upkeep
+|
+|t:|1797800937
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1a: Altaria|Altaria, L50, M|100/100
+|-ability|p2a: Gardevoir|Natural Cure|Trace|[from] ability: Trace|[of] p1a: Altaria
+|turn|4
+|
+|t:|1797800956
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p1a: Altaria|Altaria-Mega, L50, M
+|-mega|p1a: Altaria|Altaria|Altarianite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Heatran|Flash Cannon|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|55/171
+|move|p1a: Altaria|Hyper Voice|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2a: Gardevoir
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1797800956
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Altaria|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|5
+|
+|t:|1797800984
+|move|p1b: Heatran|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|28/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|71/172|[from] item: Sitrus Berry
+|move|p1a: Altaria|Hyper Voice|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

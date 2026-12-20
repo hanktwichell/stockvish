@@ -1,0 +1,139 @@
+|t:|1797797894
+|gametype|doubles
+|player|p1|Opponent|beauty-gen4dp|1149
+|player|p2|Stockvishy|101|1157
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797797915
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Flamigo|Flamigo, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Flamigo|unboost|atk|[from] ability: Scrappy|[of] p1a: Flamigo
+|-unboost|p1b: Primarina|atk|1
+|turn|1
+|
+|t:|1797797927
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Brave Bird|p1a: Flamigo
+|-supereffective|p1a: Flamigo|1
+|-enditem|p1a: Flamigo|Focus Sash
+|-damage|p1a: Flamigo|1/100
+|-damage|p2a: Staraptor|137/189|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1a: Flamigo|[spread] p1a,p1b
+|-supereffective|p1a: Flamigo|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Flamigo|0 fnt
+|-damage|p1b: Primarina|84/100
+|faint|p1a: Flamigo
+|move|p1b: Primarina|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797797943
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797797950
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Heatran|Heat Wave|p2b: Ninetales|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|75/207
+|move|p1b: Primarina|Hyper Voice|p2b: Ninetales|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-damage|p2a: Kingambit|3/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|55/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797797967
+|move|p2a: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|19/100
+|move|p2b: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|25/100
+|-enditem|p1b: Primarina|Sitrus Berry|[eat]
+|-heal|p1b: Primarina|50/100g|[from] item: Sitrus Berry
+|move|p1a: Heatran|Heat Wave|p2b: Ninetales|[spread] p2b
+|-miss|p1a: Heatran|p2a: Kingambit
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|16/150
+|move|p1b: Primarina|Moonblast|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797797968
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1797797990
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|2/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Ceruledge|36/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|73/150|[from] item: Sitrus Berry
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797797998
+|switch|p1a: Latias|Latias, L50, F|100/100
+|turn|5
+|
+|t:|1797798008
+|detailschange|p1a: Latias|Latias-Mega, L50, F
+|-mega|p1a: Latias|Latias|Latiasite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Primarina
+|-damage|p1b: Primarina|24/100
+|move|p1a: Latias|Mist Ball|p2b: Ceruledge
+|-damage|p2b: Ceruledge|9/150
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

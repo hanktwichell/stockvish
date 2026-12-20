@@ -1,0 +1,113 @@
+|t:|1797796689
+|gametype|doubles
+|player|p1|Opponent|blue|1226
+|player|p2|Stockvishy|101|1108
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Chandelure, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797796752
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Chandelure|Chandelure, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Chandelure|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797796775
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Chandelure|Chandelure-Mega, L50, F
+|-mega|p1a: Chandelure|Chandelure|Chandelurite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1a: Chandelure
+|-supereffective|p1a: Chandelure|1
+|-damage|p1a: Chandelure|25/100
+|move|p1b: Whimsicott|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|34/172
+|move|p1a: Chandelure|Overheat|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Chandelure|spa|2
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Chandelure|31/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797796775
+|switch|p2b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|2
+|
+|t:|1797796801
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Salamence|Hyper Voice|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Chandelure|0 fnt
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|faint|p1a: Chandelure
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|24/172|[from] Sandstorm
+|-damage|p1b: Whimsicott|0 fnt|[from] Sandstorm
+|faint|p1b: Whimsicott
+|upkeep
+|
+|t:|1797796810
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1797796839
+|move|p2a: Salamence|Hyper Voice|p1b: Regidrago|[spread] p1a,p1b
+|-crit|p1b: Regidrago
+|-damage|p1a: Primarina|64/100
+|-damage|p1b: Regidrago|29/100
+|move|p2b: Tyranitar|Rock Slide|p1a: Primarina|[spread] p1a,p1b
+|-damage|p1a: Primarina|16/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Primarina|Moonblast|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|69/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|14/172|[from] Sandstorm
+|-damage|p1a: Primarina|10/100|[from] Sandstorm
+|-heal|p2b: Tyranitar|80/177|[from] Grassy Terrain
+|-heal|p1a: Primarina|16/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|22/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

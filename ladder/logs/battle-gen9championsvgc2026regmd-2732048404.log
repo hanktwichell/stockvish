@@ -1,0 +1,127 @@
+|t:|1797800611
+|gametype|doubles
+|player|p1|Opponent|266|1430
+|player|p2|Stockvishy|101|1287
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797800612
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797800613
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Gunk Shot|p2b: Rillaboom|[miss]
+|-miss|p1b: Sneasler|p2b: Rillaboom
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|74/204
+|faint|p2a: Salamence
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Rillaboom|86/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800616
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1797800617
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|69/100
+|move|p1b: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Rillaboom|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800618
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1797800618
+|move|p1a: Rillaboom|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|187/202
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Arcanine
+|-damage|p2a: Arcanine|68/202
+|cant|p2a: Arcanine|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|80/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|81/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797800619
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Arcanine
+|-damage|p2a: Arcanine|1/202
+|move|p2a: Arcanine|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800619
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|turn|5
+|
+|t:|1797800620
+|move|p1b: Regidrago|Dragon Energy|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent

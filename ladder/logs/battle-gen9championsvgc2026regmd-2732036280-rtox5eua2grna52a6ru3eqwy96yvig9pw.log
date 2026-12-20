@@ -1,0 +1,57 @@
+|t:|1797798730
+|gametype|doubles
+|player|p1|Stockvishy|101|1123
+|player|p2|Opponent|benga|1132
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797798785
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Latios|Latios, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Latios|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Rillaboom|Grassy Seed
+|-boost|p2b: Rillaboom|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797798826
+|move|p1b: Rillaboom|Fake Out|p2a: Latios
+|-damage|p2a: Latios|79/100
+|cant|p2a: Latios|flinch
+|move|p1a: Incineroar|Throat Chop|p2a: Latios
+|-supereffective|p2a: Latios|1
+|-damage|p2a: Latios|0 fnt
+|faint|p2a: Latios
+|move|p2b: Rillaboom|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|122/172
+|
+|-heal|p1a: Incineroar|132/172|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
