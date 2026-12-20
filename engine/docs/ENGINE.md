@@ -595,6 +595,10 @@ See the log at the end of this file.
     `data/candidates/human_policy_md_pv.json` is the M-D human policy with both refits (the preview search reads
     the rates; `bring` and the human bots read the network). The held-out games are the 400 `rev_games` left out
     of every Reg M-D fit.
+    In play, against an opponent that brings and leads as the refitted network draws (the engine's search player,
+    300 ms, human prior 0.9, `pv=h`, the same network: the best case for `bring`), 160 games, same seed and team
+    pairs: C with the refitted policy and `bring` 101-59 (63.1%), C as it is 110-50 (68.8%). No gain, if anything
+    a loss (the gap is about one standard error); neither goes to the ladder on its own.
   - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
     features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
     and a whole turn about 5%: not worth giving up a portable binary now.
