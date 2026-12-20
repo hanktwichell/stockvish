@@ -81,7 +81,43 @@ function unpack(buf) {
   return team;
 }
 
+// Showdown's export text ("Name (Species) @ Item", "Ability: ...", "EVs: ...", "Jolly Nature", "- Move") to sets.
+// Champions' "EVs:" lines hold stat points; they are kept as written.
+const STAT = {hp: 'hp', atk: 'atk', def: 'def', spa: 'spa', spd: 'spd', spe: 'spe'};
+function importTeam(text) {
+  const team = [];
+  let set = null;
+  for (let line of String(text || '').split('\n')) {
+    line = line.trim();
+    if (!line) { set = null; continue; }
+    if (line.startsWith('===')) { set = null; continue; }
+    if (!set) {
+      set = {name: '', species: '', item: '', ability: '', moves: [], nature: '', evs: {}, level: 50};
+      team.push(set);
+      let [head, item] = line.split(' @ ');
+      if (item) set.item = item.trim();
+      head = head.replace(/ \((M|F)\)$/, m => { set.gender = m.slice(2, 3); return ''; }).trim();
+      const m = /^(.*) \(([^()]+)\)$/.exec(head);
+      if (m && species.get(m[2]).exists) { set.name = m[1].trim(); set.species = m[2].trim(); }
+      else set.species = head;
+      if (!set.name) set.name = set.species;
+      continue;
+    }
+    if (line.startsWith('Ability:')) set.ability = line.slice(8).trim();
+    else if (line.startsWith('Level:')) set.level = +line.slice(6).trim() || 50;
+    else if (line.startsWith('EVs:')) {
+      for (const part of line.slice(4).split('/')) {
+        const [n, k] = part.trim().split(/\s+/);
+        const key = STAT[toID(k)];
+        if (key) set.evs[key] = +n || 0;
+      }
+    } else if (/ Nature$/.test(line)) set.nature = line.replace(/ Nature$/, '').trim();
+    else if (line.startsWith('- ')) set.moves.push(line.slice(2).split(' / ')[0].trim());
+  }
+  return team.filter(s => s.species);
+}
+
 module.exports = {
   FORMAT: 'gen9championsvgc2026regmd', toID, dex: {species, moves, items, abilities, natures},
-  Teams: {unpack}, Dex: null,
+  Teams: {unpack, import: importTeam}, Dex: null,
 };

@@ -10,5 +10,6 @@ pub mod usage;
 pub mod position;
 pub mod logmatch;
 pub mod review;
+pub mod advise;
 #[cfg(target_arch = "wasm32")]
 pub mod wasm;

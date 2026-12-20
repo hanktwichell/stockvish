@@ -18,8 +18,9 @@ fs.mkdirSync(DIST, {recursive: true});
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/dex.json'), 'utf8'));
 const pick = (o, ks) => Object.fromEntries(ks.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
 const slim = {
-  species: D.species.map(s => pick(s, ['id', 'name', 'baseSpecies', 'battleOnly', 'abilities'])),
-  moves: D.moves.map(m => ({id: m.id, name: m.name, flags: m.flags && m.flags.charge ? {charge: 1} : {}})),
+  species: D.species.map(s => pick(s, ['id', 'name', 'baseSpecies', 'battleOnly', 'abilities', 'baseStats'])),
+  moves: D.moves.map(m => ({id: m.id, name: m.name, pp: m.pp, ...(m.noPPBoosts ? {noPPBoosts: true} : {}),
+    flags: m.flags && m.flags.charge ? {charge: 1} : {}})),
   items: D.items.map(i => pick(i, ['id', 'name'])),
   abilities: D.abilities.map(a => pick(a, ['id', 'name'])),
   natures: D.natures.map(n => pick(n, ['name'])),
@@ -32,6 +33,8 @@ const redirect = {
   setup(b) {
     b.onResolve({filter: /(^|\/)lib\/sd$/}, () => ({path: path.join(__dirname, 'src/sd_shim.js')}));
     b.onResolve({filter: /data\/dex\.json$/}, () => ({path: SLIM}));
+    b.onResolve({filter: /^\.\/infer$/}, a => ({path: a.path, namespace: 'empty'}));
+    b.onResolve({filter: /(^|\/)lib\/replay$/}, a => ({path: a.path, namespace: 'empty'}));
     b.onResolve({filter: /^(fs|readline|path|child_process)$/}, a => ({path: a.path, namespace: 'empty'}));
     b.onLoad({filter: /.*/, namespace: 'empty'}, () => ({contents: 'module.exports = {};'}));
   },

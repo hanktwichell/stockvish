@@ -123,18 +123,28 @@ Today (the review page):
 |---|---|
 | `{log, ms}`: a finished Showdown log with both sheets (`|showteam|`), think time a turn | `start {teams, winner, names}`, then per turn `rows {turn, rows: [...]}` (the review rows of `review --json`: `p1_win`, `played`, `best`, `loss`, `verdict`, `rank`, `slot_match`...), then `done`, or `error {error}` |
 
-Proposed for the App (agreed with the App agent before it is built; until then this is a plan):
+For the App (built Dec 20, `web/test_best.js` checks it on live positions):
 
 | Message in | Answer |
 |---|---|
-| `{op: "best", id, log, request, ms, sheets: "open" \| "closed"}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON | `{op: "best", id, choice: "move 1 2, move 3 -1", policy: [[choice, p]...], value, p1_win, sims}`: the move to play (Showdown's choice string), the mix it came from, the win chance |
-| `{op: "preview", id, team, opponent, ms}`: both teams as Showdown export text (the opponent's species only on closed sheets) | `{op: "preview", id, choice: "team 1234", policy, value}`: which four, leads first |
-| `{op: "review", id, log, ms, side?}` | the review messages above, tagged with `id` |
+| `{op: "best", id, log, request, ms, sheets: "open" \| "closed", teams?: [p1Export, p2Export], top?: 10, seed?}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON (an object or its text) | `{op: "best", id, choice, policy: [[choice, p]...], values: [[choice, win]...], value, p1_win, sims, dets, sheets}` or `{op: "best", id, error}` |
 
-The position is built from the log and request the same way `tools/engine_player.js` builds it for Showdown
-games (agent 2's tracker): what the player has seen, the rest drawn from the usage priors on closed sheets. Calls are
-answered in order; a new `best` for the same battle cancels nothing, so the App should wait for the answer or
-start a fresh worker.
+- `choice` is Showdown's choice string (`"move 1 2, move 3 -1 mega"`, `"switch 4, pass"`, `"team 1234"`): the
+  likeliest choice of the search's mix (`pick=max`, which beat drawing from the mix 50-30 in Showdown). `policy` is
+  that mix. `values` holds the `top` choices with the highest win chance against the opponent's predicted play,
+  best first. `value` is the player's own win chance and `p1_win` player 1's. A team preview request answers the
+  same way, with `playouts` in place of `sims`, `dets` and `values`. A request with a single legal choice answers
+  at once (`forced: true`).
+- The position is built from the log and the request as the ladder player builds it (`harness/state.js`, bundled).
+  Our sets come from `teams` when given (for stat points; Champions' "EVs:" lines are stat points), else from the
+  request. On open sheets the opponent's come from `teams`, else from the log's `|showteam|`. With neither, or with
+  `sheets: "closed"`, the engine fills what wasn't seen from usage (4 guesses). The browser build doesn't run
+  `harness/infer.js` (it needs the damage calculator), so on closed sheets it plays a little weaker than the ladder
+  player.
+- `ms` is the search's time for moves. Team preview may take longer (its playouts have a minimum). Calls are
+  answered in order. The worker can't be interrupted: to cancel, terminate it and start a new one.
+- Review is unchanged (above). The engine side is `wasm::vgc_best` (`advise::best`), which takes the position JSON
+  the engine's `position` command takes.
 
 ## Results so far
 

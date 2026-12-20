@@ -57,3 +57,14 @@ pub unsafe extern "C" fn vgc_teams(p: *const u8, len: usize) -> *const u8 {
     let v: serde_json::Value = serde_json::from_str(&input(p, len)).unwrap_or_default();
     put(serde_json::to_string(&crate::review::teams(&v)).unwrap_or_else(|_| "null".into()))
 }
+
+/// One decision (`advise::best`): `p` is the position JSON `harness/state.js` builds (as the engine's `position`
+/// command takes it, team preview included). Returns the choice, the search's mix and the `top` choices' values.
+#[no_mangle]
+pub unsafe extern "C" fn vgc_best(p: *const u8, len: usize, ms: u32, seed: u32, top: u32) -> *const u8 {
+    let v: serde_json::Value = match serde_json::from_str(&input(p, len)) {
+        Ok(v) => v,
+        Err(e) => return put(format!("{{\"error\":{:?}}}", e.to_string())),
+    };
+    put(crate::advise::best(&v, ms as u64, 1, seed as u64, top as usize, 0.9).to_string())
+}
