@@ -5,28 +5,45 @@ For a species seen in n real teams, each distribution (abilities, items, moves, 
 (1-w)*chaos + w*real with w = 0.6*n/(n+3); a species with no chaos entry takes the real one alone.
 Sets with no EVs line count for everything but the spread.
 
-    blend_real.py [--ladder FILE...] [--out PATH]
+    blend_real.py [--ladder FILE...] [--exclude FILE...] [--cap W] [--out PATH]
 
 --ladder adds open-sheet ladder teams (tools/logs/replay_teams.js; a .gz file is read as is) to the real teams' counts; --out writes
-elsewhere than data/usage.json."""
+elsewhere than data/usage.json. --exclude leaves out every team (same species and moves) found in the given team
+files, so priors for an arena test hold none of its teams. --cap sets the real teams' largest weight (default 0.6)."""
 import glob, gzip, json, re, sys
 
 ARGS = sys.argv[1:]
 OUT = 'data/usage.json'
 LADDER = []
+EXCLUDE = []
+CAP = 0.6
 while ARGS:
     a = ARGS.pop(0)
     if a == '--out': OUT = ARGS.pop(0)
+    elif a == '--cap': CAP = float(ARGS.pop(0))
     elif a == '--ladder':
         while ARGS and not ARGS[0].startswith('--'): LADDER.append(ARGS.pop(0))
+    elif a == '--exclude':
+        while ARGS and not ARGS[0].startswith('--'): EXCLUDE.append(ARGS.pop(0))
 
 def to_id(s): return re.sub(r'[^a-z0-9]', '', s.lower())
 
+def blocks(f):
+    for block in re.split(r'^===.*===\s*$', (gzip.open(f, 'rt') if f.endswith('.gz') else open(f)).read(), flags=re.M):
+        sets = [s.strip().splitlines() for s in re.split(r'\n\s*\n', block) if s.strip()]
+        if sets: yield sets
+
+def sig(sets):
+    # a team's identity for --exclude: each set's species and moves
+    return tuple(sorted((s[0].split('@')[0].strip(), tuple(sorted(l.strip('- ').strip() for l in s if l.startswith('-'))))
+                        for s in sets))
+
+LEFT_OUT = {sig(t) for f in EXCLUDE for t in blocks(f)}
+
 def teams():
     for f in sorted(glob.glob('teams/real/*.txt')) + LADDER:
-        for block in re.split(r'^===.*===\s*$', (gzip.open(f, 'rt') if f.endswith('.gz') else open(f)).read(), flags=re.M):
-            sets = [s.strip().splitlines() for s in re.split(r'\n\s*\n', block) if s.strip()]
-            if sets: yield sets
+        for sets in blocks(f):
+            if sig(sets) not in LEFT_OUT: yield sets
 
 STAT = {'HP': 0, 'Atk': 1, 'Def': 2, 'SpA': 3, 'SpD': 4, 'Spe': 5}
 def parse(st):
@@ -148,13 +165,13 @@ for name, r in real.items():
         for f, d in rd.items():
             if not d: continue
             m = r['nsp'] if f == 'spreads' else n
-            w = 0.6 * m / (m + 3)
+            w = CAP * m / (m + 3)
             old = dict(e[f])
             keys = set(old) | set(d)
             e[f] = sorted(((k, (1 - w) * old.get(k, 0) + w * d.get(k, 0)) for k in keys), key=lambda x: (-x[1], x[0]))
         e['usage'] = 0.5 * e['usage'] + 0.5 * share
     e['spreads'] = with_natures(name, e['spreads'], r['natures'], e['moves'])
 chaos['source']['blended'] = (f'{len(allteams)} real Reg M-D teams (teams/real' + (' and ' + ', '.join(LADDER) if LADDER else '')
-                              + '), w = 0.6 n/(n+3)')
+                              + (f', {len(LEFT_OUT)} teams excluded' if EXCLUDE else '') + f'), w = {CAP} n/(n+3)')
 json.dump(chaos, open(OUT, 'w'), separators=(',', ':'))
 print(len(allteams), 'teams,', len(real), 'species;', 'new:', [k for k in real if to_id(k) not in by_id])
