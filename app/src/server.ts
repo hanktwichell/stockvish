@@ -47,14 +47,14 @@ const server = http.createServer(async (req, res) => {
     // The Engine project's simulator, when it has been built next door (cd ../engine/web && node build.js).
     if (url.pathname.startsWith('/engine/')) {
       const name = url.pathname.slice('/engine/'.length);
-      if (name === 'features.json' && existsSync(path.join(ENGINE_DIST, 'worker.js'))) {
+      const built = existsSync(path.join(ENGINE_DIST, 'worker.js'));
+      // Not built: the page's probe (features.json) gets 204 ("nothing here"), which a browser doesn't log as an error.
+      if (name === 'features.json') {
+        if (!built) { res.writeHead(204); return res.end(); }
         return send(res, 200, { ops: workerOps(await readFile(path.join(ENGINE_DIST, 'worker.js'), 'utf8')) });
       }
-      const file = name === 'boot.js' ? path.join(ROOT, 'web-src/engine-boot.js')
-        : ['worker.js', 'vgc.wasm'].includes(name) ? path.join(ENGINE_DIST, name) : '';
-      if (!file) { res.writeHead(404); return res.end(); }
-      // Not built: the page's HEAD probe gets 204 ("nothing here"), which a browser doesn't log as an error.
-      if (!existsSync(path.join(ENGINE_DIST, 'worker.js'))) { res.writeHead(name === 'boot.js' ? 204 : 404); return res.end(); }
+      if (!built || !['worker.js', 'vgc.wasm'].includes(name)) { res.writeHead(404); return res.end(); }
+      const file = path.join(ENGINE_DIST, name);
       const data = await readFile(file);
       res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
       return res.end(data);

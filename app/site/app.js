@@ -110,10 +110,11 @@ async function init() {
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
 
   // The Engine project's simulator, when this build ships it (the static web build does).
-  fetch('engine/boot.js', { method: 'HEAD' }).then(r => {
-    if (r.status !== 200) return; // the desktop app answers 204 when the Engine isn't built next door
+  // engine/features.json lists what the build answers; the desktop app sends 204 when there's no build.
+  fetch('engine/features.json').then(r => r.status === 200 ? r.json() : null).then(f => {
+    if (!f) return;
     S.rustAvailable = true;
-    fetch('engine/features.json').then(r => r.ok ? r.json() : { ops: ['best'] }).then(f => { S.rustOps = f.ops || []; }).catch(() => { S.rustOps = ['best']; });
+    S.rustOps = f.ops || ['best'];
     // Rust by default: it agrees with strong players' choices more often (docs/BENCHMARKS.md, shared Reg M-D set).
     $('#engine').value = localStorage.getItem('vgc.engine') || 'rust';
     $('#engine').addEventListener('change', e => localStorage.setItem('vgc.engine', e.target.value));
@@ -1137,7 +1138,7 @@ let rust = null;
 function askRust(msg) {
   if (rust?.busy) { rust.worker.terminate(); rust.reject(new Error('Cancelled')); rust = null; }
   if (!rust) {
-    const worker = new Worker(new URL('engine/boot.js', document.baseURI));
+    const worker = new Worker(new URL('engine/worker.js', document.baseURI));
     rust = { worker, busy: false };
     worker.onmessage = e => { const r = rust; if (!r || !r.busy) return; r.busy = false; r.resolve(e.data); };
     worker.onerror = e => { const r = rust; rust = null; worker.terminate(); r?.reject(new Error(e.message || 'The Rust engine failed to load.')); };

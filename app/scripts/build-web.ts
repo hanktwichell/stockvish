@@ -182,7 +182,6 @@ async function main() {
   if (!flag('no-engine') && existsSync(path.join(engineDist, 'worker.js')) && existsSync(path.join(engineDist, 'vgc.wasm'))) {
     mkdirSync(path.join(OUT, 'engine'), { recursive: true });
     for (const f of ['worker.js', 'vgc.wasm']) cpSync(path.join(engineDist, f), path.join(OUT, 'engine', f));
-    cpSync(path.join(WEB_SRC, 'engine-boot.js'), path.join(OUT, 'engine/boot.js'));
     let commit = '';
     // The last commit that changed the engine's sources (engine/ beside the dist), not whatever HEAD is.
     try { commit = execFileSync('git', ['-C', engineDist, 'log', '-1', '--format=%h', '--', '../..'], { encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
