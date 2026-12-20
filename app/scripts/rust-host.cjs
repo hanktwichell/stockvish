@@ -4,14 +4,13 @@
  * sheets, teams, top}, as the worker takes it), one JSON reply a line on stdout.
  *
  * The worker is a classic browser worker script, so it runs here with `self` standing in for the worker
- * scope (CommonJS, since the bundle refers to a global `module`). VGC_ENGINE_DIST picks another build.
+ * scope. VGC_ENGINE_DIST picks another build.
  */
 const fs = require('fs'), path = require('path'), readline = require('readline');
 const DIST = process.env.VGC_ENGINE_DIST || path.join(__dirname, '..', 'site', 'engine');
 const out = [];
 const scope = { postMessage: m => process.stdout.write(JSON.stringify(m) + '\n') };
 globalThis.self = scope;
-globalThis.module = { exports: {} };
 globalThis.fetch = async () => ({ arrayBuffer: async () => fs.readFileSync(path.join(DIST, 'vgc.wasm')) });
 (0, eval)(fs.readFileSync(path.join(DIST, 'worker.js'), 'utf8'));
 // One message at a time: the search is synchronous inside the worker's handler, which may be async.
