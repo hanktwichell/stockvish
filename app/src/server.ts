@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exec } from 'node:child_process';
 import { handleApi, listVgcFormats, loadUsage } from './api.ts';
+import { workerOps } from './engine/rust-host.ts';
 import { getPool } from './engine/pool.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,6 +47,9 @@ const server = http.createServer(async (req, res) => {
     // The Engine project's simulator, when it has been built next door (cd ../engine/web && node build.js).
     if (url.pathname.startsWith('/engine/')) {
       const name = url.pathname.slice('/engine/'.length);
+      if (name === 'features.json' && existsSync(path.join(ENGINE_DIST, 'worker.js'))) {
+        return send(res, 200, { ops: workerOps(await readFile(path.join(ENGINE_DIST, 'worker.js'), 'utf8')) });
+      }
       const file = name === 'boot.js' ? path.join(ROOT, 'web-src/engine-boot.js')
         : ['worker.js', 'vgc.wasm'].includes(name) ? path.join(ENGINE_DIST, name) : '';
       if (!file) { res.writeHead(404); return res.end(); }

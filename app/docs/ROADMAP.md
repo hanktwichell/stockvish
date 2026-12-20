@@ -37,7 +37,11 @@ This is a living plan. Move items between sections as they land or get repriorit
    - **Behavioural priors** (the main reason the Engine agrees more; see BENCHMARKS): learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
    - **Per-player adaptation** during a match: shift the opponent's mix toward what this player has done so far (moved up from "Later").
    - Benchmark Reg I and both players' sides, to check the findings carry over.
-2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). The per-turn comparison is done: the gap is the Engine's human-play policy. Options: use its policy as our opponent prior (through the WASM worker), or fit our own on Reg M-A/M-B replays. Also try a softened open-sheet mode (sheet sets plus a usage-sampled world).
+2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). The gap is its human-play policy. Its policy is now our opponent prior: top-1 is +3 points on the held-out set, not yet significant. Next:
+   - Validate on closed sheets.
+   - Use the prior in team preview and game review too.
+   - Fit our own policy on Reg M-A/M-B replays, for formats the Engine doesn't cover.
+   - Try a softened open-sheet mode (sheet sets plus a usage-sampled world).
 3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).

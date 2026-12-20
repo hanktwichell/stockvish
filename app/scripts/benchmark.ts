@@ -38,6 +38,10 @@ const sheets = arg('sheets', 'closed') as 'open' | 'closed';
 /** ts (default): this app's search. rust: the Engine project's WebAssembly build (site/engine), --ms a turn, one thread. */
 const engine = arg('engine', 'ts') as 'ts' | 'rust';
 const rustMs = Number(arg('ms', '1500'));
+/** --prior rust: the TS search with the Engine's human-play model as a prior (weights --prior-opp, --prior-self). */
+const priorFrom = arg('prior', '');
+const priorOpp = Number(arg('prior-opp', '0.5'));
+const priorSelf = Number(arg('prior-self', '0.3'));
 const CACHE = path.join(process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache'), 'replays');
 
 async function cached(file: string, url: string): Promise<any> {
@@ -95,8 +99,8 @@ async function main() {
   // runs on different days compare the same positions. --fresh refetches the current top games.
   // --set <file> uses a given list instead (one replay id or URL per line, or a JSON array), e.g. the shared set.
   const ids = await replaySet();
-  const rust = engine === 'rust' ? new RustHost() : null;
-  console.log(`Stockvish benchmark — ${formatId}, ${ids.length} top-rated replays, ${rust ? `Rust engine ${rustMs} ms` : `${quality} search`}, ${sides === 'both' ? 'both players' : "winner's side"}, ${sheets} sheets\n`);
+  const rust = engine === 'rust' || priorFrom === 'rust' ? new RustHost() : null;
+  console.log(`Stockvish benchmark — ${formatId}, ${ids.length} top-rated replays, ${engine === 'rust' ? `Rust engine ${rustMs} ms` : `${quality} search${priorFrom ? ` + ${priorFrom} prior (opp ${priorOpp}, self ${priorSelf})` : ''}`}, ${sides === 'both' ? 'both players' : "winner's side"}, ${sheets} sheets\n`);
 
   let closedFallback = 0;
   let positions = 0, top1 = 0, top3 = 0, found = 0, monTotal = 0, monAgree = 0, regretSum = 0, regretN = 0, skipped = 0, ms = 0;
@@ -121,7 +125,12 @@ async function main() {
           const mode = sheets === 'open' && r.sets[1 - me] ? 'open' : 'closed';
           if (sheets === 'open' && mode === 'closed') closedFallback++;
           const board = boardFromReplay(r, t, me, sets, mode);
-          const res = rust ? await rustBest(rust, board, factory) : await bestMove(board, quality, undefined, { top: 50 });
+          let prior;
+          if (priorFrom === 'rust' && rust) {
+            const pos = positionLog(board, factory);
+            prior = { opp: await rust.policy(pos, 'opp'), self: await rust.policy(pos, 'self'), oppWeight: priorOpp, selfWeight: priorSelf };
+          }
+          const res = engine === 'rust' && rust ? await rustBest(rust, board, factory) : await bestMove(board, quality, undefined, { top: 50, prior });
           ms += res.ms;
           positions++;
           const rank = rankOfPlayed(res.best, played);
@@ -151,7 +160,7 @@ async function main() {
   Avg search time      ${positions ? (ms / positions / 1000).toFixed(1) : '—'}s
 `);
   const out = arg('out', '') || path.join(process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache'), `benchmark-${formatId}-${new Date().toISOString().slice(0, 10)}.json`);
-  await writeFile(out, JSON.stringify({ formatId, engine, quality: rust ? `${rustMs}ms` : quality, sides, sheets, closedFallback, positions, top1, top3, found, monAgree, monTotal, regret: regretN ? regretSum / regretN : null, rows }, null, 1));
+  await writeFile(out, JSON.stringify({ formatId, engine, prior: priorFrom ? { from: priorFrom, opp: priorOpp, self: priorSelf } : null, quality: engine === 'rust' ? `${rustMs}ms` : quality, sides, sheets, closedFallback, positions, top1, top3, found, monAgree, monTotal, regret: regretN ? regretSum / regretN : null, rows }, null, 1));
   console.log(`  Details: ${out}`);
   process.exit(0);
 }

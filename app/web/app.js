@@ -113,6 +113,7 @@ async function init() {
   fetch('engine/boot.js', { method: 'HEAD' }).then(r => {
     if (r.status !== 200) return; // the desktop app answers 204 when the Engine isn't built next door
     S.rustAvailable = true;
+    fetch('engine/features.json').then(r => r.ok ? r.json() : { ops: ['best'] }).then(f => { S.rustOps = f.ops || []; }).catch(() => { S.rustOps = ['best']; });
     // Rust by default: it agrees with strong players' choices more often (docs/BENCHMARKS.md, shared Reg M-D set).
     $('#engine').value = localStorage.getItem('vgc.engine') || 'rust';
     $('#engine').addEventListener('change', e => localStorage.setItem('vgc.engine', e.target.value));
@@ -1149,6 +1150,30 @@ function askRust(msg) {
 
 const rustMs = () => ({ fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000);
 
+/**
+ * The Engine project's model of human play for both sides of this board (its `policy` op: no
+ * search, so quick), for Stockvish's own search to use as a prior. Undefined when the Rust engine
+ * isn't available or its build has no policy op yet.
+ */
+async function humanPolicy() {
+  if (!S.rustAvailable || !fmt()?.champions || !(S.rustOps || []).includes('policy') || S.noPolicyOp) return undefined;
+  try {
+    const pos = await api('/api/engine-position', { board: engineBoard() });
+    // Builds without the op treat it as something else (a review of the log), so give up after a
+    // few seconds, and for the rest of the session if the answer isn't a policy.
+    const ask = async who => {
+      let timer;
+      const timeout = new Promise(res => { timer = setTimeout(() => { const r0 = rust; rust = null; r0?.worker.terminate(); r0?.reject?.(new Error('timeout')); res(null); }, 4000); });
+      const r = await Promise.race([askRust({ op: 'policy', who, id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, top: 30 }).catch(() => null), timeout]);
+      clearTimeout(timer);
+      if (!r || r.op !== 'policy' || r.error || !Array.isArray(r.policy)) { S.noPolicyOp = true; throw new Error('no policy op'); }
+      return r.policy;
+    };
+    const self = await ask('self'), opp = await ask('opp');
+    return self || opp ? { self, opp } : undefined;
+  } catch { return undefined; }
+}
+
 /** Runs fn (which asks the Rust worker) behind a time-based progress bar; null (error shown) on failure. */
 async function withRustProgress(progress, button, ms, fn, searches = 1) {
   const bar = $('.bar', progress), label = $('.label', progress);
@@ -1271,7 +1296,7 @@ async function bestMove() {
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value }, $('#move-progress'), $('#best-move'));
+    r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value, policy: await humanPolicy() }, $('#move-progress'), $('#best-move'));
   } catch { return; }
   const top = r.best[0];
   const bar = v => `<span class="score-bar" style="width:${Math.max(2, v * 0.6)}px"></span>`;
