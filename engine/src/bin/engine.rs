@@ -125,6 +125,23 @@ const DEFAULT_HUMAN_WEIGHT: f32 = 0.9;
 /// The adaptive prior's starting belief that the opponent plays like the human games.
 const ADAPT_PRIOR: f32 = 0.8;
 
+/// How the turn's choice is taken from the search (`$VGC_PICK`): `mix` (default) draws from the mixed strategy,
+/// `max` plays its likeliest choice, `br` the choice worth most against the opponent's predicted play (its
+/// strategy mixed with the human policy: `row_values`), the likeliest when those are missing. Against players who
+/// cannot see the mix within a game (the ladder's Bo1), a draw only adds the search's noise: a dominated choice
+/// with a few points of weight is played that often.
+fn pick_choice(r: &vgc::search::SearchResult, rng: &mut Xoshiro) -> vgc::sim::choice::Choice {
+    match std::env::var("VGC_PICK").as_deref() {
+        Ok("max") => r.best(),
+        Ok("br") if r.row_values.len() == r.choices.len() && !r.choices.is_empty() => {
+            let i = (0..r.choices.len()).max_by(|&a, &b| r.row_values[a].partial_cmp(&r.row_values[b]).unwrap()).unwrap();
+            r.choices[i]
+        }
+        Ok("br") => r.best(),
+        _ => r.pick(rng),
+    }
+}
+
 /// Returns the board and side searched and the search's result, for `oppdid`.
 fn go(
     out: &mut impl Write,
@@ -195,7 +212,7 @@ fn go(
         }
     }
     let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human });
-    let pick = r.pick(rng);
+    let pick = pick_choice(&r, rng);
     writeln!(
         out,
         "info sims {} rows {} cols {} dets {} value {:.3} time {} human {:.3}",
