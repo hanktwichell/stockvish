@@ -46,6 +46,23 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## Engine v1.2 (in progress, Dec 20)
+
+**Versions (the owner, Dec 20).** The engine playing on Showdown now is **v1.1**: the A|C A/B on Stockvishy
+since 17:10 UTC, built from main at 1f312c4. Any change to that engine or its weights makes **v1.2**; nothing
+changes v1.1 while it plays. Changes to logging, docs or tools that don't change a decision keep the version.
+
+Ladder versions: 1.0 played `eng:800:cts` (32-7, rating 1541); 1.1 is the A/B of 1.0 against C
+(`eng:2000:cts:pv=2400:pick=max`, the M-D value network and human policy), started on the owner's go-ahead (Dec 20,
+evening; the integrator runs it, target 1,000 games). What is built from here is engine v1.2. A candidate goes to the ladder only once it
+beats C in Showdown (closed sheets, held-out ladder teams). Under way:
+
+- Teams with the C engine on both sides, 160 games each against the same held-out ladder teams (seed 91): S
+  104-56 (65.0%), the Teams agent's earlier sand build 100-60, floette-goodstuff 100-60. None separates from S.
+- S's weak matchups: S against all 2,345 held-out ladder teams (search 20 ms), grouped by the species the
+  opponent brings, to find where its losses come from (preview and bring choices, or the team).
+- The newest M-D Bo3 replays, to refit the human policy and the value network on more games.
+
 ## Next steps
 
 The full plan, with the reasoning behind it, is in `docs/DESIGN.md`.
