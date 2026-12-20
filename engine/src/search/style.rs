@@ -28,9 +28,8 @@ pub enum Style {
 
 /// How far below the best choice's value aggressive and cautious look (win probability).
 pub const NEAR: f32 = 0.04;
-/// Erratic's window and temperature.
-pub const WIDE: f32 = 0.12;
-pub const TEMP: f32 = 0.025;
+/// Erratic's temperature: the search's mix is drawn from with each share raised to 1 / TEMP (flatter than the mix).
+pub const TEMP: f32 = 2.0;
 
 impl Style {
     pub fn parse(s: &str) -> Option<Style> {
@@ -102,43 +101,56 @@ pub fn caution_score(b: &Battle, side: usize, c: &Choice) -> f32 {
     }).sum()
 }
 
+/// Share of the search's mixed strategy that makes a choice one of the "good" ones a style picks among: in an
+/// equilibrium every choice in the mix's support is worth the same, so the style's taste can decide between them.
+pub const SUPPORT: f32 = 0.05;
+
 /// The choice a style plays from a search's result (masked choices have row value `f32::MIN`).
 pub fn pick(style: Style, b: &Battle, side: usize, r: &SearchResult, rng: &mut dyn Rng) -> Choice {
     let n = r.choices.len();
     let have_rows = r.row_values.len() == n && n > 0;
+    let env = |k: &str, d: f32| std::env::var(k).ok().and_then(|x| x.parse().ok()).unwrap_or(d);
+    let best_p = (0..n).max_by(|&a, &c| r.policy[a].partial_cmp(&r.policy[c]).unwrap()).unwrap_or(0);
     match style {
-        Style::Lookahead | Style::Minimax => return r.pick(rng),
-        _ if !have_rows => return r.best(),
+        Style::Lookahead => return r.pick(rng),
+        Style::Minimax => return if std::env::var("VGC_MINIMAX").as_deref() == Ok("mix") { r.pick(rng) } else { r.choices[best_p] },
+        Style::Greedy => return r.choices[best_p],
+        _ if !have_rows => return r.choices[best_p],
         _ => {}
     }
     let rv = &r.row_values;
-    let best = (0..n).max_by(|&a, &c| rv[a].partial_cmp(&rv[c]).unwrap()).unwrap();
-    let top = rv[best];
-    let near: Vec<usize> = (0..n).filter(|&i| rv[i] > f32::MIN && rv[i] >= top - NEAR).collect();
+    let top = rv[best_p];
+    let near_w = env("VGC_STYLE_NEAR", NEAR);
+    let support = env("VGC_STYLE_SUPPORT", SUPPORT);
+    // the good choices: the mix's support (and its likeliest), not far below the likeliest in value
+    let good: Vec<usize> = (0..n)
+        .filter(|&i| i == best_p || (r.policy[i] >= support && rv[i] > f32::MIN && rv[i] >= top - near_w))
+        .collect();
     let i = match style {
-        Style::Greedy => best,
-        Style::Aggressive => *near
+        Style::Aggressive => *good
             .iter()
             .max_by(|&&a, &&c| {
-                let s = |i: usize| attack_score(b, side, &r.choices[i]) + 20.0 * (rv[i] - top);
+                let s = |i: usize| attack_score(b, side, &r.choices[i]) + 0.5 * r.policy[i];
                 s(a).partial_cmp(&s(c)).unwrap()
             })
             .unwrap(),
-        Style::Cautious => *near
+        Style::Cautious => *good
             .iter()
             .max_by(|&&a, &&c| {
                 let w = |i: usize| r.row_worst.get(i).copied().unwrap_or(rv[i]);
-                let s = |i: usize| w(i) + 0.5 * (rv[i] - top) + 0.01 * caution_score(b, side, &r.choices[i]);
+                let s = |i: usize| w(i) + 0.02 * r.policy[i] + 0.01 * caution_score(b, side, &r.choices[i]);
                 s(a).partial_cmp(&s(c)).unwrap()
             })
             .unwrap(),
         Style::Erratic => {
-            let wide: Vec<usize> = (0..n).filter(|&i| rv[i] > f32::MIN && rv[i] >= top - WIDE).collect();
-            let w: Vec<f32> = wide.iter().map(|&i| ((rv[i] - top) / TEMP).exp()).collect();
+            // the mix flattened (each share to the power 1 / temperature), dust left out
+            let t = env("VGC_STYLE_TEMP", TEMP);
+            let cand: Vec<usize> = (0..n).filter(|&i| r.policy[i] >= 0.01 && rv[i] > f32::MIN).collect();
+            let w: Vec<f32> = cand.iter().map(|&i| r.policy[i].powf(1.0 / t)).collect();
             let tot: f32 = w.iter().sum();
             let mut x = rng.random(1 << 24) as f32 / (1u32 << 24) as f32 * tot;
-            let mut pick = wide[wide.len() - 1];
-            for (&i, &wi) in wide.iter().zip(&w) {
+            let mut pick = *cand.last().unwrap_or(&best_p);
+            for (&i, &wi) in cand.iter().zip(&w) {
                 if x < wi {
                     pick = i;
                     break;
@@ -147,7 +159,7 @@ pub fn pick(style: Style, b: &Battle, side: usize, r: &SearchResult, rng: &mut d
             }
             pick
         }
-        Style::Lookahead | Style::Minimax => unreachable!(),
+        _ => unreachable!(),
     };
     r.choices[i]
 }

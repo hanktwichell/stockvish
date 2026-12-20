@@ -86,12 +86,28 @@ different way of taking the choice from it (`src/search/style.rs`). `st=NAME` in
 
 | Style | Takes |
 |---|---|
-| greedy | the choice worth most against the opponent model (`row_values`), always the same in a position |
+| greedy | the search's likeliest choice, always the same in a position (`pick=max`) |
 | lookahead | a draw from the search's mixed strategy: the engine's own play |
-| minimax | a draw from the equilibrium with no human prior (searches with `hp` 0: the opponent finds its best replies) |
-| aggressive | among the choices within 4 points of the best, the one that attacks hardest: damaging moves (more for more power), both into one target, a Mega; Protect and switches last |
-| cautious | among the choices within 4 points of the best, the best worst case over the opponent's plausible replies (`row_worst`: the columns with 3% or more of the opponent model, and its three likeliest); Protect and switches break ties |
-| erratic | a softmax draw (temperature 2.5 points) over the choices within 12 points of the best |
+| minimax | the likeliest choice of the equilibrium with no human prior (searches with `hp` 0: the opponent finds its best replies); `$VGC_MINIMAX=mix` draws from it instead |
+| aggressive | among the good choices, the one that attacks hardest: damaging moves (more for more power), both into one target, a Mega; Protect and switches last |
+| cautious | among the good choices, the best worst case over the opponent's plausible replies (`row_worst`: the columns with 3% or more of the opponent model, and its three likeliest); Protect and switches break ties |
+| erratic | a draw from the search's mix flattened (each share to the power 1/2), dust under 1% left out |
+
+The good choices are the mix's support: the likeliest choice and every choice with 5% or more of the mix, within 4
+points of the likeliest's value. In an equilibrium every choice in the support is worth the same, so the style's
+taste costs little. A first version took the choices within a few points of the best *row value*; row values are
+noisy at short searches and picking by them cost 40 to 90 Elo (taking the best row value alone: -40).
+
+In our simulator (40 ms, 300 games each on held-out ladder teams, seed 201), against `search:40:hp=0.9:max` and
+against the human-policy bot:
+
+| Style | vs the engine | vs human bot |
+|---|---|---|
+| greedy (= `max`) | 0.500 | 0.950 |
+| lookahead | 0.497 | 0.957 |
+| aggressive | 0.453 | 0.963 |
+| cautious | 0.467 | 0.963 |
+| erratic | 0.480 | 0.940 |
 
 ## Team building
 
