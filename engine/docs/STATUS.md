@@ -49,8 +49,8 @@ regularly (`docs/agent2/STATUS.md`).
 ## Engine v1.2 (in progress, Dec 20)
 
 Ladder versions: 1.0 played `eng:800:cts` (32-7, rating 1541); 1.1 is the A/B of 1.0 against C
-(`eng:2000:cts:pv=2400:pick=max`, the M-D value network and human policy), defined but not started (the owner,
-Dec 20: keep iterating first). What is built from here is engine v1.2. A candidate goes to the ladder only once it
+(`eng:2000:cts:pv=2400:pick=max`, the M-D value network and human policy), started on the owner's go-ahead (Dec 20,
+evening; the integrator runs it, target 1,000 games). What is built from here is engine v1.2. A candidate goes to the ladder only once it
 beats C in Showdown (closed sheets, held-out ladder teams). Under way:
 
 - Teams with the C engine on both sides, 160 games each against the same held-out ladder teams (seed 91): S
