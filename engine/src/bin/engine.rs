@@ -160,7 +160,14 @@ fn go(
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
         let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3, human);
-        let pick = r.pick(rng);
+        // `$VGC_PICK_PREVIEW=max`: the likeliest team choice instead of a draw from the mix
+        let greedy = std::env::var("VGC_PICK_PREVIEW").as_deref() == Ok("max");
+        let pick = if greedy {
+            let i = (0..r.policy.len()).max_by(|&a, &c| r.policy[a].partial_cmp(&r.policy[c]).unwrap()).unwrap();
+            r.options[i]
+        } else {
+            r.pick(rng)
+        };
         writeln!(out, "info playouts {} value {:.3}", r.playouts, r.value).ok();
         let mut pol: Vec<(f32, String)> =
             r.options.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(o, &q)| (q, team_choice_string(p, &o.0))).collect();
