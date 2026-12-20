@@ -541,3 +541,14 @@ See the log at the end of this file.
     Showdown, closed sheets, held-out ladder teams, it beat the ladder player (`eng:800:cts`) 36-24 (60%, CI 47-71)
     with 0 errors. A spec with '|' runs a ladder A/B, one arm per game, and each game's JSON records `arm` and the
     engine's `thinking` for every decision.
+  - `pick=max` against the draw: B + `pick=max` beat B 50-30 in Showdown (80 games, closed sheets, held-out ladder
+    teams; 62.5%, CI 51.5-72.3, +89 Elo; 0 errors in 1,406 decisions). That is significant even against an engine
+    opponent, which could in principle exploit a predictable player. The search's mix holds a few points of noise
+    on dominated choices, and drawing from it plays them. The ladder's arm C is B + `pick=max`. Team preview keeps
+    its draw unless `pvpick=max` (`$VGC_PICK_PREVIEW`), which is tested on its own.
+  - The ladder client builds its player through `harness/players.js` and `harness/engine_player.js`, not
+    `tools/engine_player.js` (sd_arena's). That player now takes the same A/B and settings syntax, and records
+    `thinking`. It also runs `harness/infer.js` on closed sheets (Bayesian set inference from damage and speed),
+    which sd_arena's player doesn't, so the sim tests understate the ladder player a little.
+  - On a loaded machine, the search's first pass (every pair twice: rows × columns × guesses, about 55,000 turns
+    with 4 guesses) can overrun a short budget: 1.2-1.6 s against 120 ms. At 2 s it fits.
