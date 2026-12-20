@@ -30,10 +30,10 @@ This is a living plan. Move items between sections as they land or get repriorit
 
 ## Next up
 
-1. **Raise benchmark agreement further.**
-   - Tune `stallFactor`, the threat weight and the lookahead sizes with `VGC_TUNE` sweeps.
-   - Use a larger replay set (30+ games) and Reg I as well, so differences of a few points stop being noise.
-   - Try 2 seeds per lookahead cell on `fast` now that common random numbers make them cheap to compare.
+1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
+   - **Behavioural priors:** learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
+   - **Per-player adaptation** during a match: shift the opponent's mix toward what this player has done so far (moved up from "Later").
+   - Benchmark Reg I and both players' sides, to check the findings carry over.
 2. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 
@@ -44,7 +44,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.
 - **Deeper lookahead** in endgames (3+ turns when few Pokémon remain), for Perish Song endgames, Trick Room turn counts and Protect stalling.
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.
-- **Learning the opponent's strategy** from an imported log: shift the opponent's mix toward what this player has done so far.
 - **Better win chances:** calibrate the playout policy against replay outcomes, so the reported chances become closer to real odds.
 - **Team Finder:** lock a core, then fill the rest. Add "teams that beat X". Export a ladder-ready Showdown paste with EV/SP explanations.
 - **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node.
