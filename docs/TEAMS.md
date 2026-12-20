@@ -75,7 +75,8 @@ Jolly Nature
 Not built by the engine: a ladder player's team from the Reg M-D Bo3 replays (`teams/ladder`), found when the engine
 screened the 811 rated ladder teams against the tournament teams and then checked the best 24 at 1,000 games each.
 The replays show no stat points, so the spreads are the engine's (each set's commonest spread in the priors; Raichu's
-by hand). Snow (Blizzard always hits) with Never-Melt Ice Ninetales, Glimmora's Toxic Debris, Mega Raichu Y's Zap
+by hand). Bulkier spreads proposed by `spreadopt` were tried member by member and did no better (`docs/ENGINE.md`,
+Dec 20); the bulky Raichu many ladder players run did six points worse. Snow (Blizzard always hits) with Never-Melt Ice Ninetales, Glimmora's Toxic Debris, Mega Raichu Y's Zap
 Cannon behind Lightning Rod, and Defiant Kingambit and Intimidate Mega Staraptor with Tailwind.
 
 It is the best team the engine has measured against the meta (search 20 ms on both sides, Dec 19):

@@ -455,3 +455,22 @@ See the log at the end of this file.
   spread gets the species' commonest stat points on its attacking side, or 32 in the attacking stat its moves use and
   32 Speed (32 HP when slow). Held out as before (priors from the ladder's training half, the test half's teams,
   closed sheets, 150 ms, Showdown): fixed against unfixed 429-371 (53.6%, +25 Elo, 95% interval +1 to +49).
+- Dec 20, stat points for team S (`spreadopt`: each member's spreads scored by 1v1 races against 600 rated ladder
+  sets, damage tabled by stat value, the leads' Intimidate, Snow and Mega Evolution applied). Its best spreads all
+  trade attack for bulk (Raichu 20 HP / 20 Def / 2 SpA / 24 Spe; Glimmora Calm 30 HP / 6 SpA / 30 SpD...). In
+  paired games (1,000 per team, search 20 ms both sides), each change against S's own spreads:
+
+  | Change | Held-out ladder teams | Tournament teams |
+  |---|---|---|
+  | none (S) | 84.0% | 78.3% |
+  | Glimmora | 82.4% | 81.1% |
+  | Ninetales-Alola | 81.1% | 80.7% |
+  | Ceruledge | 81.5% | 79.5% |
+  | Kingambit | 81.0% | 77.3% |
+  | Raichu | 77.5% | 72.3% |
+  | all five | 72.9% | 73.9% |
+
+  No change gains on both sets; the bulkier Raichu, which many ladder players run, loses six points on each. The
+  race model leans to bulk because a 1v1 exchange rewards surviving one more hit, while doubles games are won by
+  two Pokémon focusing one and by moving first: S's spreads (fast, full attack) stay. `spreadopt` stays as a
+  calculator (speed tiers, what survives what), not as a spread picker.

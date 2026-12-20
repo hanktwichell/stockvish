@@ -59,6 +59,7 @@ replays (`tools/logs/`) whenever the meta moves.
 - No hall of fame for ladder teams. Scoring against earlier winners chases a cycle (the Volcarona / Trick Room
   family beats S, S beats the meta) that the ladder doesn't play: Volcarona is on 2.7% of ladder teams. The
   gauntlet is the meta: tournament teams and rated ladder teams (`hof=0`).
+- Spreads: fast and full attack unless games say otherwise. Calc-picked bulk (1v1 races) lost in paired games.
 - Real teams are candidates too. The best team found so far (S) came from screening real ladder teams, not from
   evolution. The builder refines around such teams (`start=`); a screen of the rated ladder teams with the search
   player is the first step of any new team search.
@@ -80,12 +81,13 @@ In the order they're likely to pay:
 1. **Screen the rated ladder teams with the search player** (running, Dec 20): 1,157 teams rated 1200+, 48 games
    each against the build gauntlet; the best 30 again at 600 paired games beside S. Any that beats S on both the
    tournament and the ladder sets becomes a candidate, then a `teambuild start=` refinement with `hof=0`.
-2. **Stat points for team S** (in progress, Dec 20). Its spreads are guesses (the replays show none). Games can't
-   resolve a spread's 1-2 points inside a team build's noise, so spreads come from calcs first: `spreadopt` scores
-   every spread and nature of one member by 1v1 races against the meta's sets (who KOs first, Speed breaking ties,
-   with the leads' Intimidate, weather and Mega Evolution applied), then paired games (S against S with one member
-   changed) decide. The race model is a proposer, not a judge: it ignores focus fire, priority, accuracy and support
-   roles, and it leans to bulk. Its first answer for Raichu (bulk over Sp. Atk) is what ladder players already run.
+2. **Stat points for team S** (done, Dec 20: S keeps its spreads). Games can't resolve a spread's 1-2 points
+   inside a team build's noise, so spreads were proposed by calcs: `spreadopt` scores every spread and nature of one
+   member by 1v1 races against the meta's sets. Its proposals all traded attack for bulk, and in paired games none
+   gained on both the ladder and the tournament teams (`docs/ENGINE.md`, Dec 20); bulky Raichu lost six points.
+   Lesson: in doubles, speed and damage (two Pokémon focusing one) beat 1v1 bulk; a spread model would have to play
+   2v2 exchanges to be trusted. Next for spreads, only if a team needs it: a 2v2 race (both attackers into one
+   target, both foes into one of ours) as the proposer, games as the judge.
 3. **Refit the human model on Reg M-D** (low priority). 18,423 Bo3 replays are now on hand; the model fitted on M-B
    predicts M-D as well as M-B (1.733 per choice), and a 2% better prediction (the embeddings, Dec 18) won nothing
    in play, so a refit is unlikely to pay. Worth it only if live play shows the engine misreading M-D habits (Mega
