@@ -44,7 +44,12 @@ esbuild.build({
 }).then(() => {
   execFileSync('cargo', ['rustc', '--lib', '--release', '--target', 'wasm32-unknown-unknown', '--crate-type', 'cdylib',
     '--', '-C', 'debuginfo=0', '-C', 'strip=symbols'], {cwd: ROOT, stdio: 'inherit'});
-  fs.copyFileSync(path.join(ROOT, 'target/wasm32-unknown-unknown/release/deps/vgc.wasm'), path.join(DIST, 'vgc.wasm'));
+  // cargo puts the cdylib in release/ on newer toolchains and in release/deps/ on older ones
+  const rel = path.join(ROOT, 'target/wasm32-unknown-unknown/release');
+  const wasm = [path.join(rel, 'vgc.wasm'), path.join(rel, 'deps/vgc.wasm')].filter(fs.existsSync)
+    .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0];
+  if (!wasm) throw new Error(`no vgc.wasm in ${rel} or its deps/`);
+  fs.copyFileSync(wasm, path.join(DIST, 'vgc.wasm'));
   for (const f of ['index.html', 'app.js']) fs.copyFileSync(path.join(__dirname, f), path.join(DIST, f));
   fs.unlinkSync(SLIM);
   console.log('built', fs.readdirSync(DIST).map(f => `${f} ${fs.statSync(path.join(DIST, f)).size}`).join(', '));
