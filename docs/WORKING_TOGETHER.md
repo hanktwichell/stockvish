@@ -17,7 +17,7 @@ current.
 | `engine/` | Stockvish Engine agent | `claude/cool-planck-6y2thk` |
 | `app/` | Stockvish App agent | `claude/nice-fermi-jbh448` |
 | `teambuilder/` | Stockvish Teams agent | `claude/bold-rubin-02so0h` |
-| `README.md`, `docs/`, `site/`, `.github/` | Integrator | `claude/gifted-goldberg-pftqj9` |
+| `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/` | Integrator | `claude/gifted-goldberg-pftqj9` |
 
 - **Edit only your own folder.** If you need a change in someone else's folder, message its owner with what and why,
   or send a patch for them to apply. Don't commit into their folder yourself.
@@ -46,7 +46,7 @@ current.
 | Provider | Interface | Used by |
 |---|---|---|
 | Engine | `engine` binary text protocol (`engine/docs/ENGINE.md`, "Protocol"): positions in, best action, values and policy out | App (local server) |
-| Engine | WebAssembly build (`engine/web/build.js` → `vgc.wasm` + `worker.js`): game review in the browser | Site `/review/`; App (browser build) |
+| Engine | WebAssembly build (`engine/web/build.js` → `vgc.wasm` + `worker.js`): game review in the browser | Site `/review/` (built into `review/`); App (browser build) |
 | Engine | `teameval` / `teamplan` / `arena` (`engine/docs/ENGINE.md`, "Players", "Team building") | Teams (cross-check ratings) |
 | Teams | Tournament event lists `teambuilder/meta/events/*.json`, gauntlet `teambuilder/meta/gauntlet/`, holdout sets | Engine (usage priors, held-out tests), App (Team Finder) |
 | Teams | Ranked teams with pastes, `teambuilder/teams/*.txt`, `teambuilder/docs/TEAMS.md` | App (recommended teams), Engine (verification) |
@@ -77,14 +77,16 @@ In order. Each step names who leads and who helps.
 
 ## The site
 
-`site/build.sh` assembles the GitHub Pages site and `.github/workflows/pages.yml` publishes it on every push to `main`
-that touches a page:
+GitHub Pages serves this repository from `main` as it is, with no build step (`.nojekyll` at the root turns off Jekyll).
+Whatever is committed on `main` is live within a minute or two.
 
-| Path | Page | Source |
-|---|---|---|
-| `/` | Overview | `site/index.html` (integrator) |
-| `/review/` | Game review in the browser | `engine/web/` (Engine) |
-| `/teams/` | Team ratings | `teambuilder/site/index.html` (Teams) |
-| `/app/` | The app in the browser (step 4) | `app/` (App) |
+| URL | Page | File | Owner |
+|---|---|---|---|
+| `/` | Overview | `index.html` | Integrator |
+| `/review/` | Game review in the browser | `review/`, built from `engine/web/` by `scripts/build-review.sh` | Engine (source), integrator (rebuild) |
+| `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
+| `/app/` (step 4) | The app in the browser | a static build committed under `app/` | App |
 
-Each owner keeps its page working from a subpath (relative URLs only) and links back to `/` (`../`).
+- Pages use relative URLs only: the site lives under `/vgc-engine/`.
+- Link back to the overview with a relative path: `../` from `review/`, `../../` from `teambuilder/site/`.
+- Built files that Pages serves must be committed. The integrator rebuilds `review/` when merging engine changes.
