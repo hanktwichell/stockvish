@@ -28,7 +28,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Saved teams** in the browser, per regulation.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
-- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
+- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
 
 ## Next up
@@ -37,15 +37,15 @@ This is a living plan. Move items between sections as they land or get repriorit
    - **Behavioural priors** (the main reason the Engine agrees more; see BENCHMARKS): learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
    - **Per-player adaptation** during a match: shift the opponent's mix toward what this player has done so far (moved up from "Later").
    - Benchmark Reg I and both players' sides, to check the findings carry over.
-2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). The gap is its human-play policy. Its policy is now our opponent prior: top-1 is +3 points on the held-out set, not yet significant. Next:
-   - Validate on closed sheets.
-   - Use the prior in team preview and game review too.
+2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). The gap is its human-play policy. Its policy is now our opponent prior, validated on open and closed sheets: across four runs, top-1 is +62 / −44 and top-3 +87 / −50 positions (p = 0.10 and 0.002). Next:
+   - Use the prior in the TS team preview and game review too.
    - Fit our own policy on Reg M-A/M-B replays, for formats the Engine doesn't cover.
    - Try a softened open-sheet mode (sheet sets plus a usage-sampled world).
 3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
-   - Rust engine for game review too (team preview is done), and a side-by-side view (both engines' plays for the same board).
+   - A side-by-side view: both engines' plays for the same board.
+   - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
 5. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 

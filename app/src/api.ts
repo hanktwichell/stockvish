@@ -12,7 +12,8 @@ import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
-import { reviewGame } from './engine/review.ts';
+import { reviewGame, type RustReview } from './engine/review.ts';
+import type { RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
 import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
@@ -21,6 +22,22 @@ import { toID, type PokemonSet } from './ps.ts';
 import type { Board } from './engine/types.ts';
 
 export { loadUsage, listVgcFormats };
+
+/**
+ * Where reviews get the Engine project's simulator: the local server hands over a child process
+ * (RustHost), the web build a nested Worker. Null when no engine build is around.
+ */
+let rustProvider: (() => Promise<RustEngine | null>) | null = null;
+export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
+const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
+/** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
+async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
+  if (body.engine !== 'rust') return undefined;
+  if (!getFormat(formatId).champions) throw new Error('The Rust engine covers Pokémon Champions regulations only. Pick the Stockvish TS engine for this game.');
+  const engine = await rustProvider?.();
+  if (!engine) throw new Error("The Rust engine isn't built here. Pick the Stockvish TS engine, or build it (cd engine/web && node build.js).");
+  return { engine, ms: Number(body.ms) || RUST_MS[body.quality] || RUST_MS.fast };
+}
 
 interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number }
 const jobs = new Map<string, Job>();
@@ -221,7 +238,8 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/jobs/review') {
         const { replay, factory } = await loadReplay(String(body.source || ''));
     const side = body.side === 1 ? 1 : 0;
-    const job = startJob('review', prog => reviewGame(replay, side, factory, body.quality || 'fast', prog));
+    const rust = await rustFor(body, replay.formatId);
+    const job = startJob('review', prog => reviewGame(replay, side, factory, body.quality || 'fast', prog, Infinity, rust));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/player-review') {
@@ -231,13 +249,14 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     if (!user) throw new Error('Type a Showdown username.');
     const format = getFormat(String(body.format || '')).id;
     const count = Math.min(20, Math.max(1, Number(body.count) || 5));
+    const rust = await rustFor(body, format);
     const job = startJob('player-review', async prog => {
       prog('Finding their games', 0);
       const r = await fetch(`https://replay.pokemonshowdown.com/search.json?user=${encodeURIComponent(user)}&format=${format}`);
       if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
       const found = ((await r.json()) as any[]).filter(x => !x.password && !x.private).slice(0, count);
       if (!found.length) throw new Error(`No public ${getFormat(format).name} replays found for ${player}.`);
-      return reviewPlayer(player, found.map(x => ({ id: x.id, load: () => loadReplay(x.id) })), body.quality || 'fast', prog);
+      return reviewPlayer(player, found.map(x => ({ id: x.id, load: () => loadReplay(x.id) })), body.quality || 'fast', prog, rust);
     });
     return send(200, { id: job.id });
   }

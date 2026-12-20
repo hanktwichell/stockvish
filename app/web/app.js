@@ -277,7 +277,7 @@ async function reviewPlayer() {
   box.innerHTML = '';
   let p;
   try {
-    p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), quality: $('#quality').value }, $('#player-progress'), $('#player-review'));
+    p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), quality: $('#quality').value, engine: reviewEngine(S.format) }, $('#player-progress'), $('#player-review'));
   } catch { return; }
   // Past reviews of this player (this browser only), so progress shows over time.
   const histKey = `vgc.playerHistory.${baseId(p.player)}`;
@@ -465,7 +465,7 @@ async function reviewReplay() {
   box.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, quality: $('#quality').value }, $('#review-progress'), $('#replay-review'));
+    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, quality: $('#quality').value, engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
   } catch { return; }
   S.review = r;
   const badge = g => `<span class="grade g-${g}">${GRADES[g].sym} ${GRADES[g].label}</span>`;
@@ -481,13 +481,15 @@ async function reviewReplay() {
       <td><button class="small" data-review-turn="${t.turn}">Board</button></td></tr>`).join('');
   box.innerHTML = `<div class="review">
     <div class="review-head">
-      <div><div class="muted small">Stockvish analysis</div><b>${esc(r.player)}</b></div>
+      <div><div class="muted small">Stockvish analysis${r.engine === 'rust' ? ' · Rust engine' : ''}</div><b>${esc(r.player)}</b></div>
       <div class="accuracy"><span class="big-num">${r.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
       <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${r.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
     </div>
     ${evalGraph(r)}
     <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
-    <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. Cost = position points the engine thinks the play gave up against its best, looking two turns ahead. In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
+    <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. ${r.engine === 'rust'
+      ? "Cost = win-chance points the Rust engine's search thinks the play gave up against its best. A play its search didn't explore isn't graded."
+      : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
   </div>`;
   const pick = turn => {
     S.replayTurn = turn;
@@ -1120,6 +1122,8 @@ function renderEngineField() {
   $('#engine-field').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
 }
 const useRust = () => S.rustAvailable && fmt()?.champions && $('#engine').value === 'rust';
+/** The engine a game or player review asks for: the engine picker's choice, when it applies to that regulation. */
+const reviewEngine = formatId => S.rustAvailable && S.formats.find(f => f.id === formatId)?.champions && $('#engine').value === 'rust' ? 'rust' : 'ts';
 
 /** Same spelling for "move 1 mega, move 1 2" and "move 1 2 mega" (src/engine/position-log.ts). */
 function canonicalChoice(choice, withTargets = true) {

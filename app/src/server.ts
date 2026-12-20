@@ -9,8 +9,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exec } from 'node:child_process';
-import { handleApi, listVgcFormats, loadUsage } from './api.ts';
-import { workerOps } from './engine/rust-host.ts';
+import { handleApi, listVgcFormats, loadUsage, provideRust } from './api.ts';
+import { workerOps, RustHost } from './engine/rust-host.ts';
 import { getPool } from './engine/pool.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,6 +19,17 @@ const ENGINE_DIST = process.env.VGC_ENGINE_DIST || path.join(ROOT, '..', 'engine
 const PORT = Number(process.env.PORT || 3000);
 /** 127.0.0.1 by default (this computer only). HOST=0.0.0.0 lets a phone on the same Wi-Fi use it. */
 const HOST = process.env.HOST || '127.0.0.1';
+
+// Reviews with the Rust engine run it in a child process (started on first use, kept for the session).
+let rustHost: RustHost | null = null;
+provideRust(async () => {
+  if (!existsSync(path.join(ENGINE_DIST, 'worker.js'))) return null;
+  if (!rustHost) {
+    rustHost = new RustHost(ENGINE_DIST);
+    process.once('exit', () => rustHost?.close());
+  }
+  return rustHost;
+});
 
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm' };
 

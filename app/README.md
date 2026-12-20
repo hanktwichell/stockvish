@@ -21,7 +21,7 @@ Stockvish also runs entirely in the browser, from the project site's [`/app/`](h
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
-- **Two engines.** For Champions regulations, **Best move** and **Team preview** use the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for its full analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick. When the Rust build has it, Stockvish's search also uses the Engine project's model of how people play to predict the opponent.
+- **Two engines.** For Champions regulations, **Best move**, **Team preview** and the **game and player reviews** use the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for its full analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick. When the Rust build has it, Stockvish's search also uses the Engine project's model of how people play to predict the opponent.
 
 ## Install and run
 
