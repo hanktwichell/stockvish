@@ -1,3 +1,4 @@
+var module = {exports: {}};
 "use strict";
 (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -1974,7 +1975,7 @@
     E.vgc_free(p, b.length);
     return out;
   }
-  async function best(d) {
+  function positionOf(d) {
     const req = typeof d.request === "string" ? JSON.parse(d.request) : d.request;
     if (!req || !req.side) throw new Error("no request");
     const side = req.side.id;
@@ -2007,16 +2008,26 @@
     for (const l of lines) tracker.feed(l);
     const state = buildState({ request: req, tracker, side, mode, team, oppSheet });
     if (!state) throw new Error("no decision to make for this request");
+    return { state, mode };
+  }
+  async function best(d) {
+    const { state, mode } = positionOf(d);
     await engine();
     const out = JSON.parse(call(E.vgc_best, JSON.stringify(state), d.ms || 1e3, (d.seed || 1) >>> 0, d.top || 10));
     return { op: "best", id: d.id, sheets: mode === "ots" ? "open" : "closed", ...out };
   }
+  async function policy(d) {
+    const { state, mode } = positionOf(d);
+    await engine();
+    const out = JSON.parse(call(E.vgc_policy, JSON.stringify(state), d.top || 20, d.who === "opp" ? 1 : 0));
+    return { op: "policy", id: d.id, sheets: mode === "ots" ? "open" : "closed", ...out };
+  }
   self.onmessage = async (e) => {
-    if (e.data && e.data.op === "best") {
+    if (e.data && (e.data.op === "best" || e.data.op === "policy")) {
       try {
-        self.postMessage(await best(e.data));
+        self.postMessage(await (e.data.op === "best" ? best(e.data) : policy(e.data)));
       } catch (err) {
-        self.postMessage({ op: "best", id: e.data.id, error: String(err && err.message || err) });
+        self.postMessage({ op: e.data.op, id: e.data.id, error: String(err && err.message || err) });
       }
       return;
     }

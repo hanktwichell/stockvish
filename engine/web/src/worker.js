@@ -7,6 +7,9 @@
 // id, choice, policy, values, value, p1_win, sims} (team preview too: the request says which), or {op: 'best', id,
 // error}. The position is built from the log as the player sees it and the request, as the ladder player builds it
 // (harness/state.js); on closed sheets the engine fills what wasn't seen from usage.
+// Policy: the same message with op 'policy', `who: 'self'|'opp'` and `top` -> {op: 'policy', id, side, policy:
+// [[choice, p, label]...]}: the human model's distribution over that side's joint choices, no search (`label` in
+// words, "Fake Out 1, Tailwind"); team preview: this side's [[team string, p]...].
 const {ingest} = require('../../tools/logs/ingest');
 const {makeTracker, buildState} = require('../../harness/state');
 const {Teams} = require('../../harness/lib/sd');
@@ -34,8 +37,8 @@ function call(fn, s, ...rest) {
   return out;
 }
 
-/** The decision for one player: see the header. */
-async function best(d) {
+/** The engine's position for one player's decision, from a best/policy message: {state, mode}. */
+function positionOf(d) {
   const req = typeof d.request === 'string' ? JSON.parse(d.request) : d.request;
   if (!req || !req.side) throw new Error('no request');
   const side = req.side.id;
@@ -62,17 +65,31 @@ async function best(d) {
   for (const l of lines) tracker.feed(l);
   const state = buildState({request: req, tracker, side, mode, team, oppSheet});
   if (!state) throw new Error('no decision to make for this request');
+  return {state, mode};
+}
+
+/** The decision for one player: see the header. */
+async function best(d) {
+  const {state, mode} = positionOf(d);
   await engine();
   const out = JSON.parse(call(E.vgc_best, JSON.stringify(state), d.ms || 1000, (d.seed || 1) >>> 0, d.top || 10));
   return {op: 'best', id: d.id, sheets: mode === 'ots' ? 'open' : 'closed', ...out};
 }
 
+/** The human model's distribution, no search: see the header. */
+async function policy(d) {
+  const {state, mode} = positionOf(d);
+  await engine();
+  const out = JSON.parse(call(E.vgc_policy, JSON.stringify(state), d.top || 20, d.who === 'opp' ? 1 : 0));
+  return {op: 'policy', id: d.id, sheets: mode === 'ots' ? 'open' : 'closed', ...out};
+}
+
 self.onmessage = async e => {
-  if (e.data && e.data.op === 'best') {
+  if (e.data && (e.data.op === 'best' || e.data.op === 'policy')) {
     try {
-      self.postMessage(await best(e.data));
+      self.postMessage(await (e.data.op === 'best' ? best(e.data) : policy(e.data)));
     } catch (err) {
-      self.postMessage({op: 'best', id: e.data.id, error: String(err && err.message || err)});
+      self.postMessage({op: e.data.op, id: e.data.id, error: String(err && err.message || err)});
     }
     return;
   }

@@ -1,0 +1,243 @@
+{
+ "games": 72,
+ "seeds": [
+  41,
+  42
+ ],
+ "against": [
+  "gauntlet",
+  "holdout"
+ ],
+ "candidates": [
+  "/tmp/claude-0/s/329895211844/scratchpad/sun/c/sun0-current.txt",
+  "/tmp/claude-0/s/329895211844/scratchpad/sun/c/sun1-gambit-dragapult.txt",
+  "/tmp/claude-0/s/329895211844/scratchpad/sun/c/sun2-gambit-terrakion.txt",
+  "/tmp/claude-0/s/329895211844/scratchpad/sun/c/sun3-gambit-gholdengo-specs.txt",
+  "/tmp/claude-0/s/329895211844/scratchpad/sun/c/sun4-gambit-primarina.txt",
+  "/tmp/claude-0/s/329895211844/scratchpad/sun/c/sun5-sneasler-primarina.txt"
+ ],
+ "rows": [
+  {
+   "id": "sun0-current",
+   "all": 63.1,
+   "lo": 61.5,
+   "hi": 64.7,
+   "sets": {
+    "gauntlet": 61.2,
+    "holdout": 67.1
+   },
+   "per": {
+    "g01-zard-whimsicott": 76.4,
+    "g02-froslass-eleki-chomp": 41.3,
+    "g03-froslass-eleki-sneasler": 69.4,
+    "g04-raichu-salamence": 62.5,
+    "g05-camerupt-tr": 68.8,
+    "g06-salamence-arcanine": 54.5,
+    "g07-floette-chomp-mega": 55.9,
+    "g08-floette-basculegion": 45.5,
+    "g09-whimsi-floette-zard": 70.1,
+    "g10-heatran-mega-tr": 60.4,
+    "g11-salamence-basculegion": 53.5,
+    "g12-latios-ape-veil": 45.8,
+    "g13-sun-rain-swampert": 81.3,
+    "g14-zard-metagross-indeedee": 71.5,
+    "g15-raichu-regirock": 58.7,
+    "g16-gardevoir-gengar-tr": 50,
+    "g17-rain-golisopod": 75,
+    "h01-maruki-whimsi-ghold-raichu": 75.7,
+    "h02-darxzy-zard-sun-tr": 81.9,
+    "h03-braydenthe-staraptor-baxcalibur": 75,
+    "h04-tzegu-ttar-sand": 47.6,
+    "h05-wbvg-rain-metagross": 61.1,
+    "h06-disciplined-froslass-talonflame": 66.7,
+    "h07-ibrahim-latias-mega": 52.1,
+    "h08-jspecs-psyterrain-tr": 77.1
+   }
+  },
+  {
+   "id": "sun3-gambit-gholdengo-specs",
+   "all": 59.5,
+   "lo": 57.8,
+   "hi": 61.1,
+   "sets": {
+    "gauntlet": 60.9,
+    "holdout": 56.3
+   },
+   "per": {
+    "g01-zard-whimsicott": 68.8,
+    "g02-froslass-eleki-chomp": 41,
+    "g03-froslass-eleki-sneasler": 66.3,
+    "g04-raichu-salamence": 55.6,
+    "g05-camerupt-tr": 72.9,
+    "g06-salamence-arcanine": 54.9,
+    "g07-floette-chomp-mega": 43.1,
+    "g08-floette-basculegion": 58,
+    "g09-whimsi-floette-zard": 63.9,
+    "g10-heatran-mega-tr": 62.8,
+    "g11-salamence-basculegion": 54.9,
+    "g12-latios-ape-veil": 55.6,
+    "g13-sun-rain-swampert": 75.7,
+    "g14-zard-metagross-indeedee": 71.5,
+    "g15-raichu-regirock": 65.3,
+    "g16-gardevoir-gengar-tr": 55.6,
+    "g17-rain-golisopod": 70.1,
+    "h01-maruki-whimsi-ghold-raichu": 51.4,
+    "h02-darxzy-zard-sun-tr": 73.6,
+    "h03-braydenthe-staraptor-baxcalibur": 66.3,
+    "h04-tzegu-ttar-sand": 49.7,
+    "h05-wbvg-rain-metagross": 51.4,
+    "h06-disciplined-froslass-talonflame": 61.1,
+    "h07-ibrahim-latias-mega": 41.7,
+    "h08-jspecs-psyterrain-tr": 55.6
+   }
+  },
+  {
+   "id": "sun2-gambit-terrakion",
+   "all": 58.6,
+   "lo": 57,
+   "hi": 60.2,
+   "sets": {
+    "gauntlet": 57.5,
+    "holdout": 61
+   },
+   "per": {
+    "g01-zard-whimsicott": 69.4,
+    "g02-froslass-eleki-chomp": 46.5,
+    "g03-froslass-eleki-sneasler": 59,
+    "g04-raichu-salamence": 61.1,
+    "g05-camerupt-tr": 68.1,
+    "g06-salamence-arcanine": 53.5,
+    "g07-floette-chomp-mega": 41,
+    "g08-floette-basculegion": 48.6,
+    "g09-whimsi-floette-zard": 63.2,
+    "g10-heatran-mega-tr": 55.9,
+    "g11-salamence-basculegion": 52.8,
+    "g12-latios-ape-veil": 47.2,
+    "g13-sun-rain-swampert": 88.2,
+    "g14-zard-metagross-indeedee": 61.8,
+    "g15-raichu-regirock": 53.1,
+    "g16-gardevoir-gengar-tr": 32.6,
+    "g17-rain-golisopod": 75.3,
+    "h01-maruki-whimsi-ghold-raichu": 56.3,
+    "h02-darxzy-zard-sun-tr": 89.6,
+    "h03-braydenthe-staraptor-baxcalibur": 67.4,
+    "h04-tzegu-ttar-sand": 56.9,
+    "h05-wbvg-rain-metagross": 40.3,
+    "h06-disciplined-froslass-talonflame": 69.1,
+    "h07-ibrahim-latias-mega": 58.3,
+    "h08-jspecs-psyterrain-tr": 50
+   }
+  },
+  {
+   "id": "sun5-sneasler-primarina",
+   "all": 58.5,
+   "lo": 56.9,
+   "hi": 60.1,
+   "sets": {
+    "gauntlet": 55.4,
+    "holdout": 65.1
+   },
+   "per": {
+    "g01-zard-whimsicott": 76.4,
+    "g02-froslass-eleki-chomp": 35.1,
+    "g03-froslass-eleki-sneasler": 38.9,
+    "g04-raichu-salamence": 43.1,
+    "g05-camerupt-tr": 49.3,
+    "g06-salamence-arcanine": 54.2,
+    "g07-floette-chomp-mega": 45.8,
+    "g08-floette-basculegion": 42,
+    "g09-whimsi-floette-zard": 61.8,
+    "g10-heatran-mega-tr": 66,
+    "g11-salamence-basculegion": 60.4,
+    "g12-latios-ape-veil": 56.3,
+    "g13-sun-rain-swampert": 74.3,
+    "g14-zard-metagross-indeedee": 72.2,
+    "g15-raichu-regirock": 47.6,
+    "g16-gardevoir-gengar-tr": 51,
+    "g17-rain-golisopod": 66.7,
+    "h01-maruki-whimsi-ghold-raichu": 63.2,
+    "h02-darxzy-zard-sun-tr": 63.2,
+    "h03-braydenthe-staraptor-baxcalibur": 81.3,
+    "h04-tzegu-ttar-sand": 66.7,
+    "h05-wbvg-rain-metagross": 60.1,
+    "h06-disciplined-froslass-talonflame": 62.5,
+    "h07-ibrahim-latias-mega": 50.7,
+    "h08-jspecs-psyterrain-tr": 73.6
+   }
+  },
+  {
+   "id": "sun1-gambit-dragapult",
+   "all": 58,
+   "lo": 56.4,
+   "hi": 59.6,
+   "sets": {
+    "gauntlet": 56.7,
+    "holdout": 60.6
+   },
+   "per": {
+    "g01-zard-whimsicott": 68.1,
+    "g02-froslass-eleki-chomp": 33.3,
+    "g03-froslass-eleki-sneasler": 68.8,
+    "g04-raichu-salamence": 61.1,
+    "g05-camerupt-tr": 68.8,
+    "g06-salamence-arcanine": 46.2,
+    "g07-floette-chomp-mega": 43.8,
+    "g08-floette-basculegion": 42.7,
+    "g09-whimsi-floette-zard": 56.9,
+    "g10-heatran-mega-tr": 54.2,
+    "g11-salamence-basculegion": 54.9,
+    "g12-latios-ape-veil": 62.5,
+    "g13-sun-rain-swampert": 80.6,
+    "g14-zard-metagross-indeedee": 70.1,
+    "g15-raichu-regirock": 55.9,
+    "g16-gardevoir-gengar-tr": 29.5,
+    "g17-rain-golisopod": 67.4,
+    "h01-maruki-whimsi-ghold-raichu": 63.2,
+    "h02-darxzy-zard-sun-tr": 78.5,
+    "h03-braydenthe-staraptor-baxcalibur": 63.2,
+    "h04-tzegu-ttar-sand": 47.6,
+    "h05-wbvg-rain-metagross": 53.5,
+    "h06-disciplined-froslass-talonflame": 66,
+    "h07-ibrahim-latias-mega": 47.2,
+    "h08-jspecs-psyterrain-tr": 66
+   }
+  },
+  {
+   "id": "sun4-gambit-primarina",
+   "all": 57.8,
+   "lo": 56.2,
+   "hi": 59.4,
+   "sets": {
+    "gauntlet": 57.8,
+    "holdout": 57.9
+   },
+   "per": {
+    "g01-zard-whimsicott": 69.8,
+    "g02-froslass-eleki-chomp": 43.1,
+    "g03-froslass-eleki-sneasler": 50,
+    "g04-raichu-salamence": 60.1,
+    "g05-camerupt-tr": 58.3,
+    "g06-salamence-arcanine": 55.9,
+    "g07-floette-chomp-mega": 49,
+    "g08-floette-basculegion": 47.9,
+    "g09-whimsi-floette-zard": 54.2,
+    "g10-heatran-mega-tr": 65.3,
+    "g11-salamence-basculegion": 55.6,
+    "g12-latios-ape-veil": 58.3,
+    "g13-sun-rain-swampert": 82.6,
+    "g14-zard-metagross-indeedee": 58.3,
+    "g15-raichu-regirock": 49.3,
+    "g16-gardevoir-gengar-tr": 46.5,
+    "g17-rain-golisopod": 77.8,
+    "h01-maruki-whimsi-ghold-raichu": 47.9,
+    "h02-darxzy-zard-sun-tr": 73.3,
+    "h03-braydenthe-staraptor-baxcalibur": 67,
+    "h04-tzegu-ttar-sand": 62.5,
+    "h05-wbvg-rain-metagross": 42.4,
+    "h06-disciplined-froslass-talonflame": 62.2,
+    "h07-ibrahim-latias-mega": 52.1,
+    "h08-jspecs-psyterrain-tr": 55.6
+   }
+  }
+ ]
+}

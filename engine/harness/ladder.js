@@ -498,8 +498,10 @@ class LadderClient {
     if (g.player !== this.player) {
       if (g.player.stats) {
         this.statsLog.push(g.player.stats);
-        const st = g.player.stats;
-        this.log(`[${g.room}] engine decided ${st.engine}/${st.decisions}, fallbacks ${st.fallbacks}, timeouts ${st.timeouts}, crashes ${st.crashes}`);
+        // an A/B player keeps one stats object per arm: report this game's arm
+        const arm = g.ctx && g.ctx.memo.arm;
+        const st = g.player.arms && arm ? g.player.stats[arm] : g.player.stats;
+        this.log(`[${g.room}]${arm ? ` arm ${arm}:` : ''} engine decided ${st.engine}/${st.decisions}, fallbacks ${st.fallbacks}, timeouts ${st.timeouts}, crashes ${st.crashes}`);
       }
       if (g.player.close) Promise.resolve(g.player.close()).catch(() => {});
     }

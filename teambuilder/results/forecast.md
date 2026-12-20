@@ -80,16 +80,6 @@ New archetypes not seen yet: 5.0%.
 | Mega Metagross / Mega Gengar / Basculegion / Incineroar | 1.1 | 2.8 | 1.7 | 47.5 | built from known sets |
 | Mega Heatran / Mega Raichu Y / Annihilape / Latios | 1.0 | 1.4 | 1.6 | 48.1 | g12-latios-ape-veil |
 | Mega Charizard Y / Mega Glimmora / Basculegion / Floette-Eternal | 0.9 | 0.0 | 1.5 | 46.1 | g09-whimsi-floette-zard |
-| Mega Gengar / Hippowdon / Incineroar / Kingambit | 0.8 | 1.4 | 1.3 | 46.2 | — |
-| Mega Pyroar / Mega Raichu Y / Basculegion / Gholdengo | 0.7 | 1.4 | 1.1 | 57.6 | h01-maruki-whimsi-ghold-raichu |
-| Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp | 0.6 | 0.0 | 0.9 | 48.0 | g13-sun-rain-swampert |
-| Mega Delphox / Mega Heracross / Floette-Eternal / Incineroar | 0.6 | 1.4 | 0.9 | 50.5 | q01-vasquez-delphox-floette-sinistcha |
-| Mega Garchomp Z / Mega Raichu Y / Talonflame / Basculegion | 0.6 | 0.0 | 0.9 | 50.0 | — |
-| Mega Staraptor / Mega Floette / Basculegion / Farigiraf | 0.6 | 0.0 | 0.9 | 42.7 | g10-heatran-mega-tr |
-| Mega Camerupt / Kingambit / Incineroar / Farigiraf | 0.6 | 1.4 | 0.8 | 43.0 | — |
-| Mega Gardevoir / Gengar / Indeedee-F / Regidrago | 0.6 | 1.4 | 0.8 | 51.1 | g16-gardevoir-gengar-tr |
-| Mega Charizard Y / Mega Aerodactyl / Kingambit / Farigiraf | 0.6 | 1.4 | 0.8 | 51.9 | h02-darxzy-zard-sun-tr |
-| Mega Staraptor / Mega Glimmora / Gholdengo / Incineroar | 0.5 | 1.4 | 0.8 | 38.3 | — |
 
 ## Prep: our teams against the predicted field
 
@@ -97,9 +87,10 @@ Expected win rate against the predicted field, over the archetypes we have engin
 
 | Team | Expected win rate | Coverage |
 |---|---|---|
-| floette-goodstuff | 65.8 | 26.7% |
-| salamence-kingambit-arcanine | 63.5 | 26.7% |
-| raichu-salamence-offense | 63.1 | 26.7% |
-| tyranitar-sand | 61.4 | 26.7% |
-| sun-psyterrain-tailwind | 60.2 | 26.7% |
-| gardevoir-trickroom | 56.4 | 26.7% |
+| salamence-kingambit-arcanine | 64.3 | 41.2% |
+| floette-goodstuff | 63.4 | 41.2% |
+| raichu-salamence-offense | 60.7 | 41.2% |
+| froslass-eleki-veil | 57.4 | 39.7% |
+| sun-psyterrain-tailwind | 55.9 | 41.2% |
+| tyranitar-sand | 53.9 | 41.2% |
+| gardevoir-trickroom | 47.5 | 41.2% |

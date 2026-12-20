@@ -1,0 +1,893 @@
+{
+ "source": "results/engine/rr_search20_matrix.tsv",
+ "teams": [
+  {
+   "id": "tyranitar-sand",
+   "engine": 75.3,
+   "sd": 2.3,
+   "games": 340,
+   "js": null,
+   "stale": "earlier build (Staraptor / Dragapult), replaced Dec 20",
+   "ours": true,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 50,
+     "games": 18,
+     "js": null
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 73,
+     "games": 26,
+     "js": null
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 68,
+     "games": 22,
+     "js": null
+    },
+    "g04-raichu-salamence": {
+     "engine": 73,
+     "games": 30,
+     "js": null
+    },
+    "g05-camerupt-tr": {
+     "engine": 67,
+     "games": 12,
+     "js": null
+    },
+    "g06-salamence-arcanine": {
+     "engine": 83,
+     "games": 18,
+     "js": null
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 92,
+     "games": 26,
+     "js": null
+    },
+    "g08-floette-basculegion": {
+     "engine": 95,
+     "games": 20,
+     "js": null
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 56,
+     "games": 18,
+     "js": null
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 56,
+     "games": 18,
+     "js": null
+    },
+    "g11-salamence-basculegion": {
+     "engine": 75,
+     "games": 16,
+     "js": null
+    },
+    "g12-latios-ape-veil": {
+     "engine": 85,
+     "games": 20,
+     "js": null
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 100,
+     "games": 18,
+     "js": null
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 67,
+     "games": 12,
+     "js": null
+    },
+    "g15-raichu-regirock": {
+     "engine": 88,
+     "games": 26,
+     "js": null
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 81,
+     "games": 16,
+     "js": null
+    },
+    "g17-rain-golisopod": {
+     "engine": 58,
+     "games": 24,
+     "js": null
+    }
+   }
+  },
+  {
+   "id": "floette-goodstuff",
+   "engine": 73.5,
+   "sd": 2.4,
+   "games": 340,
+   "js": 64.4,
+   "stale": null,
+   "ours": true,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 100,
+     "games": 18,
+     "js": 60
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 100,
+     "games": 26,
+     "js": 64
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 86,
+     "games": 22,
+     "js": 63
+    },
+    "g04-raichu-salamence": {
+     "engine": 67,
+     "games": 30,
+     "js": 70
+    },
+    "g05-camerupt-tr": {
+     "engine": 33,
+     "games": 12,
+     "js": 59
+    },
+    "g06-salamence-arcanine": {
+     "engine": 67,
+     "games": 18,
+     "js": 54
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 69,
+     "games": 26,
+     "js": 72
+    },
+    "g08-floette-basculegion": {
+     "engine": 85,
+     "games": 20,
+     "js": 73
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 78,
+     "games": 18,
+     "js": 60
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 50,
+     "games": 18,
+     "js": 57
+    },
+    "g11-salamence-basculegion": {
+     "engine": 44,
+     "games": 16,
+     "js": 59
+    },
+    "g12-latios-ape-veil": {
+     "engine": 65,
+     "games": 20,
+     "js": 77
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 72,
+     "games": 18,
+     "js": 71
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 92,
+     "games": 12,
+     "js": 74
+    },
+    "g15-raichu-regirock": {
+     "engine": 73,
+     "games": 26,
+     "js": 78
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 56,
+     "games": 16,
+     "js": 70
+    },
+    "g17-rain-golisopod": {
+     "engine": 88,
+     "games": 24,
+     "js": 34
+    }
+   }
+  },
+  {
+   "id": "engine-S",
+   "engine": 70.3,
+   "sd": 2.5,
+   "games": 340,
+   "js": null,
+   "stale": null,
+   "ours": false,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 89,
+     "games": 18,
+     "js": null
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 62,
+     "games": 26,
+     "js": null
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 64,
+     "games": 22,
+     "js": null
+    },
+    "g04-raichu-salamence": {
+     "engine": 37,
+     "games": 30,
+     "js": null
+    },
+    "g05-camerupt-tr": {
+     "engine": 100,
+     "games": 12,
+     "js": null
+    },
+    "g06-salamence-arcanine": {
+     "engine": 50,
+     "games": 18,
+     "js": null
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 92,
+     "games": 26,
+     "js": null
+    },
+    "g08-floette-basculegion": {
+     "engine": 100,
+     "games": 20,
+     "js": null
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 72,
+     "games": 18,
+     "js": null
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 44,
+     "games": 18,
+     "js": null
+    },
+    "g11-salamence-basculegion": {
+     "engine": 100,
+     "games": 16,
+     "js": null
+    },
+    "g12-latios-ape-veil": {
+     "engine": 95,
+     "games": 20,
+     "js": null
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 67,
+     "games": 18,
+     "js": null
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 83,
+     "games": 12,
+     "js": null
+    },
+    "g15-raichu-regirock": {
+     "engine": 54,
+     "games": 26,
+     "js": null
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 44,
+     "games": 16,
+     "js": null
+    },
+    "g17-rain-golisopod": {
+     "engine": 75,
+     "games": 24,
+     "js": null
+    }
+   }
+  },
+  {
+   "id": "raichu-salamence-offense",
+   "engine": 54.1,
+   "sd": 2.7,
+   "games": 340,
+   "js": 63.2,
+   "stale": null,
+   "ours": true,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 44,
+     "games": 18,
+     "js": 59
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 58,
+     "games": 26,
+     "js": 53
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 41,
+     "games": 22,
+     "js": 67
+    },
+    "g04-raichu-salamence": {
+     "engine": 40,
+     "games": 30,
+     "js": 68
+    },
+    "g05-camerupt-tr": {
+     "engine": 42,
+     "games": 12,
+     "js": 59
+    },
+    "g06-salamence-arcanine": {
+     "engine": 61,
+     "games": 18,
+     "js": 48
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 35,
+     "games": 26,
+     "js": 66
+    },
+    "g08-floette-basculegion": {
+     "engine": 95,
+     "games": 20,
+     "js": 80
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 44,
+     "games": 18,
+     "js": 55
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 22,
+     "games": 18,
+     "js": 63
+    },
+    "g11-salamence-basculegion": {
+     "engine": 75,
+     "games": 16,
+     "js": 58
+    },
+    "g12-latios-ape-veil": {
+     "engine": 65,
+     "games": 20,
+     "js": 68
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 61,
+     "games": 18,
+     "js": 76
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 83,
+     "games": 12,
+     "js": 65
+    },
+    "g15-raichu-regirock": {
+     "engine": 31,
+     "games": 26,
+     "js": 79
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 50,
+     "games": 16,
+     "js": 58
+    },
+    "g17-rain-golisopod": {
+     "engine": 92,
+     "games": 24,
+     "js": 53
+    }
+   }
+  },
+  {
+   "id": "froslass-eleki-veil",
+   "engine": 50.6,
+   "sd": 2.7,
+   "games": 340,
+   "js": 60.3,
+   "stale": null,
+   "ours": true,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 67,
+     "games": 18,
+     "js": 56
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 46,
+     "games": 26,
+     "js": 41
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 73,
+     "games": 22,
+     "js": 48
+    },
+    "g04-raichu-salamence": {
+     "engine": 47,
+     "games": 30,
+     "js": 52
+    },
+    "g05-camerupt-tr": {
+     "engine": 100,
+     "games": 12,
+     "js": 72
+    },
+    "g06-salamence-arcanine": {
+     "engine": 39,
+     "games": 18,
+     "js": 61
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 46,
+     "games": 26,
+     "js": 51
+    },
+    "g08-floette-basculegion": {
+     "engine": 0,
+     "games": 20,
+     "js": 44
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 94,
+     "games": 18,
+     "js": 67
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 17,
+     "games": 18,
+     "js": 74
+    },
+    "g11-salamence-basculegion": {
+     "engine": 44,
+     "games": 16,
+     "js": 57
+    },
+    "g12-latios-ape-veil": {
+     "engine": 35,
+     "games": 20,
+     "js": 57
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 72,
+     "games": 18,
+     "js": 87
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 83,
+     "games": 12,
+     "js": 75
+    },
+    "g15-raichu-regirock": {
+     "engine": 15,
+     "games": 26,
+     "js": 59
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 88,
+     "games": 16,
+     "js": 65
+    },
+    "g17-rain-golisopod": {
+     "engine": 50,
+     "games": 24,
+     "js": 60
+    }
+   }
+  },
+  {
+   "id": "sun-psyterrain-tailwind",
+   "engine": 47.9,
+   "sd": 2.7,
+   "games": 340,
+   "js": 62.5,
+   "stale": null,
+   "ours": true,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 56,
+     "games": 18,
+     "js": 69
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 38,
+     "games": 26,
+     "js": 38
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 77,
+     "games": 22,
+     "js": 78
+    },
+    "g04-raichu-salamence": {
+     "engine": 63,
+     "games": 30,
+     "js": 57
+    },
+    "g05-camerupt-tr": {
+     "engine": 100,
+     "games": 12,
+     "js": 71
+    },
+    "g06-salamence-arcanine": {
+     "engine": 6,
+     "games": 18,
+     "js": 55
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 8,
+     "games": 26,
+     "js": 51
+    },
+    "g08-floette-basculegion": {
+     "engine": 20,
+     "games": 20,
+     "js": 55
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 50,
+     "games": 18,
+     "js": 69
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 33,
+     "games": 18,
+     "js": 57
+    },
+    "g11-salamence-basculegion": {
+     "engine": 69,
+     "games": 16,
+     "js": 51
+    },
+    "g12-latios-ape-veil": {
+     "engine": 30,
+     "games": 20,
+     "js": 58
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 94,
+     "games": 18,
+     "js": 90
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 50,
+     "games": 12,
+     "js": 80
+    },
+    "g15-raichu-regirock": {
+     "engine": 31,
+     "games": 26,
+     "js": 57
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 44,
+     "games": 16,
+     "js": 58
+    },
+    "g17-rain-golisopod": {
+     "engine": 75,
+     "games": 24,
+     "js": 70
+    }
+   }
+  },
+  {
+   "id": "gardevoir-trickroom",
+   "engine": 47.1,
+   "sd": 2.7,
+   "games": 340,
+   "js": 53.8,
+   "stale": null,
+   "ours": true,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 44,
+     "games": 18,
+     "js": 56
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 88,
+     "games": 26,
+     "js": 42
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 77,
+     "games": 22,
+     "js": 57
+    },
+    "g04-raichu-salamence": {
+     "engine": 13,
+     "games": 30,
+     "js": 52
+    },
+    "g05-camerupt-tr": {
+     "engine": 83,
+     "games": 12,
+     "js": 66
+    },
+    "g06-salamence-arcanine": {
+     "engine": 44,
+     "games": 18,
+     "js": 45
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 27,
+     "games": 26,
+     "js": 51
+    },
+    "g08-floette-basculegion": {
+     "engine": 15,
+     "games": 20,
+     "js": 47
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 61,
+     "games": 18,
+     "js": 45
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 39,
+     "games": 18,
+     "js": 54
+    },
+    "g11-salamence-basculegion": {
+     "engine": 69,
+     "games": 16,
+     "js": 62
+    },
+    "g12-latios-ape-veil": {
+     "engine": 75,
+     "games": 20,
+     "js": 54
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 33,
+     "games": 18,
+     "js": 49
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 33,
+     "games": 12,
+     "js": 56
+    },
+    "g15-raichu-regirock": {
+     "engine": 15,
+     "games": 26,
+     "js": 66
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 63,
+     "games": 16,
+     "js": 56
+    },
+    "g17-rain-golisopod": {
+     "engine": 50,
+     "games": 24,
+     "js": 54
+    }
+   }
+  },
+  {
+   "id": "salamence-kingambit-arcanine",
+   "engine": 43.8,
+   "sd": 2.7,
+   "games": 340,
+   "js": 59,
+   "stale": null,
+   "ours": true,
+   "per": {
+    "g01-zard-whimsicott": {
+     "engine": 78,
+     "games": 18,
+     "js": 65
+    },
+    "g02-froslass-eleki-chomp": {
+     "engine": 54,
+     "games": 26,
+     "js": 60
+    },
+    "g03-froslass-eleki-sneasler": {
+     "engine": 64,
+     "games": 22,
+     "js": 61
+    },
+    "g04-raichu-salamence": {
+     "engine": 30,
+     "games": 30,
+     "js": 50
+    },
+    "g05-camerupt-tr": {
+     "engine": 17,
+     "games": 12,
+     "js": 64
+    },
+    "g06-salamence-arcanine": {
+     "engine": 17,
+     "games": 18,
+     "js": 75
+    },
+    "g07-floette-chomp-mega": {
+     "engine": 23,
+     "games": 26,
+     "js": 38
+    },
+    "g08-floette-basculegion": {
+     "engine": 30,
+     "games": 20,
+     "js": 57
+    },
+    "g09-whimsi-floette-zard": {
+     "engine": 61,
+     "games": 18,
+     "js": 55
+    },
+    "g10-heatran-mega-tr": {
+     "engine": 33,
+     "games": 18,
+     "js": 49
+    },
+    "g11-salamence-basculegion": {
+     "engine": 31,
+     "games": 16,
+     "js": 69
+    },
+    "g12-latios-ape-veil": {
+     "engine": 20,
+     "games": 20,
+     "js": 51
+    },
+    "g13-sun-rain-swampert": {
+     "engine": 50,
+     "games": 18,
+     "js": 56
+    },
+    "g14-zard-metagross-indeedee": {
+     "engine": 100,
+     "games": 12,
+     "js": 58
+    },
+    "g15-raichu-regirock": {
+     "engine": 65,
+     "games": 26,
+     "js": 70
+    },
+    "g16-gardevoir-gengar-tr": {
+     "engine": 69,
+     "games": 16,
+     "js": 68
+    },
+    "g17-rain-golisopod": {
+     "engine": 25,
+     "games": 24,
+     "js": 57
+    }
+   }
+  }
+ ],
+ "lists": [
+  {
+   "id": "g01-zard-whimsicott",
+   "real": 47.88,
+   "engine": 35.2,
+   "js": 39.2
+  },
+  {
+   "id": "g02-froslass-eleki-chomp",
+   "real": 46.77,
+   "engine": 36,
+   "js": 50.3
+  },
+  {
+   "id": "g03-froslass-eleki-sneasler",
+   "real": 47.81,
+   "engine": 30.3,
+   "js": 37.7
+  },
+  {
+   "id": "g04-raichu-salamence",
+   "real": 48.35,
+   "engine": 56.7,
+   "js": 41.8
+  },
+  {
+   "id": "g05-camerupt-tr",
+   "real": 52.45,
+   "engine": 37.5,
+   "js": 34.8
+  },
+  {
+   "id": "g06-salamence-arcanine",
+   "real": 75.36,
+   "engine": 61,
+   "js": 43.7
+  },
+  {
+   "id": "g07-floette-chomp-mega",
+   "real": 68.33,
+   "engine": 65.3,
+   "js": 45.2
+  },
+  {
+   "id": "g08-floette-basculegion",
+   "real": 67,
+   "engine": 59.2,
+   "js": 40.7
+  },
+  {
+   "id": "g09-whimsi-floette-zard",
+   "real": 65,
+   "engine": 35.3,
+   "js": 41.5
+  },
+  {
+   "id": "g10-heatran-mega-tr",
+   "real": 63.64,
+   "engine": 67.7,
+   "js": 41
+  },
+  {
+   "id": "g11-salamence-basculegion",
+   "real": 63.38,
+   "engine": 44.7,
+   "js": 40.7
+  },
+  {
+   "id": "g12-latios-ape-veil",
+   "real": 63.27,
+   "engine": 51.7,
+   "js": 39.2
+  },
+  {
+   "id": "g13-sun-rain-swampert",
+   "real": 63.2,
+   "engine": 36.3,
+   "js": 28.5
+  },
+  {
+   "id": "g14-zard-metagross-indeedee",
+   "real": 61.29,
+   "engine": 26.5,
+   "js": 32
+  },
+  {
+   "id": "g15-raichu-regirock",
+   "real": 60.94,
+   "engine": 61.7,
+   "js": 31.8
+  },
+  {
+   "id": "g16-gardevoir-gengar-tr",
+   "real": null,
+   "engine": 38.3,
+   "js": 37.5
+  },
+  {
+   "id": "g17-rain-golisopod",
+   "real": null,
+   "engine": 36.7,
+   "js": 45.3
+  }
+ ],
+ "reality": {
+  "n": 15,
+  "engine": {
+   "pearson": 0.51,
+   "spearman": 0.57
+  },
+  "js": {
+   "pearson": -0.03,
+   "spearman": 0.29
+  }
+ },
+ "agreement": {
+  "cells": 102,
+  "pearson": 0.32,
+  "meanAbsDiff": 20.3
+ }
+}
