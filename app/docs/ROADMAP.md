@@ -30,7 +30,9 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
 - **Opponent notes** per opponent team, in the browser, with a **game log** (leads and picks from the board or an imported replay) that team preview uses for their usual lead.
 - **Watch out for:** the TS search names the opponent reply behind each play's worst case.
-- **Test my team:** your own team against the metagame, with every matchup, its biggest threats and the swaps worth trying.
+- **Test my team:** your own team against the metagame, with every matchup, its biggest threats, the swaps worth trying and set tweaks (another item, or one attack for another), all played with the same luck as your team.
+- **Revealed sets in the game log:** what their Pokémon showed in your logged games, which closed-sheet set guesses then start from.
+- **Replay turn links:** a short link that opens a Showdown replay at a turn, from a side.
 - **Beat their team:** teams built to beat a given opponent's team.
 - **Compare two versions** of a team against the same metagame.
 - **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
@@ -71,7 +73,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 ## Ideas parking lot
 
 - "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
-- Game log, next steps: revealed sets (moves, items) from replays into the notes, and a per-player view across teams.
-- Test my team, next steps: swap moves or items, not just Pokémon.
+- Game log, next steps: a per-player view across teams.
+- Test my team, next steps: status moves and spreads (needs a judge beyond the damage table, e.g. a few games per candidate); more games for the top version before calling it better.
 - Puzzles, next steps: a daily puzzle (the same turn for everyone, from the date), and puzzles picked for turns where the engine and the player agree, so the answer is clear.
-- Share links for a whole game (replay + turn + review), not just one board.
+- Replay links, next steps: carry a finished review, so the link opens with grades.
