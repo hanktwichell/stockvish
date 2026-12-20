@@ -1,30 +1,50 @@
 # Mega Raichu-Y / Mega Salamence Offense
-# Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, Heatran/Rillaboom/Gholdengo core.
+# The source list, played as published (Dec 2026 Engine check): Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, White Herb Fake Out Sneasler, Calm Mind Primarina, Heatran and Rillaboom.
 
 Raichu @ Raichunite Y
 Ability: Lightning Rod
 Level: 50
-EVs: 2 Def / 32 SpA / 32 Spe
+EVs: 2 HP / 32 SpA / 32 Spe
 Timid Nature
-- Fake Out
 - Zap Cannon
 - Focus Blast
+- Fake Out
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Fake Out
 - Protect
 
 Salamence @ Salamencite
 Ability: Intimidate
 Level: 50
-EVs: 32 SpA / 2 SpD / 32 Spe
+EVs: 2 HP / 32 SpA / 32 Spe
 Timid Nature
 - Hyper Voice
-- Dragon Pulse
+- Draco Meteor
 - Tailwind
+- Protect
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Calm Mind
 - Protect
 
 Rillaboom @ Assault Vest
 Ability: Grassy Surge
 Level: 50
-EVs: 29 HP / 32 Atk / 5 Def
+EVs: 32 HP / 32 Atk / 2 SpD
 Adamant Nature
 - Fake Out
 - Grassy Glide
@@ -34,29 +54,9 @@ Adamant Nature
 Heatran @ Shuca Berry
 Ability: Flash Fire
 Level: 50
-EVs: 32 HP / 32 SpA / 1 SpD / 1 Spe
+EVs: 32 HP / 32 SpA / 2 SpD
 Modest Nature
 - Heat Wave
 - Earth Power
 - Flash Cannon
 - Protect
-
-Sneasler @ Grassy Seed
-Ability: Unburden
-Level: 50
-EVs: 32 HP / 32 Atk / 2 SpD
-Adamant Nature
-- Close Combat
-- Dire Claw
-- Rock Slide
-- Protect
-
-Gholdengo @ Choice Specs
-Ability: Good as Gold
-Level: 50
-EVs: 32 HP / 32 SpA / 2 Spe
-Modest Nature
-- Make It Rain
-- Shadow Ball
-- Power Gem
-- Trick
