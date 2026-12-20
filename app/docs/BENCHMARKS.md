@@ -94,10 +94,24 @@ The engine Protects and switches about as often as players do, but rarely on the
 | Stockvish (TS) | closed | 20.7% | 42.0% | 80.9% | 42.7% | 5.5 s, 3 threads |
 | Stockvish (TS) | open | 17.6% | 34.0% | 76.6% | 39.5% | 3.0 s, 3 threads |
 | Engine (Rust), its numbers | open | 30.3% | 49.7% | — | 48.9% | 1.5 s, 4 threads |
+| Engine (Rust) via our converter | open | 26.6% | 46.8% | (78.7%) | 50.0% | 1.5 s, 1 thread (WASM) |
+| Engine (Rust) via our converter | closed | 29.3% | 49.5% | (78.7%) | 52.4% | 1.5 s, 1 thread (WASM) |
+
+The last two rows run the Engine's WebAssembly build in Node (`--engine rust`, `scripts/rust-host.cjs`) on boards rebuilt by our replay reader and turned into a log by `positionLog`. This is exactly what the app does when you press Best move. Their "Considered" isn't comparable: the worker returns only the choices its search kept, not every legal one.
 
 **A bug this set found: open team sheets have no spreads.** Showdown's `|showteam|` gives species, item, ability, moves and nature, but no EVs / SP. Until this run, every Bo3 sheet set was simulated with zero investment (Jolly Tyranitar at 89 Speed). That affected both sides in the benchmark, Bo3 game reviews, and the opponent in the Showdown player. Sheet sets now get the usage spread for their species (the Mega's entry when it holds its stone), preferring the sheet's nature (`SetFactory.likelySpread`). With the bug, the closed run scored 25.0 / 46.3 / 45.2 and the open run 16.0 / 37.2 / 39.2. The fix is right either way: zero-SP sets are simply wrong. The drop in the closed run is within this set's noise. At 188 positions one standard error is about 3 points, and the Engine's interval for its top-1 is 24–37%.
 
 **Open sheets agree less than closed.** This was the opposite of what we expected. A second world for open sheets (`worldsOpen 2`, the same count closed sheets use) barely changed it: 19.9% vs 19.2% top-1 on the 151 positions both runs finished. So the gap isn't noise from a smaller search. The two modes are about even at top-1; the difference is in top-3 (43% vs 35% on those positions). Our reading: with exact opponent sets the search commits to sharp, exploitative plays, while averaging over plausible sets ranks robust plays higher, and players often pick those even with the sheet in hand. The next step is to try a "softened" open mode that blends the sheet sets with one usage-sampled world, and to look at why the Engine does better on open sheets.
+
+**Why the Engine agrees more: a model of human play.** The Engine's per-turn rows (`engine/bench/results/shared_regmd_30_open_review.jsonl`) include `played_policy`, the share its search gives the played choice. Its search mixes a policy learned from human games (Reg M-A/M-B, so no leak: the held-out set shows the same pattern) into the opponent's and its own play, with weight 0.9.
+- Where that share is above 0.95 (25% of positions), its top choice is the played one 99% of the time.
+- Everywhere else, its top-1 is about 4%, well below our 17–21%.
+
+So most of its lead comes from positions where a human model is sure what a player does: turn-1 Fake Out and Tailwind, Mega Evolving and attacking rather than Mega + Protect, Rock Slide into Fake Out. Our search has no such prior. It plays the game-theory mix on position value and favours hedges (Protect on turn 1, attack into the slot that can't Protect).
+
+**Same engine, two front ends.** Fed our converted positions, the Rust engine picks the same top move as in its own run in 46.5% of positions, against 18.4% for our TS search. Several things differ: 1 thread against 4, our spreads (`likelySpread`) against its usage fill, and search noise. We've asked how repeatable its own runs are to separate these. Top-1 lands within noise of its own number (26.6% vs 30.3%, about one standard error), so the converter isn't losing anything that matters.
+
+**Decision:** the app now uses the Rust engine for Best move by default where it's available (Champions regulations, web build or with `engine/` built). Stockvish's TS search stays one click away; it's the "full analysis" view (worst case, opponent's likely plays, two-turn tags) and is still what Team preview, game review and the Team Finder use.
 
 Rejected experiments, on the same replay set:
 

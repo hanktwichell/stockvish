@@ -28,21 +28,20 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Saved teams** in the browser, per regulation.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
-- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it.
+- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant.
 
 ## Next up
 
 1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
-   - **Behavioural priors:** learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
+   - **Behavioural priors** (the main reason the Engine agrees more; see BENCHMARKS): learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
    - **Per-player adaptation** during a match: shift the opponent's mix toward what this player has done so far (moved up from "Later").
    - Benchmark Reg I and both players' sides, to check the findings carry over.
-2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). Try a softened open-sheet mode (sheet sets plus a usage-sampled world), and compare the turns where the Engine agrees and we don't.
+2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). The per-turn comparison is done: the gap is the Engine's human-play policy. Options: use its policy as our opponent prior (through the WASM worker), or fit our own on Reg M-A/M-B replays. Also try a softened open-sheet mode (sheet sets plus a usage-sampled world).
 3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
    - Rust engine for team preview and game review too, and a side-by-side view (both engines' plays for the same board).
-   - Benchmark the Rust engine through the same converter (`positionLog`) on our replay sets, so both engines are scored by one harness.
 5. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 

@@ -111,9 +111,10 @@ async function init() {
 
   // The Engine project's simulator, when this build ships it (the static web build does).
   fetch('engine/boot.js', { method: 'HEAD' }).then(r => {
-    if (!r.ok) return;
+    if (r.status !== 200) return; // the desktop app answers 204 when the Engine isn't built next door
     S.rustAvailable = true;
-    $('#engine').value = localStorage.getItem('vgc.engine') || 'ts';
+    // Rust by default: it agrees with strong players' choices more often (docs/BENCHMARKS.md, shared Reg M-D set).
+    $('#engine').value = localStorage.getItem('vgc.engine') || 'rust';
     $('#engine').addEventListener('change', e => localStorage.setItem('vgc.engine', e.target.value));
     renderEngineField();
   }).catch(() => {});
@@ -1157,7 +1158,7 @@ async function rustBestMove() {
   let pos, r;
   try {
     pos = await api('/api/engine-position', { board: engineBoard() });
-    r = await askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 });
+    r = await askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 30 });
     if (r.error) throw new Error(r.error);
     progress.classList.add('hidden');
   } catch (e) {
@@ -1170,7 +1171,10 @@ async function rustBestMove() {
   }
   const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
   const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), p]));
-  const rows = (r.values || []).map(([c, v]) => ({ c, labels: labelsOf(c), win: Math.round(v * 1000) / 10, mix: Math.round((mix.get(canonicalChoice(c)) || 0) * 1000) / 10 }));
+  const chosen = canonicalChoice(r.choice);
+  // The recommendation first, then by win chance (all of them rank the replay's play; the table shows ten).
+  const rows = (r.values || []).map(([c, v]) => ({ c, labels: labelsOf(c), win: Math.round(v * 1000) / 10, mix: Math.round((mix.get(canonicalChoice(c)) || 0) * 1000) / 10 }))
+    .sort((a, b) => (canonicalChoice(b.c) === chosen) - (canonicalChoice(a.c) === chosen) || b.win - a.win);
   const top = labelsOf(r.choice);
   const why = await whyLines(top);
   const pct = v => `${Math.round(v * 1000) / 10}%`;
@@ -1179,9 +1183,10 @@ async function rustBestMove() {
     <p class="recommend">${top.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
     ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
     <p>Win chance: <b>${pct(r.value)}</b></p>
+    ${replayCompare({ best: rows })}
     <h3>Your options</h3>
     <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
-    ${rows.map((a, i) => `<tr class="${canonicalChoice(a.c) === canonicalChoice(r.choice) ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
+    ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
     </table>
     <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
   </div>`;
