@@ -573,6 +573,12 @@ See the log at the end of this file.
     games against C: 39-41 (48.8%, CI 38-60). No gain in play, as the stability proxy (0.762 against 0.725 modal
     agreement) suggested; `VGC_CRN` stays off. The run had 4 choices Showdown rejected (of about 1,400; the harness
     asks again), with no logs kept to say why; none of the 39 ladder games had one.
+  - The usage priors are Smogon's Reg M-C statistics blended with the Reg M-D teams at weight 0.6 n/(n+3), so even
+    the commonest species keep 40% of the old format (Rillaboom's Assault Vest 50% against 83% in the M-D teams;
+    Garchomp's moves differ by a total variation of 0.51). `tools/blend_real.py --cap 1.0` lets the M-D teams
+    take over, and `--exclude` leaves the arena's test teams out (all 2,345 were in the priors' source). Both
+    sides with test teams excluded, C with cap 1.0 against C with 0.6: 85-75 in 160 games (53.1%, CI 45-61, +22
+    Elo, -32 to +75). Not significant alone; it goes into a combined candidate.
   - Which of the opponent's unseen Pokémon were brought. With closed sheets the engine guessed uniformly among the
     unrevealed entries. `bring` (`$VGC_BRING=1`) keeps the human preview model's distribution over the opponent's
     bring and leads from team preview and, at each move, conditions it on the actual leads and every entry seen
