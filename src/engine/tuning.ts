@@ -9,5 +9,7 @@ export const TUNE = {
   coverAllOptions: 1,
   /** Screening: how many of the opponent's best screened replies our options are also tested against. */
   screenReplies: 3,
+  /** Extra candidates per side on top of the quality preset's k. */
+  kBonus: 0,
   ...(JSON.parse(process.env.VGC_TUNE || '{}') as Record<string, number>),
 };

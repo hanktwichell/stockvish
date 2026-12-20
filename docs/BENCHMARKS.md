@@ -43,6 +43,12 @@ All runs: Reg M-C, the 12 top-rated replays as of December 2026 (ladder ratings 
 | v2 | Mega Floette maps back to Floette-Eternal (it had no usage data). Replay matching is forme-aware. | 16.9% | 32.6% | 74.2% | 38.1% | 2.22 |
 | v3 | Screening also tests our options against the opponent's 3 strongest screened replies, not only the heuristic player's guesses. Searches take 2.4 s → 2.9 s. | 18.0% | 34.8% | 74.2% | 37.5% | 1.60 |
 
+Rejected experiments, on the same replay set:
+
+| Try | Top-1 | Top-3 | Considered | Per-Pokémon | Regret | Verdict |
+|---|---|---|---|---|---|---|
+| v3 + 10 more candidates per side (`VGC_TUNE='{"kBonus":10}'`) | 15.7% | 33.7% | 77.5% | 36.4% | 2.04 | Rejected. More plays get considered, but agreement and regret get worse: the extra candidates mostly add noise to the one-turn evaluation. |
+
 What we learned from v0:
 
 - **Protect was overused.** The engine's top plays included Protect 31 times, against 17 Protects by the players.
@@ -57,5 +63,10 @@ Open questions for the next round:
 
 - About a quarter of played turns are still never considered.
   - v3 widened the opponent replies used in screening, and "considered" didn't move. So the limit is the candidate-list size (top `k` plus one per individual option), not which replies we screen against.
-  - Next, try a larger `k` for `fast`, or keep the best play for every *pair* of the two Pokémon's options.
+  - A larger `k` (rejected above) raised "considered" but lowered agreement. The bottleneck is now the evaluation, not candidate generation.
+- The remaining misses involve no impossible moves: every played move was in the inferred set. They are:
+  - a switch paired with a specific partner move
+  - setup and status moves whose payoff comes after this turn (Psych Up, Coil, Swords Dance, Tailwind, Sleep Powder)
+
+  Both point at the one-turn horizon. Next: a short second-turn lookahead for the top candidates.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.

@@ -21,7 +21,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 ## Next up
 
 1. **Raise benchmark agreement.** Targets for the next round, from [BENCHMARKS.md](BENCHMARKS.md):
-   - Bigger candidate lists. About 26% of played turns are still never considered. v3 showed that screening against more opponent replies doesn't fix this, so try a larger `k` or per-pair coverage.
+   - The evaluation horizon is now the bottleneck. Wider screening (v3) and bigger candidate lists (rejected) don't raise agreement.
    - Value setup and support (Calm Mind, Helping Hand, Follow Me, Psych Up) beyond one turn: a short second-turn lookahead for the top candidates, or eval credit for boosts gained relative to the threats they enable.
    - Tune `stallFactor` and the threat weight with `VGC_TUNE` sweeps, on a larger replay set and on Reg I as well.
 

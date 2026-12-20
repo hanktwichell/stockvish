@@ -155,7 +155,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
       for (const d of defaultsList) chosen.add(d);
       return [...chosen];
     };
-    w.rows = pickCandidates(mineScores, preset.k, d0);
+    w.rows = pickCandidates(mineScores, preset.k + TUNE.kBonus, d0);
     w.cols = pickCandidates(oppScores, preset.k, d1);
 
     // 2. Payoff matrix + 3. double oracle.
