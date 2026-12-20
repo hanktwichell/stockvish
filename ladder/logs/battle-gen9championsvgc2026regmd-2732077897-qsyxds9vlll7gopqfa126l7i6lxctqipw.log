@@ -1,0 +1,159 @@
+|t:|1797805373
+|gametype|doubles
+|player|p1|Stockvishy|101|1287
+|player|p2|Opponent|beauty-gen4dp|1207
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Flamigo, L50, M|
+|poke|p2|Latias, L50, F|
+|teampreview|4
+|
+|t:|1797805405
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Latias|Latias, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797805414
+|detailschange|p2b: Latias|Latias-Mega, L50, F
+|-mega|p2b: Latias|Latias|Latiasite
+|move|p2b: Latias|Calm Mind|p2b: Latias
+|-boost|p2b: Latias|spa|1
+|-boost|p2b: Latias|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|59/177
+|-damage|p2a: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Rillaboom|63/100|[from] Recoil
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|33/100
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797805433
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|3/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|76/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|132/224|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p2b: Latias|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|145/207
+|
+|upkeep
+|
+|t:|1797805445
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1797805448
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Latias|Protect|p2b: Latias
+|-singleturn|p2b: Latias|Protect
+|move|p1a: Kingambit|Low Kick|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|upkeep
+|
+|t:|1797805455
+|switch|p2a: Flamigo|Flamigo, L50, M|100/100
+|turn|4
+|
+|t:|1797805461
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Latias
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|16/100
+|move|p1b: Farigiraf|Psychic|p2a: Flamigo
+|-supereffective|p2a: Flamigo|1
+|-enditem|p2a: Flamigo|Focus Sash
+|-damage|p2a: Flamigo|1/100
+|move|p2a: Flamigo|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Flamigo|def|1
+|-unboost|p2a: Flamigo|spd|1
+|faint|p1a: Kingambit
+|move|p2b: Latias|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|30/224
+|
+|upkeep
+|
+|t:|1797805461
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|turn|5
+|
+|t:|1797805480
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Flamigo|Protect|p2a: Flamigo
+|-singleturn|p2a: Flamigo|Protect
+|move|p2b: Latias|Protect|p2b: Latias
+|-singleturn|p2b: Latias|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Flamigo
+|-activate|p2a: Flamigo|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Latias
+|-activate|p2b: Latias|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797805496
+|move|p2b: Latias|Dragon Pulse|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|80/168
+|move|p1a: Dragonite|Heat Wave|p2a: Flamigo|[spread] p2a,p2b
+|-resisted|p2b: Latias|1
+|-damage|p2a: Flamigo|0 fnt
+|-damage|p2b: Latias|9/100
+|faint|p2a: Flamigo
+|move|p1b: Farigiraf|Psychic|p2b: Latias
+|-resisted|p2b: Latias|1
+|-damage|p2b: Latias|1/100
+|
+|upkeep
+|turn|7
+|
+|t:|1797805500
+|move|p2b: Latias|Dragon Pulse|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Farigiraf|Psychic|p2b: Latias
+|-resisted|p2b: Latias|1
+|-damage|p2b: Latias|0 fnt
+|faint|p2b: Latias
+|
+|win|Stockvishy
