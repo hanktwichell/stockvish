@@ -1,0 +1,237 @@
+|t:|1797795995
+|gametype|doubles
+|player|p1|Stockvishy|101|1472
+|player|p2|Opponent|102|1432
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Gengar, L50, M, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, M, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, F, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797795996
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Gengar|Gengar, L50, M, shiny|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797795998
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|155/207
+|-status|p1b: Rillaboom|par
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Gengar|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|29/207 par
+|move|p1b: Rillaboom|High Horsepower|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|11/100
+|-start|p1b: Rillaboom|Disable|High Horsepower|[from] ability: Cursed Body|[of] p2a: Gengar
+|
+|-heal|p2a: Gengar|17/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|41/207 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797796001
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Primarina|67/100
+|
+|-heal|p1b: Rillaboom|53/207 par|[from] Grassy Terrain
+|-heal|p2a: Primarina|73/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797796001
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|cant|p1b: Rillaboom|par
+|move|p1a: Salamence|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|51/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Primarina|Moonblast|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p1b: Rillaboom|65/207 par|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|79/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797796002
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|turn|4
+|
+|t:|1797796003
+|move|p2b: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|37/207 par
+|move|p1a: Heatran|Heat Wave|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Primarina|63/100
+|-damage|p2b: Rillaboom|1/100
+|-status|p2b: Rillaboom|brn
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Primarina|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Heatran|1
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Heatran|78/198
+|-damage|p1b: Rillaboom|13/207 par
+|
+|-heal|p1a: Heatran|90/198|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|7/100 brn|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|25/207 par|[from] Grassy Terrain
+|-heal|p2a: Primarina|68/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|1/100 brn|[from] brn
+|-end|p1b: Rillaboom|Disable
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797796004
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p2b: Rillaboom|U-turn|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|t:|1797796004
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|100/100|[from] U-turn
+|move|p1a: Heatran|Heat Wave|p2a: Primarina|[spread] p2b
+|-activate|p2a: Primarina|move: Protect
+|-damage|p2b: Raichu|42/100
+|
+|-heal|p2b: Raichu|48/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|102/198|[from] Grassy Terrain
+|-heal|p2a: Primarina|74/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797796004
+|switch|p1b: Sneasler|Sneasler, L50, F|157/157
+|turn|6
+|
+|t:|1797796005
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Primarina|Hyper Voice|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|45/157
+|
+|upkeep
+|
+|t:|1797796005
+|switch|p2b: Gengar|Gengar, L50, M, shiny|17/100
+|turn|7
+|
+|t:|1797796006
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p2b: Gengar|Shadow Ball|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Heatran|Flash Cannon|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|upkeep
+|
+|t:|1797796007
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|1/100 brn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1797796007
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p2b: Rillaboom|7/100 brn|[from] Grassy Terrain
+|-heal|p1a: Heatran|114/198|[from] Grassy Terrain
+|-heal|p2a: Primarina|80/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|1/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797796008
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Rillaboom|U-turn|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2b: Rillaboom|7/100 brn|[from] Grassy Terrain
+|-heal|p1a: Heatran|126/198|[from] Grassy Terrain
+|-heal|p2a: Primarina|86/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|1/100 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797796009
+|move|p2b: Rillaboom|Wood Hammer|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|108/198
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|move|p1a: Heatran|Heat Wave|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|71/100
+|-status|p2a: Primarina|brn
+|move|p2a: Primarina|Hyper Voice|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Opponent

@@ -38,10 +38,12 @@
    "version": "pilots",
    "kind": "pilots",
    "label": "Pilot campaign",
-   "start": null,
+   "start": "2026-12-20T19:46:11Z",
    "end": null,
-   "accounts": [],
-   "engine": null,
+   "accounts": [
+    "Stockvishy"
+   ],
+   "engine": "f34204f",
    "player": "The teambuilder's six play styles (teambuilder/src/ai.mjs, ported to Showdown as teambuilder/showdown/pilots.cjs), not the engine: one style and one of our 11 teams dealt per game from a shuffled deck of every team × style pair",
    "arms": {
     "greedy": "pilot:greedy",
