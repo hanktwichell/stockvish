@@ -1,0 +1,309 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731960998",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:17:04.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731960998",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1403,
+  "ratingAfter": 1426,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Glimmora",
+   "Kingambit",
+   "Ninetales-Alola"
+  ],
+  "leads": [
+   "Glimmora",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1451,
+  "preview": [
+   "Gengar",
+   "Sneasler",
+   "Garchomp",
+   "Rillaboom",
+   "Whimsicott",
+   "Regidrago"
+  ],
+  "brought": [
+   "Sneasler",
+   "Gengar",
+   "Garchomp",
+   "Regidrago"
+  ],
+  "leads": [
+   "Sneasler",
+   "Gengar"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Stomping Tantrum",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2416",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.670",
+    "oppbring {\"mons\":[{\"name\":\"Gengar\",\"lead\":0.423,\"bring\":0.711},{\"name\":\"Sneasler\",\"lead\":0.372,\"bring\":0.670},{\"name\":\"Garchomp\",\"lead\":0.225,\"bring\":0.683},{\"name\":\"Rillaboom\",\"lead\":0.243,\"bring\":0.582},{\"name\":\"Whimsicott\",\"lead\":0.485,\"bring\":0.738},{\"name\":\"Regidrago\",\"lead\":0.252,\"bring\":0.616}],\"leads\":[{\"lead\":[\"Gengar\",\"Whimsicott\"],\"p\":0.156},{\"lead\":[\"Gengar\",\"Sneasler\"],\"p\":0.134},{\"lead\":[\"Garchomp\",\"Whimsicott\"],\"p\":0.098},{\"lead\":[\"Sneasler\",\"Whimsicott\"],\"p\":0.085},{\"lead\":[\"Whimsicott\",\"Regidrago\"],\"p\":0.075}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2416",
+     "p": 0.404
+    },
+    {
+     "choice": "team 2315",
+     "p": 0.318
+    },
+    {
+     "choice": "team 1345",
+     "p": 0.166
+    },
+    {
+     "choice": "team 2314",
+     "p": 0.104
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 33600 rows 79 cols 54 dets 4 value 0.774 time 837 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.908
+    },
+    {
+     "choice": "move 1 1, switch 4",
+     "p": 0.092
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 29316 rows 79 cols 34 dets 4 value 0.844 time 835 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 4",
+   "engine": true,
+   "info": [
+    "sims 33654 rows 79 cols 55 dets 4 value 0.977 time 1199 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4",
+     "p": 0.462
+    },
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.278
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.162
+    },
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.038
+    },
+    {
+     "choice": "move 2 2, switch 3",
+     "p": 0.025
+    },
+    {
+     "choice": "move 1 1, switch 3",
+     "p": 0.013
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 34897 rows 2 cols 1 dets 4 value 0.982 time 801 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 42060 rows 41 cols 35 dets 4 value 0.995 time 821 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 39166 rows 47 cols 60 dets 4 value 1.000 time 808 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.992
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 52907 rows 24 cols 4 dets 4 value 1.000 time 801 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.537
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.463
+    }
+   ]
+  }
+ ]
+}

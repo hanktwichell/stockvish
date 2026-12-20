@@ -1,0 +1,76 @@
+|t:|1797786849
+|gametype|doubles
+|player|p1|Opponent|red|1211
+|player|p2|Stockvishy|101|1227
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Mawile, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Gallade, L50, M|
+|poke|p1|Scrafty, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Vileplume, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797786867
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gallade|Gallade, L50, M|100/100
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gallade|atk|1
+|-unboost|p1b: Torkoal|atk|1
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|1
+|
+|t:|1797786882
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Torkoal|Protect|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Gallade
+|-supereffective|p1a: Gallade|1
+|-damage|p1a: Gallade|0 fnt
+|faint|p1a: Gallade
+|-damage|p2b: Staraptor|131/189|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1b: Torkoal
+|-activate|p1b: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797786897
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|2
+|
+|t:|1797786907
+|move|p2b: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|55/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Power Gem|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|45/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,175 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731959945",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:14:09.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731959945",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1249,
+  "ratingAfter": 1271,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Glimmora",
+   "Staraptor"
+  ],
+  "leads": [
+   "Glimmora",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Power Gem"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird",
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1211,
+  "preview": [
+   "Mawile",
+   "Farigiraf",
+   "Gallade",
+   "Scrafty",
+   "Torkoal",
+   "Vileplume"
+  ],
+  "brought": [
+   "Gallade",
+   "Torkoal",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Gallade",
+   "Torkoal"
+  ],
+  "revealed": [
+   {
+    "species": "Gallade",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Torkoal",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2645",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.902",
+    "oppbring {\"mons\":[{\"name\":\"Mawile\",\"lead\":0.146,\"bring\":0.556},{\"name\":\"Farigiraf\",\"lead\":0.409,\"bring\":0.875},{\"name\":\"Gallade\",\"lead\":0.288,\"bring\":0.490},{\"name\":\"Scrafty\",\"lead\":0.257,\"bring\":0.440},{\"name\":\"Torkoal\",\"lead\":0.307,\"bring\":0.883},{\"name\":\"Vileplume\",\"lead\":0.592,\"bring\":0.755}],\"leads\":[{\"lead\":[\"Torkoal\",\"Vileplume\"],\"p\":0.230},{\"lead\":[\"Gallade\",\"Vileplume\"],\"p\":0.171},{\"lead\":[\"Farigiraf\",\"Scrafty\"],\"p\":0.153},{\"lead\":[\"Farigiraf\",\"Vileplume\"],\"p\":0.075},{\"lead\":[\"Mawile\",\"Farigiraf\"],\"p\":0.071}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2315",
+     "p": 0.733
+    },
+    {
+     "choice": "team 2645",
+     "p": 0.2
+    },
+    {
+     "choice": "team 1325",
+     "p": 0.06
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2, move 3 1 mega",
+   "engine": true,
+   "info": [
+    "sims 33180 rows 70 cols 54 dets 4 value 0.911 time 1208 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 1 mega",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 2, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 33388 rows 70 cols 29 dets 4 value 0.945 time 808 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 1",
+     "p": 0.998
+    }
+   ]
+  }
+ ]
+}
