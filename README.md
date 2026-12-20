@@ -24,7 +24,7 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `src/prep.mjs` | Matchup preparation: solves the bring / lead / Mega choice for a pairing as a zero-sum game, so team preview mixes its picks |
 | `src/tournament.mjs`, `scripts/tournament.mjs` | Parallel round-robin tournaments with Wilson confidence intervals |
 | `scripts/member-search.mjs` | Member search by simulation: screens every legal single swap of a team's open slots (sets from the gauntlet, our teams and `meta/sets-extra.txt`) against the strongest half of the gauntlet under the pilot pool, then replays the best swaps and pairs of them against all 17 lists (`results/members/`) |
-| `scripts/spread-search.mjs`, `src/spread-worker.mjs` | Spread search by simulation: tries the classic spread shapes and natures for every set of a team against the gauntlet, with matchup preparation and battle seeds held fixed so candidates differ only by their spread (`results/spreads/`) |
+| `scripts/spread-search.mjs`, `src/spread-worker.mjs` | Spread search by simulation: tries the classic spread shapes and natures for every set of a team against the gauntlet, with matchup preparation and battle seeds held fixed so candidates differ only by their spread (`results/spreads/`). With `--edits`, the same for every single move and item change (`results/edits/`) |
 | `src/rating.mjs` | Strength of schedule: Bradley-Terry ratings from every game, win rates against the strongest / weakest half of the gauntlet, and meta-usage-weighted win rates, per team and per pilot style |
 | `meta/gauntlet.mjs`, `meta/gauntlet/` | 17 real tournament lists with their real win rates (`scripts/build-gauntlet.mjs`) |
 | `results/` | Raw tournament output (JSON) and the naive-spread ablation teams |

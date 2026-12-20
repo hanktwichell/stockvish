@@ -15,6 +15,12 @@
 //   1. Screen: every candidate, `--games` games per list for each `--screen` seed.
 //   2. Confirm: the `--top` best candidates per set and the current build, on new seeds.
 // Results: results/spreads/<team>.json and .md.
+//
+// --edits: the same method for moves and items instead of spreads. Each set's candidates are every
+// single move replaced by any move a set in the gauntlet, our teams or meta/sets-extra.txt uses
+// that the species can learn (and the simulator models), and the item replaced by any item those
+// sets use (Mega Stones stay; Choice items and Assault Vest only on all-attack sets).
+// Results: results/edits/<team>.json and .md.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,6 +34,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (
 const teamId = args.team;
 const GAMES = +(args.games ?? 36), TOP = +(args.top ?? 3);
 const SCREEN = (args.screen ?? '1').split(',').map(Number), CONFIRM = (args.confirm ?? '2,3,4').split(',').map(Number);
+const EDITS = 'edits' in args;
 const teamFile = args.file ?? path.join(ROOT, 'teams', `${teamId}.txt`);
 const base = parseTeam(fs.readFileSync(teamFile, 'utf8'));
 const gauntlet = fs.readdirSync(path.join(ROOT, 'meta/gauntlet')).sort().map(f => ({ id: f.replace('.txt', ''), sets: parseTeam(fs.readFileSync(path.join(ROOT, 'meta/gauntlet', f), 'utf8')) }));
@@ -37,7 +44,7 @@ const natureName = (plus, minus) => {
 	return k[0].toUpperCase() + k.slice(1);
 };
 const fmt = sps => ['hp', 'atk', 'def', 'spa', 'spd', 'spe'].filter(k => sps[k]).map(k => `${sps[k]} ${{ hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }[k]}`).join(' / ');
-const label = s => `${s.nature} ${fmt(s.sps)}`;
+const label = s => EDITS ? (s.edit ?? 'current') : `${s.nature} ${fmt(s.sps)}`;
 const clean = sps => Object.fromEntries(Object.entries(sps).filter(([, v]) => v));
 const sameBuild = (x, y) => x.nature === y.nature && JSON.stringify(clean(x.sps)) === JSON.stringify(clean(y.sps));
 
@@ -68,6 +75,28 @@ export function candidates(set) {
 	return out;
 }
 
+// Move and item edits (--edits).
+const UNMODELED = new Set(['Perish Song', 'Ally Switch', 'Instruct', 'Quick Guard', 'Feint', 'Commander']);
+const candSets = [...gauntlet.flatMap(g => g.sets), ...fs.readdirSync(path.join(ROOT, 'teams')).filter(f => f.endsWith('.txt')).flatMap(f => parseTeam(fs.readFileSync(path.join(ROOT, 'teams', f), 'utf8'))), ...parseTeam(fs.readFileSync(path.join(ROOT, 'meta/sets-extra.txt'), 'utf8'))];
+const poolMoves = [...new Set(candSets.flatMap(s => s.moves))].filter(m => Dex.move(m) && !UNMODELED.has(m)).sort();
+const poolItems = [...new Set(candSets.map(s => s.item))].filter(i => Dex.item(i) && !Dex.item(i).megaStone).sort();
+const allAttack = moves => moves.every(m => Dex.move(m)?.category !== 'Status');
+const lockItem = it => /^choice|assaultvest$/.test(toID(it));
+export function editCandidates(set) {
+	const out = [{ ...set, shape: 'current' }];
+	const sp = Dex.species(set.species);
+	for (const [k, old] of set.moves.entries()) for (const m of poolMoves) {
+		if (set.moves.includes(m) || !Dex.canLearn(sp, m)) continue;
+		const moves = set.moves.map((x, j) => j === k ? m : x);
+		if (lockItem(set.item) && !allAttack(moves)) continue;
+		out.push({ ...set, moves, edit: `${old} → ${m}`, shape: 'move' });
+	}
+	if (!Dex.item(set.item)?.megaStone) for (const it of poolItems) {
+		if (it === set.item || (lockItem(it) && !allAttack(set.moves))) continue;
+		out.push({ ...set, item: it, edit: `${set.item} → ${it}`, shape: 'item' });
+	}
+	return out;
+}
 // A small worker pool: run(jobs) resolves with every job's reply, in order.
 const workers = Array.from({ length: os.cpus().length }, () => new Worker(new URL('../src/spread-worker.mjs', import.meta.url), { workerData: { pilots: POOL } }));
 async function run(jobs) {
@@ -102,8 +131,10 @@ async function evaluate(variants, seeds) {
 }
 
 const t0 = Date.now();
-const slots = base.map(s => candidates(s));
-for (const [i, cs] of slots.entries()) for (const c of cs) {
+const slots = EDITS
+	? base.map((s, i) => editCandidates(s).filter(c => !validateTeam(base.map((b, j) => j === i ? c : b)).length))
+	: base.map(s => candidates(s));
+if (!EDITS) for (const [i, cs] of slots.entries()) for (const c of cs) {
 	const errs = validateTeam(base.map((s, j) => j === i ? c : s));
 	if (errs.length) throw new Error(`${c.species} ${label(c)}: ${errs.join('; ')}`);
 }
@@ -134,20 +165,21 @@ for (const [i, s] of base.entries()) {
 	report.sets.push({
 		species: s.species, current: label(s),
 		screened: mine.map(v => ({ build: label(v.c), shape: v.c.shape, delta: +(v.screen - baseScreen).toFixed(1) })),
-		confirmed: fin.map(v => ({ build: label(v.c), shape: v.c.shape, nature: v.c.nature, sps: clean(v.c.sps), delta: +(v.confirm - baseConf).toFixed(1), byPilot: Object.fromEntries(Object.entries(v.byPilot).map(([p, x]) => [p, +(x - finalists[0].byPilot[p]).toFixed(1)])) })),
-		best: best && best.confirm > baseConf ? { build: label(best.c), nature: best.c.nature, sps: clean(best.c.sps), delta: +(best.confirm - baseConf).toFixed(1) } : null,
+		confirmed: fin.map(v => ({ build: label(v.c), shape: v.c.shape, nature: v.c.nature, sps: clean(v.c.sps), ...(EDITS ? { item: v.c.item, moves: v.c.moves } : {}), delta: +(v.confirm - baseConf).toFixed(1), byPilot: Object.fromEntries(Object.entries(v.byPilot).map(([p, x]) => [p, +(x - finalists[0].byPilot[p]).toFixed(1)])) })),
+		best: best && best.confirm > baseConf ? { build: label(best.c), nature: best.c.nature, sps: clean(best.c.sps), ...(EDITS ? { item: best.c.item, moves: best.c.moves } : {}), delta: +(best.confirm - baseConf).toFixed(1) } : null,
 	});
 }
-fs.mkdirSync(path.join(ROOT, 'results/spreads'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'results/spreads', `${teamId}.json`), JSON.stringify(report, null, 1) + '\n');
+const OUTDIR = path.join(ROOT, EDITS ? 'results/edits' : 'results/spreads');
+fs.mkdirSync(OUTDIR, { recursive: true });
+fs.writeFileSync(path.join(OUTDIR, `${teamId}.json`), JSON.stringify(report, null, 1) + '\n');
 
-const md = [`# Spread search: ${teamId}`, '', `Current build: ${baseScreen.toFixed(1)}% on the screen, ${baseConf.toFixed(1)}% on confirmation (${finalists[0].games} games against the 17 gauntlet lists, pilot pool, preparation fixed). Δ is the change in the team's win rate when only that set's spread changes.`, ''];
+const md = [`# ${EDITS ? 'Move and item search' : 'Spread search'}: ${teamId}`, '', `Current build: ${baseScreen.toFixed(1)}% on the screen, ${baseConf.toFixed(1)}% on confirmation (${finalists[0].games} games against the 17 gauntlet lists, pilot pool, preparation fixed). Δ is the change in the team's win rate when only that set's ${EDITS ? 'move or item' : 'spread'} changes.`, ''];
 for (const s of report.sets) {
-	md.push(`## ${s.species} — current: ${s.current}`, '', '| Build | Shape | Screen Δ | Confirm Δ |', '|---|---|---|---|');
+	md.push(`## ${s.species} — current: ${s.current}`, '', EDITS ? '| Edit | Kind | Screen Δ | Confirm Δ |' : '| Build | Shape | Screen Δ | Confirm Δ |', '|---|---|---|---|');
 	for (const v of s.screened) { const c = s.confirmed.find(x => x.build === v.build); md.push(`| ${v.build} | ${v.shape} | ${v.delta > 0 ? '+' : ''}${v.delta} | ${c ? (c.delta > 0 ? '+' : '') + c.delta : ''} |`); }
 	md.push('');
 }
-fs.writeFileSync(path.join(ROOT, 'results/spreads', `${teamId}.md`), md.join('\n'));
+fs.writeFileSync(path.join(OUTDIR, `${teamId}.md`), md.join('\n'));
 console.log(`${teamId}: base ${baseConf.toFixed(1)}  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 for (const s of report.sets) console.log(`  ${s.species.padEnd(16)} ${s.current.padEnd(36)} → ${s.best ? `${s.best.build} (+${s.best.delta})` : 'keep'}   [${s.confirmed.map(c => `${c.build} ${c.delta > 0 ? '+' : ''}${c.delta}`).join(' | ')}]`);
 await Promise.all(workers.map(w => w.terminate()));

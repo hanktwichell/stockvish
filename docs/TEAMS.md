@@ -221,12 +221,12 @@ This departs from the exact 12-0 list, which ran Primarina; the original six is 
 
 ## 5. Charizard-Y / Kingambit Psychic Terrain — `teams/sun-psyterrain-tailwind.txt`
 
-**Identity:** Indeedee-F's Psychic Terrain makes **opposing Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster moves fail against our grounded Pokémon**. That's Rillaboom (61% usage), Sneasler/Raichu/Incineroar Fake Out, Kingambit Sucker Punch and Basculegion Aqua Jet. Whimsicott sets Tailwind. Follow Me + Rocky Helmet absorb attacks. The Mega is Charizard-Y (sun), backed by Life Orb Regidrago and Black Glasses **Kingambit**, which replaced Mega Metagross in Dec 2026 (below).
+**Identity:** Indeedee-F's Psychic Terrain makes **opposing Fake Out, Grassy Glide, Sucker Punch, Aqua Jet and Prankster moves fail against our grounded Pokémon**. That's Rillaboom (61% usage), Sneasler/Raichu/Incineroar Fake Out, Kingambit Sucker Punch and Basculegion Aqua Jet. Whimsicott sets Tailwind. Follow Me + Rocky Helmet absorb attacks. The Mega is Charizard-Y (sun), backed by Sitrus Berry Regidrago and Black Glasses **Kingambit**, which replaced Mega Metagross in Dec 2026 (below).
 
 **Key numbers**
 - Black Glasses Kingambit (Adamant 32 HP / 32 Atk) Kowtow Cleave OHKOs Specs Gholdengo (106–127%) and never misses; Iron Head OHKOs Mega Floette 50% of the time and Mega Gardevoir 63%. It takes 23–27% from AV Rillaboom's Wood Hammer and 73–87% from Shuca Heatran's spread Heat Wave. Sneasler's Close Combat OHKOs it (4×).
 - Mega Charizard-Y (Modest 32 HP / 32 SpA) Heat Wave in sun OHKOs LO Kingambit (spread) and AV Rillaboom 88% of the time. Weather Ball OHKOs Rillaboom and Mega Froslass and breaks Focus Sash on Whimsicott/Regieleki.
-- Regidrago (32 SpA / 32 SpD / 2 Def — HP investment is inefficient on base-200 HP) survives Sneasler Close Combat (62–74%). Its spread Dragon Energy 2HKOs both AV Rillaboom and bulky Incineroar.
+- Regidrago (Sitrus Berry; 32 SpA / 32 SpD / 2 Def — HP investment is inefficient on base-200 HP) survives Sneasler Close Combat (62–74%). Dragon Energy's power falls with its HP, so Sitrus beat Life Orb in testing (+3 against the strongest half on fresh seeds). Spread Dragon Energy at full HP does 56–66% to AV Rillaboom and 84–99% to fast Incineroar; a bulky Sitrus Incineroar takes 51–59%.
 - Psychic Seed Sneasler (Adamant 32 HP / 32 Atk): +1 SpD and Unburden in our terrain (140 → 280 Speed); Close Combat OHKOs Shuca Heatran.
 - Indeedee-F (9 HP / 32 Def / 25 SpD Calm) survives Sneasler CC, Incineroar Throat Chop and sun Charizard Heat Wave.
 

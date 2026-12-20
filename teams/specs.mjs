@@ -150,8 +150,9 @@ export const TEAMS = [
 				notes: 'Replaced Mega Metagross (Dec 2026 member search, results/members/sun-psyterrain-tailwind.md): against the strongest half of the gauntlet 52.0% → 55.1%, then 49.4% → 51.8% on fresh seeds; against the weakest half 61.0% → 64.2% and 58.7% → 63.8% (pilot pool). Charizard-Y is now the only Mega. Kowtow Cleave never misses and hits the Ghosts and Psychics that Metagross walled itself against; Supreme Overlord grows as our side falls. Sucker Punch fails into grounded foes under our own Psychic Terrain, so it is for Flying targets and after the terrain ends. Set from the Whimsicott / Floette / Zard list.',
 			},
 			{
-				set: { species: 'Regidrago', item: 'Life Orb', ability: "Dragon's Maw",
+				set: { species: 'Regidrago', item: 'Sitrus Berry', ability: "Dragon's Maw",
 					moves: ['Dragon Energy', 'Draco Meteor', 'Earth Power', 'Protect'] },
+				notes: 'Sitrus Berry over Life Orb (Dec 2026 move and item search, results/edits/sun-psyterrain-tailwind.md): +1.6 on the screen and +3.1 on confirmation, then against the strongest half of the gauntlet 50.0% → 53.0% and against the weakest 62.0% → 64.7% in a whole-team test on fresh seeds. Dragon Energy\'s power depends on its own HP, so staying healthy matters more than the Life Orb boost, which also cost it 10% per attack.',
 				optimize: {
 					natures: ['Modest'], vary: ['hp', 'def', 'spa', 'spd'], objective: 'spa',
 					benches: [

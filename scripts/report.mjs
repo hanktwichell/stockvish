@@ -177,6 +177,41 @@ if (fs.existsSync(MEM) && fs.readdirSync(MEM).some(f => f.endsWith('.json'))) {
 		L('');
 	}
 }
+// Move and item search (scripts/spread-search.mjs --edits) and the whole-team tests of its winners.
+const EDD = path.join(ROOT, 'results/edits');
+if (fs.existsSync(EDD) && fs.readdirSync(EDD).some(f => f.endsWith('.json') && f !== 'team-tests.json')) {
+	const tests = fs.existsSync(path.join(EDD, 'team-tests.json')) ? JSON.parse(fs.readFileSync(path.join(EDD, 'team-tests.json'), 'utf8')) : {};
+	L('## Move and item search: which moves and items win games');
+	L('');
+	L('The spread search\'s method applied to moves and items (`scripts/spread-search.mjs --edits`): every move of every set replaced, one at a time, by every move a set in the gauntlet, our teams or `meta/sets-extra.txt` uses that the species can learn (and the simulator models), and every item replaced by every item those sets use (Mega Stones stay; Choice items and Assault Vest only on all-attack sets). Preparation is fixed per opponent and battle seeds are shared, so candidates differ only by the edit. Every edit is screened (612 games); the best three per set are replayed on three new seeds (1,836 games); winners must then win a whole-team test on fresh seeds with normal preparation.');
+	L('');
+	for (const f of fs.readdirSync(EDD).filter(f => f.endsWith('.json') && f !== 'team-tests.json').sort()) {
+		const r = JSON.parse(fs.readFileSync(path.join(EDD, f), 'utf8'));
+		if (!r.sets) continue;
+		const now = fs.existsSync(path.join(ROOT, 'teams', `${r.team}.txt`)) ? loadTeamFile(path.join(ROOT, 'teams', `${r.team}.txt`)).sets : [];
+		L(`### ${r.team}`);
+		L('');
+		L(`Searched team: ${pct(r.base.confirm)}% on confirmation; ${r.sets.reduce((n, s) => n + s.screened.length, 0)} edits screened. Δ = change in the team's win rate with only that edit.`);
+		L('');
+		L('| Set | Best three on confirmation (Δ) | Now |');
+		L('|---|---|---|');
+		for (const s of r.sets) {
+			const cur = now.find(x => x.species === s.species);
+			const adopted = cur && s.confirmed.find(c => c.item === cur.item && JSON.stringify(c.moves) === JSON.stringify(cur.moves));
+			L(`| ${s.species} | ${s.confirmed.map(c => `${c.build} (${c.delta > 0 ? '+' : ''}${c.delta})`).join('; ')} | ${!cur ? 'not on the team any more' : adopted ? `**${adopted.build}**` : 'kept'} |`);
+		}
+		L('');
+		const t = tests[r.team];
+		if (t) {
+			L(`Whole-team test (${t.games} games per build, fresh seeds, normal preparation):`);
+			L('');
+			L('| Build | vs strongest half | vs weakest half | Overall |');
+			L('|---|---|---|---|');
+			for (const b of t.builds) L(`| ${b.adopted ? `**${b.name}** (adopted)` : b.name} | ${pct(b.strong)} | ${pct(b.weak)} | ${pct((b.strong * 8 + b.weak * 9) / 17)} |`);
+			L('');
+		}
+	}
+}
 L('## Spread ablation: do the Stat Point spreads matter?');
 L('');
 L('Each of our teams was copied with identical Pokémon, items, moves and natures but "standard" spreads (`scripts/make-ablation.mjs`: 2/32/32 attackers, 32 HP + attack for slow Pokémon, 32 HP/32 SpD for support). Both versions play the same gauntlet, and also play each other directly.');
