@@ -8,3 +8,11 @@ The Teams agent's 8 teams (`teams.txt`, as they stood on Dec 20 at 15:00 UTC) ag
 `rr_search20.txt` is the ranking (win rate ± one standard deviation). `rr_search20_matrix.tsv` gives wins/games for each
 team against each list. The `tyranitar-sand` rated here is the Teams agent's earlier build
 (Tyranitar / Excadrill / Gholdengo / Sneasler / Dragapult / Staraptor), replaced on its branch at 57e0f24.
+
+## Sand builds on the 22 holdout lists (Dec 20)
+
+`ho_search20.txt` and `ho_search20_matrix.tsv`: the earlier sand build, the newer one (the Teams agent's 57e0f24) and
+S against the Teams agent's 22 holdout lists (`teambuilder/meta/holdout-official` and `holdout-extra`, '#' lines
+stripped), `search:20`, 440 games a team, seed 2. Old sand 0.661, S 0.643, new sand 0.614 (±0.045 each). With the
+C engine on both sides against the same 160 held-out ladder opponents: S 104-56, old sand 100-60, floette-goodstuff
+100-60, new sand 98-62.
