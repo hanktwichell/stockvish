@@ -146,7 +146,7 @@ function main() {
     const rec = {
       room: g.room, format: (log.find(l => l.startsWith('|tier|')) || '|tier|' + g.format).slice(6),
       date: info.start ? new Date(info.start * 1000).toISOString() : fs.statSync(path.join(dir, f)).mtime.toISOString(),
-      version: null,
+      version: null, arm: g.arm || null,
       result: g.result, turns: info.turns || g.turns, openSheets: !!g.ots, showdownReplay: g.replay || null,
       us: {name: ourName, side: us, team: ourPaste().name, ratingBefore: rating ? rating.before : info.sides[us].rating,
         ratingAfter: rating ? rating.after : null, preview: info.sides[us].preview, brought: info.sides[us].brought,
@@ -184,7 +184,7 @@ function results(games) {
   out.push(`The engine plays the Pokémon Showdown ladder as two bots, ${bots.map(b => `**${b}**`).join(' and ')}: ` +
     `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, both with team S, the best team we have. ` +
     'Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, ' +
-    'and each move sent 1-3 s after the request (0.8 s of search). Showdown never pairs two players from the same address, ' +
+    'and each move sent 1-3 s after the request; the Version history says which engine played. Showdown never pairs two players from the same address, ' +
     'so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client\'s game files.', '');
   { const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length, t = games.length - w - l;
     out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'} (both bots).`, ''); }
@@ -198,7 +198,8 @@ function results(games) {
     const gs = games.filter(g => g.version === v.version);
     const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
     out.push(`| **${v.version}** | ${when} | ${v.accounts.join(', ') || '–'} | ${v.engine ? '`' + v.engine + '`' : '–'} | ` +
-      `${gs.length ? record(gs) : '–'} | ${v.player}; ${v.team}; ${v.settings}. ${v.notes} |`);
+      `${gs.length ? record(gs) : '–'}${v.arms ? Object.keys(v.arms).map(a => { const x = gs.filter(g => g.arm === a);
+        return `<br>arm ${a}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}`; }).join('') : ''} | ${v.player}; ${v.team}; ${v.settings}. ${v.notes} |`);
   }
   out.push('');
   out.push('Each game links to its replay on Showdown (uploaded at the end of the game), a replay file (download it and open ' +
@@ -207,12 +208,12 @@ function results(games) {
   out.push('## Games', '');
   if (!games.length) out.push('No games yet.', '');
   else {
-    out.push('| # | Date (UTC) | Version | Bot | Result | Turns | Rating | Opp. rating | We brought (leads first) | They brought (leads first) | Replay |');
+    out.push('| # | Date (UTC) | Version (arm) | Bot | Result | Turns | Rating | Opp. rating | We brought (leads first) | They brought (leads first) | Replay |');
     out.push('|---|---|---|---|---|---|---|---|---|---|---|');
     games.forEach((g, i) => {
       const order = s => [...s.leads, ...s.brought.filter(x => !s.leads.includes(x))].join(', ');
       const r = g.us.ratingAfter != null ? `${g.us.ratingBefore ?? '?'} → ${g.us.ratingAfter}` : (g.us.ratingBefore ?? '');
-      out.push(`| ${i + 1} | ${g.date.slice(0, 16).replace('T', ' ')} | ${g.version ?? ''} | ${bot(g)} | ${g.result === 'win' ? '**Win**' : g.result === 'loss' ? 'Loss' : 'Tie'} | ` +
+      out.push(`| ${i + 1} | ${g.date.slice(0, 16).replace('T', ' ')} | ${g.version ?? ''}${g.arm ? ' ' + g.arm : ''} | ${bot(g)} | ${g.result === 'win' ? '**Win**' : g.result === 'loss' ? 'Loss' : 'Tie'} | ` +
         `${g.turns} | ${r} | ${g.them.rating ?? ''} | ${order(g.us)} | ${order(g.them)} | ` +
         `${g.showdownReplay ? `[Showdown](${g.showdownReplay}) · ` : ''}[file](replays/${g.room}.html) · [log](logs/${g.room}.log) |`);
     });
