@@ -1,0 +1,141 @@
+|t:|1797795255
+|gametype|doubles
+|player|p1|Opponent|101|1610
+|player|p2|Stockvishy|101|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797795274
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797795301
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|175/207
+|move|p2b: Dragonite|Heat Wave|p1b: Farigiraf|[spread] p1a
+|-miss|p2b: Dragonite|p1b: Farigiraf
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|56/100
+|move|p1b: Farigiraf|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|142/168
+|
+|-heal|p1a: Rillaboom|62/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|187/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797795322
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Farigiraf|[spread] 
+|-activate|p1b: Farigiraf|move: Protect
+|-start|p1a: Heatran|ability: Flash Fire
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-heal|p2a: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797795346
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|56/100
+|move|p1a: Heatran|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|90/168
+|faint|p2a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797795349
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1797795355
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|131/210
+|move|p1a: Heatran|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|48/210
+|-damage|p2b: Dragonite|33/168
+|-status|p2a: Basculegion|brn
+|move|p2a: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|39/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|64/100|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|22/100
+|
+|-heal|p1b: Farigiraf|28/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|61/210 brn|[from] Grassy Terrain
+|-damage|p2a: Basculegion|48/210 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797795360
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Heatran|Flash Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-heal|p1b: Farigiraf|34/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|61/210 brn|[from] Grassy Terrain
+|-damage|p2a: Basculegion|48/210 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797795360
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1797795362
+|move|p1b: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Heatran|Flash Cannon|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

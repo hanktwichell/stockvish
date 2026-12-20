@@ -1,0 +1,177 @@
+|t:|1797794812
+|gametype|doubles
+|player|p1|Opponent|265|1497
+|player|p2|Stockvishy|101|1618
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797794819
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Gholdengo|Gholdengo, L50|194/194
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797794835
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2b: Gholdengo|Make It Rain|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Floette|1
+|-crit|p1a: Floette
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Incineroar|70/100
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Floette
+|move|p1b: Incineroar|Flare Blitz|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|12/194
+|-damage|p1b: Incineroar|40/100|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|65/100|[from] item: Sitrus Berry
+|
+|-heal|p2b: Gholdengo|24/194|[from] Grassy Terrain
+|-heal|p1b: Incineroar|71/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797794837
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|2
+|
+|t:|1797794852
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Sneasler|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Sneasler|1
+|-damage|p1a: Salamence|66/100
+|-damage|p1b: Sneasler|87/100
+|move|p1a: Salamence|Flamethrower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-crit|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-heal|p1b: Sneasler|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797794853
+|switch|p2b: Salamence|Salamence, L50, M|170/170
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|3
+|
+|t:|1797794865
+|switch|p1a: Incineroar|Incineroar, L50, M|71/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Salamence|atk|1
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Incineroar|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|49/100
+|move|p2b: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Incineroar|17/100
+|
+|-heal|p1b: Sneasler|98/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|23/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797794879
+|move|p1a: Incineroar|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|154/170
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|82/170
+|-status|p2b: Salamence|psn
+|move|p2a: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|77/100
+|-status|p1b: Sneasler|par
+|cant|p2b: Salamence|flinch
+|
+|-heal|p1b: Sneasler|83/100 par|[from] Grassy Terrain
+|-heal|p1a: Incineroar|29/100|[from] Grassy Terrain
+|-damage|p2b: Salamence|61/170 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797794892
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2b: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Incineroar|1/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Incineroar|Parting Shot|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2a: Rillaboom|spa|1
+|
+|t:|1797794895
+|switch|p1a: Salamence|Salamence, L50, F|66/100|[from] Parting Shot
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Salamence|atk|1
+|
+|-damage|p2b: Salamence|40/170 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797794896
+|switch|p1b: Incineroar|Incineroar, L50, M|1/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Salamence|atk|1
+|turn|6
+|
+|t:|1797794906
+|move|p2a: Rillaboom|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2b: Salamence|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Stockvishy

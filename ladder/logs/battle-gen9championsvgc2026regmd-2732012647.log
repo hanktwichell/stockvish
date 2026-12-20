@@ -1,0 +1,137 @@
+|t:|1797795087
+|gametype|doubles
+|player|p1|Stockvishy|101|1705
+|player|p2|Opponent|101|1815
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sinistcha-Masterpiece, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797795105
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797795108
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Garchomp|Earthquake|p1a: Tyranitar|[spread] p1a,p1b
+|-activate|p2a: Kingambit|move: Protect
+|-supereffective|p1a: Tyranitar|1
+|-supereffective|p1b: Excadrill|1
+|-damage|p1a: Tyranitar|85/177
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/187
+|move|p1a: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|83/100
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797795111
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Kingambit|Sucker Punch|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|165/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|153/207|[from] Sandstorm
+|-heal|p2b: Garchomp|89/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|165/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797795113
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797795115
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Rillaboom|Wood Hammer|p2b: Garchomp
+|-damage|p2b: Garchomp|8/100
+|-damage|p1a: Rillaboom|140/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|-damage|p1a: Rillaboom|87/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|75/207|[from] Sandstorm
+|-heal|p2b: Garchomp|14/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|87/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797795116
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, M|85/177
+|switch|p2a: Metagross|Metagross, L50|100/100
+|turn|4
+|
+|t:|1797795118
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Rillaboom|Grassy Glide|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Rillaboom|62/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p2a: Metagross|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|50/207|[from] Sandstorm
+|-heal|p1a: Rillaboom|62/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797795118
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797795120
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|14/100
+|move|p2a: Metagross|Psychic Fangs|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent
