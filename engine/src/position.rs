@@ -276,6 +276,9 @@ fn apply_volatile(m: &mut Mon, v: &str) {
         "torment" => m.vol.torment = true,
         "imprison" => m.vol.imprison = true,
         "mustrecharge" => m.vol.recharge = true,
+        // the charge turn of a two-turn move (Phantom Force, Solar Beam...): its second turn is forced, the target
+        // location unknown here (0: Showdown picks again)
+        "twoturnmove" => m.vol.charging = a.and_then(|x| d.move_id(x)).map(|id| (id, 0)),
         "lockedmove" => m.vol.locked_move = a.and_then(|x| d.move_id(x)).map(|id| (id, 1, 0)),
         "syrupbomb" => m.vol.syrup_bomb = num(a).max(1) as u8,
         "charge" => m.vol.charge = true,

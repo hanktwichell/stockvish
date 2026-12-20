@@ -260,6 +260,37 @@ fn pick_choice(r: &vgc::search::SearchResult, rng: &mut Xoshiro) -> vgc::sim::ch
     }
 }
 
+/// Which of the search's choices the request allows, by the state's `options` (each slot's legal choice strings
+/// from Showdown's request): the sim can miss a disabled move (Taunt, Disable, an unseen lock). None without
+/// options.
+fn allowed_choices(b: &vgc::state::Battle, side: usize, choices: &[vgc::sim::choice::Choice], json: &Value) -> Option<Vec<bool>> {
+    let opts: Vec<Vec<String>> = json
+        .get("options")?
+        .as_array()?
+        .iter()
+        .map(|l| l.as_array().map(|x| x.iter().filter_map(|y| y.as_str().map(|z| z.to_string())).collect()).unwrap_or_default())
+        .collect();
+    if opts.is_empty() {
+        return None;
+    }
+    Some(
+        choices
+            .iter()
+            .map(|c| {
+                let s = b.choice_string(side, c);
+                let mut parts = s.split(", ").map(|x| x.trim().to_string());
+                // a slot whose only option is "pass" may be left out of the engine's string
+                opts.iter().all(|l| {
+                    if l.len() == 1 && l[0] == "pass" {
+                        return true;
+                    }
+                    parts.next().map_or(false, |p| l.contains(&p))
+                })
+            })
+            .collect(),
+    )
+}
+
 /// Returns the board and side searched and the search's result, for `oppdid`.
 fn go(
     out: &mut impl Write,
@@ -337,6 +368,42 @@ fn go(
         }
     }
     let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human });
+    let mut r = r;
+    // keep to what Showdown's request allows: drop the rest from the mix (the best allowed when nothing is left)
+    if let Some(ok) = allowed_choices(b, p.side, &r.choices, json) {
+        if ok.iter().any(|&x| x) && ok.iter().any(|&x| !x) {
+            let dropped: f32 = r.policy.iter().zip(&ok).filter(|(_, &k)| !k).map(|(q, _)| *q).sum();
+            for (q, &k) in r.policy.iter_mut().zip(&ok) {
+                if !k {
+                    *q = 0.0;
+                }
+            }
+            let tot: f32 = r.policy.iter().sum();
+            if tot > 0.0 {
+                r.policy.iter_mut().for_each(|q| *q /= tot);
+            } else {
+                // every allowed choice had no weight: the allowed one worth most, else the first
+                let i = (0..r.choices.len())
+                    .filter(|&i| ok[i])
+                    .max_by(|&a, &c| {
+                        let v = |i: usize| r.row_values.get(i).copied().unwrap_or(0.0);
+                        v(a).partial_cmp(&v(c)).unwrap()
+                    })
+                    .unwrap();
+                r.policy[i] = 1.0;
+            }
+            if r.row_values.len() == ok.len() {
+                for (v, &k) in r.row_values.iter_mut().zip(&ok) {
+                    if !k {
+                        *v = f32::MIN;
+                    }
+                }
+            }
+            if dropped > 0.0 {
+                writeln!(out, "info masked {:.3}", dropped).ok();
+            }
+        }
+    }
     let pick = pick_choice(&r, rng);
     writeln!(
         out,
