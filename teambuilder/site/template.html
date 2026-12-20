@@ -162,8 +162,8 @@ a{color:inherit}
 <section class="band" aria-labelledby="eng-h" id="eng-band" hidden>
 <div class="wrap">
 <h2 id="eng-h">Second opinion: a Showdown-accurate simulator</h2>
-<p id="eng-note"></p>
 <div id="engnow" hidden><h3 style="margin-top:16px">Our teams now, against every list</h3><p id="engnow-note"></p><div class="scroll" style="margin-top:12px"><table class="plain" id="engnow-t"></table></div><h3 style="margin-top:20px">The cross-check: the gauntlet in both simulators</h3></div>
+<p id="eng-note"></p>
 <div class="scroll" style="margin-top:12px"><table class="plain" id="eng-t"></table></div>
 </div>
 </section>
@@ -244,7 +244,7 @@ const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
 	<div class="sets">${t.members.map(m => `<div class="set"><h4>${esc(m.species)}</h4><div class="meta">@ ${esc(m.item || 'no item')} · ${esc(m.ability)} · ${esc(m.nature)}</div><ul>${m.moves.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
 	<div class="facts">
 		<div><h5>Worst matchups</h5><ol>${t.worst.map(w => `<li>${esc(w.name)}: ${esc(w.wr)}%</li>`).join('')}</ol></div>
-		<div><h5>${t.ours ? 'Real-world evidence' : 'Real tournament win rate'}</h5><p style="margin:0">${t.ours ? esc(t.evidence ?? 'None recorded.') : t.realWR != null ? esc(t.realWR) + '% (Pikalytics)' : 'Not recorded (top-cut or winning list).'}</p></div>
+		<div><h5>${t.ours ? 'Real-world evidence' : 'Real tournament win rate'}</h5><p style="margin:0">${t.ours ? esc(t.evidence ?? 'None recorded.') : t.realWR != null ? esc(t.realWR) + '% (Pikalytics)' : 'Not recorded (top-cut or winning list).'}</p></div>${t.engineText ? `<div><h5>Engine (Showdown-accurate), all 47 lists</h5><p style="margin:0">${esc(t.engineText)}</p></div>` : ''}
 	</div>
 	<h5 style="margin:16px 0 0;font-size:14px;color:var(--mute);font-weight:500">Every matchup, by the pilot style playing this team (opponents strongest first)</h5>
 	<div class="scroll"><table class="mx"><thead><tr><th style="text-align:left">Opponent</th><th>Strength</th><th>All</th>${D.pilots.map(p => `<th title="${esc(pname(p.name))}">${esc(pname(p.name)[0])}</th>`).join('')}</tr></thead>

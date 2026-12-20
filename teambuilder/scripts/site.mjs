@@ -20,11 +20,12 @@ const r1 = x => x == null ? null : +x.toFixed(1);
 const teamsMd = fs.readFileSync(path.join(ROOT, 'docs/TEAMS.md'), 'utf8');
 const sectionFile = Object.fromEntries([...teamsMd.matchAll(/^## (\d+)\. .*?`teams\/([\w-]+)\.txt`/gm)].map(m => [m[1], m[2]]));
 const evidence = {};
-// Each row names its team file: | N | **Name** (`file-id`) | evidence | engine |. Rows without an
-// id fall back to the section of the same number.
-for (const m of teamsMd.matchAll(/^\| (\d+) \| \*\*(.+?)\*\*(?: \(`([\w-]+)`\))?.*?\| (.+?) \| (.+?) \|$/gm)) {
+// Each row names its team file: | N | **Name** (`file-id`) | evidence | Engine | this simulator |.
+// Rows without an id fall back to the section of the same number.
+for (const m of teamsMd.matchAll(/^\| (\d+) \| \*\*(.+?)\*\*(?: \(`([\w-]+)`\))?[^|]*\| ([^|]+?) \|(.*)\|$/gm)) {
 	const id = m[3] ?? sectionFile[m[1]];
-	if (id) evidence[id] = { rank: +m[1], text: m[4].replace(/\*/g, '') };
+	const rest = m[5].split(' | ').map(c => c.trim().replace(/\*/g, ''));
+	if (id) evidence[id] = { rank: +m[1], text: m[4].replace(/\*/g, ''), engine: rest.length > 1 ? rest[0] : null };
 }
 
 const header = file => fs.readFileSync(file, 'utf8').split('\n').filter(l => l.startsWith('#')).map(l => l.replace(/^#\s*/, ''));
@@ -46,7 +47,7 @@ const teams = ids.map(id => {
 		id, ours: t.group === 'ours', file: t.file, name: h[0], note: t.group === 'ours' ? h[1] ?? '' : '',
 		realWR: lt.realWR, wr: s.simWR, ci: s.ci, pilots: s.pilots,
 		worst: s.worst.map(([o, w]) => ({ name: name(o), wr: w })),
-		evidence: evidence[id]?.text ?? null, guideRank: evidence[id]?.rank ?? null,
+		evidence: evidence[id]?.text ?? null, engineText: evidence[id]?.engine ?? null, guideRank: evidence[id]?.rank ?? null,
 		members: lt.sets.map(member), paste: exportTeam(lt.sets),
 		vs: s.vs,
 		// Strength of schedule (src/rating.mjs).
