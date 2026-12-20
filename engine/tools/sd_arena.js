@@ -10,7 +10,9 @@ const {loadTeams} = require('../harness/lib/teams');
 const {fromSpec} = require('./engine_player');
 
 // "harness:SPEC" runs the ladder's player (harness/engine_player.js) as the ladder does; "eng..." this folder's
+// "pilot:STYLE" the team builder's heuristic pilots (teambuilder/showdown/pilots.cjs), as the ladder runs them
 const make = spec => spec.startsWith('harness:') ? require('../harness/engine_player').fromSpec(spec.slice(8))
+  : spec.startsWith('pilot:') ? require('../../teambuilder/showdown/pilots.cjs').makePilot(spec.slice(6))
   : spec.startsWith('eng') ? fromSpec(spec) : makePlayer(spec);
 
 function args() {
