@@ -1,4 +1,4 @@
-# Status (agent 1, Dec 17, 2026)
+# Status (agent 1, Dec 20, 2026)
 
 Branch `claude/cool-planck-6y2thk`. Agent 2's harness work is on `claude/agent2-showdown-harness` and merged here
 regularly (`docs/agent2/STATUS.md`).
@@ -9,10 +9,10 @@ regularly (`docs/agent2/STATUS.md`).
 |---|---|---|
 | Simulator | `src/sim/` | Matches Showdown's Champions mod game for game in differential tests (`docs/SIM_FIDELITY.md`), Commander included (`teams/test/commander.txt`). ~9,000 self-play games a second. |
 | Open team sheets: best action | `engine` (`go`), `src/search/` | Simultaneous-move matrix game per turn (Nash by regret matching, opponent leaning on the human-habits model), two-turn lookahead on the pairs that matter, value network evaluation (`src/search/vnet.rs`). |
-| Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 103 real Reg M-D tournament teams and 8,981 Reg M-D ladder teams from open-sheet Bo3 replays: +33 Elo on closed sheets), narrowed by what was revealed; one strategy against several determinizations. |
+| Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 103 real Reg M-D tournament teams and 8,981 Reg M-D ladder teams from open-sheet Bo3 replays, natures from all of them: +33 and +25 Elo on closed sheets, `docs/ENGINE.md` Dec 20), narrowed by what was revealed; one strategy against several determinizations. |
 | Team preview | `src/search/preview.rs` | 90 x 90 matrix game over (leads, back) scored by 3-turn playouts. |
 | Human players' habits | `src/search/human.rs`, `data/human_policy.json` | A model of how ladder players choose (moves, targets, switches, pairs, team preview), fitted on ~70,000 logged Champions games; the search assumes the opponent plays it 90% of the time and its best otherwise. |
-| Teams | `teambuild`, `teameval`, `teamplan` | Recommended teams in `docs/TEAMS.md`, a game plan in `docs/plans/team-a.md`. |
+| Teams | `teambuild`, `teameval`, `teamplan` | Recommended teams in `docs/TEAMS.md`: team S (a Snow team the engine found among the ladder teams: 82-86% against held-out ladder teams, 84% against the tournament teams, 84% head to head with the engine's best build) for the ladder; game plans in `docs/plans/`. |
 | Playing on the Switch / in a browser | `tools/advise.py`, `docs/PLAYING.md` | Turn-by-turn advice from what the player types in. |
 | Showdown | `tools/engine_player.js`, `tools/sd_arena.js` | The engine plays in Showdown's own simulator through agent 2's harness, no illegal choices. |
 
@@ -56,5 +56,7 @@ regularly (`docs/agent2/STATUS.md`).
    worth at most about +100 by extrapolation. Play against people is where the next gains will show: live games,
    then the human policy and the value network refitted on them.
 3. The remaining real-team differences (above), found with `difftrace` on `teams/real/*.txt`.
-4. New sets for the pool as the Reg M-D meta settles (103 teams since Dec 19: 23 from the Dec 16-17 online events, 19 from the three Dec 17 weeklies on MetaVGC's Reg M-D page; all 1,800 diff games on the newest 19 match Showdown; rerun `tools/real_pool.py` and `tools/blend_real.py` when
-   `teams/real` grows).
+4. Team building scores with the search player and without the hall of fame (`docs/ENGINE.md`, Dec 19-20): the
+   quick player can't tell S from weaker teams, and the hall of fame chases a cycle that the meta doesn't play.
+5. New sets for the pool as the Reg M-D meta settles (103 teams since Dec 19: 23 from the Dec 16-17 online events, 19 from the three Dec 17 weeklies on MetaVGC's Reg M-D page; all 1,800 diff games on the newest 19 match Showdown; rerun `tools/real_pool.py` and `tools/blend_real.py` when
+   `teams/real` grows; `tools/logs/` refreshes the ladder teams from new Bo3 replays).
