@@ -94,7 +94,8 @@ export const TEAMS = [
 			{
 				tune: true,
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Dragon Pulse', 'Tailwind', 'Protect'] },
+				notes: 'Dragon Pulse over Draco Meteor (Dec 2026 move and item search, results/edits/raichu-salamence-offense.md): +0.7 on the screen and +1.4 on confirmation, then against the strongest half of the gauntlet 60.9% → 61.4% and against the weakest 62.0% → 66.3% on fresh seeds. Draco Meteor\'s −2 SpA cost the spread Hyper Voices that are this set\'s real job.',
 			},
 			{
 				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',
@@ -247,7 +248,8 @@ export const TEAMS = [
 			{
 				tune: true,
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Dragon Pulse', 'Tailwind', 'Protect'] },
+				notes: 'Dragon Pulse over Draco Meteor (Dec 2026 move and item search, results/edits/salamence-kingambit-arcanine.md): every replacement for Draco Meteor screened positive, and in a whole-team test on fresh seeds Dragon Pulse went 59.5% → 62.5% against the strongest half and 61.2% → 62.3% against the weakest (Brick Break: 62.9% / 59.4%). The Raichu team\'s Salamence made the same change.',
 			},
 			{
 				tune: true,

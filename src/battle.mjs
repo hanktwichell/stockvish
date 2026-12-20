@@ -803,6 +803,17 @@ export class Battle {
 			mon.volatiles[moveId] = true; return;
 		case 'helpinghand':
 			if (ally) ally.volatiles.helpinghand = true; return;
+		case 'perishsong': {
+			// Every Pokémon on the field without a count gets one (Soundproof is immune): it faints
+			// at the end of the third turn after this one unless it switches out first.
+			let any = false;
+			for (const m of this.allActive()) {
+				if (m.volatiles.perish || m.ability === 'soundproof') continue;
+				m.volatiles.perish = 4; any = true;
+			}
+			if (!any) this.log('  but it failed');
+			return;
+		}
 		case 'haze':
 			for (const m of this.allActive()) for (const s of Object.keys(m.boosts)) m.boosts[s] = 0;
 			this.log('  all stat changes were eliminated'); return;
@@ -902,6 +913,13 @@ export class Battle {
 			}
 			if (m.item === 'flameorb' && !m.status) this.trySetStatus(m, 'brn', m);
 			if (m.item === 'toxicorb' && !m.status) this.trySetStatus(m, 'tox', m);
+		}
+		// Perish Song counts
+		for (const m of order) {
+			if (!m.alive || !m.volatiles.perish) continue;
+			m.volatiles.perish--;
+			this.log(`  ${m.name}'s perish count fell to ${m.volatiles.perish}`);
+			if (m.volatiles.perish <= 0) this.damage(m, m.hp, 'Perish Song');
 		}
 		// durations
 		if (f.weather && --f.weatherTurns <= 0) { this.log(`  ${f.weather} ended`); f.weather = null; }

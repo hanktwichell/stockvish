@@ -14,7 +14,9 @@ No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss. Li
 
 Timid — 32 spa / 2 spd / 32 spe → 170/148/150/172/112/189 (as Salamence-Mega)
 
-- tuned against 47 distinct meta sets: Speed ≥ 189 (keeps every speed relation, ties included), keeps 12 OHKOs and 29 2HKOs, survives the strongest attack of 32/47 meta sets (was 32/47 before tuning)
+- tuned against 47 distinct meta sets: Speed ≥ 189 (keeps every speed relation, ties included), keeps 3 OHKOs and 25 2HKOs, survives the strongest attack of 32/47 meta sets (was 32/47 before tuning)
+
+Dragon Pulse over Draco Meteor (Dec 2026 move and item search, results/edits/raichu-salamence-offense.md): +0.7 on the screen and +1.4 on confirmation, then against the strongest half of the gauntlet 60.9% → 61.4% and against the weakest 62.0% → 66.3% on fresh seeds. Draco Meteor's −2 SpA cost the spread Hyper Voices that are this set's real job.
 
 ## Rillaboom @ Assault Vest
 

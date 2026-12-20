@@ -198,3 +198,16 @@ test('matchup preparation gives each side a valid mixed strategy that preview fo
 	assert.deepEqual(b.sides[0].mons.map(m => m.set), pick.bring.map(i => FLOETTE[i]));
 	assert.equal(b.sides[0].plannedMega, pick.mega == null ? null : FLOETTE[pick.mega]);
 });
+
+test('Perish Song KOs everything on the field at the end of the third turn after it', () => {
+	const A = [mk('Primarina', ['Perish Song']), mk('Incineroar', ['Helping Hand']), mk('Sneasler', ['Helping Hand']), mk('Heatran', ['Helping Hand'])];
+	const B = [mk('Garchomp', ['Helping Hand']), mk('Gholdengo', ['Helping Hand']), mk('Kingambit', ['Helping Hand']), mk('Whimsicott', ['Helping Hand'])];
+	const b = new Battle([A, B], [new Scripted([]), new Scripted([])], { seed: 1, log: true });
+	b.start();
+	const first = b.allActive().slice();
+	for (let t = 0; t < 3; t++) b.turn();
+	assert.ok(first.every(m => m.alive && m.volatiles.perish === 1));
+	b.turn();
+	assert.ok(first.every(m => !m.alive));
+	assert.match(b.lines.join('\n'), /Perish Song[\s\S]*but it failed/); // the second use finds no one without a count
+});

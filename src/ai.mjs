@@ -232,7 +232,14 @@ export class HeuristicAI {
 				if (WEATHER_OF[ab]) pendingWeather = WEATHER_OF[ab];
 			}
 		}
-		return { ours, foes, threat, foeThreat, faster, tr, pendingWeather, claimed: new Map() };
+		// Shadow Tag from our planned Mega, which evolves before anyone moves this turn
+		let pendingTag = false;
+		if (!side.megaUsed) for (const m of ours) {
+			if (m.megaSpecies && (!side.plannedMega || m.set === side.plannedMega) &&
+				toID(Object.values(m.megaSpecies.abilities)[0] ?? '') === 'shadowtag') pendingTag = true;
+		}
+		const trapped = t => !battle.canSwitch(t) || (pendingTag && !t.hasType('Ghost') && t.item !== 'shedshell');
+		return { ours, foes, threat, foeThreat, faster, tr, pendingWeather, trapped, claimed: new Map() };
 	}
 
 	synergy(a, b, ctx) {
@@ -295,6 +302,9 @@ export class HeuristicAI {
 					if (battle.field.trickRoom >= 2 && battle.field.trickRoomBy === side.id &&
 						ctx.foes.every(f => battle.speed(b) < battle.speed(f))) score += 10;
 					score += this.style.switchBias;
+					// a Pokémon on its last perish count faints at the end of this turn
+					if (m.volatiles.perish === 1) score += 120;
+					else if (m.volatiles.perish === 2) score += 15;
 					if (score > 0) out.push({ kind: 'switch', to: b, score });
 				}
 			}
@@ -345,6 +355,8 @@ export class HeuristicAI {
 			const frac = Math.min(1, dmg / v.hp);
 			if (isAlly) { value -= frac * 120 + (dmg >= v.hp ? 80 : 0); continue; }
 			let weight = 1 + (ctx.foeThreat.get(v) || 0) / 200;
+			// a trapped foe on its last perish count faints at the end of the turn anyway
+			if (v.volatiles.perish === 1 && !battle.canSwitch(v)) weight *= 0.25;
 			// Focus a Trick Room setter before it moves (Trick Room goes last).
 			if (isSetterThreat(battle, v)) weight += 0.5;
 			value += acc * (frac * 100 + (dmg >= v.hp ? 45 : 0)) * weight;
@@ -385,6 +397,8 @@ export class HeuristicAI {
 			if (m.protectCount > 0) return { kind: 'move', move: id, score: 2 };
 			let s = Math.min(th.max, 150) * 0.35 + (th.koBy.length ? 28 : 0) - 8;
 			if (m.activeTurns === 1 && ctx.foes.some(x => x.moves.includes('fakeout'))) s += 6;
+			// stall out a trapped foe's perish count
+			if (!(m.volatiles.perish <= 1) && ctx.foes.some(x => x.volatiles.perish && ctx.trapped(x))) s += 25;
 			return { kind: 'move', move: id, score: s };
 		}
 		switch (id) {
@@ -437,6 +451,18 @@ export class HeuristicAI {
 		case 'wideguard': {
 			const spreadThreat = ctx.foes.some(x => x.moves.some(mid => SPREAD.has(Dex.move(mid)?.target) && Dex.move(mid).category !== 'Status'));
 			return spreadThreat ? { kind: 'move', move: id, score: 14 } : null;
+		}
+		case 'perishsong': {
+			// Worth it when it traps foes into a count they cannot escape and costs us little:
+			// each foe that would get a count and cannot switch is a near-certain KO; each of ours
+			// that cannot switch out is one too.
+			if (m.volatiles.throatchop) return null;
+			const fresh = x => !x.volatiles.perish && x.ability !== 'soundproof';
+			const escapes = x => battle.canSwitch(x) && battle.bench(x.side).length > 0;
+			let s = -10;
+			for (const t of ctx.foes) if (fresh(t)) s += !ctx.trapped(t) && battle.bench(t.side).length ? 6 : 55;
+			for (const x of ctx.ours) if (fresh(x)) s -= escapes(x) ? 8 : 50;
+			return s > 0 ? { kind: 'move', move: id, score: s } : null;
 		}
 		case 'haze': {
 			const foeBoosts = ctx.foes.reduce((a, x) => a + Object.values(x.boosts).filter(v => v > 0).reduce((p, q) => p + q, 0), 0);
@@ -664,6 +690,13 @@ export function evaluate(b, sideIdx) {
 			else if (m.status === 'brn' && m.stats.atk > m.stats.spa) w -= 0.2;
 			else if (m.status === 'par') w -= 0.1;
 			else if (m.status) w -= 0.05;
+			if (m.isActive && m.volatiles.perish) {
+				// counts left before it faints; a trapped Pokémon (or one with nothing to switch
+				// to) is worth much less, one that can switch out loses only tempo
+				const c = m.volatiles.perish;
+				const stuck = !b.canSwitch(m) || !b.bench(side).length;
+				w *= stuck ? [0, 0.15, 0.45, 0.7, 0.85][Math.min(4, c)] : [0, 0.75, 0.9, 0.95, 0.97][Math.min(4, c)];
+			}
 			if (m.isActive) {
 				const off = m.stats.atk > m.stats.spa ? 'atk' : 'spa';
 				w += 0.08 * Math.max(-2, Math.min(2, m.boosts[off])) + 0.05 * Math.max(-2, Math.min(2, m.boosts.spe));

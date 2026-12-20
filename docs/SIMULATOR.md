@@ -62,10 +62,11 @@ evidence from a model, with the limits listed below.
 - Charge moves: Solar Beam fires immediately in sun; Electro Shot fires immediately in rain.
 - Recoil (none with Rock Head), drain, Choice lock, Encore, Taunt, Throat Chop, Trick, Substitute.
 - Haze, Strength Sap, Life Dew and other healing moves, setup moves, stat-drop moves, secondary effects.
+- Perish Song (Dec 2026): every Pokémon on the field without a count gets one (Soundproof is immune) and faints at the end of the third turn after; switching out clears it. With Shadow Tag (Mega Gengar) the foes cannot escape. The pilots value it by how many foes it traps against how many of ours cannot escape, switch out on the last count, Protect to stall trapped foes, and don't waste attacks on a trapped foe about to faint.
 
 ## What is not modeled (known gaps)
 
-- **Missing moves:** Perish Song, Commander, Ally Switch, Instruct, Quick Guard, Feint's Protect-breaking. Gauntlet sets avoid these moves.
+- **Missing moves:** Commander, Ally Switch, Instruct, Quick Guard, Feint's Protect-breaking. Gauntlet sets avoid these moves.
 - **Missing abilities:** Trace before Mega Evolution, Emergency Exit, Illusion, Imposter, Unaware, and several rarely used abilities. An ability that isn't modeled does nothing.
 - **Accuracy and evasion:** accuracy is the move's base value plus No Guard and weather exceptions only. Accuracy and evasion stat stages are ignored.
 - **Players:** hidden information is ignored. Both pilots can see the opponent's full sets, just as team preview plus open team lists does in practice. Neither pilot models what the opponent is thinking or reads them across turns.

@@ -24,5 +24,68 @@
     "weak": 66
    }
   ]
+ },
+ "gardevoir-trickroom": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Current (Regidrago Life Orb)",
+    "strong": 52.7,
+    "weak": 55.9,
+    "adopted": true
+   },
+   {
+    "name": "Regidrago Leftovers",
+    "strong": 52.3,
+    "weak": 56.6
+   },
+   {
+    "name": "Regidrago Leftovers + Incineroar Snarl over Parting Shot",
+    "strong": 52.4,
+    "weak": 56.1
+   },
+   {
+    "name": "Regidrago Grassy Seed (control: no Grassy Terrain on the team)",
+    "strong": 52,
+    "weak": 54.7
+   }
+  ]
+ },
+ "raichu-salamence-offense": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Current (Salamence Draco Meteor)",
+    "strong": 60.9,
+    "weak": 62
+   },
+   {
+    "name": "Salamence Dragon Pulse over Draco Meteor",
+    "strong": 61.4,
+    "weak": 66.3,
+    "adopted": true
+   }
+  ]
+ },
+ "salamence-kingambit-arcanine": {
+  "games": 3672,
+  "builds": [
+   {
+    "name": "Current (Salamence Draco Meteor)",
+    "strong": 59.5,
+    "weak": 61.2
+   },
+   {
+    "name": "Salamence Brick Break over Draco Meteor",
+    "strong": 62.9,
+    "weak": 59.4
+   },
+   {
+    "name": "Salamence Dragon Pulse over Draco Meteor",
+    "strong": 62.5,
+    "weak": 62.3,
+    "adopted": true
+   }
+  ]
  }
 }

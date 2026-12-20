@@ -132,7 +132,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 **In the full tournament (Dec 19, with Annihilape and the bulky Gholdengo):** 61.3% (#4 of 23) against the source list's 52.8% (#12), and 71% head-to-head. It beats the average team under all six pilot styles (+4 to +15), and it is one of the most even of our teams across opposition strength: 61.0% against the strongest half of the gauntlet, 61.7% against the weakest.
 
 **Identity:**
-- **Mega Salamence** (Aerilate Hyper Voice + Tailwind) with **Specs Gholdengo** (spread Make It Rain) as the second special attacker.
+- **Mega Salamence** (Aerilate Hyper Voice + Tailwind; Dragon Pulse over Draco Meteor since Dec 2026, +3.0 against the strongest half on fresh seeds) with **Specs Gholdengo** (spread Make It Rain) as the second special attacker.
 - Fake Out from Rillaboom. **Annihilape** (Defiant, Rage Fist, Bulk Up) replaced the source list's Sneasler.
 - Two priority cleaners: **Kingambit** (Sucker Punch, Defiant) and **Arcanine-Hisui** (Extreme Speed, Rock Head Head Smash).
 
@@ -165,7 +165,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 
 **Key numbers**
 - Raichu-Y Zap Cannon **OHKOs** bulky Primarina and Scarf Basculegion; Focus Blast OHKOs LO Kingambit and does 76–90% to Shuca Heatran.
-- Mega Salamence Hyper Voice (spread) OHKOs Sneasler 94% of the time; Draco Meteor OHKOs Regidrago.
+- Mega Salamence Hyper Voice (spread) OHKOs Sneasler 94% of the time; Dragon Pulse does 75–89% to Regidrago. Dragon Pulse replaced Draco Meteor in Dec 2026 (move and item search: +0.5 against the strongest half and +4.3 against the weakest on fresh seeds), because Draco's −2 SpA weakened the spread Hyper Voices that follow it.
 - Heatran (32 HP / 32 SpA, 1 Spe to beat uninvested Heatran) survives Grassy High Horsepower (57–67% thanks to Shuca), Primarina Hyper Voice and Mega Garchomp-Z Earth Power. Earth Power OHKOs Mega Raichu-Y 94% of the time.
 - Specs Gholdengo (Modest 32 HP / 32 SpA / 2 Spe) survives Shuca Heatran's spread Heat Wave (75–90%), Mega Froslass Shadow Ball (80–96%) and Grassy High Horsepower (63–74%).
   - Spread Make It Rain OHKOs Mega Froslass even through Aurora Veil, and always OHKOs Mega Floette (108–126%).
