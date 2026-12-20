@@ -251,6 +251,19 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **History.** Each player review's accuracy is kept in the browser's localStorage (last 12 per player), and the next review of that player in the same regulation shows the trend. Nothing is stored on the server.
 - **Cost.** A review is one search per turn. On `fast` that's roughly a minute per game on a 4-core laptop, so the default is 5 games and the job shows progress per game.
 
+## Showdown player (`choose.ts`)
+
+`src/engine/choose.ts` exports `bestChoice(format, logLines, request, { ms })`. It answers a Showdown `|request|` with a choice string, so the app's search can play real games, for example in the shared arena against the engine (`engine/tools/sd_arena.js`).
+
+- **Position.** The log so far goes through the replay parser, so live play and replay import share one code path. Mid-turn (forced switches), a synthetic `|turn|` line makes the parser snapshot the current state. Our side's HP, status, actives and brought 4 are then overwritten from the request, which is the ground truth.
+- **Our sets** come from the request. It shows real stats but not the spread, so nature and stat points are fitted: for each nature, the smallest SP (Champions) or EVs per stat that reproduce the shown stat. This is exact on the test teams.
+- **Opponent:** closed sheets: what the log revealed, plus usage stats.
+- **Team preview:** the app's bring-4 analysis (the pick with the largest mix), sent as `team <leads><back>` in request order.
+- **Forced switches:** each assignment of healthy benched Pokémon is scored with the static evaluation and the best is sent. That takes milliseconds, not a full search.
+- **Switch numbers.** The search's own team order differs from Showdown's, so a `switch N` is remapped through the play's label ("switch to X") to X's index in the request. Move slots and targets carry over unchanged, because the sets and positions come from the same request and log.
+- **Think time:** `ms` picks the preset: under 2.5 s fast, under 8 s normal, otherwise deep. The search isn't time-bounded.
+- **Self-test:** `npm run choose-selftest -- --games 2` plays full games in Showdown's simulator against its random player, and fails on any rejected choice.
+
 ## Benchmark and tuning
 
 - **Why a benchmark.** There is no ground truth for "best move" in doubles, but agreement with top-rated players over many positions is a useful, cheap signal. It found three real problems on its first run: Protect bias, switches cut by screening, and a Floette set-inference bug.
