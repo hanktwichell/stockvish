@@ -83,7 +83,8 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   const t0 = Date.now();
   const errs = validateBoard(board);
   if (errs.length) throw new Error(errs.join(' '));
-  const preset = PRESETS[quality];
+  // VGC_TUNE can override preset fields for benchmark sweeps, e.g. {"laSeeds":2}.
+  const preset = { ...PRESETS[quality], ...Object.fromEntries(Object.entries(TUNE).filter(([k]) => k in PRESETS[quality])) } as Preset;
   const usage = await loadUsage(board.formatId);
   const factory = new SetFactory(board.formatId, usage);
   const nWorlds = board.sheets === 'open' ? preset.worldsOpen : preset.worldsClosed;

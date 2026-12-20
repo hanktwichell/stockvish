@@ -3,12 +3,13 @@
  * Tera version where one is still available), and the turn's speed order. It runs in a few
  * milliseconds, so the UI refreshes it whenever the board changes. Under closed sheets the
  * opponent's most likely sets are assumed, and their maximum possible Speed is shown too.
+ * It also shows switch-ins: the strongest hit each benched Pokémon would take if it came in now.
  */
 import { createBattle, cloneBattle } from './state.ts';
 import { estimateDamage, isSpread } from './calc.ts';
 import { buildWorlds } from './worlds.ts';
 import type { SetFactory } from '../data/sets.ts';
-import type { PSBattle, PSPokemon } from '../ps.ts';
+import { toID, type PSBattle, type PSPokemon } from '../ps.ts';
 import type { Board } from './types.ts';
 
 export interface CalcLine {
@@ -42,8 +43,19 @@ export interface SpeedEntry {
   maxSpeed?: number;
   priority: { move: string; priority: number }[];
 }
+/** A benched Pokémon and the strongest hit each opposing active Pokémon would land on it if it switched in now. */
+export interface SwitchIn {
+  /** The side that owns the benched Pokémon. */
+  side: 0 | 1;
+  species: string;
+  hp: number;
+  /** Its Intimidate on entry is already applied to the attackers' numbers. */
+  intimidate: boolean;
+  hits: { attacker: string; move: string; min: number; max: number; ko: number; effectiveness: number }[];
+}
 export interface BoardReport {
   calcs: MatchupCalc[];
+  switchIns: SwitchIn[];
   speed: SpeedEntry[];
   trickRoom: boolean;
   /** Assumed opponent sets (closed sheets) so the user knows what the numbers are based on. */
@@ -110,6 +122,23 @@ function megaClone(battle: PSBattle, sideIdx: number, pos: number): { battle: PS
   return { battle: clone, mon };
 }
 
+const INTIMIDATE_IMMUNE = ['clearbody', 'whitesmoke', 'fullmetalbody', 'hypercutter', 'innerfocus', 'oblivious', 'owntempo', 'scrappy', 'mirrorarmor'];
+/**
+ * A switch-in with Intimidate drops the attacker's Attack before it moves, so its calcs use the attacker
+ * as it will be: -1 Atk, or the Defiant / Competitive / Guard Dog response. Returns a function that undoes it.
+ */
+function intimidateOnEntry(d: PSPokemon, a: PSPokemon): () => void {
+  if (!d.hasAbility('intimidate') || INTIMIDATE_IMMUNE.some(x => a.hasAbility(x)) || a.volatiles['substitute']) return () => {};
+  const old = { ...a.boosts };
+  const clamp = (n: number) => Math.max(-6, Math.min(6, n));
+  if (a.hasAbility('guarddog')) a.boosts.atk = clamp(a.boosts.atk + 1);
+  else {
+    a.boosts.atk = clamp(a.boosts.atk - 1 + (a.hasAbility('defiant') ? 2 : 0));
+    if (a.hasAbility('competitive')) a.boosts.spa = clamp(a.boosts.spa + 2);
+  }
+  return () => { Object.assign(a.boosts, old); };
+}
+
 export function boardReport(board: Board, factory: SetFactory): BoardReport {
   const world = buildWorlds(board, factory, 1)[0];
   const battle = createBattle(world);
@@ -148,6 +177,29 @@ export function boardReport(board: Board, factory: SetFactory): BoardReport {
       speed.push(entry);
     });
   }
+  // Switch-ins: the strongest hit each opposing active lands on each healthy benched Pokémon.
+  const switchIns: SwitchIn[] = [];
+  for (const sideIdx of [0, 1] as const) {
+    const side = battle.sides[sideIdx];
+    const attackers = side.foe.active.filter((p: PSPokemon) => p && !p.fainted);
+    const foesOfAttackers = side.active.filter((p: PSPokemon) => p && !p.fainted);
+    for (const d of side.pokemon as PSPokemon[]) {
+      if (d.isActive || d.fainted || !d.hp) continue;
+      // The simulator ignores a benched Pokémon's ability and item, so treat it as on the field for the calc.
+      d.isActive = true;
+      let hits: SwitchIn['hits'];
+      try {
+        hits = attackers.map((a: PSPokemon) => {
+          const undo = intimidateOnEntry(d, a);
+          try {
+            const best = attackLines(battle, a, d, foesOfAttackers.length ? foesOfAttackers : [d], false)[0];
+            return best ? { attacker: a.species.name, move: best.move, min: best.min, max: best.max, ko: best.ko, effectiveness: best.effectiveness } : null;
+          } finally { undo(); }
+        }).filter(Boolean) as SwitchIn['hits'];
+      } finally { d.isActive = false; }
+      if (hits.length) switchIns.push({ side: sideIdx, species: d.species.name, hp: Math.round((d.hp / d.maxhp) * 100), hits, intimidate: toID(d.ability) === 'intimidate' });
+    }
+  }
   const trickRoom = !!battle.field.getPseudoWeather('trickroom');
   speed.sort((x, y) => trickRoom ? x.speed - y.speed : y.speed - x.speed);
   for (let i = 1; i < speed.length; i++) {
@@ -164,5 +216,5 @@ export function boardReport(board: Board, factory: SetFactory): BoardReport {
       spe: p ? p.storedStats.spe : 0, moves: m.set.moves || [],
     };
   }) : [];
-  return { calcs, speed, trickRoom, assumed, notes };
+  return { calcs, switchIns, speed, trickRoom, assumed, notes };
 }

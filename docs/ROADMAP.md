@@ -21,6 +21,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Game review** ("Stockvish analysis"): every turn of a replay graded from Best to Blunder, with an accuracy score.
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
 - **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
+- **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 
 ## Next up
@@ -37,7 +38,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 
 - **Damage panel follow-ups:**
   - Crit and min/max-roll toggles.
-  - Calcs against the opponent's bench, for switch-ins.
   - Let a user pin an opponent's set for the whole match.
 - **Replay import follow-ups:**
 - **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.

@@ -844,6 +844,23 @@ function renderReport(r) {
       ${moves.map(mv => `<tr><td class="small">${esc(mv)}${g.defs[0].lines.find(l => l.move === mv)?.spread ? ' <span class="muted">(spread)</span>' : ''}</td>${g.defs.map(d => cell(d.lines.find(l => l.move === mv), d.defenderHp)).join('')}</tr>`).join('')}
       </table></div>`;
   });
+  const hitCell = h => {
+    if (!h) return '<td class="muted">—</td>';
+    if (!h.effectiveness && !h.max) return '<td class="muted">immune</td>';
+    const ko = h.ko >= 100 ? '<span class="ko sure">KO</span>' : h.ko > 0 ? `<span class="ko">${h.ko}% KO</span>` : '';
+    return `<td class="dmg ${h.ko >= 100 ? 'kill' : h.ko > 0 ? 'maybe' : ''}"><div class="muted small">${esc(h.move)}</div>${h.min}–${h.max}% ${ko}</td>`;
+  };
+  const switchBlock = side => {
+    const rows = (r.switchIns || []).filter(x => x.side === side);
+    if (!rows.length) return '';
+    const attackers = [...new Set(rows.flatMap(x => x.hits.map(h => h.attacker)))];
+    const title = side === 0 ? 'If you switch in…' : `If they switch in…${S.sheets === 'closed' ? ' <span class="muted small">(their likely back Pokémon)</span>' : ''}`;
+    return `<div class="calc-block ${sideName(side)}"><div class="calc-head"><span class="dot ${sideName(side)}"></span><b>${title}</b></div>
+      <table><tr><th></th>${attackers.map(a => `<th>${esc(a)}'s best hit</th>`).join('')}</tr>
+      ${rows.map(x => `<tr><td class="small nowrap">${esc(x.species)}${x.hp < 100 ? ` <span class="muted">${x.hp}%</span>` : ''}${x.intimidate ? '<div class="muted">after its Intimidate</div>' : ''}</td>${attackers.map(a => hitCell(x.hits.find(h => h.attacker === a))).join('')}</tr>`).join('')}
+      </table></div>`;
+  };
+  const switches = switchBlock(0) + switchBlock(1);
   return `<div class="report-grid">
     <div><h3>Speed order${r.trickRoom ? ' <span class="tag">Trick Room: slowest first</span>' : ''}</h3>
       <table class="speed">${speedRows}</table>
@@ -852,6 +869,7 @@ function renderReport(r) {
     </div>
     <div><h3>Damage <span class="muted small">(after current boosts, field and effects; no crits)</span></h3>
       <div class="calc-blocks">${blocks.join('') || '<p class="muted">No damaging moves on the field.</p>'}</div>
+      ${switches ? `<h3>Switch-ins <span class="muted small">(the strongest hit each benched Pokémon would take from each attacker on the field)</span></h3><div class="calc-blocks">${switches}</div>` : ''}
     </div>
   </div>`;
 }

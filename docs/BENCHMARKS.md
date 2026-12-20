@@ -44,6 +44,7 @@ All runs: Reg M-C, the 12 top-rated replays as of December 2026 (ladder ratings 
 | v3 | Screening also tests our options against the opponent's 3 strongest screened replies, not only the heuristic player's guesses. Searches take 2.4 s → 2.9 s. | 18.0% | 34.8% | 74.2% | 37.5% | 1.60 |
 | v4 | **Second-turn lookahead** for the top 4 plays against the likeliest 4 replies (blend 0.85), and **common random numbers** in the matrix and lookahead. Searches take about 3.5 s. | 23.6% | 33.7% | 74.2% | 44.9% | n/a* |
 | v5 | The benchmarked side's "brought" 4 come from the whole game, so a switch to a Pokémon that hadn't appeared yet is possible (a correctness fix found by the game review). Searches take about 4.9 s here, with the test suite running alongside. | 22.5% | 37.1% | 74.2% | 43.2% | n/a* |
+| v6 | When the opponent's likely replies are fewer than the lookahead's column budget, the spare budget goes to extra seeds per cell (up to 4). Same cost, less noise. | 22.5% | 37.1% | 74.2% | 43.8% | n/a* |
 
 \* Regret isn't comparable once the lookahead is on. Refined plays are scored two turns deep and the rest one turn deep, so the gap between them mixes scales. Use the game review's regret, which evaluates the played move the same way as the best.
 

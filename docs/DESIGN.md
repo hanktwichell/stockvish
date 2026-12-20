@@ -129,6 +129,11 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   - Each opponent also gets an "up to" Speed: max Speed investment plus a +Spe nature, with the same item, boosts and field.
   - The assumed sets are listed, so the user knows what the numbers rest on.
 - **KO blockers:** a KO blocked by Focus Sash, Sturdy or a Substitute is labelled with the reason.
+- **Switch-ins:** for every healthy benched Pokémon on both sides, the strongest hit each opposing active Pokémon would land on it if it came in now.
+  - One cell per attacker (best move, range, KO) instead of full move lists, because the question is "can this take a hit", not "which move".
+  - The simulator ignores the ability and item of a Pokémon that isn't on the field, so the benched Pokémon is marked active for the calc. Without that, Multiscale, Assault Vest, Thick Fat and the like were silently missing.
+  - Intimidate on entry is applied to the attackers first: −1 Atk, or the Defiant, Competitive and Guard Dog responses, and nothing for Clear Body and the other blockers.
+  - Under closed sheets, their bench is the likeliest back two from world 0, and it's labelled that way.
 
 ## Replay import
 

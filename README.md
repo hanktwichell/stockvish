@@ -82,6 +82,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - Every active matchup, with damage ranges and KO chances, plus what changes if a Pokémon Mega Evolves or Terastallizes.
    - The turn's speed order (Tailwind, Trick Room, paralysis and Mega Speed included), with priority moves and speed ties.
    - Under closed sheets, it also shows how fast each opponent could be.
+   - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
 
 What the numbers mean:

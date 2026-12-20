@@ -46,8 +46,23 @@ async function main() {
   await mkdir(CACHE, { recursive: true });
   const usage = await loadUsage(formatId);
   const factory = new SetFactory(formatId, usage);
-  const list: any[] = await (await fetch(`https://replay.pokemonshowdown.com/search.json?format=${formatId}&sort=rating`)).json();
-  const ids = list.filter(x => !x.password && !x.private).slice(0, count).map(x => x.id);
+  // The replay set is frozen the first time it's fetched (cache/replays/set-<format>-<count>.json), so
+  // runs on different days compare the same positions. --fresh refetches the current top games.
+  const setFile = path.join(CACHE, `set-${formatId}-${count}.json`);
+  let ids: string[];
+  try {
+    if (process.argv.includes('--fresh')) throw new Error('fresh');
+    ids = JSON.parse(await readFile(setFile, 'utf8'));
+  } catch {
+    const list: any[] = [];
+    for (let page = 1; list.length < count * 1.5 && page <= 4; page++) {
+      const more: any[] = await (await fetch(`https://replay.pokemonshowdown.com/search.json?format=${formatId}&sort=rating&page=${page}`)).json();
+      list.push(...more);
+      if (more.length < 50) break;
+    }
+    ids = list.filter(x => !x.password && !x.private).slice(0, count).map(x => x.id);
+    await writeFile(setFile, JSON.stringify(ids));
+  }
   console.log(`Stockvish benchmark — ${formatId}, ${ids.length} top-rated replays, ${quality} search, ${sides === 'both' ? 'both players' : "winner's side"}\n`);
 
   let positions = 0, top1 = 0, top3 = 0, found = 0, monTotal = 0, monAgree = 0, regretSum = 0, regretN = 0, skipped = 0, ms = 0;
@@ -97,7 +112,7 @@ async function main() {
   Avg regret           ${regretN ? (regretSum / regretN).toFixed(2) : '—'} position points (when the played move was ranked)
   Avg search time      ${positions ? (ms / positions / 1000).toFixed(1) : '—'}s
 `);
-  const out = path.join(process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache'), `benchmark-${formatId}-${new Date().toISOString().slice(0, 10)}.json`);
+  const out = arg('out', '') || path.join(process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache'), `benchmark-${formatId}-${new Date().toISOString().slice(0, 10)}.json`);
   await writeFile(out, JSON.stringify({ formatId, quality, sides, positions, top1, top3, found, monAgree, monTotal, regret: regretN ? regretSum / regretN : null, rows }, null, 1));
   console.log(`  Details: ${out}`);
   process.exit(0);

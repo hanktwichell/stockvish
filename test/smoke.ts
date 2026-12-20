@@ -55,7 +55,9 @@ const board = (sheets: 'open' | 'closed'): Board => ({
 const report = boardReport(board('closed'), factory);
 assert.equal(report.speed.length, 4, 'speed order lists all four actives');
 assert.ok(report.calcs.length >= 8 && report.calcs.every(c => c.lines.every(l => l.max >= l.min)), 'damage calcs for every matchup');
-console.log(`Report: ${report.calcs.length} matchups, fastest ${report.speed[0].species} (${report.speed[0].speed})`);
+assert.ok(report.switchIns.some(x => x.side === 0) && report.switchIns.some(x => x.side === 1), 'switch-in calcs for both benches');
+assert.ok(report.switchIns.every(x => x.hits.length === 2 && x.hits.every(h => h.max >= h.min)), 'each benched Pokémon faces both attackers');
+console.log(`Report: ${report.calcs.length} matchups, ${report.switchIns.length} switch-ins (${report.switchIns[0].species}: ${report.switchIns[0].hits.map(h => `${h.attacker} ${h.move} ${h.min}-${h.max}%`).join(', ')}), fastest ${report.speed[0].species} (${report.speed[0].speed})`);
 for (const sheets of ['open', 'closed'] as const) {
   const r = await bestMove(board(sheets), 'fast');
   assert.ok(r.best.length > 0, 'search returns moves');
