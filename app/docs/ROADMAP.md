@@ -36,11 +36,12 @@ This is a living plan. Move items between sections as they land or get repriorit
    - **Behavioural priors:** learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
    - **Per-player adaptation** during a match: shift the opponent's mix toward what this player has done so far (moved up from "Later").
    - Benchmark Reg I and both players' sides, to check the findings carry over.
-2. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
-3. **Web build follow-ups.**
+2. **Close the gap to the Engine on the shared Reg M-D set** (see [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)). Try a softened open-sheet mode (sheet sets plus a usage-sampled world), and compare the turns where the Engine agrees and we don't.
+3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
+4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
    - An engine switch that runs the Engine's Rust/WASM simulator for Champions formats, once its position input is settled.
-4. **Player review follow-ups.**
+5. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 
 ## Later
