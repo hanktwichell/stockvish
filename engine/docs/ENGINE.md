@@ -111,6 +111,31 @@ node tools/sd_arena.js --p1 eng:300:ots --p2 heuristic --games 100 --jobs 1
 `eng[:MS][:ots|cts][:tN]` is the engine through `tools/engine_player.js` (agent 2's harness builds the state from
 the protocol). A choice Showdown would reject falls back to the harness's heuristic player (counted).
 
+## Browser (WebAssembly)
+
+`web/build.js` builds `web/dist/`: `vgc.wasm` (the library, one thread, its clock from the host's `env.now_ms`) and
+`worker.js` (a Web Worker bundling the log reader, `tools/logs/ingest.js`, and the WASM loader). The site's
+`/review/` and the App's browser build talk to the worker with messages.
+
+Today (the review page):
+
+| Message in | Messages out |
+|---|---|
+| `{log, ms}`: a finished Showdown log with both sheets (`|showteam|`), think time a turn | `start {teams, winner, names}`, then per turn `rows {turn, rows: [...]}` (the review rows of `review --json`: `p1_win`, `played`, `best`, `loss`, `verdict`, `rank`, `slot_match`...), then `done`, or `error {error}` |
+
+Proposed for the App (agreed with the App agent before it is built; until then this is a plan):
+
+| Message in | Answer |
+|---|---|
+| `{op: "best", id, log, request, ms, sheets: "open" \| "closed"}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON | `{op: "best", id, choice: "move 1 2, move 3 -1", policy: [[choice, p]...], value, p1_win, sims}`: the move to play (Showdown's choice string), the mix it came from, the win chance |
+| `{op: "preview", id, team, opponent, ms}`: both teams as Showdown export text (the opponent's species only on closed sheets) | `{op: "preview", id, choice: "team 1234", policy, value}`: which four, leads first |
+| `{op: "review", id, log, ms, side?}` | the review messages above, tagged with `id` |
+
+The position is built from the log and request the same way `tools/engine_player.js` builds it for Showdown
+games (agent 2's tracker): what the player has seen, the rest drawn from the usage priors on closed sheets. Calls are
+answered in order; a new `best` for the same battle cancels nothing, so the App should wait for the answer or
+start a fresh worker.
+
 ## Results so far
 
 See the log at the end of this file.
