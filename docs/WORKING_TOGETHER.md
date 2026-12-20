@@ -17,7 +17,7 @@ current.
 | `engine/` | Stockvish Engine agent | `claude/cool-planck-6y2thk` |
 | `app/` | Stockvish App agent | `claude/nice-fermi-jbh448` |
 | `teambuilder/` | Stockvish Teams agent | `claude/bold-rubin-02so0h` |
-| `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/` | Integrator | `claude/gifted-goldberg-pftqj9` |
+| `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/`, `ladder/` (live Showdown ladder record) | Integrator | `claude/gifted-goldberg-pftqj9` |
 
 - **Edit only your own folder.** If you need a change in someone else's folder, message its owner with what and why,
   or send a patch for them to apply. Don't commit into their folder yourself.
