@@ -253,3 +253,14 @@ test('Yawn puts the target to sleep at the end of the next turn; Beat Up hits on
 	assert.equal(k.status, 'slp');
 	assert.match(b.lines.join('\n'), /Gholdengo took/);
 });
+
+test('Clangorous Soul costs a third of max HP and raises every stat', () => {
+	const A = [mk('Kommo-o', ['Clangorous Soul']), mk('Incineroar', ['Helping Hand']), mk('Heatran', ['Helping Hand']), mk('Garchomp', ['Helping Hand'])];
+	const B = [mk('Kingambit', ['Helping Hand']), mk('Gholdengo', ['Helping Hand']), mk('Farigiraf', ['Helping Hand']), mk('Whimsicott', ['Helping Hand'])];
+	const b = new Battle([A, B], [new Scripted([]), new Scripted([])], { seed: 1, log: true });
+	b.start();
+	const k = b.sides[0].active[0];
+	b.turn();
+	assert.equal(k.hp, k.maxhp - Math.floor(k.maxhp / 3));
+	assert.deepEqual([k.boosts.atk, k.boosts.def, k.boosts.spa, k.boosts.spd, k.boosts.spe], [1, 1, 1, 1, 1]);
+});

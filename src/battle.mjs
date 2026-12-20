@@ -824,6 +824,11 @@ export class Battle {
 			if (!any) this.log('  but it failed');
 			return;
 		}
+		case 'clangoroussoul':
+			// +1 to every stat for a third of max HP; fails at or below a third.
+			if (mon.hp <= Math.floor(mon.maxhp / 3)) return this.log('  but it failed');
+			this.damage(mon, Math.floor(mon.maxhp / 3), 'Clangorous Soul');
+			this.boost(mon, mv.boosts, mon); return;
 		case 'haze':
 			for (const m of this.allActive()) for (const s of Object.keys(m.boosts)) m.boosts[s] = 0;
 			this.log('  all stat changes were eliminated'); return;

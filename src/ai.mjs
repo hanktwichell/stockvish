@@ -17,7 +17,7 @@ import { Dex, toID } from './dex.mjs';
 import { makePokemon, calcDamage, isGrounded } from './damage.mjs';
 import { SCREEN_BREAKERS } from './battle.mjs';
 
-const SETUP = new Set(['calmmind', 'nastyplot', 'swordsdance', 'dragondance', 'bulkup', 'irondefense', 'coil', 'quiverdance', 'shellsmash', 'agility']);
+const SETUP = new Set(['calmmind', 'nastyplot', 'swordsdance', 'dragondance', 'bulkup', 'irondefense', 'coil', 'quiverdance', 'shellsmash', 'agility', 'clangoroussoul']);
 const PROTECT = new Set(['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'silktrap', 'burningbulwark']);
 const SPREAD = new Set(['allAdjacentFoes', 'allAdjacent']);
 const PIVOT = new Set(['uturn', 'flipturn', 'voltswitch', 'partingshot']);
@@ -535,6 +535,7 @@ export class HeuristicAI {
 			const safe = th.max < 45 && !th.koBy.length;
 			let s = (safe ? 32 : th.max < 70 ? 10 : -5) - 12 * cur;
 			if (id === 'dragondance' && ctx.foes.some(x => !ctx.faster(m, x))) s += 6;
+			if (id === 'clangoroussoul') s = m.hp > m.maxhp / 3 ? s + 8 - (th.max > 40 ? 20 : 0) : -50;
 			return { kind: 'move', move: id, score: s };
 		}
 		// Status-inflicting / stat-dropping moves aimed at foes
