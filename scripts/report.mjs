@@ -158,14 +158,19 @@ if (fs.existsSync(MEM) && fs.readdirSync(MEM).some(f => f.endsWith('.json'))) {
 	L('');
 	L('For a team, every legal single swap (any set from the gauntlet, our teams or `meta/sets-extra.txt`, for any member not kept fixed) is screened against the strongest half of the gauntlet under the pilot pool with light preparation. The best eight, and pairs from the best twelve, are replayed against all 17 lists on three new seeds with full preparation (`scripts/member-search.mjs`). A swap is adopted only if it also wins on fresh seeds.');
 	L('');
-	for (const f of fs.readdirSync(MEM).filter(f => f.endsWith('.json')).sort()) {
-		const r = JSON.parse(fs.readFileSync(path.join(MEM, f), 'utf8'));
+	// Earlier rounds sit in results/members/round<N>/; list each team's latest round first.
+	const rounds = fs.readdirSync(MEM).filter(d => /^round\d+$/.test(d)).sort().reverse();
+	const files = [...fs.readdirSync(MEM).filter(f => f.endsWith('.json')).map(f => ({ f, dir: MEM, round: '' })),
+		...rounds.flatMap(d => fs.readdirSync(path.join(MEM, d)).filter(f => f.endsWith('.json')).map(f => ({ f, dir: path.join(MEM, d), round: ` (${d.replace('round', 'round ')})` })))]
+		.sort((a, b) => a.f.localeCompare(b.f) || (a.round === '' ? -1 : b.round === '' ? 1 : b.round.localeCompare(a.round)));
+	for (const { f, dir, round } of files) {
+		const r = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 		const now = fs.existsSync(path.join(ROOT, 'teams', `${r.team}.txt`)) ? loadTeamFile(path.join(ROOT, 'teams', `${r.team}.txt`)).sets : [];
 		const onTeam = name => name.split(' + ').every(part => {
 			const m = part.match(/^(.+?) → (.+?) @ (.+?) \(/);
 			return m && m[1] !== m[2] && !now.some(s => s.species === m[1]) && now.some(s => s.species === m[2] && s.item === m[3]);
 		});
-		L(`### ${r.team}`);
+		L(`### ${r.team}${round}`);
 		L('');
 		L(`Kept fixed: ${r.keep.join(', ')}. Confirmation: ${r.confirm.games} games per list on seeds ${r.confirm.seeds.join(', ')}.`);
 		L('');

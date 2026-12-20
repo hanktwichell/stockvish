@@ -449,7 +449,7 @@ Kept fixed: Floette-Eternal, Incineroar, Rillaboom. Confirmation: 72 games per l
 | Garchomp → Terrakion @ Life Orb (sets-extra) + Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 60.0 | 63.1 | 61.6 |
 | Garchomp → Froslass @ Froslassite (g02-froslass-eleki-chomp) + Sneasler → Sneasler @ White Herb (gardevoir-trickroom) | 59.1 | 60.9 | 60.1 |
 
-### gardevoir-trickroom
+### gardevoir-trickroom (round 1)
 
 Kept fixed: Gardevoir, Indeedee-F, Sneasler. Confirmation: 72 games per list on seeds 5, 6, 7.
 
@@ -466,7 +466,7 @@ Kept fixed: Gardevoir, Indeedee-F, Sneasler. Confirmation: 72 games per list on 
 | Regidrago → Rillaboom @ Assault Vest (g01-zard-whimsicott) | 49.8 | 43.7 | 46.6 |
 | Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) + Gengar → Incineroar @ Sitrus Berry (floette-goodstuff) | 45.5 | 47.1 | 46.4 |
 
-### raichu-salamence-offense
+### raichu-salamence-offense (round 1)
 
 Kept fixed: Raichu, Salamence. Confirmation: 72 games per list on seeds 2, 3, 4.
 
@@ -483,7 +483,7 @@ Kept fixed: Raichu, Salamence. Confirmation: 72 games per list on seeds 2, 3, 4.
 | Sneasler → Arcanine-Hisui @ Focus Sash (salamence-kingambit-arcanine) | 56.0 | 59.8 | 58.0 |
 | Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Gholdengo → Basculegion @ Choice Scarf (floette-goodstuff) | 58.2 | 57.1 | 57.6 |
 
-### salamence-kingambit-arcanine
+### salamence-kingambit-arcanine (round 1)
 
 Kept fixed: Salamence, Kingambit, Arcanine-Hisui. Confirmation: 72 games per list on seeds 2, 3, 4.
 
@@ -500,7 +500,7 @@ Kept fixed: Salamence, Kingambit, Arcanine-Hisui. Confirmation: 72 games per lis
 | Sneasler → Annihilape @ Sitrus Berry (g12-latios-ape-veil) + Rillaboom → Terrakion @ Expert Belt (gardevoir-trickroom) | 55.4 | 54.3 | 54.8 |
 | Rillaboom → Gengar @ Gengarite (gardevoir-trickroom) | 57.2 | 52.2 | 54.5 |
 
-### sun-psyterrain-tailwind
+### sun-psyterrain-tailwind (round 1)
 
 Kept fixed: Charizard, Indeedee-F, Whimsicott. Confirmation: 72 games per list on seeds 2, 3, 4.
 
