@@ -1,0 +1,458 @@
+{
+ "games": 72,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "holdout": [
+  {
+   "id": "h01-maruki-whimsi-ghold-raichu",
+   "name": "Whimsicott / Gholdengo / Regidrago / Incineroar / Mega Raichu Y / Basculegion (Friday Fight Night 86 winner)"
+  },
+  {
+   "id": "h02-darxzy-zard-sun-tr",
+   "name": "Mega Charizard Y / Venusaur / Rhyperior / Farigiraf / Rillaboom / Sylveon sun + Trick Room (FFN86 runner-up)"
+  },
+  {
+   "id": "h03-braydenthe-staraptor-baxcalibur",
+   "name": "Mega Staraptor / Mega Raichu Y / Whimsicott / Gholdengo / Basculegion / Baxcalibur tailwind offense (METAVGC Arena #8 runner-up)"
+  },
+  {
+   "id": "h04-tzegu-ttar-sand",
+   "name": "Mega Tyranitar / Excadrill / Mega Staraptor / Milotic / Gholdengo / Sinistcha sand (METAVGC Arena #8 winner)"
+  },
+  {
+   "id": "h05-wbvg-rain-metagross",
+   "name": "Pelipper / Basculegion / Archaludon / Grimmsnarl / Mega Metagross / Scarf Garchomp rain (Chadweezy95 M-D runner-up)"
+  },
+  {
+   "id": "h06-disciplined-froslass-talonflame",
+   "name": "Mega Froslass / Sneasler / Rillaboom / Kingambit / Mega Garchomp Z / Talonflame (FFN86 top 8)"
+  },
+  {
+   "id": "h07-ibrahim-latias-mega",
+   "name": "Mega Latias / Heatran / Mega Raichu Y / Rillaboom / Kingambit / Basculegion (FFN86 top 8)"
+  },
+  {
+   "id": "h08-jspecs-psyterrain-tr",
+   "name": "Dragapult / Indeedee-F / Armarouge / Milotic / Mega Metagross / Mega Raichu Y Psychic Terrain + Trick Room (FFN86 top 4)"
+  }
+ ],
+ "rows": [
+  {
+   "id": "g02-froslass-eleki-chomp",
+   "ours": false,
+   "wr": 68.6,
+   "lo": 66.3,
+   "hi": 70.7,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 73.1,
+    "h02-darxzy-zard-sun-tr": 70.4,
+    "h03-braydenthe-staraptor-baxcalibur": 58.1,
+    "h04-tzegu-ttar-sand": 71.1,
+    "h05-wbvg-rain-metagross": 79.6,
+    "h06-disciplined-froslass-talonflame": 55.8,
+    "h07-ibrahim-latias-mega": 75,
+    "h08-jspecs-psyterrain-tr": 65.5
+   }
+  },
+  {
+   "id": "g03-froslass-eleki-sneasler",
+   "ours": false,
+   "wr": 67.7,
+   "lo": 65.5,
+   "hi": 69.9,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 77.5,
+    "h02-darxzy-zard-sun-tr": 70.4,
+    "h03-braydenthe-staraptor-baxcalibur": 64.1,
+    "h04-tzegu-ttar-sand": 67.1,
+    "h05-wbvg-rain-metagross": 72.7,
+    "h06-disciplined-froslass-talonflame": 49.3,
+    "h07-ibrahim-latias-mega": 75.5,
+    "h08-jspecs-psyterrain-tr": 65.3
+   }
+  },
+  {
+   "id": "salamence-kingambit-arcanine",
+   "ours": true,
+   "wr": 66.6,
+   "lo": 64.3,
+   "hi": 68.8,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 72.9,
+    "h02-darxzy-zard-sun-tr": 54.4,
+    "h03-braydenthe-staraptor-baxcalibur": 60.6,
+    "h04-tzegu-ttar-sand": 74.5,
+    "h05-wbvg-rain-metagross": 71.8,
+    "h06-disciplined-froslass-talonflame": 64.6,
+    "h07-ibrahim-latias-mega": 82.4,
+    "h08-jspecs-psyterrain-tr": 51.4
+   }
+  },
+  {
+   "id": "floette-goodstuff",
+   "ours": true,
+   "wr": 63.8,
+   "lo": 61.5,
+   "hi": 66,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 64.4,
+    "h02-darxzy-zard-sun-tr": 53.9,
+    "h03-braydenthe-staraptor-baxcalibur": 51.2,
+    "h04-tzegu-ttar-sand": 63.2,
+    "h05-wbvg-rain-metagross": 56.9,
+    "h06-disciplined-froslass-talonflame": 55.8,
+    "h07-ibrahim-latias-mega": 87.7,
+    "h08-jspecs-psyterrain-tr": 77.1
+   }
+  },
+  {
+   "id": "sun-psyterrain-tailwind",
+   "ours": true,
+   "wr": 63.8,
+   "lo": 61.5,
+   "hi": 66,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 60,
+    "h02-darxzy-zard-sun-tr": 76.9,
+    "h03-braydenthe-staraptor-baxcalibur": 70.8,
+    "h04-tzegu-ttar-sand": 61.1,
+    "h05-wbvg-rain-metagross": 59.3,
+    "h06-disciplined-froslass-talonflame": 67.8,
+    "h07-ibrahim-latias-mega": 47.5,
+    "h08-jspecs-psyterrain-tr": 67.1
+   }
+  },
+  {
+   "id": "raichu-salamence-offense",
+   "ours": true,
+   "wr": 61.5,
+   "lo": 59.2,
+   "hi": 63.8,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 66.9,
+    "h02-darxzy-zard-sun-tr": 59.3,
+    "h03-braydenthe-staraptor-baxcalibur": 52.3,
+    "h04-tzegu-ttar-sand": 51.9,
+    "h05-wbvg-rain-metagross": 76.4,
+    "h06-disciplined-froslass-talonflame": 61.6,
+    "h07-ibrahim-latias-mega": 61.1,
+    "h08-jspecs-psyterrain-tr": 62.7
+   }
+  },
+  {
+   "id": "g08-floette-basculegion",
+   "ours": false,
+   "wr": 60.6,
+   "lo": 58.3,
+   "hi": 62.9,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 71.1,
+    "h02-darxzy-zard-sun-tr": 49.5,
+    "h03-braydenthe-staraptor-baxcalibur": 53.5,
+    "h04-tzegu-ttar-sand": 58.6,
+    "h05-wbvg-rain-metagross": 56.3,
+    "h06-disciplined-froslass-talonflame": 40.5,
+    "h07-ibrahim-latias-mega": 80.3,
+    "h08-jspecs-psyterrain-tr": 75.5
+   }
+  },
+  {
+   "id": "g01-zard-whimsicott",
+   "ours": false,
+   "wr": 60.4,
+   "lo": 58.1,
+   "hi": 62.7,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 67.1,
+    "h02-darxzy-zard-sun-tr": 71.3,
+    "h03-braydenthe-staraptor-baxcalibur": 48.8,
+    "h04-tzegu-ttar-sand": 60.9,
+    "h05-wbvg-rain-metagross": 66.2,
+    "h06-disciplined-froslass-talonflame": 48.4,
+    "h07-ibrahim-latias-mega": 69.7,
+    "h08-jspecs-psyterrain-tr": 51.2
+   }
+  },
+  {
+   "id": "g10-heatran-mega-tr",
+   "ours": false,
+   "wr": 59.5,
+   "lo": 57.2,
+   "hi": 61.8,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 62.5,
+    "h02-darxzy-zard-sun-tr": 45.6,
+    "h03-braydenthe-staraptor-baxcalibur": 76.4,
+    "h04-tzegu-ttar-sand": 57.6,
+    "h05-wbvg-rain-metagross": 60.6,
+    "h06-disciplined-froslass-talonflame": 58.1,
+    "h07-ibrahim-latias-mega": 60,
+    "h08-jspecs-psyterrain-tr": 55.1
+   }
+  },
+  {
+   "id": "g04-raichu-salamence",
+   "ours": false,
+   "wr": 59.1,
+   "lo": 56.7,
+   "hi": 61.4,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 63.2,
+    "h02-darxzy-zard-sun-tr": 61.8,
+    "h03-braydenthe-staraptor-baxcalibur": 63.4,
+    "h04-tzegu-ttar-sand": 60.4,
+    "h05-wbvg-rain-metagross": 50.5,
+    "h06-disciplined-froslass-talonflame": 31.9,
+    "h07-ibrahim-latias-mega": 71.5,
+    "h08-jspecs-psyterrain-tr": 69.9
+   }
+  },
+  {
+   "id": "g07-floette-chomp-mega",
+   "ours": false,
+   "wr": 59.1,
+   "lo": 56.8,
+   "hi": 61.4,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 78.9,
+    "h02-darxzy-zard-sun-tr": 53.7,
+    "h03-braydenthe-staraptor-baxcalibur": 44.9,
+    "h04-tzegu-ttar-sand": 41.7,
+    "h05-wbvg-rain-metagross": 56.9,
+    "h06-disciplined-froslass-talonflame": 48.4,
+    "h07-ibrahim-latias-mega": 81.5,
+    "h08-jspecs-psyterrain-tr": 66.9
+   }
+  },
+  {
+   "id": "g17-rain-golisopod",
+   "ours": false,
+   "wr": 58.7,
+   "lo": 56.4,
+   "hi": 61,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 46.8,
+    "h02-darxzy-zard-sun-tr": 48.1,
+    "h03-braydenthe-staraptor-baxcalibur": 57.6,
+    "h04-tzegu-ttar-sand": 43.8,
+    "h05-wbvg-rain-metagross": 80.3,
+    "h06-disciplined-froslass-talonflame": 59.7,
+    "h07-ibrahim-latias-mega": 55.6,
+    "h08-jspecs-psyterrain-tr": 77.8
+   }
+  },
+  {
+   "id": "g11-salamence-basculegion",
+   "ours": false,
+   "wr": 58.1,
+   "lo": 55.8,
+   "hi": 60.4,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 56,
+    "h02-darxzy-zard-sun-tr": 54.6,
+    "h03-braydenthe-staraptor-baxcalibur": 49.8,
+    "h04-tzegu-ttar-sand": 66,
+    "h05-wbvg-rain-metagross": 64.1,
+    "h06-disciplined-froslass-talonflame": 41,
+    "h07-ibrahim-latias-mega": 72.9,
+    "h08-jspecs-psyterrain-tr": 60.4
+   }
+  },
+  {
+   "id": "g09-whimsi-floette-zard",
+   "ours": false,
+   "wr": 58,
+   "lo": 55.7,
+   "hi": 60.4,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 58.3,
+    "h02-darxzy-zard-sun-tr": 59,
+    "h03-braydenthe-staraptor-baxcalibur": 66.7,
+    "h04-tzegu-ttar-sand": 56.5,
+    "h05-wbvg-rain-metagross": 62.5,
+    "h06-disciplined-froslass-talonflame": 48.8,
+    "h07-ibrahim-latias-mega": 46.3,
+    "h08-jspecs-psyterrain-tr": 66.2
+   }
+  },
+  {
+   "id": "g15-raichu-regirock",
+   "ours": false,
+   "wr": 56.4,
+   "lo": 54,
+   "hi": 58.7,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 69,
+    "h02-darxzy-zard-sun-tr": 38.4,
+    "h03-braydenthe-staraptor-baxcalibur": 51.4,
+    "h04-tzegu-ttar-sand": 54.4,
+    "h05-wbvg-rain-metagross": 63.4,
+    "h06-disciplined-froslass-talonflame": 30.3,
+    "h07-ibrahim-latias-mega": 79.4,
+    "h08-jspecs-psyterrain-tr": 64.6
+   }
+  },
+  {
+   "id": "g06-salamence-arcanine",
+   "ours": false,
+   "wr": 54.7,
+   "lo": 52.4,
+   "hi": 57.1,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 67.8,
+    "h02-darxzy-zard-sun-tr": 50.9,
+    "h03-braydenthe-staraptor-baxcalibur": 53.7,
+    "h04-tzegu-ttar-sand": 62.7,
+    "h05-wbvg-rain-metagross": 50.9,
+    "h06-disciplined-froslass-talonflame": 25.9,
+    "h07-ibrahim-latias-mega": 71.8,
+    "h08-jspecs-psyterrain-tr": 54.2
+   }
+  },
+  {
+   "id": "g12-latios-ape-veil",
+   "ours": false,
+   "wr": 53.3,
+   "lo": 50.9,
+   "hi": 55.6,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 58.6,
+    "h02-darxzy-zard-sun-tr": 58.3,
+    "h03-braydenthe-staraptor-baxcalibur": 42.1,
+    "h04-tzegu-ttar-sand": 50.5,
+    "h05-wbvg-rain-metagross": 50,
+    "h06-disciplined-froslass-talonflame": 47.9,
+    "h07-ibrahim-latias-mega": 62.3,
+    "h08-jspecs-psyterrain-tr": 56.5
+   }
+  },
+  {
+   "id": "g05-camerupt-tr",
+   "ours": false,
+   "wr": 51.9,
+   "lo": 49.5,
+   "hi": 54.2,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 37.5,
+    "h02-darxzy-zard-sun-tr": 42.4,
+    "h03-braydenthe-staraptor-baxcalibur": 69,
+    "h04-tzegu-ttar-sand": 41.2,
+    "h05-wbvg-rain-metagross": 65.3,
+    "h06-disciplined-froslass-talonflame": 48.6,
+    "h07-ibrahim-latias-mega": 61.1,
+    "h08-jspecs-psyterrain-tr": 50
+   }
+  },
+  {
+   "id": "gardevoir-trickroom",
+   "ours": true,
+   "wr": 50.7,
+   "lo": 48.3,
+   "hi": 53,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 58.3,
+    "h02-darxzy-zard-sun-tr": 65.3,
+    "h03-braydenthe-staraptor-baxcalibur": 65.7,
+    "h04-tzegu-ttar-sand": 32.4,
+    "h05-wbvg-rain-metagross": 41.4,
+    "h06-disciplined-froslass-talonflame": 42.6,
+    "h07-ibrahim-latias-mega": 47.5,
+    "h08-jspecs-psyterrain-tr": 52.1
+   }
+  },
+  {
+   "id": "g14-zard-metagross-indeedee",
+   "ours": false,
+   "wr": 46.4,
+   "lo": 44.1,
+   "hi": 48.8,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 48.4,
+    "h02-darxzy-zard-sun-tr": 68.3,
+    "h03-braydenthe-staraptor-baxcalibur": 41.4,
+    "h04-tzegu-ttar-sand": 55.1,
+    "h05-wbvg-rain-metagross": 32.4,
+    "h06-disciplined-froslass-talonflame": 45.6,
+    "h07-ibrahim-latias-mega": 35.9,
+    "h08-jspecs-psyterrain-tr": 44.4
+   }
+  },
+  {
+   "id": "tyranitar-sand",
+   "ours": true,
+   "wr": 45.4,
+   "lo": 43,
+   "hi": 47.7,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 39.6,
+    "h02-darxzy-zard-sun-tr": 43.1,
+    "h03-braydenthe-staraptor-baxcalibur": 31.3,
+    "h04-tzegu-ttar-sand": 38.4,
+    "h05-wbvg-rain-metagross": 47.2,
+    "h06-disciplined-froslass-talonflame": 45.8,
+    "h07-ibrahim-latias-mega": 46.3,
+    "h08-jspecs-psyterrain-tr": 71.3
+   }
+  },
+  {
+   "id": "g13-sun-rain-swampert",
+   "ours": false,
+   "wr": 45.3,
+   "lo": 43,
+   "hi": 47.7,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 47.5,
+    "h02-darxzy-zard-sun-tr": 45.8,
+    "h03-braydenthe-staraptor-baxcalibur": 49.8,
+    "h04-tzegu-ttar-sand": 49.1,
+    "h05-wbvg-rain-metagross": 64.4,
+    "h06-disciplined-froslass-talonflame": 27.1,
+    "h07-ibrahim-latias-mega": 22.2,
+    "h08-jspecs-psyterrain-tr": 56.9
+   }
+  },
+  {
+   "id": "g16-gardevoir-gengar-tr",
+   "ours": false,
+   "wr": 41,
+   "lo": 38.7,
+   "hi": 43.3,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 52.8,
+    "h02-darxzy-zard-sun-tr": 39.1,
+    "h03-braydenthe-staraptor-baxcalibur": 35.4,
+    "h04-tzegu-ttar-sand": 22,
+    "h05-wbvg-rain-metagross": 46.5,
+    "h06-disciplined-froslass-talonflame": 38.9,
+    "h07-ibrahim-latias-mega": 43.5,
+    "h08-jspecs-psyterrain-tr": 49.8
+   }
+  }
+ ]
+}
