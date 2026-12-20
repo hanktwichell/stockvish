@@ -1,6 +1,6 @@
 'use strict';
 // A harness player that asks the Rust engine (target/release/engine) for each decision.
-// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE][:h=FILE][:w=FILE][:pick=mix|max|br][:pvpick=mix|max][:pv=MS][:crn][:bring]" (dK: K guesses at hidden sets; u=FILE: priors other
+// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE][:h=FILE][:w=FILE][:pick=mix|max|br][:pvpick=mix|max][:pv=MS][:crn][:bring][:pn]" (dK: K guesses at hidden sets; u=FILE: priors other
 // than data/usage.json; h=FILE: a human policy file; w=FILE: a value network file) e.g. eng:500:ots:t1. One engine
 // process per player object. "SPEC_A|SPEC_B" plays an A/B test: one arm drawn at random per game (ctx.memo.arm).
 // The engine's choice is checked against the request's legal options per slot; an illegal slot falls back to the
@@ -110,6 +110,7 @@ function single(spec) {
     else if (p.startsWith('pvpick=')) env.VGC_PICK_PREVIEW = p.slice(7);   // mix | max: the same for team preview
     else if (p === 'crn') env.VGC_CRN = '1';   // common random numbers in the search's samples
     else if (p === 'bring') env.VGC_BRING = '1';   // the preview model's odds for the opponent's unseen picks
+    else if (p === 'pn') env.VGC_PREVIEW_NET = '1';   // the preview search reads the human preview network
   }
   const eng = new Engine(env);
   const stats = {fallbacks: 0, decisions: 0, errors: 0};
