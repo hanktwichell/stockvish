@@ -162,6 +162,44 @@ async function waitForServer() {
       await page.selectOption('#engine', 'rust');
     }
 
+    // 6. Compare engines (when the Rust engine is there): both searches side by side.
+    if (await page.locator('#compare-engines:not(.hidden)').count()) {
+      await page.click('#compare-engines');
+      await page.waitForSelector('#move-results h2:has-text("Engines compared")', { timeout: 240000 });
+      assert.equal(await page.locator('#move-results .result-grid table').count(), 2, 'both engines listed');
+      console.log(`  compare engines: ${(await page.locator('#move-results .recommend').innerText()).trim()}`);
+    }
+
+    // 7. Share position: the link opens the same board and teams in a fresh browser.
+    await page.click('text=Battle Assistant');
+    await page.locator('#turn').fill('5');
+    await page.locator('#turn').dispatchEvent('change');
+    await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.__copied = t; } }, configurable: true }); });
+    await page.click('#share-position');
+    await page.waitForFunction(() => window.__copied);
+    const link = await page.evaluate(() => window.__copied);
+    assert.match(link, /#pos=[\w-]+$/, 'share link');
+    const ctx2 = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
+    const page2 = await ctx2.newPage();
+    page2.on('pageerror', e => errors.push('shared page: ' + e.message));
+    await page2.goto(link);
+    await page2.waitForSelector('#board-card:not(.hidden) .notice', { timeout: 60000 });
+    assert.equal(await page2.locator('#turn').inputValue(), '5', 'shared board keeps the turn');
+    const sameActive = await page.evaluate(() => JSON.stringify(S.board)) === await page2.evaluate(() => JSON.stringify(S.board));
+    assert.ok(sameActive, 'shared board is identical');
+    assert.ok(!(await page2.evaluate(() => location.hash)), 'link hash cleared after opening');
+    console.log(`  share position: ${link.length}-character link opens the same board`);
+    await ctx2.close();
+
+    // 8. Opponent notes: kept per opponent team across reloads.
+    await page.locator('#opp-notes-wrap summary').click();
+    await page.fill('#opp-notes', 'Leads Kingambit + Basculegion; Protects turn 2.');
+    await page.waitForTimeout(700);
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('#opp-notes')?.value.includes('Kingambit'), null, { timeout: 60000 });
+    assert.ok(await page.locator('#opp-notes-wrap[open]').count(), 'notes open when the team has some');
+    console.log('  opponent notes: kept for this team after a reload');
+
     assert.deepEqual(errors, [], 'no page errors');
     console.log(SITE ? 'Web build test passed.' : 'UI test passed.');
   } finally {

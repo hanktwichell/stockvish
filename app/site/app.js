@@ -86,11 +86,14 @@ async function init() {
   $('#opp-paste').value = localStorage.getItem('vgc.oppPaste') || '';
   try { S.opp.species = JSON.parse(localStorage.getItem('vgc.oppSpecies')) || S.opp.species; } catch { /* ignore */ }
   try { S.opp.itemHints = JSON.parse(localStorage.getItem('vgc.oppHints')) || {}; } catch { /* ignore */ }
+  S.sheets = localStorage.getItem('vgc.sheets') === 'closed' ? 'closed' : 'open';
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
 
   sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); });
   $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; renderSheetsMode(); parseOpp(); }));
+  $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; localStorage.setItem('vgc.sheets', S.sheets); renderSheetsMode(); parseOpp(); }));
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -106,6 +109,9 @@ async function init() {
   $('#player-name').addEventListener('keydown', e => { if (e.key === 'Enter') reviewPlayer(); });
   $('#player-name').value = localStorage.getItem('vgc.player') || '';
   $('#next-turn').addEventListener('click', nextTurn);
+  $('#share-position').addEventListener('click', sharePosition);
+  $('#compare-engines').addEventListener('click', compareEngines);
+  $('#opp-notes').addEventListener('input', debounce(saveOppNotes, 400));
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
 
@@ -124,8 +130,9 @@ async function init() {
 
   renderSheetsMode();
   await loadSpecies();
-  parseMine();
-  parseOpp();
+  // A shared position (#pos=...) replaces the teams and board; otherwise pick up where we left off.
+  if (location.hash.startsWith('#pos=')) await openSharedPosition(location.hash.slice(5));
+  else { parseMine(); parseOpp(); }
 }
 
 function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -229,6 +236,7 @@ async function parseOpp() {
       const r = await api('/api/parse-team', { format: S.format, paste });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       teamStrip($('#opp-team'), r.summaries);
+      renderOppNotes();
     } else {
       const species = S.opp.species.filter(Boolean);
       if (!species.length) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
@@ -237,10 +245,44 @@ async function parseOpp() {
       const r = await api('/api/likely-sets', { format: S.format, species, known: species.map(sp => (hints[sp] ? { item: hints[sp] } : {})) });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats)</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
+      renderOppNotes();
     }
   } catch (e) {
     $('#opp-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
   }
+}
+
+/* ---------------- opponent notes ---------------- */
+
+/**
+ * Notes on an opponent's team (their leads, sets they revealed, habits), kept in this browser and
+ * keyed by the team's six species, so they come back when the same team shows up again: game 2 of
+ * a Bo3, or the same player later in a tournament.
+ */
+const oppNotesKey = () => {
+  const names = S.opp.team.length ? S.opp.team.map(t => t.species) : S.opp.species.filter(Boolean);
+  return names.length ? `${S.format}:${names.map(baseId).sort().join(',')}` : '';
+};
+const allOppNotes = () => { try { return JSON.parse(localStorage.getItem('vgc.oppNotes')) || {}; } catch { return {}; } };
+function renderOppNotes() {
+  const key = oppNotesKey();
+  $('#opp-notes-wrap').classList.toggle('hidden', !key);
+  if (!key) return;
+  S.oppNotesKey = key;
+  const n = allOppNotes()[key];
+  $('#opp-notes').value = n?.text || '';
+  $('#opp-notes-status').textContent = n?.text ? `saved ${new Date(n.at).toLocaleDateString()}` : '';
+  // Seen this team before: open the notes so they're not missed.
+  if (n?.text) $('#opp-notes-wrap').open = true;
+}
+function saveOppNotes() {
+  const key = S.oppNotesKey;
+  if (!key) return;
+  const all = allOppNotes();
+  const text = $('#opp-notes').value;
+  if (text.trim()) all[key] = { text, at: Date.now() }; else delete all[key];
+  localStorage.setItem('vgc.oppNotes', JSON.stringify(all));
+  $('#opp-notes-status').textContent = text.trim() ? 'saved' : '';
 }
 
 /* ---------------- replay import ---------------- */
@@ -529,6 +571,7 @@ async function applyReplayTurn() {
     localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
   }
   $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
   renderSheetsMode();
   await parseOpp();
 
@@ -673,6 +716,7 @@ function setOpponent({ paste, species, items }) {
     localStorage.setItem('vgc.oppHints', JSON.stringify(S.opp.itemHints));
   }
   $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
   renderSheetsMode();
   parseOpp();
   showTab('battle');
@@ -1120,6 +1164,7 @@ async function whyLines(labels) {
 
 function renderEngineField() {
   $('#engine-field').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
+  $('#compare-engines').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
 }
 const useRust = () => S.rustAvailable && fmt()?.champions && $('#engine').value === 'rust';
 /** The engine a game or player review asks for: the engine picker's choice, when it applies to that regulation. */
@@ -1345,6 +1390,154 @@ async function rustBestMove() {
         <p class="muted small">How people tend to play here, from the Engine project's model of human play (no search).</p>
       </div>` : ''}
     </div>
+  </div>`;
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ---------------- share a position ---------------- */
+
+const b64url = bytes => { let t = ''; for (const x of bytes) t += String.fromCharCode(x); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const fromB64url = str => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function deflate(text) {
+  return new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+}
+async function inflate(bytes) {
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+}
+
+/** The teams, sheets and board as a link (#pos=...): everything travels in the link, nothing is uploaded. */
+async function sharePosition() {
+  if (!S.board) return;
+  const pos = {
+    v: 1, format: S.format, sheets: S.sheets, my: $('#my-paste').value,
+    ...(S.sheets === 'open' ? { opp: $('#opp-paste').value } : { species: S.opp.species, hints: S.opp.itemHints || {} }),
+    board: S.board,
+  };
+  const url = `${location.origin}${location.pathname}#pos=${b64url(await deflate(JSON.stringify(pos)))}`;
+  const status = $('#share-status');
+  try {
+    await navigator.clipboard.writeText(url);
+    status.textContent = 'Link copied.';
+  } catch {
+    // No clipboard access (an insecure origin, or the browser said no): show the link to copy by hand.
+    status.innerHTML = `<input class="share-link" readonly value="${esc(url)}">`;
+    $('.share-link', status).select();
+  }
+  status.title = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)
+    ? 'This link opens this computer\'s Stockvish, so it works for others only on the same network. Links from the web version work anywhere.' : '';
+  setTimeout(() => { if (status.textContent === 'Link copied.') status.textContent = ''; }, 4000);
+}
+
+/** Open a position from a link: its teams and board replace the current ones. */
+async function openSharedPosition(packed) {
+  let pos;
+  try {
+    pos = JSON.parse(await inflate(fromB64url(packed)));
+    if (pos.v !== 1 || !pos.board) throw new Error('unknown link version');
+  } catch (e) {
+    document.querySelector('main').insertAdjacentHTML('afterbegin', `<div class="card error">That position link is damaged or from a newer Stockvish (${esc(e.message)}).</div>`);
+    parseMine(); parseOpp();
+    return;
+  }
+  if (S.formats.some(f => f.id === pos.format) && pos.format !== S.format) {
+    S.format = pos.format;
+    $('#format').value = S.format;
+    localStorage.setItem('vgc.format', S.format);
+    renderEngineField();
+    await loadSpecies();
+  }
+  S.sheets = pos.sheets === 'closed' ? 'closed' : 'open';
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  localStorage.setItem('vgc.sheets', S.sheets);
+  $('#my-paste').value = pos.my || '';
+  localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+  if (S.sheets === 'open') {
+    $('#opp-paste').value = pos.opp || '';
+    localStorage.setItem('vgc.oppPaste', $('#opp-paste').value);
+  } else {
+    S.opp.species = [...(pos.species || []), '', '', '', '', '', ''].slice(0, 6);
+    S.opp.itemHints = pos.hints || {};
+    localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
+    localStorage.setItem('vgc.oppHints', JSON.stringify(S.opp.itemHints));
+  }
+  renderSheetsMode();
+  await parseMine();
+  await parseOpp();
+  S.board = pos.board;
+  $('#board-card').classList.remove('hidden');
+  showTab('battle');
+  renderBoard();
+  // The link has done its job: a reload shouldn't bring it back over later changes.
+  history.replaceState(null, '', location.pathname + location.search);
+  $('#board-card').insertAdjacentHTML('afterbegin', `<p class="notice small">Opened a shared position (turn ${Number(S.board.turn) || 1}). Teams saved in this browser are unchanged.</p>`);
+  $('#board-card').scrollIntoView();
+}
+
+/* ---------------- compare engines ---------------- */
+
+/**
+ * Both engines on the same board: the Engine project's simulator (Rust) and Stockvish's own search,
+ * side by side, with where they agree. A disagreement is a position worth a closer look.
+ */
+async function compareEngines() {
+  const out = $('#move-results');
+  out.innerHTML = '';
+  const button = $('#compare-engines');
+  button.disabled = true;
+  const ms = rustMs();
+  let rust, ts, pos;
+  try {
+    const board = engineBoard();
+    const policy = await humanPolicy();
+    pos = await api('/api/engine-position', { board });
+    const rustRun = askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top: 30 }, 0)
+      .then(r => { if (r.error) throw new Error(r.error); return r; });
+    [rust, ts] = await Promise.all([rustRun, runJob('/api/jobs/move', { board, quality: $('#quality').value, policy }, $('#move-progress'), null)]);
+  } catch (e) {
+    out.innerHTML = `<div class="card error">${esc(e.message)}</div>`;
+    return;
+  } finally {
+    button.disabled = false;
+  }
+  const key = labels => labels.join(' / ');
+  const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
+  // Rust: its recommendation first, then by win chance; merged by label (targets can read the same).
+  const chosen = canonicalChoice(rust.choice);
+  const rRows = [];
+  for (const [c, v] of [...(rust.values || [])].sort((a, b) => (canonicalChoice(b[0]) === chosen) - (canonicalChoice(a[0]) === chosen) || b[1] - a[1])) {
+    const labels = labelsOf(c);
+    if (!rRows.some(x => key(x.labels) === key(labels))) rRows.push({ labels, win: Math.round(v * 1000) / 10 });
+  }
+  const tRows = ts.best;
+  const rTop = rRows[0], tTop = tRows[0];
+  const rRank = new Map(rRows.map((x, i) => [key(x.labels), i]));
+  const tRank = new Map(tRows.map((x, i) => [key(x.labels), i]));
+  const agree = key(rTop.labels) === key(tTop.labels);
+  // Per Pokémon: do the two picks give it the same action?
+  const sameMon = rTop.labels.filter(l => tTop.labels.includes(l)).length;
+  const lines = labels => labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('');
+  const where = (rank, name) => rank === undefined ? `not in ${name}'s top ${name === 'Rust' ? rRows.length : tRows.length}` : `#${rank + 1} for ${name}`;
+  const both = (labels, other) => other.has(key(labels)) ? ` <span class="tag both" title="Also in the other engine's list (#${other.get(key(labels)) + 1})">both #${other.get(key(labels)) + 1}</span>` : '';
+  out.innerHTML = `<div class="card">
+    <h2>Engines compared — turn ${S.board.turn}</h2>
+    ${agree
+      ? `<p class="recommend">Both engines pick ${rTop.labels.map(l => `<b>${esc(l)}</b>`).join(' + ')}</p>`
+      : `<p class="recommend">The engines disagree${sameMon ? ` on ${rTop.labels.length - sameMon} of ${rTop.labels.length} Pokémon` : ''}. Rust's pick is ${where(tRank.get(key(rTop.labels)), 'Stockvish')}; Stockvish's is ${where(rRank.get(key(tTop.labels)), 'Rust')}.</p>`}
+    <div class="result-grid">
+      <div>
+        <h3>Rust engine <span class="muted small">win chance ${Math.round(rust.value * 1000) / 10}%</span></h3>
+        <table><tr><th>Play</th><th class="num">Win chance</th></tr>
+        ${rRows.slice(0, 6).map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${lines(a.labels)}${both(a.labels, tRank)}</td><td class="num">${a.win}%</td></tr>`).join('')}
+        </table>
+      </div>
+      <div>
+        <h3>Stockvish TS <span class="muted small">position ${tTop.score}</span></h3>
+        <table><tr><th>Play</th><th class="num">Position</th><th class="num">Mix</th></tr>
+        ${tRows.slice(0, 6).map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${lines(a.labels)}${both(a.labels, rRank)}</td><td class="num">${a.score}</td><td class="num">${a.mix}%</td></tr>`).join('')}
+        </table>
+      </div>
+    </div>
+    <p class="muted small">Rust = the Engine project's simulator (${(rust.sims || 0).toLocaleString()} simulations, ${(ms / 1000).toFixed(1)}s); its win chance is against the opponent's predicted play. Stockvish TS = this app's own search (${ts.sims.toLocaleString()} simulations, ${(ts.ms / 1000).toFixed(1)}s); position is the expected board score after the turn (50 = even). The scales differ, so compare the orderings, not the numbers. On the benchmark the Rust engine agrees with top players more often; when the two disagree, it's a close or tricky turn. “Find best move” gives either engine's full card.</p>
   </div>`;
   out.scrollIntoView({ behavior: 'smooth' });
 }

@@ -28,7 +28,7 @@ Principles:
   - Replay or log import (see the roadmap) should fill the board, not bypass it.
 
 - **Phones.** Below 640 px the layout goes to one column: rows wrap, the header stops being sticky, and wide tables scroll inside their cards. The server listens on 127.0.0.1 unless `HOST` is set, so using it from a phone is an explicit opt-in (`HOST=0.0.0.0`). There is no auth, so the README warns to do this only on a trusted network.
-- **Local-first storage.** Saved teams, the last pasted teams and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
+- **Local-first storage.** Saved teams, the last pasted teams, the sheets mode, opponent notes and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
 
 ## Brand
 
@@ -340,3 +340,9 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - the Team Finder
 - `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
+
+## Sharing, comparing, notes
+
+- **Position links.** `#pos=` + base64url of the deflate-compressed JSON `{v: 1, format, sheets, my, opp | species + hints, board}`. The board is the page's own board object, so a link restores exactly what was on screen. A typical link is about 1.7 KB, well within what browsers and chat apps accept. Opening one replaces the current pastes (saved teams are untouched), then clears the hash so a reload doesn't bring it back over later edits. Nothing goes to a server: the web build has none, and the link only needs the page.
+- **Compare engines.** The Rust worker (slot 0) and the TS move job run at once, after the quick human-policy call the TS search uses as a prior. Plays are matched by their labels, so "both #3" means the other engine ranks the same play third. The two scales differ (win chance vs position score), so the card compares orderings, not numbers.
+- **Opponent notes.** Keyed by regulation plus the opponent's six base species, sorted. A team with a different Mega or set still matches, which is the point for closed sheets. Notes open by themselves when the team has some.
