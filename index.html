@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stockvish · VGC engine</title>
 <meta name="description" content="Stockvish is an engine for Pokémon VGC doubles: team building, team preview, best move and game review.">
-<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
-<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="app/web/img/icon-32.png">
+<link rel="apple-touch-icon" href="app/web/img/icon-180.png">
 <style>
   :root {
     --bg: #0f1419; --panel: #171e26; --panel-2: #1e2731; --line: #2b3643;
@@ -100,7 +100,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./">
-      <img src="img/dracovish.png" alt="">
+      <img src="app/web/img/dracovish.png" alt="">
       <span class="wordmark">Stock<b>vish</b></span>
     </a>
     <span class="tagline">VGC engine</span>
@@ -123,14 +123,14 @@
         <a class="btn" href="#run">Run the app</a>
       </div>
     </div>
-    <div class="art"><img src="img/icon-512.png" alt="Stockvish icon: Dracovish beside a chess engine's eval bar"></div>
+    <div class="art"><img src="app/web/img/icon-512.png" alt="Stockvish icon: Dracovish beside a chess engine's eval bar"></div>
   </div>
 
   <div class="stats" aria-label="Engine numbers">
-    <div class="stat"><div class="n">99.98%</div><div class="l">of 12,000 random games played identically to Pokémon Showdown's Champions simulator</div></div>
+    <div class="stat"><div class="n">99.98%</div><div class="l">of 12,000 random-choice test games played identically to Pokémon Showdown's Champions simulator</div></div>
     <div class="stat"><div class="n">~9,000</div><div class="l">self-play games a second on the Rust simulator</div></div>
-    <div class="stat"><div class="n">92.5%</div><div class="l">wins against a strong heuristic player, with real tournament teams</div></div>
-    <div class="stat"><div class="n">~70,000</div><div class="l">logged ladder games behind its model of how people play</div></div>
+    <div class="stat"><div class="n">92.5%</div><div class="l">wins against a heuristic bot in simulated games, with real tournament teams</div></div>
+    <div class="stat"><div class="n">~70,000</div><div class="l">public Showdown games between people, studied to model how players choose</div></div>
   </div>
 
   <section id="projects">

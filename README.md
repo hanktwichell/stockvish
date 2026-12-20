@@ -35,8 +35,9 @@ cd teambuilder && npm test && npm run validate
 
 ## Website
 
-The project site is published with GitHub Pages from `site/` by `.github/workflows/pages.yml`: an overview, the team
-ratings from `teambuilder/` and the engine's in-browser game review from `engine/web/`.
+GitHub Pages serves this repository from `main` as it is: [`index.html`](index.html) is the overview, `/teams/` opens the
+team ratings (`teambuilder/site/index.html`) and `/review/` is the engine's game review in the browser, built from
+`engine/web/` by `scripts/build-review.sh` and committed.
 
 ## History
 
