@@ -157,6 +157,12 @@ async function waitForServer() {
       await page.evaluate(v => { const t = document.querySelector('#my-paste'); t.value = v; t.dispatchEvent(new Event('input')); }, before);
       await page.waitForTimeout(800);
     } else console.log('  swaps: none better by the model');
+    // Beat their team: teams built against the Battle Assistant's opponent.
+    await page.click('#beat-team');
+    await page.waitForSelector('#finder-results .notice:has-text("Teams built to beat")', { timeout: 300000 });
+    const counters = await page.locator('#finder-results .team-card').count();
+    assert.ok(counters >= 2, 'counter teams found');
+    console.log(`  beat their team: ${counters} teams, best ${(await page.locator('#finder-results .team-card .big-num').first().innerText())} vs them`);
 
     // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
     if (await page.locator('#curated .event-table').count()) {

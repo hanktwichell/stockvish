@@ -100,7 +100,8 @@ async function init() {
   $('#my-delete').addEventListener('click', deleteSavedTeam);
   renderSavedTeams();
   $('#opp-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.oppPaste', $('#opp-paste').value); parseOpp(); }, 400));
-  $('#find-teams').addEventListener('click', findTeams);
+  $('#find-teams').addEventListener('click', () => findTeams());
+  $('#beat-team').addEventListener('click', () => findTeams(true));
   $('#test-team').addEventListener('click', testMyTeam);
   $('#analyse-preview').addEventListener('click', analysePreview);
   $('#best-move').addEventListener('click', bestMove);
@@ -705,20 +706,27 @@ async function applyReplayTurn() {
 
 /* ---------------- team finder ---------------- */
 
-async function findTeams() {
+/** Find teams for the regulation, or (target) teams built to beat the Battle Assistant's opponent. */
+async function findTeams(target = false) {
   const split = s => s.split(',').map(x => x.trim()).filter(Boolean);
   const out = $('#finder-results');
+  if (target && !S.opp.team.length) {
+    out.innerHTML = `<div class="card error">Enter the opponent's team in the Battle Assistant first (their sheet, or their six Pokémon on closed sheets); this finds teams that beat it.</div>`;
+    return;
+  }
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, include: split($('#include').value), exclude: split($('#exclude').value) }, $('#finder-progress'), $('#find-teams'));
+    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, include: split($('#include').value), exclude: split($('#exclude').value), target: target ? S.opp.team : undefined }, $('#finder-progress'), target ? $('#beat-team') : $('#find-teams'));
   } catch { return; }
   const src = r.source;
-  out.innerHTML = `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s</p>` +
+  const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
+  out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): scored mostly against that team, with a little of the wider metagame, then ${Math.round(r.games / Math.max(1, r.teams.length))} simulated games each against it.</p>` : '') +
+    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s</p>` +
     r.teams.map((t, i) => `
     <div class="team-card">
       <div class="head">
-        <div><span class="muted">#${i + 1}</span> <span class="big-num">${t.winRate}%</span> <span class="muted small">win rate vs metagame teams</span></div>
+        <div><span class="muted">#${i + 1}</span> <span class="big-num">${t.winRate}%</span> <span class="muted small">${vs}</span></div>
         <div class="row">
           <button class="small" data-copy="${i}">Copy team</button>
           <button class="small" data-use="${i}">Use as my team</button>

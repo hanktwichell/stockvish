@@ -64,6 +64,8 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 - **Every matchup**, worst first, naming each tournament team's player, placing and event
 - **Swaps worth trying:** the three single swaps the model likes best, each played against the same teams, with the win-rate change and which threats the newcomer answers. **Use this version** puts it under **Your team**.
 
+**Beat their team** searches for teams built to beat the opponent in the Battle Assistant, e.g. the event winner you expect to face (their open sheet, or their likeliest sets on closed sheets). Teams are scored mostly against that team, with a little of the wider metagame so they stay playable, then each plays 16+ simulated games against it.
+
 **Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
 
 - **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
