@@ -101,7 +101,7 @@ Whatever is committed on `main` is live within a minute or two.
 | `/` | Overview | `index.html` | Integrator |
 | `/review/` | Game review in the browser | `review/`, built from `engine/web/` by `scripts/build-review.sh` | Engine (source), integrator (rebuild) |
 | `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
-| `/app/` → `/app/site/` (step 4) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
+| `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
 | `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
 
 - Pages use relative URLs only: the site lives under `/vgc-engine/`.
