@@ -84,6 +84,15 @@
      if (g.player.endGame && g.ctx) {
        try { await g.player.endGame(g.ctx, {winner, turns: rec.turns, room: g.room}); } catch {}
      }
+@@ -490,7 +518,7 @@
+       }
+       if (!this.closed) try { this.send(`|/leave ${g.room}`); } catch {}
+     }, 8000);
+-    this.results.push(rec);
++    this.results.push({...rec, arm: (g.ctx && g.ctx.memo.arm) || null});
+     this.log(`[${g.room}] ${result} vs ${rec.opponent} in ${rec.turns} turns` +
+       (g.errors.length ? ` (${g.errors.length} rejected choices)` : ''));
+     this.games.delete(g.room);
 @@ -524,6 +552,10 @@
      if (k === '--player') a.player = v();
      else if (k === '--team') a.team = v();
