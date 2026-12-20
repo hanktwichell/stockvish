@@ -1,0 +1,158 @@
+|t:|1797790572
+|gametype|doubles
+|player|p1|Opponent|169|1600
+|player|p2|Stockvishy|101|1612
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797790578
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1797790588
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Basculegion|74/100|[from] Recoil
+|move|p1b: Floette|Draining Kiss|p2a: Farigiraf
+|-damage|p2a: Farigiraf|139/226
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797790590
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1797790593
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|134/168
+|-damage|p1a: Basculegion|68/100|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1797790596
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Kingambit|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|84/100
+|move|p2a: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|6/100
+|move|p1a: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|95/207
+|-damage|p1a: Basculegion|0 fnt|[from] Recoil
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1797790601
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1797790605
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|51/207
+|move|p2a: Dragonite|Heat Wave|p1b: Kingambit|[miss]
+|-miss|p2a: Dragonite|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1797790608
+|switch|p1a: Floette|Floette-Mega, L50, F|100/100
+|-ability|p1a: Floette|Fairy Aura
+|turn|5
+|
+|t:|1797790612
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|8/207
+|move|p2a: Dragonite|Heat Wave|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|30/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797790614
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Floette|Dazzling Gleam|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1797790616
+|switch|p2a: Farigiraf|Farigiraf, L50, F|139/226
+|turn|7
+|
+|t:|1797790618
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|8
+|
+|t:|1797790620
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

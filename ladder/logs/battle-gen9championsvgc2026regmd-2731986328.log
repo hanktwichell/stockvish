@@ -1,0 +1,158 @@
+|t:|1797791006
+|gametype|doubles
+|player|p1|Opponent|101|1444
+|player|p2|Stockvishy|101|1512
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797791008
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797791011
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|145/173
+|move|p2b: Incineroar|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|83/100
+|move|p1a: Salamence|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|91/173
+|-damage|p2b: Incineroar|88/172
+|cant|p2a: Floette|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797791015
+|move|p1b: Sneasler|Gunk Shot|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1a: Salamence|Hyper Voice|p2a: Floette
+|-damage|p2a: Floette|25/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Sneasler|16/100
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1797791016
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797791018
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Sneasler|Gunk Shot|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|119/205
+|-status|p2a: Basculegion|psn
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|14/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|55/187
+|
+|-heal|p1b: Sneasler|22/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|66/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|131/205 psn|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|20/100y|[from] Grassy Terrain
+|-damage|p2a: Basculegion|106/205 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797791021
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p2a: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Sneasler|Dire Claw|p1a: Heatran
+|-immune|p1a: Heatran
+|
+|-heal|p2b: Sneasler|77/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|118/205 psn|[from] Grassy Terrain
+|-damage|p2a: Basculegion|93/205 psn|[from] psn
+|upkeep
+|
+|t:|1797791021
+|switch|p1b: Rillaboom|Rillaboom, L50, M|20/100y
+|turn|5
+|
+|t:|1797791024
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|31/100
+|move|p1a: Heatran|Heat Wave|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|46/205 psn
+|
+|-heal|p2b: Sneasler|88/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|58/205 psn|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|26/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|37/100|[from] Grassy Terrain
+|-damage|p2a: Basculegion|33/205 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797791026
+|move|p2a: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy
