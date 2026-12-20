@@ -208,13 +208,12 @@ export const TEAMS = [
 	{
 		id: 'salamence-kingambit-arcanine',
 		name: 'Mega Salamence / Kingambit / Arcanine-Hisui',
-		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners; Specs Gholdengo and Annihilape over the source list\'s Mega Raichu-Y and Sneasler.',
+		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners; Annihilape over the source list\'s Sneasler, Brick Break on Kingambit and bulkier Arcanine and Rillaboom; the source list\'s Mega Raichu-Y and Draco Meteor Salamence, which our simulator had replaced, are back after the Engine check (Dec 20).',
 		members: [
 			{
-				tune: true,
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Dragon Pulse', 'Tailwind', 'Protect'] },
-				notes: 'Dragon Pulse over Draco Meteor (Dec 2026 move and item search, results/edits/salamence-kingambit-arcanine.md): every replacement for Draco Meteor screened positive, and in a whole-team test on fresh seeds Dragon Pulse went 59.5% → 62.5% against the strongest half and 61.2% → 62.3% against the weakest (Brick Break: 62.9% / 59.4%). The Raichu team\'s Salamence made the same change.',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+				notes: 'The source list\'s set. Dragon Pulse (Dec 2026 move search in this simulator) was undone after the Engine check: one change at a time on 30 unseen lists, Dragon Pulse took the source list from 60.7% to 56.7% (results/engine/kingambit-ablation.md), and the Raichu team showed the same.',
 			},
 			{
 				tune: true,
@@ -223,9 +222,9 @@ export const TEAMS = [
 				notes: 'Replaced Fake Out Sneasler (Dec 2026 member search, results/members/salamence-kingambit-arcanine.md): against the strongest half of the gauntlet 58.9% → 64.7%, then 59.3% → 62.0% on fresh seeds (pilot pool; all 17 lists 58.6% → 62.4% and 59.0% → 60.7%). Fighting/Ghost is immune to Fake Out and Extreme Speed, a second Defiant punishes Intimidate, and Rage Fist grows every time it is hit. Set from the Latios / Annihilape veil list.',
 			},
 			{
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
-					sps: { hp: 32, def: 2, spa: 32 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				notes: 'Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass. Modest 32 HP / 32 SpA over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread (Dec 2026 spread search with Annihilape in, results/spreads/salamence-kingambit-arcanine.md): +1.3 on confirmation, then against the strongest half 57.7% → 62.7% in a whole-team test on fresh seeds (weakest half 61.1% → 61.2%).',
+				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Zap Cannon', 'Focus Blast', 'Fake Out', 'Protect'] },
+				notes: 'The source list\'s Mega Raichu-Y, back in place of Specs Gholdengo after the Engine check (Dec 20). In this simulator Gholdengo had won 49.5% → 57.2%; in the Engine (Showdown-accurate, and its ratings track real results) it cost 6 points on 30 unseen lists and 23 on the 8 online M-D lists (results/engine/kingambit-ablation.md). The final build (this list plus Annihilape, Brick Break and our Arcanine and Rillaboom spreads) scored 68.8% against the source list\'s 65.5% on a fresh seed (results/engine/kingambit-confirm.md). No Guard Zap Cannon and Focus Blast never miss; Fake Out with Rillaboom.',
 			},
 			{
 				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Adamant',
@@ -243,7 +242,7 @@ export const TEAMS = [
 						{ ko: { defender: T('Froslass'), move: 'Sucker Punch', minChance: 0.5 } },
 					],
 				},
-				notes: 'Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers. Brick Break (over Iron Head) shatters Aurora Veil before it hits and gives Fighting coverage for opposing Kingambit; Gholdengo covers the Fairies Iron Head was for. It raised the head-to-head against the source list from 48% to 57% (10 preparation seeds, pilot pool).',
+				notes: 'Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers. Brick Break (over Iron Head) shatters Aurora Veil before it hits and gives Fighting coverage for opposing Kingambit; It raised the head-to-head against the source list from 48% to 57% (10 preparation seeds, pilot pool).',
 			},
 			{
 				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',

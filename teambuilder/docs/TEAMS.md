@@ -115,71 +115,101 @@ Choice Scarf Basculegion closes games with Last Respects.
 
 ---
 
-## 2. Mega Salamence / Kingambit / Arcanine-Hisui — `teams/salamence-kingambit-arcanine.txt`
+## 2. Mega Salamence / Kingambit / Arcanine-Hisui — `teams/salamence-kingambit-arcanine.txt` *(Raichu back in, Dec 20)*
 
-**Where it comes from:** this is the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real WR is inflated by selection.
+**Where it comes from:** the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real win rate is inflated by selection.
 
-**Why it differs from the source list.** Our first copy only changed spreads, and it did not beat the source list in simulation (48.5% against 52.8%). Two changes fixed that, each tested against the same 16 gauntlet lists the source plays (the source itself left out) and head-to-head against the source:
-- **Specs Gholdengo over Mega Raichu-Y.** Against the 16 lists: 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool); the source scores 48.2% / 52.5%. Gholdengo is immune to Fake Out and Close Combat, Good as Gold blocks Intimidate-cycling Parting Shot and status, and Make It Rain answers Mega Floette and Mega Froslass. Raichu → Heatran also helped (53.5%) but less.
-- **Brick Break over Iron Head on Kingambit.** It shatters Aurora Veil before it hits (the simulator models this since this change) and hits opposing Kingambit; Gholdengo now covers the Fairies Iron Head was for. With both changes the head-to-head against the source list went from 48% to 57% (10 preparation seeds, every seed 53–64%).
-- Rejected: Gholdengo + Heatran over Raichu + Arcanine scored a little higher (59–60%), but five of its six Pokémon would then match our Raichu / Salamence team.
+**What we changed, and what we put back.** The build here keeps four changes from the source list:
+- **Annihilape over Sneasler.** It is immune to Fake Out and Extreme Speed, and its Defiant punishes Intimidate.
+- **Brick Break over Iron Head** on Kingambit. It shatters Aurora Veil before it hits and hits opposing Kingambit.
+- **Bulkier spreads** on Arcanine-H (Adamant 32 HP / 32 Atk) and Rillaboom.
 
-**In the full tournament (Dec 20, with Annihilape, the bulky Gholdengo and Dragon Pulse):** 62.5% (#4 of 23) against the source list's 52.8%, and 79% head-to-head. It beats the average team under all six pilot styles (+7 to +11), and it is #1 of 23 against the strongest half of the gauntlet (63.9%; 60.9% against the weakest).
+This simulator had also swapped in **Specs Gholdengo for Mega Raichu-Y** and **Dragon Pulse for Draco Meteor**. The Engine undid both. It is the Showdown-accurate simulator whose ratings track real tournament results; this simulator's ratings do not.
+- The old build against the source list:
+  - on the 8 online M-D lists: 55.0% vs 75.6%;
+  - on 22 unseen lists: 55.5% vs 57.7%.
+- One change at a time on 30 unseen lists (`results/engine/kingambit-ablation.md`), from the source list's 60.7%:
+  - Gholdengo: 54.3% (on the online M-D lists, 81% → 58%);
+  - Dragon Pulse: 56.7%;
+  - Annihilape: 68.0%;
+  - Brick Break: 66.7%;
+  - our Rillaboom: 65.7%;
+  - our Arcanine: 64.7%.
+- The final build, with those four changes and Raichu and Draco Meteor kept, on a fresh seed (`results/engine/kingambit-confirm.md`): **68.8%** against the source list's 65.5% and the old build's 54.5%. It is level with or ahead of the source on all three sets of lists.
 
 **Identity:**
-- **Mega Salamence** (Aerilate Hyper Voice + Tailwind; Dragon Pulse over Draco Meteor since Dec 2026, +3.0 against the strongest half on fresh seeds) with **Specs Gholdengo** (spread Make It Rain) as the second special attacker.
-- Fake Out from Rillaboom. **Annihilape** (Defiant, Rage Fist, Bulk Up) replaced the source list's Sneasler.
+- **Mega Salamence:** Aerilate Hyper Voice, Draco Meteor and Tailwind.
+- **Mega Raichu-Y:** No Guard Zap Cannon and Focus Blast, plus Fake Out.
+- Fake Out from Raichu and Rillaboom. **Annihilape** (Defiant, Rage Fist, Bulk Up) is the bulky attacker.
 - Two priority cleaners: **Kingambit** (Sucker Punch, Defiant) and **Arcanine-Hisui** (Extreme Speed, Rock Head Head Smash).
+- Bring one Mega per game: Salamence for speed control, Raichu against bulky teams and Kingambit.
 
 **Key numbers**
-- Mega Salamence Hyper Voice (spread) OHKOs Whimsicott (100%) and Sneasler (94%).
+- Mega Salamence:
+  - Hyper Voice (spread) OHKOs Whimsicott (100%) and Sneasler (94%).
+  - Draco Meteor OHKOs bulky Life Orb Regidrago.
+- Raichu-Y:
+  - Zap Cannon OHKOs bulky Primarina and Scarf Basculegion.
+  - Focus Blast OHKOs Life Orb Kingambit.
 - Arcanine-H Head Smash (no recoil with Rock Head) OHKOs Mega Charizard-Y, Mega Froslass, Mega Raichu-Y and Incineroar, and does 81–95% to Primarina.
-- Kingambit (Adamant 32 HP / 32 Atk, Life Orb) survives Shuca Heatran's Heat Wave (73–87%) and LO Garchomp's Stomping Tantrum. Kowtow Cleave OHKOs Gholdengo, Mega Raichu-Y and Indeedee-F, and beats Mega Metagross 81% of the time. Sucker Punch OHKOs Mega Froslass.
-- Specs Gholdengo (Modest 32 HP / 2 Def / 32 SpA) survives Shuca Heatran's spread Heat Wave (75–90%), Mega Froslass Shadow Ball (80–96%) and Grassy High Horsepower (62–73%). Spread Make It Rain always OHKOs Mega Floette (108–126%). The bulky spread beat the old 15 / 12 / 32 / 7 benchmark spread in a whole-team test on fresh seeds: 57.7% → 62.7% against the strongest half of the gauntlet.
-- Rillaboom uses the same benchmark spread as the Floette team: it survives Heatran Heat Wave, Mega Salamence Hyper Voice and Sneasler Dire Claw.
+- Kingambit (Adamant 32 HP / 32 Atk, Life Orb):
+  - It survives Shuca Heatran's Heat Wave (73–87%) and Life Orb Garchomp's Stomping Tantrum.
+  - Kowtow Cleave OHKOs Gholdengo, Mega Raichu-Y and Indeedee-F, and beats Mega Metagross 81% of the time.
+  - Sucker Punch OHKOs Mega Froslass.
+- Rillaboom survives Heatran Heat Wave, Mega Salamence Hyper Voice and Sneasler Dire Claw.
 
 **Leads**
-- *Default:* **Rillaboom + Salamence**. Fake Out plus Tailwind turn 1, then spread Hyper Voice.
-- *Vs Trick Room:* **Rillaboom + Kingambit**. Fake Out the setter and Kowtow Cleave or Sucker Punch it.
-- *Vs Psychic Terrain:* lead Salamence (Flying, so it isn't grounded) and Arcanine. Your priority moves into grounded foes are blocked.
+- *Default:* **Rillaboom + Salamence**. Fake Out plus Tailwind on turn 1, then spread Hyper Voice.
+- *Vs Trick Room:* **Raichu + Rillaboom**. Two Fake Outs on the setter, then Focus Blast or Zap Cannon. Kingambit is the back-up.
+- *Vs Psychic Terrain:* lead Salamence and Arcanine. Salamence is Flying, so the terrain doesn't affect it. Your priority moves into grounded foes are blocked.
 
 **Watch out for**
-- **Trick Room** (simulation: Mega Heatran TR 45%, the worst matchup; Mega Gardevoir / Gengar TR 59%). Shadow Tag traps your pair, and Trick Room turns your speed against you. Bring Kingambit and Rillaboom, and focus the setter on turn 1.
-- **Froslass / Garchomp veil** (50%, was 29% before Brick Break and Gholdengo) and Latios / Annihilape veil (52%, was 35%): Froslass Blizzard is 4× on Salamence, and Close Combat OHKOs Kingambit. Brick Break the veil off, and Make It Rain the Froslass.
+- **Trick Room.** Shadow Tag traps your pair, and Trick Room turns your speed against you. Focus the setter on turn 1.
+- **Aurora Veil teams.** Froslass Blizzard is 4× on Salamence, and Close Combat OHKOs Kingambit. Brick Break the veil off. Sucker Punch and Head Smash both OHKO Mega Froslass.
 
 ---
 
-## 3. Mega Raichu-Y / Mega Salamence Offense — `teams/raichu-salamence-offense.txt`
+## 3. Mega Raichu-Y / Mega Salamence Offense — `teams/raichu-salamence-offense.txt` *(back to its source list, Dec 20)*
 
 **Identity:** relentless pressure.
 - Mega Raichu-Y has **No Guard**, so 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss.
 - Mega Salamence's Aerilate Hyper Voice is a spread Flying STAB.
-- Rillaboom and Raichu provide double Fake Out.
-- Heatran (Shuca) and **Gholdengo** round out the core. Gholdengo replaced Primarina in Dec 2026 after simulation (below).
-- **Sneasler** runs the Floette team's Grassy Seed set (Adamant 32 HP / 32 Atk): Rillaboom's terrain gives it +1 Def and Unburden's doubled Speed on turn 1. With the bulky Gholdengo (Modest 32 HP / 32 SpA) the member search raised the team from 56.0% to 62.3% on fresh seeds (strongest half 53.9% → 60.4%), over the old Jolly White Herb Sneasler and 15 / 12 / 32 / 7 Gholdengo.
+- Raichu, Sneasler and Rillaboom give three Fake Outs.
+- Primarina (Liquid Voice Hyper Voice, a spread Water move) and Heatran (Shuca) round out the core.
+
+**Why this is the exact source list again.** In this simulator our tuned build beat the source list. It had changed three members: Specs Gholdengo for Primarina, the Grassy Seed Sneasler for White Herb, and Dragon Pulse for Draco Meteor. The Engine says the opposite. The Engine is the Showdown-accurate simulator whose list ratings track real tournament results; this simulator's ratings don't. Results in the Engine:
+- 22 lists neither team was tuned on: ours 41.1%, the source 64.5% (`results/engine/ours-vs-sources.md`);
+- the 8 online M-D lists: ours 49.4%, the source 61.9% (`results/engine/md-online.md`);
+- one change at a time, on 30 unseen lists (`results/engine/raichu-ablation.md`): source 65.3%. Each change on its own:
+  - Gholdengo for Primarina: **54.3%**;
+  - Dragon Pulse: **58.0%**;
+  - Grassy Seed Sneasler: 64.0%;
+  - our Raichu spread: 66.7%.
+
+  The last two are within noise (±2.8).
+
+So the team is now the list as published (12-0 and 7-0 runs). The Gholdengo swap had come from fixing the Froslass veil matchup in this simulator, and its gain did not carry over to the Engine.
 
 **Key numbers**
-- Raichu-Y Zap Cannon **OHKOs** bulky Primarina and Scarf Basculegion; Focus Blast OHKOs LO Kingambit and does 76–90% to Shuca Heatran.
-- Mega Salamence Hyper Voice (spread) OHKOs Sneasler 94% of the time; Dragon Pulse does 75–89% to Regidrago. Dragon Pulse replaced Draco Meteor in Dec 2026 (move and item search: +0.5 against the strongest half and +4.3 against the weakest on fresh seeds), because Draco's −2 SpA weakened the spread Hyper Voices that follow it.
-- Heatran (32 HP / 32 SpA, 1 Spe to beat uninvested Heatran) survives Grassy High Horsepower (57–67% thanks to Shuca), Primarina Hyper Voice and Mega Garchomp-Z Earth Power. Earth Power OHKOs Mega Raichu-Y 94% of the time.
-- Specs Gholdengo (Modest 32 HP / 32 SpA / 2 Spe) survives Shuca Heatran's spread Heat Wave (75–90%), Mega Froslass Shadow Ball (80–96%) and Grassy High Horsepower (63–74%).
-  - Spread Make It Rain OHKOs Mega Froslass even through Aurora Veil, and always OHKOs Mega Floette (108–126%).
-  - It is immune to Fake Out, Close Combat and Dire Claw's poison, takes 20–24% from Blizzard, and Good as Gold blocks Encore, Parting Shot and status.
-  - Kowtow Cleave OHKOs it.
+- Raichu-Y Zap Cannon **OHKOs** bulky Primarina and Scarf Basculegion. Focus Blast OHKOs LO Kingambit and does 76–90% to Shuca Heatran.
+- Mega Salamence:
+  - Hyper Voice (spread) OHKOs Sneasler 94% of the time.
+  - Draco Meteor OHKOs bulky Life Orb Regidrago (114–135%).
+- Primarina:
+  - Hyper Voice (spread, Water) does 78–94% to Incineroar and 59–70% to Shuca Heatran.
+  - Moonblast 2HKOs bulky Kingambit (48–57%).
+- Heatran (Modest 32 HP / 32 SpA) takes 57–67% from Grassy High Horsepower thanks to Shuca.
 - Lightning Rod Raichu redirects Electric moves until it Mega-evolves.
 
 **Leads**
-- *Default:* **Raichu + Rillaboom**. Fake Out the more threatening foe, Mega-evolve, Zap Cannon. Salamence (Tailwind) and Heatran in the back.
-- *Vs Fake Out and Trick Room teams:* **Rillaboom + Sneasler**. Grassy Terrain fires Sneasler's seed, so it moves at 280 with +1 Def from turn 1.
-- *Vs Floette/Incineroar balance:* **Salamence + Raichu**. Double Intimidate, Tailwind, then Focus Blast/Zap Cannon.
+- *Default:* **Raichu + Rillaboom**. Fake Out the bigger threat, Mega-evolve, then Zap Cannon. Salamence (Tailwind) and Heatran or Primarina wait in the back.
+- *Vs Trick Room:* **Sneasler + Rillaboom**. Two Fake Outs stop the setter, then Close Combat.
+- *Vs Floette/Incineroar balance:* **Salamence + Raichu**. Intimidate and Tailwind, then Focus Blast or Zap Cannon.
 
-**Watch out for:** Psychic Terrain teams (your Fake Outs are dead), Mega Froslass Blizzard (OHKOs Salamence), Kingambit (Kowtow Cleave OHKOs Gholdengo).
-
-**The Froslass veil fix.** The Froslass / Regieleki / Sneasler veil list was this team's worst matchup in simulation (8% / 8%). Most of that was a simulator flaw: the AI only ever prepared Mega Salamence for this matchup. The true value of the bring / lead game was about 43%, a modest disadvantage. No single move or item swap fixed it reliably: Fake Out or Throat Chop on Sneasler, and Fire Blast or Heat Wave on Salamence, all moved it by noise only. **Gholdengo for Primarina** did:
-- vs this list: 34% → 60% (greedy) and 48% → 65% (lookahead) on fresh seeds (56% in the six-pilot tournament);
-- vs the whole gauntlet: 50% → 58% (greedy) and 59% → 60% (lookahead).
-
-This departs from the exact 12-0 list, which ran Primarina; the original six is in the git history if you prefer the proven version.
+**Watch out for:**
+- Psychic Terrain teams: your Fake Outs don't work.
+- Mega Froslass Blizzard: it OHKOs Salamence.
+- The Froslass / Regieleki veil list: still this team's hardest matchup in this simulator.
 
 ---
 
