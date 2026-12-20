@@ -111,7 +111,7 @@ export class Battle {
 		this.sides = [0, 1].map(i => ({
 			id: i, mons: [], active: [null, null], megaUsed: false, fainted: 0,
 			cond: { tailwind: 0, auroraVeil: 0, reflect: 0, lightScreen: 0 },
-			wideGuard: false, plannedMega: null, plan: 'normal',
+			wideGuard: false, quickGuard: false, plannedMega: null, plan: 'normal',
 		}));
 		this.winner = undefined;
 		this.stats = { [0]: { megaTurn: null }, [1]: { megaTurn: null } };
@@ -424,7 +424,7 @@ export class Battle {
 	turn() {
 		this.turnNum++;
 		this.log(`== Turn ${this.turnNum}`);
-		for (const side of this.sides) side.wideGuard = false;
+		for (const side of this.sides) side.wideGuard = side.quickGuard = false;
 		for (const m of this.allActive()) {
 			m.activeTurns++;
 			for (const v of ['protect', 'flinch', 'followme', 'ragepowder', 'helpinghand', 'moved']) delete m.volatiles[v];
@@ -496,6 +496,8 @@ export class Battle {
 		mon.volatiles.moved = true;
 		delete mon.volatiles.queuedMove;
 
+		delete mon.volatiles.glaiverush;
+		if (mon.volatiles.mustrecharge) { delete mon.volatiles.mustrecharge; this.log(`${mon.name} must recharge`); return; }
 		if (mon.volatiles.flinch) { this.log(`${mon.name} flinched`); return; }
 		if (mon.status === 'slp') {
 			mon.statusTurns--;
@@ -602,9 +604,15 @@ export class Battle {
 		if (target === mon) return false;
 		const pri = this.priorityOf(mon, moveId);
 		const isFoe = target.side !== mon.side;
+		// Feint lifts Protect and the side guards before it hits.
+		if (mv.breaksProtect && isFoe) {
+			if (target.volatiles.protect) { delete target.volatiles.protect; this.log(`  ${target.name} fell for the feint`); }
+			target.side.wideGuard = target.side.quickGuard = false;
+		}
 		if (pri > 0 && isFoe) {
 			if (this.field.terrain === 'psychic' && isGrounded(target)) { this.log(`  ${target.name} is protected by Psychic Terrain`); return true; }
 			if (this.actives(target.side).some(m => ['armortail', 'queenlymajesty', 'dazzling'].includes(m.ability))) { this.log(`  blocked by Armor Tail`); return true; }
+			if (target.side.quickGuard && mv.flags?.protect) { this.log(`  Quick Guard protected ${target.name}`); return true; }
 		}
 		if (isFoe && mv.category === 'Status' && mon.ability === 'prankster' && target.hasType('Dark') && mv.target !== 'allySide') return true;
 		if (isFoe && mv.category === 'Status' && target.ability === 'goodasgold') { this.log(`  ${target.name}'s Good as Gold blocks it`); return true; }
@@ -615,7 +623,7 @@ export class Battle {
 
 	accuracyHit(mon, target, mv, moveId) {
 		if (mv.accuracy === true) return true;
-		if (mon.ability === 'noguard' || target.ability === 'noguard') return true;
+		if (mon.ability === 'noguard' || target.ability === 'noguard' || target.volatiles.glaiverush) return true;
 		const w = this.field.weather;
 		if (moveId === 'blizzard' && w === 'snow') return true;
 		if (['thunder', 'hurricane'].includes(moveId)) {
@@ -652,6 +660,8 @@ export class Battle {
 		}
 		if (!anyHit) return;
 		// self effects
+		if (mv.flags?.recharge) mon.volatiles.mustrecharge = true;
+		if (moveId === 'glaiverush') mon.volatiles.glaiverush = true; // takes double damage and can't dodge until it moves again
 		if (mv.recoil && totalDealt && mon.ability !== 'rockhead') this.damage(mon, Math.max(1, Math.round(totalDealt * mv.recoil[0] / mv.recoil[1])), 'recoil');
 		if (mv.drain && totalDealt) this.heal(mon, Math.max(1, Math.round(totalDealt * mv.drain[0] / mv.drain[1])), 'drain');
 		if (mon.item === 'lifeorb' && totalDealt && mon.ability !== 'sheerforce') this.damage(mon, Math.floor(mon.maxhp / 10), 'Life Orb');
@@ -784,7 +794,7 @@ export class Battle {
 				const k = c === 'reflect' ? 'reflect' : 'lightScreen';
 				if (side.cond[k]) return this.log('  but it failed');
 				side.cond[k] = mon.item === 'lightclay' ? 8 : 5;
-			} else if (c === 'wideguard') { side.wideGuard = true; }
+			} else if (c === 'wideguard') { side.wideGuard = true; } else if (c === 'quickguard') { side.quickGuard = true; }
 			return;
 		}
 		if (mv.pseudoWeather === 'trickroom') {

@@ -268,6 +268,8 @@ export class HeuristicAI {
 		const ally = battle.ally(m);
 		const foeSide = battle.foeSide(side);
 		const th = ctx.threat.get(m) || { max: 0, sum: 0, koBy: [] };
+		// Recharging after Hyper Beam: the turn is spent whatever is chosen.
+		if (m.volatiles.mustrecharge) return [{ kind: 'move', move: m.moves[0], target: null, score: 0 }];
 		const forced = m.volatiles.charging || m.volatiles.encore?.move ||
 			(m.volatiles.choiceLock && m.moves.includes(m.volatiles.choiceLock) ? m.volatiles.choiceLock : null);
 		const moves = forced ? [forced] : m.moves.filter(id => !(m.volatiles.disabled?.move === id));
@@ -375,9 +377,13 @@ export class HeuristicAI {
 			}
 			if (id === 'fakeout' && t && isSetterThreat(battle, t)) value += 25; // stop their room
 		}
+		// Feint: worth a little more into a foe that may Protect this turn (it lifts the Protect).
+		if (mv.breaksProtect && t && !t.protectCount && t.moves.some(x => PROTECT.has(x))) value += 12;
 		if (pri <= 0 && willBeOutsped) value *= 0.45;
 		if (mv.self?.boosts && m.item !== 'whiteherb' && m.ability !== 'contrary') value -= 6;
 		if (mv.recoil) value -= 4;
+		if (mv.flags?.recharge) value *= 0.55; // loses the next turn
+		if (id === 'glaiverush') value -= 10 + 0.15 * (ctx.threat.get(m)?.max || 0); // takes double damage next turn
 		if (id === 'suckerpunch') value *= 0.7;
 		if (['solarbeam', 'solarblade'].includes(id) && battle.field.weather !== 'sun' && m.ability !== 'megasol') value *= 0.35;
 		if (id === 'electroshot' && battle.field.weather !== 'rain') value *= 0.5;
@@ -451,6 +457,21 @@ export class HeuristicAI {
 		case 'wideguard': {
 			const spreadThreat = ctx.foes.some(x => x.moves.some(mid => SPREAD.has(Dex.move(mid)?.target) && Dex.move(mid).category !== 'Status'));
 			return spreadThreat ? { kind: 'move', move: id, score: 14 } : null;
+		}
+		case 'quickguard': {
+			// Blocks the foes' priority moves into our side this turn: Fake Out on their first turn,
+			// priority attacks (weighted by how much they hurt) and Prankster moves.
+			if (f.terrain === 'psychic') return null;
+			let s = 0;
+			for (const x of ctx.foes) for (const mid of x.moves) {
+				const fm = Dex.move(mid);
+				if (!fm?.flags?.protect || battle.priorityOf(x, mid) <= 0) continue;
+				if (mid === 'fakeout') { if (x.activeTurns <= 1) s += 22; continue; }
+				if (fm.category === 'Status') { s += 6; continue; }
+				const hurt = Math.max(...ctx.ours.map(o => bestExpected(x, o, battle.calcField(x, o), mid)?.dmg / o.hp || 0));
+				s += Math.min(25, 4 + 30 * hurt);
+			}
+			return s > 8 ? { kind: 'move', move: id, score: Math.min(s, 45) } : null;
 		}
 		case 'perishsong': {
 			// Worth it when it traps foes into a count they cannot escape and costs us little:

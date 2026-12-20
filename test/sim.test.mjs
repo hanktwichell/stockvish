@@ -211,3 +211,30 @@ test('Perish Song KOs everything on the field at the end of the third turn after
 	assert.ok(first.every(m => !m.alive));
 	assert.match(b.lines.join('\n'), /Perish Song[\s\S]*but it failed/); // the second use finds no one without a count
 });
+
+test('Feint lifts Protect; Quick Guard blocks Fake Out', () => {
+	const T = { side: 1, slot: 0 };
+	const A = [mk('Sneasler', ['Feint']), mk('Incineroar', ['Fake Out']), mk('Heatran', ['Helping Hand']), mk('Garchomp', ['Helping Hand'])];
+	const B = [mk('Kingambit', ['Protect']), mk('Whimsicott', ['Quick Guard']), mk('Gholdengo', ['Helping Hand']), mk('Farigiraf', ['Helping Hand'])];
+	const b = new Battle([A, B], [new Scripted([[{ move: 'feint', target: T }, { move: 'fakeout', target: { side: 1, slot: 1 } }]]), new Scripted([])], { seed: 1, log: true });
+	b.start();
+	b.turn();
+	const log = b.lines.join('\n');
+	assert.match(log, /fell for the feint/);
+	assert.ok(b.sides[1].active[0].hp < b.sides[1].active[0].maxhp);
+	assert.match(log, /Quick Guard protected Whimsicott/);
+	assert.equal(b.sides[1].active[1].hp, b.sides[1].active[1].maxhp);
+});
+
+test('Hyper Beam makes the user skip its next turn', () => {
+	const A = [mk('Sylveon', ['Hyper Beam']), mk('Incineroar', ['Helping Hand']), mk('Heatran', ['Helping Hand']), mk('Garchomp', ['Helping Hand'])];
+	const B = [mk('Kingambit', ['Helping Hand']), mk('Gholdengo', ['Helping Hand']), mk('Farigiraf', ['Helping Hand']), mk('Whimsicott', ['Helping Hand'])];
+	const b = new Battle([A, B], [new Scripted([]), new Scripted([])], { seed: 3, log: true });
+	b.start();
+	b.turn();
+	const hits = () => (b.lines.join('\n').match(/Sylveon used Hyper Beam/g) || []).length;
+	assert.equal(hits(), 1);
+	b.turn();
+	assert.equal(hits(), 1);
+	assert.match(b.lines.join('\n'), /Sylveon must recharge/);
+});

@@ -332,6 +332,7 @@ export function calcDamage(attacker, defender, moveName, field = {}, opts = {}) 
 	if (defAb === 'punkrock' && mv.flags.sound) finalMods.push(2048);
 	if (defAb === 'auraguard' && mv.flags.contact) finalMods.push(2048);
 	if (defSide.friendGuard) finalMods.push(3072);
+	if (defender.volatiles?.glaiverush) finalMods.push(8192);
 	if (aAb === 'tintedlens' && eff < 1) finalMods.push(8192);
 	if (aAb === 'neuroforce' && eff > 1) finalMods.push(5120);
 	if (attacker.item === 'expertbelt' && eff > 1) finalMods.push(4915);

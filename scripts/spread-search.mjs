@@ -76,7 +76,7 @@ export function candidates(set) {
 }
 
 // Move and item edits (--edits).
-const UNMODELED = new Set(['Perish Song', 'Ally Switch', 'Instruct', 'Quick Guard', 'Feint', 'Commander']);
+const UNMODELED = new Set(['Ally Switch', 'Instruct', 'Commander']);
 const candSets = [...gauntlet.flatMap(g => g.sets), ...fs.readdirSync(path.join(ROOT, 'teams')).filter(f => f.endsWith('.txt')).flatMap(f => parseTeam(fs.readFileSync(path.join(ROOT, 'teams', f), 'utf8'))), ...parseTeam(fs.readFileSync(path.join(ROOT, 'meta/sets-extra.txt'), 'utf8'))];
 const poolMoves = [...new Set(candSets.flatMap(s => s.moves))].filter(m => Dex.move(m) && !UNMODELED.has(m)).sort();
 const poolItems = [...new Set(candSets.map(s => s.item))].filter(i => Dex.item(i) && !Dex.item(i).megaStone).sort();
