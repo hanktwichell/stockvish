@@ -1,0 +1,133 @@
+|t:|1797792531
+|gametype|doubles
+|player|p1|Stockvishy|101|1631
+|player|p2|Opponent|101|1627
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797792550
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|1
+|
+|t:|1797792568
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regieleki|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Regieleki|Volt Switch|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797792595
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Regieleki|Volt Switch|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|27/100
+|
+|t:|1797792597
+|switch|p1a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Primarina|Moonblast|p1a: Froslass
+|-damage|p1a: Froslass|48/147
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|-damage|p1b: Garchomp|167/185|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797792598
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1797792610
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|55/185
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|87/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Heatran|Heat Wave|p1b: Garchomp|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|16/185
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|43/100
+|-damage|p1b: Garchomp|0 fnt|[from] item: Life Orb
+|faint|p1b: Garchomp
+|
+|upkeep
+|
+|t:|1797792612
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1797792616
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p1b: Regieleki|Thunderbolt|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|33/100
+|move|p2b: Heatran|Earth Power|p1b: Regieleki
+|-supereffective|p1b: Regieleki|1
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/157
+|
+|upkeep
+|
+|t:|1797792616
+|switch|p1a: Froslass|Froslass, L50, F|48/147
+|turn|5
+|
+|t:|1797792618
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Staraptor|Close Combat|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Regieleki
+|move|p2b: Heatran|Earth Power|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|Opponent
