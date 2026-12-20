@@ -1,4 +1,5 @@
 {
+ "set": "holdout",
  "games": 72,
  "seeds": [
   1,
@@ -92,6 +93,24 @@
     "h06-disciplined-froslass-talonflame": 64.6,
     "h07-ibrahim-latias-mega": 82.4,
     "h08-jspecs-psyterrain-tr": 51.4
+   }
+  },
+  {
+   "id": "froslass-eleki-veil",
+   "ours": true,
+   "wr": 66.5,
+   "lo": 64.2,
+   "hi": 68.7,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 70.6,
+    "h02-darxzy-zard-sun-tr": 80.1,
+    "h03-braydenthe-staraptor-baxcalibur": 58.3,
+    "h04-tzegu-ttar-sand": 68.5,
+    "h05-wbvg-rain-metagross": 73.6,
+    "h06-disciplined-froslass-talonflame": 51.6,
+    "h07-ibrahim-latias-mega": 67.6,
+    "h08-jspecs-psyterrain-tr": 61.3
    }
   },
   {
@@ -257,6 +276,24 @@
    }
   },
   {
+   "id": "tyranitar-sand",
+   "ours": true,
+   "wr": 58.1,
+   "lo": 55.8,
+   "hi": 60.4,
+   "games": 1728,
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": 72.9,
+    "h02-darxzy-zard-sun-tr": 57.6,
+    "h03-braydenthe-staraptor-baxcalibur": 44.7,
+    "h04-tzegu-ttar-sand": 46.1,
+    "h05-wbvg-rain-metagross": 65,
+    "h06-disciplined-froslass-talonflame": 50,
+    "h07-ibrahim-latias-mega": 67.4,
+    "h08-jspecs-psyterrain-tr": 61.3
+   }
+  },
+  {
    "id": "g11-salamence-basculegion",
    "ours": false,
    "wr": 58.1,
@@ -398,24 +435,6 @@
     "h06-disciplined-froslass-talonflame": 45.6,
     "h07-ibrahim-latias-mega": 35.9,
     "h08-jspecs-psyterrain-tr": 44.4
-   }
-  },
-  {
-   "id": "tyranitar-sand",
-   "ours": true,
-   "wr": 45.4,
-   "lo": 43,
-   "hi": 47.7,
-   "games": 1728,
-   "per": {
-    "h01-maruki-whimsi-ghold-raichu": 39.6,
-    "h02-darxzy-zard-sun-tr": 43.1,
-    "h03-braydenthe-staraptor-baxcalibur": 31.3,
-    "h04-tzegu-ttar-sand": 38.4,
-    "h05-wbvg-rain-metagross": 47.2,
-    "h06-disciplined-froslass-talonflame": 45.8,
-    "h07-ibrahim-latias-mega": 46.3,
-    "h08-jspecs-psyterrain-tr": 71.3
    }
   },
   {
