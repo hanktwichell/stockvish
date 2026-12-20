@@ -1,0 +1,126 @@
+|t:|1797788684
+|gametype|doubles
+|player|p1|Opponent|265|1548
+|player|p2|Stockvishy|101|1472
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797788726
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Raichu|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797788745
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Excadrill
+|-immune|p1b: Excadrill
+|move|p2a: Glimmora|Earth Power|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|62/100
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|129/137|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797788760
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|37/207
+|move|p1a: Tyranitar|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Glimmora|96/160
+|-damage|p2b: Kingambit|7/207
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Earth Power|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|5/100
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797788782
+|move|p2b: Kingambit|Sucker Punch|p1b: Excadrill
+|-crit|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Tyranitar|Knock Off|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p2a: Glimmora|Focus Sash|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Glimmora
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797788783
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|129/137
+|turn|4
+|
+|t:|1797788798
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|10/100
+|move|p1a: Tyranitar|Knock Off|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Kingambit
+|-damage|p1b: Gholdengo|1/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797788801
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|5
+|
+|t:|1797788809
+|move|p1a: Tyranitar|Rock Slide|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent
