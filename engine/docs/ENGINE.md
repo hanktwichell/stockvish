@@ -599,6 +599,10 @@ See the log at the end of this file.
     300 ms, human prior 0.9, `pv=h`, the same network: the best case for `bring`), 160 games, same seed and team
     pairs: C with the refitted policy and `bring` 101-59 (63.1%), C as it is 110-50 (68.8%). No gain, if anything
     a loss (the gap is about one standard error); neither goes to the ladder on its own.
+  - Candidate D, everything that leaned positive or predicted better (8 guesses, M-D-only priors, the refitted
+    preview policy with `bring` and `pn`), against C with priors that also leave the test teams out: 51-65 after
+    116 of 320 games (44%), stopped there. With the `bring` test also pointing down, the preview-side changes stay
+    out; the next candidate (E) is C with 8 guesses and the M-D-only priors.
   - Fallbacks and rejected choices in the Showdown arena (a few per 80 games): logged with `ENGINE_DEBUG=1`, every
     case was the engine choosing something the request didn't allow. A Choice-locked Dragapult mid-Phantom Force
     was offered switches: the position didn't read the tracker's `twoturnmove`. Disabled moves the sim didn't know
