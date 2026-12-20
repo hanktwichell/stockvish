@@ -1,4 +1,4 @@
-# vgc-engine
+# stockvish: team builder
 
 Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles, level 50, Stat Points, Megas).
 
