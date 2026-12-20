@@ -34,6 +34,9 @@ fn main() {
     let prior_odds = (ADAPT_PRIOR / (1.0 - ADAPT_PRIOR)).ln();
     let mut log_odds = prior_odds;
     let mut last: Option<(vgc::state::Battle, usize, vgc::search::SearchResult)> = None;
+    // VGC_PLAYER=SPEC: answer with that player instead of the search (`mbp`, `sh`, `greedy`...: a reference
+    // opponent in real Showdown, tools/sd_arena.js's `eng:player=SPEC`)
+    let mut fixed = std::env::var("VGC_PLAYER").ok().map(|s| vgc::search::player::from_spec(&s, rng.next_u64()));
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
         let line = line.trim();
@@ -60,7 +63,10 @@ fn main() {
                         pos = None;
                     }
                 }
-                if cmd == "teampreview" {
+                if let (true, Some(f), Some(p)) = (cmd == "teampreview", fixed.as_mut(), pos.as_ref()) {
+                    let tc = f.team_preview(&p.battle, p.side);
+                    writeln!(out, "bestmove {}", team_choice_string(p, &tc.0)).ok();
+                } else if cmd == "teampreview" {
                     log_odds = prior_odds;
                     last = None;
                     let words: Vec<&str> = tail.split_whitespace().collect();
@@ -68,6 +74,11 @@ fn main() {
                     go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
                 }
                 state = parsed.unwrap_or(Value::Null);
+            }
+            "go" if fixed.is_some() && pos.is_some() => {
+                let p = pos.as_ref().unwrap();
+                let c = fixed.as_mut().unwrap().choose(&p.battle, p.side);
+                writeln!(out, "bestmove {}", p.battle.choice_string(p.side, &c)).ok();
             }
             "go" => {
                 let words: Vec<&str> = rest.split_whitespace().collect();

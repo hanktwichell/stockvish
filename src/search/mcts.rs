@@ -265,6 +265,7 @@ pub fn search_mcts(dets: &[Battle], side: usize, time_ms: u64, max_iters: u64, s
         choices: mine,
         policy,
         value: if iters > 0 { (vsum / iters as f64) as f32 } else { 0.5 },
+        eq_value: if iters > 0 { (vsum / iters as f64) as f32 } else { 0.5 },
         opp_choices: theirs_s[0].choices.clone(),
         opp_policy,
         opp_eq: vec![],

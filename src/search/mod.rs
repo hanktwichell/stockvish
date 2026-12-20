@@ -3,6 +3,7 @@
 //! evaluation, and the game is solved for a Nash mixed strategy. Samples are spent where the equilibrium puts
 //! weight.
 
+pub mod baselines;
 pub mod eval;
 pub mod mcts;
 pub mod features;
@@ -277,6 +278,9 @@ pub struct SearchResult {
     /// mixed with the human policy by the prior's weight): what a choice is worth, for game review. Empty when not
     /// computed.
     pub row_values: Vec<f32>,
+    /// The game's value with no human prior (both sides at equilibrium): the side-neutral win chance, `value`
+    /// when the prior is off.
+    pub eq_value: f32,
     pub sims: u64,
     pub ms: u64,
 }
@@ -663,12 +667,18 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         .collect();
     let sol = sol_m;
     let opp_policy = sol.col[..theirs.len()].to_vec();
-    let opp_eq = if lam > 0.0 { solve(&sum, &cnt, &dsum, &dcnt, 0.0).0.col[..theirs.len()].to_vec() } else { opp_policy.clone() };
+    let (opp_eq, eq_value) = if lam > 0.0 {
+        let e = solve(&sum, &cnt, &dsum, &dcnt, 0.0).0;
+        (e.col[..theirs.len()].to_vec(), e.value)
+    } else {
+        (opp_policy.clone(), sol.value)
+    };
     let opp_human = if q_human.len() >= theirs.len() { q_human[..theirs.len()].to_vec() } else { vec![] };
     SearchResult {
         choices: mine,
         policy: sol.row,
         value: sol.value,
+        eq_value,
         opp_choices: theirs,
         opp_policy,
         opp_eq,

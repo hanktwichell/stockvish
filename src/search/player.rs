@@ -307,6 +307,7 @@ impl Player for QuickPlayer {
             choices: mine,
             policy: sol.row,
             value: sol.value,
+            eq_value: sol.value,
             opp_choices: theirs,
             opp_policy: sol.col,
             opp_eq: vec![],
@@ -531,6 +532,8 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
     match parts[0] {
         "random" => Box::new(RandomPlayer { rng }),
         "greedy" => Box::new(GreedyPlayer { rng }),
+        "mbp" => Box::new(super::baselines::MaxBasePowerPlayer { rng }),
+        "sh" => Box::new(super::baselines::SimpleHeuristicsPlayer { rng }),
         "quick" => Box::new(QuickPlayer { rng, samples: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1) }),
         "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max"), old: parts.contains(&"old") }),
         "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),

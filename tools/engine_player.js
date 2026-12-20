@@ -82,6 +82,7 @@ function fromSpec(spec) {
     else if (/^t\d+$/.test(p)) threads = +p.slice(1);
     else if (/^d\d+$/.test(p)) dets = ` dets ${p.slice(1)}`;
     else if (p.startsWith('u=')) env.VGC_USAGE = p.slice(2);   // this player's priors (closed sheets)
+    else if (p.startsWith('player=')) env.VGC_PLAYER = p.slice(7);   // a fixed player instead of the search (mbp, sh)
   }
   const eng = new Engine(env);
   const stats = {fallbacks: 0, decisions: 0, errors: 0};
