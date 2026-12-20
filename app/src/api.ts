@@ -15,7 +15,8 @@ import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame } from './engine/review.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
-import { previewPosition, positionLog } from './engine/position-log.ts';
+import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
+import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
 import { toID, type PokemonSet } from './ps.ts';
 import type { Board } from './engine/types.ts';
 
@@ -186,7 +187,18 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
-    const job = startJob('move', prog => bestMove(board, body.quality, prog));
+    // body.policy: the Engine's human-play model for both sides ({self, opp}: its `policy` answers),
+    // used as a prior. Mapped to our labels here, from the same position the page sent the Engine.
+    let prior: SearchOptions['prior'];
+    if (body.policy?.self || body.policy?.opp) {
+      const pos = positionLog(board, await factoryFor(board.formatId));
+      prior = {
+        self: body.policy.self ? priorFromPolicy(pos, 'self', body.policy.self) : undefined,
+        opp: body.policy.opp ? priorFromPolicy(pos, 'opp', body.policy.opp) : undefined,
+        oppWeight: PRIOR_WEIGHTS.opp, selfWeight: PRIOR_WEIGHTS.self,
+      };
+    }
+    const job = startJob('move', prog => bestMove(board, body.quality, prog, { prior }));
     return send(200, { id: job.id });
   }
   if (method === 'GET' && p === '/api/replays') {

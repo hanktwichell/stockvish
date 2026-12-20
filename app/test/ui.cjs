@@ -154,7 +154,8 @@ async function waitForServer() {
       await page.click('#best-move');
       await page.waitForSelector('#move-results h3:has-text("Opponent")', { timeout: 240000 });
       assert.ok(!/Rust engine/.test(await page.locator('#move-results h2').innerText()), 'TS engine on request');
-      console.log(`  ts engine: ${(await page.locator('#move-results .recommend').innerText()).split('\n').join(' / ')}`);
+      const withPrior = await page.locator('#move-results p:has-text("model of how people play")').count();
+      console.log(`  ts engine${withPrior ? ' + human prior' : ''}: ${(await page.locator('#move-results .recommend').innerText()).split('\n').join(' / ')}`);
       await page.selectOption('#engine', 'rust');
     }
 
