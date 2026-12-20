@@ -148,7 +148,27 @@ The opponent prior does the work; the self bonus adds nothing, so it's off. Vali
 | no prior | 16.4% | 36.4% | 37.2% |
 | prior 0.7, 0 | 19.4% | 37.0% | 40.7% |
 
-Per position, top-1 gained 15 and lost 10 (sign test p = 0.42); top-3 is flat (18 / 17). On the shared set it gained 20 and lost 12, and top-3 gained 29 and lost 9 (p = 0.002, but that's the set it was tuned on). Pooled, top-1 is +35 / −22 (p ≈ 0.11). Small, consistent in direction, and free in time. So it's on in the app whenever the Engine build has the op (`engine/features.json`), and off otherwise.
+Closed sheets, same weights (prior 0.7, 0), both sets:
+
+| Closed sheets | Top-1 | Top-3 | Per-Pokémon |
+|---|---|---|---|
+| shared, no prior | 20.7% | 42.0% | 42.7% |
+| shared, prior | 20.2% | 44.7% | 46.0% |
+| held-out, no prior | 16.4% | 32.7% | 32.8% |
+| held-out, prior | 20.0% | 39.4% | 37.5% |
+
+Paired by position (same replay, turn and side), counting positions where only one of the two runs has the played choice in its top-1 or top-3:
+
+| Run | Positions | Top-1 +/− | Top-3 +/− |
+|---|---|---|---|
+| shared, open (tuning set) | 188 | +20 / −12 | +29 / −9 |
+| held-out, open | 165 | +15 / −10 | +18 / −17 |
+| shared, closed | 188 | +15 / −16 | +20 / −15 |
+| held-out, closed | 165 | +12 / −6 | +20 / −9 |
+| **all four** | 706 | **+62 / −44** (p = 0.10) | **+87 / −50** (p = 0.002) |
+| held-out only | 330 | +27 / −16 (p = 0.13) | +38 / −26 (p = 0.17) |
+
+Seven of the eight comparisons favour the prior; shared closed top-1 is a wash. Top-3 and per-Pokémon gains are the steadier ones. On closed sheets the per-Pokémon match rises by 3–5 points. The prior costs no search time. So it's on in the app, open and closed, whenever the Engine build has the op (`engine/features.json`), and off otherwise.
 
 Rejected experiments, on the same replay set:
 
