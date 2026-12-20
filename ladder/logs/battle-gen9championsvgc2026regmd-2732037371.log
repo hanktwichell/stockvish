@@ -1,0 +1,162 @@
+|t:|1797798898
+|gametype|doubles
+|player|p1|Opponent|101|1172
+|player|p2|Stockvishy|101|1135
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latios, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797798900
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latios|Latios, L50, M|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p1b: Annihilape
+|turn|1
+|
+|t:|1797798902
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Latios|Tailwind|p1a: Latios
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Annihilape|Rage Fist|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|75/171
+|move|p2a: Gardevoir|Expanding Force|p1a: Latios|[spread] p1a,p1b
+|-resisted|p1a: Latios|1
+|-supereffective|p1b: Annihilape|1
+|-damage|p1a: Latios|46/100
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|upkeep
+|
+|t:|1797798902
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797798903
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|45/171
+|cant|p2a: Gardevoir|flinch
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-heal|p2a: Gardevoir|55/171|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797798903
+|detailschange|p1a: Heatran|Heatran-Mega, L50, M
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Rillaboom|Grassy Glide|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p1a: Heatran|Heat Wave|p2b: Indeedee
+|-damage|p2b: Indeedee|72/154
+|
+|-heal|p2b: Indeedee|81/154|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797798903
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797798904
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Indeedee
+|-damage|p2b: Indeedee|12/154
+|-damage|p1b: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p2a: Regidrago|Earth Power|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2b: Indeedee|21/154|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|89/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797798905
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Heatran|Heat Wave|p2b: Indeedee|[spread] 
+|-miss|p1a: Heatran|p2a: Regidrago
+|-miss|p1a: Heatran|p2b: Indeedee
+|move|p2a: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|52/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|-heal|p1a: Heatran|58/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|265/275|[from] Grassy Terrain
+|-heal|p2b: Indeedee|30/154|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797798905
+|switch|p1b: Latios|Latios, L50, M|46/100
+|turn|6
+|
+|t:|1797798906
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Heatran|Heat Wave|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|208/275
+|move|p2a: Regidrago|Dragon Energy|p1b: Latios|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-supereffective|p1b: Latios|1
+|-damage|p1a: Heatran|34/100
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|-damage|p2a: Regidrago|181/275|[from] item: Life Orb
+|
+|-heal|p1a: Heatran|40/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|198/275|[from] Grassy Terrain
+|-heal|p2b: Indeedee|39/154|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797798906
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Regidrago|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Regidrago|171/275|[from] item: Life Orb
+|
+|win|Stockvishy

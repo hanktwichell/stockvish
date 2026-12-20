@@ -1,0 +1,167 @@
+|t:|1797798860
+|gametype|doubles
+|player|p1|Opponent|102|1218
+|player|p2|Stockvishy|101|1136
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797798863
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797798866
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Draco Meteor|p1b: Incineroar
+|-damage|p1b: Incineroar|39/100
+|-unboost|p2a: Salamence|spa|2
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|63/100|[from] item: Sitrus Berry
+|move|p1a: Gholdengo|Make It Rain|p2a: Salamence|[spread] p2a,p2b
+|-damage|p2a: Salamence|51/172
+|-damage|p2b: Rillaboom|106/207
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-crit|p1b: Incineroar
+|-damage|p1b: Incineroar|1/100
+|-damage|p2b: Rillaboom|65/207|[from] Recoil
+|
+|-heal|p1a: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|77/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|7/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797798869
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Grassy Glide|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|94/100
+|move|p2a: Salamence|Hyper Voice|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|85/100
+|-damage|p1b: Salamence|68/100
+|move|p1a: Gholdengo|Make It Rain|p2a: Salamence|[spread] p2a
+|-miss|p1a: Gholdengo|p2b: Rillaboom
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Salamence
+|-damage|p1a: Gholdengo|75/100|[from] item: Life Orb
+|
+|-heal|p1a: Gholdengo|81/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|89/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797798870
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|turn|3
+|
+|t:|1797798873
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Gholdengo|143/183
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Gholdengo|Make It Rain|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|70/100
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Salamence
+|
+|-heal|p2a: Gholdengo|154/183|[from] Grassy Terrain
+|-heal|p1a: Milotic|76/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|82/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797798874
+|switch|p1b: Incineroar|Incineroar, L50, F|7/100
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797798877
+|move|p1b: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|162/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Gholdengo|Make It Rain|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Milotic|69/100
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Incineroar
+|move|p1a: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|86/187
+|
+|-heal|p2b: Sneasler|97/187|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|165/183|[from] Grassy Terrain
+|-heal|p1a: Milotic|75/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|81/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797798878
+|switch|p1b: Gholdengo|Gholdengo, L50|81/100
+|turn|5
+|
+|t:|1797798880
+|move|p2b: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|28/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Gholdengo|Shadow Ball|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Gholdengo|71/100|[from] item: Life Orb
+|move|p1a: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

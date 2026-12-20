@@ -1,0 +1,129 @@
+|t:|1797798376
+|gametype|doubles
+|player|p1|Opponent|ruinmaniac|1082
+|player|p2|Stockvishy|101|1089
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Goodra-Hisui, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797798396
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797798418
+|move|p1a: Regieleki|Volt Switch|p2b: Farigiraf
+|-damage|p2b: Farigiraf|123/224
+|-damage|p1a: Regieleki|90/100|[from] item: Life Orb
+|
+|t:|1797798424
+|switch|p1a: Heatran|Heatran, L50, M|100/100|[from] Volt Switch
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Indeedee|Psychic|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|89/100
+|move|p2b: Farigiraf|Psychic|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|76/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797798438
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Ninetales|Blizzard|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|123/177
+|-damage|p2b: Farigiraf|69/224
+|-status|p2b: Farigiraf|frz
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|125/224 frz|[from] item: Sitrus Berry
+|move|p1a: Heatran|Heat Wave|p2a: Indeedee|[spread] p2a
+|-miss|p1a: Heatran|p2b: Farigiraf
+|-damage|p2a: Indeedee|54/177
+|cant|p2b: Farigiraf|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797798453
+|move|p1b: Ninetales|Blizzard|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|3/177
+|-damage|p2b: Farigiraf|71/224 frz
+|-status|p2a: Indeedee|frz
+|move|p1a: Heatran|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Farigiraf|1/224 frz
+|-curestatus|p2b: Farigiraf|frz|[msg]
+|faint|p2a: Indeedee
+|move|p2b: Farigiraf|Psychic|p1b: Ninetales
+|-damage|p1b: Ninetales|62/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797798453
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797798468
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Ninetales|Dazzling Gleam|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kingambit|159/207
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1a: Heatran|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797798468
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|turn|5
+|
+|t:|1797798480
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Ninetales|Blizzard|p2a: Dragonite
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|42/168
+|move|p2a: Dragonite|Heat Wave|p1b: Ninetales|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|13/100
+|move|p1a: Heatran|Ancient Power|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|win|Opponent

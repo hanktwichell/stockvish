@@ -1,0 +1,106 @@
+|t:|1797798840
+|gametype|doubles
+|player|p1|Stockvishy|101|1136
+|player|p2|Opponent|265|1100
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Lucario, L50, F|
+|poke|p2|Mamoswine, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Sableye, L50, F|
+|poke|p2|Meganium, L50, F|
+|teampreview|4
+|
+|t:|1797798861
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Sneasler|Sneasler, L50, F|157/157
+|switch|p2a: Meganium|Meganium, L50, F|100/100
+|switch|p2b: Sableye|Sableye, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Meganium|atk|1
+|-unboost|p2b: Sableye|atk|1
+|turn|1
+|
+|t:|1797798891
+|switch|p2a: Mamoswine|Mamoswine, L50, F|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2a: Mamoswine
+|-damage|p2a: Mamoswine|85/100
+|move|p1a: Salamence|Draco Meteor|p2b: Sableye
+|-damage|p2b: Sableye|27/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2b: Sableye|Foul Play|p1a: Salamence
+|-damage|p1a: Salamence|112/172
+|
+|upkeep
+|turn|2
+|
+|t:|1797798920
+|move|p2b: Sableye|Reflect|p2b: Sableye
+|-sidestart|p2: Opponent|Reflect
+|move|p1b: Sneasler|Close Combat|p2a: Mamoswine
+|-supereffective|p2a: Mamoswine|1
+|-damage|p2a: Mamoswine|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Mamoswine
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Salamence|Hyper Voice|p2b: Sableye
+|-damage|p2b: Sableye|0 fnt
+|faint|p2b: Sableye
+|
+|upkeep
+|
+|t:|1797798932
+|switch|p2a: Meganium|Meganium, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1797798950
+|detailschange|p2a: Meganium|Meganium-Mega, L50, F
+|-mega|p2a: Meganium|Meganium|Meganiumite
+|move|p2b: Sneasler|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|119/157
+|cant|p1b: Sneasler|flinch
+|move|p1a: Salamence|Hyper Voice|p2a: Meganium|[spread] p2a,p2b
+|-supereffective|p2a: Meganium|1
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Meganium|63/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Meganium|Dazzling Gleam|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Sneasler|44/157
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1797798950
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|turn|4
+|
+|t:|1797798968
+|move|p1b: Sneasler|Dire Claw|p2a: Meganium
+|-supereffective|p2a: Meganium|2
+|-damage|p2a: Meganium|0 fnt
+|faint|p2a: Meganium
+|
+|win|Stockvishy
