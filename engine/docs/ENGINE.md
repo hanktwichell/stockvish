@@ -621,3 +621,34 @@ See the log at the end of this file.
   - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
     features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
     and a whole turn about 5%: not worth giving up a portable binary now.
+- Dec 20, ladder 1.1 (Stockvishy, A|C, 88 games, all with team S): 49-39. Arm A 22-19, arm C 27-20. Against players
+  rated under 1400 we went 22-3; at 1400 and up, 27-36. What the games show:
+  - Overconfident values. Our chosen move's value against the result: 0.6-0.7 won 41%, 0.7-0.8 56%, 0.8-0.9 70%,
+    0.9-1.0 96%. Below 0.9 the engine thinks it is ahead by more than it is.
+  - Repeat opponents. 42 distinct teams in 88 games. One team (Gengar, Incineroar, Kommo-o, Primarina, Raichu,
+    Rillaboom) went 8-1 against us, a sand team 6-3, a Froslass/Heatran/Kingambit team 3-0. The engine met each
+    as a stranger every time: same usage guesses for sets it had already seen, same human-average preview model.
+  - Read. Our targeted moves went into a Protect 12.9% of the time on 1.0, 15.5% on arm A and 18.0% on arm C (the
+    one with `pick=max`); theirs into ours 8-12%. Deterministic play gets read by people who meet it twice.
+  - Loss review (the 39 losses, 1.5 s a decision, sheets filled in with what the game revealed): our side 114
+    decisions, mean loss 0.024, 4 blunders of 0.15 or more; their side 184 decisions, mean 0.079. The engine
+    flags their Protects most (16) and they won anyway: they knew what we would click.
+- v1.2 (the owner: any change to v1.1's engine or weights is v1.2; v1.1 is the ladder's A|C from 1f312c4):
+  - Per-opponent memory (`mem=FILE`, harness/opp_memory.js; local only, it holds real names). Keyed by the
+    opponent's name and their six. It keeps each Pokémon's item, ability, Mega and moves as seen, how often each
+    was brought, each lead pair, our own picks and the result, and the adaptive prior's last belief. Next time,
+    infer.js starts from those sets (the Heatran that showed Heatranite is Heatranite from turn 1, not 52% Shuca
+    Berry) and the bring odds from their counts.
+  - Adaptive prior per game (`ad`): the engine binary keeps one belief per game id (`go ... game ID [belief P]`,
+    `oppdid game ID A B`, `endgame ID`), so concurrent ladder games don't share a belief. With memory the belief
+    starts where the last game against that player ended (0.8 of it, 0.2 of the 0.8 default).
+  - Preview history: the client sends `oppPreview` (games, lead pairs and brought counts by preview index) and
+    the preview search mixes the history's distribution into its model of their choice by n / (n + 3): after 3
+    games half of it is what they did, after 9 three quarters.
+  - Exploiter with argmax (`x:MS:OPP_MS[:max]` in `arena`): best response to a `pick=max` engine, to measure how
+    much determinism costs against someone who knows the engine.
+- Team head-to-heads with C on both sides (closed sheets, 160 games each against the same held-out ladder teams,
+  seed 91): S 104-56 (65.0%, CI 57-72), the old sand team 100-60 (62.5%), floette-goodstuff 100-60, the new sand
+  build 98-62 (61.3%). S stays. At search:20 over 22 holdout lists (440 games a team): old sand 0.661, S 0.643, new
+  sand 0.614 (each +-0.045): the cheap player ranks them differently, inside its noise. bench/teams_rr/ has the
+  round robins.
