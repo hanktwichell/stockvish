@@ -1,6 +1,6 @@
 'use strict';
 // A harness player that asks the Rust engine (target/release/engine) for each decision.
-// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE][:h=FILE][:w=FILE][:pick=mix|max|br]" (dK: K guesses at hidden sets; u=FILE: priors other
+// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE][:h=FILE][:w=FILE][:pick=mix|max|br][:pv=MS]" (dK: K guesses at hidden sets; u=FILE: priors other
 // than data/usage.json; h=FILE: a human policy file; w=FILE: a value network file) e.g. eng:500:ots:t1. One engine
 // process per player object. "SPEC_A|SPEC_B" plays an A/B test: one arm drawn at random per game (ctx.memo.arm).
 // The engine's choice is checked against the request's legal options per slot; an illegal slot falls back to the
@@ -95,9 +95,10 @@ function fromSpec(spec) {
 
 function single(spec) {
   const parts = spec.split(':').slice(1);
-  let ms = 300, mode = 'ots', threads = 1, dets = '', env = {};
+  let ms = 300, pvMs = null, mode = 'ots', threads = 1, dets = '', env = {};
   for (const p of parts) {
     if (/^\d+$/.test(p)) ms = +p;
+    else if (/^pv=\d+$/.test(p)) pvMs = +p.slice(3);   // team preview's search time (default 3 x MS)
     else if (p === 'ots' || p === 'cts') mode = p;
     else if (/^t\d+$/.test(p)) threads = +p.slice(1);
     else if (/^d\d+$/.test(p)) dets = ` dets ${p.slice(1)}`;
@@ -133,7 +134,7 @@ function single(spec) {
         }
         ctx.memo.askedTurn = turn;
       }
-      const cmd = request.teamPreview ? `teampreview ${JSON.stringify(state)} movetime ${ms * 3} threads ${threads}`
+      const cmd = request.teamPreview ? `teampreview ${JSON.stringify(state)} movetime ${pvMs === null ? ms * 3 : pvMs} threads ${threads}`
         : `position ${JSON.stringify(state)}\ngo movetime ${ms} threads ${threads}${dets}`;
       const out = await eng.ask(cmd);
       const err = out.find(l => l.startsWith('info error'));

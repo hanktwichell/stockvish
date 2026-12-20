@@ -512,3 +512,32 @@ See the log at the end of this file.
   `FG_OLD` = 10 load with zero weights there and evaluate exactly as before (checked: same values), and
   `train_vnet.py --init` pads them the same way. All data is regenerated with the new inputs (`logfeat --vnet` on
   every human record; `vgen` 150,000 quick-vs-quick games on M-D ladder teams).
+
+  Results: on the 2,564 held-out M-D positions, the network trained from scratch with the new inputs
+  (`w12_scratch`) has log loss 0.451 and accuracy 77.7%; one fine-tuned from gen 2 (`w12_init`) 0.450 and 77.3%. In
+  the arena (40 ms, held-out ladder teams, 1,000 games against gen 2) `w12_scratch` won 516-484 (+11, CI -10 to
+  +33) and `w12_init` 515-485. On the snow-stall position, the one-ply values for [double Protect, Matcha +
+  Protect, Matcha + Gunk Shot] are gen 2 [0.21, 0.33, 0.44] and `w12_scratch` [0.47, 0.53, 0.51]: the network now
+  sees that stalling is close, where gen 2 saw it as a big loss. `w12_scratch` is the ladder candidate
+  (`data/candidates/vnet_md_weather.json`).
+- Dec 20, the first ladder games (ladder/RESULTS.md on main). The bot went 32-7 at `eng:800:cts`, with a 1541 rating,
+  but only 12-7 above 1450. To review the losses, `tools/logs/fill_closed.js` makes a closed-sheet game reviewable:
+  it adds |showteam| lines, ours from the team file and theirs as each Pokémon's likeliest set given everything it
+  revealed (`harness/infer.js`, in hindsight). Reviewing our side of the 7 losses (1.5 s a turn) flagged:
+  - a Ceruledge Ally Switch at 87% to win, into the Shadow Ball that KO'd it;
+  - in two Kingambit-vs-Kingambit endgames, Protect and Iron Head over Kowtow Cleave (four verdicts of 9-22
+    points);
+  - two weather-war turns (Blizzard in sand, 11-12 points).
+  Searched again from the review's position, the Kingambit endgame gives Kowtow Cleave a pure policy (p = 1.0,
+  four runs out of four). The ladder games had no thinking logs, so the cause isn't confirmed. The likely one is
+  the closed-sheet search's mixed policy across its guesses at the hidden sets, together with drawing the move from
+  that mix (`SearchResult::pick`: every choice with at least 3% weight).
+  - `$VGC_PICK` (spec `pick=`) now sets how the move is taken: `mix` (the draw, as before), `max` (the likeliest)
+    or `br` (the choice worth most against the opponent's predicted play, `row_values`). Against Bo1 ladder
+    players, who can't see our mix within a game, a draw only adds the search's noise. Against the mix at 150 ms,
+    engine against engine, `max` was +30 (not significant).
+  - The next ladder candidate is 2 s of search, the weather-aware M-D network and the M-D human policy
+    (`eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json`). In
+    Showdown, closed sheets, held-out ladder teams, it beat the ladder player (`eng:800:cts`) 36-24 (60%, CI 47-71)
+    with 0 errors. A spec with '|' runs a ladder A/B, one arm per game, and each game's JSON records `arm` and the
+    engine's `thinking` for every decision.
