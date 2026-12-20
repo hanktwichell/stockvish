@@ -37,3 +37,12 @@ Reproduce (records from `tools/logs/ingest.js` on the replays' JSON):
 ./target/release/review POSITIONS.jsonl ms=1500 threads=4 --json > REVIEW.jsonl
 python3 -I tools/bench_agree.py REVIEW.jsonl POSITIONS.jsonl [--side both]
 ```
+
+## Per-turn rows
+
+`results/shared_regmd_30_open_review.jsonl` and `results/heldout_regmd_30_open_review.jsonl`: `review --json`'s
+rows for the runs above (open sheets, 1.5 s, 4 threads), one per side and turn. The fields: `g` (replay id),
+`turn`, `side` (0 = p1), `played` and `best` (each Pokémon's action, as the review writes it), `rank` (the played
+choice's place among the engine's choices by value, 1 = the best), `choices`, `same`, `slot_match` (per alive
+slot, whether its action is the best choice's), `played_value`, `best_value`, `loss`, `verdict`, `played_policy`,
+`p1_win`, `sims`. `tools/bench_agree.py` turns them into the table.
