@@ -1,0 +1,271 @@
+# Stockvish design notes
+
+This file records why Stockvish is built the way it is. Update it whenever a decision is made or reversed. For planned work, see [ROADMAP.md](ROADMAP.md).
+
+## Product direction
+
+Stockvish is a **chess-engine-style assistant for VGC doubles**. The name is Stockfish + Dracovish. It answers three questions:
+
+1. **Which team should I bring to this regulation?** (Team Finder)
+2. **Which 4 should I bring, and which 2 should I lead, against this team?** (team preview)
+3. **What should I click this turn?** (best move for any board state)
+
+Principles:
+
+- **Runs on the player's laptop.**
+  - One `npm install && npm start`, no accounts and no cloud.
+  - Usage stats are the only download, and they are cached.
+- **Real mechanics, not a reimplementation.**
+  - Every turn is simulated by the Pokémon Showdown engine, so new items, abilities and formats work as soon as Showdown supports them.
+  - Our own code only decides what to try and how to score it.
+- **Honest numbers.**
+  - Scores are shown as "position" (expected board score) and "worst case", next to win chances from simulated games.
+  - The README spells out that win chances come from heuristic players and aren't calibrated odds.
+- **Mixed strategies are first-class.**
+  - Doubles turns are simultaneous guessing games, so the engine solves for a Nash mix and shows how often to make each play. It doesn't pretend there is one forced best move.
+- **The board is the source of truth.**
+  - The user describes the position. The engine never needs a live battle connection.
+  - Replay or log import (see the roadmap) should fill the board, not bypass it.
+
+- **Local-first storage.** Saved teams, the last pasted teams and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
+
+## Brand
+
+- **Name:** Stockvish.
+- **Website header: logo A.**
+  - The Dracovish HOME render sits next to the wordmark.
+  - The wordmark is "Stock" in white and "vish" in a `#7cc4ec → #e0505a` gradient (Dracovish's blue → red).
+  - Under it is a small spaced "VGC ENGINE" tagline. CSS: `.brand`, `.wordmark`, `.tagline` in `web/style.css`.
+- **App icon, favicon and PWA: icon B.**
+  - A rounded square with a faint chessboard.
+  - Dracovish sits on a radial glow, with a red/white "eval bar" on the side as a nod to chess engines.
+  - Rendered by `scripts/render-icons.cjs` to `web/img/icon-*.png`.
+  - Sizes of 48 px and below use the pixel sprite, which stays legible.
+- **Theme:** dark UI, accent blue `#7cc4ec`, accent red `#e0505a`.
+
+To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
+
+## Architecture choices
+
+| Decision | Why | Alternatives considered |
+|---|---|---|
+| Showdown is pinned to a git commit, not npm | The npm release lacked Champions Reg M-C/M-D. Pinning keeps results reproducible. | Tracking master (breaks without warning), forking (maintenance cost) |
+| TypeScript run by `tsx`, no build step | Laptop users run one command. Type-checking is a separate `npm run typecheck`. | A bundled build (more steps, slower iteration) |
+| Plain JS + HTML front end, no framework | No build, small, easy to hack on. The UI is mostly forms and result cards. | React/Svelte (would need a bundler) |
+| Long tasks run as jobs (`POST /api/jobs/*` + polling) | Searches take 3–30 s and the UI needs progress updates. Jobs queue one at a time so they don't fight over CPU. | WebSockets (more moving parts for little gain) |
+| `worker_threads` pool, cores − 1 | Simulation is CPU-bound and embarrassingly parallel. | Single thread (5–10× slower) |
+| Battles are cloned through a JSON string | Restoring from the serialized object shared arrays between clones and caused "infinite loop" errors. | Structured clone (same sharing problem) |
+
+## Engine choices
+
+- **Board to battle (`state.ts`).**
+  - Builds a real Showdown battle, then writes the board in directly: HP, status, boosts, items, field, side conditions and volatiles.
+  - After writing, it **recomputes move restrictions and trapping the way Showdown's `endTurn` does**. Encore, Taunt, Disable, Choice lock, Assault Vest and the trapping abilities only take effect at that point. Without this step an Encored Pokémon could still pick any move.
+- **Locked moves (`choices.ts`).**
+  - When a Pokémon is locked (charging a two-turn move, recharging, Outrage), it gets exactly one option, `move 1`, with no target. Showdown rejects a target there.
+- **Damage (`calc.ts`).**
+  - Uses Showdown's own `getDamage` with a fixed roll and no crits, so every modifier applies.
+  - State that the call can mutate (`eventDepth`, `effect`, `activeMove`, item, volatiles) is snapshotted and restored. Leaks caused stack overflows and stray choice-lock logs.
+- **Evaluation (`eval.ts`).**
+  - Material (HP × status × boosts), 0.45 × KO threat with speed order, field control, and a small bonus for Tera still unused.
+  - Volatile effects are multipliers on a Pokémon's value:
+
+    | Effect | Weight |
+    |---|---|
+    | Perish Song | 3 → ×0.75, 2 → ×0.45, 1 → ×0.12 |
+    | Substitute | up to +0.12, scaled by how intact the Sub is |
+    | Leech Seed | −0.06 |
+    | Salt Cure | −0.07, or −0.12 for Water/Steel types |
+    | Drowsy | ×0.82 |
+    | Encore | ×0.9 |
+    | Must recharge | ×0.85 |
+    | Taunt | ×0.97 |
+
+    The weights are hand-tuned. Tuning them against replays is on the roadmap.
+- **Move search (`search.ts`).**
+  1. Screen joint actions with one-turn simulations.
+  2. Build the payoff matrix.
+  3. Run regret-matching+ to find a Nash equilibrium.
+  4. Run a double-oracle expansion.
+  5. Look a second turn ahead for the leading plays (below).
+  6. Roll out the top plays for win chances.
+  - We chose a one-turn matrix game over full-depth tree search: simultaneous moves make deep trees explode, and most VGC decisions turn on this turn's guessing game. The second turn is added selectively.
+- **Second-turn lookahead (`lookahead` in `search.ts`, `lookaheadPairs` in `sim.ts`).**
+  - **Why.** Benchmark misses were dominated by plays whose payoff comes a turn later: setup, Tailwind, sleep, Helping Hand / Follow Me, positioning switches. A one-turn evaluation can't see them.
+  - **What.** Take our top plays (fast 4 / normal 6 / deep 8) against each world's likeliest opponent replies (4 / 5 / 6). For each pairing:
+    1. Play turn 1.
+    2. Build turn 2 as its own simultaneous game, using the heuristic player's top k plays per side (4 / 5 / 6).
+    3. Simulate and evaluate every cell, then solve that small matrix.
+  - **Blending.** The turn-2 value is blended with the turn-1 value, at weight `TUNE.lookaheadWeight` = 0.85. The resulting sub-game is solved again for the mix and the opponent prediction.
+  - **Ranking.** Plays outside the refined set keep their one-turn ranking, below the refined ones. Their scores are on a different scale, so don't compare across the two.
+  - **Turn-2 candidates.** They come from the heuristic player (`rankJointChoices` / `policyCandidates`), not simulation screening. That keeps a turn-2 game to k² simulations, so all of it runs inside a worker task.
+  - **Noise was the first problem.** With independent random seeds per cell, the lookahead made agreement *worse* (top-1 18% → 10%): random damage rolls and crits reordered close plays.
+  - **Fix: common random numbers.** Every play compared against the same opponent reply uses the same seed (`crnSeed`). With that, the same lookahead raised top-1 to 22–24%. CRN is also used in the main payoff matrix.
+- **Determinism.** The same board gives the same answer every time. That matters for the game review (a verdict that changes on rerun isn't credible) and for tuning (a 2-point difference must come from the change, not from scheduling).
+  - All seeds are derived from the position (`crnSeed`) or fixed counters, never the clock.
+  - The damage cache used by the evaluation lives in each worker. It used to survive across tasks, and its key missed state that changes damage (abilities on the field such as the Ruin abilities or Friend Guard, Supreme Overlord's count, HP thresholds), so a result could depend on which worker had computed what before. The key now covers that state, and the cache is cleared at the start of every task and every search. Cost: about 5% speed.
+  - **Cost.** Searches take about 0.5–1 s longer on `fast`. The work runs in the worker pool, so more cores help directly.
+- **Closed sheets (`worlds.ts`).**
+  - Determinization: sample several plausible opponent sets, consistent with what has been revealed, then average.
+  - World 0 is always the most likely set.
+- **Team preview (`preview.ts`).**
+  - Scores all 90 × 90 bring/lead pairs with a 1-on-1 damage/speed matrix.
+  - Solves that matrix game, then plays simulated games between the best candidates.
+- **Team finder (`teamfinder.ts`).**
+  - Metagame teams are sampled by teammate lift.
+  - A pool-wide matchup table feeds a fast fitness score.
+  - Several beam searches are each anchored on a different popular Pokémon, so results don't all collapse to one core.
+  - A diversity filter keeps finalists sharing fewer than 4 members. Finalists then play simulated games.
+- **Usage data (`usage.ts`).**
+  - Uses the largest-sample month among the 6 most recent, at the highest rating cutoff whose file is at least min(1.5 MB, 50% of the largest).
+  - New regulations with no stats yet borrow the previous regulation's stats.
+
+## Damage & speed panel
+
+`src/engine/report.ts`, served by `POST /api/report`.
+
+- **Why synchronous:** it takes about 20–40 ms, so it skips the job queue and refreshes on every board edit. Edits are debounced by 300 ms, and stale responses are dropped by a sequence number.
+- **What's computed:** world 0 of the closed-sheet worlds, which holds the most likely sets. Damage comes from the same `estimateDamage` the search uses, so the panel and the engine never disagree.
+- **Mega and Tera variants:**
+  - A Mega variant clones the battle and runs Showdown's own Mega Evolution. Ability changes (Drought, Mega Launcher...) and stat changes then apply, including the new speed for that turn.
+  - Tera uses `estimateDamage`'s `tera` flag.
+- **Damage bars:** they show the max roll against the target's **current** HP, so a full red bar means a KO. The numbers stay as % of max HP, matching how players read calcs.
+- **Closed sheets:**
+  - Each opponent also gets an "up to" Speed: max Speed investment plus a +Spe nature, with the same item, boosts and field.
+  - The assumed sets are listed, so the user knows what the numbers rest on.
+- **KO blockers:** a KO blocked by Focus Sash, Sturdy or a Substitute is labelled with the reason.
+- **Crits toggle:** reruns every calc with `willCrit`, so Showdown applies the crit rules itself: ×1.5, the attacker's drops and the target's boosts and screens ignored, Battle Armor and Shell Armor respected. The ranges already show the min and max roll, so there's no roll toggle.
+- **Switch-ins:** for every healthy benched Pokémon on both sides, the strongest hit each opposing active Pokémon would land on it if it came in now.
+  - One cell per attacker (best move, range, KO) instead of full move lists, because the question is "can this take a hit", not "which move".
+  - The simulator ignores the ability and item of a Pokémon that isn't on the field, so the benched Pokémon is marked active for the calc. Without that, Multiscale, Assault Vest, Thick Fat and the like were silently missing.
+  - Intimidate on entry is applied to the attackers first: −1 Atk, or the Defiant, Competitive and Guard Dog responses, and nothing for Clear Body and the other blockers.
+  - Under closed sheets, their bench is the likeliest back two from world 0, and it's labelled that way.
+
+## "Why this play"
+
+Under the recommended play, one line per action, built in the browser from the damage & speed report (`whyLines` in `web/app.js`):
+
+- **Attack:** damage range and KO chance against the target (both foes for spread moves), and who moves first: priority, or the Speed comparison with Trick Room applied. Under closed sheets it warns when the target could outspeed with max investment.
+- **Switch:** the strongest hit the incoming Pokémon takes from the attackers on the field, after its own Intimidate.
+- **Why client-side:** the report already has these numbers and takes about 30 ms, so this needs no engine change and can't disagree with the damage panel. It always uses no-crit numbers, whatever the panel's toggle says.
+- **Not yet:** the opponent reply the play guards against. That needs the search to return each top play's payoff against each likely reply.
+
+## Replay import
+
+`src/data/replay.ts` and `POST /api/import-replay`. The input is a replay link, a replay id or a raw log.
+
+- **Browsing.** `GET /api/replays?format=` asks Showdown's replay search for the format's public games, sorted by rating, and returns the top 30. The list is cached for 10 minutes so reopening it is instant and Showdown isn't hammered. Clicking a game loads it like a pasted link.
+
+- **The log is replayed, not simulated.**
+  - We walk the protocol lines (`|switch|`, `|-damage|`, `|-start|`, `|-sidestart|`...) and keep a light per-Pokémon state.
+  - At each `|turn|N` we take a snapshot. Simulating would need the hidden sets and RNG, which we don't have.
+- **Snapshots use the UI's board shape.**
+  - HP %, boosts, positions, `fx` effects and `known` reveals, so the UI can load any turn without translation.
+  - This couples the parser to the UI model. We accepted that because the board shape is the app's lingua franca.
+- **Turns left are counted.**
+  - Conditions start at their normal duration and tick at each `|upkeep|`.
+  - If one is still up when its count runs out, it was extended (Heat Rock, Light Clay, Terrain Extender), so it gets 3 more.
+- **Team species vs battle formes.**
+  - `-*` wildcards in team preview (Urshifu-*, Zamazenta-*) and battle-only formes (Megas, Crowned, Hero) map back to the team species through `battleOnly`.
+  - Set inference uses the battle forme when usage stats list it separately (Zamazenta-Crowned uses the Rusted Shield set).
+- **Revealed info is per turn.** Each snapshot only knows what had been revealed by then, so closed-sheet analysis of turn 3 doesn't peek at turn 7.
+- **Abilities are checked.** A revealed ability only feeds set inference if the species can actually have it. That excludes As One's Grim Neigh, a Mega's ability and Traced abilities.
+- **"Brought".**
+  - Once 4 Pokémon on a side have appeared, the other two are marked "Not brought".
+  - Before that, unseen Pokémon stay "Back / unknown", and the engine samples them for the opponent.
+- **Actions.**
+  - Each turn records what each side clicked: the move and target, Mega or Tera, or a switch.
+  - A `|switch|` counts as a switch action only when it comes before any move that turn. Later ones are pivots (U-turn, Eject Button) or replacements after a faint.
+  - This is what the replay comparison and the benchmark use.
+
+## Board effects
+
+These can be edited per active Pokémon, under **Effects**:
+
+| Effect | Showdown volatile | Notes |
+|---|---|---|
+| Encore (move, turns) | `encore` | Also sets `lastMove`. Restrictions are recomputed so only the Encored move is legal. |
+| Substitute (% HP) | `substitute` | 25% is a fresh Sub. |
+| Perish count | `perishsong` | The count shown is the duration. At 1 the Pokémon faints at end of turn. |
+| Taunt (turns) | `taunt` | |
+| Disable (move, turns) | `disable` | |
+| Confused | `confusion` | |
+| Leech Seed | `leechseed` | The seeder is the foe in the same slot. |
+| Salt Cure | `saltcure` | |
+| Drowsy | `yawn` (1 turn) | Falls asleep at end of turn. |
+| Throat Chop | `throatchop` | Lasts this turn. |
+| Charging (move, target) | `twoturnmove` + move volatile | Locks the move and its target. |
+| Must recharge | `mustrecharge` | |
+
+On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, drowsy becomes sleep, and one-turn effects clear. A Pokémon on the bench has its effects reset, because volatiles end on switch-out. The editor is therefore only shown for active Pokémon.
+
+## Game review
+
+`src/engine/review.ts` and `POST /api/jobs/review`.
+
+- **What it does.** Runs the search on every turn of a replay from one player's side, as they saw it: closed sheets unless the game had open team sheets.
+- **How the played move is scored.** It's always evaluated, through `SearchOptions.include`, even when screening would have dropped it. It also goes through the second-turn lookahead, so the comparison with the engine's best is on one scale.
+- **Grades** use regret, in position points against the engine's best:
+
+  | Grade | Regret |
+  |---|---|
+  | Best | rank 1 or ≤ 0.05 |
+  | Excellent | ≤ 0.75 |
+  | Good | ≤ 2 |
+  | Inaccuracy | ≤ 4.5 |
+  | Mistake | ≤ 9 |
+  | Blunder | more than 9 |
+
+  Two adjustments:
+  - **Mixed plays.** A play the engine's own equilibrium mixes in at least 10% of the time is never graded below Good, because doubles turns are mixed strategies.
+  - **Decided positions.** When both plays score at least 75 or at most 25, regret counts half, as chess engines treat slips in won positions.
+- **Accuracy.** 100 × average credit: Best/Excellent 1, Good 0.85, Inaccuracy 0.55, Mistake 0.25, Blunder 0.
+- **Eval graph.** The engine's best-play score at the start of each turn, from the reviewed player's side, drawn as a line around the dashed 50 "even" line and ending at 100 or 0 for the result.
+  - Turns that can't be graded (a Pokémon never got to act) still get a score, so the line has no gaps.
+  - Only Inaccuracies, Mistakes and Blunders get markers, with their symbol, so the swing turns stand out. A crosshair and tooltip show each turn; clicking loads that turn on the board. The table's Position column has every value, for keyboard and screen-reader users.
+  - One series, so there's no legend. The line uses the app accent at 2px with a 10% wash, and the grid is hairline, following the dataviz rules.
+- **Lookahead noise.** When the opponent's likely replies are fewer than `laCols` (a near-certain double Protect, for example), the lookahead spends the unused column budget on extra seeds per cell, up to 4. The cost stays the same and the remaining cells are less noisy. A review grade once hinged on a single two-turn sample.
+- **Brought Pokémon.** For the reviewed (or benchmarked) side, "brought" comes from the whole game, since a player knows their own 4. Before this fix, a switch to a Pokémon that hadn't appeared yet was impossible for the engine.
+
+## Player review
+
+`src/engine/profile.ts` and `POST /api/jobs/player-review`.
+
+- **Input.** A Showdown username, a regulation and a game count (3 to 20). The server asks Showdown's replay search for the player's most recent public games in that format and runs the game review on each, from the player's side. Games that fail to load or parse are listed as skipped instead of failing the whole job.
+- **Accuracy** is turn-weighted over every graded turn of every game, not an average of per-game scores, so a 4-turn game doesn't count as much as a 15-turn one.
+- **Mistake patterns.** Each Inaccuracy, Mistake and Blunder is classified by comparing the played play with the engine's best, Pokémon by Pokémon:
+
+  | Pattern | Played vs engine |
+  |---|---|
+  | Protected when attacking was better | Protect-type move vs anything else |
+  | Didn't Protect when it was needed | the reverse |
+  | Switched out when staying in was better | switch vs a move |
+  | Stayed in when a switch was better | the reverse |
+  | Right move, wrong target | same move (or a switch to a different Pokémon), different target |
+  | Mega Evolution / Tera timing | same move, Mega/Tera differs |
+  | Picked a weaker move | any other difference |
+
+  Patterns are ranked by total cost (position points given up), not by count: one 15-point blunder matters more than three 1-point slips.
+- **Why labels and not actions.** The review already stores the played and engine labels, and the labels carry everything the patterns need. Parsing them (`parseLabel`) keeps the profile independent of the simulator's choice format. `test/profile.ts` pins the label format.
+- **History.** Each player review's accuracy is kept in the browser's localStorage (last 12 per player), and the next review of that player in the same regulation shows the trend. Nothing is stored on the server.
+- **Cost.** A review is one search per turn. On `fast` that's roughly a minute per game on a 4-core laptop, so the default is 5 games and the job shows progress per game.
+
+## Benchmark and tuning
+
+- **Why a benchmark.** There is no ground truth for "best move" in doubles, but agreement with top-rated players over many positions is a useful, cheap signal. It found three real problems on its first run: Protect bias, switches cut by screening, and a Floette set-inference bug.
+- **How it's run.** `scripts/benchmark.ts` reuses the replay importer (`replay-board.ts`), so it exercises the same code path as the app. It runs under closed sheets: the engine knows only what the player knew at that turn.
+- **Weights.** Tunable weights live in `src/engine/tuning.ts`, and `VGC_TUNE` overrides them for A/B runs.
+- **Rule for weight changes.** A change ships only if the benchmark doesn't get worse on the same replay set. Log every run in [BENCHMARKS.md](BENCHMARKS.md).
+
+## Testing
+
+- `npm test` runs four tests:
+  - `test/replay.ts`: the replay parser, against an anonymized fixture log.
+  - `test/profile.ts`: play-label parsing and mistake classification for the player review.
+  - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
+  - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
+- `npm run test:ui` (`test/ui.cjs`) drives the real UI in Chromium against its own server on a spare port, using fixtures (`test/fixtures/`), so it needs no network once stats are cached. It covers:
+  - open sheets → preview → board → damage panel → Encore → best move
+  - replay import → turn 9 → best move with the replay comparison
+  - the Team Finder
+- Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.

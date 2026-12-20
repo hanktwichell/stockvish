@@ -1,0 +1,68 @@
+//! Times the pieces a search visit pays for on positions from random games on real teams:
+//! `bench_search [N] [TEAM_FILE]`.
+use std::time::Instant;
+use vgc::rng::{Rng, Xoshiro};
+use vgc::search::player::random_preview;
+use vgc::search::{advance, candidates, eval, reduced_candidates};
+use vgc::sim::Ctx;
+use vgc::state::*;
+use vgc::team::parse_team_file;
+
+fn main() {
+    let n: usize = std::env::args().nth(1).and_then(|s| s.parse().ok()).unwrap_or(300);
+    let file = std::env::args().nth(2).unwrap_or_else(|| "teams/sample/generated.txt".into());
+    let teams = parse_team_file(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    let mut rng = Xoshiro::new(5);
+    let mut pos = vec![];
+    while pos.len() < n {
+        let a = rng.random(teams.len() as u32) as usize;
+        let c = rng.random(teams.len() as u32) as usize;
+        let mut b = Battle::new([&teams[a].1, &teams[c].1]);
+        let picks = [random_preview(b.sides[0].n as usize, &mut rng), random_preview(b.sides[1].n as usize, &mut rng)];
+        let mut r2 = Xoshiro::new(rng.next_u64());
+        let mut cx = Ctx::new(&mut r2);
+        b.team_preview(&mut cx, picks);
+        while !b.ended && pos.len() < n {
+            let c0 = b.legal_choices(0, false);
+            let c1 = b.legal_choices(1, false);
+            let ch = [c0[rng.random(c0.len() as u32) as usize], c1[rng.random(c1.len() as u32) as usize]];
+            b.choose(&mut cx, ch);
+            if b.request == RequestKind::Move && !b.ended {
+                pos.push(b);
+            }
+        }
+    }
+    let time = |name: &str, f: &mut dyn FnMut(&Battle) -> usize| {
+        let t = Instant::now();
+        let mut s = 0usize;
+        for _ in 0..5 {
+            for b in &pos {
+                s += f(b);
+            }
+        }
+        let us = t.elapsed().as_secs_f64() * 1e6 / (5 * pos.len()) as f64;
+        println!("{name:<22} {us:8.2} us  (avg size {:.1})", s as f64 / (5 * pos.len()) as f64);
+    };
+    time("candidates x2", &mut |b| candidates(b, 0).len() + candidates(b, 1).len());
+    time("reduced_candidates x2", &mut |b| reduced_candidates(b, 0).len() + reduced_candidates(b, 1).len());
+    time("legal_choices x2", &mut |b| b.legal_choices(0, false).len() + b.legal_choices(1, false).len());
+    time("evaluate", &mut |b| (eval::evaluate(b) > 0.5) as usize);
+    let mut x = [0f32; vgc::search::vnet::ROW];
+    time("vnet encode", &mut |b| {
+        vgc::search::vnet::encode(b, &mut x);
+        (x[0] > 0.5) as usize
+    });
+    time("linear features", &mut |b| (vgc::search::features::side_pair(b).0[0] > 0.5) as usize);
+    let mut r = Xoshiro::new(9);
+    time("one turn (random)", &mut |b| {
+        let c0 = b.legal_choices(0, false);
+        let c1 = b.legal_choices(1, false);
+        let ch = [c0[r.random(c0.len() as u32) as usize], c1[r.random(c1.len() as u32) as usize]];
+        let mut t = *b;
+        let mut r2 = Xoshiro::new(r.next_u64());
+        let mut cx = Ctx::new(&mut r2);
+        advance(&mut t, &mut cx, ch);
+        t.turn as usize
+    });
+    println!("Battle is {} bytes", std::mem::size_of::<Battle>());
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockvish · VGC engine</title>
+<meta name="description" content="Stockvish is an engine for Pokémon VGC doubles: team building, team preview, best move and game review.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+  :root {
+    --bg: #0f1419; --panel: #171e26; --panel-2: #1e2731; --line: #2b3643;
+    --text: #e6edf3; --muted: #8b98a7; --blue: #7cc4ec; --red: #e0505a; --good: #2fb67c;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--blue); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { border-bottom: 1px solid var(--line); background: #0b1015; }
+  header.top .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; }
+  .wordmark { font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1; color: #f2f6fa; }
+  .wordmark b { font-weight: 800; background: linear-gradient(90deg, var(--blue), var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--blue); font-weight: 600; align-self: flex-end; padding-bottom: 18px; }
+  nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: 46px; line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--blue), var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lede { font-size: 19px; color: #c5d0db; margin: 0 0 28px; max-width: 36em; }
+  .hero .art { justify-self: center; position: relative; }
+  .hero .art img { width: min(320px, 70vw); border-radius: 28%; box-shadow: 0 30px 80px rgba(0,0,0,.5); display: block; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn.primary { background: var(--blue); color: #08121a; border-color: var(--blue); }
+  .btn:hover { filter: brightness(1.1); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 72px; }
+  .stat { background: var(--panel); padding: 20px 20px 18px; }
+  .stat .n { font-size: 30px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat .l { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px; }
+
+  section { margin-bottom: 72px; }
+  h2 { font-size: 28px; letter-spacing: -.015em; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 46em; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px; display: flex; flex-direction: column; }
+  .card .kicker { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+  .card.engine .kicker { color: var(--red); }
+  .card.app .kicker { color: var(--blue); }
+  .card.teams .kicker { color: var(--good); }
+  .card h3 { font-size: 20px; margin: 0 0 10px; }
+  .card p { color: #c5d0db; margin: 0 0 14px; font-size: 15px; }
+  .card ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .card ul li { margin: 3px 0; }
+  .card .go { margin-top: auto; display: flex; gap: 14px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
+  .card .go a { text-decoration: none; }
+  .card .go a:hover { text-decoration: underline; }
+  .card .folder { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+  .step { border-top: 2px solid var(--line); padding-top: 14px; }
+  .step::before { counter-increment: step; content: counter(step); display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--panel-2); color: var(--blue); font-weight: 700; text-align: center; line-height: 26px; font-size: 14px; margin-bottom: 10px; }
+  .step h4 { margin: 0 0 6px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .run { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  pre { background: #0b1015; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 0; overflow-x: auto; color: #d4dde6; line-height: 1.6; }
+  pre .c { color: #6b7886; }
+  .run h4 { margin: 0 0 10px; font-size: 16px; }
+  .run p { color: var(--muted); font-size: 14.5px; margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 44px 0 40px; gap: 32px; }
+    .hero .art { order: -1; justify-self: start; }
+    .hero .art img { width: 132px; }
+    .hero h1 { font-size: 34px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cards, .run { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, 1fr); }
+    nav { gap: 14px; font-size: 14px; }
+    .tagline { display: none; }
+  }
+  @media (max-width: 480px) { nav a.hide-sm { display: none; } .flow { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="img/dracovish.png" alt="">
+      <span class="wordmark">Stock<b>vish</b></span>
+    </a>
+    <span class="tagline">VGC engine</span>
+    <nav>
+      <a href="review/">Game review</a>
+      <a href="teams/">Team ratings</a>
+      <a class="hide-sm" href="https://github.com/hanktwichell/vgc-engine">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>A chess engine's brain for <em>Pokémon VGC</em>.</h1>
+      <p class="lede">Stockvish plays doubles the way Stockfish plays chess. It searches the turn as a simultaneous-move game, values positions with a trained network and tells you the best move, the best four to bring and the best team for the format.</p>
+      <div class="ctas">
+        <a class="btn primary" href="review/">Review a game in your browser</a>
+        <a class="btn" href="teams/">See the team ratings</a>
+        <a class="btn" href="#run">Run the app</a>
+      </div>
+    </div>
+    <div class="art"><img src="img/icon-512.png" alt="Stockvish icon: Dracovish beside a chess engine's eval bar"></div>
+  </div>
+
+  <div class="stats" aria-label="Engine numbers">
+    <div class="stat"><div class="n">99.98%</div><div class="l">of 12,000 random games played identically to Pokémon Showdown's Champions simulator</div></div>
+    <div class="stat"><div class="n">~9,000</div><div class="l">self-play games a second on the Rust simulator</div></div>
+    <div class="stat"><div class="n">92.5%</div><div class="l">wins against a strong heuristic player, with real tournament teams</div></div>
+    <div class="stat"><div class="n">~70,000</div><div class="l">logged ladder games behind its model of how people play</div></div>
+  </div>
+
+  <section id="projects">
+    <h2>Three parts, one engine</h2>
+    <p class="sub">Stockvish is built as three projects in one repository. The engine thinks, the app is where you use it, and the team lab scouts the metagame and stress-tests teams against real tournament lists.</p>
+    <div class="cards">
+      <div class="card engine">
+        <div class="kicker">The brain</div>
+        <div class="folder">engine/</div>
+        <h3>Stockvish Engine</h3>
+        <p>A doubles simulator in Rust, checked game for game against Showdown, with search on top.</p>
+        <ul>
+          <li>Nash equilibrium per turn, with two-turn lookahead</li>
+          <li>Value network trained on self-play</li>
+          <li>Closed team sheets from usage priors</li>
+          <li>Game review compiled to WebAssembly</li>
+        </ul>
+        <div class="go"><a href="review/">Open game review →</a><a href="https://github.com/hanktwichell/vgc-engine/tree/main/engine">Code</a></div>
+      </div>
+      <div class="card app">
+        <div class="kicker">The app</div>
+        <div class="folder">app/</div>
+        <h3>Stockvish App</h3>
+        <p>Where you use it: from team building to the turn you're stuck on.</p>
+        <ul>
+          <li>Team Finder for every VGC regulation since 2024</li>
+          <li>Bring-4 and lead advice at team preview</li>
+          <li>Battle Assistant with a live damage & speed panel</li>
+          <li>Replay import, game review and player review</li>
+        </ul>
+        <div class="go"><a href="#run">Run it locally →</a><a href="https://github.com/hanktwichell/vgc-engine/tree/main/app">Code</a></div>
+      </div>
+      <div class="card teams">
+        <div class="kicker">The scout</div>
+        <div class="folder">teambuilder/</div>
+        <h3>Stockvish Teams</h3>
+        <p>Teams built, tuned and rated against what people actually bring.</p>
+        <ul>
+          <li>Champions damage calc and spread optimizer</li>
+          <li>Tournaments against 17 real event lists</li>
+          <li>Holdout tests on lists nothing was tuned on</li>
+          <li>Meta forecast for the next event</li>
+        </ul>
+        <div class="go"><a href="teams/">See the ratings →</a><a href="https://github.com/hanktwichell/vgc-engine/tree/main/teambuilder">Code</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>From team sheet to turn 10</h2>
+    <p class="sub">How the parts work together on a game.</p>
+    <div class="flow">
+      <div class="step"><h4>Build</h4><p>Teams are found and their spreads tuned against the current metagame, then rated in simulated tournaments.</p></div>
+      <div class="step"><h4>Preview</h4><p>Against a specific six, a matrix game over every bring-4 and lead picks yours and predicts theirs.</p></div>
+      <div class="step"><h4>Play</h4><p>Each turn is solved as a simultaneous-move game. Unknown sets are filled in from usage data and narrowed by what's been revealed.</p></div>
+      <div class="step"><h4>Review</h4><p>Afterwards every turn is graded, from Best to Blunder, with the swing turns marked on an eval graph.</p></div>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>Run it yourself</h2>
+    <p class="sub">The app and the engine run on your own machine. Game review and team ratings run right here on this site.</p>
+    <div class="run">
+      <div>
+        <h4>The app</h4>
+<pre><span class="c"># Node.js 22.18+ and git</span>
+git clone https://github.com/hanktwichell/vgc-engine
+cd vgc-engine/app
+npm install   <span class="c"># builds the Showdown simulator, ~2-3 min</span>
+npm start     <span class="c"># http://localhost:3000</span></pre>
+        <p>In Chrome or Edge you can install it as a desktop app from the address bar.</p>
+      </div>
+      <div>
+        <h4>The engine</h4>
+<pre><span class="c"># Rust toolchain</span>
+cd vgc-engine/engine
+cargo build --release
+./target/release/engine   <span class="c"># text protocol</span></pre>
+        <p>Protocol, players and measurements are in <a href="https://github.com/hanktwichell/vgc-engine/blob/main/engine/docs/ENGINE.md">engine/docs/ENGINE.md</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Stockvish · an engine for Pokémon VGC doubles. Battle mechanics follow <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a>; usage data from <a href="https://www.smogon.com/stats/">Smogon</a>.</span>
+    <span>Pokémon is © Nintendo, Creatures Inc. and GAME FREAK. This is a fan project, not affiliated with them.</span>
+  </div>
+</footer>
+
+</body>
+</html>

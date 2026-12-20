@@ -1,0 +1,489 @@
+# The engine: how it plays, how to run it, how strong it is
+
+Agent 1's part (`src/`, `tools/`). The interfaces are in `docs/ARCHITECTURE.md`; agent 2's harness in
+`docs/agent2/STATUS.md`; the simulator's agreement with Showdown in `docs/SIM_FIDELITY.md`.
+
+## Build
+
+```bash
+cargo build --release
+```
+
+Binaries in `target/release/`: `engine` (the protocol below), `arena` (matches in our simulator), `teambuild`,
+`selfgen` / `train_eval` (learned evaluation), `analyze` (one search, printed), `selfplay` and `difftrace` (simulator
+tests).
+
+## Protocol (`engine`)
+
+One command per line on stdin:
+
+| Command | Answer |
+|---|---|
+| `vgc` | `id name ...`, `vgcok` |
+| `isready` | `readyok` |
+| `position <state JSON>` | nothing (`info error ...` if the state is bad) |
+| `go movetime MS [threads N] [dets K] [human X]` | `info ...`, `bestmove <Showdown choice>`, `policy [{"choice","p"}...]` |
+| `oppdid A B` | `info belief P` (the adaptive prior, below) |
+| `newgame` | nothing (resets the adaptive prior; `teampreview` does too) |
+| `teampreview <state JSON> [movetime MS] [threads N]` | `bestmove team 1234...`, `policy [...]` |
+| `quit` | |
+
+The state JSON is the harness's (`harness/state.js`). `dets` is how many guesses at the opponent's hidden
+information the search plays against (default 4 with `"cts": true`, 2 with open sheets).
+
+## How it decides
+
+- **A turn is a simultaneous-move matrix game.** Rows: our joint choices for both slots (moves, targets, Mega,
+  switches; useless ones pruned: an attack into an immunity, a status move that fails). Columns: the opponent's.
+  Each cell is the evaluation after simulating the turn (our own Showdown-faithful simulator, `src/sim/`) with
+  random rolls; cells are sampled where the equilibrium plays, and the game is solved by regret matching+
+  (`src/search/nash.rs`). The engine plays the equilibrium's mixed strategy (dust under 3% dropped).
+- **Two-turn lookahead** for the pairs the equilibrium plays (half the time budget): the cell's value becomes a
+  nested matrix game over the next turn's reduced choices.
+- **Hidden information** (`position::determinizations`, `search_multi`): the opponent's unknown items, abilities,
+  moves, stat points and which Pokémon were brought are drawn from usage statistics (or the harness's inferred
+  sets); the opponent may play differently in each guess, we play one strategy against all of them (a Bayesian
+  matrix game, `nash::solve_blocks`).
+- **Human players' habits** (`src/search/human.rs`, `data/human_policy.json`): a model of how ladder players
+  choose, fitted on ~70,000 open-sheet Champions games (Reg M-A and M-B, VGC-Bench's logs): for each active
+  Pokémon, a softmax over its legal options scored by a small network (32 hidden units, `fit_human_mlp.py`; a
+  linear logit with `fit_human.py`) on features of each option (Protect and its repeats, Fake Out, Tailwind and Trick Room,
+  redirection, damage and KOs, targets, switch-in matchups, how often that species clicks that move), pair features
+  for the two Pokémon together (double targets, Fake Out plus Tailwind, Helping Hand plus an attack), and at team
+  preview how often each species leads, comes in the back or stays home. With `hp=X` (players) or `go ... human X`
+  (engine) the search assumes the opponent plays that model with probability X and its best otherwise (a restricted
+  Nash response: each cell's value becomes X x the row's value against the model + (1-X) x the cell's), and
+  samples where the model plays.
+- **The adaptive prior** (`engine`, and `ad[=P]` for arena players): the human weight above is the base weight
+  times the engine's belief that this opponent plays like the logged games rather than like the equilibrium. The
+  belief starts at 0.8; after each turn the client reports what each opposing Pokémon did (`oppdid move:fakeout
+  switch:incineroar`, `-` for not seen; `tools/engine_player.js` reads it from the battle log), and the engine
+  updates the belief by how likely that was under the human model and under the plain equilibrium of its last search
+  (each mixed 4:1 with uniform so that no single turn decides). Off by default; `$VGC_ADAPT=1` turns it on, for
+  an opponent who may be reading the engine (it trades a few points against ladder-like play for much less
+  exploitability: headroom audit in the log).
+- **Team preview**: a 90 x 90 matrix game over (lead pair, back pair) choices scored by fast greedy playouts
+  (`src/search/preview.rs`).
+- **Evaluation** (`src/search/eval.rs`): a hand-made win probability (Pokémon left, HP, status, boosts, Tailwind,
+  screens, Trick Room), or the learned one when `data/eval_weights.json` holds weights (a logistic model on 20
+  features, `src/search/features.rs`, fitted on self-play results by `train_eval`). `VGC_EVAL=heuristic` forces the
+  hand-made one; `VGC_EVAL_WEIGHTS=FILE` loads other weights.
+
+## Players (`arena`, `teambuild`, `selfgen`)
+
+`random`, `greedy` (most damage now; team preview by one-on-one matchups), `quick[:N]` (one-turn matrix game over
+reduced choices, N samples a cell: ~30 games/s a thread), `search:MS[:dF][:max][:sN][:h][:m=PATH][:p=MS]`
+(d: share of the time for the two-turn phase; max: play the likeliest choice; sN: simulation cap; h: hand-made
+evaluation; m=: another evaluation model; p=: team preview by the playout matrix game instead of the matchup
+heuristic; hp=X: the human policy's weight in the opponent's play), `human[:max]` (plays the human policy: a draw
+from it, or its likeliest choice; a stand-in for ladder players).
+
+## Team building
+
+```bash
+node tools/set_pool.js 80 3 > teams/pool/pool.txt      # validated sets: top 80 Pokémon x top 3 items
+./target/release/teambuild teams/pool/pool.txt teams/sample/generated.txt teams/built/run.txt gens=30 pop=32 games=240 threads=4
+```
+
+Evolution (mutations: swap a member, change a member's item variant, swap two items; crossover) of teams of pool
+sets, scored against the generated usage-based gauntlet plus a hall of fame of earlier winners, both sides played by
+`quick`. The winners are then checked with stronger players.
+
+With the real tournament teams:
+
+```bash
+python3 tools/real_pool.py teams/pool/pool.txt teams/pool/pool_real.txt     # the pool plus the real teams' sets
+cat teams/real/*.txt teams/real/*.txt teams/sample/generated.txt > gauntlet.txt
+./target/release/teambuild teams/pool/pool_real.txt gauntlet.txt teams/built/run3.txt start=teams/built/run1.txt threads=4
+./target/release/teameval teams/built/run3.txt <(cat teams/real/*.txt) games=200 threads=4
+./target/release/teamplan teams/built/run3.txt <(cat teams/real/*.txt) team=0 games=40 ms=1500 > plan.md
+```
+
+`teamplan` writes a game plan for one team: for each opponent team, what to bring and lead (the team preview matrix
+game's mix) and the win rate when playing that way, worst matchups first.
+
+## In Showdown
+
+```bash
+node tools/sd_arena.js --p1 eng:300:ots --p2 heuristic --games 100 --jobs 1
+```
+
+`eng[:MS][:ots|cts][:tN]` is the engine through `tools/engine_player.js` (agent 2's harness builds the state from
+the protocol). A choice Showdown would reject falls back to the harness's heuristic player (counted).
+
+## Results so far
+
+See the log at the end of this file.
+
+## Log
+
+- Dec 16: search:100 beat greedy 26-14 in our simulator; greedy beats random 199-1. Heuristic team preview +74 Elo
+  over random for greedy (4,000 games). quick beats greedy 57% (400 games).
+- Learned evaluation (linear, 20 features, 6,000 self-play games): test log loss 0.451 (coin 0.693), 77% of results
+  called. Equal simulations: 368-232 over the hand-made evaluation (+80 Elo). With the full damage calculation in
+  its features it was half as fast and tied at equal time (200-200); with a damage formula instead (0.74 us a
+  position) it won 168-132 at equal time (+42). Gen 0 + 1 data (10,000 games): log loss 0.448.
+- Search scaling (one-turn phase only, a bug kept the lookahead off under a simulation cap): 40k vs 10k simulations
+  113-87 (+45 Elo).
+- Showdown, against agent 2's heuristic player (damage calc, Fake Out, Protect when threatened, speed control,
+  matchup switching): 36-24 at 300 ms on a loaded machine, 27-13 at 200 ms; random team pairs (before paired games).
+- Simulator merged with the fidelity fixes (docs/SIM_FIDELITY.md): 100/100 games identical to Showdown on a fresh
+  seed at f=0 and f=0.5.
+- Team build run 1 (teams/built/run1.txt). Checked in real Showdown with agent 2's heuristic player on both sides
+  against the usage gauntlet (300 games each, the built team fixed on one side): built-01 229-71 (76%), built-05
+  217-83 (72%); the best gauntlet team by our own ranking, gen-004, 170-130 (57%).
+- Note for agent 2: `harness/battle.js` decides the winner by player name, so two players with the same name (e.g.
+  heuristic vs heuristic) always credit p1. `tools/sd_arena.js` names its players "A ..." and "B ...".
+- Evaluation with 28 features (speed control, Focus Sash, redirection, Intimidate in the back, Protect ready, lost
+  items, priority...). Older 20-feature weights are padded with zeros. gen012 linear weights (15,000 games) made the
+  default: 214-186 over gen01 at 100 ms (+24 Elo, not significant).
+- Real teams: agent 2 collected 61 Reg M-D tournament teams (teams/real, Las Vegas Regional and online events). Run 1's
+  built teams against them (quick player, 120 games each): 0.48-0.70, against 0.73-0.82 on the usage gauntlet: run 1
+  had fitted the ladder usage teams. The usage priors now blend the real teams in (tools/blend_real.py:
+  data/usage_chaos.json + teams/real -> data/usage.json; since Dec 20 also the 8,981 Reg M-D ladder teams), and team building runs on a pool with their 163 sets
+  (teams/pool/pool_real.txt) against a gauntlet of the real teams (counted twice) and the 100 usage teams.
+- 28-feature weights trained on 5,000 new games (gen 3): held-out log loss 0.4644 against gen012's 0.4649 on the
+  same games; at 100 ms they tie gen012 197-203. An MLP (16 hidden) overfits (best 0.4604, then worse). The linear
+  evaluation looks saturated on these features; gen012 stays the default.
+- Showdown with the real teams, paired, 300 ms a turn, against agent 2's heuristic player: open sheets 46-14 (77%),
+  closed sheets 44-16 (73%); no illegal choices in 1,074 decisions. Engine against itself with closed sheets,
+  1,000 ms against 250 ms: 30-30, so more time buys little now.
+- Simulator, real teams: team preview by the playout matrix game (1 s) over the matchup heuristic 160-140 (+23);
+  3-turn playouts (then the evaluation) over playouts to the end 160-140 (+23); the two-turn phase (d0.5) over
+  none 157-143 (+16). None significant alone.
+- Team preview by the playout matrix game with 3-turn playouts against the matchup heuristic: 321-279 over 600 games
+  (+24 Elo). The engine's `teampreview` and `teamplan` now use 3-turn playouts.
+- Closed sheets, 12 determinizations against 4, in Showdown: 36-24 and 27-33 at 1,000 ms, 45-35 at 300 ms: 108-92
+  (54%, +28 Elo, not significant). The default stays 4.
+- Team build run 3 (pool with the real sets, gauntlet of the real teams twice and the usage teams, 30 generations,
+  started from run 1): it settled on Milotic / Indeedee-F / Dragonite-Mega / Basculegion / Rillaboom / Sneasler.
+  Against the real teams (in its gauntlet), quick on both sides, 200 games each: run 3's teams 0.60-0.82 (most
+  0.78-0.82), run 1's 0.58-0.68. Out of sample, against agent 2's 100 usage-v2 teams: run 3 0.77-0.85, run 1
+  0.73-0.78. Search (20 ms) on both sides against the real teams, 120 games: run 3 0.64-0.73, run 1's best 0.575.
+  In Showdown with agent 2's heuristic player on both sides, against the real teams (400 games): run 1's built-01
+  68%, run 3's 64-68%: that player doesn't use Trick Room and Follow Me as the run 3 team needs.
+- The same check with the engine on both sides in Showdown (200 ms, the built team fixed against the real teams,
+  100 games each): run 3's built-02 60-40 with open sheets and 51-49 with closed, run 1's built-01 47-53 and 48-52.
+  In our simulator, search 200 ms on both sides: built-02 0.65. So the edge of a built team shrinks as the players
+  get stronger (quick 0.81, search 20 ms 0.73, 200 ms 0.65, the engine in Showdown 0.55): the quick player that
+  scores teams in `teambuild` overrates them, though it ranks run 3 over run 1 as the stronger players do. Run 4
+  refines run 3 with search (10 ms) as the fitness player against the real teams.
+- Playing the likeliest choice instead of drawing from the mix (`max`): 163-137 against the mix at 150 ms (+30,
+  not significant); drawing without the choices under 15% (`cut=0.15`): 156-144 (+14).
+- Lookahead by greedy rollouts (spec `r=N`) instead of the next turn's matrix game: 2 turns 144-156 (-14), 4 turns
+  125-175 (-58). The matrix game stays.
+- Share of the time for the two-turn phase at 150 ms: 0.3 151-149, 0.8 142-158 against 0.5. Flat: the search's
+  settings are not what limits it now.
+- Reliability in Showdown: closed sheets at 150 ms against the heuristic player on agent 2's 100 usage-v2 teams
+  89-61 (59%), open sheets against random 100-0; no illegal choices or engine errors in 2,080 decisions.
+- Open against closed sheets on the same games (150 ms, heuristic opponent, usage-v2 teams, 150 games): 103-47 (69%)
+  against 89-61 (59%). Hidden information costs about 10 points of win rate there (4 points with the real teams).
+- Closed sheets, 8 against 4 determinizations at 1,000 ms: 40-40. Every fallback in these runs (6 of ~1,650
+  decisions) was a commanding Tatsugiri: Commander isn't simulated (docs/STATUS.md, known gaps).
+- Final check of the day, Showdown, closed sheets, 300 ms, real teams, 200 paired games against the heuristic player:
+  136-64 (68%, +131 Elo [+80, +182]); 12 fallbacks in 1,815 decisions.
+- Self-play on the real and usage-v2 teams (gen 4: 12,000 games, 92,600 positions, search 30 ms). Trained on gen 3 +
+  gen 4: linear held-out log loss 0.4520, an MLP (16 hidden) 0.4442; on gen 4's held-out games gen012 scores
+  0.4641 and the new linear 0.4538. At 100 ms against gen012: linear 206-194 (+10), MLP 202-198 (+3). Better
+  predictions, same play: the search's choices hang on differences between positions one turn apart, which these
+  features already rank alike. The gen34 linear weights are the default now, for their calibration on real-team
+  positions (the advisor's win chance).
+- Team build run 5 (search 10 ms as fitness, 16 generations, from runs 3 and 4): Kingambit / Farigiraf /
+  Basculegion / Indeedee-F / Mega Dragonite / Sneasler. Against the real teams with search 20 ms on both sides, same
+  240 games: 0.754 against run 3's built-02 0.604. Showdown, the engine on both sides, 100 games each, same seeds as
+  run 3's: open sheets 54-46 (run 3: 60-40), closed 65-35 (51-49); 119-81 in all against 111-89. It is team A in
+  docs/TEAMS.md now, run 3's team B.
+- A second seed, closed sheets, engine on both sides: team A 61-39, team B 44-56. Over the three 100-game Showdown
+  runs: A 180-120 (60%), B 155-145 (52%).
+- Commander in the simulator (Showdown's Champions mod): the Tatsugiri jumps into an allied Dondozo on its own
+  entry, the Dondozo's, or any Update (its queued actions cancelled, `|-activate|...|ability: Commander`), the Dondozo
+  gets +2 Atk/Def/SpA/SpD/Spe and is trapped, neither can be dragged out, the Dondozo can't pivot or Baton Pass, Eject
+  Button doesn't fire on either; the Tatsugiri only passes, nothing hits it (Helping Hand aside), single-target moves
+  at it go at the other foe and spread moves skip it; it leaves when the Dondozo faints. Order Up adds +1 Def
+  (Droopy), Spe (Stretchy) or Atk (Curly, and Megas). The position importer and the harness's tracker read the
+  volatiles from Showdown's log. Differential test on `teams/test/commander.txt` (four teams, Commander active in
+  about 1 game in 3): 900/900 identical, and 1,000/1,000 at f=0.5 on two more seeds. The engine in Showdown with
+  those teams: no fallbacks in 835 decisions over 64 games (it had needed one for every commanding turn).
+- Found on the way, all now matching Showdown: Avalanche and Revenge double only against the Pokémon that hurt
+  the user this turn (they doubled after any hit); Follow Me and Rage Powder turn Dragon Darts into a single-target
+  move; Dragon Darts aimed at a fainted ally goes at a random foe; confusion self-hits get past Magic Guard (they
+  count as a move: Sturdy and Focus Sash apply); a Pokémon forced out loses its queued move even if it is dragged
+  back in the same turn.
+- The rest of the real-team differences, found by the differential test and all matching Showdown now: Fling (power
+  from the item, the item gone after the move, its status or flinch); Protean and Libero (once per entry, again after
+  Mega Evolution); King's Rock's flinch; Wandering Spirit (Showdown's Skill Swap: it also swaps when the hit knocks
+  the holder out, and the new ability starts); Water Compaction; Steelworker, Transistor, Dragon's Maw, Rocky Payload
+  and Water Bubble modify the attack stat, not the move's power; a resist berry isn't eaten when the hit lands on a
+  Substitute; Wide Guard, Quick Guard, Crafty Shield and Mat Block fail when the user moves last (and then don't feed
+  the Protect counter); Psychic Terrain, Wide Guard and Quick Guard stop a move before a Protect-like does (no
+  Baneful Bunker poison on a Fake Out the terrain blocks); Sucker Punch fails on a target that must recharge;
+  Unaware ignores the attacker's accuracy stage (and an Unaware attacker the target's evasion); a partial trap ends
+  when its source has fainted or left; Synchronize passes the same status back (Toxic stays Toxic), allies included,
+  but not Toxic Spikes'. The harness's tracker reads Showdown's Skill Swap line (`|-activate|A|Skill Swap|B's|A's|[of]
+  B`). Real teams: 11,998 of 12,000 games identical (four seeds, three RNG values), against 372-379 of 400 before.
+- Dec 17, search depth and time. A persistent SM-MCTS tree with regret matching (`src/search/mcts.rs`, open-loop:
+  nodes by joint-choice path and the shape of the next turn's options, chance re-sampled each visit): pure from the
+  root (`mcts:MS`) it gets ~3,000 iterations a move at 150 ms and the 68 x 75 root leaves nearly every visit on a
+  new child (20-20 against search:150, 40 games). As the lookahead below the root's matrix game (`search:MS:t=N`,
+  replacing the one-sample nested matrix game): 56-44 at 150 ms (t=3, 100 games), 45-55 at 600 ms, and 489-511 at
+  40 ms over 1,000 games. Time itself: search:160 against search:40, 504-496 over 1,000 games (+3 Elo, +-21); the
+  tree at 600 ms against 150 ms 48-52. So more search buys nothing measurable: the evaluation (and what it can
+  see), not the search, limits play. `bench_search` times the pieces of a visit (real teams, contended machine):
+  full candidates 2.2 us, reduced candidates 12.8 us (damage calcs), one turn 11.3 us, evaluation 1.4 us; the tree
+  keys nodes by the cheap full lists and computes the reduced ones once per node.
+- Dec 17, human games. VGC-Bench's open-sheet Champions logs (Reg M-A, M-A Bo3, M-B, M-B Bo3: 88,905 battles,
+  MIT; `tools/logs/split.py`, `ingest.js`) give ~70,000 usable games and 517,000 turn positions with both sides'
+  sets and what each Pokémon did. (openVGCengine's released network, the forum bot mentioned as a starting point,
+  sits in GitHub Releases, which this environment can't download; it is also a policy network for a different
+  engine's encoding, so it would have needed a port anyway.)
+  - Evaluation weights fitted on the human games' outcomes (`logfeat`, alone or mixed with self-play) score better
+    on human positions but play the same: 508-492 and 488-512 against the self-play weights over 1,000 games each.
+  - The human policy (`search::human`, above): held-out Reg M-B choices, log loss 1.721 per Pokémon's choice
+    (uniform 2.249; the linear logit 1.758); per side and turn with the pair weights 3.436. A bot that plays it
+    (`human:max`) beats `greedy` 222-178.
+  - Searching with it (`hp=X`, real teams): against the human bot (likeliest choice), plain search:40 wins 66.5%,
+    hp=0.5 81%, hp=0.9 86%; against plain search at 40 ms hp=0.9 wins 1,055-945 over 2,000 games (it averages
+    over the columns the model plays, so two samples a cell are less noisy), 200-200 at 150 ms; hp=1 519-481.
+    In Showdown against agent 2's heuristic player (300 ms, real teams, 360 paired games over two seeds):
+    309-51 (85.8%) with hp=0.9 against 273-87 (75.8%) without. The engine now uses 0.9 by default
+    (`VGC_HUMAN_WEIGHT` or `go ... human X` to change it).
+- Dec 17, value network (`search::vnet`, `data/vnet_weights.json`, now the default evaluation; `VGC_EVAL=linear`
+  for the old one). Per-Pokémon features (64: HP, status, boosts, stats, types, item and role flags, rough damage
+  dealt to and taken from each foe, speed against the foes on the field) through a shared 32-unit layer, summed per
+  side (all, and those on the field); a 64-unit head over both sides' sums, each side's conditions and the 28 linear
+  features, and the field; antisymmetric. Data: `vgen` (self-play, `quick` against `quick` with 10% random choices,
+  150,000 games, 522,000 positions) and the human games (`logfeat --vnet`, 490,000 positions); `train_vnet.py`
+  (torch, CPU, under a minute an epoch). Held-out log loss: on self-play positions 0.389 against the linear
+  evaluation's 0.453; on Reg M-B human games 0.523 against 0.559. About 8 us an evaluation against 1.5 us.
+  Arena, real teams, 40 ms, human prior on both sides: against the linear evaluation 558-442 (+40 Elo, 1,000
+  games); against the human-policy bot 873-127 (linear 861-139). Networks trained on one source only: self-play
+  only 503-497 against linear and 898-102 against the bot (it does no better than linear on human positions,
+  0.560); human only 889-111 against the bot. The mixed and self-play networks tie, 500-500.
+  A flaw in that data: `teams/pool/pool_real.txt` is a set pool (one Pokémon a line), and `vgen` read it as 377
+  one-Pokémon teams, so part of the self-play games were one-on-one or lopsided. `vgen` now skips teams of fewer than
+  four (`VGEN_DEBUG=1` prints each game's length and result); the next generation is trained on clean games.
+- Dec 17, value network, second generation (now `data/vnet_weights.json`): the same network trained on clean
+  self-play (`quick` against `quick`, 10% random, 120,000 games, 873,000 positions, every team of four or more from
+  `teams/real`, `teams/generated`, `teams/sample` and `teams/built`) and the human games. Reg M-B human positions:
+  log loss 0.507 (first generation 0.523, linear 0.559). Arena, real teams, human prior on both sides, against the
+  first generation: 1,044-956 at 40 ms (2,000 games, two seeds), 226-174 at 150 ms (+45 Elo); against the
+  human-policy bot 895-105.
+- Dec 17, value network, third generation (not adopted). Self-play by the search player with the second
+  generation (`search:20` both sides, 10% random, 33,600 games, 232,000 positions; `VGEN_VALUES=1` also records
+  each search's own value, and `train_vnet.py --vblend X` mixes it into the targets), trained with the clean
+  `quick` games and the human games. Against the second generation: results only, 528-472 at 40 ms and 191-209 at
+  150 ms; results blended half with the search values, 493-507 and 210-190. Both within noise, so the second stays.
+  A network twice as wide (64 and 128 units) predicts no better (held-out log loss 0.4281 against 0.4285, Reg M-B
+  0.518 against 0.512): what is left of the error is the dice, or what the features don't show, not capacity.
+  In Showdown against agent 2's heuristic player (300 ms, seed 71, 160 games): 144-16 (the first generation 146-14).
+- Dec 17, time with the value network: search:160 against search:40 502-498 (1,000 games), the tree lookahead
+  (`t=3`) at 160 ms against none 298-302 (600 games). A better evaluation didn't make more search pay: between two
+  players this close to the turn's equilibrium, the dice and the team matchup decide what's left. Strength now
+  shows against players who aren't at equilibrium (the human-policy bot, agent 2's heuristic player, people).
+- Dec 17, the human policy by rating (`LOGACTS_SIDE_RATING=LO:HI logacts ... --score`, the player's own rating):
+  log loss per choice, M-A Bo3 part 0, unrated 1.719, under 1150 1.716, 1150-1300 1.718, 1300-1450 1.696, 1450 and
+  up 1.694 (2,149 choices). Higher-rated players are a little more predictable, not less, and there are too few of
+  their choices for a model of their own: the one model stays.
+- Dec 17, team build run 6 (`teams/built/run6.txt`): the value-network engine with the human prior as the fitness
+  player (`search:10:hp=0.9` both sides), 14 generations, population 24, 160 games a team, from runs 3-5, against
+  the real teams (twice) and agent 2's usage-v2 teams. It keeps team A's core and tries Volcarona for Indeedee-F.
+  Checked on 600 new games against the real teams (`search:20:hp=0.9` both sides): run 6's best five 0.70-0.79,
+  team A 0.78, team B 0.71. No better team than A; the fitness's 160 games pick winners by luck as much as by
+  strength (its top team scored 0.70 on the check).
+- Dec 17, closed sheets in Showdown against agent 2's heuristic player (300 ms, real teams, seed 73, 200 paired
+  games): the engine now (value network, human prior 0.9) 172-28 (86%); the same games with the linear evaluation
+  and no prior (`VGC_EVAL=linear VGC_HUMAN_WEIGHT=0`) 139-61 (69.5%).
+- Dec 17, the second-generation network's calibration on the gen 3 self-play it never saw (232,000 positions): in
+  every tenth of predicted chance the result matches (0.8-0.9: won 84.5%; 0.9-1: 96.9%), and by condition (Trick
+  Room, each weather and terrain, Tailwind on one side or both, screens) the log loss and mean prediction track the
+  results, with no condition off by more than two points. Turn 1 is a little overconfident (positions above 0.8 won
+  82.3% against 86.2% predicted). Nothing points at a missing feature.
+- Dec 17, team build run 7 (`teams/built/run7.txt`): the same fitness as run 6 but from a random population, 12
+  generations (stopped once the population had settled). From scratch it found team A's core again (Kingambit,
+  Basculegion, Sneasler, Mega Dragonite) with Incineroar and Latias or Pelipper around it. On the 600-game check:
+  its best 0.728, team A 0.793. Two runs, one seeded and one not, land on A's core and neither beats A.
+- Dec 17, team preview of human players (`tools/train/preview_data.py`, `fit_preview.py`; `preview_net` in
+  `data/human_policy.json`, `search::human::PreviewNet`). 94,784 previews from the logs (both sheets, the four
+  brought, the two leads). A model of each of the 90 choices from both teams: per Pokémon a 32-unit vector from its
+  species, item, the opponent's six and its own team, per-species lead and back terms, and lead-pair and
+  brought-pair terms (5% of species and items read as unknown in training, so newer species get an average).
+  Held-out matchups (9,872): log loss 3.898 per preview, against 4.272 for the per-species rates and 4.500 for a
+  uniform guess; Rust and Python agree to the fourth decimal (`previewcheck`). It drives the human bots' previews
+  (`human`, and `search:...:pv=h`) and the advisor's new line on what the opponent will likely lead and bring.
+  It doesn't improve the engine's own preview: against `search:40:hp=0.9:pv=h` (engine play, human-like preview),
+  the preview search reading it scored 578-422 at 300 ms and 560-440 at 1,500 ms, reading the rates 581-419 and
+  577-423, so the search keeps the rates (`pn=1` reads the network). The preview search itself is worth about
+  +50 Elo there: the quick heuristic preview scored 510-490.
+- Dec 17, headroom audit: where the engine can still get stronger, measured rather than assumed from flat
+  head-to-head results.
+  - **Search time.** `search:1000` against `search:40` (both with the human prior 0.9): 208-192 (+14 Elo, 95% CI
+    -20 to +48); `search:80` against `search:40`: 521-479. 25 times the time buys at most a few dozen Elo against
+    the engine's own play.
+  - **Exploitability.** `x:MS:OPP_MS[:hp=X]` (`ExploitPlayer`) knows how the engine plays: it runs the engine's
+    own search from the opponent's side, takes the mix the engine will draw from, and plays the best response to it
+    (one turn deep, its own search with the human weight 1 and the engine's mix as the opponent's policy,
+    `search::OPP_PRIOR`). Against the engine at 40 ms (600 games each, seed 144):
+
+    | Engine's human weight | Exploiter's score |
+    |---|---|
+    | 0 (plain equilibrium) | 0.512 |
+    | 0.3 | 0.488 |
+    | 0.5 | 0.505 |
+    | 0.7 | 0.613 |
+    | 0.9 (the default until now) | 0.722 |
+    | 0.9 at 200 ms (exploiter 40 ms) | 0.717 |
+    | 0.9, adaptive (`ad`), exploiter assuming 0.9 / 0.7 / 0.5 | 0.570 / 0.558 / 0.538 |
+
+    The equilibrium play is close to unexploitable by a one-turn best response; all of the exploitability comes from
+    leaning on the human model, and more time doesn't change it. Against the human-like bots (400 games each, the
+    same seeds) the fixed 0.9 weight scores 96.3% (sampled) and 86.8% (likeliest choice), the plain equilibrium
+    87.7% and 73.8%, the adaptive prior 94.8% and 87.0%; adaptive against fixed 0.9 head to head: 507-493. The
+    adaptive prior keeps most of the gain against the human bots and gives back most of the exploitability. It reads
+    only what a client can see (each Pokémon's move or switch, not targets); reading the full choice measured the
+    same (0.573 against the exploiter, 95.0% / 86.8% against the bots). In Showdown against agent 2's heuristic
+    player, though (closed sheets, 300 ms, five seeds of 200 paired games, 73-77), it scored 837-163 (83.7%) against
+    862-138 (86.2%) without it: the belief drifts down against that player (median 0.94, a tenth of turns under
+    0.74), and the heuristic player is exploitable the way the prior assumes. Ladder opponents are people, not best
+    responses to the engine, so the fixed prior stays the default and the adaptive one is an option (`VGC_ADAPT=1`,
+    `ad`) for an opponent who may be reading the engine.
+  - **Evaluation against the truth.** `vtruth` takes a random position from each of 400 `search:20:hp=0.9`
+    self-play games and plays it out 32 more times; the playouts' mean is the position's true value under that play,
+    up to a noise of m(1-m)/31 that the squared error is corrected for. On 800 positions (two seeds) the network's
+    squared error is 0.0465 (R^2 0.72 of the true values' variance), the search's own root value 0.0324 (R^2 0.80).
+    The error is largest at the start: turns 0-1 R^2 0.31, turns 4-6 0.84. Five evaluations on the same 400
+    positions, and their strength against the current network at 40 ms (600 games, seed 150):
+
+    | Evaluation | Squared error | Against the network |
+    |---|---|---|
+    | hand-made | 0.0816 | -76 Elo |
+    | linear (20 features) | 0.0594 | -28 |
+    | network gen 1 | 0.0508 | -13 |
+    | network gen 2 (default) | 0.0476 | 0 |
+    | network gen 3 (search:20 self-play) | 0.0427 | -5 |
+
+    A line through these gives about 22 Elo per 0.01 of squared error. The network is 0.048 from a perfect
+    evaluation: at most about +100 Elo at this time control, and that is an extrapolation well beyond the data
+    (gen 3 is closer to the truth and no stronger). The best target we can make today, the search's own values, is
+    0.012-0.014 closer than the network: worth about +30 Elo if a network learned it exactly. That is the largest
+    measured headroom left in self-play; the opening (turns 0-1) is where the evaluation knows least.
+  - **Is the network too small?** A version that also reads every pairing of one side's Pokémon with the other's
+    (a shared 24-unit layer over both Pokémon's features, summed over the 16 pairs, beside the per-Pokémon sums;
+    `VNET_PAIR=24` in an experimental copy of `train_vnet.py`) fits the training positions better (0.370 against
+    0.375) and the held-out ones exactly as well (log loss 0.3904 both, 1.05M quick and search self-play positions).
+    Earlier, a network twice as wide measured the same (0.4281 against 0.4285). Size and shape aren't what limits
+    the evaluation; single-game results as targets are (a game's result is the truth plus a coin flip of variance
+    about 0.09 per position), and gen 3, trained on the search's own games and closer to the truth, was no stronger.
+  - **Training data for the evaluation** (scored on 981 ground-truth positions from `vtruth`, two seeds, with
+    `vtruth_score.py`, and on held-out Reg M-B human positions, `h_regmb`, 2,131 rows):
+
+    | Network (trained on) | Squared error vs truth | Turns 0-1 R^2 | Human M-B log loss |
+    |---|---|---|---|
+    | gen 2, the default (quick self-play + human games) | 0.0457 | 0.26 | 0.507 |
+    | quick + search self-play, no human games | 0.0421 | 0.30 | 0.534 |
+    | the same, targets half search values / all search values | 0.0426 / 0.0427 | 0.29 / 0.31 | |
+    | quick + search self-play + human games | 0.0442 | 0.32 | 0.513 |
+
+    The data mix trades self-play accuracy against human-game accuracy, and the search's values as targets don't
+    beat results. The self-play-only network in the arena: +14 Elo at 40 ms (520-480, CI -8 to +35) and 200-200 at
+    150 ms, as the error fit predicted (about +8). The default stays: the engine's opponents are people.
+  - **The human model.** Species and move embeddings beside the option features (`fit_human_emb.py`,
+    `search::human::OptionEmb`, the `emb` entry of a policy file) predict held-out choices better: Reg M-B 1.6876
+    against 1.7208, M-B Bo3 1.7094 against 1.7432 (`logacts --score`). In play it changes nothing (800 games each,
+    seed 160, the policy with `emb` loaded; `he=0` and `human:old` switch it off for one player):
+
+    | Engine's prior | vs new bot | vs new bot (likeliest) | vs old bot | vs old bot (likeliest) |
+    |---|---|---|---|---|
+    | new model | 96.6% | 84.9% | 96.6% | 85.9% |
+    | old model | 96.8% | 85.6% | 98.0% | 87.0% |
+
+    A 2% better prediction of people's choices buys nothing measurable, even against a bot that plays the better
+    model; the prior's gain comes from the habits both models share. The default policy stays as it was.
+  - **Summary.** Every lever measured: search time (+14 Elo for 25 times the time), evaluation size and shape (no
+    gain), evaluation targets and data (at most +14 Elo in self-play, at a cost on human games; a perfect evaluation
+    about +100 by extrapolation), team preview (the human preview network: no gain), the human model (no gain in
+    play), team building (runs 6 and 7: no team beats A), the human prior's weight (more exploitation means more
+    exploitable; the adaptive version trades 2.5 points for safety). What is left is what self-play can't show:
+    how real players differ from the logged-play bots, which only games against people will measure.
+- Dec 18, hidden information (closed team sheets). Against agent 2's heuristic player (300 ms, real teams, the
+  same five seeds 73-77, 200 games each): open sheets 897-103 (89.7%), closed 862-138 (86.2%). Head to head, the
+  engine with open sheets against itself with closed: 209-191 (+16 Elo, CI -18 to +50; 400 games, seed 80).
+  Knowing every set the opponent brought is worth about 3.5 points against that player and little against the
+  engine. Agent 2's set inference (`harness/infer.js`: damage rolls, speed order, items that didn't activate),
+  through `harness/engine_player.js`, against the same engine filling unknowns from usage alone (`noinfer`):
+  350-50 against 348-52 (seeds 73-74). Better inference can win back at most those 3.5 points, and this one wins
+  none of them.
+- Dec 18, does the value network want more data? Trained on the first quarter, half and all of the quick
+  self-play positions (207k, 415k, 829k), scored against the 981 ground-truth positions: squared error 0.0500,
+  0.0481, 0.0469 (turns 0-1 R^2 0.22, 0.22, 0.24). Each doubling buys less (-0.0019, then -0.0012: 2-4 Elo by the
+  error fit), so more of the same data is near its end. Search self-play positions did more than volume (0.0421
+  with them), and that network measured +14 Elo at 40 ms and even at 150 ms.
+- Dec 19, Reg M-D ladder data. 18,423 public Bo3 replays (open sheets, bots left out; `tools/logs/fetch_replays.py`)
+  give 8,981 distinct ladder teams (`teams/ladder`). The human-habits model needs no refit: on 683 of these games
+  its log loss is 1.733 over 15,236 choices, as on the Reg M-B games it was fitted on (1.69-1.74). A ladder team
+  (Snow: Ninetales-Alola, Glimmora, Mega Raichu Y, Kingambit, Ceruledge, Mega Staraptor) beats every team the
+  engine built: 84% against the tournament teams (A 79%), 86% against 2,240 held-out ladder teams (A 82%), 84%
+  head to head with A (search 20 ms both sides, 600-1,000 games). Now team S in `docs/TEAMS.md`.
+- Dec 19, why the builder missed it. Run 8 (quick player, the pool with 1,914 ladder sets, gauntlet of tournament and
+  rated ladder teams, S and A among the starting teams) rated S and the Volcarona teams alike (~75%) and kept the
+  Volcarona family: the quick player can't tell them apart, the search player can (86% against 77%). Run 9 (search
+  player, 12 generations) kept the Volcarona family too: its best scores 77.5% against the ladder teams and 79%
+  against the tournament teams, below S, but beats S 62% head to head. The hall of fame (a quarter of each
+  generation's games against earlier winners) rewards beating the builder's own champions, and in Reg M-D that is a
+  cycle: the Volcarona / Trick Room family beats S, and S beats A and the meta. Volcarona is on 2.7% of ladder teams, so for the ladder the meta gauntlet alone is the right
+  fitness: run 10 turns the hall of fame off (`hof=0`).
+- Dec 19, run 10 (`hof=0`, search player, 12 generations of 12 teams, 192 games each): every generation's best was
+  S or a variant of it (Aurora Veil or Light Clay on Ninetales, Regieleki for Raichu). Over 1,000 paired games none
+  beats S: against held-out ladder teams 81.5% / 80.5% / 78% against S's 79% (seed 11) and 81% against 82% (seed 12),
+  against the tournament teams 80-84% against 84.5%. Seeds move a team's score by up to 7 points against the ladder
+  set (S 86%, 79%, 82%), more than the printed interval, so only paired games within one run compare teams. The
+  human-habits model as the opponent's whole policy (`opp=human`) loses 98-100% of games to every team, so it can't
+  rank them.
+- Dec 20, ladder priors for closed sheets. The engine with priors blended from half the ladder teams (2,345, from
+  the first 10,234 replays) against the same engine with the old priors (Reg M-C ladder stats and the tournament
+  teams), closed sheets, 150 ms, in Showdown, on the other half's teams: 211-189, then 446-354 on new seeds, 657-543
+  in all (54.8%, about +33 Elo, 95% interval about +13 to +53). Knowing the meta's real sets is worth more than the
+  3.5 points (+16 Elo) of knowing the opponent's exact sets, as the old priors described a different meta.
+  `data/usage.json` now blends all 8,981 ladder teams in (`tools/blend_real.py --ladder
+  teams/ladder/regmd-bo3.txt.gz`); the ladder teams show no stat points, so spreads still come from the Reg
+  M-C stats and the tournament teams.
+- Dec 20, natures. `blend_real.py` read every tournament set's nature as Serious (Showdown's pastes end their lines
+  in two spaces, and it looked for lines ending in "Nature"), so since the tournament teams were blended in (Dec 16)
+  the priors gave many sets a neutral nature, and the 53 species the Reg M-C stats lack (Regidrago, Heatran,
+  Regieleki...) had no spreads at all (the engine's fallback: Serious, 32 Atk / 32 Spe). Now the natures are read,
+  the spreads are blended by the number of sets that show stat points (not all sets), and each species' spreads are
+  moved toward the natures of all its tournament and ladder sets (every ladder set shows its nature); a nature with no
+  spread gets the species' commonest stat points on its attacking side, or 32 in the attacking stat its moves use and
+  32 Speed (32 HP when slow). Held out as before (priors from the ladder's training half, the test half's teams,
+  closed sheets, 150 ms, Showdown): fixed against unfixed 429-371 (53.6%, +25 Elo, 95% interval +1 to +49).
+- Dec 20, stat points for team S (`spreadopt`: each member's spreads scored by 1v1 races against 600 rated ladder
+  sets, damage tabled by stat value, the leads' Intimidate, Snow and Mega Evolution applied). Its best spreads all
+  trade attack for bulk (Raichu 20 HP / 20 Def / 2 SpA / 24 Spe; Glimmora Calm 30 HP / 6 SpA / 30 SpD...). In
+  paired games (1,000 per team, search 20 ms both sides), each change against S's own spreads:
+
+  | Change | Held-out ladder teams | Tournament teams |
+  |---|---|---|
+  | none (S) | 84.0% | 78.3% |
+  | Glimmora | 82.4% | 81.1% |
+  | Ninetales-Alola | 81.1% | 80.7% |
+  | Ceruledge | 81.5% | 79.5% |
+  | Kingambit | 81.0% | 77.3% |
+  | Raichu | 77.5% | 72.3% |
+  | all five | 72.9% | 73.9% |
+
+  No change gains on both sets; the bulkier Raichu, which many ladder players run, loses six points on each. The
+  race model leans to bulk because a 1v1 exchange rewards surviving one more hit, while doubles games are won by
+  two Pokémon focusing one and by moving first: S's spreads (fast, full attack) stay. `spreadopt` stays as a
+  calculator (speed tiers, what survives what), not as a spread picker.
+- Dec 20, the value network on Reg M-D. Gen 2 fine-tuned (3 epochs, from its weights) on its own data plus the 121k
+  M-D ladder positions (`h_md_train`, counted twice) and 47k quick self-play positions on M-D ladder teams. On the
+  370 held-out M-D games' positions (2,564): log loss 0.441 against gen 2's 0.470, accuracy 78.4% against 75.3%.
+  Arena, 40 ms, held-out ladder teams, 1,000 games: 505-495 (+3 Elo, CI -18 to +25), so no stronger against
+  itself; its gain is in reading human positions, which is what reviews and advice see.
+- Dec 20, weather and terrain turns in the network's inputs. A review called a double Protect a 15-35 point blunder
+  (2v1 against Mega Froslass with five turns of snow left); 200 playouts from each choice give double Protect 31-33%
+  and the recommended attacks 21-23%, under both networks. The player double-protected twice and won: the plan is
+  to stall the snow. The network saw snow as on or off (`vnet::encode` had no turns left for weather or terrain), so
+  it couldn't value that. `FG` is now 12 (weather turns left / 5, terrain turns left / 5); networks with the old
+  `FG_OLD` = 10 load with zero weights there and evaluate exactly as before (checked: same values), and
+  `train_vnet.py --init` pads them the same way. All data is regenerated with the new inputs (`logfeat --vnet` on
+  every human record; `vgen` 150,000 quick-vs-quick games on M-D ladder teams).
