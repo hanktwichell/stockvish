@@ -16,6 +16,10 @@
     for (const w of waiting.values()) w.reject(new Error(e.message || 'The engine failed to load.'));
     waiting.clear();
   };
+  // Offline use once loaded (web-src/sw.js). Not on the local server, where there's no sw.js.
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* private mode etc.: works online only */ });
+  }
   window.stockvishApi = (path, body) => new Promise((resolve, reject) => {
     const id = next++;
     waiting.set(id, { resolve, reject });

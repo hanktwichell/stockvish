@@ -75,6 +75,7 @@ Choices:
 - **Only the data the formats use.** Showdown's `dist/data` is 108 MB, mostly random-battle sets and other generations. The build bundles the base gen9 data plus the mods the supported formats need (today `champions` and `championsregmb`). Formats whose mod isn't bundled are dropped from the format list instead of failing it. The simulator and engine come to 5.4 MB minified, about 0.9 MB gzipped.
 - **`keepNames`.** Showdown's battle serializer tells objects apart by `constructor.name`, so minification must keep class names. Without them every cloned battle broke ("getMoveRequestData is not a function").
 - **The patches fail loudly.** Each source patch checks that it still applies, so a Showdown upgrade that moves the code stops the build instead of shipping a broken bundle.
+- **Offline.** A service worker (`web-src/sw.js`) precaches the page, the engine and the newest regulation's usage stats on the first visit; other regulations are cached when first used. Files are network-first with the cache as the fallback, so a new build is picked up on the next online load. Content-hashed chunks and images are cache-first. Each build has its own cache, named from a hash of its files, and older caches are deleted on activation.
 - **Tests.** `npm run test:web` builds into `scratch/` and runs the same browser test as `test:ui` (open sheets, replay import, review, team finder) against a plain static server. Both builds give identical answers on it.
 
 ## Engine choices

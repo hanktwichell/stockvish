@@ -12,6 +12,7 @@
 import { build, type Plugin } from 'esbuild';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { listVgcFormats } from '../src/data/formats.ts';
 import { loadUsage } from '../src/data/usage.ts';
@@ -113,6 +114,11 @@ const webPlugin: Plugin = {
   },
 };
 
+function listFiles(dir: string, rel = ''): string[] {
+  return readdirSync(path.join(dir, rel), { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? listFiles(dir, path.posix.join(rel, e.name)) : [path.posix.join(rel, e.name)]);
+}
+
 async function main() {
   const t0 = Date.now();
   rmSync(OUT, { recursive: true, force: true });
@@ -164,6 +170,13 @@ async function main() {
     }
     writeFileSync(path.join(OUT, 'data/usage', `${f.id}.json`), JSON.stringify(data));
   }
+
+  // Offline support (web-src/sw.js): precache everything but the other regulations' usage stats.
+  const files = listFiles(OUT).filter(f => !f.startsWith('data/usage/') || f === `data/usage/${formats[0].id}.json`);
+  const buildId = createHash('sha256').update(files.map(f => f + readFileSync(path.join(OUT, f)).length).join()).digest('hex').slice(0, 12);
+  writeFileSync(path.join(OUT, 'sw.js'), readFileSync(path.join(WEB_SRC, 'sw.js'), 'utf8')
+    .replace('__BUILD_ID__', buildId)
+    .replace('__PRECACHE__', JSON.stringify(['./', ...files.filter(f => f !== 'index.html')])));
 
   const outputs = Object.entries(result.metafile!.outputs).map(([f, o]) => [path.relative(ROOT, f), o.bytes] as const);
   for (const [f, bytes] of outputs) console.log(`  ${f}  ${(bytes / 1e6).toFixed(2)} MB`);
