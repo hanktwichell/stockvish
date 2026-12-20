@@ -296,6 +296,68 @@ Opponents sorted from strongest to weakest. "Strength" is the opponent's strengt
 
 </details>
 
+## Holdout test: new online tournament lists
+
+Every team plays 8 Reg M-D lists from large online events after the gauntlet was fetched (`meta/holdout/`; sources in `meta/holdout/SOURCES.md`; items, abilities, natures and moves from open team sheets, spreads guessed), 72 games per pairing on each of seeds 1, 2, 3, pilot pool, normal preparation. "Main" is the team's win rate in the main tournament above, for comparison.
+
+| # | Team | vs holdout | 95% CI | Main | h01 | h02 | h03 | h04 | h05 | h06 | h07 | h08 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | g02-froslass-eleki-chomp | 68.6 | 66.3–70.7 | 58.3 | 73.1 | 70.4 | 58.1 | 71.1 | 79.6 | 55.8 | 75 | 65.5 |
+| 2 | g03-froslass-eleki-sneasler | 67.7 | 65.5–69.9 | 59.6 | 77.5 | 70.4 | 64.1 | 67.1 | 72.7 | 49.3 | 75.5 | 65.3 |
+| 3 | ★ **salamence-kingambit-arcanine** | 66.6 | 64.3–68.8 | 62.5 | 72.9 | 54.4 | 60.6 | 74.5 | 71.8 | 64.6 | 82.4 | 51.4 |
+| 4 | ★ **floette-goodstuff** | 63.8 | 61.5–66 | 64.2 | 64.4 | 53.9 | 51.2 | 63.2 | 56.9 | 55.8 | 87.7 | 77.1 |
+| 5 | ★ **sun-psyterrain-tailwind** | 63.8 | 61.5–66 | 61.7 | 60 | 76.9 | 70.8 | 61.1 | 59.3 | 67.8 | 47.5 | 67.1 |
+| 6 | ★ **raichu-salamence-offense** | 61.5 | 59.2–63.8 | 63.9 | 66.9 | 59.3 | 52.3 | 51.9 | 76.4 | 61.6 | 61.1 | 62.7 |
+| 7 | g08-floette-basculegion | 60.6 | 58.3–62.9 | 55.0 | 71.1 | 49.5 | 53.5 | 58.6 | 56.3 | 40.5 | 80.3 | 75.5 |
+| 8 | g01-zard-whimsicott | 60.4 | 58.1–62.7 | 55.2 | 67.1 | 71.3 | 48.8 | 60.9 | 66.2 | 48.4 | 69.7 | 51.2 |
+| 9 | g10-heatran-mega-tr | 59.5 | 57.2–61.8 | 48.7 | 62.5 | 45.6 | 76.4 | 57.6 | 60.6 | 58.1 | 60 | 55.1 |
+| 10 | g04-raichu-salamence | 59.1 | 56.7–61.4 | 52.1 | 63.2 | 61.8 | 63.4 | 60.4 | 50.5 | 31.9 | 71.5 | 69.9 |
+| 11 | g07-floette-chomp-mega | 59.1 | 56.8–61.4 | 52.4 | 78.9 | 53.7 | 44.9 | 41.7 | 56.9 | 48.4 | 81.5 | 66.9 |
+| 12 | g17-rain-golisopod | 58.7 | 56.4–61 | 50.4 | 46.8 | 48.1 | 57.6 | 43.8 | 80.3 | 59.7 | 55.6 | 77.8 |
+| 13 | g11-salamence-basculegion | 58.1 | 55.8–60.4 | 54.2 | 56 | 54.6 | 49.8 | 66 | 64.1 | 41 | 72.9 | 60.4 |
+| 14 | g09-whimsi-floette-zard | 58 | 55.7–60.4 | 45.5 | 58.3 | 59 | 66.7 | 56.5 | 62.5 | 48.8 | 46.3 | 66.2 |
+| 15 | g15-raichu-regirock | 56.4 | 54–58.7 | 47.1 | 69 | 38.4 | 51.4 | 54.4 | 63.4 | 30.3 | 79.4 | 64.6 |
+| 16 | g06-salamence-arcanine | 54.7 | 52.4–57.1 | 52.8 | 67.8 | 50.9 | 53.7 | 62.7 | 50.9 | 25.9 | 71.8 | 54.2 |
+| 17 | g12-latios-ape-veil | 53.3 | 50.9–55.6 | 52.7 | 58.6 | 58.3 | 42.1 | 50.5 | 50 | 47.9 | 62.3 | 56.5 |
+| 18 | g05-camerupt-tr | 51.9 | 49.5–54.2 | 44.7 | 37.5 | 42.4 | 69 | 41.2 | 65.3 | 48.6 | 61.1 | 50 |
+| 19 | ★ **gardevoir-trickroom** | 50.7 | 48.3–53 | 55.8 | 58.3 | 65.3 | 65.7 | 32.4 | 41.4 | 42.6 | 47.5 | 52.1 |
+| 20 | g14-zard-metagross-indeedee | 46.4 | 44.1–48.8 | 47.0 | 48.4 | 68.3 | 41.4 | 55.1 | 32.4 | 45.6 | 35.9 | 44.4 |
+| 21 | ★ **tyranitar-sand** | 45.4 | 43–47.7 | 63.2 | 39.6 | 43.1 | 31.3 | 38.4 | 47.2 | 45.8 | 46.3 | 71.3 |
+| 22 | g13-sun-rain-swampert | 45.3 | 43–47.7 | 33.0 | 47.5 | 45.8 | 49.8 | 49.1 | 64.4 | 27.1 | 22.2 | 56.9 |
+| 23 | g16-gardevoir-gengar-tr | 41 | 38.7–43.3 | 41.3 | 52.8 | 39.1 | 35.4 | 22 | 46.5 | 38.9 | 43.5 | 49.8 |
+
+Lists: **h01** Whimsicott / Gholdengo / Regidrago / Incineroar / Mega Raichu Y / Basculegion (Friday Fight Night 86 winner); **h02** Mega Charizard Y / Venusaur / Rhyperior / Farigiraf / Rillaboom / Sylveon sun + Trick Room (FFN86 runner-up); **h03** Mega Staraptor / Mega Raichu Y / Whimsicott / Gholdengo / Basculegion / Baxcalibur tailwind offense (METAVGC Arena #8 runner-up); **h04** Mega Tyranitar / Excadrill / Mega Staraptor / Milotic / Gholdengo / Sinistcha sand (METAVGC Arena #8 winner); **h05** Pelipper / Basculegion / Archaludon / Grimmsnarl / Mega Metagross / Scarf Garchomp rain (Chadweezy95 M-D runner-up); **h06** Mega Froslass / Sneasler / Rillaboom / Kingambit / Mega Garchomp Z / Talonflame (FFN86 top 8); **h07** Mega Latias / Heatran / Mega Raichu Y / Rillaboom / Kingambit / Basculegion (FFN86 top 8); **h08** Dragapult / Indeedee-F / Armarouge / Milotic / Mega Metagross / Mega Raichu Y Psychic Terrain + Trick Room (FFN86 top 4).
+
+## Meta forecast for the next event
+
+From 50 events (2026-09-13 to 2026-12-19, 7407 teams). Archetype shares are decayed over recent events (half-life 2) and pushed toward archetypes that win (eta 0). Backtest, each event predicted from the ones before it, mean log-likelihood per team: model -4.07, same as last event -4.34, uniform -5.17. Details in `results/forecast.md`.
+
+| Archetype | Predicted share | Last event | Win rate |
+|---|---|---|---|
+| Mega Charizard Y / Mega Aerodactyl / Gholdengo / Regidrago | 5.5% | 11.1% | 42.4% |
+| Mega Froslass / Garchomp / Heatran / Primarina | 4.2% | 6.9% | 32.8% |
+| Mega Raichu Y / Camerupt / Farigiraf / Incineroar | 2.8% | 2.8% | 48.4% |
+| Mega Charizard X / Mega Floette / Floette-Eternal / Garchomp | 2.8% | 5.6% | 44.9% |
+| Mega Floette / Mega Salamence / Basculegion / Floette-Eternal | 2.6% | 2.8% | 43.4% |
+| Mega Salamence / Heatran / Primarina / Raichu | 2.5% | 5.6% | 45.2% |
+| Mega Metagross / Mega Salamence / Basculegion / Floette-Eternal | 2.3% | 5.6% | 47.6% |
+| Mega Tyranitar / Excadrill / Gholdengo / Milotic | 2.1% | 8.3% | 50.2% |
+| Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo | 1.9% | 2.8% | 39.0% |
+| Mega Froslass / Basculegion / Kingambit / Lycanroc-Dusk | 1.1% | 2.8% | 47.2% |
+| Mega Golisopod / Mega Alakazam / Archaludon / Basculegion-F | 1.1% | 1.4% | 52.1% |
+| Mega Froslass / Mega Latias / Heatran / Regidrago | 1.1% | 2.8% | 41.1% |
+
+Our teams against the predicted field, over the archetypes we have results for (26.7% of it):
+
+| Team | Expected win rate |
+|---|---|
+| floette-goodstuff | 65.8 |
+| salamence-kingambit-arcanine | 63.5 |
+| raichu-salamence-offense | 63.1 |
+| tyranitar-sand | 61.4 |
+| sun-psyterrain-tailwind | 60.2 |
+| gardevoir-trickroom | 56.4 |
+
 ## Spread search: which spread wins games
 
 Every set of every team was tried with the classic spread shapes (max offense + Speed with a Speed or an offense nature; HP + offense; full HP/Def, HP/SpD and split bulk with an offense or a bulk nature; HP + Speed for support; Trick Room sets keep a minus-Speed nature), one set at a time, against the 17 gauntlet lists under the pilot pool (`scripts/spread-search.mjs`). Preparation is solved once per opponent and reused with the same battle seeds for every candidate, so candidates differ only by their spread. Every candidate is screened (612 games); the best three per set and the current build are replayed on three new seeds (1,836 games). A change is adopted only if it is positive on both, and the changes for a team must then win a whole-team test on fresh seeds with normal preparation (3,672 games per build). Single-set differences under about 2 points are noise.

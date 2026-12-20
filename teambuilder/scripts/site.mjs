@@ -81,6 +81,19 @@ const data = {
 		const note = `Engine-built teams average ${mean(ours).toFixed(1)}% against these lists; the gauntlet lists average ${mean(others).toFixed(1)}%. ${top === ours.length ? `All ${ours.length} engine-built teams rank above every gauntlet list.` : `${top} engine-built team${top === 1 ? '' : 's'} rank above every gauntlet list.`} ${H.games} games per pairing per seed, seeds ${H.seeds.join(', ')}.`;
 		return { set, title, lists, rows, note };
 	}).filter(Boolean),
+	// Meta forecast (scripts/forecast.mjs).
+	forecast: (() => {
+		const f = path.join(ROOT, 'results/forecast.json');
+		if (!fs.existsSync(f)) return null;
+		const F = JSON.parse(fs.readFileSync(f, 'utf8')), ev = F.events, bt = F.backtest;
+		const p1 = x => +(100 * (x ?? 0)).toFixed(1);
+		return {
+			note: `Predicted from ${ev.length} tournaments (${ev[0].date} to ${ev.at(-1).date}, ${ev.reduce((a, e) => a + e.teams, 0).toLocaleString('en')} teams), grouping teams that share 3 or more Pokémon. Each archetype's share is averaged over recent events, recent ones weighted most, and nudged toward archetypes that win. Tested by predicting each past event from the ones before it, this beats "same as the last event" (log-likelihood per team ${bt.model.toFixed(2)} against ${bt.last.toFixed(2)}; guessing uniformly scores ${bt.uniform.toFixed(2)}). About ${p1(F.newMass)}% of the field is expected to be archetypes not seen yet.`,
+			field: F.forecast.slice(0, 12).map(a => ({ name: a.name, predicted: p1(a.predicted), last: p1(a.last), fit: p1(a.fit) })),
+			prepNote: `Each team's win rate against the archetypes above, weighted by their predicted share. Only archetypes we have simulation results for count: ${p1(F.prep[0]?.coverage)}% of the predicted field.`,
+			prep: F.prep.filter(p => p.expected != null).map(p => ({ name: teams.find(t => t.id === p.id)?.name ?? p.id, expected: +p.expected.toFixed(1) })),
+		};
+	})(),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
