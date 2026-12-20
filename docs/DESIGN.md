@@ -67,6 +67,16 @@ replays (`tools/logs/`) whenever the meta moves.
 Compare teams only within one run of paired games: across seeds a team's score against the ladder set moved by up
 to 7 points (S: 86%, 79%, 82%), more than the printed interval.
 
+### An analysis tool, not only a player
+
+The engine is also meant to be what people use to look back at a game, as chess players run a game through Stockfish:
+`review` gives every turn's win chance and grades each choice by the win chance it gave up. Its core is in the
+library (`src/review.rs`) so the same code runs as a command (`tools/review.py`), a JSON feed, and in the browser as
+WebAssembly (`web/`: single-threaded, the log read and valued on the page, nothing uploaded). A review is only as
+good as its evaluation, so it is checked the way the engine is: calibration of its win chances on held-out games,
+winners against losers, and disputed verdicts settled by playouts (`examples/probe.rs`). Each wrong verdict found that
+way is a bug report against the evaluation (Dec 20: weather turns were missing from the value network's inputs).
+
 ### Data from people, carefully
 
 Human games come from public Showdown logs and replays (VGC-Bench's Reg M-A/M-B, and Reg M-D Bo3 replays fetched
@@ -93,8 +103,13 @@ In the order they're likely to pay:
    in play, so a refit is unlikely to pay. Worth it only if live play shows the engine misreading M-D habits (Mega
    Raichu Y, Regidrago, the Regis). The pipeline: `tools/logs/ingest.js`, `logacts`, `tools/train/fit_human_mlp.py`,
    then `fit_pairs.py`.
-4. **Value network on M-D human positions.** The gen 2 network learned from M-A/M-B human games and self-play; M-D
-   ladder games are a new source of positions with real results.
+4. **Value network on M-D human positions** (under way, Dec 20). Fine-tuned on the 121k M-D ladder positions it
+   predicts held-out M-D results better (log loss 0.441 against 0.470, accuracy 78.4% against 75.3%) and plays even
+   with gen 2 in self-play (505-495). The review found the network blind to how long weather and terrain last; the
+   inputs now carry both, and a network trained on regenerated data (all human positions plus 150,000 M-D
+   self-play games) is next, gated on held-out M-D positions, the probe verdicts and arena games.
+8. **The review as a public tool.** Publish the web page; then judge it on more disputed verdicts (probe playouts
+   on a sample of its blunder calls) and report its agreement rate beside the calibration.
 5. **Team choice as a game.** Teams beat each other in cycles (S beats A 84%, the Volcarona family beats S 62%). For
    a known field (a tournament's likely teams, the ladder's mix) choose the team, or a mix of teams for a Bo3 set,
    by solving the matrix of team-against-team scores rather than by one gauntlet average.

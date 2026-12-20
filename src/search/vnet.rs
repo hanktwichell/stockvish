@@ -14,8 +14,11 @@ use serde_json::Value;
 pub const MF: usize = 64;
 /// Features of one side beyond its Pokémon: its conditions and the linear evaluation's 28 features.
 pub const SG: usize = 6 + LIN_N;
-/// Features of the field (the same for both sides).
-pub const FG: usize = 10;
+/// Features of the field (the same for both sides): the weather and terrain, Trick Room's turns, the turn, and
+/// (since Dec 20) the weather's and the terrain's turns left. Networks trained before those two (FG_OLD) still load:
+/// they get zero weights for them, so they evaluate as they did.
+pub const FG: usize = 12;
+pub const FG_OLD: usize = 10;
 /// One position, as stored by `vgen`: side 0's Pokémon (4 x MF), side 1's, side 0's SG, side 1's SG, FG.
 pub const ROW: usize = 8 * MF + 2 * SG + FG;
 
@@ -243,6 +246,12 @@ pub fn encode(b: &Battle, out: &mut [f32]) {
     }
     f[8] = b.field.trick_room as f32 / 5.0;
     f[9] = (b.turn as f32 / 20.0).min(1.5);
+    if b.field.weather != Weather::None {
+        f[10] = b.field.weather_turns as f32 / 5.0;
+    }
+    if b.field.terrain != Terrain::None {
+        f[11] = b.field.terrain_turns as f32 / 5.0;
+    }
 }
 
 /// Hidden sizes (the trainer's defaults; other sizes are refused).
@@ -297,6 +306,13 @@ impl VNet {
             b2: f("b2")?,
             v: f("v")?,
         };
+        let mut n = n;
+        let new = FG - FG_OLD;
+        if n.mean.len() == ROW - new && n.std.len() == ROW - new && n.w2.len() == (4 * n.h1 + 2 * SG + FG_OLD) * n.h2 {
+            n.mean.extend(std::iter::repeat(0.0).take(new));
+            n.std.extend(std::iter::repeat(1.0).take(new));
+            n.w2.extend(std::iter::repeat(0.0).take(new * n.h2));
+        }
         let ok = n.mean.len() == ROW
             && n.std.len() == ROW
             && n.w1.len() == MF * n.h1

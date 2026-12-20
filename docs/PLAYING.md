@@ -47,6 +47,30 @@ lower, often by 10-20 points early in a game). Its advice leans the same way: it
 
 More time gives better advice (`go 5000` for 5 s); 2-3 s a turn is enough to keep up with Champions' turn timer.
 
+## 3. After a game: review it
+
+The engine replays a finished game turn by turn and says, for each player's turn, the win chance before it, what was
+played, the engine's best choice, and how many points of win chance the choice cost:
+
+```bash
+cargo build --release
+python3 tools/review.py https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2726911472 --out review.md
+python3 tools/review.py MY_SAVED_LOG.html --side 1 --ms 3000
+```
+
+It takes a replay's URL or ID, its JSON, or a log saved from the browser. The game needs both team sheets (the Bo3
+formats show them), so the engine values each choice with full information, as an open-sheet game. The cost is
+graded like a chess engine's: 15 points or more a blunder, 7 a mistake, 3 an inaccuracy. `--side` reviews one
+player; `--ms` is the thinking time a turn (more is steadier; 1.5 s is the default). The same review runs in a browser
+with no install (`web/`: the engine compiled to WebAssembly, the game read and valued on the page; nothing is sent
+anywhere).
+
+How far to trust it (370 held-out ladder games, `docs/BENCHMARKS.md`): its win chances are calibrated (of positions
+it put at 60-70%, 68% were won), and winners make fewer costly choices than losers. A single verdict can still be
+wrong where a plan spans several turns: stalling out the opponent's weather with Protect is one the engine undervalued
+(Dec 20; the value network now sees how many turns the weather and terrain have left). When a verdict surprises
+you, `examples/probe.rs` plays the position out many times from each choice and settles it by games.
+
 ## How strong is it
 
 Measured in Showdown's own simulator (`gen9championsvgc2026regmd`), in paired games (each side plays both teams of

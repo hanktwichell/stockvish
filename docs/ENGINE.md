@@ -474,3 +474,16 @@ See the log at the end of this file.
   race model leans to bulk because a 1v1 exchange rewards surviving one more hit, while doubles games are won by
   two Pokémon focusing one and by moving first: S's spreads (fast, full attack) stay. `spreadopt` stays as a
   calculator (speed tiers, what survives what), not as a spread picker.
+- Dec 20, the value network on Reg M-D. Gen 2 fine-tuned (3 epochs, from its weights) on its own data plus the 121k
+  M-D ladder positions (`h_md_train`, counted twice) and 47k quick self-play positions on M-D ladder teams. On the
+  370 held-out M-D games' positions (2,564): log loss 0.441 against gen 2's 0.470, accuracy 78.4% against 75.3%.
+  Arena, 40 ms, held-out ladder teams, 1,000 games: 505-495 (+3 Elo, CI -18 to +25), so no stronger against
+  itself; its gain is in reading human positions, which is what reviews and advice see.
+- Dec 20, weather and terrain turns in the network's inputs. A review called a double Protect a 15-35 point blunder
+  (2v1 against Mega Froslass with five turns of snow left); 200 playouts from each choice give double Protect 31-33%
+  and the recommended attacks 21-23%, under both networks. The player double-protected twice and won: the plan is
+  to stall the snow. The network saw snow as on or off (`vnet::encode` had no turns left for weather or terrain), so
+  it couldn't value that. `FG` is now 12 (weather turns left / 5, terrain turns left / 5); networks with the old
+  `FG_OLD` = 10 load with zero weights there and evaluate exactly as before (checked: same values), and
+  `train_vnet.py --init` pads them the same way. All data is regenerated with the new inputs (`logfeat --vnet` on
+  every human record; `vgen` 150,000 quick-vs-quick games on M-D ladder teams).

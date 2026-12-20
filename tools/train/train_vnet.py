@@ -84,8 +84,18 @@ def stats(x):
     return mean, std
 
 
+def pad_old(w):
+    """A network trained before the field's last features (vnet::FG_OLD): zero weights for them."""
+    new = ROW - len(w['mean'])
+    if new > 0:
+        w['mean'] = list(w['mean']) + [0.0] * new
+        w['std'] = list(w['std']) + [1.0] * new
+        w['w2'] = list(w['w2']) + [[0.0] * len(w['w2'][0]) for _ in range(new)]
+    return w
+
+
 def load_net(path):
-    w = json.load(open(path))
+    w = pad_old(json.load(open(path)))
     net = Net(w['h1'], w['h2'], np.array(w['mean'], np.float32), np.array(w['std'], np.float32))
     with torch.no_grad():
         net.enc.weight.copy_(torch.tensor(w['w1']).T)
@@ -138,7 +148,7 @@ def main():
     mean, std = stats(tr[:, 2:])
     net = Net(opts['h1'], opts['h2'], mean, std)
     if opts['init']:
-        w = json.load(open(opts['init']))
+        w = pad_old(json.load(open(opts['init'])))
         with torch.no_grad():
             net.enc.weight.copy_(torch.tensor(w['w1']).T)
             net.enc.bias.copy_(torch.tensor(w['b1']))
