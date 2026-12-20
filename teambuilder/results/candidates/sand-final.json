@@ -1,0 +1,120 @@
+{
+ "games": 72,
+ "seeds": [
+  51,
+  52
+ ],
+ "against": [
+  "holdout-official",
+  "holdout-extra"
+ ],
+ "candidates": [
+  "/tmp/claude-0/s/329895211844/scratchpad/sand/final/sand-current.txt",
+  "/tmp/claude-0/s/329895211844/scratchpad/sand/final/sandA.txt",
+  "/tmp/claude-0/s/329895211844/scratchpad/sand/final/sandB.txt"
+ ],
+ "rows": [
+  {
+   "id": "sandA",
+   "all": 60.1,
+   "lo": 58.4,
+   "hi": 61.8,
+   "sets": {
+    "holdout-official": 62.6,
+    "holdout-extra": 58
+   },
+   "per": {
+    "p01-taoka-perish-rain-gengar-swampert": 79.2,
+    "p02-malaviya-delphox-chompz-sun-tr": 66.7,
+    "p03-kinugawa-ttar-salamence-sand": 53.8,
+    "p04-pereira-raichu-staraptor-arcanine": 57.3,
+    "p05-nunez-raichu-dragonite-sylveon": 45.5,
+    "p06-holdeman-froslass-milotic-chomp": 58.3,
+    "p07-pietrusinski-froslass-salamence-volcarona": 49.3,
+    "p08-ugarte-zard-sylveon-chomp-tr": 71.9,
+    "p09-hojnielsen-zard-annihilape-primarina": 63.2,
+    "p10-bustamante-raichu-baxcalibur-volcarona": 80.6,
+    "q01-vasquez-delphox-floette-sinistcha": 47.6,
+    "q02-rauchwerk-froslass-raichu-armarouge": 65.6,
+    "q03-ghisini-staraptor-glimmora-volcarona": 38.5,
+    "q04-irwin-zard-dragapult-milotic": 70.1,
+    "q05-grissmer-blastoise-gardevoir-tr": 79.2,
+    "q06-singh-zard-salamence-whimsicott": 41.3,
+    "q07-quiroga-zard-aerodactyl-sylveon": 49,
+    "q08-minami-gengar-raichu-kommoo": 60.4,
+    "q09-loseto-ttar-salamence-primarina": 58,
+    "q10-imstone-golisopod-zard-politoed": 47.2,
+    "q11-kimura-salamence-armarouge-psyterrain": 72.9,
+    "q12-kelsch-tatsugiri-mega-tr": 66
+   }
+  },
+  {
+   "id": "sandB",
+   "all": 59.9,
+   "lo": 58.2,
+   "hi": 61.6,
+   "sets": {
+    "holdout-official": 59.7,
+    "holdout-extra": 60.1
+   },
+   "per": {
+    "p01-taoka-perish-rain-gengar-swampert": 85.4,
+    "p02-malaviya-delphox-chompz-sun-tr": 53.1,
+    "p03-kinugawa-ttar-salamence-sand": 62.5,
+    "p04-pereira-raichu-staraptor-arcanine": 36.8,
+    "p05-nunez-raichu-dragonite-sylveon": 44.4,
+    "p06-holdeman-froslass-milotic-chomp": 55.6,
+    "p07-pietrusinski-froslass-salamence-volcarona": 48.6,
+    "p08-ugarte-zard-sylveon-chomp-tr": 69.8,
+    "p09-hojnielsen-zard-annihilape-primarina": 67.4,
+    "p10-bustamante-raichu-baxcalibur-volcarona": 72.9,
+    "q01-vasquez-delphox-floette-sinistcha": 54.2,
+    "q02-rauchwerk-froslass-raichu-armarouge": 63.5,
+    "q03-ghisini-staraptor-glimmora-volcarona": 42.4,
+    "q04-irwin-zard-dragapult-milotic": 63.9,
+    "q05-grissmer-blastoise-gardevoir-tr": 74.7,
+    "q06-singh-zard-salamence-whimsicott": 55.9,
+    "q07-quiroga-zard-aerodactyl-sylveon": 56.9,
+    "q08-minami-gengar-raichu-kommoo": 61.5,
+    "q09-loseto-ttar-salamence-primarina": 62.8,
+    "q10-imstone-golisopod-zard-politoed": 51.4,
+    "q11-kimura-salamence-armarouge-psyterrain": 68.4,
+    "q12-kelsch-tatsugiri-mega-tr": 66
+   }
+  },
+  {
+   "id": "sand-current",
+   "all": 59,
+   "lo": 57.3,
+   "hi": 60.7,
+   "sets": {
+    "holdout-official": 59.4,
+    "holdout-extra": 58.8
+   },
+   "per": {
+    "p01-taoka-perish-rain-gengar-swampert": 65.6,
+    "p02-malaviya-delphox-chompz-sun-tr": 67.4,
+    "p03-kinugawa-ttar-salamence-sand": 55.2,
+    "p04-pereira-raichu-staraptor-arcanine": 51,
+    "p05-nunez-raichu-dragonite-sylveon": 30.9,
+    "p06-holdeman-froslass-milotic-chomp": 66,
+    "p07-pietrusinski-froslass-salamence-volcarona": 64.2,
+    "p08-ugarte-zard-sylveon-chomp-tr": 63.9,
+    "p09-hojnielsen-zard-annihilape-primarina": 58.3,
+    "p10-bustamante-raichu-baxcalibur-volcarona": 71.2,
+    "q01-vasquez-delphox-floette-sinistcha": 61.1,
+    "q02-rauchwerk-froslass-raichu-armarouge": 66.3,
+    "q03-ghisini-staraptor-glimmora-volcarona": 53.1,
+    "q04-irwin-zard-dragapult-milotic": 67.4,
+    "q05-grissmer-blastoise-gardevoir-tr": 65.3,
+    "q06-singh-zard-salamence-whimsicott": 40.6,
+    "q07-quiroga-zard-aerodactyl-sylveon": 41.7,
+    "q08-minami-gengar-raichu-kommoo": 70.8,
+    "q09-loseto-ttar-salamence-primarina": 63.9,
+    "q10-imstone-golisopod-zard-politoed": 50.3,
+    "q11-kimura-salamence-armarouge-psyterrain": 71.2,
+    "q12-kelsch-tatsugiri-mega-tr": 53.5
+   }
+  }
+ ]
+}

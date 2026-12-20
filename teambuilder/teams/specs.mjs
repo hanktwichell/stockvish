@@ -191,51 +191,35 @@ export const TEAMS = [
 	{
 		id: 'tyranitar-sand',
 		name: 'Mega Tyranitar Sand',
-		summary: 'Mega Tyranitar sand + Sand Rush Excadrill, Mega Staraptor Tailwind, Fake Out Sneasler and Life Orb Dragapult (Will-O-Wisp) against the physical attackers that wall sand.',
+		summary: 'Rebuilt (Dec 2026) from Ryan Loseto\'s VR December Challenge #1 top-4 list (9-2 of 280): Mega Tyranitar Dragon Dance + Sand Rush Excadrill, Mega Salamence Tailwind, Fake Out Rillaboom, with Specs Gholdengo over Primarina and the Grassy Seed Sneasler over White Herb Coaching.',
 		members: [
 			{
-				set: { species: 'Tyranitar', item: 'Tyranitarite', ability: 'Sand Stream',
-					moves: ['Rock Slide', 'Knock Off', 'Dragon Dance', 'Protect'] },
-				optimize: {
-					natures: ['Adamant', 'Jolly'], vary: ['hp', 'atk', 'spd', 'spe'], objective: 'atk',
-					benches: [
-						{ survive: { attacker: T('Primarina'), move: 'Moonblast', field: { weather: 'sand' } } },
-						{ survive: { attacker: T('Garchomp-MegaZ'), move: 'Earth Power', field: { weather: 'sand' } } },
-						{ outspeed: 133, label: '133 (so +1 Speed beats max Speed Mega Raichu-Y at 200)' },
-					],
-				},
+				set: { species: 'Tyranitar', item: 'Tyranitarite', ability: 'Sand Stream', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Rock Slide', 'Knock Off', 'Dragon Dance', 'Protect'] },
+				notes: 'Why the rebuild: the previous Sand team (Staraptor / Dragapult / Sneasler around Tyranitar, Excadrill and Gholdengo) rated 63.2% against the gauntlet it was tuned on but 45.4% against eight newer online M-D lists, so it was overfit. Two member searches (from it and from this list) ranked swaps on the gauntlet plus those eight lists; the four best builds were then tested on 22 lists neither search used (official top cuts and top 16s, VR December Challenge and Maddo\'s Cup; 72 games x 3 seeds, pilot pool): this build 59.7%, the old team 58.1%, the two Mega Golisopod builds 57.2% and 58.2%. It is the only build at or near the top on every set: 63.1% gauntlet, 60.2% online lists, 59.7% unseen (results/members/sand-from-q09.md, results/candidates/sand-final2.md). The source list is one of the 22 unseen lists; this build scores 58% against it. Spreads on the source-list members are guessed (no Stat Points published).',
 			},
 			{
-				tune: { minSpe: 139 },  // Sand Rush: 2x Speed must beat Regieleki (277)
-				set: { species: 'Excadrill', item: 'Focus Sash', ability: 'Sand Rush', nature: 'Jolly',
+				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+				notes: 'Special Mega Salamence (Aerilate Hyper Voice) with Tailwind, from the source list. Intimidate plus Tailwind covers the slow Tyranitar outside sand.',
+			},
+			{
+				set: { species: 'Excadrill', item: 'Focus Sash', ability: 'Sand Rush', nature: 'Adamant',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['High Horsepower', 'Iron Head', 'Rock Slide', 'Protect'] },
 			},
 			{
-				tune: true,
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
-					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				optimize: {
-					natures: ['Modest'], vary: ['hp', 'spa', 'spd', 'spe'], objective: 'spa',
-					benches: [
-						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
-						{ outspeed: 105, label: 'uninvested Adamant Rillaboom' },
-					],
-				},
+				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
+					sps: { hp: 21, def: 8, spa: 32, spd: 3, spe: 2 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
+				notes: 'Replaced Primarina (Dec 2026 member search, results/members/sand-from-q09.md). Steel/Ghost is immune to Fake Out and Close Combat and Make It Rain answers Mega Floette and Mega Froslass. The previous Sand team\'s benchmark spread (survives Heatran Heat Wave, outspeeds uninvested Rillaboom).',
 			},
 			{
-				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Adamant',
-					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Fake Out', 'Close Combat', 'Dire Claw', 'Protect'] },
-				notes: 'Replaced Milotic (Dec 2026), together with Dragapult over Sinistcha: against the eight strongest gauntlet lists the team went from 44.5% / 43.1% to 58.2% / 57.8% (two independent pairs of seeds, pilot pool). Fake Out and Close Combat answer the Rillaboom, Heatran and Kingambit that walled the old team; White Herb resets the Close Combat drops and fires Unburden. Spread: Adamant 32 HP / 32 Def by simulation (see Staraptor): it lives to Fake Out and Close Combat more than once, and after White Herb fires Unburden doubles its uninvested 140 Speed.',
+				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
+				notes: 'The Floette team\'s set over the source list\'s White Herb Coaching Sneasler: Rillaboom\'s Grassy Terrain fires the seed on turn 1 (+1 Def, Unburden doubles Speed 140 -> 280). Together with Gholdengo: 53.0% -> 63.1% against the gauntlet and 52.8% -> 60.2% against the online lists on fresh seeds.',
 			},
 			{
-				set: { species: 'Dragapult', item: 'Life Orb', ability: 'Clear Body', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Shadow Ball', 'Draco Meteor', 'Will-O-Wisp', 'Protect'] },
-				notes: 'Replaced Sinistcha (Dec 2026, see Sneasler). Immune to Fake Out and Close Combat, burns the physical attackers (Sneasler, Rillaboom, Kingambit, Arcanine) that beat Tyranitar and Excadrill, and outspeeds the meta at 213.',
-			},
-			{
-				set: { species: 'Staraptor', item: 'Staraptite', ability: 'Intimidate', nature: 'Adamant',
-					sps: { hp: 32, def: 17, spd: 17 }, moves: ['Brave Bird', 'Close Combat', 'Tailwind', 'Protect'] },
-				notes: 'Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them, so bulk compounds. Adamant 32 HP / 17 Def / 17 SpD over Jolly max offense by simulation (Dec 2026 spread search, results/spreads/tyranitar-sand.md): every bulky spread scored +2.5 to +3.0 for the team; with the bulky Sneasler the team went from 59.7% to 62.5% against the strongest half of the gauntlet and from 59.1% to 62.0% against the weakest (whole-team test, three fresh seeds, pilot pool). It sets Tailwind, so its own Speed matters less.',
+				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Wood Hammer', 'Grassy Glide', 'High Horsepower', 'Fake Out'] },
 			},
 		],
 	},
