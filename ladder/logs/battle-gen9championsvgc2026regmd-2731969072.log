@@ -1,0 +1,133 @@
+|t:|1797788303
+|gametype|doubles
+|player|p1|Opponent|2|1523
+|player|p2|Stockvishy|101|1592
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Venusaur, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797788340
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p1a: Gardevoir|Toxic Debris|Trace|[from] ability: Trace|[of] p2a: Glimmora
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797788371
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|33/100
+|-status|p1b: Indeedee|par
+|move|p2a: Glimmora|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Gardevoir|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|102/160
+|-damage|p2b: Raichu|28/137
+|
+|upkeep
+|
+|t:|1797788383
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|turn|2
+|
+|t:|1797788390
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Gardevoir|Expanding Force|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797788391
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797788407
+|move|p1b: Talonflame|Brave Bird|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Psychic Terrain
+|move|p1a: Gardevoir|Expanding Force|p2a: Kingambit|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Ceruledge|39/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|76/150|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gardevoir
+|-damage|p1a: Gardevoir|27/100
+|-heal|p2b: Ceruledge|140/150|[from] drain|[of] p1a: Gardevoir
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Talonflame
+|-damage|p1b: Talonflame|9/100
+|
+|upkeep
+|turn|4
+|
+|t:|1797788426
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Talonflame
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|move|p1a: Gardevoir|Expanding Force|p2a: Kingambit|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Ceruledge|25/150
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1797788429
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1797788431
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|47/100
+|
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797788433
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|25/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy
