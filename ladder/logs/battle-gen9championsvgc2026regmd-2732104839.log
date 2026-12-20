@@ -1,0 +1,247 @@
+|t:|1797809896
+|gametype|doubles
+|player|p1|Opponent|265|1496
+|player|p2|Stockvishy|101|1369
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797809905
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797809923
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p1a: Venusaur|Venusaur, L50, F|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Venusaur
+|-resisted|p1a: Venusaur|2
+|-damage|p1a: Venusaur|87/100
+|move|p2a: Regieleki|Electroweb|p1a: Venusaur|[spread] p1a,p1b
+|-resisted|p1a: Venusaur|1
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Venusaur|73/100
+|-damage|p1b: Archaludon|92/100
+|-unboost|p1a: Venusaur|spe|1
+|-unboost|p1b: Archaludon|spe|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|79/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|98/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797809939
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Venusaur|Sludge Bomb|p2b: Heatran
+|-immune|p2b: Heatran
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|85/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797809953
+|move|p2a: Regieleki|Volt Switch|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|85/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|t:|1797809956
+|switch|p2a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|42/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Venusaur|Sludge Bomb|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|94/147
+|-start|p1a: Venusaur|Disable|Sludge Bomb|[from] ability: Cursed Body|[of] p2a: Froslass
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Heatran
+|-damage|p2b: Heatran|82/198
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Froslass|103/147|[from] Grassy Terrain
+|-heal|p2b: Heatran|94/198|[from] Grassy Terrain
+|-heal|p1a: Venusaur|91/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|48/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797809970
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Venusaur|Protect|p1a: Venusaur
+|-singleturn|p1a: Venusaur|Protect
+|move|p2a: Froslass|Blizzard|p1b: Archaludon|[spread] p1b
+|-activate|p1a: Venusaur|move: Protect
+|-damage|p1b: Archaludon|20/100y
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|112/147|[from] Grassy Terrain
+|-heal|p2b: Heatran|106/198|[from] Grassy Terrain
+|-heal|p1a: Venusaur|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797809971
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|5
+|
+|t:|1797809987
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|move|p2a: Froslass|Blizzard|p1a: Swampert|[spread] p1a
+|-miss|p2a: Froslass|p1b: Pelipper
+|-damage|p1a: Swampert|52/100
+|move|p1b: Pelipper|Weather Ball|p2a: Froslass
+|-damage|p2a: Froslass|16/147
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Froslass|25/147|[from] Grassy Terrain
+|-heal|p1a: Swampert|58/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797810002
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p2a: Froslass|Blizzard|p1a: Swampert|[spread] 
+|-activate|p1a: Swampert|move: Protect
+|-miss|p2a: Froslass|p1b: Pelipper
+|move|p1b: Pelipper|Hurricane|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|99/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797810018
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|move|p1a: Swampert|Ice Punch|p2b: Regieleki
+|-damage|p2b: Regieleki|58/157
+|move|p2a: Froslass|Blizzard|p1a: Swampert|[spread] p1a,p1b
+|-damage|p1a: Swampert|16/100
+|-damage|p1b: Pelipper|46/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|71/100|[from] item: Sitrus Berry
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797810032
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1a: Swampert|Ice Punch|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p1b: Pelipper|Hurricane|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797810035
+|switch|p2a: Rillaboom|Rillaboom, L50, F|99/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1797810050
+|move|p2a: Rillaboom|Grassy Glide|p1a: Swampert
+|-supereffective|p1a: Swampert|2
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p2b: Regieleki|Thunderbolt|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|none
+|-heal|p2b: Regieleki|67/157|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|111/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797810050
+|switch|p1a: Venusaur|Venusaur, L50, F|96/100
+|turn|10
+|
+|t:|1797810057
+|switch|p2a: Heatran|Heatran, L50, F|106/198
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1a: Venusaur|Sludge Bomb|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|
+|-heal|p2b: Regieleki|76/157|[from] Grassy Terrain
+|-heal|p1a: Venusaur|100/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|118/198|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1797810065
+|move|p2b: Regieleki|Electroweb|p1a: Venusaur
+|-resisted|p1a: Venusaur|1
+|-crit|p1a: Venusaur
+|-damage|p1a: Venusaur|75/100
+|-unboost|p1a: Venusaur|spe|1
+|move|p2a: Heatran|Heat Wave|p1a: Venusaur
+|-supereffective|p1a: Venusaur|1
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|
+|win|Stockvishy

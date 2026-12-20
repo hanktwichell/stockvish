@@ -1,0 +1,152 @@
+|t:|1797809936
+|gametype|doubles
+|player|p1|Opponent|101|1369
+|player|p2|Stockvishy|101|1409
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797809939
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797809943
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|85/100
+|cant|p1b: Sneasler|flinch
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|47/100
+|move|p1a: Heatran|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|117/160
+|-damage|p2b: Raichu|50/137
+|-status|p2a: Glimmora|brn
+|
+|-damage|p2a: Glimmora|107/160 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797809945
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|72/100
+|-status|p1a: Rillaboom|par
+|
+|-heal|p2b: Raichu|58/137|[from] Grassy Terrain
+|-heal|p1b: Sneasler|91/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|78/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797809948
+|switch|p1b: Heatran|Heatran, L50, M|47/100
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Raichu|66/137|[from] Grassy Terrain
+|-heal|p1b: Heatran|53/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797809948
+|switch|p1a: Sneasler|Sneasler, L50, M|91/100
+|turn|4
+|
+|t:|1797809951
+|move|p1a: Sneasler|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|25/137
+|cant|p2b: Raichu|flinch
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|5/100
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-heal|p1a: Sneasler|10/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|59/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797809953
+|switch|p2b: Glimmora|Glimmora, L50, F|107/160 brn
+|turn|5
+|
+|t:|1797809955
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Glimmora|Earth Power|p1b: Primarina
+|-damage|p1b: Primarina|69/100
+|
+|-heal|p1a: Sneasler|16/100|[from] Grassy Terrain
+|-heal|p2b: Glimmora|117/160 brn|[from] Grassy Terrain
+|-heal|p1b: Primarina|75/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|81/100|[from] item: Leftovers
+|-damage|p2b: Glimmora|107/160 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797809959
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-heal|p2b: Glimmora|117/160 brn|[from] Grassy Terrain
+|-damage|p2b: Glimmora|107/160 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797809959
+|switch|p1b: Heatran|Heatran, L50, M|59/100
+|turn|7
+|
+|t:|1797809961
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy
