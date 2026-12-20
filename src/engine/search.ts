@@ -128,8 +128,19 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
       const v = vals.slice(i * n, (i + 1) * n).filter(x => !Number.isNaN(x));
       return v.length ? v.reduce((a, b) => a + b, 0) / v.length : -Infinity;
     };
-    const mineScores = w.mine.map((j, i) => ({ j, s: avgBy(screenMine, d1.length, i) }));
+    let mineScores = w.mine.map((j, i) => ({ j, s: avgBy(screenMine, d1.length, i) }));
     const oppScores = w.opp.map((j, i) => ({ j, s: -avgBy(screenOpp, d0.length, i) }));
+    // Second stage: also screen our options against the opponent's strongest screened replies, not
+    // only the heuristic player's guesses, so plays that only shine against real threats survive.
+    const extra = [...oppScores].filter(x => x.s > -Infinity).sort((a, b) => b.s - a.s)
+      .map(x => x.j.choice).filter(c => !d1.includes(c)).slice(0, TUNE.screenReplies);
+    if (extra.length) {
+      const more = await runPairs(w, w.mine.flatMap(a => extra.map(b => [a.choice, b] as [string, string])), 1);
+      mineScores = w.mine.map((j, i) => {
+        const a = avgBy(screenMine, d1.length, i), b = avgBy(more, extra.length, i);
+        return { j, s: (a * d1.length + b * extra.length) / (d1.length + extra.length) };
+      });
+    }
     const pickCandidates = (scored: { j: JointAction; s: number }[], k: number, defaultsList: string[]) => {
       const sorted = [...scored].filter(x => x.s > -Infinity).sort((a, b) => b.s - a.s);
       const chosen = new Set<string>(sorted.slice(0, k).map(x => x.j.choice));

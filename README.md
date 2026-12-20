@@ -110,6 +110,14 @@ What the numbers mean:
 
 `npm run typecheck` type-checks the code.
 
+`npm run test:ui` drives the app in a real browser, with its own server:
+
+- open-sheet preview, board, damage panel, Encore and best move
+- replay import, with the engine-vs-played comparison
+- the Team Finder
+
+It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`) and skips if they're missing.
+
 `npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Design and roadmap

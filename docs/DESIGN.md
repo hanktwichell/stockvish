@@ -173,7 +173,12 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 
 ## Testing
 
-- `npm test` runs two tests:
+- `npm test` runs three tests:
+  - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
-- A Playwright UI flow covers finder → preview → board → best move → closed sheets → effects. It lives in `scratch/`, which is gitignored. Promoting it to `test/` is on the roadmap.
+- `npm run test:ui` (`test/ui.cjs`) drives the real UI in Chromium against its own server on a spare port, using fixtures (`test/fixtures/`), so it needs no network once stats are cached. It covers:
+  - open sheets → preview → board → damage panel → Encore → best move
+  - replay import → turn 9 → best move with the replay comparison
+  - the Team Finder
+- Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.

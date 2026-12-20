@@ -15,16 +15,15 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Replay / battle-log import:**
   - Load any turn of a Showdown game onto the board, with inferred sets.
   - Compare the engine's pick with what the player clicked.
-- **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning round doubled top-1 agreement, from 7.9% to 16.9%.
+- Browser test of the main flows (`npm run test:ui`).
+- **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
 
 ## Next up
 
 1. **Raise benchmark agreement.** Targets for the next round, from [BENCHMARKS.md](BENCHMARKS.md):
-   - Widen screening: score candidates against more opponent replies, so attack/target pairs players choose aren't dropped. About 26% of played turns are still never considered.
+   - Bigger candidate lists. About 26% of played turns are still never considered. v3 showed that screening against more opponent replies doesn't fix this, so try a larger `k` or per-pair coverage.
    - Value setup and support (Calm Mind, Helping Hand, Follow Me, Psych Up) beyond one turn: a short second-turn lookahead for the top candidates, or eval credit for boosts gained relative to the threats they enable.
    - Tune `stallFactor` and the threat weight with `VGC_TUNE` sweeps, on a larger replay set and on Reg I as well.
-2. **Promote the Playwright UI flow into `test/`.**
-   - Behind a flag, so `npm test` stays fast.
 
 ## Later
 

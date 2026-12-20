@@ -12,7 +12,8 @@
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx test/replay.ts && tsx test/effects.ts && tsx test/smoke.ts",
-    "benchmark": "tsx scripts/benchmark.ts"
+    "benchmark": "tsx scripts/benchmark.ts",
+    "test:ui": "node test/ui.cjs"
   },
   "dependencies": {
     "pokemon-showdown": "git+https://github.com/smogon/pokemon-showdown.git#5788de5991785334e710b4e5e1b0373329d5494a",

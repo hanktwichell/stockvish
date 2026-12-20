@@ -41,6 +41,7 @@ All runs: Reg M-C, the 12 top-rated replays as of December 2026 (ladder ratings 
 | v0 | Baseline | 7.9% | 20.2% | 60.7% | 28.4% | 2.28 |
 | v1 | Screening covers every individual option (switches were being cut). A Pokémon that just Protected is worth ×0.96, since its next Protect will likely fail. | 14.6% | 25.8% | 61.8% | 35.2% | 2.55 |
 | v2 | Mega Floette maps back to Floette-Eternal (it had no usage data). Replay matching is forme-aware. | 16.9% | 32.6% | 74.2% | 38.1% | 2.22 |
+| v3 | Screening also tests our options against the opponent's 3 strongest screened replies, not only the heuristic player's guesses. Searches take 2.4 s → 2.9 s. | 18.0% | 34.8% | 74.2% | 37.5% | 1.60 |
 
 What we learned from v0:
 
@@ -54,5 +55,7 @@ What we learned from v0:
 
 Open questions for the next round:
 
-- About a quarter of played turns are still never considered. Most of them are two attacking moves with a specific target pair, so screening against only 1–3 assumed opponent replies is too narrow.
+- About a quarter of played turns are still never considered.
+  - v3 widened the opponent replies used in screening, and "considered" didn't move. So the limit is the candidate-list size (top `k` plus one per individual option), not which replies we screen against.
+  - Next, try a larger `k` for `fast`, or keep the best play for every *pair* of the two Pokémon's options.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
