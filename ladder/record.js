@@ -24,6 +24,14 @@ const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const species = details => details.split(',')[0].trim();
 
+/** Stockvish's versions (ladder/versions.json): a game belongs to the latest version started at or before it. */
+const VERSIONS = JSON.parse(fs.readFileSync(path.join(OUT, 'versions.json'), 'utf8')).versions;
+function versionAt(date) {
+  let v = null;
+  for (const x of VERSIONS) if (x.start && x.start <= date && (!v || x.start > v.start)) v = x;
+  return v ? v.version : null;
+}
+
 /** The team paste we played (a "=== [format] name ===" block of the team file). */
 function ourPaste() {
   const text = fs.readFileSync(teamFile, 'utf8');
@@ -138,6 +146,7 @@ function main() {
     const rec = {
       room: g.room, format: (log.find(l => l.startsWith('|tier|')) || '|tier|' + g.format).slice(6),
       date: info.start ? new Date(info.start * 1000).toISOString() : fs.statSync(path.join(dir, f)).mtime.toISOString(),
+      version: null,
       result: g.result, turns: info.turns || g.turns, openSheets: !!g.ots, showdownReplay: g.replay || null,
       us: {name: ourName, side: us, team: ourPaste().name, ratingBefore: rating ? rating.before : info.sides[us].rating,
         ratingAfter: rating ? rating.after : null, preview: info.sides[us].preview, brought: info.sides[us].brought,
@@ -149,6 +158,7 @@ function main() {
     };
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
+    rec.version = versionAt(rec.date);
     const {p1, p2, ...data} = rec;
     fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
     games.push(rec);
@@ -180,18 +190,29 @@ function results(games) {
     out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'} (both bots).`, ''); }
   for (const b of bots) out.push(`- ${b}: ${record(games.filter(g => bot(g) === b))}`);
   out.push('');
+  out.push('## Version history', '');
+  out.push('Each version is the engine and settings that played; `ladder/versions.json` lists them.', '');
+  out.push('| Version | Played (UTC) | Accounts | Engine | Record | What it was |');
+  out.push('|---|---|---|---|---|---|');
+  for (const v of [...VERSIONS].reverse()) {
+    const gs = games.filter(g => g.version === v.version);
+    const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
+    out.push(`| **${v.version}** | ${when} | ${v.accounts.join(', ') || '–'} | ${v.engine ? '`' + v.engine + '`' : '–'} | ` +
+      `${gs.length ? record(gs) : '–'} | ${v.player}; ${v.team}; ${v.settings}. ${v.notes} |`);
+  }
+  out.push('');
   out.push('Each game links to its replay on Showdown (uploaded at the end of the game), a replay file (download it and open ' +
     'it in a browser: Showdown\'s replay player, turn by turn) and its log (the battle protocol, every action in order). ' +
     'In the files here opponents\' names are replaced with "Opponent"; the Showdown replays are as played.', '');
   out.push('## Games', '');
   if (!games.length) out.push('No games yet.', '');
   else {
-    out.push('| # | Date (UTC) | Bot | Result | Turns | Rating | Opp. rating | We brought (leads first) | They brought (leads first) | Replay |');
-    out.push('|---|---|---|---|---|---|---|---|---|---|');
+    out.push('| # | Date (UTC) | Version | Bot | Result | Turns | Rating | Opp. rating | We brought (leads first) | They brought (leads first) | Replay |');
+    out.push('|---|---|---|---|---|---|---|---|---|---|---|');
     games.forEach((g, i) => {
       const order = s => [...s.leads, ...s.brought.filter(x => !s.leads.includes(x))].join(', ');
       const r = g.us.ratingAfter != null ? `${g.us.ratingBefore ?? '?'} → ${g.us.ratingAfter}` : (g.us.ratingBefore ?? '');
-      out.push(`| ${i + 1} | ${g.date.slice(0, 16).replace('T', ' ')} | ${bot(g)} | ${g.result === 'win' ? '**Win**' : g.result === 'loss' ? 'Loss' : 'Tie'} | ` +
+      out.push(`| ${i + 1} | ${g.date.slice(0, 16).replace('T', ' ')} | ${g.version ?? ''} | ${bot(g)} | ${g.result === 'win' ? '**Win**' : g.result === 'loss' ? 'Loss' : 'Tie'} | ` +
         `${g.turns} | ${r} | ${g.them.rating ?? ''} | ${order(g.us)} | ${order(g.them)} | ` +
         `${g.showdownReplay ? `[Showdown](${g.showdownReplay}) · ` : ''}[file](replays/${g.room}.html) · [log](logs/${g.room}.log) |`);
     });

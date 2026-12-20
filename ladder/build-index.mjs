@@ -17,7 +17,7 @@ const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.ends
   const a = g.them.preview.length ? matchArchetype(arch, g.them.preview) : null;
   const order = s => [...s.leads, ...s.brought.filter(x => !s.leads.includes(x))];
   return {
-    room: g.room, date: g.date, result: g.result, turns: g.turns,
+    room: g.room, date: g.date, result: g.result, turns: g.turns, version: g.version ?? null,
     bot: String(g.us.name || 'Stockvish 1.0').replace(/^[^A-Za-z0-9]+/, ''),
     team: g.us.team || 'Recommended S (ladder Snow)',
     rating: g.us.ratingBefore ?? null, ratingAfter: g.us.ratingAfter ?? null, oppRating: g.them.rating ?? null,
@@ -27,5 +27,6 @@ const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.ends
   };
 }).sort((x, y) => y.date.localeCompare(x.date));
 
-fs.writeFileSync(path.join(HERE, 'games.json'), JSON.stringify({updated: new Date().toISOString(), games}, null, 1) + '\n');
+const versions = JSON.parse(fs.readFileSync(path.join(HERE, 'versions.json'), 'utf8')).versions;
+fs.writeFileSync(path.join(HERE, 'games.json'), JSON.stringify({updated: new Date().toISOString(), versions, games}, null, 1) + '\n');
 console.log(`ladder/games.json: ${games.length} games, ${new Set(games.map(g => g.archetype)).size} archetypes`);

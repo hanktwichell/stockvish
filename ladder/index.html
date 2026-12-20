@@ -61,7 +61,8 @@
 <main class="wrap">
   <h1>Ladder games</h1>
   <p class="sub" id="sub">The engine on the Pokémon Showdown ladder as <b>Stockvish 1.0</b> and <b>Stockvishy</b>, [Gen 9 Champions] VGC 2026 Reg M-D.</p>
-  <div class="filters"><div class="seg" id="f-bot"><button data-v="" class="on">Both bots</button></div></div>
+  <div class="filters"><div class="seg" id="f-bot"><button data-v="" class="on">Both bots</button></div>
+    <div class="seg" id="f-ver"><button data-v="" class="on">All versions</button></div></div>
 
   <div class="tiles">
     <div class="tile"><div class="n" id="t-rec">–</div><div class="l">record (W-L)</div></div>
@@ -69,6 +70,11 @@
     <div class="tile"><div class="n" id="t-games">–</div><div class="l">games played</div></div>
     <div class="tile"><div class="n" id="t-rating">–</div><div class="l">ladder rating</div></div>
     <div class="tile"><div class="n" id="t-peak">–</div><div class="l">peak rating</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Version history</h2>
+    <table id="vers"><thead><tr><th>Version</th><th>Played (UTC)</th><th class="hide-m">Accounts</th><th class="num">Record</th><th class="num">Rating</th><th class="hide-m">What it was</th></tr></thead><tbody></tbody></table>
   </div>
 
   <div class="card">
@@ -102,13 +108,25 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let games = [], state = {bot: '', res: '', team: '', arch: '', mon: '', sort: 'date', dir: 'desc', asort: 'n', adir: 'desc'};
+let games = [], versions = [], state = {ver: '', bot: '', res: '', team: '', arch: '', mon: '', sort: 'date', dir: 'desc', asort: 'n', adir: 'desc'};
 
 const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '–';
 const mons = (all, brought) => '<div class="mons">' + all.map(m =>
   `<span class="mon${brought && !brought.includes(m) ? ' out' : ''}">${esc(m)}</span>`).join('') + '</div>';
 
-const view = () => games.filter(g => !state.bot || g.bot === state.bot);
+const view = () => games.filter(g => (!state.bot || g.bot === state.bot) && (!state.ver || g.version === state.ver));
+
+function versTable() {
+  $('vers').querySelector('tbody').innerHTML = [...versions].reverse().map(v => {
+    const gs = games.filter(g => g.version === v.version && (!state.bot || g.bot === state.bot));
+    const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
+    const r = gs.find(g => g.ratingAfter != null);
+    const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
+    return `<tr><td><b>${esc(v.version)}</b></td><td class="num">${esc(when)}</td><td class="hide-m">${esc(v.accounts.join(', ') || '–')}</td>
+      <td class="num">${gs.length ? `${w}-${l}` : '–'}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
+      <td class="hide-m small">${esc(v.player)}; ${esc(v.team)}. ${esc(v.notes)}${v.engine ? ` Engine <code>${esc(v.engine)}</code>.` : ''}</td></tr>`;
+  }).join('');
+}
 
 function tiles() {
   const games = view();
@@ -164,7 +182,7 @@ function gameTable() {
   for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
 }
 
-function render() { tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
+function render() { versTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
 
 function setup() {
   const opts = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
@@ -172,6 +190,9 @@ function setup() {
   $('f-bot').insertAdjacentHTML('beforeend', bots.map(b => `<button data-v="${esc(b)}">${esc(b)}</button>`).join(''));
   $('f-bot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     state.bot = b.dataset.v; for (const x of $('f-bot').children) x.classList.toggle('on', x === b); render(); });
+  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">v${esc(v.version)}</button>`).join(''));
+  $('f-ver').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    state.ver = b.dataset.v; for (const x of $('f-ver').children) x.classList.toggle('on', x === b); render(); });
   opts($('f-team'), [...new Set(games.map(g => g.team))].sort());
   opts($('f-arch'), [...new Set(games.map(g => g.archetype))].sort());
   $('mons').innerHTML = [...new Set(games.flatMap(g => g.oppTeam))].sort().map(m => `<option value="${esc(m)}">`).join('');
@@ -189,7 +210,7 @@ function setup() {
 }
 
 fetch('games.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
-  games = d.games;
+  games = d.games; versions = d.versions || [];
   $('sub').insertAdjacentHTML('beforeend', ` Updated ${esc(d.updated.slice(0, 16).replace('T', ' '))} UTC.`);
   setup(); render();
 }).catch(e => { $('sub').textContent = 'Could not load the games: ' + e.message; });
