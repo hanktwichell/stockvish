@@ -1,0 +1,118 @@
+|t:|1797760599
+|gametype|doubles
+|player|p1|Opponent|101|1116
+|player|p2|Stockvish 1.0|2|1087
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Scrafty, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Wyrdeer, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797760602
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797760605
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|5/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Rillaboom|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1a: Heatran|Flash Cannon|p2b: Staraptor
+|-damage|p2b: Staraptor|131/189
+|
+|-heal|p1b: Rillaboom|93/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|11/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797760607
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|42/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Heatran|Flash Cannon|p2b: Staraptor
+|-damage|p2b: Staraptor|89/189
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p1a: Heatran|17/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797760608
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1797760611
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p1b: Charizard|Heat Wave|p2a: Glimmora|[spread] p2a
+|-miss|p1b: Charizard|p2b: Staraptor
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|90/160
+|move|p2a: Glimmora|Power Gem|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Glimmora|100/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797760612
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1797760613
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|31/100
+|-enditem|p1a: Primarina|Sitrus Berry|[eat]
+|-heal|p1a: Primarina|55/100|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|46/189|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvish 1.0

@@ -138,7 +138,7 @@ function main() {
     const rec = {
       room: g.room, format: (log.find(l => l.startsWith('|tier|')) || '|tier|' + g.format).slice(6),
       date: info.start ? new Date(info.start * 1000).toISOString() : fs.statSync(path.join(dir, f)).mtime.toISOString(),
-      result: g.result, turns: info.turns || g.turns, openSheets: !!g.ots,
+      result: g.result, turns: info.turns || g.turns, openSheets: !!g.ots, showdownReplay: g.replay || null,
       us: {name: ourName, side: us, ratingBefore: rating ? rating.before : info.sides[us].rating,
         ratingAfter: rating ? rating.after : null, preview: info.sides[us].preview, brought: info.sides[us].brought,
         leads: info.sides[us].leads, revealed: Object.values(info.sides[us].mons)},
@@ -173,8 +173,9 @@ function results(games) {
     'Written by `ladder/record.js` from the ladder client\'s game files.', '');
   out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'}` +
     (now != null ? ` · ladder rating ${now}` : '') + '.', '');
-  out.push('Each game links to its replay (download it and open it in a browser: Showdown\'s replay player, turn by turn) and its log ' +
-    '(the battle protocol, every action in order). Opponents\' names are replaced with "Opponent".', '');
+  out.push('Each game links to its replay on Showdown (uploaded at the end of the game), a replay file (download it and open ' +
+    'it in a browser: Showdown\'s replay player, turn by turn) and its log (the battle protocol, every action in order). ' +
+    'In the files here opponents\' names are replaced with "Opponent"; the Showdown replays are as played.', '');
   out.push('## Games', '');
   if (!games.length) out.push('No games yet.', '');
   else {
@@ -185,7 +186,7 @@ function results(games) {
       const r = g.us.ratingAfter != null ? `${g.us.ratingBefore ?? '?'} → ${g.us.ratingAfter}` : (g.us.ratingBefore ?? '');
       out.push(`| ${i + 1} | ${g.date.slice(0, 16).replace('T', ' ')} | ${g.result === 'win' ? '**Win**' : g.result === 'loss' ? 'Loss' : 'Tie'} | ` +
         `${g.turns} | ${r} | ${g.them.rating ?? ''} | ${order(g.us)} | ${order(g.them)} | ` +
-        `[replay](replays/${g.room}.html) · [log](logs/${g.room}.log) |`);
+        `${g.showdownReplay ? `[Showdown](${g.showdownReplay}) · ` : ''}[file](replays/${g.room}.html) · [log](logs/${g.room}.log) |`);
     });
     out.push('');
     out.push('## Opponents\' teams', '');
