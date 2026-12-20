@@ -1,0 +1,120 @@
+|t:|1797807212
+|gametype|doubles
+|player|p1|Opponent|clerkf|1308
+|player|p2|Stockvishy|101|1355
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797807238
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Flamigo|Flamigo, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1797807252
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Flamigo|Protect|p1a: Flamigo
+|-singleturn|p1a: Flamigo|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|129/150
+|move|p2b: Raichu|Zap Cannon|p1a: Flamigo
+|-activate|p1a: Flamigo|move: Protect
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797807275
+|move|p2b: Raichu|Zap Cannon|p1a: Flamigo
+|-supereffective|p1a: Flamigo|1
+|-enditem|p1a: Flamigo|Focus Sash
+|-damage|p1a: Flamigo|1/100
+|-status|p1a: Flamigo|par
+|move|p2a: Ninetales|Blizzard|p1a: Flamigo|[spread] p1a,p1b
+|-supereffective|p1a: Flamigo|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Flamigo|0 fnt
+|-damage|p1b: Incineroar|88/100
+|faint|p1a: Flamigo
+|move|p1b: Incineroar|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Incineroar|66/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797807285
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|turn|3
+|
+|t:|1797807304
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Raichu|Zap Cannon|p1a: Gengar
+|-damage|p1a: Gengar|1/100
+|-status|p1a: Gengar|par
+|move|p2a: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|6/100
+|cant|p1a: Gengar|par
+|move|p1b: Incineroar|Darkest Lariat|p2b: Raichu
+|-damage|p2b: Raichu|19/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797807323
+|move|p2b: Raichu|Focus Blast|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2a: Glimmora|Sludge Bomb|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797807326
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1797807329
+|move|p2b: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

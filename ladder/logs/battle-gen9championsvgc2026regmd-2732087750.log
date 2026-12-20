@@ -1,0 +1,137 @@
+|t:|1797807021
+|gametype|doubles
+|player|p1|Opponent|rocketgrunt|1161
+|player|p2|Stockvishy|101|1321
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Altaria, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797807085
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797807114
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|138/162
+|cant|p2a: Staraptor|flinch
+|move|p1b: Archaludon|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|45/162
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797807169
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797807183
+|move|p2a: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|1/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|26/100|[from] item: Sitrus Berry
+|move|p1b: Archaludon|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|43/100
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Archaludon|32/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807183
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|3
+|
+|t:|1797807221
+|move|p2b: Arcanine|Head Smash|p1a: Heatran|[miss]
+|-miss|p2b: Arcanine|p1a: Heatran
+|move|p2a: Gholdengo|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p1b: Archaludon|Flash Cannon|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|106/164
+|
+|-heal|p2a: Gholdengo|116/164|[from] Grassy Terrain
+|-heal|p1b: Archaludon|38/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807276
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|turn|4
+|
+|t:|1797807297
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Dragapult|Shadow Ball|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p2b: Arcanine|Head Smash|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p1b: Archaludon|Flash Cannon|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-heal|p2a: Gholdengo|126/164|[from] Grassy Terrain
+|-heal|p1b: Archaludon|44/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797807317
+|move|p2b: Arcanine|Flare Blitz|p1b: Archaludon
+|-damage|p1b: Archaludon|14/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Gholdengo|Shadow Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|-damage|p2a: Gholdengo|110/164|[from] item: Life Orb
+|
+|win|Stockvishy
