@@ -109,8 +109,9 @@ fn with_inferred(p: &Value, r: &mut Option<&mut Xoshiro>) -> Value {
     q
 }
 
-/// The set for one entry, unknowns filled from usage: the likeliest values, or with `r` a draw from them.
-fn build_set(p: &Value, mut r: Option<&mut Xoshiro>) -> Result<PokemonSet, String> {
+/// The set for one entry, unknowns filled from usage: the likeliest values, or with `r` a draw from them. Our own
+/// sets (`theirs` false) are complete as given: a set with fewer than four moves keeps them.
+fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<PokemonSet, String> {
     let filled = with_inferred(p, &mut r);
     let p = &filled;
     let d = dex();
@@ -140,7 +141,7 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>) -> Result<PokemonSet, Strin
             }
         }
     }
-    if moves.len() < 4 {
+    if moves.len() < 4 && theirs {
         // closed sheets: the likeliest moves not seen yet
         if let Some(u) = u {
             while moves.len() < 4 {
@@ -356,7 +357,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
         let theirs = si != side;
         let chosen = pick_entries(list, request, picked, if theirs { r.as_deref_mut() } else { None });
         for &i in &chosen {
-            sets[si].push(build_set(&list[i], if theirs { r.as_deref_mut() } else { None }).map_err(|e| format!("p{} #{}: {}", si + 1, i + 1, e))?);
+            sets[si].push(build_set(&list[i], if theirs { r.as_deref_mut() } else { None }, theirs).map_err(|e| format!("p{} #{}: {}", si + 1, i + 1, e))?);
         }
         src[si] = chosen;
     }
