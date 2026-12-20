@@ -2,10 +2,11 @@
 """Downloads public Showdown replays of a format into JSONL, one battle per line ({"id", "t", "log"}), the input of
 tools/logs/ingest.js.
 
-    fetch_replays.py FORMAT OUT.jsonl [--pages N] [--no-bots] [--delay S]
+    fetch_replays.py FORMAT OUT.jsonl [--pages N] [--no-bots] [--delay S] [--stop-known K]
 
 Pages back through replay.pokemonshowdown.com's search (newest first, 51 a page) and fetches each replay's log.
-Replays already in OUT are skipped, so a later run adds the new ones. With --no-bots, battles where a player's
+Replays already in OUT are skipped, so a later run adds the new ones; with --stop-known K it stops after K pages
+in a row with nothing new (a refresh reaches the replays it already has). With --no-bots, battles where a player's
 name contains "bot" are left out. Only open-team-sheet formats (the Bo3 ones: `|showteam|` lines) are usable by
 ingest.js. The logs are data: they are parsed, never run.
 """
@@ -33,7 +34,7 @@ def get_json(url, tries=4):
 
 def main():
     args = sys.argv[1:]
-    opts = {'--pages': 50, '--delay': 0.25}
+    opts = {'--pages': 50, '--delay': 0.25, '--stop-known': 0}
     no_bots = '--no-bots' in args
     args = [a for a in args if a != '--no-bots']
     for k in list(opts):
@@ -49,6 +50,7 @@ def main():
                 seen.add(json.loads(line)['id'])
     added = skipped = 0
     before = None
+    stale = 0
     with open(out, 'a') as f:
         for page in range(opts['--pages']):
             q = {'format': fmt}
@@ -57,6 +59,7 @@ def main():
             res = get_json(f'{BASE}/search.json?{urllib.parse.urlencode(q)}')
             if not res:
                 break
+            new_here = added
             for r in res[:50]:
                 if r['id'] in seen or r.get('private'):
                     continue
@@ -76,6 +79,9 @@ def main():
             f.flush()
             print(f'page {page + 1}: {added} added, {skipped} bot battles left out', file=sys.stderr)
             if len(res) < 51:
+                break
+            stale = stale + 1 if added == new_here else 0
+            if opts['--stop-known'] and stale >= opts['--stop-known']:
                 break
             before = res[49]['uploadtime']  # (a repeat at the same time is skipped as seen)
             time.sleep(opts['--delay'])

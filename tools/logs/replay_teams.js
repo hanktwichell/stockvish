@@ -2,7 +2,7 @@
 'use strict';
 // The teams in open-team-sheet replays (`|showteam|` lines, the Bo3 formats), as a team file.
 //
-//   node tools/logs/replay_teams.js IN.jsonl OUT.txt [--min-rating R]
+//   node tools/logs/replay_teams.js IN.jsonl OUT.txt [--min-rating R] [--anon]
 //
 // IN: tools/logs/fetch_replays.py's JSONL. Each distinct team once (a Bo3 match shows the same sheets up to three
 // times; a player's team counts once however often it was seen), with the player's rating where the log has it.
@@ -33,6 +33,8 @@ function main() {
   let minRating = 0;
   const i = args.indexOf('--min-rating');
   if (i >= 0) { minRating = +args[i + 1]; args.splice(i, 2); }
+  const anon = args.includes('--anon');   // number the players instead of naming them (what the repo keeps)
+  if (anon) args.splice(args.indexOf('--anon'), 1);
   const [inp, out] = args;
   const teams = new Map();   // key -> {team, player, rating}
   let battles = 0, bad = 0;
@@ -66,10 +68,11 @@ function main() {
   }
   let txt = '';
   const list = [...teams.values()].sort((a, b) => b.rating - a.rating);
-  for (const {team, player, rating} of list) {
-    txt += `=== [${FORMAT}] ${player.replace(/[=\n]/g, '')} (${rating || 'unrated'}) ===\n\n`;
+  list.forEach(({team, player, rating}, n) => {
+    if (anon) txt += `=== [${FORMAT}] ladder#${n}${rating ? ` (${rating})` : ''} ===\n\n`;
+    else txt += `=== [${FORMAT}] ${player.replace(/[=\n]/g, '')} (${rating || 'unrated'}) ===\n\n`;
     txt += Teams.export(team).trim() + '\n\n';
-  }
+  });
   fs.writeFileSync(out, txt);
   console.error(`${battles} battles: ${list.length} distinct teams -> ${out} (${bad} sheets with unknown names)`);
 }

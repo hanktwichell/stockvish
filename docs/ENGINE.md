@@ -444,7 +444,7 @@ See the log at the end of this file.
   in all (54.8%, about +33 Elo, 95% interval about +13 to +53). Knowing the meta's real sets is worth more than the
   3.5 points (+16 Elo) of knowing the opponent's exact sets, as the old priors described a different meta.
   `data/usage.json` now blends all 8,981 ladder teams in (`tools/blend_real.py --ladder
-  teams/ladder/regmd-bo3-2026-12.txt.gz`); the ladder teams show no stat points, so spreads still come from the Reg
+  teams/ladder/regmd-bo3.txt.gz`); the ladder teams show no stat points, so spreads still come from the Reg
   M-C stats and the tournament teams.
 - Dec 20, natures. `blend_real.py` read every tournament set's nature as Serious (Showdown's pastes end their lines
   in two spaces, and it looked for lines ending in "Nature"), so since the tournament teams were blended in (Dec 16)

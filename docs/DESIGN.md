@@ -98,8 +98,9 @@ In the order they're likely to pay:
 5. **Team choice as a game.** Teams beat each other in cycles (S beats A 84%, the Volcarona family beats S 62%). For
    a known field (a tournament's likely teams, the ladder's mix) choose the team, or a mix of teams for a Bo3 set,
    by solving the matrix of team-against-team scores rather than by one gauntlet average.
-6. **Keep the meta current.** Re-fetch the Bo3 replays weekly, rerun `replay_teams.js`, `blend_real.py --ladder`,
-   `real_pool.py --ladder`, and recheck the recommended teams against the new ladder teams.
+6. **Keep the meta current.** `tools/logs/refresh_meta.sh CACHE` (Dec 20) fetches the new Bo3 replays and rebuilds
+   the ladder teams, the priors and the set pool in one go; run it weekly, then recheck the recommended teams
+   against the new ladder teams (a held-out half, paired games beside S).
 7. **Live play.** Games against people (the owner on Champions with `advise.py`, or Showdown with the owner's
    go-ahead and account) are the measurement self-play can't give; their logs then refit the human model and the
    value network.
