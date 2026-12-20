@@ -1,0 +1,259 @@
+|t:|1797795803
+|gametype|doubles
+|player|p1|Stockvishy|101|1566
+|player|p2|Opponent|101|1752
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sinistcha-Masterpiece, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797795818
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|turn|1
+|
+|t:|1797795821
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Garchomp|Earth Power|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|30/100
+|move|p1a: Basculegion|Flip Turn|p2a: Metagross
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|t:|1797795824
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Rillaboom|180/204
+|-damage|p1b: Garchomp|150/183
+|
+|-heal|p1a: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797795824
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1797795826
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Garchomp|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Rillaboom|[spread] p1b
+|-miss|p2b: Sinistcha|p1a: Rillaboom
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|119/183
+|
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797795829
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1b: Garchomp|Earth Power|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|84/100
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|51/100
+|move|p2a: Kingambit|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|29/183
+|
+|-heal|p2b: Sinistcha|90/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|57/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797795832
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sinistcha|atk|1
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Sinistcha|Strength Sap|p1a: Rillaboom
+|-unboost|p1a: Rillaboom|atk|1
+|-heal|p2b: Sinistcha|100/100
+|
+|-heal|p2a: Kingambit|63/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797795835
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, F|29/183
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1b: Incineroar|Flare Blitz|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|4/100
+|-damage|p1b: Incineroar|144/172|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|-damage|p1b: Incineroar|89/172|[from] Recoil
+|move|p2a: Kingambit|Low Kick|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p2b: Sinistcha|10/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|69/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797795837
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|6
+|
+|t:|1797795839
+|move|p2a: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p1b: Basculegion|Flip Turn|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-crit|p2b: Sinistcha
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1b: Basculegion|171/205|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|
+|t:|1797795840
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|
+|-heal|p2a: Kingambit|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797795841
+|switch|p1a: Basculegion|Basculegion, L50, M|171/205
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1797795843
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-heal|p1a: Basculegion|183/205|[from] Grassy Terrain
+|-heal|p2a: Kingambit|80/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797795845
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|84/100
+|move|p2b: Basculegion|Aqua Jet|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|177/204
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|57/204
+|
+|-heal|p1a: Basculegion|195/205|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|69/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|86/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797795847
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1a: Basculegion|205/205|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|81/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|92/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797795850
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|72/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Kingambit|78/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1797795852
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797795854
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|58/100
+|move|p2a: Kingambit|Iron Head|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|110/205
+|
+|upkeep
+|turn|13
+|
+|t:|1797795856
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1797795858
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|39/100
+|move|p2a: Kingambit|Iron Head|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent
