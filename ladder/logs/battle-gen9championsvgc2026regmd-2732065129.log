@@ -1,0 +1,109 @@
+|t:|1797803287
+|gametype|doubles
+|player|p1|Opponent|psychic-gen4|1166
+|player|p2|Stockvishy|101|1141
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Mawile, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797803308
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Swampert|Swampert, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797803318
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p1b: Swampert|Swampert-Mega, L50, F
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p1b: Swampert|Liquidation|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|move|p2a: Arcanine|Head Smash|p1a: Farigiraf
+|-damage|p1a: Farigiraf|27/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Swampert
+|-supereffective|p1b: Swampert|2
+|-damage|p1b: Swampert|0 fnt
+|faint|p1b: Swampert
+|-damage|p2b: Rillaboom|140/207|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|152/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|33/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|39/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797803335
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|2
+|
+|t:|1797803340
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|move|p1a: Farigiraf|Ally Switch|p1a: Farigiraf
+|swap|p1a: Farigiraf|1|[from] move: Ally Switch
+|move|p1a: Archaludon|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|5/207
+|-unboost|p1a: Archaludon|spa|2
+|move|p2b: Rillaboom|Wood Hammer|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|79/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|85/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|45/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|51/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797803343
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|3
+|
+|t:|1797803361
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797803369
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

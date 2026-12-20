@@ -1,0 +1,72 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732065452-kt3fh6ub0teb6abomac641831jvbllwpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T21:48:59.000Z",
+ "version": "1.2",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 0,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Froslass + Regieleki Aurora Veil",
+  "ratingBefore": 1139,
+  "ratingAfter": 1155,
+  "preview": [
+   "Froslass",
+   "Regieleki",
+   "Garchomp",
+   "Rillaboom",
+   "Primarina",
+   "Heatran"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1014,
+  "preview": [
+   "Rillaboom",
+   "Jolteon",
+   "Cofagrigus",
+   "Heatran",
+   "Scizor",
+   "Starmie"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:pick=max:style=greedy",
+  "decisions": 1,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1326",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.868",
+    "oppbring {\"mons\":[{\"name\":\"Rillaboom\",\"lead\":0.415,\"bring\":0.799},{\"name\":\"Jolteon\",\"lead\":0.459,\"bring\":0.702},{\"name\":\"Cofagrigus\",\"lead\":0.315,\"bring\":0.663},{\"name\":\"Heatran\",\"lead\":0.322,\"bring\":0.744},{\"name\":\"Scizor\",\"lead\":0.183,\"bring\":0.519},{\"name\":\"Starmie\",\"lead\":0.306,\"bring\":0.573}],\"leads\":[{\"lead\":[\"Rillaboom\",\"Jolteon\"],\"p\":0.139},{\"lead\":[\"Jolteon\",\"Starmie\"],\"p\":0.128},{\"lead\":[\"Jolteon\",\"Heatran\"],\"p\":0.090},{\"lead\":[\"Rillaboom\",\"Cofagrigus\"],\"p\":0.087},{\"lead\":[\"Rillaboom\",\"Heatran\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1326",
+     "p": 0.971
+    },
+    {
+     "choice": "team 1346",
+     "p": 0.029
+    }
+   ]
+  }
+ ]
+}
