@@ -1,0 +1,115 @@
+|t:|1797791433
+|gametype|doubles
+|player|p1|Stockvishy|101|1587
+|player|p2|Opponent|101|1888
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sinistcha-Masterpiece, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797791453
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1797791458
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Basculegion|56/210
+|-damage|p1b: Dragonite|50/168
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1797791459
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1797791461
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Metagross|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|156/207
+|
+|upkeep
+|turn|3
+|
+|t:|1797791462
+|move|p1b: Kingambit|Sucker Punch|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|34/100
+|move|p1a: Sneasler|Close Combat|p2a: Metagross
+|-damage|p2a: Metagross|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Metagross
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Garchomp|Earthquake|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Kingambit|40/207
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797791463
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|50/168
+|switch|p2a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|turn|4
+|
+|t:|1797791464
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Garchomp|Dragon Claw|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|upkeep
+|turn|5
+|
+|t:|1797791465
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent
