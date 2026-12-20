@@ -352,4 +352,38 @@ export const TEAMS = [
 			},
 		],
 	},
+	// ---------------------------------------------------------------------------------
+	{
+		id: 'froslass-eleki-veil',
+		name: 'Mega Froslass / Regieleki Aurora Veil',
+		summary: 'Started from the Pikalytics Froslass / Regieleki / Garchomp veil list (gauntlet g02), the strongest list out of sample: Mega Froslass sets Aurora Veil in Snow Warning snow and spreads Blizzard, Regieleki Electrowebs for speed control, Rillaboom Fake Out and Grassy Glide.',
+		members: [
+			{
+				set: { species: 'Froslass', item: 'Froslassite', ability: 'Cursed Body', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Blizzard', 'Shadow Ball', 'Aurora Veil', 'Protect'] },
+				notes: 'Mega Froslass sets snow on entry, so Aurora Veil works and Blizzard never misses.',
+			},
+			{
+				set: { species: 'Regieleki', item: 'Focus Sash', ability: 'Transistor', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Electroweb', 'Volt Switch', 'Thunderbolt', 'Protect'] },
+				notes: 'Electroweb slows both foes; Volt Switch pivots to bring Froslass back in for another Veil.',
+			},
+			{
+				set: { species: 'Garchomp', item: 'Life Orb', ability: 'Rough Skin', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Dragon Claw', 'Rock Slide', 'Stomping Tantrum', 'Protect'] },
+			},
+			{
+				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
+			},
+			{
+				set: { species: 'Primarina', item: 'Leftovers', ability: 'Liquid Voice', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Hyper Voice', 'Moonblast', 'Calm Mind', 'Protect'] },
+			},
+			{
+				set: { species: 'Heatran', item: 'Shuca Berry', ability: 'Flash Fire', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Heat Wave', 'Earth Power', 'Flash Cannon', 'Protect'] },
+			},
+		],
+	},
 ];
