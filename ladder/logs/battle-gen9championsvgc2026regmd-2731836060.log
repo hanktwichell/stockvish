@@ -1,0 +1,132 @@
+|t:|1797761253
+|gametype|doubles
+|player|p1|Opponent|fisherman-gen4|1458
+|player|p2|Stockvish 1.0|2|1511
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F, shiny|
+|poke|p1|Regice, L50, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Annihilape, L50, F, shiny|
+|poke|p1|Heatran, L50, M, shiny|
+|poke|p1|Rotom-Wash, L50, shiny|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797761301
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F, shiny|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F, shiny|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1797761335
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F, shiny
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Glimmora|Power Gem|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Annihilape
+|-damage|p1b: Annihilape|57/100
+|move|p1b: Annihilape|Rage Fist|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797761336
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|2
+|
+|t:|1797761379
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Froslass|Blizzard|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Glimmora|81/160
+|move|p2a: Glimmora|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-crit|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Annihilape|Rage Fist|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797761388
+|switch|p1a: Rotom|Rotom-Wash, L50, shiny|100/100
+|turn|3
+|
+|t:|1797761398
+|move|p2b: Staraptor|Close Combat|p1a: Rotom
+|-crit|p1a: Rotom
+|-damage|p1a: Rotom|14/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1a: Rotom
+|-damage|p1a: Rotom|0 fnt
+|faint|p1a: Rotom
+|move|p1b: Annihilape|Rage Fist|p2b: Staraptor
+|-damage|p2b: Staraptor|108/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797761406
+|switch|p1a: Heatran|Heatran, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1797761415
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2b: Staraptor|67/189|[from] Recoil
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|40/100
+|-unboost|p1a: Heatran|spd|1
+|move|p1a: Heatran|Will-O-Wisp|p2b: Staraptor
+|-status|p2b: Staraptor|brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Staraptor|56/189 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797761419
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvish 1.0|move: Tailwind
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvish 1.0
