@@ -1,0 +1,166 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732032138-1cdi1o4vtlapxn4aabsn6v89oed29uupw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T20:21:37.000Z",
+ "version": "pilots",
+ "arm": "lookahead",
+ "result": "loss",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team B (run3 built-02)",
+  "ratingBefore": 1133,
+  "ratingAfter": 1113,
+  "preview": [
+   "Milotic",
+   "Indeedee-F",
+   "Dragonite",
+   "Basculegion",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Rillaboom",
+   "Milotic",
+   "Dragonite"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Trick Room"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "U-turn",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Milotic",
+    "moves": [
+     "Ice Beam",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse",
+     "Protect"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1210,
+  "preview": [
+   "Metagross",
+   "Whimsicott",
+   "Garchomp",
+   "Milotic",
+   "Rillaboom",
+   "Floette-Eternal"
+  ],
+  "brought": [
+   "Garchomp",
+   "Whimsicott",
+   "Rillaboom",
+   "Floette-Eternal"
+  ],
+  "leads": [
+   "Garchomp",
+   "Whimsicott"
+  ],
+  "revealed": [
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Dragon Claw",
+     "Protect",
+     "Rock Slide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind",
+     "Encore"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Wood Hammer",
+     "U-turn",
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Calm Mind",
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:lookahead",
+  "decisions": 11,
+  "rejected": 0
+ },
+ "thinking": null
+}
