@@ -313,6 +313,7 @@ impl Player for QuickPlayer {
             opp_eq: vec![],
             opp_human: vec![],
             row_values: vec![],
+            row_worst: vec![],
             sims: (r * c) as u64,
             ms: 0,
         };
@@ -355,6 +356,8 @@ pub struct SearchPlayer {
     /// That belief, as log odds.
     pub human_log_odds: f32,
     pub base_human: f32,
+    /// Play style (spec `st=NAME`, `search::style`): how the choice is taken from the search.
+    pub style: Option<super::style::Style>,
 }
 
 impl Player for SearchPlayer {
@@ -391,7 +394,11 @@ impl Player for SearchPlayer {
         let r = search(b, side, &self.params);
         super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
         super::eval::MODEL.with(|m| m.set(None));
-        let ch = if self.greedy_pick { r.best() } else { r.pick_cut(&mut self.rng, self.cut) };
+        let ch = match self.style {
+            Some(st) => super::style::pick(st, b, side, &r, &mut self.rng),
+            None if self.greedy_pick => r.best(),
+            None => r.pick_cut(&mut self.rng, self.cut),
+        };
         self.last = Some(r);
         ch
     }
@@ -599,6 +606,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                     (p0 / (1.0 - p0)).ln()
                 },
                 base_human: parts.iter().find_map(|p| p.strip_prefix("hp=").and_then(|x| x.parse().ok())).unwrap_or(0.0),
+                style: parts.iter().find_map(|p| p.strip_prefix("st=")).and_then(super::style::Style::parse),
             })
         }
         "x" => {

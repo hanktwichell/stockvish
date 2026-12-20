@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 const {Teams, FORMAT, toID} = require('./lib/sd');
-const {randomChoice} = require('./lib/choices');
+const {randomChoice, jointChoices} = require('./lib/choices');
 const {rng, hashSeed, wilson} = require('./lib/stats');
 
 const MAIN_SERVER = 'wss://sim3.psim.us/showdown/websocket';
@@ -222,6 +222,15 @@ class LadderClient {
     if (this.results.length + this.games.size >= this.opts.games) return;
     const {mode, format} = this.opts;
     if (mode === 'search') {
+      // --team-rotate: each search deals the next team from a shuffled deck of the file's teams
+      if (this.opts.teams && this.opts.teams.length) {
+        if (!this.deck || !this.deck.length) {
+          this.deck = [...this.opts.teams];
+          for (let i = this.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [this.deck[i], this.deck[j]] = [this.deck[j], this.deck[i]]; }
+        }
+        this.searchTeam = this.deck.pop();
+        this.opts.team = this.searchTeam.sets;
+      }
       this.send(`|/utm ${Teams.pack(this.opts.team)}`);
       this.send(`|/search ${format}`);
       this.searching = true;
@@ -269,6 +278,7 @@ class LadderClient {
       // when a request is ready to answer (its log has arrived): see ready()
       order: null, sawPreview: false, turnLines: 0, turnDecided: 0, linesAtRequest: 0, linesAtDecision: 0};
     g.player = this.opts.playerFactory ? this.opts.playerFactory() : this.player;
+    g.team = this.searchTeam || null;   // the team this game was searched with (--team-rotate)
     this.games.set(room, g);
     return g;
   }
@@ -372,7 +382,7 @@ class LadderClient {
       if (s !== side) { g.oppSheet = sheetFromPacked(packed); g.ots = 'shown'; }
     }
     g.ctx = {
-      battle: null, side, sideIndex, format: this.opts.format, team: this.opts.team, oppSheet: [],
+      battle: null, side, sideIndex, format: this.opts.format, team: (g.team && g.team.sets) || this.opts.team, oppSheet: [],
       log: () => g.lines, memo: {}, error: null, request: null, room: g.room,
       rng: rng(hashSeed(g.room + ':' + side)),
     };
@@ -446,8 +456,17 @@ class LadderClient {
       else {
         const t0 = Date.now();
         choice = await g.player.choose(req, ctx);
-        // pace the answer: a random moment between --think MIN and MAX ms after the request
-        if (this.opts.thinkMax) {
+        // pace the answer: a random moment between --think MIN and MAX ms after the request, unless the choice is
+        // obvious (--fast-obvious): the only legal one, a search at least 95% sure of one choice, or a decided game
+        let obvious = false;
+        if (this.opts.fastObvious && !req.teamPreview) {
+          const th = ctx.memo && ctx.memo.thinking, last = th && th[th.length - 1];
+          const info = last && (last.info || []).join(' '), v = info ? +((info.match(/value ([\d.]+)/) || [])[1]) : NaN;
+          let legal = 2; try { legal = jointChoices(req).length; } catch {}
+          obvious = legal === 1 || !!(last && Array.isArray(last.policy) && last.policy.length && Math.max(...last.policy.map(x => +x.p || 0)) >= 0.95) || v >= 0.98 || v <= 0.02;
+          if (last) last.obvious = obvious;
+        }
+        if (this.opts.thinkMax && !obvious) {
           const target = this.opts.thinkMin + Math.random() * (this.opts.thinkMax - this.opts.thinkMin);
           const wait = target - (Date.now() - t0);
           if (wait > 0) await new Promise(r => setTimeout(r, wait));
@@ -475,7 +494,7 @@ class LadderClient {
     const foe = g.side === 'p1' ? 'p2' : 'p1';
     const rec = {room: g.room, format: this.opts.format, side: g.side, opponent: g.names[foe] || '', result, winner,
       turns: g.turn || 0, ots: g.ots === 'shown', ratings: g.ratings, choices: g.choices, errors: g.errors,
-      player: g.player.name || ''};
+      player: g.player.name || '', teamName: g.team ? g.team.name : (this.opts.teamName || null)};
     if (g.player.endGame && g.ctx) {
       try { await g.player.endGame(g.ctx, {winner, turns: rec.turns, room: g.room}); } catch {}
     }
@@ -526,6 +545,8 @@ function parseArgs(argv) {
     if (k === '--player') a.player = v();
     else if (k === '--team') a.team = v();
     else if (k === '--team-index') a.teamIndex = +v();
+    else if (k === '--team-rotate') a.teamRotate = true;
+    else if (k === '--fast-obvious') a.fastObvious = true;
     else if (k === '--search') a.mode = 'search';
     else if (k === '--challenge') { a.mode = 'challenge'; a.opponent = v(); }
     else if (k === '--accept') {
@@ -578,12 +599,17 @@ async function main() {
   if (!t) { console.error(`no team ${a.teamIndex} in ${a.team} (${teams.length} teams)`); process.exit(2); }
   const problems = validate(t.sets);
   if (problems.length) { console.error(`team ${t.name} is not legal:\n  ${problems.join('\n  ')}`); process.exit(2); }
+  let rotate = null;
+  if (a.teamRotate) {
+    rotate = teams.filter(x => { const p = validate(x.sets); if (p.length) console.error(`skipping ${x.name}: ${p.join('; ')}`); return !p.length; });
+    console.log(`rotating ${rotate.length} teams: ${rotate.map(x => x.name).join(', ')}`);
+  }
   const {makePlayer} = require('./players');
   const player = makePlayer(a.player);
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
   const agent = proxy && !isLocal(a.server) ? new (require('https-proxy-agent').HttpsProxyAgent)(proxy) : null;
   const playerFactory = (a.concurrent || 1) > 1 ? () => makePlayer(a.player) : null;
-  const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets});
+  const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets, teamName: t.name, teams: rotate});
   client.stopFile = a.stopFile || null;
   const stop = () => { console.error('interrupted'); process.exit(130); };
   process.on('SIGINT', stop);

@@ -15,6 +15,8 @@
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
 //   pick=mix|max|br   how the move is taken from the search; pvpick=mix|max the same for team preview
+//   style=NAME   one of the six player archetypes (src/search/style.rs): greedy, lookahead, minimax, aggressive,
+//              cautious, erratic; it replaces pick for moves (minimax also searches with no human prior)
 //   crn        common random numbers in the search's samples
 //   bring      closed sheets: the human preview model's odds for which unseen Pokémon the opponent brought
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
@@ -473,10 +475,11 @@ function single(spec) {
     else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
     else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
-    else if (/^(u|h|w|pick|pvpick)=/.test(p)) {
+    else if (/^(u|h|w|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
       const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];
-      const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW'};
+      const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW',
+        style: 'VGC_STYLE'};
       // relative files are the engine folder's (where data/ is), wherever the client runs from
       o.env = {...(o.env || {}), [ENV[k]]: /^(u|h|w)$/.test(k) && !path.isAbsolute(v) ? path.join(REPO, v) : v};
     }

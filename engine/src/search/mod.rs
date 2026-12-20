@@ -13,6 +13,7 @@ pub mod mlp;
 pub mod nash;
 pub mod player;
 pub mod preview;
+pub mod style;
 
 use crate::dex::*;
 use crate::ids::ids;
@@ -278,6 +279,9 @@ pub struct SearchResult {
     /// mixed with the human policy by the prior's weight): what a choice is worth, for game review. Empty when not
     /// computed.
     pub row_values: Vec<f32>,
+    /// Each of our choices' worst value over the opponent's plausible replies (the columns with at least 3% of the
+    /// opponent model's weight, and its three likeliest): the cautious style's measure. Empty when not computed.
+    pub row_worst: Vec<f32>,
     /// The game's value with no human prior (both sides at equilibrium): the side-neutral win chance, `value`
     /// when the prior is off.
     pub eq_value: f32,
@@ -690,6 +694,16 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     let row_values: Vec<f32> = (0..rows)
         .map(|i| (0..cols).map(|j| m_final[i * cols + j] * sol_m.col[j]).sum::<f32>() / csum)
         .collect();
+    // the opponent model as the search ends: its strategy mixed with the human policy by the prior's weight
+    let model: Vec<f32> = (0..cols)
+        .map(|j| if lam > 0.0 { lam * q_human.get(j).copied().unwrap_or(0.0) + (1.0 - lam) * sol_m.col[j] } else { sol_m.col[j] })
+        .collect();
+    let mut order: Vec<usize> = (0..cols).collect();
+    order.sort_by(|&a, &b| model[b].partial_cmp(&model[a]).unwrap());
+    let plausible: Vec<usize> = order.iter().enumerate().filter(|(k, &j)| *k < 3 || model[j] >= 0.03).map(|(_, &j)| j).collect();
+    let row_worst: Vec<f32> = (0..rows)
+        .map(|i| plausible.iter().map(|&j| m_final[i * cols + j]).fold(f32::INFINITY, f32::min))
+        .collect();
     let sol = sol_m;
     let opp_policy = sol.col[..theirs.len()].to_vec();
     let (opp_eq, eq_value) = if lam > 0.0 {
@@ -709,6 +723,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         opp_eq,
         opp_human,
         row_values,
+        row_worst,
         sims,
         ms: t0.elapsed().as_millis() as u64,
     }

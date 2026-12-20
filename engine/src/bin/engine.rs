@@ -363,6 +363,8 @@ fn go(
         writeln!(out, "bestmove default").ok();
         return None;
     };
+    // the minimax style searches the game with no human prior (the opponent finds its best replies)
+    let human = if vgc::search::style::Style::from_env() == Some(vgc::search::style::Style::Minimax) { 0.0 } else { human };
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
         let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3, human);
@@ -461,7 +463,10 @@ fn go(
             }
         }
     }
-    let pick = pick_choice(&r, rng);
+    let pick = match vgc::search::style::Style::from_env() {
+        Some(st) => vgc::search::style::pick(st, b, p.side, &r, rng),
+        None => pick_choice(&r, rng),
+    };
     writeln!(
         out,
         "info sims {} rows {} cols {} dets {} value {:.3} time {} human {:.3}",
