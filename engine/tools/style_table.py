@@ -15,7 +15,7 @@ its team's and its style's averages. Each cell is shown as its win chance agains
 its games; the best style per team is the cell with the highest estimate.
 
 --sim DIR: teameval's results, one `STYLE.txt` per style (each team's score against held-out ladder teams played by
-the human-policy bot), printed as a second table with the best style per team.
+the sweep's opponent), printed as a second table with the best style per team.
 """
 import glob
 import json
@@ -124,7 +124,7 @@ def sim(d):
     if not res:
         return
     styles = sorted({s for r in res.values() for s in r})
-    print(f'\n## Simulator: each team with each engine style against held-out ladder teams (human-policy bot)\n')
+    print(f'\n## Simulator: each team with each engine style against held-out ladder teams (the opponent named in the sweep)\n')
     print('| Team | ' + ' | '.join(styles) + ' | Best |')
     print('|---|' + '---|' * (len(styles) + 1))
     for t in sorted(res, key=lambda t: -max(x[0] for x in res[t].values())):
@@ -133,6 +133,49 @@ def sim(d):
         print(f'| {t} | ' + ' | '.join(f'{100 * r[s][0]:.1f}' if s in r else '-' for s in styles)
               + f' | **{best}** |')
     print(f'\nEach cell ±{100 * max(x[1] for r in res.values() for x in r.values()):.1f} points at most (95%).')
+    paired(d, styles)
+
+
+def read_matrix(f):
+    rows = {}
+    lines = open(f).read().split('\n')
+    for l in lines[1:]:
+        p = l.split('\t')
+        if len(p) < 2:
+            continue
+        cells = []
+        for c in p[1:]:
+            w, n = (float(x) for x in c.split('/'))
+            cells.append((w, n))
+        rows[p[0].replace('Stockvish/', '')] = cells
+    return rows
+
+
+def paired(d, styles):
+    """Every style plays the same opponents with the same seeds: the best style against the runner-up, opponent by
+    opponent (each opponent's games' score difference), so the comparison is sharper than the cells' intervals."""
+    mats = {s: read_matrix(os.path.join(d, s + '.tsv')) for s in styles if os.path.exists(os.path.join(d, s + '.tsv'))}
+    if len(mats) < 2:
+        return
+    print('\nBest against runner-up, paired by opponent (difference in points, its 95% interval):\n')
+    print('| Team | Best | Runner-up | Difference |')
+    print('|---|---|---|---|')
+    teams = sorted(set.intersection(*(set(m) for m in mats.values())))
+    for t in teams:
+        score = {}
+        for s, m in mats.items():
+            w = sum(c[0] for c in m[t])
+            n = sum(c[1] for c in m[t])
+            score[s] = w / n if n else 0
+        order = sorted(score, key=lambda s: -score[s])
+        a, b = order[0], order[1]
+        diffs = [x[0] / x[1] - y[0] / y[1] for x, y in zip(mats[a][t], mats[b][t]) if x[1] and y[1]]
+        if not diffs:
+            continue
+        m = sum(diffs) / len(diffs)
+        sd = math.sqrt(sum((x - m) ** 2 for x in diffs) / max(1, len(diffs) - 1))
+        h = 1.96 * sd / math.sqrt(len(diffs))
+        print(f'| {t} | **{a}** | {b} | {100 * m:+.1f} [{100 * (m - h):+.1f}, {100 * (m + h):+.1f}] |')
 
 
 def main():

@@ -1,0 +1,60 @@
+# Best play style per team, per version (Dec 20)
+
+The ladder deck plays every team with twelve styles: the Teams agent's six heuristic pilots (`pilots`) and the
+engine v1.2's six styles (`src/search/style.rs`). Before them, v1.1 played two arms, A and B. This page asks which style
+is best for each team in each version. Remake it with `tools/style_table.py` (ladder: `--version 1.1|1.2|pilots`;
+simulator sweep: `--sim DIR`).
+
+## Answer
+
+| Team | v1.1 arm (ladder) | v1.2 style (simulator) | v1.2 style (ladder, 89 games) | Pilot (Teams sim) | Pilot (ladder, 212 games) | Use |
+|---|---|---|---|---|---|---|
+| Team S (Snow) | B (50-37 vs 43-38) | lookahead | aggressive | n/a | greedy | v1.2 lookahead |
+| Team A | B | minimax (+4.9, n.s.) | aggressive | n/a | greedy | v1.2 lookahead or minimax |
+| Team A-Volcarona | B | lookahead | minimax | n/a | greedy | v1.2 lookahead |
+| Salamence/Kingambit/Arcanine | A | cautious | minimax | minimax | lookahead | v1.2 any but minimax |
+| Floette Goodstuff | A | aggressive | aggressive | minimax | erratic | v1.2 aggressive |
+| Raichu/Salamence | B | erratic | lookahead | lookahead | erratic | v1.2 any but minimax |
+| Tyranitar Sand | B | lookahead | aggressive | minimax | greedy | v1.2 lookahead (never minimax: −13) |
+| Pereira Raichu/Staraptor | n/a | greedy | lookahead | lookahead | lookahead | v1.2 greedy or lookahead |
+| Gardevoir TR | B | greedy | minimax | lookahead | erratic | v1.2 greedy |
+| Froslass Veil | B | cautious | aggressive | minimax | lookahead | v1.2 any but minimax |
+| Team B | A | erratic | aggressive | n/a | erratic | v1.2 any; the team is the weakest |
+
+What the numbers say, plainly:
+
+- **The engine's style barely matters; the team and the version do.** In the simulator (11 teams × 6 styles × 240
+  games against `search:40:hp=0.9:max`), the best style beats the runner-up by 0.2 to 1.3 points on ten teams, and
+  none of these gaps is significant when the games are paired by opponent. The spread between teams is 64% to 82%. Averaged over
+  the teams: greedy 71.2, erratic 71.1, lookahead 71.0, cautious 70.7, aggressive 70.6, **minimax 67.1**.
+- **Minimax is the one style to drop for the engine.** It is the worst or close to it on nine of eleven teams in the
+  simulator (−13 on Sand, −8 on Pereira, −9 on Gardevoir). It ignores the human model (hp = 0). Against people that
+  costs more than it saves. On the ladder so far it is level with the best (62%, 12 games): too few games to clear it.
+- **v1.2 on the ladder**, a logistic fit for rating (win chance against an equal-rated opponent): aggressive 62%,
+  lookahead 62%, minimax 62%, greedy 60%, cautious 54%, erratic 50%. Each team × style cell holds 1 to 3 games,
+  so the per-team "best" in the ladder column is noise. Read only the overall line.
+- **The heuristic pilots disagree between simulator and ladder.** In the Teams agent's simulator
+  (`teambuilder/results/pilot-by-team.md`, 612 games a cell), minimax or lookahead wins on every team by 10 to 25
+  points. On the ladder, the overall order is greedy 46%, erratic 45%, lookahead 45%, aggressive 44%, cautious 40%,
+  minimax 40%. Their simulator's opponents are pilots too; people punish the pilots' minimax. **Lookahead** is the only pilot
+  near the top in both.
+- **Version beats style by a wide margin.** Against equal-rated people: v1.2 50-62% by style, v1.1 48-51%, pilots
+  40-46%. The worst engine style beats the best pilot.
+- **v1.1:** arm B (C's weights at 2,000 ms) is ahead of A on 8 of 11 teams, 51% to 48% overall. That is v1.2's base.
+
+## What would settle the per-team question
+
+A 5-point gap at one team needs about 300 games per style on the ladder (±5.6 at 95%). With twelve styles over
+eleven teams that is about 40,000 games. The simulator can settle it but does not transfer to people (see the pilots).
+If the goal is rating rather than measurement, play v1.2 lookahead (or greedy) on every team and drop minimax,
+cautious and erratic from the engine part of the deck: the simulator finds no style better than those two, and the
+ladder's overall line favours them.
+
+## How it was measured
+
+- Simulator: `teameval` with `player=search:40[:style]` (minimax with `hp=0`), `opp=search:40:hp=0.9:max`,
+  `games=240`, seed 77, the md candidate weights (`VGC_EVAL_WEIGHTS=data/candidates/vnet_md_weather.json`,
+  `VGC_HUMAN=data/candidates/human_policy_md.json`), the gauntlet of ladder teams. Cells ±6.2 points; the paired
+  test compares best and runner-up opponent by opponent.
+- Ladder: `ladder/games/*.json` on `main`, fit by MAP logistic regression with the rating gap as an offset
+  (team, style and team × style terms, priors 0.5 / 0.5 / 0.3).
