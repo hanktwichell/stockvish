@@ -1,0 +1,171 @@
+|t:|1797802484
+|gametype|doubles
+|player|p1|Stockvishy|101|1057
+|player|p2|Opponent|miku-flying|1092
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Chandelure, L50, M, shiny|
+|poke|p2|Weavile, L50, M|
+|poke|p2|Whimsicott, L50, F, shiny|
+|poke|p2|Mamoswine, L50, M|
+|poke|p2|Cobalion, L50, shiny|
+|poke|p2|Latias, L50, F|
+|teampreview|4
+|
+|t:|1797802527
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Latias|Latias, L50, F|100/100
+|switch|p2b: Chandelure|Chandelure, L50, M, shiny|100/100
+|turn|1
+|
+|t:|1797802552
+|switch|p2b: Cobalion|Cobalion, L50, shiny|100/100
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Cobalion
+|-resisted|p2b: Cobalion|1
+|-damage|p2b: Cobalion|67/100
+|-ability|p2b: Cobalion|Justified|boost
+|-boost|p2b: Cobalion|atk|1
+|move|p2a: Latias|Roar|p1a: Farigiraf
+|drag|p1a: Dragonite|Dragonite, L50, F|168/168
+|
+|upkeep
+|turn|2
+|
+|t:|1797802566
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Latias|Draco Meteor|p1a: Dragonite|[miss]
+|-miss|p2a: Latias|p1a: Dragonite
+|move|p2b: Cobalion|Sacred Sword|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|33/207
+|move|p1a: Dragonite|Heat Wave|p2a: Latias|[spread] p2a,p2b
+|-resisted|p2a: Latias|1
+|-supereffective|p2b: Cobalion|1
+|-enditem|p2b: Cobalion|Occa Berry|[eat]
+|-enditem|p2b: Cobalion|Occa Berry|[weaken]
+|-damage|p2a: Latias|86/100
+|-damage|p2b: Cobalion|25/100
+|-status|p2b: Cobalion|brn
+|move|p1b: Kingambit|Low Kick|p2b: Cobalion
+|-supereffective|p2b: Cobalion|1
+|-crit|p2b: Cobalion
+|-damage|p2b: Cobalion|0 fnt
+|faint|p2b: Cobalion
+|
+|upkeep
+|
+|t:|1797802588
+|switch|p2b: Mamoswine|Mamoswine, L50, M|100/100
+|turn|3
+|
+|t:|1797802602
+|switch|p2b: Chandelure|Chandelure, L50, M, shiny|100/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Latias
+|-supereffective|p2a: Latias|1
+|-damage|p2a: Latias|0 fnt
+|faint|p2a: Latias
+|move|p1a: Dragonite|Heat Wave|p2b: Chandelure
+|-start|p2b: Chandelure|ability: Flash Fire
+|
+|upkeep
+|
+|t:|1797802606
+|switch|p2a: Mamoswine|Mamoswine, L50, M|100/100
+|turn|4
+|
+|t:|1797802615
+|move|p2b: Chandelure|Protect|p2b: Chandelure
+|-singleturn|p2b: Chandelure|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Dragonite|Dragon Pulse|p2b: Chandelure
+|-activate|p2b: Chandelure|move: Protect
+|move|p2a: Mamoswine|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1797802616
+|switch|p1b: Farigiraf|Farigiraf, L50, M|226/226
+|turn|5
+|
+|t:|1797802633
+|detailschange|p2b: Chandelure|Chandelure-Mega, L50, M, shiny
+|-mega|p2b: Chandelure|Chandelure|Chandelurite
+|move|p1a: Dragonite|Dragon Pulse|p2a: Mamoswine
+|-damage|p2a: Mamoswine|55/100
+|move|p2b: Chandelure|Heat Wave|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|138/168
+|-damage|p1b: Farigiraf|63/226
+|-status|p1b: Farigiraf|brn
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|119/226 brn|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic|p2a: Mamoswine
+|-damage|p2a: Mamoswine|30/100
+|move|p2a: Mamoswine|Avalanche|p1a: Dragonite
+|-supereffective|p1a: Dragonite|2
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|-damage|p1b: Farigiraf|105/226 brn|[from] brn
+|upkeep
+|
+|t:|1797802633
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1797802661
+|move|p1a: Basculegion|Aqua Jet|p2b: Chandelure
+|-supereffective|p2b: Chandelure|1
+|-damage|p2b: Chandelure|42/100
+|move|p2b: Chandelure|Heat Wave|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|123/210
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2a: Mamoswine|High Horsepower|p1a: Basculegion|[miss]
+|-miss|p2a: Mamoswine|p1a: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1797802673
+|move|p1a: Basculegion|Aqua Jet|p2b: Chandelure
+|-supereffective|p2b: Chandelure|1
+|-damage|p2b: Chandelure|0 fnt
+|faint|p2b: Chandelure
+|move|p2a: Mamoswine|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|26/210
+|
+|upkeep
+|turn|8
+|
+|t:|1797802679
+|move|p1a: Basculegion|Aqua Jet|p2a: Mamoswine
+|-supereffective|p2a: Mamoswine|1
+|-damage|p2a: Mamoswine|0 fnt
+|faint|p2a: Mamoswine
+|
+|win|Stockvishy

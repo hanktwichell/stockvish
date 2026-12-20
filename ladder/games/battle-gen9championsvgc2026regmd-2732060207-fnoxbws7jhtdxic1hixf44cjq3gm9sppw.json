@@ -1,0 +1,164 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732060207-fnoxbws7jhtdxic1hixf44cjq3gm9sppw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T21:34:44.000Z",
+ "version": "pilots",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 8,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Team A-Volcarona (run6 built-04)",
+  "ratingBefore": 1039,
+  "ratingAfter": 1078,
+  "preview": [
+   "Volcarona",
+   "Farigiraf",
+   "Kingambit",
+   "Basculegion",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Kingambit",
+   "Dragonite",
+   "Basculegion"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Helping Hand",
+     "Psychic"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Low Kick",
+     "Sucker Punch"
+    ],
+    "item": "Chople Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Heat Wave",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1092,
+  "preview": [
+   "Chandelure",
+   "Weavile",
+   "Whimsicott",
+   "Mamoswine",
+   "Cobalion",
+   "Latias"
+  ],
+  "brought": [
+   "Latias",
+   "Chandelure",
+   "Cobalion",
+   "Mamoswine"
+  ],
+  "leads": [
+   "Latias",
+   "Chandelure"
+  ],
+  "revealed": [
+   {
+    "species": "Latias",
+    "moves": [
+     "Roar",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Chandelure",
+    "moves": [
+     "Protect",
+     "Heat Wave"
+    ],
+    "item": "Chandelurite",
+    "ability": null,
+    "mega": "Chandelure-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Cobalion",
+    "moves": [
+     "Sacred Sword"
+    ],
+    "item": "Occa Berry",
+    "ability": "Justified",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Mamoswine",
+    "moves": [
+     "High Horsepower",
+     "Avalanche"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:aggressive",
+  "decisions": 11,
+  "rejected": 0
+ },
+ "thinking": null
+}
