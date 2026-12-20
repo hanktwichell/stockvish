@@ -1,6 +1,8 @@
 'use strict';
 // A harness player that asks the Rust engine (target/release/engine) for each decision.
-// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE]" (dK: K guesses at hidden sets; u=FILE: priors other than data/usage.json) e.g. eng:500:ots:t1. One engine process per player object.
+// Spec: "eng[:MS][:ots|cts][:tN][:dK][:u=FILE][:h=FILE][:w=FILE]" (dK: K guesses at hidden sets; u=FILE: priors other
+// than data/usage.json; h=FILE: a human policy file; w=FILE: a value network file) e.g. eng:500:ots:t1. One engine
+// process per player object. "SPEC_A|SPEC_B" plays an A/B test: one arm drawn at random per game (ctx.memo.arm).
 // The engine's choice is checked against the request's legal options per slot; an illegal slot falls back to the
 // harness's heuristic choice (counted in `fallbacks`).
 const {spawn} = require('child_process');
@@ -73,7 +75,23 @@ function oppDid(lines, oppSide, turn) {
   return out;
 }
 
+/** "SPEC_A|SPEC_B": an A/B test, one arm drawn at random per game (ctx.memo.arm, "A" or "B", saved with the game). */
+function abPlayer(specs) {
+  const arms = specs.map(single);
+  const choose = (request, ctx) => {
+    if (!ctx.memo.arm) ctx.memo.arm = Math.random() < 0.5 ? 'A' : 'B';
+    return arms[ctx.memo.arm === 'A' ? 0 : 1].choose(request, ctx);
+  };
+  return {name: specs.join('|'), choose, stats: {A: arms[0].stats, B: arms[1].stats},
+    close: () => Promise.all(arms.map(a => a.close()))};
+}
+
 function fromSpec(spec) {
+  const specs = spec.split('|');
+  return specs.length === 2 ? abPlayer(specs) : single(spec);
+}
+
+function single(spec) {
   const parts = spec.split(':').slice(1);
   let ms = 300, mode = 'ots', threads = 1, dets = '', env = {};
   for (const p of parts) {
@@ -83,7 +101,8 @@ function fromSpec(spec) {
     else if (/^d\d+$/.test(p)) dets = ` dets ${p.slice(1)}`;
     else if (p.startsWith('u=')) env.VGC_USAGE = p.slice(2);   // this player's priors (closed sheets)
     else if (p.startsWith('player=')) env.VGC_PLAYER = p.slice(7);
-    else if (p.startsWith('h=')) env.VGC_HUMAN = p.slice(2);   // this player's human policy file   // a fixed player instead of the search (mbp, sh)
+    else if (p.startsWith('h=')) env.VGC_HUMAN = p.slice(2);   // this player's human policy file
+    else if (p.startsWith('w=')) env.VGC_EVAL_WEIGHTS = p.slice(2);   // this player's value network file
   }
   const eng = new Engine(env);
   const stats = {fallbacks: 0, decisions: 0, errors: 0};
@@ -118,6 +137,10 @@ function fromSpec(spec) {
       if (err) { stats.errors++; if (process.env.ENGINE_DEBUG) console.error(err, JSON.stringify(state)); }
       const best = out.find(l => l.startsWith('bestmove'));
       choice = best ? best.slice(9).trim() : null;
+      // what the engine thought, per decision, for the game's record (ctx.memo.thinking: the ladder client saves it)
+      const turnLine = ctx.log().filter(l => l.startsWith('|turn|')).pop();
+      (ctx.memo.thinking ||= []).push({turn: turnLine ? +turnLine.slice(6) : 0, preview: !!request.teamPreview,
+        choice, info: out.filter(l => l.startsWith('info'))});
       if (choice === 'default') choice = null;
     } catch (e) {
       stats.errors++;
