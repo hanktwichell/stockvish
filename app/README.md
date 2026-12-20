@@ -12,13 +12,21 @@ Battle mechanics come from the [Pokémon Showdown](https://github.com/smogon/pok
 
 Supported regulations: every current Showdown VGC format from 2024 on. That includes Pokémon Champions **VGC 2026 Reg M-D / M-C / M-B** and Scarlet/Violet **Reg I / Reg G**.
 
+## In the browser (no install)
+
+Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/vgc-engine/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
+
+- **First load** downloads about 6 MB (the simulator and engine, about 1 MB compressed), plus about 1 MB of usage stats per regulation.
+- **Speed.** Searches run on up to 6 threads (2 on devices with 4 GB of memory or less), so **Deep** is slower than on the desktop app with all its cores.
+- **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
+
 ## Install and run
 
 You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
 
 ```bash
-git clone <this repo> stockvish
-cd stockvish
+git clone https://github.com/hanktwichell/vgc-engine.git
+cd vgc-engine/app
 npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
 npm start        # opens http://localhost:3000 in your browser
 ```
@@ -117,9 +125,10 @@ What the numbers mean:
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 
-`npm test` runs three tests:
+`npm test` runs four tests:
 
 - the replay parser
+- player-review mistake classification
 - board effects
 - an end-to-end smoke test: stats, sets, team preview, the damage panel, and move search with open and closed sheets
 
@@ -132,6 +141,8 @@ What the numbers mean:
 - the Team Finder
 
 It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`) and skips if they're missing.
+
+`npm run build:web` builds the static web version into `site/` (served by the project site at `/app/`). Commit `site/` after rebuilding: Pages serves it as it is. `npm run test:web` builds into `scratch/` and runs the browser test against that build.
 
 `npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 

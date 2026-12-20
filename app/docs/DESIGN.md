@@ -51,11 +51,31 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 | Decision | Why | Alternatives considered |
 |---|---|---|
 | Showdown is pinned to a git commit, not npm | The npm release lacked Champions Reg M-C/M-D. Pinning keeps results reproducible. | Tracking master (breaks without warning), forking (maintenance cost) |
-| TypeScript run by `tsx`, no build step | Laptop users run one command. Type-checking is a separate `npm run typecheck`. | A bundled build (more steps, slower iteration) |
+| TypeScript run by `tsx`, no build step | Laptop users run one command. Type-checking is a separate `npm run typecheck`. The web build is the one bundled output (see below), and the desktop app doesn't need it. | A bundled build for the desktop app too (more steps, slower iteration) |
 | Plain JS + HTML front end, no framework | No build, small, easy to hack on. The UI is mostly forms and result cards. | React/Svelte (would need a bundler) |
 | Long tasks run as jobs (`POST /api/jobs/*` + polling) | Searches take 3–30 s and the UI needs progress updates. Jobs queue one at a time so they don't fight over CPU. | WebSockets (more moving parts for little gain) |
 | `worker_threads` pool, cores − 1 | Simulation is CPU-bound and embarrassingly parallel. | Single thread (5–10× slower) |
 | Battles are cloned through a JSON string | Restoring from the serialized object shared arrays between clones and caused "infinite loop" errors. | Structured clone (same sharing problem) |
+
+## Static web build (`/app/`)
+
+The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.
+
+| Piece | Desktop app | Web build |
+|---|---|---|
+| API | `src/api.ts` over HTTP (`src/server.ts`) | `src/api.ts` in a Web Worker (`web-src/api-worker.ts`); `app.js`'s `api()` posts to it through `web-src/web-api.js` |
+| Simulation pool | `worker_threads`, cores − 1 | Module Web Workers (`web-src/pool-web.ts`), at most 6, or 2 when `navigator.deviceMemory` ≤ 4 GB |
+| Showdown | the package, `require`d | its `sim/` modules bundled directly, with `sim/dex.js`'s data loader patched to a static table of the data files the formats need |
+| Usage stats | downloaded from Smogon and cached in `./cache` | baked into `site/data/usage/<format>.json` at build time, because smogon.com sends no CORS headers |
+| Replays | fetched by the server | fetched by the worker; replay.pokemonshowdown.com allows CORS |
+
+Choices:
+- **One API module for both.** `server.ts` is now only HTTP. Every endpoint, the job queue and the replay cache live in `api.ts`, so the two builds cannot drift apart. The engine code is unchanged: the build swaps `ps.ts`, `pool.ts` and `usage.ts` for their `web-src/*-web.ts` twins with an esbuild plugin.
+- **The whole API runs in a worker,** not on the page, so a forced-switch scan or a team search never freezes scrolling. The worker spawns the simulation workers itself (nested workers work in current Chrome, Firefox and Safari).
+- **Only the data the formats use.** Showdown's `dist/data` is 108 MB, mostly random-battle sets and other generations. The build bundles the base gen9 data plus the mods the supported formats need (today `champions` and `championsregmb`). Formats whose mod isn't bundled are dropped from the format list instead of failing it. The simulator and engine come to 5.4 MB minified, about 0.9 MB gzipped.
+- **`keepNames`.** Showdown's battle serializer tells objects apart by `constructor.name`, so minification must keep class names. Without them every cloned battle broke ("getMoveRequestData is not a function").
+- **The patches fail loudly.** Each source patch checks that it still applies, so a Showdown upgrade that moves the code stops the build instead of shipping a broken bundle.
+- **Tests.** `npm run test:web` builds into `scratch/` and runs the same browser test as `test:ui` (open sheets, replay import, review, team finder) against a plain static server. Both builds give identical answers on it.
 
 ## Engine choices
 
@@ -282,4 +302,5 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - open sheets → preview → board → damage panel → Encore → best move
   - replay import → turn 9 → best move with the replay comparison
   - the Team Finder
+- `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
