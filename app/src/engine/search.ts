@@ -47,6 +47,8 @@ export interface RankedAction {
   score: number;
   /** Worst position score against the opponent's likely replies, 0..100. */
   worst: number;
+  /** The opponent's reply behind `worst` (their labels). */
+  worstReply?: string[];
   /** Probability of this play in our equilibrium mix. */
   mix: number;
   /** Simulated win chance with this play (top options only), 0..100. */
@@ -232,7 +234,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     m.pairs.forEach(([r, c], i) => m.w.cells.set(`${r}|${c}`, vals[i]));
   }
   let ranked: RankedAction[] = allRows.map(r => {
-    let exp = 0, worst = Infinity, mix = 0;
+    let exp = 0, worst = Infinity, mix = 0, worstReply: string[] | undefined;
     for (const w of worlds) {
       const support = supportCols(w);
       const probs = oppProbs(w);
@@ -242,7 +244,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
         const cell = w.cells.get(`${r}|${c}`);
         if (cell === undefined || Number.isNaN(cell)) continue;
         v += p * cell; tot += p;
-        worst = Math.min(worst, cell);
+        if (cell < worst) { worst = cell; worstReply = w.labelsOpp.get(c); }
       }
       exp += tot ? v / tot : -1;
       const ri = w.rows.indexOf(r);
@@ -250,7 +252,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     }
     exp /= worlds.length;
     mix /= worlds.length;
-    return { choice: r, labels: worlds[0].labelsMine.get(r) || [r], score: toScore(exp), worst: toScore(worst === Infinity ? exp : worst), mix: Math.round(mix * 1000) / 10 };
+    return { choice: r, labels: worlds[0].labelsMine.get(r) || [r], score: toScore(exp), worst: toScore(worst === Infinity ? exp : worst), worstReply, mix: Math.round(mix * 1000) / 10 };
   }).sort((a, b) => b.score - a.score || b.mix - a.mix);
 
   // 4. Second-turn lookahead for the leading plays.
@@ -399,7 +401,7 @@ async function lookahead(worlds: WorldState[], ranked: RankedAction[], preset: P
   if (!preset.laRows || lam <= 0 || ranked.length < 2) return null;
   onStart();
   const rows = [...new Set([...ranked.slice(0, preset.laRows).map(r => r.choice), ...forced])];
-  const agg = new Map<string, { exp: number; worst: number; mix: number; n: number }>(rows.map(r => [r, { exp: 0, worst: Infinity, mix: 0, n: 0 }]));
+  const agg = new Map<string, { exp: number; worst: number; worstReply?: string[]; mix: number; n: number }>(rows.map(r => [r, { exp: 0, worst: Infinity, mix: 0, n: 0 }]));
   const oppMix: { w: WorldState; cols: string[]; probs: number[] }[] = [];
   let sims = 0, nCols = 0;
   for (const w of worlds) {
@@ -429,7 +431,7 @@ async function lookahead(worlds: WorldState[], ranked: RankedAction[], preset: P
     R.forEach((r, i) => {
       const a = agg.get(r)!;
       a.exp += cols.reduce((t, _, j) => t + sub.col[j] * m[i][j], 0);
-      a.worst = Math.min(a.worst, ...m[i]);
+      m[i].forEach((v, j) => { if (v < a.worst) { a.worst = v; a.worstReply = w.labelsOpp.get(cols[j]); } });
       a.mix += sub.row[i];
       a.n++;
     });
@@ -439,7 +441,7 @@ async function lookahead(worlds: WorldState[], ranked: RankedAction[], preset: P
   for (const r of ranked.filter(x => rows.includes(x.choice))) {
     const a = agg.get(r.choice)!;
     if (!a.n) { refined.push(r); continue; }
-    refined.push({ ...r, score: toScore(a.exp / a.n), worst: toScore(a.worst), mix: Math.round((a.mix / worlds.length) * 1000) / 10, lookahead: true });
+    refined.push({ ...r, score: toScore(a.exp / a.n), worst: toScore(a.worst), worstReply: a.worstReply || r.worstReply, mix: Math.round((a.mix / worlds.length) * 1000) / 10, lookahead: true });
   }
   refined.sort((a, b) => b.score - a.score || b.mix - a.mix);
   const rest = ranked.filter(x => !rows.includes(x.choice)).map(r => ({ ...r, mix: 0 }));

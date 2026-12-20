@@ -7,7 +7,7 @@ import { listVgcFormats, getFormat } from './data/formats.ts';
 import { loadUsage } from './data/usage.ts';
 import { loadCurated } from './data/curated.ts';
 import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts';
-import { findTeams } from './engine/teamfinder.ts';
+import { findTeams, testTeam } from './engine/teamfinder.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
@@ -177,8 +177,14 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     });
     return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
   }
+  if (method === 'POST' && p === '/api/jobs/test-team') {
+    // Test the user's own team against the metagame.
+    const team: PokemonSet[] = body.team || [];
+    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog));
+    return send(200, { id: job.id });
+  }
   if (method === 'POST' && p === '/api/jobs/teams') {
-        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, exclude: body.exclude }, prog));
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, exclude: body.exclude, target: body.target }, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {

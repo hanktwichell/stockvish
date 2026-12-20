@@ -58,6 +58,14 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 
 **Use as my team** loads a result into the Battle Assistant.
 
+**Test my team** runs your own team (the one under **Your team** in the Battle Assistant) against the whole metagame instead of searching:
+- its simulated win rate
+- **Biggest threats:** the metagame Pokémon that beat most of your team one-on-one, with your answers to each (or "none") and how many metagame teams bring them
+- **Every matchup**, worst first, naming each tournament team's player, placing and event
+- **Swaps worth trying:** the three single swaps the model likes best, each played against the same teams, with the win-rate change and which threats the newcomer answers. **Use this version** puts it under **Your team**.
+
+**Beat their team** searches for teams built to beat the opponent in the Battle Assistant, e.g. the event winner you expect to face (their open sheet, or their likeliest sets on closed sheets). Teams are scored mostly against that team, with a little of the wider metagame so they stay playable, then each plays 16+ simulated games against it.
+
 **Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
 
 - **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
@@ -88,6 +96,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
    - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
    - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
+   - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview tells you their usual lead and starts the board with it.
 2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
@@ -112,7 +121,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 What the numbers mean:
 
 - **Position:** the expected board score after the turn against the opponent's best mix of replies. 50 is even.
-- **Worst case:** the score against their most punishing likely reply.
+- **Worst case:** the score against their most punishing likely reply. Hover it to see which reply. When that reply costs the recommendation 3+ points, the card names it under **Watch out for**.
 - **Win chance:** games played to the end by the engine's own heuristic players.
 - **Mix:** how often the game-theory optimal strategy uses this play. Doubles turns are simultaneous guessing games, so mixing your plays is often correct.
 
