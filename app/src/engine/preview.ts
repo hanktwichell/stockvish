@@ -101,6 +101,16 @@ export function matchupTable(formatId: string, mine: PokemonSet[], theirs: Pokem
   return { mine: p1.map((p: PSPokemon) => p.species.name), theirs: p2.map((p: PSPokemon) => p.species.name), m, myHits, theirHits };
 }
 
+/** The matchup table as the UI shows it (rounded, best move names, damage in %). */
+export function tableForUi(table: MatchupTable): PreviewResult['table'] {
+  const r2 = (x: number) => Math.round(x * 100) / 100;
+  return {
+    mine: table.mine, theirs: table.theirs, m: table.m.map(r => r.map(r2)),
+    myBest: table.myHits.map(r => r.map(h => h.move)), theirBest: table.theirHits.map(r => r.map(h => h.move)),
+    myDmg: table.myHits.map(r => r.map(h => Math.round(h.dmg * 100))), theirDmg: table.theirHits.map(r => r.map(h => Math.round(h.dmg * 100))),
+  };
+}
+
 export interface PickOption {
   /** Indices into the team (6). */
   lead: [number, number];
@@ -248,15 +258,10 @@ export async function analysePreview(formatId: string, mine: PokemonSet[], their
     winChance: Math.round((1 - myCand.reduce((acc, _, a) => acc + nash.row[a] * win[a][c], 0)) * 1000) / 10,
     mix: Math.round(nash.col[c] * 1000) / 10,
   })).sort((x, y) => y.mix - x.mix || y.winChance - x.winChance);
-  const r2 = (x: number) => Math.round(x * 100) / 100;
   return {
     mine: mineOut,
     opponent: theirOut,
-    table: {
-      mine: table.mine, theirs: table.theirs, m: table.m.map(r => r.map(r2)),
-      myBest: table.myHits.map(r => r.map(h => h.move)), theirBest: table.theirHits.map(r => r.map(h => h.move)),
-      myDmg: table.myHits.map(r => r.map(h => Math.round(h.dmg * 100))), theirDmg: table.theirHits.map(r => r.map(h => Math.round(h.dmg * 100))),
-    },
+    table: tableForUi(table),
     games: items.length,
     ms: Date.now() - t0,
   };

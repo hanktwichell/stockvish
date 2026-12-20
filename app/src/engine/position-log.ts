@@ -9,7 +9,7 @@
  * and ability. Durations come out right because the reader counts timers down at each |upkeep|:
  * an effect with r of its D turns left is started D - r upkeeps before the current turn.
  */
-import { toID, type PSBattle, type PSPokemon, type PokemonSet } from '../ps.ts';
+import { Battle, toID, type PSBattle, type PSPokemon, type PokemonSet } from '../ps.ts';
 import { exportTeam, type SetFactory } from '../data/sets.ts';
 import { getFormat } from '../data/formats.ts';
 import { buildWorlds } from './worlds.ts';
@@ -215,5 +215,41 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
     request,
     teams: [exportTeam(teamSets[0]), closed ? '' : exportTeam(teamSets[1])],
     sheets: board.sheets,
+  };
+}
+
+/** Team preview as a position: the log up to |teampreview| and Showdown's team-preview request. */
+export interface PreviewPosition {
+  log: string;
+  request: any;
+  teams: [string, string];
+  sheets: 'open' | 'closed';
+  /** Your team in the request's order: the Engine's "team 3426" means lead #3 + #4, back #2 + #6. */
+  team: string[];
+}
+
+/**
+ * `theirs` gives the species (and, on open sheets, the sets the Engine is told). On closed sheets
+ * the Engine sees only the six species, as in a real preview.
+ */
+export function previewPosition(formatId: string, mine: PokemonSet[], theirs: PokemonSet[], sheets: 'open' | 'closed', factory: SetFactory): PreviewPosition {
+  const format = getFormat(formatId);
+  const dex = factory.dex;
+  const b: PSBattle = new Battle({ formatid: format.id, seed: [1, 2, 3, 4] });
+  b.setPlayer('p1', { name: 'You', team: mine.map(s => ({ ...s, level: 50 })) });
+  b.setPlayer('p2', { name: 'Opponent', team: theirs.map(s => ({ ...s, level: 50 })) });
+  const request = b.sides[0].activeRequest;
+  if (b.requestState !== 'teampreview' || !request?.teamPreview) throw new Error(`${format.name} has no team preview.`);
+  const L = ['|init|battle', '|player|p1|You|1|', '|player|p2|Opponent|2|', '|gametype|doubles', '|gen|9', `|tier|${format.name}`, '|clearpoke'];
+  for (const [si, team] of [mine, theirs].entries()) {
+    for (const s of team) L.push(`|poke|p${si + 1}|${dex.species.get(s.species).name}, L50|`);
+  }
+  L.push(`|teampreview|${format.pickedTeamSize || 4}`);
+  return {
+    log: L.join('\n'),
+    request,
+    teams: [exportTeam(mine), sheets === 'closed' ? '' : exportTeam(theirs)],
+    sheets,
+    team: b.sides[0].pokemon.map((p: PSPokemon) => p.species.name),
   };
 }
