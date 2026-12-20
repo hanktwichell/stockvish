@@ -17,13 +17,18 @@ This is a living plan. Move items between sections as they land or get repriorit
   - Compare the engine's pick with what the player clicked.
 - Browser test of the main flows (`npm run test:ui`).
 - **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
+- **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.
+- **Game review** ("Stockvish analysis"): every turn of a replay graded from Best to Blunder, with an accuracy score.
+- **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
+- **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 
 ## Next up
 
-1. **Raise benchmark agreement.** Targets for the next round, from [BENCHMARKS.md](BENCHMARKS.md):
-   - The evaluation horizon is now the bottleneck. Wider screening (v3) and bigger candidate lists (rejected) don't raise agreement.
-   - Value setup and support (Calm Mind, Helping Hand, Follow Me, Psych Up) beyond one turn: a short second-turn lookahead for the top candidates, or eval credit for boosts gained relative to the threats they enable.
-   - Tune `stallFactor` and the threat weight with `VGC_TUNE` sweeps, on a larger replay set and on Reg I as well.
+1. **Raise benchmark agreement further.**
+   - Tune `stallFactor`, the threat weight and the lookahead sizes with `VGC_TUNE` sweeps.
+   - Use a larger replay set (30+ games) and Reg I as well, so differences of a few points stop being noise.
+   - Try 2 seeds per lookahead cell on `fast` now that common random numbers make them cheap to compare.
+2. **Review across many games.** Batch-review a player's recent replays: average accuracy, the most common mistake types (e.g. "Protects into setup"), and the worst turns to study.
 
 ## Later
 
@@ -32,10 +37,8 @@ This is a living plan. Move items between sections as they land or get repriorit
   - Calcs against the opponent's bench, for switch-ins.
   - Let a user pin an opponent's set for the whole match.
 - **Replay import follow-ups:**
-  - Fetch the top replays for a regulation from the app.
-  - Step through a game turn by turn with the engine's verdict on each click: "Stockvish analysis" of a replay, like a chess game review.
 - **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.
-- **Two-turn lookahead** for the top candidate plays. This matters most for Perish Song endgames, Trick Room turn counts and Protect stalling.
+- **Deeper lookahead** in endgames (3+ turns when few Pokémon remain), for Perish Song endgames, Trick Room turn counts and Protect stalling.
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.
 - **Learning the opponent's strategy** from an imported log: shift the opponent's mix toward what this player has done so far.
 - **Better win chances:** calibrate the playout policy against replay outcomes, so the reported chances become closer to real odds.

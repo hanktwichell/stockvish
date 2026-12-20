@@ -170,17 +170,25 @@ export function policyChoice(battle: PSBattle, sideIdx: number, rng: Rng, opts: 
     }
     return best;
   }
+  const ranked = rankJointChoices(battle, sideIdx, rng, opts);
+  return ranked[0]?.choice || 'default';
+}
+
+/**
+ * Joint choices for a side ranked by the heuristic player (best first): each Pokémon's top options,
+ * combined while avoiding double Mega/Tera, duplicate switches, overkill on one target and double Protect.
+ */
+export function rankJointChoices(battle: PSBattle, sideIdx: number, rng: Rng, opts: PolicyOptions = {}, perMon = 5): { choice: string; score: number }[] {
   const per = monOptions(battle, sideIdx, { allowSwitch: opts.allowSwitch ?? true });
   const temp = opts.temperature ?? 0.08;
   const scored = per.map((options, pos) => scoreOptions(battle, sideIdx, pos, options)
     .map(s => ({ ...s, score: s.score + (temp > 0 ? (rng() - 0.5) * temp * 2 : 0) }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 5));
-  // Combine: avoid double-mega/tera, duplicate switches, and overkilling the same target.
-  let best: MonAction[] = scored.map(s => s[0]?.action || { kind: 'pass', pos: 0 });
-  let bestScore = -Infinity;
+    .slice(0, perMon));
   const [l0, l1] = [scored[0] || [], scored[1] || []];
-  if (!l1.length) return jointChoiceString(best);
+  if (!l1.length) return l0.map(a => ({ choice: jointChoiceString([a.action]), score: a.score }));
+  if (!l0.length) return l1.map(b => ({ choice: jointChoiceString([{ kind: 'pass', pos: 0 } as MonAction, b.action]), score: b.score }));
+  const out: { choice: string; score: number }[] = [];
   for (const a of l0) {
     for (const b of l1) {
       if (a.action.mega && b.action.mega) continue;
@@ -191,10 +199,26 @@ export function policyChoice(battle: PSBattle, sideIdx: number, rng: Rng, opts: 
         sc -= Math.min(a.score, b.score) * Math.max(a.targetKo.ko, b.targetKo.ko) * 0.8;
       }
       if (PROTECTS.has(a.action.moveId || '') && PROTECTS.has(b.action.moveId || '')) sc -= 0.15;
-      if (sc > bestScore) { bestScore = sc; best = [a.action, b.action]; }
+      out.push({ choice: jointChoiceString([a.action, b.action]), score: sc });
     }
   }
-  return jointChoiceString(best);
+  return out.sort((x, y) => y.score - x.score);
+}
+
+/** The heuristic player's k best joint choices that Showdown accepts, for a side that has a move request. */
+export function policyCandidates(battle: PSBattle, sideIdx: number, k: number, rng: Rng): string[] {
+  const side = battle.sides[sideIdx];
+  const req = side.activeRequest;
+  if (!req || req.wait || req.forceSwitch) return [''];
+  const out: string[] = [];
+  for (const { choice } of rankJointChoices(battle, sideIdx, rng, { temperature: 0 }, 4)) {
+    if (out.includes(choice)) continue;
+    const ok = side.choose(choice);
+    side.clearChoice();
+    if (ok) out.push(choice);
+    if (out.length >= k) break;
+  }
+  return out.length ? out : ['default'];
 }
 
 /** Play the battle forward with the heuristic policy on both sides. Returns side 0's result. */

@@ -21,10 +21,15 @@ import { TUNE } from './tuning.ts';
 import type { PairItem } from './sim.ts';
 
 export type Quality = 'fast' | 'normal' | 'deep';
-const PRESETS: Record<Quality, { worldsOpen: number; worldsClosed: number; k: number; seeds: number; oracle: number; rollouts: number }> = {
-  fast: { worldsOpen: 1, worldsClosed: 2, k: 10, seeds: 1, oracle: 1, rollouts: 16 },
-  normal: { worldsOpen: 1, worldsClosed: 3, k: 14, seeds: 2, oracle: 2, rollouts: 32 },
-  deep: { worldsOpen: 2, worldsClosed: 5, k: 20, seeds: 3, oracle: 3, rollouts: 64 },
+interface Preset {
+  worldsOpen: number; worldsClosed: number; k: number; seeds: number; oracle: number; rollouts: number;
+  /** Second-turn lookahead: how many of our top plays, against how many likely replies, with k×k turn-2 games. */
+  laRows: number; laCols: number; laK: number; laSeeds: number;
+}
+const PRESETS: Record<Quality, Preset> = {
+  fast: { worldsOpen: 1, worldsClosed: 2, k: 10, seeds: 1, oracle: 1, rollouts: 16, laRows: 4, laCols: 4, laK: 4, laSeeds: 1 },
+  normal: { worldsOpen: 1, worldsClosed: 3, k: 14, seeds: 2, oracle: 2, rollouts: 32, laRows: 6, laCols: 5, laK: 5, laSeeds: 1 },
+  deep: { worldsOpen: 2, worldsClosed: 5, k: 20, seeds: 3, oracle: 3, rollouts: 64, laRows: 8, laCols: 6, laK: 6, laSeeds: 2 },
 };
 
 export interface RankedAction {
@@ -38,6 +43,14 @@ export interface RankedAction {
   mix: number;
   /** Simulated win chance with this play (top options only), 0..100. */
   winChance?: number;
+  /** Scored with the second-turn lookahead. */
+  lookahead?: boolean;
+}
+export interface SearchOptions {
+  /** How many ranked plays to return (default 8). */
+  top?: number;
+  /** Always evaluate plays whose labels satisfy this (e.g. the play made in a replay), even if screening would drop them. */
+  include?: (labels: string[]) => boolean;
 }
 export interface OppPrediction { labels: string[]; prob: number }
 export interface SearchResult {
@@ -47,6 +60,8 @@ export interface SearchResult {
   sims: number;
   ms: number;
   notes: string[];
+  /** With SearchOptions.include: the matching plays, with their rank in the full list (0 = best). */
+  included?: (RankedAction & { rank: number })[];
 }
 
 interface WorldState {
@@ -64,7 +79,7 @@ interface WorldState {
 
 const toScore = (v: number) => Math.round((v + 1) * 500) / 10;
 
-export async function bestMove(board: Board, quality: Quality = 'normal', onProgress?: (msg: string, frac: number) => void, opts: { top?: number } = {}): Promise<SearchResult> {
+export async function bestMove(board: Board, quality: Quality = 'normal', onProgress?: (msg: string, frac: number) => void, opts: SearchOptions = {}): Promise<SearchResult> {
   const t0 = Date.now();
   const errs = validateBoard(board);
   if (errs.length) throw new Error(errs.join(' '));
@@ -80,7 +95,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   let seedCounter = 1;
   const runPairs = async (w: WorldState, pairs: [string, string][], seeds: number) => {
     const items: PairItem[] = [];
-    for (const [a, b] of pairs) for (let s = 0; s < seeds; s++) items.push([a, b, seedCounter++]);
+    for (const [a, b] of pairs) for (let s = 0; s < seeds; s++) items.push([a, b, TUNE.crn ? crnSeed(b, s) : seedCounter++]);
     const vals = await pool.run({ type: 'pairs', key: w.key, json: w.json }, items);
     sims += items.length;
     const out: number[] = [];
@@ -100,7 +115,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     return { json, key: `w${t0}-${i}`, mine, opp, labelsMine: lab(0, mine), labelsOpp: lab(1, opp), rows: [], cols: [], cells: new Map() };
   });
 
-  const totalSteps = worlds.length * (2 + preset.oracle) + 1;
+  const totalSteps = worlds.length * (2 + preset.oracle) + 2;
   let step = 0;
   const progress = (m: string) => onProgress?.(m, Math.min(0.99, ++step / totalSteps));
 
@@ -156,6 +171,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
       return [...chosen];
     };
     w.rows = pickCandidates(mineScores, preset.k + TUNE.kBonus, d0);
+    if (opts.include) for (const j of w.mine) if (!w.rows.includes(j.choice) && opts.include(w.labelsMine.get(j.choice) || [])) w.rows.push(j.choice);
     w.cols = pickCandidates(oppScores, preset.k, d1);
 
     // 2. Payoff matrix + 3. double oracle.
@@ -184,7 +200,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     const vals = await runPairs(m.w, m.pairs, 1);
     m.pairs.forEach(([r, c], i) => m.w.cells.set(`${r}|${c}`, vals[i]));
   }
-  const ranked: RankedAction[] = allRows.map(r => {
+  let ranked: RankedAction[] = allRows.map(r => {
     let exp = 0, worst = Infinity, mix = 0;
     for (const w of worlds) {
       const support = supportCols(w);
@@ -205,7 +221,18 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
     return { choice: r, labels: worlds[0].labelsMine.get(r) || [r], score: toScore(exp), worst: toScore(worst === Infinity ? exp : worst), mix: Math.round(mix * 1000) / 10 };
   }).sort((a, b) => b.score - a.score || b.mix - a.mix);
 
-  // 4. Win chances for the leading options by playing games out.
+  // 4. Second-turn lookahead for the leading plays.
+  let oppMix = worlds.map(w => ({ w, cols: w.cols, probs: w.nash!.col }));
+  const forced = opts.include ? ranked.filter(r => opts.include!(r.labels)).map(r => r.choice) : [];
+  const la = await lookahead(worlds, ranked, preset, pool, (c, s) => TUNE.crn ? crnSeed(c, s + 101) : seedCounter++, () => progress('Looking two turns ahead'), forced);
+  if (la) {
+    sims += la.sims;
+    oppMix = la.oppMix;
+    ranked = la.ranked;
+    notes.push(`Looked two turns ahead for the top ${la.rows} plays against the opponent's ${la.cols} likeliest replies.`);
+  }
+
+  // 5. Win chances for the leading options by playing games out.
   const top = ranked.slice(0, 4);
   progress('Playing out the top options');
   for (const r of top) {
@@ -233,9 +260,9 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   // Opponent's predicted plays (first world's equilibrium, merged by label).
   const opponent: OppPrediction[] = [];
   const merged = new Map<string, OppPrediction>();
-  for (const w of worlds) {
-    w.cols.forEach((c, i) => {
-      const p = w.nash!.col[i] / worlds.length;
+  for (const { w, cols, probs } of oppMix) {
+    cols.forEach((c, i) => {
+      const p = probs[i] / worlds.length;
       if (p <= 0) return;
       const labels = w.labelsOpp.get(c) || [c];
       const key = labels.join(' / ');
@@ -250,6 +277,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   const { exportTeam } = await import('../data/sets.ts');
   return {
     best: ranked.slice(0, opts.top ?? 8),
+    included: opts.include ? ranked.map((r, rank) => ({ ...r, rank })).filter(r => opts.include!(r.labels)) : undefined,
     opponent: opponent.slice(0, 6),
     worlds: concrete.map(c => ({ opponentSets: c.sides[1].mons.map(m => exportTeam([m.set]).trim()) })),
     sims,
@@ -306,4 +334,70 @@ async function oracleStep(w: WorldState, runPairs: (w: WorldState, p: [string, s
   w.rows.push(...addR);
   w.cols.push(...addC);
   return addR.length + addC.length;
+}
+
+/**
+ * Second-turn lookahead (see lookaheadPairs): for our top plays against each world's likeliest
+ * replies, replace the one-turn value with a blend of it and the value of the turn-2 game that
+ * follows, re-solve that sub-game, and re-rank. Plays outside the top keep their one-turn ranking,
+ * below the refined ones.
+ */
+async function lookahead(worlds: WorldState[], ranked: RankedAction[], preset: Preset, pool: ReturnType<typeof getPool>,
+  nextSeed: (col: string, s: number) => number, onStart: () => void, forced: string[] = []) {
+  const lam = TUNE.lookaheadWeight;
+  if (!preset.laRows || lam <= 0 || ranked.length < 2) return null;
+  onStart();
+  const rows = [...new Set([...ranked.slice(0, preset.laRows).map(r => r.choice), ...forced])];
+  const agg = new Map<string, { exp: number; worst: number; mix: number; n: number }>(rows.map(r => [r, { exp: 0, worst: Infinity, mix: 0, n: 0 }]));
+  const oppMix: { w: WorldState; cols: string[]; probs: number[] }[] = [];
+  let sims = 0, nCols = 0;
+  for (const w of worlds) {
+    const cols = supportCols(w).slice(0, preset.laCols);
+    const R = rows.filter(r => w.mine.some(j => j.choice === r));
+    if (!cols.length || !R.length) { oppMix.push({ w, cols: w.cols, probs: w.nash!.col }); continue; }
+    nCols = Math.max(nCols, cols.length);
+    // When the opponent's likely replies are fewer than laCols (e.g. a near-certain double Protect),
+    // spend the unused column budget on more seeds per cell: same cost, less noise in what's left.
+    const seeds = Math.min(4, Math.max(preset.laSeeds, Math.floor(preset.laSeeds * preset.laCols / cols.length)));
+    const items: PairItem[] = [];
+    for (const r of R) for (const c of cols) for (let s = 0; s < seeds; s++) items.push([r, c, nextSeed(c, s)]);
+    const vals = await pool.run({ type: 'lookahead', key: w.key, json: w.json, k: preset.laK }, items);
+    sims += items.length * (1 + preset.laK * preset.laK);
+    const m = R.map((r, i) => cols.map((c, j) => {
+      const v2s = vals.slice((i * cols.length + j) * seeds, (i * cols.length + j + 1) * seeds).filter(x => !Number.isNaN(x));
+      const v1 = w.cells.get(`${r}|${c}`);
+      const v2 = v2s.length ? v2s.reduce((a, b) => a + b, 0) / v2s.length : NaN;
+      if (Number.isNaN(v2)) return v1 === undefined || Number.isNaN(v1) ? -1 : v1;
+      return v1 === undefined || Number.isNaN(v1) ? v2 : (1 - lam) * v1 + lam * v2;
+    }));
+    const sub = solveZeroSum(m, 2000);
+    R.forEach((r, i) => {
+      const a = agg.get(r)!;
+      a.exp += cols.reduce((t, _, j) => t + sub.col[j] * m[i][j], 0);
+      a.worst = Math.min(a.worst, ...m[i]);
+      a.mix += sub.row[i];
+      a.n++;
+    });
+    oppMix.push({ w, cols, probs: sub.col });
+  }
+  const refined: RankedAction[] = [];
+  for (const r of ranked.filter(x => rows.includes(x.choice))) {
+    const a = agg.get(r.choice)!;
+    if (!a.n) { refined.push(r); continue; }
+    refined.push({ ...r, score: toScore(a.exp / a.n), worst: toScore(a.worst), mix: Math.round((a.mix / worlds.length) * 1000) / 10, lookahead: true });
+  }
+  refined.sort((a, b) => b.score - a.score || b.mix - a.mix);
+  const rest = ranked.filter(x => !rows.includes(x.choice)).map(r => ({ ...r, mix: 0 }));
+  return { ranked: [...refined, ...rest], oppMix, sims, rows: Math.min(rows.length, preset.laRows), cols: nCols };
+}
+
+/**
+ * Common random numbers: every play of ours tested against the same opponent reply (and seed index)
+ * gets the same random seed, so differences between our plays come from the plays rather than from
+ * different damage rolls, crits and accuracy checks.
+ */
+function crnSeed(col: string, s: number): number {
+  let h = 2166136261 ^ s;
+  for (let i = 0; i < col.length; i++) h = Math.imul(h ^ col.charCodeAt(i), 16777619);
+  return ((h >>> 0) % 2147483647) + 1;
 }

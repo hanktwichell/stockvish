@@ -61,12 +61,20 @@ function knownOf(m: ReplayMonState) {
 /** The board at the start of `turn` (1-based) as `me` (0 = p1, 1 = p2) sees it. */
 export function boardFromReplay(r: ReplayData, turn: number, me: 0 | 1, sets: [PokemonSet[], PokemonSet[]], sheets: 'open' | 'closed', formatId = r.formatId): Board {
   const snap = r.turns[turn - 1];
+  // You know which 4 you brought, so your side's "brought" comes from the whole game, not just this turn.
+  const last = r.turns[r.turns.length - 1];
   const side = (s: 0 | 1, withSets: boolean): SideBoard => {
     const ss = snap.sides[s];
-    const seen = ss.mons.filter(m => m.brought).length;
+    const everBrought = new Set(s === me ? last.sides[s].mons.filter(m => m.brought).map(m => m.species) : []);
+    const seen = new Set([...ss.mons.filter(m => m.brought).map(m => m.species), ...everBrought]).size;
     return {
       tailwind: ss.tailwind, reflect: ss.reflect, lightScreen: ss.lightScreen, auroraVeil: ss.auroraVeil,
-      mons: r.teams[s].map((species, i) => monBoard(ss.mons.find(m => m.species === species), species, sets[s][i], withSets, seen)),
+      mons: r.teams[s].map((species, i) => {
+        const m = ss.mons.find(x => x.species === species);
+        const out = monBoard(m, species, sets[s][i], withSets, seen);
+        if (everBrought.has(species) && !m?.brought) out.brought = true;
+        return out;
+      }),
     };
   };
   return {

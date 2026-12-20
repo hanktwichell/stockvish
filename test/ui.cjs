@@ -74,6 +74,19 @@ async function waitForServer() {
     await page.click('#best-move');
     await page.waitForSelector('#move-results .replay-compare', { timeout: 240000 });
     console.log('  replay: ' + (await page.locator('.replay-compare').innerText()));
+    await page.click('#replay-review');
+    await page.waitForSelector('#review-box .review table', { timeout: 600000 });
+    const grades = await page.locator('#review-box .review td .grade').count();
+    assert.ok(grades >= 3, 'review grades several turns');
+    console.log(`  review: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
+    // Eval graph: a line across the turns, and hovering shows a tooltip with the score.
+    assert.ok(await page.locator('#review-box .eval-graph .eg-line').count() === 1, 'eval graph drawn');
+    const g = await page.locator('#review-box .eval-graph svg').boundingBox();
+    await page.mouse.move(g.x + g.width * 0.3, g.y + g.height / 2);
+    assert.match(await page.locator('#review-box .eg-tip').innerText(), /\d+ · turn \d+/, 'eval graph tooltip');
+    if (process.env.UI_SHOTS) await page.locator('#review-box').screenshot({ path: path.join(process.env.UI_SHOTS, 'review.png') });
+    await page.locator('[data-review-turn="4"]').click();
+    await page.waitForFunction(() => document.querySelector('#turn').value === '4');
 
     // 3. Team finder (fast).
     await page.click('text=Team Finder');

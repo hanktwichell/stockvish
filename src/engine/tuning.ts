@@ -11,5 +11,9 @@ export const TUNE = {
   screenReplies: 3,
   /** Extra candidates per side on top of the quality preset's k. */
   kBonus: 0,
+  /** Second-turn lookahead: weight of the turn-2 game's value against the one-turn value (0 = off, 1 = turn 2 only). */
+  lookaheadWeight: 0.85,
+  /** Common random numbers in the payoff matrix and lookahead (1) or independent seeds per cell (0). */
+  crn: 1,
   ...(JSON.parse(process.env.VGC_TUNE || '{}') as Record<string, number>),
 };

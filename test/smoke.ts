@@ -9,6 +9,9 @@ import { SetFactory, exportTeam, validateTeam } from '../src/data/sets.ts';
 import { analysePreview } from '../src/engine/preview.ts';
 import { bestMove } from '../src/engine/search.ts';
 import { boardReport } from '../src/engine/report.ts';
+import { reviewGame } from '../src/engine/review.ts';
+import { parseReplay } from '../src/data/replay.ts';
+import { readFileSync } from 'node:fs';
 import { getPool } from '../src/engine/pool.ts';
 import type { Board } from '../src/engine/types.ts';
 
@@ -58,6 +61,12 @@ for (const sheets of ['open', 'closed'] as const) {
   assert.ok(r.best.length > 0, 'search returns moves');
   console.log(`Best move (${sheets} sheets): ${r.best[0].labels.join(' / ')} — score ${r.best[0].score}, ${r.sims} sims, ${(r.ms / 1000).toFixed(1)}s`);
 }
+// Game review of the fixture replay's first turns, from the winner's side.
+const replay = parseReplay(readFileSync(new URL('./fixtures/regmc-sample.log', import.meta.url), 'utf8'));
+const review = await reviewGame(replay, 0, factory, 'fast', undefined, 3);
+assert.equal(review.turns.length, 3);
+assert.ok(review.turns.some(t => t.grade), 'review grades at least one turn');
+console.log(`Review: ${review.turns.map(t => t.grade || 'skipped').join(', ')} — accuracy ${review.accuracy}`);
 getPool().close();
 console.log('Smoke test passed.');
 process.exit(0);

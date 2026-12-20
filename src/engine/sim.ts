@@ -3,9 +3,10 @@
  * they can also run on the main thread (tests, single-threaded fallback).
  */
 import type { PSBattle } from '../ps.ts';
-import { restoreBattle, createBattle, type ConcreteBoard } from './state.ts';
+import { restoreBattle, createBattle, cloneBattle, type ConcreteBoard } from './state.ts';
 import { evaluate } from './eval.ts';
-import { policyChoice, playout } from './policy.ts';
+import { policyChoice, playout, policyCandidates } from './policy.ts';
+import { solveZeroSum } from './nash.ts';
 import { makeRng } from '../data/sets.ts';
 
 export type PairItem = [string, string, number];
@@ -46,6 +47,46 @@ export function evalPairs(json: string, pairs: PairItem[], extraTurns = 0): numb
       return NaN;
     }
     return evaluate(b);
+  });
+}
+
+/**
+ * Second-turn lookahead. Play turn 1 with the given choices, then treat turn 2 as its own
+ * simultaneous-move game: each side's k best plays by the heuristic player, every pairing simulated
+ * and scored, and the small matrix solved for its equilibrium value. This credits plays whose
+ * payoff comes a turn later (setup, speed control, sleep, positioning switches) that a one-turn
+ * evaluation misses. Returns the turn-2 value (side 0's view, -1..1), or NaN if turn 1 is invalid.
+ */
+export function lookaheadPairs(json: string, pairs: PairItem[], k: number): number[] {
+  return pairs.map(([c0, c1, seed]) => {
+    const b = restoreBattle(json);
+    seedBattle(b, seed);
+    try {
+      b.makeChoices(c0, c1);
+      settleForcedSwitches(b, seed);
+    } catch {
+      return NaN;
+    }
+    if (b.ended) return evaluate(b);
+    const rng = makeRng(seed ^ 0x2545f491);
+    const rows = policyCandidates(b, 0, k, rng), cols = policyCandidates(b, 1, k, rng);
+    const m = rows.map((r, i) => cols.map((c, j) => {
+      const b2 = cloneBattle(b);
+      seedBattle(b2, seed * 31 + i * 7 + j);
+      try {
+        b2.makeChoices(r, c);
+        settleForcedSwitches(b2, seed + i + j);
+      } catch {
+        return NaN;
+      }
+      return evaluate(b2);
+    }));
+    if (m.every(row => row.every(v => Number.isNaN(v)))) return evaluate(b);
+    // Invalid plays: we never pick an invalid row (-1), they never pick an invalid column (+1).
+    const badCol = cols.map((_, j) => m.every(row => Number.isNaN(row[j])));
+    const clean = m.map(row => row.every(v => Number.isNaN(v)) ? row.map(() => -1)
+      : row.map((v, j) => (badCol[j] ? 1 : Number.isNaN(v) ? 0 : v)));
+    return solveZeroSum(clean, 300).value;
   });
 }
 

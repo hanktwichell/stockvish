@@ -90,6 +90,7 @@ async function init() {
   $('#analyse-preview').addEventListener('click', analysePreview);
   $('#best-move').addEventListener('click', bestMove);
   $('#replay-load').addEventListener('click', loadReplay);
+  $('#replay-browse').addEventListener('click', browseReplays);
   $('#next-turn').addEventListener('click', nextTurn);
   $('#turn').addEventListener('change', e => { if (S.board) S.board.turn = Number(e.target.value) || 1; });
   $('#lead-turn').addEventListener('change', e => { if (S.board) S.board.leadTurn = e.target.checked; });
@@ -173,6 +174,25 @@ const baseId = name => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i
 /** Same Pokémon, allowing for formes (Floette vs Floette-Eternal, Charizard-Mega-Y vs Charizard). */
 const samePokemon = (a, b) => { const x = baseId(a), y = baseId(b); return x === y || x.startsWith(y) || y.startsWith(x); };
 
+async function browseReplays() {
+  const el = $('#replay-list');
+  el.innerHTML = '<p class="muted small">Loading…</p>';
+  try {
+    const list = await api(`/api/replays?format=${S.format}`);
+    if (!list.length) { el.innerHTML = '<p class="muted small">No public replays found for this regulation yet.</p>'; return; }
+    el.innerHTML = `<div class="replay-list">${list.map(x => `<button class="replay-item" data-replay="${esc(x.id)}">
+      <span>${esc(x.players[0])} <span class="muted">vs</span> ${esc(x.players[1])}</span>
+      <span class="muted small">${x.rating ? x.rating + ' · ' : ''}${new Date(x.uploadtime * 1000).toLocaleDateString()}</span></button>`).join('')}</div>`;
+    $$('[data-replay]', el).forEach(b => b.addEventListener('click', () => {
+      $('#replay-source').value = `https://replay.pokemonshowdown.com/${b.dataset.replay}`;
+      el.innerHTML = '';
+      loadReplay();
+    }));
+  } catch (e) {
+    el.innerHTML = `<p class="error small">${esc(e.message)}</p>`;
+  }
+}
+
 async function loadReplay() {
   const view = $('#replay-view');
   const source = $('#replay-source').value.trim();
@@ -211,6 +231,7 @@ function renderReplay() {
     <div class="row">
       <label class="field-inline">Turn <input id="replay-turn" type="range" min="1" max="${r.turns.length}" value="${k}"> <b>${k}</b> / ${r.turns.length}</label>
       <button id="replay-apply" class="primary">Put turn ${k} on the board</button>
+      <button id="replay-review" title="Run the engine on every turn and grade each play, like a chess engine's game review">Review ${esc(r.players[me] || 'this player')}'s game</button>
     </div>
     <div class="two-col small">
       <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out.</span>'}</div>
@@ -220,6 +241,124 @@ function renderReplay() {
   $$('input[name=replay-side]').forEach(x => x.addEventListener('change', () => { S.replaySide = Number(x.value); renderReplay(); }));
   $('#replay-turn').addEventListener('input', e => { S.replayTurn = Number(e.target.value); renderReplay(); });
   $('#replay-apply').addEventListener('click', applyReplayTurn);
+  $('#replay-review').addEventListener('click', reviewReplay);
+}
+
+const GRADES = {
+  best: { label: 'Best', sym: '★' }, excellent: { label: 'Excellent', sym: '!' }, good: { label: 'Good', sym: '✓' },
+  inaccuracy: { label: 'Inaccuracy', sym: '?!' }, mistake: { label: 'Mistake', sym: '?' }, blunder: { label: 'Blunder', sym: '??' },
+};
+const actionText = x => x.kind === 'switch' ? `${x.species}: switch to ${x.switchTo}`
+  : `${x.species}: ${x.mega ? 'Mega Evolve + ' : ''}${x.tera ? 'Terastallize + ' : ''}${x.move}${x.targetSpecies && x.targetSpecies !== x.species ? ' → ' + x.targetSpecies : ''}`;
+
+/** The eval graph: the position score (reviewed side's view, 50 = even) at the start of each turn. */
+function evalGraph(r) {
+  const pts = r.turns.filter(t => t.engineScore != null).map(t => ({ x: t.turn, y: t.engineScore, t }));
+  if (pts.length < 2) return '';
+  const n = r.turns.length, end = r.won == null ? null : { x: n + 1, y: r.won ? 100 : 0, end: true };
+  const all = end ? [...pts, end] : pts;
+  const W = 960, H = 190, L = 30, R = 44, T = 16, B = 22;
+  const maxX = end ? n + 1 : n;
+  const X = x => L + (maxX === 1 ? 0 : (x - 1) / (maxX - 1)) * (W - L - R);
+  const Y = y => T + (1 - y / 100) * (H - T - B);
+  const line = all.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join('');
+  const area = `${line}L${X(all[all.length - 1].x).toFixed(1)},${Y(50)}L${X(all[0].x).toFixed(1)},${Y(50)}Z`;
+  const grid = [0, 25, 75, 100].map(v => `<line class="eg-grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="eg-axis" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  const ticks = r.turns.filter(t => n <= 12 || t.turn % 2 === 1 || t.turn === n).map(t => `<text class="eg-axis" x="${X(t.turn)}" y="${H - 6}" text-anchor="middle">${t.turn}</text>`).join('');
+  const marks = pts.filter(p => ['inaccuracy', 'mistake', 'blunder'].includes(p.t.grade)).map(p =>
+    `<circle class="eg-dot g-dot-${p.t.grade}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/><text class="eg-sym" x="${X(p.x)}" y="${Y(p.y) - 9}" text-anchor="middle">${GRADES[p.t.grade].sym}</text>`).join('');
+  const endMark = end ? `<circle class="eg-end" cx="${X(end.x)}" cy="${Y(end.y)}" r="4"/><text class="eg-axis" x="${X(end.x) + 7}" y="${Y(end.y) + 4}">${r.won ? 'won' : 'lost'}</text>` : '';
+  return `<div class="eval-graph" data-maxx="${maxX}">
+    <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Position score by turn for ${esc(r.player)}; the table below lists every value.">
+      ${grid}
+      <line class="eg-even" x1="${L}" x2="${W - R}" y1="${Y(50)}" y2="${Y(50)}"/><text class="eg-axis eg-even-label" x="${W - R + 6}" y="${Y(50) + 4}">even</text>
+      <path class="eg-area" d="${area}"/><path class="eg-line" d="${line}"/>
+      ${marks}${endMark}${ticks}
+      <line class="eg-cross" y1="${T}" y2="${H - B}" x1="0" x2="0" visibility="hidden"/>
+      <rect class="eg-hit" x="${L - 10}" y="0" width="${W - L - R + 20}" height="${H}"/>
+    </svg>
+    <div class="eg-tip" hidden></div>
+  </div>`;
+
+  // (wired up by wireEvalGraph after the HTML is in the page)
+}
+
+function wireEvalGraph(box, r, onPick) {
+  const wrap = $('.eval-graph', box);
+  if (!wrap) return;
+  const svg = $('svg', wrap), tip = $('.eg-tip', wrap), cross = $('.eg-cross', svg);
+  const pts = r.turns.filter(t => t.engineScore != null);
+  const W = 960, L = 30, R = 44, maxX = Number(wrap.dataset.maxx);
+  const X = x => L + (maxX === 1 ? 0 : (x - 1) / (maxX - 1)) * (W - L - R);
+  let cur = null;
+  const show = t => {
+    cur = t;
+    if (!t) { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); return; }
+    cross.setAttribute('x1', X(t.turn)); cross.setAttribute('x2', X(t.turn)); cross.setAttribute('visibility', 'visible');
+    tip.replaceChildren();
+    const v = document.createElement('b'); v.textContent = String(Math.round(t.engineScore));
+    const h = document.createElement('span'); h.className = 'muted'; h.textContent = ` · turn ${t.turn}`;
+    tip.append(v, h);
+    const g = document.createElement('div');
+    g.textContent = t.grade ? `${GRADES[t.grade].label}${t.regret ? ` (−${t.regret})` : ''}` : 'not graded';
+    g.className = 'small' + (t.grade ? '' : ' muted');
+    tip.append(g);
+    const rect = svg.getBoundingClientRect(), px = X(t.turn) / W * rect.width;
+    tip.hidden = false;
+    tip.style.left = `${Math.min(Math.max(px - tip.offsetWidth / 2, 0), rect.width - tip.offsetWidth)}px`;
+  };
+  const nearest = clientX => {
+    const rect = svg.getBoundingClientRect(), vx = (clientX - rect.left) / rect.width * W;
+    return pts.reduce((a, t) => Math.abs(X(t.turn) - vx) < Math.abs(X(a.turn) - vx) ? t : a, pts[0]);
+  };
+  svg.addEventListener('pointermove', e => show(nearest(e.clientX)));
+  svg.addEventListener('pointerleave', () => show(null));
+  svg.addEventListener('click', e => onPick(nearest(e.clientX).turn));
+  svg.addEventListener('blur', () => show(null));
+  svg.addEventListener('keydown', e => {
+    const i = cur ? pts.indexOf(cur) : -1;
+    if (e.key === 'ArrowRight') { show(pts[Math.min(i + 1, pts.length - 1)]); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { show(pts[Math.max(i - 1, 0)]); e.preventDefault(); }
+    else if (e.key === 'Enter' && cur) onPick(cur.turn);
+  });
+}
+
+async function reviewReplay() {
+  const box = $('#review-box');
+  box.innerHTML = '';
+  let r;
+  try {
+    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, quality: $('#quality').value }, $('#review-progress'), $('#replay-review'));
+  } catch { return; }
+  S.review = r;
+  const badge = g => `<span class="grade g-${g}">${GRADES[g].sym} ${GRADES[g].label}</span>`;
+  const rows = r.turns.map(t => t.grade ? `<tr>
+      <td class="num">${t.turn}</td>
+      <td>${(t.playedLabels || t.played.map(actionText)).map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
+      <td>${t.rank === 0 ? '<span class="muted">same</span>' : (t.engine || []).map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
+      <td>${badge(t.grade)}</td>
+      <td class="num">${t.regret ? '−' + t.regret : '0'}</td>
+      <td class="num">${Math.round(t.engineScore)}</td>
+      <td><button class="small" data-review-turn="${t.turn}">Board</button></td></tr>`
+    : `<tr class="muted"><td class="num">${t.turn}</td><td>${t.played.map(x => `<span class="play-line">${esc(actionText(x))}</span>`).join('') || '—'}</td><td colspan="3" class="small">${esc(t.skipped || '')}</td><td class="num">${t.engineScore != null ? Math.round(t.engineScore) : ''}</td>
+      <td><button class="small" data-review-turn="${t.turn}">Board</button></td></tr>`).join('');
+  box.innerHTML = `<div class="review">
+    <div class="review-head">
+      <div><div class="muted small">Stockvish analysis</div><b>${esc(r.player)}</b></div>
+      <div class="accuracy"><span class="big-num">${r.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
+      <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${r.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
+    </div>
+    ${evalGraph(r)}
+    <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
+    <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. Cost = position points the engine thinks the play gave up against its best, looking two turns ahead. In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
+  </div>`;
+  const pick = turn => {
+    S.replayTurn = turn;
+    renderReplay();
+    applyReplayTurn();
+  };
+  $$('[data-review-turn]', box).forEach(b => b.addEventListener('click', () => pick(Number(b.dataset.reviewTurn))));
+  wireEvalGraph(box, r, pick);
 }
 
 async function applyReplayTurn() {
@@ -254,13 +393,15 @@ async function applyReplayTurn() {
   renderSheetsMode();
   await parseOpp();
 
+  // You know which 4 you brought: your side's "brought" comes from the whole game.
+  const everMine = new Set(r.turns[r.turns.length - 1].sides[me].mons.filter(m => m.brought).map(m => baseId(m.species)));
   const sideBoard = (ss, team, mine) => {
-    const seen = ss.mons.filter(m => m.brought).length;
+    const seen = mine ? new Set([...ss.mons.filter(m => m.brought).map(m => baseId(m.species)), ...everMine]).size : ss.mons.filter(m => m.brought).length;
     return {
       tailwind: ss.tailwind, reflect: ss.reflect, lightScreen: ss.lightScreen, auroraVeil: ss.auroraVeil,
       mons: team.map((set, i) => {
         const m = ss.mons.find(x => baseId(x.species) === baseId(set.species));
-        if (!m || !m.brought) return newMon(set.species, i, { brought: seen >= (fmt().pickedTeamSize || 4) ? false : undefined, known: m ? { ...m.known } : { moves: [], item: '', ability: '' } });
+        if (!m || !m.brought) return newMon(set.species, i, { brought: mine && everMine.has(baseId(set.species)) ? true : seen >= (fmt().pickedTeamSize || 4) ? false : undefined, known: m ? { ...m.known } : { moves: [], item: '', ability: '' } });
         return newMon(set.species, i, {
           slot: m.slot, hp: m.hp, status: m.status, boosts: Object.fromEntries(Object.entries(m.boosts).filter(([, v]) => v)), fainted: m.fainted,
           brought: true, mega: m.mega, tera: m.tera, itemConsumed: m.itemConsumed, protectedLastTurn: m.protectedLastTurn,
@@ -273,8 +414,7 @@ async function applyReplayTurn() {
   S.board = { turn: snap.turn, leadTurn: false, field: snap.field, mine: sideBoard(snap.sides[me], S.my.team, true), opp: sideBoard(snap.sides[opp], S.opp.team, false) };
   S.board.fromReplay = { turn: snap.turn, actions: snap.actions[me], player: r.players[me] };
   const notes = [];
-  const seenMine2 = snap.sides[me].mons.filter(m => m.brought).length;
-  if (seenMine2 < 4) notes.push(`Only ${seenMine2} of your Pokémon have come out so far. Set the rest you brought to “Bench (brought)”.`);
+  if (everMine.size < 4) notes.push(`Only ${everMine.size} of your Pokémon came out in this game. Set the others you brought to “Bench (brought)”.`);
   $('#board-card').classList.remove('hidden');
   renderBoard();
   if (notes.length) $('#board').insertAdjacentHTML('afterbegin', notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join(''));
@@ -697,10 +837,10 @@ async function bestMove() {
       <div>
         <h3>Your options</h3>
         <table><tr><th>Play</th><th class="num">Position</th><th class="num">Worst case</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
-        ${r.best.map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
+        ${r.best.map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}${a.lookahead ? '<span class="tag la" title="Scored two turns deep: this turn plus the best replies on the next">2 turns</span>' : ''}</td>
           <td class="num">${bar(a.score)}${a.score}</td><td class="num">${a.worst}</td><td class="num">${a.winChance !== undefined ? a.winChance + '%' : '—'}</td><td class="num">${a.mix}%</td></tr>`).join('')}
         </table>
-        <p class="muted small">Position = expected board score after the turn (50 = even) against the opponent's best mix of replies. Worst case = the score against their most punishing likely reply. Win chance = games played out from there by the engine's own players. Mix = how often the game-theory optimal strategy picks this play. ${r.sims.toLocaleString()} simulations, ${(r.ms / 1000).toFixed(1)}s.</p>
+        <p class="muted small">Position = expected board score after the turn (50 = even) against the opponent's best mix of replies. Worst case = the score against their most punishing likely reply. Win chance = games played out from there by the engine's own players. Mix = how often the game-theory optimal strategy picks this play. Plays tagged “2 turns” were also scored on the turn after, against both sides' best follow-ups. ${r.sims.toLocaleString()} simulations, ${(r.ms / 1000).toFixed(1)}s.</p>
       </div>
       <div>
         <h3>Opponent's likely plays</h3>

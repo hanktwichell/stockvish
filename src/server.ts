@@ -15,6 +15,7 @@ import { analysePreview } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
+import { reviewGame } from './engine/review.ts';
 import { bestMove } from './engine/search.ts';
 import { getPool } from './engine/pool.ts';
 import { toID, type PokemonSet } from './ps.ts';
@@ -65,6 +66,32 @@ async function readBody(req: http.IncomingMessage): Promise<any> {
   return text ? JSON.parse(text) : {};
 }
 
+/** Parsed replays by source text, so loading and reviewing the same game doesn't fetch it twice. */
+const replays = new Map<string, Promise<{ replay: ReturnType<typeof parseReplay>; formatId: string; factory: SetFactory }>>();
+function loadReplay(source: string) {
+  const key = source.trim();
+  if (!replays.has(key)) {
+    const p = (async () => {
+      const src = await loadReplaySource(key);
+      const replay = parseReplay(src.log, src);
+      let format;
+      try { format = getFormat(replay.formatId); } catch {
+        try { format = getFormat(replay.formatId.replace(/bo3$/, '')); } catch {
+          throw new Error(`Stockvish doesn't support ${replay.formatName || replay.formatId || 'this format'} (only VGC regulations from 2024 on).`);
+        }
+      }
+      if (!replay.turns.length) throw new Error('That log has no turns yet.');
+      replay.formatId = format.id;
+      return { replay, formatId: format.id, factory: await factoryFor(format.id) };
+    })();
+    p.catch(() => replays.delete(key));
+    replays.set(key, p);
+    if (replays.size > 20) replays.delete(replays.keys().next().value!);
+  }
+  return replays.get(key)!;
+}
+
+const replayLists = new Map<string, { at: number; list: unknown[] }>();
 const factories = new Map<string, SetFactory>();
 async function factoryFor(formatId: string): Promise<SetFactory> {
   const id = getFormat(formatId).id;
@@ -156,20 +183,30 @@ async function api(req: http.IncomingMessage, res: http.ServerResponse, url: URL
     const job = startJob('move', prog => bestMove(board, body.quality, prog));
     return send(res, 200, { id: job.id });
   }
+  if (req.method === 'GET' && p === '/api/replays') {
+    // Highest-rated public replays for a regulation, from Showdown's replay search (cached 10 minutes).
+    const format = getFormat(url.searchParams.get('format') || '').id;
+    const hit = replayLists.get(format);
+    if (hit && Date.now() - hit.at < 600_000) return send(res, 200, hit.list);
+    const r = await fetch(`https://replay.pokemonshowdown.com/search.json?format=${format}&sort=rating`);
+    if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
+    const list = ((await r.json()) as any[]).filter(x => !x.password && !x.private).slice(0, 30)
+      .map(x => ({ id: x.id, players: x.players, rating: x.rating || null, uploadtime: x.uploadtime }));
+    replayLists.set(format, { at: Date.now(), list });
+    return send(res, 200, list);
+  }
   if (req.method === 'POST' && p === '/api/import-replay') {
     const body = await readBody(req);
-    const src = await loadReplaySource(String(body.source || ''));
-    const r = parseReplay(src.log, src);
-    let format;
-    try { format = getFormat(r.formatId); } catch {
-      try { format = getFormat(r.formatId.replace(/bo3$/, '')); } catch {
-        throw new Error(`Stockvish doesn't support ${r.formatName || r.formatId || 'this format'} (only VGC regulations from 2024 on).`);
-      }
-    }
-    if (!r.turns.length) throw new Error('That log has no turns yet.');
-    const f = await factoryFor(format.id);
-    const pastes = inferReplaySets(r, f).map(exportTeam);
-    return send(res, 200, { ...r, formatId: format.id, pastes, inferred: [!r.sets[0], !r.sets[1]] });
+    const { replay, formatId, factory } = await loadReplay(String(body.source || ''));
+    const pastes = inferReplaySets(replay, factory).map(exportTeam);
+    return send(res, 200, { ...replay, formatId, pastes, inferred: [!replay.sets[0], !replay.sets[1]] });
+  }
+  if (req.method === 'POST' && p === '/api/jobs/review') {
+    const body = await readBody(req);
+    const { replay, factory } = await loadReplay(String(body.source || ''));
+    const side = body.side === 1 ? 1 : 0;
+    const job = startJob('review', prog => reviewGame(replay, side, factory, body.quality || 'fast', prog));
+    return send(res, 200, { id: job.id });
   }
   if (req.method === 'POST' && p === '/api/report') {
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.

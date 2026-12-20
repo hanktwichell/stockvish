@@ -42,6 +42,20 @@ All runs: Reg M-C, the 12 top-rated replays as of December 2026 (ladder ratings 
 | v1 | Screening covers every individual option (switches were being cut). A Pokémon that just Protected is worth ×0.96, since its next Protect will likely fail. | 14.6% | 25.8% | 61.8% | 35.2% | 2.55 |
 | v2 | Mega Floette maps back to Floette-Eternal (it had no usage data). Replay matching is forme-aware. | 16.9% | 32.6% | 74.2% | 38.1% | 2.22 |
 | v3 | Screening also tests our options against the opponent's 3 strongest screened replies, not only the heuristic player's guesses. Searches take 2.4 s → 2.9 s. | 18.0% | 34.8% | 74.2% | 37.5% | 1.60 |
+| v4 | **Second-turn lookahead** for the top 4 plays against the likeliest 4 replies (blend 0.85), and **common random numbers** in the matrix and lookahead. Searches take about 3.5 s. | 23.6% | 33.7% | 74.2% | 44.9% | n/a* |
+| v5 | The benchmarked side's "brought" 4 come from the whole game, so a switch to a Pokémon that hadn't appeared yet is possible (a correctness fix found by the game review). Searches take about 4.9 s here, with the test suite running alongside. | 22.5% | 37.1% | 74.2% | 43.2% | n/a* |
+
+\* Regret isn't comparable once the lookahead is on. Refined plays are scored two turns deep and the rest one turn deep, so the gap between them mixes scales. Use the game review's regret, which evaluates the played move the same way as the best.
+
+Lookahead experiments, with v3 as the starting point:
+
+| Try | Top-1 | Top-3 | Per-Pokémon | Notes |
+|---|---|---|---|---|
+| Common random numbers only (lookahead off) | 16.9% | 34.8% | 36.4% | Neutral on its own. |
+| Lookahead 0.6, independent seeds | 10.1% | 33.7% | 31.3% | Worse. Noise from independent damage rolls and crits per cell reordered close plays. |
+| Lookahead 0.6 + common random numbers | 22.5% | 32.6% | 42.6% | The lookahead helps once noise is controlled. |
+| Lookahead 0.4 + common random numbers | 22.5% | 38.2% | 41.5% | Best top-3. |
+| **Lookahead 0.85 + common random numbers** | **23.6%** | 33.7% | **44.9%** | Shipped as v4. Best per-Pokémon agreement, which has twice the samples and is the steadiest metric. |
 
 Rejected experiments, on the same replay set:
 
@@ -68,5 +82,5 @@ Open questions for the next round:
   - a switch paired with a specific partner move
   - setup and status moves whose payoff comes after this turn (Psych Up, Coil, Swords Dance, Tailwind, Sleep Powder)
 
-  Both point at the one-turn horizon. Next: a short second-turn lookahead for the top candidates.
+  Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.

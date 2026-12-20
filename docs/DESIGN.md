@@ -85,8 +85,21 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   2. Build the payoff matrix.
   3. Run regret-matching+ to find a Nash equilibrium.
   4. Run a double-oracle expansion.
-  5. Roll out the top plays for win chances.
-  - We chose a one-turn matrix game over deep tree search: simultaneous moves make deep trees explode, and most VGC decisions turn on this turn's guessing game.
+  5. Look a second turn ahead for the leading plays (below).
+  6. Roll out the top plays for win chances.
+  - We chose a one-turn matrix game over full-depth tree search: simultaneous moves make deep trees explode, and most VGC decisions turn on this turn's guessing game. The second turn is added selectively.
+- **Second-turn lookahead (`lookahead` in `search.ts`, `lookaheadPairs` in `sim.ts`).**
+  - **Why.** Benchmark misses were dominated by plays whose payoff comes a turn later: setup, Tailwind, sleep, Helping Hand / Follow Me, positioning switches. A one-turn evaluation can't see them.
+  - **What.** Take our top plays (fast 4 / normal 6 / deep 8) against each world's likeliest opponent replies (4 / 5 / 6). For each pairing:
+    1. Play turn 1.
+    2. Build turn 2 as its own simultaneous game, using the heuristic player's top k plays per side (4 / 5 / 6).
+    3. Simulate and evaluate every cell, then solve that small matrix.
+  - **Blending.** The turn-2 value is blended with the turn-1 value, at weight `TUNE.lookaheadWeight` = 0.85. The resulting sub-game is solved again for the mix and the opponent prediction.
+  - **Ranking.** Plays outside the refined set keep their one-turn ranking, below the refined ones. Their scores are on a different scale, so don't compare across the two.
+  - **Turn-2 candidates.** They come from the heuristic player (`rankJointChoices` / `policyCandidates`), not simulation screening. That keeps a turn-2 game to k² simulations, so all of it runs inside a worker task.
+  - **Noise was the first problem.** With independent random seeds per cell, the lookahead made agreement *worse* (top-1 18% → 10%): random damage rolls and crits reordered close plays.
+  - **Fix: common random numbers.** Every play compared against the same opponent reply uses the same seed (`crnSeed`). With that, the same lookahead raised top-1 to 22–24%. CRN is also used in the main payoff matrix.
+  - **Cost.** Searches take about 0.5–1 s longer on `fast`. The work runs in the worker pool, so more cores help directly.
 - **Closed sheets (`worlds.ts`).**
   - Determinization: sample several plausible opponent sets, consistent with what has been revealed, then average.
   - World 0 is always the most likely set.
@@ -120,6 +133,8 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 ## Replay import
 
 `src/data/replay.ts` and `POST /api/import-replay`. The input is a replay link, a replay id or a raw log.
+
+- **Browsing.** `GET /api/replays?format=` asks Showdown's replay search for the format's public games, sorted by rating, and returns the top 30. The list is cached for 10 minutes so reopening it is instant and Showdown isn't hammered. Clicking a game loads it like a pasted link.
 
 - **The log is replayed, not simulated.**
   - We walk the protocol lines (`|switch|`, `|-damage|`, `|-start|`, `|-sidestart|`...) and keep a light per-Pokémon state.
@@ -163,6 +178,34 @@ These can be edited per active Pokémon, under **Effects**:
 | Must recharge | `mustrecharge` | |
 
 On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, drowsy becomes sleep, and one-turn effects clear. A Pokémon on the bench has its effects reset, because volatiles end on switch-out. The editor is therefore only shown for active Pokémon.
+
+## Game review
+
+`src/engine/review.ts` and `POST /api/jobs/review`.
+
+- **What it does.** Runs the search on every turn of a replay from one player's side, as they saw it: closed sheets unless the game had open team sheets.
+- **How the played move is scored.** It's always evaluated, through `SearchOptions.include`, even when screening would have dropped it. It also goes through the second-turn lookahead, so the comparison with the engine's best is on one scale.
+- **Grades** use regret, in position points against the engine's best:
+
+  | Grade | Regret |
+  |---|---|
+  | Best | rank 1 or ≤ 0.05 |
+  | Excellent | ≤ 0.75 |
+  | Good | ≤ 2 |
+  | Inaccuracy | ≤ 4.5 |
+  | Mistake | ≤ 9 |
+  | Blunder | more than 9 |
+
+  Two adjustments:
+  - **Mixed plays.** A play the engine's own equilibrium mixes in at least 10% of the time is never graded below Good, because doubles turns are mixed strategies.
+  - **Decided positions.** When both plays score at least 75 or at most 25, regret counts half, as chess engines treat slips in won positions.
+- **Accuracy.** 100 × average credit: Best/Excellent 1, Good 0.85, Inaccuracy 0.55, Mistake 0.25, Blunder 0.
+- **Eval graph.** The engine's best-play score at the start of each turn, from the reviewed player's side, drawn as a line around the dashed 50 "even" line and ending at 100 or 0 for the result.
+  - Turns that can't be graded (a Pokémon never got to act) still get a score, so the line has no gaps.
+  - Only Inaccuracies, Mistakes and Blunders get markers, with their symbol, so the swing turns stand out. A crosshair and tooltip show each turn; clicking loads that turn on the board. The table's Position column has every value, for keyboard and screen-reader users.
+  - One series, so there's no legend. The line uses the app accent at 2px with a 10% wash, and the grid is hairline, following the dataviz rules.
+- **Lookahead noise.** When the opponent's likely replies are fewer than `laCols` (a near-certain double Protect, for example), the lookahead spends the unused column budget on extra seeds per cell, up to 4. The cost stays the same and the remaining cells are less noisy. A review grade once hinged on a single two-turn sample.
+- **Brought Pokémon.** For the reviewed (or benchmarked) side, "brought" comes from the whole game, since a player knows their own 4. Before this fix, a switch to a Pokémon that hadn't appeared yet was impossible for the engine.
 
 ## Benchmark and tuning
 

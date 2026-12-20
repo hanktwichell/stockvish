@@ -45,7 +45,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 
 ### Battle Assistant
 
-0. **Import a replay (optional).** Paste a Showdown replay link or a whole battle log, choose which player you are and pick a turn.
+0. **Import a replay (optional).** Paste a Showdown replay link or a whole battle log, or press **Browse top-rated games** to pick from the highest-rated public games of the selected regulation. Then choose which player you are and pick a turn.
    - **Put turn N on the board** fills both teams and the board as they stood at the start of that turn:
      - HP, status, boosts and positions
      - Mega/Tera, items used up and Protect last turn
@@ -54,6 +54,11 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
      - Everything each Pokémon revealed so far
    - Sets nobody showed are inferred from what was revealed plus usage stats. Games with open team sheets use the real sets.
    - After **Find best move**, the result shows what the player actually clicked on that turn and where the engine ranks it.
+   - **Review the game** grades every turn of the chosen player's game, like a chess engine's analysis.
+     - Each turn gets a verdict: ★ Best, ! Excellent, ✓ Good, ?! Inaccuracy, ? Mistake or ?? Blunder.
+     - Each turn shows the engine's preferred play and an overall accuracy score.
+     - An **eval graph** plots how good the position was turn by turn, with the inaccuracies, mistakes and blunders marked. Click a point to load that turn.
+     - **Board** on any turn loads it onto the battle board.
 1. **Teams.** Choose **Open** or **Closed** team sheets.
    - Paste your team in Showdown export format.
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
@@ -95,7 +100,8 @@ What the numbers mean:
 | Damage & speed panel | `src/engine/report.ts` | Calcs for every active matchup (with Mega/Tera variants) and the speed order, fast enough to refresh on every edit. |
 | Evaluation | `src/engine/eval.ts` | Scores a position: remaining HP and status, boosts, immediate KO threats (with speed order), speed control, screens, Tera in reserve. |
 | Heuristic player | `src/engine/policy.ts` | A fast rule-and-damage-based player used for playouts and as the default opponent. |
-| Move search | `src/engine/search.ts` | For each scenario: enumerate both sides' joint actions, screen them by simulation, build a payoff matrix, solve for the Nash equilibrium, expand it with best responses, then play out the top options for win chances. |
+| Move search | `src/engine/search.ts` | For each scenario: enumerate both sides' joint actions, screen them by simulation, build a payoff matrix, solve for the Nash equilibrium and expand it with best responses. Then look a second turn ahead for the leading plays, and play out the top options for win chances. |
+| Game review | `src/engine/review.ts` | Runs the search on every turn of a replay and grades each play by how much position the engine thinks it gave up. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |
