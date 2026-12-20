@@ -86,7 +86,8 @@ async function waitForServer() {
     await page.waitForSelector('#move-results .card', { timeout: 240000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
     const mine = rec.find(l => l.startsWith(who.split('-')[0]));
-    console.log(`  open sheets: ${rec.join(' / ')} (${who} Encored into ${encored})`);
+    const engineName = async () => /Rust engine/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
+    console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
 
     // 2. Replay import from a raw log → turn 9 → board → best move with the replay comparison.
@@ -101,7 +102,7 @@ async function waitForServer() {
     await page.waitForSelector('#board-report .report-grid', { timeout: 30000 });
     await page.click('#best-move');
     await page.waitForSelector('#move-results .replay-compare', { timeout: 240000 });
-    console.log('  replay: ' + (await page.locator('.replay-compare').innerText()));
+    console.log(`  replay [${await engineName()}]: ` + (await page.locator('.replay-compare').innerText()));
     await page.click('#replay-review');
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();
@@ -134,17 +135,22 @@ async function waitForServer() {
       console.log(`  tournament teams: opponent from ${await page.locator('#curated .event summary b').first().innerText()}`);
     } else console.log('  tournament teams: none for this regulation (teambuilder/ missing?)');
 
-    // 5. The Engine project's Rust engine (web build only), on the replay board still loaded.
+    // 5. Two engines (web build): Rust answers Best move by default, Stockvish's TS search on request.
     if (await page.locator('#engine-field:not(.hidden)').count()) {
-      await page.selectOption('#engine', 'rust');
+      assert.equal(await page.locator('#engine').inputValue(), 'rust', 'Rust is the default engine');
       await page.click('text=Battle Assistant');
       await page.click('#best-move');
       await page.waitForSelector('#move-results h2:has-text("Rust engine")', { timeout: 120000 });
       const rec = await page.locator('#move-results .recommend').innerText();
-      assert.match(await page.locator('#move-results h2').innerText(), /Rust engine/);
       assert.ok(rec.trim() && !/^move \d/.test(rec), `Rust engine's play has our labels: ${rec}`);
+      assert.ok(await page.locator('#move-results .replay-compare').count(), 'Rust card ranks the replay play');
       console.log(`  rust engine: ${rec.split('\n').join(' / ')} (${await page.locator('#move-results p:has-text("Win chance")').first().innerText()})`);
       await page.selectOption('#engine', 'ts');
+      await page.click('#best-move');
+      await page.waitForSelector('#move-results h3:has-text("Opponent")', { timeout: 240000 });
+      assert.ok(!/Rust engine/.test(await page.locator('#move-results h2').innerText()), 'TS engine on request');
+      console.log(`  ts engine: ${(await page.locator('#move-results .recommend').innerText()).split('\n').join(' / ')}`);
+      await page.selectOption('#engine', 'rust');
     }
 
     assert.deepEqual(errors, [], 'no page errors');

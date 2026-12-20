@@ -21,7 +21,7 @@ Stockvish also runs entirely in the browser, from the project site's [`/app/`](h
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
-- **Two engines.** For Champions regulations, the **Engine** menu in the top bar switches **Best move** to the Engine project's simulator (Rust, compiled to WebAssembly), which also runs in your tab. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own engine (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+- **Two engines.** For Champions regulations, **Best move** uses the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for the full analysis: worst case, the opponent's likely plays, and two-turn tags.
 
 ## Install and run
 
@@ -154,7 +154,7 @@ It needs Playwright with Chromium (`npm i -D playwright && npx playwright instal
 
 `npm run build:web` builds the static web version into `site/` (served by the project site at `/app/`). Commit `site/` after rebuilding: Pages serves it as it is. `npm run test:web` builds into `scratch/` and runs the browser test against that build.
 
-`npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Add `--engine rust` to score the Engine project's simulator on the same positions.
 
 ## Design and roadmap
 

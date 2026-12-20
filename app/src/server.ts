@@ -3,6 +3,7 @@
  * The API itself lives in src/api.ts, shared with the static web build.
  */
 import http from 'node:http';
+import { existsSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -48,7 +49,8 @@ const server = http.createServer(async (req, res) => {
       const file = name === 'boot.js' ? path.join(ROOT, 'web-src/engine-boot.js')
         : ['worker.js', 'vgc.wasm'].includes(name) ? path.join(ENGINE_DIST, name) : '';
       if (!file) { res.writeHead(404); return res.end(); }
-      await readFile(path.join(ENGINE_DIST, 'worker.js')); // 404 (ENOENT below) when the Engine isn't built
+      // Not built: the page's HEAD probe gets 204 ("nothing here"), which a browser doesn't log as an error.
+      if (!existsSync(path.join(ENGINE_DIST, 'worker.js'))) { res.writeHead(name === 'boot.js' ? 204 : 404); return res.end(); }
       const data = await readFile(file);
       res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
       return res.end(data);
