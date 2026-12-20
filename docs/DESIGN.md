@@ -1,0 +1,131 @@
+# Stockvish design notes
+
+This file records why Stockvish is built the way it is. Update it whenever a decision is made or reversed. For planned work, see [ROADMAP.md](ROADMAP.md).
+
+## Product direction
+
+Stockvish is a **chess-engine-style assistant for VGC doubles**. The name is Stockfish + Dracovish. It answers three questions:
+
+1. **Which team should I bring to this regulation?** (Team Finder)
+2. **Which 4 should I bring, and which 2 should I lead, against this team?** (team preview)
+3. **What should I click this turn?** (best move for any board state)
+
+Principles:
+
+- **Runs on the player's laptop.**
+  - One `npm install && npm start`, no accounts and no cloud.
+  - Usage stats are the only download, and they are cached.
+- **Real mechanics, not a reimplementation.**
+  - Every turn is simulated by the Pokémon Showdown engine, so new items, abilities and formats work as soon as Showdown supports them.
+  - Our own code only decides what to try and how to score it.
+- **Honest numbers.**
+  - Scores are shown as "position" (expected board score) and "worst case", next to win chances from simulated games.
+  - The README spells out that win chances come from heuristic players and aren't calibrated odds.
+- **Mixed strategies are first-class.**
+  - Doubles turns are simultaneous guessing games, so the engine solves for a Nash mix and shows how often to make each play. It doesn't pretend there is one forced best move.
+- **The board is the source of truth.**
+  - The user describes the position. The engine never needs a live battle connection.
+  - Replay or log import (see the roadmap) should fill the board, not bypass it.
+
+## Brand
+
+- **Name:** Stockvish.
+- **Website header: logo A.**
+  - The Dracovish HOME render sits next to the wordmark.
+  - The wordmark is "Stock" in white and "vish" in a `#7cc4ec → #e0505a` gradient (Dracovish's blue → red).
+  - Under it is a small spaced "VGC ENGINE" tagline. CSS: `.brand`, `.wordmark`, `.tagline` in `web/style.css`.
+- **App icon, favicon and PWA: icon B.**
+  - A rounded square with a faint chessboard.
+  - Dracovish sits on a radial glow, with a red/white "eval bar" on the side as a nod to chess engines.
+  - Rendered by `scripts/render-icons.cjs` to `web/img/icon-*.png`.
+  - Sizes of 48 px and below use the pixel sprite, which stays legible.
+- **Theme:** dark UI, accent blue `#7cc4ec`, accent red `#e0505a`.
+
+To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
+
+## Architecture choices
+
+| Decision | Why | Alternatives considered |
+|---|---|---|
+| Showdown is pinned to a git commit, not npm | The npm release lacked Champions Reg M-C/M-D. Pinning keeps results reproducible. | Tracking master (breaks without warning), forking (maintenance cost) |
+| TypeScript run by `tsx`, no build step | Laptop users run one command. Type-checking is a separate `npm run typecheck`. | A bundled build (more steps, slower iteration) |
+| Plain JS + HTML front end, no framework | No build, small, easy to hack on. The UI is mostly forms and result cards. | React/Svelte (would need a bundler) |
+| Long tasks run as jobs (`POST /api/jobs/*` + polling) | Searches take 3–30 s and the UI needs progress updates. Jobs queue one at a time so they don't fight over CPU. | WebSockets (more moving parts for little gain) |
+| `worker_threads` pool, cores − 1 | Simulation is CPU-bound and embarrassingly parallel. | Single thread (5–10× slower) |
+| Battles are cloned through a JSON string | Restoring from the serialized object shared arrays between clones and caused "infinite loop" errors. | Structured clone (same sharing problem) |
+
+## Engine choices
+
+- **Board to battle (`state.ts`).**
+  - Builds a real Showdown battle, then writes the board in directly: HP, status, boosts, items, field, side conditions and volatiles.
+  - After writing, it **recomputes move restrictions and trapping the way Showdown's `endTurn` does**. Encore, Taunt, Disable, Choice lock, Assault Vest and the trapping abilities only take effect at that point. Without this step an Encored Pokémon could still pick any move.
+- **Locked moves (`choices.ts`).**
+  - When a Pokémon is locked (charging a two-turn move, recharging, Outrage), it gets exactly one option, `move 1`, with no target. Showdown rejects a target there.
+- **Damage (`calc.ts`).**
+  - Uses Showdown's own `getDamage` with a fixed roll and no crits, so every modifier applies.
+  - State that the call can mutate (`eventDepth`, `effect`, `activeMove`, item, volatiles) is snapshotted and restored. Leaks caused stack overflows and stray choice-lock logs.
+- **Evaluation (`eval.ts`).**
+  - Material (HP × status × boosts), 0.45 × KO threat with speed order, field control, and a small bonus for Tera still unused.
+  - Volatile effects are multipliers on a Pokémon's value:
+
+    | Effect | Weight |
+    |---|---|
+    | Perish Song | 3 → ×0.75, 2 → ×0.45, 1 → ×0.12 |
+    | Substitute | up to +0.12, scaled by how intact the Sub is |
+    | Leech Seed | −0.06 |
+    | Salt Cure | −0.07, or −0.12 for Water/Steel types |
+    | Drowsy | ×0.82 |
+    | Encore | ×0.9 |
+    | Must recharge | ×0.85 |
+    | Taunt | ×0.97 |
+
+    The weights are hand-tuned. Tuning them against replays is on the roadmap.
+- **Move search (`search.ts`).**
+  1. Screen joint actions with one-turn simulations.
+  2. Build the payoff matrix.
+  3. Run regret-matching+ to find a Nash equilibrium.
+  4. Run a double-oracle expansion.
+  5. Roll out the top plays for win chances.
+  - We chose a one-turn matrix game over deep tree search: simultaneous moves make deep trees explode, and most VGC decisions turn on this turn's guessing game.
+- **Closed sheets (`worlds.ts`).**
+  - Determinization: sample several plausible opponent sets, consistent with what has been revealed, then average.
+  - World 0 is always the most likely set.
+- **Team preview (`preview.ts`).**
+  - Scores all 90 × 90 bring/lead pairs with a 1-on-1 damage/speed matrix.
+  - Solves that matrix game, then plays simulated games between the best candidates.
+- **Team finder (`teamfinder.ts`).**
+  - Metagame teams are sampled by teammate lift.
+  - A pool-wide matchup table feeds a fast fitness score.
+  - Several beam searches are each anchored on a different popular Pokémon, so results don't all collapse to one core.
+  - A diversity filter keeps finalists sharing fewer than 4 members. Finalists then play simulated games.
+- **Usage data (`usage.ts`).**
+  - Uses the largest-sample month among the 6 most recent, at the highest rating cutoff whose file is at least min(1.5 MB, 50% of the largest).
+  - New regulations with no stats yet borrow the previous regulation's stats.
+
+## Board effects
+
+These can be edited per active Pokémon, under **Effects**:
+
+| Effect | Showdown volatile | Notes |
+|---|---|---|
+| Encore (move, turns) | `encore` | Also sets `lastMove`. Restrictions are recomputed so only the Encored move is legal. |
+| Substitute (% HP) | `substitute` | 25% is a fresh Sub. |
+| Perish count | `perishsong` | The count shown is the duration. At 1 the Pokémon faints at end of turn. |
+| Taunt (turns) | `taunt` | |
+| Disable (move, turns) | `disable` | |
+| Confused | `confusion` | |
+| Leech Seed | `leechseed` | The seeder is the foe in the same slot. |
+| Salt Cure | `saltcure` | |
+| Drowsy | `yawn` (1 turn) | Falls asleep at end of turn. |
+| Throat Chop | `throatchop` | Lasts this turn. |
+| Charging (move, target) | `twoturnmove` + move volatile | Locks the move and its target. |
+| Must recharge | `mustrecharge` | |
+
+On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, drowsy becomes sleep, and one-turn effects clear. A Pokémon on the bench has its effects reset, because volatiles end on switch-out. The editor is therefore only shown for active Pokémon.
+
+## Testing
+
+- `npm test` runs two tests:
+  - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
+  - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
+- A Playwright UI flow covers finder → preview → board → best move → closed sheets → effects. It lives in `scratch/`, which is gitignored. Promoting it to `test/` is on the roadmap.

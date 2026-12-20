@@ -29,10 +29,29 @@ export interface MonBoard {
   protectedLastTurn?: boolean;
   /** Has been on the field for at least one turn (Fake Out / First Impression will fail). */
   notFirstTurn?: boolean;
-  taunted?: boolean;
+  /** Taunt: true (3 turns) or the number of turns left. */
+  taunted?: boolean | number;
   confused?: boolean;
   /** Choice-locked into this move. */
   lockedMove?: string;
+  /** Encored into a move for this many more turns (including this one). */
+  encore?: { move: string; turns: number };
+  /** Substitute up, with this much HP left as a % of the Pokémon's max HP (a fresh one is 25). */
+  substituteHp?: number;
+  /** Perish Song count as last shown (3, 2 or 1; 1 = faints at the end of this turn). */
+  perishCount?: number;
+  /** A move disabled by Disable / Cursed Body, with turns left. */
+  disabled?: { move: string; turns: number };
+  leechSeeded?: boolean;
+  saltCured?: boolean;
+  /** Hit by Yawn last turn: falls asleep at the end of this turn. */
+  drowsy?: boolean;
+  /** Hit by Throat Chop last turn: can't use sound moves this turn. */
+  throatChopped?: boolean;
+  /** Halfway through a two-turn move (e.g. charging Solar Beam / Meteor Beam); fires this turn. */
+  charging?: { move: string; target?: number };
+  /** Must recharge this turn (after Hyper Beam etc.). */
+  recharging?: boolean;
 }
 
 export interface SideBoard {

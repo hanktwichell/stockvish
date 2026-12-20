@@ -10,13 +10,13 @@ let dir;
 try {
   dir = path.dirname(require.resolve('pokemon-showdown/package.json'));
 } catch {
-  console.error('[vgc-engine] pokemon-showdown is not installed; run npm install first.');
+  console.error('[stockvish] pokemon-showdown is not installed; run npm install first.');
   process.exit(1);
 }
 if (existsSync(path.join(dir, 'dist', 'sim', 'index.js')) && !process.argv.includes('--force')) {
-  console.log('[vgc-engine] Showdown simulator already built.');
+  console.log('[stockvish] Showdown simulator already built.');
 } else {
-  console.log('[vgc-engine] Building the Showdown simulator (one time, ~30s)...');
+  console.log('[stockvish] Building the Showdown simulator (one time, ~30s)...');
   execFileSync(process.execPath, ['build'], { cwd: dir, stdio: 'inherit' });
-  console.log('[vgc-engine] Showdown simulator built.');
+  console.log('[stockvish] Showdown simulator built.');
 }

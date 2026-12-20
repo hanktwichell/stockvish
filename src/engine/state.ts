@@ -52,6 +52,7 @@ export function createBattle(board: ConcreteBoard, seed: number[] = [1, 2, 3, 4]
   if (!board.leadTurn) applyBoard(battle, board);
   else applyLeadTurnExtras(battle, board);
   battle.turn = Math.max(1, board.turn || 1);
+  refreshMoveRestrictions(battle);
   silentLog(battle);
   battle.makeRequest('move');
   return battle;
@@ -169,8 +170,7 @@ function applyMon(battle: PSBattle, p: PSPokemon, m: ConcreteMon) {
     if (b.protectedLastTurn) {
       p.addVolatile('stall');
     }
-    if (b.taunted && !p.volatiles['taunt']) p.addVolatile('taunt');
-    if (b.confused && !p.volatiles['confusion']) p.addVolatile('confusion');
+    applyVolatiles(battle, p, b);
     if (b.lockedMove && p.getItem().isChoice) {
       const move = toID(b.lockedMove);
       if (p.moves.includes(move)) {
@@ -191,4 +191,71 @@ export function serializeBattle(battle: PSBattle): string {
 }
 export function restoreBattle(json: string): PSBattle {
   return Battle.fromJSON(json);
+}
+
+/** Write a volatile effect straight onto a Pokémon (no start messages or side effects). */
+function setVolatile(battle: PSBattle, p: PSPokemon, id: string, extra: Record<string, unknown> = {}) {
+  const status = battle.dex.conditions.get(id);
+  p.volatiles[id] = battle.initEffectState({ id, target: p, effectOrder: 0, ...extra });
+  if (status.duration && extra.duration === undefined) p.volatiles[id].duration = status.duration;
+  return p.volatiles[id];
+}
+
+function applyVolatiles(battle: PSBattle, p: PSPokemon, b: MonBoard) {
+  const foe = p.side.foe;
+  const foeActive = foe.active.find((x: PSPokemon) => x && !x.fainted) || foe.active[0];
+  if (b.taunted) setVolatile(battle, p, 'taunt', { duration: typeof b.taunted === 'number' ? Math.max(1, b.taunted) : 3 });
+  if (b.confused) setVolatile(battle, p, 'confusion', { time: 2 });
+  if (b.encore?.move) {
+    const move = toID(b.encore.move);
+    if (p.moves.includes(move)) {
+      setVolatile(battle, p, 'encore', { move, duration: Math.max(1, b.encore.turns || 3) });
+      p.lastMove = battle.dex.moves.get(move);
+    }
+  }
+  if (b.substituteHp && b.substituteHp > 0) {
+    setVolatile(battle, p, 'substitute', { hp: Math.max(1, Math.round(p.maxhp * b.substituteHp / 100)) });
+  }
+  if (b.perishCount && b.perishCount > 0) setVolatile(battle, p, 'perishsong', { duration: Math.min(3, b.perishCount) });
+  if (b.disabled?.move) {
+    const move = toID(b.disabled.move);
+    if (p.moves.includes(move)) setVolatile(battle, p, 'disable', { move, duration: Math.max(1, b.disabled.turns || 4) });
+  }
+  if (b.leechSeeded && foeActive) setVolatile(battle, p, 'leechseed', { sourceSlot: foeActive.getSlot(), source: foeActive });
+  if (b.saltCured) setVolatile(battle, p, 'saltcure', { source: foeActive });
+  if (b.drowsy && !p.status) setVolatile(battle, p, 'yawn', { duration: 1, source: foeActive });
+  if (b.throatChopped) setVolatile(battle, p, 'throatchop', { duration: 1 });
+  if (b.recharging) setVolatile(battle, p, 'mustrecharge', { duration: 2 });
+  if (b.charging?.move) {
+    const move = battle.dex.moves.get(b.charging.move);
+    if (move.exists && p.moves.includes(move.id)) {
+      setVolatile(battle, p, 'twoturnmove', { move: move.id, duration: 2 });
+      setVolatile(battle, p, move.id, { duration: 2, targetLoc: b.charging.target ?? (move.target === 'normal' || move.target === 'any' ? 1 : undefined) });
+      p.lastMoveTargetLoc = b.charging.target ?? 1;
+    }
+  }
+}
+
+/**
+ * Showdown works out disabled moves (Encore, Taunt, Disable, Choice lock, Assault Vest...) and
+ * trapping at the end of each turn. The board was written after that point, so redo it.
+ */
+function refreshMoveRestrictions(battle: PSBattle) {
+  for (const side of battle.sides) {
+    for (const p of side.active) {
+      if (!p || p.fainted) continue;
+      p.maybeDisabled = false;
+      p.maybeLocked = false;
+      for (const slot of p.moveSlots) { slot.disabled = false; slot.disabledSource = ''; }
+      battle.runEvent('DisableMove', p);
+      for (const slot of p.moveSlots) {
+        const activeMove = battle.dex.getActiveMove(slot.id);
+        battle.singleEvent('DisableMove', activeMove, null, p);
+        if (activeMove.flags['cantusetwice'] && p.lastMove?.id === slot.id) p.disableMove(p.lastMove.id);
+      }
+      p.trapped = p.maybeTrapped = false;
+      battle.runEvent('TrapPokemon', p);
+      if (!p.knownType || p.runTrappingImmunity()) battle.runEvent('MaybeTrapPokemon', p);
+    }
+  }
 }

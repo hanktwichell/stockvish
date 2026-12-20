@@ -180,7 +180,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   const url = `http://localhost:${PORT}`;
-  console.log(`\n  VGC Engine is running at ${url}\n  (${getPool().size} simulation threads; press Ctrl+C to stop)\n`);
+  console.log(`\n  Stockvish is running at ${url}\n  (${getPool().size} simulation threads; press Ctrl+C to stop)\n`);
   if (!process.env.NO_OPEN) {
     const cmd = process.platform === 'darwin' ? `open ${url}` : process.platform === 'win32' ? `start "" ${url}` : `xdg-open ${url}`;
     exec(cmd, () => { /* browser may not be available; ignore */ });

@@ -94,6 +94,16 @@ export function monValue(p: PSPokemon): number {
     v *= f;
   }
   if (p.isActive) {
+    const vol = p.volatiles;
+    // Perish Song: doomed unless it switches out.
+    if (vol.perishsong) v *= [0.12, 0.12, 0.45, 0.75, 0.9][Math.min(4, vol.perishsong.duration ?? 4)];
+    if (vol.substitute) v += 0.12 * Math.min(1, vol.substitute.hp / Math.max(1, p.maxhp / 4));
+    if (vol.leechseed) v -= 0.06;
+    if (vol.saltcure) v -= p.hasType(['Water', 'Steel']) ? 0.12 : 0.07;
+    if (vol.yawn && !p.status) v *= 0.82;
+    if (vol.encore) v *= 0.9;
+    if (vol.taunt) v *= 0.97;
+    if (vol.mustrecharge) v *= 0.85;
     const b = p.boosts;
     const physical = p.storedStats.atk >= p.storedStats.spa;
     const off = physical ? b.atk : b.spa;

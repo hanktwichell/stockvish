@@ -1,6 +1,8 @@
-# VGC Engine
+# Stockvish
 
-A local app for Pokémon VGC (doubles) that:
+<img src="web/img/icon-512.png" width="96" align="right" alt="Stockvish icon">
+
+Stockvish is a local engine app for Pokémon VGC (doubles) that:
 
 - **Finds the best teams** for a regulation.
 - **Picks your bring-4 and lead** at team preview against a specific opponent.
@@ -15,13 +17,13 @@ Supported regulations: every current Showdown VGC format from 2024 on. That incl
 You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
 
 ```bash
-git clone <this repo> vgc-engine
-cd vgc-engine
+git clone <this repo> stockvish
+cd stockvish
 npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
 npm start        # opens http://localhost:3000 in your browser
 ```
 
-Stop the app with `Ctrl+C`. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
+Stop the app with `Ctrl+C`. In Chrome or Edge you can also install it as a desktop app (address bar → **Install Stockvish**). It still needs `npm start` running. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
 
 The first time you pick a regulation, the app downloads its usage stats (about 10 MB) and caches them in `./cache`. After that it works offline, except for the Pokémon sprites.
 
@@ -55,8 +57,10 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - Tailwind, screens, weather, terrain, Trick Room and gravity, with turns left
    - Closed sheets only: the opponent's revealed moves, item and ability, which narrow down their possible sets
 
+   - **Effects** (per active Pokémon): Encore (move + turns), Substitute (HP left), Perish Song count, Taunt and Disable (move + turns), confusion, Leech Seed, Salt Cure, drowsy from Yawn, Throat Chop, charging a two-turn move (with target), and must recharge. The engine enforces these: an Encored Pokémon can only use its Encored move, Taunt and Disable remove moves, a charging Pokémon is locked in, and Perish Song faints at 0.
+
    Keep **Lead turn** ticked on turn 1 so switch-in effects (Intimidate, weather, terrain) are applied for you.
-4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. After the turn plays out, update the board and click **Next turn**. It counts down durations and marks the active Pokémon as no longer able to Fake Out. Then ask again.
+4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
 
 What the numbers mean:
 
@@ -72,7 +76,7 @@ What the numbers mean:
 | Formats | `src/data/formats.ts` | Lists VGC regulations from Showdown (rules, Mega/Tera, restricted limits). |
 | Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats. |
 | Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |
-| Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility. |
+| Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility, volatile effects, and the move restrictions they cause. |
 | Damage | `src/engine/calc.ts` | Runs Showdown's damage formula with a fixed roll and no crits, so every modifier applies. |
 | Evaluation | `src/engine/eval.ts` | Scores a position: remaining HP and status, boosts, immediate KO threats (with speed order), speed control, screens, Tera in reserve. |
 | Heuristic player | `src/engine/policy.ts` | A fast rule-and-damage-based player used for playouts and as the default opponent. |
@@ -85,9 +89,14 @@ What the numbers mean:
 
 `npm test` runs an end-to-end smoke test: stats, sets, team preview, and move search with open and closed sheets. `npm run typecheck` type-checks the code.
 
+## Design and roadmap
+
+- [docs/DESIGN.md](docs/DESIGN.md): product direction, brand, and the reasoning behind architecture and engine choices.
+- [docs/ROADMAP.md](docs/ROADMAP.md): what's done, what's next, and ideas.
+
 ## Limitations
 
 - The engine looks one turn ahead exactly, by simulating it, and judges the resulting position with a heuristic evaluation. Win chances come from games between its own fairly simple heuristic players, so treat them as relative, not as calibrated odds.
 - Under closed sheets it averages over sampled opponent sets. It doesn't reason about what you have revealed to the opponent.
-- The board editor covers the common battle states. Rarer volatile effects (Encore, Substitute, Perish Song, Leech Seed, and so on) aren't editable yet.
+- The board editor covers the common battle states and volatile effects. Rarer ones (Torment, Heal Block, Destiny Bond, Ally Switch counters and so on) aren't editable.
 - Results depend on Smogon ladder usage data for the chosen regulation.

@@ -64,6 +64,12 @@ export function monOptions(battle: PSBattle, sideIdx: number, opts: { allowSwitc
       continue;
     }
     const list: MonAction[] = [];
+    // Locked into a move (two-turn charge, recharge, Outrage...): one option, target already set.
+    const locked = p.getLockedMove?.();
+    if (locked) {
+      out.push([{ kind: 'move', pos, moveIndex: 1, moveId: locked === 'recharge' ? 'recharge' : locked }]);
+      continue;
+    }
     const ally: PSPokemon | undefined = side.active[1 - pos];
     const allyAlive = ally && !ally.fainted;
     const foeTargets = [1, 2].filter(t => foe.active[t - 1] && !foe.active[t - 1].fainted);
@@ -162,6 +168,7 @@ export function describeAction(battle: PSBattle, sideIdx: number, a: MonAction):
   const who = user?.species?.name || '?';
   if (a.kind === 'pass') return `${who}: —`;
   if (a.kind === 'switch') return `${who}: switch to ${side.pokemon[a.switchTo! - 1].species.name}`;
+  if (a.moveId === 'recharge') return `${who}: must recharge`;
   const move = battle.dex.moves.get(a.moveId);
   let s = `${who}: ${a.mega ? 'Mega Evolve + ' : ''}${a.tera ? 'Terastallize + ' : ''}${move.name}`;
   if (a.target !== undefined) {

@@ -1,5 +1,5 @@
 'use strict';
-/* VGC Engine front end: plain JS, talks to the local server's /api. */
+/* Stockvish front end: plain JS, talks to the local server's /api. */
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -19,6 +19,8 @@ const STATUSES = [['', 'Healthy'], ['brn', 'Burned'], ['par', 'Paralyzed'], ['sl
 const WEATHERS = [['', 'None'], ['sunnyday', 'Sun'], ['raindance', 'Rain'], ['sandstorm', 'Sand'], ['snowscape', 'Snow'], ['desolateland', 'Harsh sun'], ['primordialsea', 'Heavy rain'], ['deltastream', 'Strong winds']];
 const TERRAINS = [['', 'None'], ['electricterrain', 'Electric'], ['grassyterrain', 'Grassy'], ['psychicterrain', 'Psychic'], ['mistyterrain', 'Misty']];
 const BOOSTS = ['atk', 'def', 'spa', 'spd', 'spe'];
+const FX_DEFAULTS = { encoreMove: '', encoreTurns: 3, subHp: 0, perish: 0, taunt: 0, disabledMove: '', disabledTurns: 4, confused: false, leechSeeded: false, saltCured: false, drowsy: false, throatChopped: false, chargingMove: '', chargingTarget: 1, recharging: false };
+const fxCount = fx => Object.entries(fx).filter(([k, v]) => !['encoreTurns', 'disabledTurns', 'chargingTarget'].includes(k) && v && v !== FX_DEFAULTS[k]).length;
 const BOOST_LABEL = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
 
 const sprite = id => id ? `<img class="sprite" src="https://play.pokemonshowdown.com/sprites/gen5/${esc(id)}.png" onerror="this.style.visibility='hidden'">` : '';
@@ -250,7 +252,7 @@ async function analysePreview() {
 /* ---------------- battle board ---------------- */
 
 function newMon(species, idx, extra = {}) {
-  return { idx, species, hp: 100, status: '', boosts: {}, fainted: false, slot: null, brought: undefined, itemConsumed: false, mega: false, tera: false, protectedLastTurn: false, notFirstTurn: false, known: { moves: [], item: '', ability: '' }, ...extra };
+  return { idx, species, hp: 100, status: '', boosts: {}, fainted: false, slot: null, brought: undefined, itemConsumed: false, mega: false, tera: false, protectedLastTurn: false, notFirstTurn: false, known: { moves: [], item: '', ability: '' }, fx: { ...FX_DEFAULTS }, ...extra };
 }
 
 function startBoard(pick, oppPick) {
@@ -294,11 +296,31 @@ function monCard(side, m, i) {
       <label class="checkbox" title="Protect / Detect used last turn"><input type="checkbox" data-k="protectedLastTurn" ${m.protectedLastTurn ? 'checked' : ''}>Protected last turn</label>
       <label class="checkbox" title="Fake Out / First Impression no longer work"><input type="checkbox" data-k="notFirstTurn" ${m.notFirstTurn ? 'checked' : ''}>Out 1+ turns</label>
     </div>
+    ${m.slot === 0 || m.slot === 1 ? fxEditor(side, m, summ) : ""}
     ${closed ? `<div class="line"><span class="muted">Revealed:</span>
       <input placeholder="item" value="${esc(m.known.item)}" data-k="kitem" style="width:110px">
       <input placeholder="ability" value="${esc(m.known.ability)}" data-k="kability" style="width:110px">
       <input placeholder="moves, comma separated" value="${esc(m.known.moves.join(', '))}" data-k="kmoves" style="flex:1;min-width:150px"></div>` : ''}
   </div>`;
+}
+
+function fxEditor(side, m, summ) {
+  const fx = m.fx || (m.fx = { ...FX_DEFAULTS });
+  const known = side === 'opp' && S.sheets === 'closed' ? [...new Set([...(m.known.moves || []), ...(summ.moves || [])])] : (summ.moves || []);
+  const moveSel = (k, v) => `<select data-fx="${k}"><option value="">—</option>${known.map(mv => `<option ${mv === v ? 'selected' : ''}>${esc(mv)}</option>`).join('')}</select>`;
+  const num = (k, v, min, max) => `<input type="number" class="mini" min="${min}" max="${max}" value="${v}" data-fx="${k}">`;
+  const chk = (k, label, title = '') => `<label class="checkbox" title="${esc(title)}"><input type="checkbox" data-fx="${k}" ${fx[k] ? 'checked' : ''}>${label}</label>`;
+  const n = fxCount(fx);
+  return `<details class="fx" ${m.showFx ? 'open' : ''} data-fxtoggle><summary>Effects${n ? `<span class="fx-badge">${n} active</span>` : ''}</summary><div class="fx-grid">
+    <label title="Locked into this move">Encore ${moveSel('encoreMove', fx.encoreMove)} ${num('encoreTurns', fx.encoreTurns, 1, 4)} turns</label>
+    <label title="Substitute HP as % of max HP; a fresh one is 25">Substitute ${num('subHp', fx.subHp, 0, 25)}% HP</label>
+    <label title="Perish count last shown; 1 = faints at the end of this turn">Perish count <select data-fx="perish">${[0, 3, 2, 1].map(v => `<option value="${v}" ${fx.perish === v ? 'selected' : ''}>${v || '—'}</option>`).join('')}</select></label>
+    <label>Taunt ${num('taunt', fx.taunt, 0, 4)} turns left</label>
+    <label>Disabled ${moveSel('disabledMove', fx.disabledMove)} ${num('disabledTurns', fx.disabledTurns, 1, 4)} turns</label>
+    <label title="Halfway through a two-turn move (Solar Beam, Meteor Beam, Electro Shot...)">Charging ${moveSel('chargingMove', fx.chargingMove)} at <select data-fx="chargingTarget"><option value="1" ${fx.chargingTarget == 1 ? 'selected' : ''}>foe left</option><option value="2" ${fx.chargingTarget == 2 ? 'selected' : ''}>foe right</option></select></label>
+    ${chk('confused', 'Confused')}${chk('leechSeeded', 'Leech Seeded')}${chk('saltCured', 'Salt Cured')}
+    ${chk('drowsy', 'Drowsy (Yawn)', 'Falls asleep at the end of this turn')}${chk('throatChopped', 'Throat Chopped', "Can't use sound moves this turn")}${chk('recharging', 'Must recharge')}
+  </div></details>`;
 }
 
 function sideConds(side, s) {
@@ -366,6 +388,18 @@ function bindBoard() {
       });
     });
   });
+  $$('.mon', root).forEach(card => {
+    const m = S.board[card.dataset.side].mons[Number(card.dataset.i)];
+    const det = $('[data-fxtoggle]', card);
+    if (det) det.addEventListener('toggle', () => { m.showFx = det.open; });
+    $$('[data-fx]', card).forEach(inp => inp.addEventListener('change', () => {
+      const k = inp.dataset.fx;
+      m.fx[k] = inp.type === 'checkbox' ? inp.checked : (inp.type === 'number' || ['perish', 'chargingTarget'].includes(k)) ? Number(inp.value) || 0 : inp.value;
+      const badge = $('.fx-badge', card), n = fxCount(m.fx);
+      const summary = $('.fx summary', card);
+      if (summary) summary.innerHTML = `Effects${n ? `<span class="fx-badge">${n} active</span>` : ''}`;
+    }));
+  });
   $$('[data-cond]', root).forEach(inp => inp.addEventListener('change', () => { S.board[inp.dataset.side][inp.dataset.cond] = Number(inp.value) || 0; }));
   $$('[data-field]', root).forEach(inp => inp.addEventListener('change', () => {
     const k = inp.dataset.field;
@@ -402,7 +436,19 @@ function nextTurn() {
   for (const side of ['mine', 'opp']) {
     const s = b[side];
     for (const k of ['tailwind', 'reflect', 'lightScreen', 'auroraVeil']) s[k] = dec(s[k]);
-    for (const m of s.mons) { if (m.slot !== null && m.slot !== undefined) m.notFirstTurn = true; m.protectedLastTurn = false; }
+    for (const m of s.mons) {
+      const active = m.slot !== null && m.slot !== undefined;
+      if (active) m.notFirstTurn = true;
+      m.protectedLastTurn = false;
+      const fx = m.fx || (m.fx = { ...FX_DEFAULTS });
+      if (!active) { Object.assign(fx, { ...FX_DEFAULTS }); continue; } // effects end on switching out
+      if (fx.encoreMove) { fx.encoreTurns -= 1; if (fx.encoreTurns <= 0) { fx.encoreMove = ''; fx.encoreTurns = 3; } }
+      if (fx.taunt) fx.taunt -= 1;
+      if (fx.disabledMove) { fx.disabledTurns -= 1; if (fx.disabledTurns <= 0) { fx.disabledMove = ''; fx.disabledTurns = 4; } }
+      if (fx.perish) { fx.perish -= 1; if (fx.perish <= 0) { fx.perish = 0; m.fainted = true; m.hp = 0; } }
+      if (fx.drowsy) { fx.drowsy = false; if (!m.status) m.status = 'slp'; }
+      fx.throatChopped = false; fx.chargingMove = ''; fx.recharging = false;
+    }
   }
   for (const k of ['trickRoom', 'gravity']) b.field[k] = dec(b.field[k]);
   if (b.field.weather) { b.field.weatherTurns = dec(b.field.weatherTurns); if (!b.field.weatherTurns && !['desolateland', 'primordialsea', 'deltastream'].includes(b.field.weather)) b.field.weather = ''; }
@@ -420,6 +466,14 @@ function engineBoard() {
         slot: m.slot, brought: m.brought, itemConsumed: m.itemConsumed, mega: m.mega, tera: m.tera,
         protectedLastTurn: m.protectedLastTurn, notFirstTurn: m.notFirstTurn,
       };
+      const fx = m.fx || {};
+      if (fx.encoreMove) out.encore = { move: fx.encoreMove, turns: fx.encoreTurns || 3 };
+      if (fx.subHp > 0) out.substituteHp = fx.subHp;
+      if (fx.perish > 0) out.perishCount = fx.perish;
+      if (fx.taunt > 0) out.taunted = fx.taunt;
+      if (fx.disabledMove) out.disabled = { move: fx.disabledMove, turns: fx.disabledTurns || 4 };
+      if (fx.chargingMove) out.charging = { move: fx.chargingMove, target: fx.chargingTarget || 1 };
+      for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) if (fx[k]) out[k] = true;
       if (key === 'mine' || S.sheets === 'open') out.set = team[m.idx];
       else out.known = { item: m.known.item || undefined, ability: m.known.ability || undefined, moves: m.known.moves };
       return out;
