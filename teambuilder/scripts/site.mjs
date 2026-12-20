@@ -20,7 +20,12 @@ const r1 = x => x == null ? null : +x.toFixed(1);
 const teamsMd = fs.readFileSync(path.join(ROOT, 'docs/TEAMS.md'), 'utf8');
 const sectionFile = Object.fromEntries([...teamsMd.matchAll(/^## (\d+)\. .*?`teams\/([\w-]+)\.txt`/gm)].map(m => [m[1], m[2]]));
 const evidence = {};
-for (const m of teamsMd.matchAll(/^\| (\d+) \| \*\*(.+?)\*\*.*?\| (.+?) \| (.+?) \|$/gm)) if (sectionFile[m[1]]) evidence[sectionFile[m[1]]] = { rank: +m[1], text: m[3].replace(/\*/g, '') };
+// Each row names its team file: | N | **Name** (`file-id`) | evidence | engine |. Rows without an
+// id fall back to the section of the same number.
+for (const m of teamsMd.matchAll(/^\| (\d+) \| \*\*(.+?)\*\*(?: \(`([\w-]+)`\))?.*?\| (.+?) \| (.+?) \|$/gm)) {
+	const id = m[3] ?? sectionFile[m[1]];
+	if (id) evidence[id] = { rank: +m[1], text: m[4].replace(/\*/g, '') };
+}
 
 const header = file => fs.readFileSync(file, 'utf8').split('\n').filter(l => l.startsWith('#')).map(l => l.replace(/^#\s*/, ''));
 const member = s => {
