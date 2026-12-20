@@ -81,7 +81,9 @@ For Champions regulations, an **Engine** selector in the top bar switches **Best
 
 Its card ranks a replay's actual play the same way the TS card does. The benchmark runs the same worker in Node (`scripts/rust-host.cjs`, `src/engine/rust-host.ts`, `npm run benchmark -- --engine rust`), so both engines are scored on identical positions.
 
-**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). It costs two searches, about 3 s on Fast.
+**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). The two searches run at once in two workers (the page keeps worker slots for this), so preview takes about as long as one search.
+
+**Opponent's likely plays on the Rust card.** While its search runs, a second worker answers the `policy` op for the opponent: how people tend to play in this spot, mapped to our labels by what they do. That fills the same panel the Stockvish card has, at no extra wait.
 
 **Human-play prior for Stockvish's search.** When the build has the Engine's `policy` op, the page asks it for both sides' human-model distributions (no search, so quick) and sends them with the move job. The server maps them to our labels: our side by choice string, the opponent's by what they do in words (`priorFromPolicy`, `actionWords`). The search then blends the opponent's equilibrium mix 30/70 with that model (`PRIOR_WEIGHTS`; see [BENCHMARKS.md](BENCHMARKS.md#human-play-prior-in-the-ts-search)), and the card says so. Older builds would treat an unknown op as a request for a review. So the build publishes the ops its worker answers in `engine/features.json` (the desktop server computes it on the fly), and the page only asks when `policy` is listed. The same file is the page's check that a build exists at all.
 
@@ -164,7 +166,7 @@ Choices:
   - Scores all 90 × 90 bring/lead pairs with a 1-on-1 damage/speed matrix.
   - Solves that matrix game, then plays simulated games between the best candidates.
 - **Team finder (`teamfinder.ts`).**
-  - Metagame teams are sampled by teammate lift.
+  - The metagame is up to half real teams: the most recent tournament top cuts for the regulation (`teambuilder/meta/events`, newest first, no repeats, each Pokémon as its Mega forme when it Mega Evolved in that run). Their Pokémon join the candidate pool even when usage stats rank them low. The rest are sampled by teammate lift. The two kinds alternate, so the simulated games cover both, and results name the event teams ("Tzegu's team (1st)").
   - A pool-wide matchup table feeds a fast fitness score.
   - Several beam searches are each anchored on a different popular Pokémon, so results don't all collapse to one core.
   - A diversity filter keeps finalists sharing fewer than 4 members. Finalists then play simulated games.

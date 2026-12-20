@@ -14,7 +14,7 @@ Supported regulations: every current Showdown VGC format from 2024 on. That incl
 
 ## In the browser (no install)
 
-Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/vgc-engine/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
+Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/stockvish/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
 
 - **First load** downloads about 6 MB (the simulator and engine, about 1 MB compressed), plus about 1 MB of usage stats per regulation.
 - **Speed.** Searches run on up to 6 threads (2 on devices with 4 GB of memory or less), so **Deep** is slower than on the desktop app with all its cores.
@@ -28,8 +28,8 @@ Stockvish also runs entirely in the browser, from the project site's [`/app/`](h
 You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
 
 ```bash
-git clone https://github.com/hanktwichell/vgc-engine.git
-cd vgc-engine/app
+git clone https://github.com/hanktwichell/stockvish.git
+cd stockvish/app
 npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
 npm start        # opens http://localhost:3000 in your browser
 ```
@@ -50,10 +50,10 @@ Pick a **Regulation** and a **Search depth** (Fast / Normal / Deep) in the top b
 
 Click **Find best teams**. You can optionally name Pokémon to build around or leave out. Each result shows:
 
-- its win rate against simulated metagame teams
+- its win rate against the metagame: recent tournament top-cut teams (when the Teams project has event results for the regulation) plus teams sampled from usage stats
 - its speed control, Fake Out, Intimidate, redirection and weather cores
 - shared weaknesses
-- its best and worst matchups
+- its best and worst matchups, naming the tournament teams (e.g. "Tzegu's team (1st)")
 - a Showdown export
 
 **Use as my team** loads a result into the Battle Assistant.
@@ -131,7 +131,7 @@ What the numbers mean:
 | Player review | `src/engine/profile.ts` | Reviews a player's recent games and groups their mistakes into patterns. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
-| Team finder | `src/engine/teamfinder.ts` | Models the metagame as usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |
+| Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 

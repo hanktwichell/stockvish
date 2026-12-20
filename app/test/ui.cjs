@@ -149,6 +149,8 @@ async function waitForServer() {
       const rec = await page.locator('#move-results .recommend').innerText();
       assert.ok(rec.trim() && !/^move \d/.test(rec), `Rust engine's play has our labels: ${rec}`);
       assert.ok(await page.locator('#move-results .replay-compare').count(), 'Rust card ranks the replay play');
+      const oppRows = await page.locator('#move-results h3:has-text("Opponent") + table tr').count();
+      assert.ok(oppRows > 1, "Rust card shows the opponent's likely plays (policy op)");
       console.log(`  rust engine: ${rec.split('\n').join(' / ')} (${await page.locator('#move-results p:has-text("Win chance")').first().innerText()})`);
       await page.selectOption('#engine', 'ts');
       await page.click('#best-move');

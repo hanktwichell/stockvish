@@ -139,7 +139,7 @@ async function main() {
   writeFileSync(indexPath, html
     .replace('<script src="app.js"></script>', '<script src="web-api.js"></script>\n  <script src="app.js"></script>')
     // On the project site the logo links back to the overview (site/ sits at /app/site/).
-    .replace(brand, '<a class="brand" href="../../" title="vgc-engine project home">$1</a>'));
+    .replace(brand, '<a class="brand" href="../../" title="Stockvish project home">$1</a>'));
 
   const result = await build({
     entryPoints: { 'api-worker': path.join(WEB_SRC, 'api-worker.ts'), 'sim-worker': path.join(WEB_SRC, 'sim-worker.ts') },

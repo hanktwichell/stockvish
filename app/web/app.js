@@ -587,7 +587,7 @@ async function findTeams() {
       </div>
       <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
     </div>`).join('') +
-    `<details class="card"><summary>Metagame teams used for testing</summary>${r.meta.map(t => `<div class="small">${t.map(esc).join(', ')}</div>`).join('')}</details>`;
+    `<details class="card"><summary>Metagame teams used for testing${(r.metaSource || []).some(Boolean) ? ` (${r.metaSource.filter(Boolean).length} from recent tournaments)` : ''}</summary>${r.meta.map((t, i) => `<div class="small">${t.map(esc).join(', ')}${r.metaSource?.[i] ? ` <span class="muted">— ${esc(r.metaSource[i])}</span>` : ' <span class="muted">— sampled from usage</span>'}</div>`).join('')}</details>`;
   $$('[data-copy]', out).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(r.teams[Number(b.dataset.copy)].paste); b.textContent = 'Copied'; }));
   $$('[data-use]', out).forEach(b => b.addEventListener('click', () => {
     $('#my-paste').value = r.teams[Number(b.dataset.use)].paste;
@@ -1133,20 +1133,44 @@ function canonicalChoice(choice, withTargets = true) {
   }).join(', ');
 }
 
-let rust = null;
-/** One question to the Rust worker; a new question while one runs restarts the worker. */
-function askRust(msg) {
-  if (rust?.busy) { rust.worker.terminate(); rust.reject(new Error('Cancelled')); rust = null; }
-  if (!rust) {
+/** What a joint choice does, in one spelling for both engines (src/engine/position-log.ts actionWords). */
+function actionWords(engineLabel) {
+  return engineLabel.split(',').map(part => {
+    const t = part.trim().split(/\s+/);
+    if (t[0] === 'switch') return 'switch ' + toID(t.slice(1).join(''));
+    const flags = [];
+    let target = '';
+    while (t.length > 1 && /^(-?\d+|mega|tera|terastallize)$/i.test(t[t.length - 1])) {
+      const x = t.pop().toLowerCase();
+      if (/^-?\d+$/.test(x)) target = x; else flags.push(x.startsWith('tera') ? 'tera' : x);
+    }
+    return [toID(t.join('')), target, ...flags.sort()].filter(Boolean).join(' ');
+  }).join(' | ');
+}
+
+/** Rust workers by slot: slot 0 answers the main question, slot 1 a second one in parallel (e.g. the opponent's preview). */
+const rustSlots = [];
+/** One question to a Rust worker; a new question to a busy slot restarts that worker. */
+function askRust(msg, slot = 0) {
+  let w = rustSlots[slot];
+  if (w?.busy) { w.worker.terminate(); w.reject(new Error('Cancelled')); w = rustSlots[slot] = null; }
+  if (!w) {
     const worker = new Worker(new URL('engine/worker.js', document.baseURI));
-    rust = { worker, busy: false };
-    worker.onmessage = e => { const r = rust; if (!r || !r.busy) return; r.busy = false; r.resolve(e.data); };
-    worker.onerror = e => { const r = rust; rust = null; worker.terminate(); r?.reject(new Error(e.message || 'The Rust engine failed to load.')); };
+    w = rustSlots[slot] = { worker, busy: false };
+    worker.onmessage = e => { const r = rustSlots[slot]; if (!r || r.worker !== worker || !r.busy) return; r.busy = false; r.resolve(e.data); };
+    worker.onerror = e => { const r = rustSlots[slot]; if (r?.worker === worker) rustSlots[slot] = null; worker.terminate(); r?.reject(new Error(e.message || 'The Rust engine failed to load.')); };
   }
   return new Promise((resolve, reject) => {
-    Object.assign(rust, { busy: true, resolve, reject });
-    rust.worker.postMessage(msg);
+    Object.assign(w, { busy: true, resolve, reject });
+    w.worker.postMessage(msg);
   });
+}
+/** Stop a slot's worker (a question that ran too long). */
+function killRust(slot = 0) {
+  const w = rustSlots[slot];
+  rustSlots[slot] = null;
+  w?.worker.terminate();
+  w?.reject?.(new Error('Stopped'));
 }
 
 const rustMs = () => ({ fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000);
@@ -1164,7 +1188,7 @@ async function humanPolicy() {
     // few seconds, and for the rest of the session if the answer isn't a policy.
     const ask = async who => {
       let timer;
-      const timeout = new Promise(res => { timer = setTimeout(() => { const r0 = rust; rust = null; r0?.worker.terminate(); r0?.reject?.(new Error('timeout')); res(null); }, 4000); });
+      const timeout = new Promise(res => { timer = setTimeout(() => { killRust(0); res(null); }, 4000); });
       const r = await Promise.race([askRust({ op: 'policy', who, id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, top: 30 }).catch(() => null), timeout]);
       clearTimeout(timer);
       if (!r || r.op !== 'policy' || r.error || !Array.isArray(r.policy)) { S.noPolicyOp = true; throw new Error('no policy op'); }
@@ -1217,13 +1241,16 @@ async function rustPreview() {
   let pos, theirs;
   const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms, async () => {
     pos = await api('/api/engine-preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team });
-    const mine = await askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 });
-    if (mine.error) return mine;
-    // The same preview from the opponent's chair: their likely picks, and the lead the board starts with.
+    // The same preview from the opponent's chair, in a second worker at the same time: their likely
+    // picks, and the lead the board starts with.
     const t = pos.theirs;
-    theirs = await askRust({ op: 'best', id: Date.now() + 1, log: t.log, request: t.request, ms, sheets: t.sheets, teams: t.teams, top: 10 });
+    const [mine, opp] = await Promise.all([
+      askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 }, 0),
+      askRust({ op: 'best', id: Date.now() + 1, log: t.log, request: t.request, ms, sheets: t.sheets, teams: t.teams, top: 10 }, 1).catch(e => ({ error: e.message })),
+    ]);
+    theirs = opp;
     return mine;
-  }, 2);
+  });
   if (!r) return;
   const pickList = (res, team) => (res.policy && res.policy.length ? res.policy : [[res.choice, 1]])
     .map(([c, p]) => ({ ...teamPick(c, team), mix: Math.round(p * 1000) / 10 }))
@@ -1261,12 +1288,28 @@ async function rustBestMove() {
   const out = $('#move-results');
   out.innerHTML = '';
   const ms = rustMs();
-  let pos;
+  let pos, oppPolicy;
   const r = await withRustProgress($('#move-progress'), $('#best-move'), ms, async () => {
     pos = await api('/api/engine-position', { board: engineBoard() });
-    return askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 30 });
+    const msg = { log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams };
+    // The opponent's likely plays from the Engine's model of human play, in a second worker meanwhile.
+    const opp = (S.rustOps || []).includes('policy')
+      ? askRust({ ...msg, op: 'policy', who: 'opp', id: Date.now() + 1, top: 30 }, 1).catch(() => null) : null;
+    const best = await askRust({ ...msg, op: 'best', id: Date.now(), ms, top: 30 }, 0);
+    oppPolicy = await opp;
+    return best;
   });
   if (!r) return;
+  // Merge the model's choices by our labels (several Showdown choices can read the same, e.g. targets).
+  const oppPlays = new Map();
+  for (const [, p, words] of (oppPolicy && !oppPolicy.error && oppPolicy.policy) || []) {
+    const labels = pos.wordsOpp[actionWords(words || '')];
+    if (!labels) continue;
+    const k = labels.join(' / ');
+    oppPlays.set(k, { labels, p: (oppPlays.get(k)?.p || 0) + p });
+  }
+  const oppTotal = [...oppPlays.values()].reduce((a, x) => a + x.p, 0);
+  const oppTop = [...oppPlays.values()].sort((a, b) => b.p - a.p).slice(0, 6);
   const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
   const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), p]));
   const chosen = canonicalChoice(r.choice);
@@ -1282,11 +1325,22 @@ async function rustBestMove() {
     ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
     <p>Win chance: <b>${pct(r.value)}</b></p>
     ${replayCompare({ best: rows })}
-    <h3>Your options</h3>
-    <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
-    ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
-    </table>
-    <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+    <div class="result-grid">
+      <div>
+        <h3>Your options</h3>
+        <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
+        ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
+        </table>
+        <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+      </div>
+      ${oppTop.length ? `<div>
+        <h3>Opponent's likely plays</h3>
+        <table><tr><th>Play</th><th class="num">Likelihood</th></tr>
+        ${oppTop.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${Math.round(o.p / oppTotal * 1000) / 10}%</td></tr>`).join('')}
+        </table>
+        <p class="muted small">How people tend to play here, from the Engine project's model of human play (no search).</p>
+      </div>` : ''}
+    </div>
   </div>`;
   out.scrollIntoView({ behavior: 'smooth' });
 }
