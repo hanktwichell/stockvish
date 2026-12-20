@@ -1,0 +1,100 @@
+/**
+ * Turning a parsed replay into engine inputs: full sets for each side, the Board for any turn from
+ * either player's point of view, and matching the engine's ranked plays against what was clicked.
+ * Used by the import endpoint and the benchmark.
+ */
+import { toID, type PokemonSet } from '../ps.ts';
+import type { SetFactory } from '../data/sets.ts';
+import type { ReplayData, ReplayAction, ReplayMonState } from '../data/replay.ts';
+import type { Board, MonBoard, SideBoard, StatusID } from './types.ts';
+
+/** Full sets per side: the open team sheet if the game had one, else the most likely sets given everything revealed. */
+export function inferReplaySets(r: ReplayData, f: SetFactory): [PokemonSet[], PokemonSet[]] {
+  const last = r.turns[r.turns.length - 1];
+  return [0, 1].map(s => {
+    if (r.sets[s]) return r.sets[s]!;
+    const used = new Set<string>();
+    return r.teams[s].map(species => {
+      const seen = last?.sides[s].mons.find(m => m.species === species);
+      const known = seen ? { item: seen.known.item || undefined, ability: seen.known.ability || undefined, moves: seen.known.moves, teraType: seen.known.tera || undefined } : {};
+      // Infer from the battle forme when it has its own usage entry (Zamazenta-Crowned, Megas).
+      const forme = seen && seen.forme !== species && f.entriesFor(seen.forme).length ? seen.forme : species;
+      let set: PokemonSet;
+      try { set = f.likelySet(forme, known, used); } catch { set = f.likelySet(species, {}, used); }
+      if (set.item) used.add(toID(set.item));
+      return set;
+    });
+  }) as [PokemonSet[], PokemonSet[]];
+}
+
+const baseId = (name: string) => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i, ''));
+/** Same Pokémon, allowing for formes (Floette vs Floette-Eternal, Charizard-Mega-Y vs Charizard). Species Clause makes this safe within a side. */
+const samePokemon = (a: string, b: string) => {
+  const x = baseId(a), y = baseId(b);
+  return x === y || x.startsWith(y) || y.startsWith(x);
+};
+
+function monBoard(m: ReplayMonState | undefined, species: string, set: PokemonSet | undefined, withSet: boolean, seenCount: number): MonBoard {
+  if (!m || !m.brought) {
+    return { species, hp: 100, slot: null, brought: seenCount >= 4 ? false : undefined, set: withSet ? set : undefined, known: m ? knownOf(m) : undefined };
+  }
+  const fx = m.fx;
+  const out: MonBoard = {
+    species, hp: m.fainted ? 0 : m.hp, status: (m.status || '') as StatusID, fainted: m.fainted, slot: m.slot, brought: true,
+    boosts: Object.fromEntries(Object.entries(m.boosts).filter(([, v]) => v)), itemConsumed: m.itemConsumed, mega: m.mega, tera: m.tera,
+    protectedLastTurn: m.protectedLastTurn, notFirstTurn: m.notFirstTurn,
+  };
+  if (withSet) out.set = set; else out.known = knownOf(m);
+  if (fx.encoreMove) out.encore = { move: fx.encoreMove, turns: fx.encoreTurns || 3 };
+  if (fx.subHp > 0) out.substituteHp = fx.subHp;
+  if (fx.perish > 0) out.perishCount = fx.perish;
+  if (fx.taunt > 0) out.taunted = fx.taunt;
+  if (fx.disabledMove) out.disabled = { move: fx.disabledMove, turns: fx.disabledTurns || 4 };
+  if (fx.chargingMove) out.charging = { move: fx.chargingMove, target: fx.chargingTarget || 1 };
+  for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging'] as const) if (fx[k]) out[k] = true;
+  return out;
+}
+function knownOf(m: ReplayMonState) {
+  return { item: m.known.item || undefined, ability: m.known.ability || undefined, moves: m.known.moves };
+}
+
+/** The board at the start of `turn` (1-based) as `me` (0 = p1, 1 = p2) sees it. */
+export function boardFromReplay(r: ReplayData, turn: number, me: 0 | 1, sets: [PokemonSet[], PokemonSet[]], sheets: 'open' | 'closed', formatId = r.formatId): Board {
+  const snap = r.turns[turn - 1];
+  // You know which 4 you brought, so your side's "brought" comes from the whole game, not just this turn.
+  const last = r.turns[r.turns.length - 1];
+  const side = (s: 0 | 1, withSets: boolean): SideBoard => {
+    const ss = snap.sides[s];
+    const everBrought = new Set(s === me ? last.sides[s].mons.filter(m => m.brought).map(m => m.species) : []);
+    const seen = new Set([...ss.mons.filter(m => m.brought).map(m => m.species), ...everBrought]).size;
+    return {
+      tailwind: ss.tailwind, reflect: ss.reflect, lightScreen: ss.lightScreen, auroraVeil: ss.auroraVeil,
+      mons: r.teams[s].map((species, i) => {
+        const m = ss.mons.find(x => x.species === species);
+        const out = monBoard(m, species, sets[s][i], withSets, seen);
+        if (everBrought.has(species) && !m?.brought) out.brought = true;
+        return out;
+      }),
+    };
+  };
+  return {
+    formatId, sheets, leadTurn: false, turn: snap.turn, field: { ...snap.field },
+    mine: side(me, true), opp: side((1 - me) as 0 | 1, sheets === 'open'),
+  };
+}
+
+/** Does an engine label ("Charizard-Mega-Y: Mega Evolve + Heat Wave (spread)") describe a replay action? */
+export function labelMatches(label: string, x: ReplayAction): boolean {
+  const [who, ...rest] = label.split(': ');
+  if (!samePokemon(who, x.species)) return false;
+  const what = rest.join(': ');
+  if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo || '');
+  const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
+  if (!m || toID(m[3]) !== toID(x.move || '') || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
+  return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
+}
+
+/** Rank (0-based) of the played actions among the engine's plays, or -1 if absent. */
+export function rankOfPlayed(best: { labels: string[] }[], actions: ReplayAction[]): number {
+  return best.findIndex(a => actions.every(x => a.labels.some(l => labelMatches(l, x))));
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VGC game review</title>
+<meta name="claude:search" content="A game review tool for Pokémon VGC doubles (Champions, Regulation M-D): paste a Pokémon Showdown battle log and an engine replays every turn, charts each player's chance to win, and marks blunders, mistakes and inaccuracies beside the move it would have made. Like a chess engine's game analysis, for Showdown replays with open team sheets. White page with a yellow-highlighted key figure, a win-chance line chart and a turn-by-turn table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--slate:light-dark(#55616d,#9aa7b3);--line:light-dark(#dde3e8,#2a333c);--panel:light-dark(#f3f5f7,#182028);--yel:#ffd84a;--p1:light-dark(#1f5fbf,#6ea3ff);--p2:light-dark(#c0392b,#ff7a6b);--bad:light-dark(#c0392b,#ff7a6b);--mid:light-dark(#d9822b,#ffb35c);--soft:light-dark(#9a7d0a,#e8c94a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;margin:0 0 6px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 10px;max-width:70ch}
+.sub{color:var(--slate)}
+#chart{width:100%;height:clamp(220px,38vh,380px);display:block}
+#chart text{font:13px Manrope,system-ui,sans-serif;fill:var(--slate)}
+.finding{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.finding h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fig{padding:14px 16px;border-top:3px solid var(--line)}
+.fig b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+.fig.key{background:var(--yel);color:#101418;border-top-color:var(--yel)}
+.fig small{display:block;color:inherit;opacity:.8;font-size:14px}
+.p1{color:var(--p1)}.p2{color:var(--p2)}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;resize:vertical}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,button,label.file{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+label.file{display:inline-flex;align-items:center;cursor:pointer}
+label.file input{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.prog{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--ink)}
+#status{color:var(--slate);font-size:14px;margin-top:6px;min-height:1.4em}
+.drop{outline:3px dashed var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--slate);font-size:14px;border-bottom:2px solid var(--line);padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:center;gap:8px}
+.bar i{display:block;height:10px;border-radius:2px;background:var(--line)}
+.v-blunder{color:var(--bad);font-weight:700}.v-mistake{color:var(--mid);font-weight:700}.v-inaccuracy{color:var(--soft);font-weight:600}
+i.blunder{background:var(--bad)}i.mistake{background:var(--mid)}i.inaccuracy{background:var(--soft)}
+.same{color:var(--slate)}
+.teams{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--slate);font-size:14px;margin-top:4px}
+.note{font-size:14px;color:var(--slate)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:700px){.finding{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--slate)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>VGC game review</h1>
+  <p class="sub" id="lede">Player 1's chance to win, turn by turn, with every choice checked by the engine.</p>
+  <div class="teams" id="teams"></div>
+  <svg id="chart" role="img" aria-label="Player 1's chance to win by turn"></svg>
+  <div class="finding">
+    <div>
+      <h2 id="finding">Loading the sample game…</h2>
+      <p class="note" id="which"></p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Review a game</h2>
+  <form id="f">
+    <div>
+      <textarea id="log" placeholder="Paste a Showdown battle log here (open the replay, add .log to its address, copy all), or drop a saved replay file on this box."></textarea>
+      <div class="prog"><i id="bar"></i></div>
+      <div id="status"></div>
+    </div>
+    <div class="ctl">
+      <label class="file">Open a file<input type="file" id="file" accept=".html,.htm,.log,.txt,.json"></label>
+      <select id="ms" aria-label="Thinking time per player per turn">
+        <option value="300">Quick (0.3 s a turn)</option>
+        <option value="1000" selected>Standard (1 s)</option>
+        <option value="3000">Deep (3 s)</option>
+      </select>
+      <button class="go" id="go" type="submit">Review</button>
+    </div>
+  </form>
+  <p class="note" style="margin-top:12px">Works on games that show both teams (Showdown's Bo3 formats, open team sheets), Champions VGC Regulation M-D. Everything runs in your browser; nothing is uploaded.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Turn by turn</h2>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th>Turn</th><th>Player</th><th>P1 win</th><th>Played</th><th>Cost</th><th>Engine's choice</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p class="note">How to read it. Win chance is player 1's, with both sides playing well from that turn on. Cost is how many points of win chance a choice gave up against the engine's best one, judged against the opponent's likely play (a model of ladder players' habits). Blunder: 15 points or more; mistake: 7; inaccuracy: 3; smaller differences are within the engine's noise. The review knows the four Pokémon each player brought, which neither player knew at the time, and takes HP from the log's percentages, so damage rolls can be off by a point.</p>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

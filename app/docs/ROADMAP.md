@@ -1,0 +1,55 @@
+# Stockvish roadmap
+
+This is a living plan. Move items between sections as they land or get reprioritized, and record the reasoning behind decisions in [DESIGN.md](DESIGN.md).
+
+## Done
+
+- Team Finder for every VGC regulation from 2024 on (Champions Reg M-B/M-C/M-D, SV Reg G/I), with restricted limits.
+- Team preview: bring-4 and lead, the opponent's likely picks, and a 1-on-1 matchup grid.
+- Best move for any board state, with open or closed team sheets, a Nash mix and win chances.
+- Board effects: Encore, Substitute, Perish Song, Taunt, Disable, confusion, Leech Seed, Salt Cure, Yawn, Throat Chop, charging two-turn moves and recharge. All are enforced by the engine.
+- Stockvish branding: logo A in the header, icon B as favicon, Apple touch icon and installable PWA.
+- Live **Damage & speed** panel under the board:
+  - Every active matchup, with damage ranges, KO chances and "if Mega" / "if Tera" variants.
+  - The speed order, with Mega Speed, closed-sheet max Speed, priority moves and ties.
+- **Replay / battle-log import:**
+  - Load any turn of a Showdown game onto the board, with inferred sets.
+  - Compare the engine's pick with what the player clicked.
+- Browser test of the main flows (`npm run test:ui`).
+- **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
+- **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.
+- **Game review** ("Stockvish analysis"): every turn of a replay graded from Best to Blunder, with an accuracy score.
+- **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
+- **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
+- **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
+- **Why this play:** the calc and speed facts behind each recommended action.
+- **Crits toggle** in the damage panel.
+- **Saved teams** in the browser, per regulation.
+- **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
+
+## Next up
+
+1. **Raise benchmark agreement further.**
+   - Tune `stallFactor`, the threat weight and the lookahead sizes with `VGC_TUNE` sweeps.
+   - Use a larger replay set (30+ games) and Reg I as well, so differences of a few points stop being noise.
+   - Try 2 seeds per lookahead cell on `fast` now that common random numbers make them cheap to compare.
+2. **Player review follow-ups.**
+   - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
+
+## Later
+
+- **Damage panel follow-ups:**
+  - Let a user pin an opponent's set for the whole match.
+- **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.
+- **Deeper lookahead** in endgames (3+ turns when few Pokémon remain), for Perish Song endgames, Trick Room turn counts and Protect stalling.
+- **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.
+- **Learning the opponent's strategy** from an imported log: shift the opponent's mix toward what this player has done so far.
+- **Better win chances:** calibrate the playout policy against replay outcomes, so the reported chances become closer to real odds.
+- **Team Finder:** lock a core, then fill the rest. Add "teams that beat X". Export a ladder-ready Showdown paste with EV/SP explanations.
+- **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node.
+
+## Ideas parking lot
+
+- "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
+- Opponent notes (sets and habits seen), stored locally next to saved teams.
+- Mobile layout for checking plays between games at events.

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champions Reg M-D team ratings</title>
+<meta name="claude:search" content="A ranked leaderboard of Pokémon Champions VGC Regulation M-D doubles teams, rated by a battle simulator that plays each team against 17 real tournament lists under six AI pilot styles. Each row shows the six Pokémon, the overall win rate as a bar and the win rate under each pilot style, and opens to full sets with a copyable Showdown paste. Also a matchup grid, method notes and an update log, like a tier list or power ranking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#ece8e2);--mute:light-dark(#5d5852,#a59d93);--rule:light-dark(#111,#ece8e2);--hair:light-dark(#cfcac3,#3a3530);--brick:#c8371e;--good:light-dark(#2e6f8e,#6fb3d2);--bad:light-dark(#c8371e,#e8664f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:.2em 0 .35em;max-width:20ch;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 .4em}
+p{max-width:68ch;margin:.4em 0}
+.kicker{color:var(--mute);font-weight:500;margin:0}
+.lede{font-size:18px;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:3px solid var(--rule);margin-top:28px}
+.fig{padding:14px 16px 6px 0;border-bottom:1px solid var(--hair)}
+.fig b{display:block;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.1}
+.fig span{color:var(--mute);font-size:14px}
+.fig.hot b{color:var(--brick)}
+.bar-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--rule);padding-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.legend{color:var(--mute);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:8px;vertical-align:middle;margin-right:6px}
+#board{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--hair)}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,280px) 4.2em;gap:8px 18px;align-items:center;width:100%;padding:14px 0;cursor:pointer}
+.row>button:focus-visible{outline:3px solid var(--brick);outline-offset:-3px}
+.row:hover{background:light-dark(#efece8,#1d1a17)}
+.rk{font-size:26px;font-weight:800;text-align:right;padding-right:4px}
+.row.ours .rk{color:var(--brick)}
+.nm{font-weight:700;font-size:17px;line-height:1.25}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brick);border:1.5px solid var(--brick);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px}
+.mons{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.mon{font-size:13px;padding:1px 8px 1px 6px;border-radius:4px;background:var(--panel);border:1px solid var(--hair);white-space:nowrap}
+.mon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--t,#999);margin-right:5px;vertical-align:1px}
+.mon.mg{font-weight:700}
+.bars{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:5.8em minmax(0,1fr) 2.6em;align-items:center;gap:8px}
+.track{position:relative;height:10px;background:light-dark(#d9d4cd,#2c2824)}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--mute)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.ci{position:absolute;top:4px;height:2px;background:var(--brick)}
+.bar b{color:var(--ink);font-weight:700;text-align:right}
+.pil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:6px}
+.pil span{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--ink);padding:1px 0 2px;line-height:1.2}
+.pil small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.avg{font-size:24px;font-weight:800;text-align:right}
+.avg small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.detail{padding:4px 0 26px calc(3em + 18px)}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin:8px 0 14px}
+.set{background:var(--panel);border:1px solid var(--hair);padding:10px 12px;font-size:14px;line-height:1.45}
+.set h4{margin:0 0 2px;font-size:16px}
+.set .meta{color:var(--mute)}
+.set ul{margin:6px 0 0;padding-left:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 28px;font-size:15px}
+.facts h5{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:500}
+.facts ol{margin:0;padding-left:20px}
+.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--brick);color:#fff;border-radius:6px;cursor:pointer;margin-top:12px}
+pre{background:var(--panel);border:1px solid var(--hair);padding:12px;font-size:13px;max-height:260px;overflow:auto;margin:8px 0 0}
+.grid-band{background:var(--panel)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;text-align:center}
+thead th{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--mute);white-space:nowrap;font-size:13px;vertical-align:bottom;text-align:left}
+tbody th{text-align:left;font-weight:700;padding-right:14px;min-width:10em;max-width:18em;line-height:1.25}
+td{min-width:44px;font-weight:700}
+table.plain thead th{writing-mode:horizontal-tb;transform:none;white-space:normal;vertical-align:bottom;text-align:center;min-width:5em}
+table.plain thead th:first-child,table.plain tbody th{text-align:left}
+.mx{font-size:13px;margin-top:6px}
+.mx td,.mx th{padding:4px 6px}
+.mx thead th{writing-mode:horizontal-tb;transform:none;text-align:center;font-size:12px}
+.mx tbody th{font-weight:500;min-width:12em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 48px}
+.log{list-style:none;margin:0;padding:0;border-top:3px solid var(--rule)}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.log time{font-weight:700}
+footer{color:var(--mute);font-size:14px}
+a{color:inherit}
+@media(max-width:760px){
+.row>button{grid-template-columns:2.2em minmax(0,1fr) 3.6em}
+.bars{grid-column:2/4;grid-row:2}
+.detail{padding-left:0}
+.rk{font-size:22px}
+.log li{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<p class="kicker"><a id="home" href="../" hidden>← Stockvish</a> Pokémon Champions · VGC Regulation M-D doubles · <span id="upd"></span></p>
+<h1 id="title">Reg M-D team ratings</h1>
+<p class="lede" id="lede">Every team below played the same 17 real tournament lists in a doubles battle simulator, under six AI pilot styles. Teams are ranked by their win rate across all of them.</p>
+<div class="figs" id="figs"></div>
+</div>
+</header>
+
+<main>
+<section class="band" style="padding-top:0" aria-labelledby="board-h">
+<div class="wrap">
+<div class="bar-top">
+<div>
+<h2 id="board-h">Leaderboard</h2>
+<div class="legend"><span><i style="background:var(--ink)"></i>Win rate, all pilots</span><span><i style="background:var(--brick);height:3px"></i>95% range</span><span>Dashed line: 50%</span></div>
+<p class="legend" style="margin:6px 0 0;display:block">Cells: win rate when each pilot style plays the team — <b>G</b>reedy, <b>L</b>ookahead, <b>A</b>ggressive, <b>C</b>autious, <b>M</b>inimax, <b>E</b>rratic. Blue = better than the average team under that style, red = worse.</p>
+</div>
+<div style="display:grid;gap:8px;justify-items:end">
+<div class="seg" role="group" aria-label="Rank by">
+<button id="s-wr" aria-pressed="true">Win rate</button>
+<button id="s-bt" aria-pressed="false">Strength-adjusted</button>
+<button id="s-top" aria-pressed="false">vs strongest lists</button>
+</div>
+<div class="seg" role="group" aria-label="Show">
+<button id="f-all" aria-pressed="true">All teams</button>
+<button id="f-ours" aria-pressed="false">Engine-built</button>
+<button id="f-lists" aria-pressed="false">Tournament lists</button>
+</div>
+</div>
+</div>
+<ol id="board"></ol>
+<p style="color:var(--mute);font-size:14px;margin-top:14px">Open a team for its six sets, a paste you can import into Showdown, and its worst matchups. “Engine-built” teams were made with this engine's damage calculator and spread optimizer; the others are real lists from Reg M-D events.</p>
+</div>
+</section>
+
+<section class="band grid-band" aria-labelledby="grid-h">
+<div class="wrap">
+<h2 id="grid-h">Engine-built teams against each tournament list</h2>
+<p>Win rate of each engine-built team against each list, all pilot styles. Blue is a winning matchup, red a losing one.</p>
+<div class="scroll" style="margin-top:16px"><table id="grid"></table></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="sos-h">
+<div class="wrap">
+<h2 id="sos-h">Against the strong part of the meta</h2>
+<p>All teams play the same 17 lists, but some lists are weak in this simulator, and a team can pile up wins against them. So each team is also rated three other ways: <b>strength-adjusted</b> (a Bradley-Terry rating from every game between the 23 teams, shown as the expected win rate against the average list, so a win over a strong list counts for more), its win rate against the <b>strongest and weakest halves</b> of the gauntlet, and a <b>meta-weighted</b> win rate that counts each list by how common its Pokémon are in tournaments.</p>
+<p id="sos-note"></p>
+<div class="scroll" style="margin-top:12px"><table id="sos" class="plain"></table></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="ho-h" id="ho-band" hidden>
+<div class="wrap">
+<h2 id="ho-h">Out of sample: teams the engine never saw</h2>
+<p>The 17 gauntlet lists are what the engine-built teams were tuned against, so they could be overfit to them. As a check, every team also plays real tournament teams that no team was ever tuned against. Their items, abilities, natures and moves come from open team sheets; their Stat Point spreads are guessed. If our teams were only good against the gauntlet, they would lose their lead here.</p>
+<div id="ho-sets"></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="how-h">
+<div class="wrap">
+<h2 id="how-h">How the ratings are made, and how far to trust them</h2>
+<div class="cols">
+<div>
+<p><b>The games.</b> A purpose-built doubles simulator with the Champions rules: level 50, Stat Points, one Mega per battle, bring six pick four, Champions paralysis, sleep and freeze. Each pairing is played <span id="pp"></span> times, spread over the pilot styles below.</p>
+<p><b>Six pilot styles.</b> Every pairing's games are split evenly over every combination of six AI styles, so each team is played by, and against, each of them. All of them prepare each matchup at team preview by solving the bring and lead choice as a game, so picks aren't predictable. <span id="pstr"></span></p>
+<div class="scroll"><table id="pilots" style="margin-top:6px"></table></div>
+</div>
+<div>
+<p><b>The caveat.</b> For the 15 lists with a recorded real win rate, the simulator's rating does not predict their real result: <span id="val"></span>. Real results mix team strength with player skill, and the AI pilots are far weaker than good players, especially with double weather, redirection and Trick Room.</p>
+<p><b>So read this as</b> a stress test under equal, mediocre piloting: good for spotting bad matchups and comparing versions of one team, not a forecast of tournament results.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="log-h">
+<div class="wrap">
+<h2 id="log-h">Updates</h2>
+<ul class="log" id="log"></ul>
+<footer style="margin-top:24px">Built from the vgc-engine repository: simulator results in <code>results/</code>, team guides in <code>docs/TEAMS.md</code>. Real tournament win rates are from Pikalytics' Champions tournament data.</footer>
+</div>
+</section>
+</main>
+
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TYPE = { Normal: '#9a9a7a', Fire: '#e0702a', Water: '#4a7fe0', Grass: '#5aa64a', Electric: '#e8c22a', Ice: '#6cc4c4', Fighting: '#b8322a', Poison: '#9a46a0', Ground: '#c9a24e', Flying: '#9488e8', Psychic: '#e8527a', Bug: '#9aaa22', Rock: '#b09a3a', Ghost: '#6a5a96', Dragon: '#6a3ae8', Dark: '#6a5a4a', Steel: '#a8a8c0', Fairy: '#e090b0' };
+const pct = v => (+v).toFixed(1);
+const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
+$('upd').textContent = 'updated ' + date(D.updated);
+$('title').textContent = top.ours ? `${top.name} is the engine's top team` : `${top.name} tops the engine's ratings`;
+$('lede').textContent = `Every team below played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under ${D.pilots.length} AI pilot styles, and is ranked by its win rate across all of them. ` +
+	(top.ours ? '' : `The best engine-built team, ${bestOurs.name}, is #${bestOurs.rank} at ${pct(bestOurs.wr)}%.`);
+$('figs').innerHTML = [
+	[pct(top.wr) + '%', `#1: ${top.name}`, true],
+	[pct(bestOurs.wr) + '%', `Best engine-built: ${bestOurs.name} (#${bestOurs.rank})`],
+	[T.length, 'Teams rated'],
+	[D.games.toLocaleString('en-US'), 'Simulated games'],
+].map(([b, s, hot]) => `<div class="fig${hot ? ' hot' : ''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('pp').textContent = D.perPair;
+$('val').textContent = `Spearman ρ = ${D.validation.spearman}, where 1 would be a perfect match`;
+const PIL = { greedy: ['Greedy', 'takes the best-scoring pair of moves'], lookahead: ['Lookahead', "simulates each option against the opponent's likely replies"], aggressive: ['Aggressive', 'hits hard, rarely Protects or switches, doubles into one target'], cautious: ['Cautious', 'Protects and switches out of bad matchups more'], minimax: ['Minimax', "assumes the opponent finds its best reply"], erratic: ['Erratic', 'picks among the good options, like an average ladder player'] };
+const pname = p => PIL[p]?.[0] ?? p;
+{ const srt = [...D.pilots].sort((x, y) => y.wr - x.wr), hi = srt.slice(0, 2), lo = srt.slice(2);
+  $('pstr').textContent = `The ${hi.map(p => pname(p.name).toLowerCase()).join(' and ')} pilots win ${Math.round(Math.min(...hi.map(p => p.wr)))}–${Math.round(Math.max(...hi.map(p => p.wr)))}% against the pool and the others ${Math.round(Math.min(...lo.map(p => p.wr)))}–${Math.round(Math.max(...lo.map(p => p.wr)))}%, so every team scores higher when a stronger style plays it. The leaderboard cells therefore compare each team with the average team under the same style.`; }
+$('pilots').innerHTML = `<thead><tr><th style="writing-mode:horizontal-tb;transform:none;text-align:left">Style</th><th style="writing-mode:horizontal-tb;transform:none">Win rate</th><th style="writing-mode:horizontal-tb;transform:none">Protect</th><th style="writing-mode:horizontal-tb;transform:none">Switch</th><th style="writing-mode:horizontal-tb;transform:none;text-align:left">Plays like</th></tr></thead>
+<tbody>${D.pilots.map(p => `<tr><th scope="row" style="min-width:6em">${esc(pname(p.name))}</th><td>${pct(p.wr)}%</td><td style="font-weight:500">${esc(p.protect)}%</td><td style="font-weight:500">${esc(p.switch)}%</td><td style="text-align:left;font-weight:500;min-width:16em">${esc(PIL[p.name]?.[1] ?? '')}</td></tr>`).join('')}</tbody>`;
+
+const bar = (label, s) => `<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${s.wr}%"></div><div class="ci" style="left:${s.ci[0]}%;width:${s.ci[1] - s.ci[0]}%"></div></div><b>${pct(s.wr)}</b></div>`;
+const tint = v => { const x = Math.abs(v - 50) * 2; return `background:color-mix(in oklab, ${v >= 50 ? 'var(--good)' : 'var(--bad)'} ${Math.round(x * 0.8)}%, transparent)${x > 55 ? ';color:#fff' : ''}`; };
+const pilotCells = t => `<span class="pil">${D.pilots.map(p => { const v = t.pilots[p.name], f = D.field[p.name]; return `<span style="${tint(50 + 2 * (v - f))}" title="${esc(pname(p.name))} pilot: ${pct(v)}% (average team: ${pct(f)}%)"><small>${esc(pname(p.name)[0])}</small>${Math.round(v)}</span>`; }).join('')}</span>`;
+const mons = t => t.members.map(m => `<span class="mon${m.mega ? ' mg' : ''}" style="--t:${TYPE[m.types[0]] ?? '#999'}" title="${esc(m.types.join(' / '))}">${esc(m.mega ? m.mega : m.species)}</span>`).join('');
+const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
+	${t.note ? `<p>${esc(t.note)}</p>` : ''}
+	<div class="sets">${t.members.map(m => `<div class="set"><h4>${esc(m.species)}</h4><div class="meta">@ ${esc(m.item || 'no item')} · ${esc(m.ability)} · ${esc(m.nature)}</div><ul>${m.moves.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+	<div class="facts">
+		<div><h5>Worst matchups</h5><ol>${t.worst.map(w => `<li>${esc(w.name)}: ${esc(w.wr)}%</li>`).join('')}</ol></div>
+		<div><h5>${t.ours ? 'Real-world evidence' : 'Real tournament win rate'}</h5><p style="margin:0">${t.ours ? esc(t.evidence ?? 'None recorded.') : t.realWR != null ? esc(t.realWR) + '% (Pikalytics)' : 'Not recorded (top-cut or winning list).'}</p></div>
+	</div>
+	<h5 style="margin:16px 0 0;font-size:14px;color:var(--mute);font-weight:500">Every matchup, by the pilot style playing this team (opponents strongest first)</h5>
+	<div class="scroll"><table class="mx"><thead><tr><th style="text-align:left">Opponent</th><th>Strength</th><th>All</th>${D.pilots.map(p => `<th title="${esc(pname(p.name))}">${esc(pname(p.name)[0])}</th>`).join('')}</tr></thead>
+	<tbody>${t.sos.opps.map(o => `<tr><th scope="row">${esc(nameOf(o.id))}</th><td style="font-weight:500">${pct(o.strength)}</td>${cellv(o.wr)}${o.pilots.map(cellv).join('')}</tr>`).join('')}</tbody></table></div>
+	<button class="copy" data-copy="${esc(t.id)}">Copy Showdown paste</button>
+	<pre>${esc(t.paste)}</pre>
+</div>`;
+
+const nameOf = id => (T.find(x => x.id === id)?.name) ?? id;
+const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.round(v)}</td>`;
+let filter = 'all', sortBy = 'wr';
+const SORT = { wr: [t => t.wr, 'win rate'], bt: [t => t.sos.bt, 'strength-adj.'], top: [t => t.sos.top, 'vs strongest'] };
+const draw = () => {
+	const key = SORT[sortBy][0];
+	const ranked = [...T].sort((a, b) => key(b) - key(a));
+	ranked.forEach((t, i) => t.shown = i + 1);
+	const rows = ranked.filter(t => filter === 'all' || (filter === 'ours') === t.ours);
+	$('board').innerHTML = rows.map(t => `<li class="row${t.ours ? ' ours' : ''}">
+		<button aria-expanded="false" aria-controls="d-${esc(t.id)}" data-id="${esc(t.id)}">
+			<span class="rk">${t.shown}</span>
+			<span><span class="nm">${esc(t.name)}</span>${t.ours ? '<span class="tag">Engine-built</span>' : ''}<span class="mons">${mons(t)}</span></span>
+			<span class="bars">${bar('All pilots', t)}${pilotCells(t)}</span>
+			<span class="avg">${pct(key(t))}<small>${SORT[sortBy][1]}</small></span>
+		</button>${detail(t)}</li>`).join('');
+};
+draw();
+for (const [id, f] of [['f-all', 'all'], ['f-ours', 'ours'], ['f-lists', 'lists']]) $(id).addEventListener('click', () => {
+	filter = f;
+	for (const b of document.querySelectorAll('[id^="f-"]')) b.setAttribute('aria-pressed', b.id === id);
+	draw();
+});
+for (const [id, f] of [['s-wr', 'wr'], ['s-bt', 'bt'], ['s-top', 'top']]) $(id).addEventListener('click', () => {
+	sortBy = f;
+	for (const b of document.querySelectorAll('[id^="s-"]')) b.setAttribute('aria-pressed', b.id === id);
+	draw();
+});
+{
+	const byBt = [...T].sort((a, b) => b.sos.bt - a.sos.bt);
+	$('sos').innerHTML = `<thead><tr><th>Team</th><th>Win rate, all lists</th><th>Strength-adjusted</th><th>vs strongest half</th><th>vs weakest half</th><th>Meta-weighted</th>${D.pilots.map(p => `<th title="win rate vs the strongest half when ${esc(pname(p.name))} plays the team (rank among all teams)">vs strongest, ${esc(pname(p.name).toLowerCase())}</th>`).join('')}</tr></thead>
+	<tbody>${byBt.map(t => `<tr${t.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${t.sos.btRank}. ${esc(t.name)}</th><td>${pct(t.wr)}</td>${cellv(t.sos.bt)}${cellv(t.sos.top)}${cellv(t.sos.bottom)}${cellv(t.sos.weighted)}${D.pilots.map(p => `<td style="${tint(t.sos.pilots[p.name].top)}">${Math.round(t.sos.pilots[p.name].top)}<small style="display:block;font-weight:500;font-size:11px">#${t.sos.pilots[p.name].rank}</small></td>`).join('')}</tr>`).join('')}</tbody>`;
+	$('sos-note').textContent = D.sosNote ?? '';
+}
+$('board').addEventListener('click', async e => {
+	const c = e.target.closest('[data-copy]');
+	if (c) {
+		const t = T.find(x => x.id === c.dataset.copy);
+		try { await navigator.clipboard.writeText(t.paste); c.textContent = 'Copied'; } catch { c.textContent = 'Copy failed: select the text below'; }
+		setTimeout(() => c.textContent = 'Copy Showdown paste', 2000);
+		return;
+	}
+	const b = e.target.closest('button[data-id]');
+	if (!b) return;
+	const d = $('d-' + b.dataset.id), open = b.getAttribute('aria-expanded') === 'true';
+	b.setAttribute('aria-expanded', !open);
+	d.hidden = open;
+});
+
+const cell = v => `<td style="${tint(v)}">${Math.round(v)}</td>`;
+if (D.holdouts?.length) {
+	$('ho-band').hidden = false;
+	$('ho-sets').innerHTML = D.holdouts.map(H => `<h3 style="margin-top:20px">${esc(H.title)} (${H.lists.length})</h3>
+	<p>${esc(H.note)}</p>
+	<div class="scroll" style="margin-top:12px"><table class="plain"><thead><tr><th>Team</th><th>vs these lists</th><th>Main rating</th>${H.lists.map(l => `<th title="${esc(l.name)}">${esc(l.short)}</th>`).join('')}</tr></thead>
+	<tbody>${H.rows.map((r, i) => `<tr${r.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${i + 1}. ${esc(r.name)}</th>${cellv(r.wr)}<td>${r.gauntlet == null ? '—' : pct(r.gauntlet)}</td>${H.lists.map(l => cell(r.per[l.id])).join('')}</tr>`).join('')}</tbody></table></div>
+	<ul style="margin-top:12px;font-size:13px">${H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('')}</ul>`).join('');
+}
+
+// On the Stockvish site (served at /teams/), link back to the overview.
+if (/\/teams\/(index\.html)?$/.test(location.pathname)) $('home').hidden = false;
+$('log').innerHTML = D.changelog.map(c => `<li><time>${esc(date(c.date))}</time><span>${esc(c.text)}</span></li>`).join('');
+
+addEventListener('claude:export', e => e.detail.setRows('#board', T.map(t => ({
+	Rank: t.rank, Team: t.name, 'Engine-built': t.ours ? 'yes' : 'no', Pokémon: t.members.map(m => m.mega ?? m.species).join(', '),
+	'Win rate': pct(t.wr), 'Strength-adjusted': pct(t.sos.bt), 'vs strongest half': pct(t.sos.top), 'Meta-weighted': pct(t.sos.weighted), ...Object.fromEntries(D.pilots.map(p => [`${pname(p.name)} pilot WR`, pct(t.pilots[p.name])])), 'Real WR': t.realWR ?? '',
+	'Worst matchups': t.worst.map(w => `${w.name} ${w.wr}%`).join('; '), Paste: t.paste,
+}))));
+}
+</script>
+</body>
+</html>

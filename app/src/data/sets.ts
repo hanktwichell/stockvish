@@ -1,0 +1,356 @@
+/**
+ * Turning usage statistics into concrete Pokémon sets: the most likely set for a species, random
+ * sets drawn from the usage distribution (for closed team sheets), and fallback sets for species
+ * with no usage data. Also parsing / exporting Showdown team pastes.
+ */
+import { Dex, Teams, TeamValidator, toID, type PokemonSet, type StatsTable, STATS } from '../ps.ts';
+import { getFormat, formatDex } from './formats.ts';
+import type { UsageData, UsageEntry, Dist } from './usage.ts';
+
+export type Rng = () => number;
+
+/** Mulberry32: small seedable PRNG. */
+export function makeRng(seed: number): Rng {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function pick(dist: Dist, rng: Rng, exclude?: (k: string) => boolean): string | undefined {
+  const items = exclude ? dist.filter(([k]) => !exclude(k)) : dist;
+  const total = items.reduce((a, [, p]) => a + p, 0);
+  if (!total) return undefined;
+  let r = rng() * total;
+  for (const [k, p] of items) {
+    r -= p;
+    if (r <= 0) return k;
+  }
+  return items[items.length - 1][0];
+}
+
+const zeroStats = (v = 0): StatsTable => ({ hp: v, atk: v, def: v, spa: v, spd: v, spe: v });
+
+export function parseSpread(spread: string, champions: boolean): { nature: string; evs: StatsTable } {
+  const [nature, nums] = spread.split(':');
+  const vals = (nums || '').split('/').map(Number);
+  const evs = zeroStats();
+  STATS.forEach((s, i) => { evs[s] = vals[i] || 0; });
+  if (champions) for (const s of STATS) evs[s] = Math.min(32, evs[s]);
+  return { nature: nature || 'Serious', evs };
+}
+
+/** What a user / opponent has revealed about a set; everything optional. */
+export interface KnownInfo {
+  item?: string;
+  ability?: string;
+  moves?: string[];
+  teraType?: string;
+  nature?: string;
+  evs?: Partial<StatsTable>;
+}
+
+export class SetFactory {
+  readonly formatId: string;
+  readonly dex: any;
+  readonly champions: boolean;
+  readonly tera: boolean;
+  private validator: any;
+  private bySpecies = new Map<string, UsageEntry[]>();
+  private legalCache = new Map<string, boolean>();
+
+  constructor(formatId: string, readonly usage: UsageData | null) {
+    const f = getFormat(formatId);
+    this.formatId = f.id;
+    this.champions = f.champions;
+    this.tera = f.tera;
+    this.dex = formatDex(f.id);
+    this.validator = new TeamValidator(f.id);
+    for (const e of usage?.entries || []) {
+      const base = this.baseSpeciesOf(e.species);
+      const list = this.bySpecies.get(base) || [];
+      list.push(e);
+      this.bySpecies.set(base, list);
+    }
+  }
+
+  /** Mega formes are listed separately in the stats; teams list the base species + stone. */
+  baseSpeciesOf(name: string): string {
+    const sp = this.dex.species.get(name);
+    if (!sp.exists) return name;
+    // battleOnly names the forme it changes from (Floette-Mega comes from Floette-Eternal, not Floette).
+    if (typeof sp.battleOnly === 'string') return this.dex.species.get(sp.battleOnly).name;
+    if (sp.isMega || sp.isPrimal) return this.dex.species.get(sp.baseSpecies).name;
+    return sp.name;
+  }
+
+  /** Usage entries (base forme and any mega formes) for a team-sheet species, by usage. */
+  entriesFor(species: string): UsageEntry[] {
+    const sp = this.dex.species.get(species);
+    return this.bySpecies.get(sp.exists ? this.baseSpeciesOf(sp.name) : species) || [];
+  }
+
+  isLegalSpecies(species: string): boolean {
+    const sp = this.dex.species.get(species);
+    if (!sp.exists) return false;
+    const key = 's:' + sp.id;
+    if (!this.legalCache.has(key)) {
+      const set = this.blankSet(this.baseSpeciesOf(sp.name));
+      set.moves = ['protect'];
+      if (sp.isMega && sp.requiredItem) set.item = sp.requiredItem;
+      const probs: string[] | null = this.validator.validateSet(set, {});
+      const bad = (probs || []).some(p => /banned|not available|does not exist|unreleased|isn't|not obtainable|can't be/i.test(p) && !/move|EV|ability/i.test(p));
+      this.legalCache.set(key, !bad);
+    }
+    return this.legalCache.get(key)!;
+  }
+
+  blankSet(species: string): PokemonSet {
+    const sp = this.dex.species.get(species);
+    return {
+      name: sp.name,
+      species: sp.name,
+      item: '',
+      ability: sp.abilities?.['0'] || '',
+      moves: [],
+      nature: 'Serious',
+      gender: '',
+      evs: zeroStats(),
+      ivs: zeroStats(31),
+      level: 50,
+      teraType: this.tera ? sp.types[0] : undefined,
+    };
+  }
+
+  /** Drop or replace anything Showdown's validator rejects (moves, items, abilities, EVs). */
+  legalize(set: PokemonSet, backupMoves: string[] = []): PokemonSet {
+    const s: PokemonSet = { ...set, moves: [...set.moves], evs: { ...set.evs } };
+    for (let pass = 0; pass < 6; pass++) {
+      const probs: string[] | null = this.validator.validateSet(s, {});
+      if (!probs || !probs.length) return s;
+      let changed = false;
+      for (const p of probs) {
+        const moveHit = s.moves.find(m => p.includes(this.dex.moves.get(m).name));
+        if (moveHit && /learn|move|banned/i.test(p)) {
+          s.moves = s.moves.filter(m => m !== moveHit);
+          const next = backupMoves.find(m => !s.moves.includes(m) && toID(m) !== toID(moveHit));
+          if (next) {
+            s.moves.push(next);
+            backupMoves = backupMoves.filter(m => m !== next);
+          }
+          changed = true;
+        } else if (s.item && p.includes(this.dex.items.get(s.item).name)) {
+          s.item = '';
+          changed = true;
+        } else if (/ability/i.test(p) && s.ability) {
+          const sp = this.dex.species.get(s.species);
+          if (sp.abilities['0'] !== s.ability) { s.ability = sp.abilities['0']; changed = true; }
+        } else if (/EV|stat point/i.test(p)) {
+          this.clampEvs(s);
+          changed = true;
+        }
+      }
+      if (!changed) return s;
+    }
+    return s;
+  }
+
+  private clampEvs(s: PokemonSet) {
+    const cap = this.champions ? 32 : 252;
+    const total = this.champions ? 66 : 510;
+    let sum = 0;
+    for (const st of STATS) {
+      s.evs[st] = Math.max(0, Math.min(cap, s.evs[st] | 0));
+      if (sum + s.evs[st] > total) s.evs[st] = total - sum;
+      sum += s.evs[st];
+    }
+  }
+
+  /** Default stat spread when we know nothing: max the better attacking stat and speed (or bulk). */
+  defaultSpread(species: string): { nature: string; evs: StatsTable } {
+    const sp = this.dex.species.get(species);
+    const b = sp.baseStats;
+    const cap = this.champions ? 32 : 252;
+    const rest = this.champions ? 2 : 4;
+    const evs = zeroStats();
+    const physical = b.atk >= b.spa;
+    const fast = b.spe >= 80;
+    if (fast) {
+      evs[physical ? 'atk' : 'spa'] = cap;
+      evs.spe = cap;
+      evs.hp = rest;
+      return { nature: physical ? 'Jolly' : 'Timid', evs };
+    }
+    evs.hp = cap;
+    evs[physical ? 'atk' : 'spa'] = cap;
+    evs.spd = rest;
+    return { nature: physical ? 'Adamant' : 'Modest', evs };
+  }
+
+  /** The single most likely set for a species (or a sensible generated one). */
+  likelySet(species: string, known: KnownInfo = {}, forbiddenItems: Set<string> = new Set()): PokemonSet {
+    return this.buildSet(species, known, forbiddenItems, null);
+  }
+
+  /** A random set drawn from the usage distribution, consistent with what has been revealed. */
+  sampleSet(species: string, rng: Rng, known: KnownInfo = {}, forbiddenItems: Set<string> = new Set()): PokemonSet {
+    return this.buildSet(species, known, forbiddenItems, rng);
+  }
+
+  private chooseEntry(species: string, known: KnownInfo, rng: Rng | null): UsageEntry | undefined {
+    const sp = this.dex.species.get(species);
+    let entries = this.entriesFor(species);
+    // A specific forme was requested (e.g. "Charizard-Mega-Y"): use exactly that entry.
+    if (sp.exists && (sp.isMega || sp.isPrimal)) {
+      const exact = entries.find(e => toID(e.species) === sp.id);
+      return exact;
+    }
+    if (known.item) {
+      const it = this.dex.items.get(known.item);
+      const megaEntry = it.megaStone ? entries.find(e => toID(e.species) === toID(Object.values(it.megaStone)[0] as string)) : undefined;
+      if (megaEntry) return megaEntry;
+      entries = entries.filter(e => !this.dex.species.get(e.species).isMega);
+    }
+    // Exact species match preferred for non-mega formes (e.g. "Basculegion-F" vs "Basculegion").
+    const exactNonMega = entries.filter(e => toID(e.species) === sp.id || this.dex.species.get(e.species).isMega);
+    if (exactNonMega.length) entries = exactNonMega;
+    if (!entries.length) return undefined;
+    if (!rng) return entries[0];
+    return entries.find(e => e.species === pick(entries.map(x => [x.species, x.usage] as [string, number]), rng)) || entries[0];
+  }
+
+  private buildSet(species: string, known: KnownInfo, forbiddenItems: Set<string>, rng: Rng | null): PokemonSet {
+    const spAsked = this.dex.species.get(species);
+    const entry = this.chooseEntry(species, known, rng);
+    const entrySpecies = entry ? this.dex.species.get(entry.species) : spAsked;
+    const isMega = !!(entrySpecies.exists && entrySpecies.isMega);
+    const baseName = spAsked.exists && spAsked.isMega ? this.baseSpeciesOf(spAsked.name)
+      : isMega ? this.baseSpeciesOf(entrySpecies.name)
+        : spAsked.exists ? this.baseSpeciesOf(spAsked.name) : species;
+    const set = this.blankSet(baseName);
+    const baseSp = this.dex.species.get(set.species);
+    const top = (d: Dist, filter?: (k: string) => boolean) =>
+      rng ? pick(d, rng, filter ? (k => !filter(k)) : undefined) : d.find(([k]) => !filter || filter(k))?.[0];
+
+    // Ability (must be one the base forme can have; megas change it on evolution anyway).
+    const legalAbilities: string[] = Object.values(baseSp.abilities || {}).map(a => toID(a));
+    // A revealed ability only counts if this species can have it (not As One's Grim Neigh, a Mega's or a Traced one).
+    if (known.ability && legalAbilities.some(a => toID(a) === toID(known.ability))) set.ability = this.dex.abilities.get(known.ability).name;
+    else if (entry) {
+      const a = top(entry.abilities, k => legalAbilities.includes(k));
+      if (a) set.ability = this.dex.abilities.get(a).name;
+    }
+
+    // Item.
+    if (known.item !== undefined) set.item = known.item;
+    else if (isMega && entrySpecies.requiredItem) set.item = entrySpecies.requiredItem;
+    else if (entry) {
+      const it = top(entry.items, k => k !== 'nothing' && !forbiddenItems.has(k) && !this.dex.items.get(k).megaStone);
+      if (it) set.item = this.dex.items.get(it).name;
+    }
+
+    // Spread.
+    const spreadStr = entry ? top(entry.spreads) : undefined;
+    const spread = spreadStr ? parseSpread(spreadStr, this.champions) : this.defaultSpread(baseSp.name);
+    set.nature = known.nature || spread.nature;
+    set.evs = { ...spread.evs, ...(known.evs || {}) } as StatsTable;
+
+    // Moves: everything revealed, then the most likely / sampled rest.
+    const moves: string[] = (known.moves || []).map(m => this.dex.moves.get(m).name).filter(Boolean);
+    const pool: Dist = entry ? entry.moves.filter(([m]) => !moves.some(x => toID(x) === m)) : [];
+    if (entry) {
+      while (moves.length < 4 && pool.length) {
+        const m = rng ? pick(pool, rng) : pool[0][0];
+        if (!m) break;
+        const idx = pool.findIndex(([k]) => k === m);
+        pool.splice(idx, 1);
+        moves.push(this.dex.moves.get(m).name);
+      }
+    }
+    if (moves.length < 4) {
+      for (const m of this.generatedMoves(baseSp.name)) {
+        if (moves.length >= 4) break;
+        if (!moves.some(x => toID(x) === toID(m))) moves.push(m);
+      }
+    }
+    set.moves = moves.slice(0, 4);
+    if (this.tera) {
+      set.teraType = known.teraType || (entry && top(entry.teras)) || baseSp.types[0];
+      set.teraType = set.teraType!.charAt(0).toUpperCase() + set.teraType!.slice(1);
+    }
+    const backups = pool.map(([m]) => this.dex.moves.get(m).name).concat(this.generatedMoves(baseSp.name));
+    return this.legalize(set, backups);
+  }
+
+  /** Heuristic moveset for species with no usage data: strongest STAB attacks + Protect. */
+  generatedMoves(species: string): string[] {
+    const sp = this.dex.species.get(species);
+    const learnset = this.learnableMoves(sp);
+    const physical = sp.baseStats.atk >= sp.baseStats.spa;
+    const scored = learnset
+      .map(id => this.dex.moves.get(id))
+      .filter((m: any) => m.exists && m.category !== 'Status' && m.basePower > 0 && !m.flags?.charge && !m.selfdestruct && !m.flags?.recharge)
+      .map((m: any) => {
+        let score = m.basePower * ((m.accuracy === true ? 100 : m.accuracy) / 100);
+        if (sp.types.includes(m.type)) score *= 1.5;
+        if ((m.category === 'Physical') !== physical) score *= 0.5;
+        if (m.target === 'allAdjacentFoes') score *= 1.1;
+        if (m.self?.boosts || m.selfBoost) score *= 0.8;
+        return { name: m.name, type: m.type, score };
+      })
+      .sort((a: any, b: any) => b.score - a.score);
+    const out: string[] = [];
+    const types = new Set<string>();
+    for (const m of scored) {
+      if (out.length >= 3) break;
+      if (types.has(m.type)) continue;
+      types.add(m.type);
+      out.push(m.name);
+    }
+    if (learnset.includes('protect')) out.push('Protect');
+    for (const m of scored) if (out.length < 4 && !out.includes(m.name)) out.push(m.name);
+    return out;
+  }
+
+  learnableMoves(sp: any): string[] {
+    const out = new Set<string>();
+    let cur = sp;
+    for (let i = 0; i < 4 && cur?.exists; i++) {
+      const ls = this.dex.species.getLearnsetData(cur.id)?.learnset || (cur.baseSpecies !== cur.name ? this.dex.species.getLearnsetData(toID(cur.baseSpecies))?.learnset : null);
+      if (ls) for (const id of Object.keys(ls)) out.add(id);
+      cur = cur.prevo ? this.dex.species.get(cur.prevo) : null;
+    }
+    return [...out];
+  }
+}
+
+/** Parse a Showdown team paste into sets (levels forced to 50). */
+export function importTeam(paste: string): PokemonSet[] {
+  const team: PokemonSet[] | null = Teams.import(paste.trim());
+  if (!team || !team.length) throw new Error('Could not read that team. Paste it in Showdown export format.');
+  for (const s of team) {
+    s.level = 50;
+    s.evs = { ...zeroStats(), ...(s.evs || {}) };
+    s.ivs = { ...zeroStats(31), ...(s.ivs || {}) };
+    if (!s.nature) s.nature = 'Serious';
+  }
+  return team;
+}
+
+export function exportTeam(team: PokemonSet[]): string {
+  // Drop "nicknames" that are just the base species (Calyrex (Calyrex-Shadow) → Calyrex-Shadow).
+  return Teams.export(team.map(s => {
+    const sp = Dex.species.get(s.species);
+    const plainName = !s.name || toID(s.name) === toID(s.species) || (sp.exists && toID(s.name) === toID(sp.baseSpecies));
+    return { ...s, name: plainName ? '' : s.name, level: 50 };
+  }));
+}
+
+export function validateTeam(formatId: string, team: PokemonSet[]): string[] {
+  const v = new TeamValidator(getFormat(formatId).id);
+  return v.validateTeam(team) || [];
+}

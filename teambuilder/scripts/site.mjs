@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+// Builds site/index.html: the engine's Reg M-D team ratings as one self-contained web page.
+// Reads results/tournament-pool.json, the team files, docs/TEAMS.md (real-world
+// evidence for our teams) and site/changelog.json. Re-run after every tournament.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadTeamFile } from '../src/tournament.mjs';
+import { exportTeam } from '../src/team.mjs';
+import { Dex } from '../src/dex.mjs';
+import { analyze } from '../src/rating.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'results/tournament-pool.json'), 'utf8'));
+const S = Object.fromEntries(R.summary.map(s => [s.id, s]));
+const A = Object.fromEntries(analyze(R, { threatsFile: path.join(ROOT, 'meta/threats.txt'), loadSets: f => loadTeamFile(path.join(ROOT, f)).sets }).teams.map(t => [t.id, t]));
+const r1 = x => x == null ? null : +x.toFixed(1);
+
+// Real-world evidence for our teams, from the ranking table in TEAMS.md.
+const teamsMd = fs.readFileSync(path.join(ROOT, 'docs/TEAMS.md'), 'utf8');
+const sectionFile = Object.fromEntries([...teamsMd.matchAll(/^## (\d+)\. .*?`teams\/([\w-]+)\.txt`/gm)].map(m => [m[1], m[2]]));
+const evidence = {};
+for (const m of teamsMd.matchAll(/^\| (\d+) \| \*\*(.+?)\*\*.*?\| (.+?) \| (.+?) \|$/gm)) if (sectionFile[m[1]]) evidence[sectionFile[m[1]]] = { rank: +m[1], text: m[3].replace(/\*/g, '') };
+
+const header = file => fs.readFileSync(file, 'utf8').split('\n').filter(l => l.startsWith('#')).map(l => l.replace(/^#\s*/, ''));
+const member = s => {
+	const mega = Dex.megaFor(s.species, s.item);
+	const sp = mega ?? Dex.species(s.species);
+	return { species: s.species, mega: mega ? mega.name : null, item: s.item, ability: s.ability, nature: s.nature, types: sp?.types ?? [], moves: s.moves };
+};
+const name = id => {
+	const t = R.teams.find(x => x.id === id);
+	return header(path.join(ROOT, t.file))[0];
+};
+
+const ids = R.teams.filter(t => !t.file.includes('ablation')).map(t => t.id);
+const teams = ids.map(id => {
+	const t = R.teams.find(x => x.id === id), f = path.join(ROOT, t.file);
+	const lt = loadTeamFile(f), h = header(f), s = S[id];
+	return {
+		id, ours: t.group === 'ours', file: t.file, name: h[0], note: t.group === 'ours' ? h[1] ?? '' : '',
+		realWR: lt.realWR, wr: s.simWR, ci: s.ci, pilots: s.pilots,
+		worst: s.worst.map(([o, w]) => ({ name: name(o), wr: w })),
+		evidence: evidence[id]?.text ?? null, guideRank: evidence[id]?.rank ?? null,
+		members: lt.sets.map(member), paste: exportTeam(lt.sets),
+		vs: s.vs,
+		// Strength of schedule (src/rating.mjs).
+		sos: { bt: r1(A[id].bt), btRank: A[id].btRank, top: r1(A[id].vsTop), bottom: r1(A[id].vsBottom), weighted: r1(A[id].weighted),
+			pilots: Object.fromEntries(Object.entries(A[id].pilots).map(([p, v]) => [p, { top: r1(v.top), rank: v.rank }])),
+			opps: A[id].opps.map(o => ({ id: o.id, strength: r1(o.strength), wr: r1(o.wr), pilots: o.pilots.map(r1) })) },
+	};
+}).sort((a, b) => b.wr - a.wr);
+teams.forEach((t, i) => t.rank = i + 1);
+const short = id => id.replace(/^g\d+-/, '').split('-').map(w => w === 'tr' ? 'TR' : w[0].toUpperCase() + w.slice(1)).join(' ');
+const gauntlet = ids.filter(id => /^g\d/.test(id)).map(id => ({ id, name: name(id), short: short(id) }));
+
+const data = {
+	updated: R.generated.slice(0, 10),
+	games: R.totalGames, perPair: R.gamesPerPair, validation: R.validation,
+	pilots: R.pilots,
+	sosNote: (() => {
+		const t = [...teams].sort((x, y) => y.sos.bt - x.sos.bt), a = t[0], b = t[1];
+		return `${a.name} is #1 on the strength-adjusted rating (${a.sos.bt.toFixed(1)}% against the average list, next: ${b.name} at ${b.sos.bt.toFixed(1)}%). It wins ${a.sos.top.toFixed(1)}% against the strongest half of the gauntlet and ${a.sos.bottom.toFixed(1)}% against the weakest half.`;
+	})(),
+	// Average win rate of all rated teams under each pilot style (cells are coloured against it).
+	field: Object.fromEntries(R.pilotNames.map(p => [p, +(teams.reduce((a, t) => a + t.pilots[p], 0) / teams.length).toFixed(1)])),
+	teams, gauntlet,
+	// Out-of-sample checks (scripts/holdout.mjs): every team against lists nothing was tuned on.
+	holdouts: [['holdout', 'New online tournament lists'], ['holdout-official', 'Official Play! Pokémon event teams'], ['holdout-extra', 'More official top-16 and VR December Challenge teams']].map(([set, title]) => {
+		const f = path.join(ROOT, `results/${set}.json`);
+		if (!fs.existsSync(f)) return null;
+		const H = JSON.parse(fs.readFileSync(f, 'utf8'));
+		const lists = H.holdout.map(h => {
+			const hd = header(path.join(ROOT, `meta/${set}`, h.id + '.txt'));
+			return { id: h.id, name: hd[0], short: hd[0].split(' (')[0].split(' / ').slice(0, 2).join(' / '), source: (hd[1] ?? '').replace(/^Source: \S+( \(results: \S+\))?, /, '') };
+		});
+		const rows = H.rows.map(r => ({ id: r.id, ours: r.ours, name: teams.find(t => t.id === r.id)?.name ?? r.id, wr: r.wr, gauntlet: S[r.id]?.simWR ?? null, per: r.per }));
+		const ours = rows.filter(r => r.ours), others = rows.filter(r => !r.ours);
+		const mean = a => a.reduce((x, r) => x + r.wr, 0) / a.length;
+		const top = rows.findIndex(r => !r.ours);
+		const note = `Engine-built teams average ${mean(ours).toFixed(1)}% against these lists; the gauntlet lists average ${mean(others).toFixed(1)}%. ${top === ours.length ? `All ${ours.length} engine-built teams rank above every gauntlet list.` : `${top} engine-built team${top === 1 ? '' : 's'} rank above every gauntlet list.`} ${H.games} games per pairing per seed, seeds ${H.seeds.join(', ')}.`;
+		return { set, title, lists, rows, note };
+	}).filter(Boolean),
+	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const tpl = fs.readFileSync(path.join(ROOT, 'site/template.html'), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'site/index.html'), tpl.replace('/*DATA*/null', () => json));
+console.log(`wrote site/index.html (${teams.length} teams, updated ${data.updated})`);
