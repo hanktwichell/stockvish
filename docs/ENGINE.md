@@ -140,7 +140,7 @@ See the log at the end of this file.
 - Real teams: agent 2 collected 61 Reg M-D tournament teams (teams/real, Las Vegas Regional and online events). Run 1's
   built teams against them (quick player, 120 games each): 0.48-0.70, against 0.73-0.82 on the usage gauntlet: run 1
   had fitted the ladder usage teams. The usage priors now blend the real teams in (tools/blend_real.py:
-  data/usage_chaos.json + teams/real -> data/usage.json), and team building runs on a pool with their 163 sets
+  data/usage_chaos.json + teams/real -> data/usage.json; since Dec 20 also the 8,981 Reg M-D ladder teams), and team building runs on a pool with their 163 sets
   (teams/pool/pool_real.txt) against a gauntlet of the real teams (counted twice) and the 100 usage teams.
 - 28-feature weights trained on 5,000 new games (gen 3): held-out log loss 0.4644 against gen012's 0.4649 on the
   same games; at 100 ms they tie gen012 197-203. An MLP (16 hidden) overfits (best 0.4604, then worse). The linear
@@ -438,3 +438,20 @@ See the log at the end of this file.
   set (S 86%, 79%, 82%), more than the printed interval, so only paired games within one run compare teams. The
   human-habits model as the opponent's whole policy (`opp=human`) loses 98-100% of games to every team, so it can't
   rank them.
+- Dec 20, ladder priors for closed sheets. The engine with priors blended from half the ladder teams (2,345, from
+  the first 10,234 replays) against the same engine with the old priors (Reg M-C ladder stats and the tournament
+  teams), closed sheets, 150 ms, in Showdown, on the other half's teams: 211-189, then 446-354 on new seeds, 657-543
+  in all (54.8%, about +33 Elo, 95% interval about +13 to +53). Knowing the meta's real sets is worth more than the
+  3.5 points (+16 Elo) of knowing the opponent's exact sets, as the old priors described a different meta.
+  `data/usage.json` now blends all 8,981 ladder teams in (`tools/blend_real.py --ladder
+  teams/ladder/regmd-bo3-2026-12.txt.gz`); the ladder teams show no stat points, so spreads still come from the Reg
+  M-C stats and the tournament teams.
+- Dec 20, natures. `blend_real.py` read every tournament set's nature as Serious (Showdown's pastes end their lines
+  in two spaces, and it looked for lines ending in "Nature"), so since the tournament teams were blended in (Dec 16)
+  the priors gave many sets a neutral nature, and the 53 species the Reg M-C stats lack (Regidrago, Heatran,
+  Regieleki...) had no spreads at all (the engine's fallback: Serious, 32 Atk / 32 Spe). Now the natures are read,
+  the spreads are blended by the number of sets that show stat points (not all sets), and each species' spreads are
+  moved toward the natures of all its tournament and ladder sets (every ladder set shows its nature); a nature with no
+  spread gets the species' commonest stat points on its attacking side, or 32 in the attacking stat its moves use and
+  32 Speed (32 HP when slow). Held out as before (priors from the ladder's training half, the test half's teams,
+  closed sheets, 150 ms, Showdown): fixed against unfixed 429-371 (53.6%, +25 Elo, 95% interval +1 to +49).
