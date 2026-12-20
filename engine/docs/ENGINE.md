@@ -78,6 +78,21 @@ evaluation; m=: another evaluation model; p=: team preview by the playout matrix
 heuristic; hp=X: the human policy's weight in the opponent's play), `human[:max]` (plays the human policy: a draw
 from it, or its likeliest choice; a stand-in for ladder players).
 
+### The six player archetypes (`st=NAME`, `style=NAME`)
+
+The team builder's pilot styles (teambuilder/src/ai.mjs, `PILOTS`) played on the engine's search: same search, a
+different way of taking the choice from it (`src/search/style.rs`). `st=NAME` in `arena`'s `search:` spec,
+`style=NAME` in the harness engine player (`$VGC_STYLE`; for moves it replaces `pick`).
+
+| Style | Takes |
+|---|---|
+| greedy | the choice worth most against the opponent model (`row_values`), always the same in a position |
+| lookahead | a draw from the search's mixed strategy: the engine's own play |
+| minimax | a draw from the equilibrium with no human prior (searches with `hp` 0: the opponent finds its best replies) |
+| aggressive | among the choices within 4 points of the best, the one that attacks hardest: damaging moves (more for more power), both into one target, a Mega; Protect and switches last |
+| cautious | among the choices within 4 points of the best, the best worst case over the opponent's plausible replies (`row_worst`: the columns with 3% or more of the opponent model, and its three likeliest); Protect and switches break ties |
+| erratic | a softmax draw (temperature 2.5 points) over the choices within 12 points of the best |
+
 ## Team building
 
 ```bash
