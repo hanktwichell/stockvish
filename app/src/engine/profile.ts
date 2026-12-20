@@ -7,7 +7,7 @@
  */
 import type { SetFactory } from '../data/sets.ts';
 import type { ReplayData } from '../data/replay.ts';
-import { reviewGame, type Grade, type ReviewResult } from './review.ts';
+import { reviewGame, type Grade, type ReviewResult, type RustReview } from './review.ts';
 import type { Quality } from './search.ts';
 
 export type MistakeKind = 'overprotect' | 'underprotect' | 'switched' | 'stayed' | 'target' | 'mega' | 'move';
@@ -81,7 +81,7 @@ const CREDIT: Record<Grade, number> = { best: 1, excellent: 1, good: 0.85, inacc
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export async function reviewPlayer(player: string, games: { id: string; load: () => Promise<{ replay: ReplayData; factory: SetFactory }> }[],
-  quality: Quality, onProgress?: (msg: string, frac: number) => void): Promise<PlayerProfile> {
+  quality: Quality, onProgress?: (msg: string, frac: number) => void, rust?: RustReview): Promise<PlayerProfile> {
   const t0 = Date.now();
   const out: PlayerProfile = {
     player, games: [], accuracy: null, record: { won: 0, lost: 0 },
@@ -100,7 +100,7 @@ export async function reviewPlayer(player: string, games: { id: string; load: ()
       if (side < 0) throw new Error(`${player} didn't play in this game.`);
       const factory = loaded.factory;
       res = await reviewGame(replay, side as 0 | 1, factory, quality,
-        (msg, frac) => onProgress?.(`Game ${g + 1} of ${games.length}: ${msg.toLowerCase()}`, (g + frac) / games.length));
+        (msg, frac) => onProgress?.(`Game ${g + 1} of ${games.length}: ${msg.toLowerCase()}`, (g + frac) / games.length), Infinity, rust);
       out.player = replay.players[side];
     } catch (e: any) {
       out.failed.push({ id, error: e.message || String(e) });

@@ -21,7 +21,8 @@ import { parseReplay, type ReplayData } from '../src/data/replay.ts';
 import { inferReplaySets, boardFromReplay, rankOfPlayed, labelMatches } from '../src/engine/replay-board.ts';
 import { bestMove, type Quality } from '../src/engine/search.ts';
 import { getPool } from '../src/engine/pool.ts';
-import { positionLog, canonicalChoice } from '../src/engine/position-log.ts';
+import { positionLog } from '../src/engine/position-log.ts';
+import { rustBoardRanking } from '../src/engine/rust-search.ts';
 import { RustHost } from '../src/engine/rust-host.ts';
 
 const arg = (name: string, def: string) => {
@@ -81,14 +82,8 @@ async function replaySet(): Promise<string[]> {
 
 /** The Rust engine's ranking in bestMove()'s shape: its choices by value, labelled through positionLog(). */
 async function rustBest(host: RustHost, board: Parameters<typeof positionLog>[0], factory: SetFactory) {
-  const pos = positionLog(board, factory);
-  const t0 = Date.now();
-  const out = await host.best(pos, rustMs);
-  if (out.error || !out.values) throw new Error(out.error || 'no answer');
-  const best = [...out.values].sort((a, b) => b[1] - a[1]).map(([c, v]) => ({
-    labels: pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [], score: Math.round(v * 1000) / 10,
-  }));
-  return { best, ms: Date.now() - t0 };
+  const r = await rustBoardRanking(host, board, factory, rustMs);
+  return { best: r.best, ms: r.ms };
 }
 
 async function main() {

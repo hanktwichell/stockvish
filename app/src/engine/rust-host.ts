@@ -4,6 +4,7 @@ import { createInterface } from 'node:readline';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { priorFromPolicy, type EnginePosition } from './position-log.ts';
+import type { RustEngine } from './rust-search.ts';
 
 /** The ops a built worker answers besides its review (read from its source: `op === 'best'`, ...). */
 export function workerOps(workerSource: string): string[] {
@@ -12,13 +13,14 @@ export function workerOps(workerSource: string): string[] {
 
 export interface RustBest { choice?: string; values?: [string, number][]; value?: number; p1_win?: number; sims?: number; error?: string }
 
-export class RustHost {
+export class RustHost implements RustEngine {
   private proc: ChildProcess;
   private waiting = new Map<number, (r: RustBest) => void>();
   private next = 1;
-  constructor() {
+  /** `dist`: the engine build to load (worker.js + vgc.wasm); default VGC_ENGINE_DIST or site/engine. */
+  constructor(dist?: string) {
     const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../scripts/rust-host.cjs');
-    this.proc = spawn(process.execPath, [script], { stdio: ['pipe', 'pipe', 'inherit'] });
+    this.proc = spawn(process.execPath, [script], { stdio: ['pipe', 'pipe', 'inherit'], env: dist ? { ...process.env, VGC_ENGINE_DIST: dist } : process.env });
     createInterface({ input: this.proc.stdout! }).on('line', line => {
       const m = JSON.parse(line);
       this.waiting.get(m.id)?.(m);

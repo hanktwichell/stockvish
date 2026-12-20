@@ -112,7 +112,8 @@ async function waitForServer() {
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();
     assert.ok(grades >= 3, 'review grades several turns');
-    console.log(`  review: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
+    const reviewEngine = /Rust engine/.test(await page.locator('#review-box .review-head').innerText()) ? 'Rust' : 'TS';
+    console.log(`  review [${reviewEngine}]: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
     // Eval graph: a line across the turns, and hovering shows a tooltip with the score.
     assert.ok(await page.locator('#review-box .eval-graph .eg-line').count() === 1, 'eval graph drawn');
     const g = await page.locator('#review-box .eval-graph svg').boundingBox();
