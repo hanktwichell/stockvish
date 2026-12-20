@@ -1,0 +1,100 @@
+|t:|1797793669
+|gametype|doubles
+|player|p1|Opponent|169|1430
+|player|p2|Stockvishy|101|1469
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797793695
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1797793705
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Glimmora|Power Gem|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|
+|upkeep
+|
+|t:|1797793707
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1797793717
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Focus Sash
+|-damage|p1b: Kingambit|1/100
+|move|p1a: Armarouge|Armor Cannon|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Raichu
+|-damage|p1a: Armarouge|90/100|[from] item: Life Orb
+|move|p2a: Glimmora|Power Gem|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p1b: Kingambit|Iron Head|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|2/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|
+|t:|1797793719
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-status|p1a: Indeedee|psn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|3
+|
+|t:|1797793730
+|move|p2b: Ninetales|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Indeedee|65/100 psn
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Indeedee
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|win|Stockvishy

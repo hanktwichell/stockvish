@@ -1,0 +1,233 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732003422",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T19:07:49.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732003422",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1497,
+  "ratingAfter": 1513,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Glimmora",
+   "Raichu",
+   "Ninetales-Alola"
+  ],
+  "leads": [
+   "Glimmora",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Power Gem",
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon",
+     "Focus Blast"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1430,
+  "preview": [
+   "Kingambit",
+   "Indeedee-F",
+   "Sneasler",
+   "Armarouge",
+   "Raichu",
+   "Staraptor"
+  ],
+  "brought": [
+   "Armarouge",
+   "Staraptor",
+   "Kingambit",
+   "Indeedee-F"
+  ],
+  "leads": [
+   "Armarouge",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Armarouge",
+    "moves": [
+     "Protect",
+     "Armor Cannon"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2315",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.762",
+    "oppbring {\"mons\":[{\"name\":\"Kingambit\",\"lead\":0.196,\"bring\":0.741},{\"name\":\"Indeedee-F\",\"lead\":0.326,\"bring\":0.688},{\"name\":\"Sneasler\",\"lead\":0.535,\"bring\":0.805},{\"name\":\"Armarouge\",\"lead\":0.361,\"bring\":0.727},{\"name\":\"Raichu\",\"lead\":0.455,\"bring\":0.673},{\"name\":\"Staraptor\",\"lead\":0.127,\"bring\":0.366}],\"leads\":[{\"lead\":[\"Sneasler\",\"Armarouge\"],\"p\":0.195},{\"lead\":[\"Sneasler\",\"Raichu\"],\"p\":0.150},{\"lead\":[\"Indeedee-F\",\"Raichu\"],\"p\":0.118},{\"lead\":[\"Indeedee-F\",\"Sneasler\"],\"p\":0.090},{\"lead\":[\"Kingambit\",\"Raichu\"],\"p\":0.087}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2315",
+     "p": 0.724
+    },
+    {
+     "choice": "team 1235",
+     "p": 0.226
+    },
+    {
+     "choice": "team 1325",
+     "p": 0.05
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 61836 rows 70 cols 62 dets 4 value 0.828 time 2029 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 2 mega",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 67933 rows 54 cols 47 dets 4 value 0.926 time 2026 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 128834 rows 2 cols 1 dets 4 value 0.949 time 2015 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 1",
+   "engine": true,
+   "info": [
+    "sims 135921 rows 41 cols 35 dets 4 value 0.999 time 2003 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732004978",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T19:11:44.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732004978",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1565,
+  "ratingAfter": 1579,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Gholdengo",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Annihilape",
+   "Arcanine-Hisui",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Annihilape",
+   "Arcanine-Hisui"
+  ],
+  "revealed": [
+   {
+    "species": "Annihilape",
+    "moves": [
+     "Drain Punch",
+     "Rage Fist"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1460,
+  "preview": [
+   "Kingambit",
+   "Incineroar",
+   "Latios",
+   "Primarina",
+   "Meganium",
+   "Salamence"
+  ],
+  "brought": [
+   "Primarina",
+   "Kingambit",
+   "Salamence"
+  ],
+  "leads": [
+   "Primarina",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Primarina",
+    "moves": [
+     "Calm Mind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2456",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.923",
+    "oppbring {\"mons\":[{\"name\":\"Kingambit\",\"lead\":0.245,\"bring\":0.610},{\"name\":\"Incineroar\",\"lead\":0.220,\"bring\":0.471},{\"name\":\"Latios\",\"lead\":0.524,\"bring\":0.736},{\"name\":\"Primarina\",\"lead\":0.336,\"bring\":0.737},{\"name\":\"Meganium\",\"lead\":0.308,\"bring\":0.803},{\"name\":\"Salamence\",\"lead\":0.366,\"bring\":0.643}],\"leads\":[{\"lead\":[\"Latios\",\"Salamence\"],\"p\":0.135},{\"lead\":[\"Latios\",\"Primarina\"],\"p\":0.131},{\"lead\":[\"Latios\",\"Meganium\"],\"p\":0.115},{\"lead\":[\"Kingambit\",\"Latios\"],\"p\":0.091},{\"lead\":[\"Primarina\",\"Salamence\"],\"p\":0.073}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2456",
+     "p": 0.498
+    },
+    {
+     "choice": "team 3524",
+     "p": 0.37
+    },
+    {
+     "choice": "team 2345",
+     "p": 0.119
+    },
+    {
+     "choice": "team 2546",
+     "p": 0.012
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, switch 4",
+   "engine": true,
+   "info": [
+    "sims 49398 rows 70 cols 61 dets 4 value 0.789 time 2014 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.427
+    },
+    {
+     "choice": "move 3, switch 4",
+     "p": 0.257
+    },
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.223
+    },
+    {
+     "choice": "move 3, move 3 1",
+     "p": 0.092
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 73156 rows 70 cols 35 dets 4 value 0.938 time 2160 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.997
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

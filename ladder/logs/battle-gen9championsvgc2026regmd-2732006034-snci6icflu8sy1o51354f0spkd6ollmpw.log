@@ -1,0 +1,203 @@
+|t:|1797794071
+|gametype|doubles
+|player|p1|Opponent|elesa|1376
+|player|p2|Stockvishy|101|1593
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797794082
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1797794102
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Raichu|Zap Cannon|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|134/207
+|-status|p2a: Rillaboom|par
+|move|p1b: Dragapult|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|9/207 par
+|-damage|p1b: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-heal|p2a: Rillaboom|21/207 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797794113
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|2
+|
+|t:|1797794120
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Dragonite|Heat Wave|p1b: Staraptor|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Staraptor|61/100
+|
+|-heal|p2a: Rillaboom|33/207 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797794126
+|move|p2a: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|50/100y
+|move|p1a: Raichu|Zap Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|117/168
+|-status|p2b: Dragonite|par
+|move|p1b: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Staraptor|55/100|[from] Recoil
+|cant|p2b: Dragonite|par
+|
+|-heal|p1a: Raichu|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797794128
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1797794134
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-heal|p1a: Raichu|62/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797794141
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-status|p2a: Basculegion|par
+|move|p1b: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797794143
+|switch|p1a: Staraptor|Staraptor, L50, F|55/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Dragonite|atk|1
+|turn|6
+|
+|t:|1797794147
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Primarina|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Milotic|Icy Wind|p1b: Primarina|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Primarina|93/100
+|-unboost|p1b: Primarina|spe|1
+|faint|p1a: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1797794152
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|138/202
+|move|p2a: Milotic|Icy Wind|p1b: Primarina|[miss]
+|-miss|p2a: Milotic|p1b: Primarina
+|
+|upkeep
+|turn|8
+|
+|t:|1797794155
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|62/202
+|-unboost|p2a: Milotic|spa|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|112/202|[from] item: Sitrus Berry
+|move|p2a: Milotic|Icy Wind|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|83/100
+|-unboost|p1b: Primarina|spe|1
+|
+|upkeep
+|turn|9
+|
+|t:|1797794158
+|move|p2a: Milotic|Scald|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|60/100
+|-status|p1b: Primarina|brn
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|40/202
+|
+|-damage|p1b: Primarina|54/100 brn|[from] brn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1797794161
+|move|p2a: Milotic|Scald|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|33/100 brn
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|Opponent

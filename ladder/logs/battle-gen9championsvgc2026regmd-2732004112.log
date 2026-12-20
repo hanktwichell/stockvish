@@ -1,0 +1,132 @@
+|t:|1797793772
+|gametype|doubles
+|player|p1|Opponent|266|1468
+|player|p2|Stockvishy|101|1513
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797793775
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Gholdengo|Gholdengo, L50|194/194
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797793776
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Annihilape|Drain Punch|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2b: Gholdengo|Make It Rain|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|1/100
+|-unboost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1797793776
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1797793777
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Annihilape|Rage Fist|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Rillaboom|73/100
+|-unboost|p2b: Gholdengo|spa|2
+|
+|-heal|p1a: Floette|7/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|79/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797793778
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Floette|Draining Kiss|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Rillaboom|60/100
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Floette
+|
+|-heal|p1b: Rillaboom|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797793778
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797793779
+|switch|p2b: Salamence|Salamence, L50, M|170/170
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|145/187
+|move|p1b: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|39/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|85/187|[from] item: Sitrus Berry
+|-damage|p1b: Rillaboom|49/100|[from] Recoil
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Rillaboom|55/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|96/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797793781
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy
