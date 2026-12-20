@@ -1,0 +1,147 @@
+|t:|1797803443
+|gametype|doubles
+|player|p1|Opponent|265|1028
+|player|p2|Stockvishy|101|1134
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Lucario, L50, F|
+|poke|p1|Mamoswine, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Meganium, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797803468
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Meganium|Meganium, L50, M|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Meganium|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|-ability|p2a: Gardevoir|Leaf Guard|Trace|[from] ability: Trace|[of] p1a: Meganium
+|turn|1
+|
+|t:|1797803495
+|detailschange|p1a: Meganium|Meganium-Mega, L50, M
+|-mega|p1a: Meganium|Meganium|Meganiumite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Tyranitar|Rock Slide|p2a: Gardevoir|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Gardevoir|117/171
+|-damage|p2b: Incineroar|62/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|105/172|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Flare Blitz|p1a: Meganium
+|-supereffective|p1a: Meganium|1
+|-crit|p1a: Meganium
+|-damage|p1a: Meganium|0 fnt
+|faint|p1a: Meganium
+|-damage|p2b: Incineroar|43/172|[from] Recoil
+|cant|p2a: Gardevoir|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Incineroar|33/172|[from] Sandstorm
+|-damage|p2a: Gardevoir|107/171|[from] Sandstorm
+|upkeep
+|
+|t:|1797803511
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1797803517
+|move|p1a: Sneasler|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|81/171
+|move|p1b: Tyranitar|Rock Slide|p2a: Gardevoir|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Gardevoir|23/171
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|cant|p2a: Gardevoir|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|94/100|[from] Sandstorm
+|-damage|p2a: Gardevoir|13/171|[from] Sandstorm
+|upkeep
+|
+|t:|1797803518
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|3
+|
+|t:|1797803536
+|switch|p1b: Mamoswine|Mamoswine, L50, M|100/100
+|move|p2b: Sneasler|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|74/100
+|cant|p1a: Sneasler|flinch
+|move|p2a: Gardevoir|Expanding Force|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p2a: Gardevoir|3/171|[from] Sandstorm
+|upkeep
+|
+|t:|1797803548
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|turn|4
+|
+|t:|1797803575
+|move|p1b: Mamoswine|Ice Shard|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p2b: Sneasler|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Tyranitar
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|165/187|[from] Sandstorm
+|upkeep
+|
+|t:|1797803575
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|5
+|
+|t:|1797803591
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Mamoswine|High Horsepower|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Mamoswine
+|-enditem|p1b: Mamoswine|Focus Sash
+|-damage|p1b: Mamoswine|1/100
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797803602
+|move|p2b: Sneasler|Dire Claw|p1b: Mamoswine
+|-resisted|p1b: Mamoswine|1
+|-damage|p1b: Mamoswine|0 fnt
+|faint|p1b: Mamoswine
+|
+|win|Stockvishy
