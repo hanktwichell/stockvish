@@ -333,26 +333,27 @@ Every team plays 8 Reg M-D lists from large online events after the gauntlet was
 | 1 | g02-froslass-eleki-chomp | 68.6 | 66.3–70.7 | 59.7 | 73.1 | 70.4 | 58.1 | 71.1 | 79.6 | 55.8 | 75 | 65.5 |
 | 2 | g03-froslass-eleki-sneasler | 67.7 | 65.5–69.9 | 60.8 | 77.5 | 70.4 | 64.1 | 67.1 | 72.7 | 49.3 | 75.5 | 65.3 |
 | 3 | ★ **salamence-kingambit-arcanine** | 66.6 | 64.3–68.8 | 59.0 | 72.9 | 54.4 | 60.6 | 74.5 | 71.8 | 64.6 | 82.4 | 51.4 |
-| 4 | ★ **floette-goodstuff** | 63.8 | 61.5–66 | 64.4 | 64.4 | 53.9 | 51.2 | 63.2 | 56.9 | 55.8 | 87.7 | 77.1 |
-| 5 | ★ **sun-psyterrain-tailwind** | 63.8 | 61.5–66 | 62.5 | 60 | 76.9 | 70.8 | 61.1 | 59.3 | 67.8 | 47.5 | 67.1 |
-| 6 | ★ **raichu-salamence-offense** | 61.5 | 59.2–63.8 | 63.2 | 66.9 | 59.3 | 52.3 | 51.9 | 76.4 | 61.6 | 61.1 | 62.7 |
-| 7 | g08-floette-basculegion | 60.6 | 58.3–62.9 | 55.1 | 71.1 | 49.5 | 53.5 | 58.6 | 56.3 | 40.5 | 80.3 | 75.5 |
-| 8 | g01-zard-whimsicott | 60.4 | 58.1–62.7 | 53.5 | 67.1 | 71.3 | 48.8 | 60.9 | 66.2 | 48.4 | 69.7 | 51.2 |
-| 9 | g10-heatran-mega-tr | 59.5 | 57.2–61.8 | 51.3 | 62.5 | 45.6 | 76.4 | 57.6 | 60.6 | 58.1 | 60 | 55.1 |
-| 10 | g04-raichu-salamence | 59.1 | 56.7–61.4 | 49.7 | 63.2 | 61.8 | 63.4 | 60.4 | 50.5 | 31.9 | 71.5 | 69.9 |
-| 11 | g07-floette-chomp-mega | 59.1 | 56.8–61.4 | 52.1 | 78.9 | 53.7 | 44.9 | 41.7 | 56.9 | 48.4 | 81.5 | 66.9 |
-| 12 | g17-rain-golisopod | 58.7 | 56.4–61 | 52.6 | 46.8 | 48.1 | 57.6 | 43.8 | 80.3 | 59.7 | 55.6 | 77.8 |
-| 13 | g11-salamence-basculegion | 58.1 | 55.8–60.4 | 56.4 | 56 | 54.6 | 49.8 | 66 | 64.1 | 41 | 72.9 | 60.4 |
-| 14 | g09-whimsi-floette-zard | 58 | 55.7–60.4 | 47.6 | 58.3 | 59 | 66.7 | 56.5 | 62.5 | 48.8 | 46.3 | 66.2 |
-| 15 | g15-raichu-regirock | 56.4 | 54–58.7 | 47.2 | 69 | 38.4 | 51.4 | 54.4 | 63.4 | 30.3 | 79.4 | 64.6 |
-| 16 | g06-salamence-arcanine | 54.7 | 52.4–57.1 | 51.3 | 67.8 | 50.9 | 53.7 | 62.7 | 50.9 | 25.9 | 71.8 | 54.2 |
-| 17 | g12-latios-ape-veil | 53.3 | 50.9–55.6 | 47.2 | 58.6 | 58.3 | 42.1 | 50.5 | 50 | 47.9 | 62.3 | 56.5 |
-| 18 | g05-camerupt-tr | 51.9 | 49.5–54.2 | 45.3 | 37.5 | 42.4 | 69 | 41.2 | 65.3 | 48.6 | 61.1 | 50 |
-| 19 | ★ **gardevoir-trickroom** | 50.7 | 48.3–53 | 53.7 | 58.3 | 65.3 | 65.7 | 32.4 | 41.4 | 42.6 | 47.5 | 52.1 |
-| 20 | g14-zard-metagross-indeedee | 46.4 | 44.1–48.8 | 47.3 | 48.4 | 68.3 | 41.4 | 55.1 | 32.4 | 45.6 | 35.9 | 44.4 |
-| 21 | ★ **tyranitar-sand** | 45.4 | 43–47.7 | 61.2 | 39.6 | 43.1 | 31.3 | 38.4 | 47.2 | 45.8 | 46.3 | 71.3 |
-| 22 | g13-sun-rain-swampert | 45.3 | 43–47.7 | 33.8 | 47.5 | 45.8 | 49.8 | 49.1 | 64.4 | 27.1 | 22.2 | 56.9 |
-| 23 | g16-gardevoir-gengar-tr | 41 | 38.7–43.3 | 39.2 | 52.8 | 39.1 | 35.4 | 22 | 46.5 | 38.9 | 43.5 | 49.8 |
+| 4 | ★ **froslass-eleki-veil** | 66.5 | 64.2–68.7 | 60.3 | 70.6 | 80.1 | 58.3 | 68.5 | 73.6 | 51.6 | 67.6 | 61.3 |
+| 5 | ★ **floette-goodstuff** | 63.8 | 61.5–66 | 64.4 | 64.4 | 53.9 | 51.2 | 63.2 | 56.9 | 55.8 | 87.7 | 77.1 |
+| 6 | ★ **sun-psyterrain-tailwind** | 63.8 | 61.5–66 | 62.5 | 60 | 76.9 | 70.8 | 61.1 | 59.3 | 67.8 | 47.5 | 67.1 |
+| 7 | ★ **raichu-salamence-offense** | 61.5 | 59.2–63.8 | 63.2 | 66.9 | 59.3 | 52.3 | 51.9 | 76.4 | 61.6 | 61.1 | 62.7 |
+| 8 | g08-floette-basculegion | 60.6 | 58.3–62.9 | 55.1 | 71.1 | 49.5 | 53.5 | 58.6 | 56.3 | 40.5 | 80.3 | 75.5 |
+| 9 | g01-zard-whimsicott | 60.4 | 58.1–62.7 | 53.5 | 67.1 | 71.3 | 48.8 | 60.9 | 66.2 | 48.4 | 69.7 | 51.2 |
+| 10 | g10-heatran-mega-tr | 59.5 | 57.2–61.8 | 51.3 | 62.5 | 45.6 | 76.4 | 57.6 | 60.6 | 58.1 | 60 | 55.1 |
+| 11 | g04-raichu-salamence | 59.1 | 56.7–61.4 | 49.7 | 63.2 | 61.8 | 63.4 | 60.4 | 50.5 | 31.9 | 71.5 | 69.9 |
+| 12 | g07-floette-chomp-mega | 59.1 | 56.8–61.4 | 52.1 | 78.9 | 53.7 | 44.9 | 41.7 | 56.9 | 48.4 | 81.5 | 66.9 |
+| 13 | g17-rain-golisopod | 58.7 | 56.4–61 | 52.6 | 46.8 | 48.1 | 57.6 | 43.8 | 80.3 | 59.7 | 55.6 | 77.8 |
+| 14 | ★ **tyranitar-sand** | 58.1 | 55.8–60.4 | 61.2 | 72.9 | 57.6 | 44.7 | 46.1 | 65 | 50 | 67.4 | 61.3 |
+| 15 | g11-salamence-basculegion | 58.1 | 55.8–60.4 | 56.4 | 56 | 54.6 | 49.8 | 66 | 64.1 | 41 | 72.9 | 60.4 |
+| 16 | g09-whimsi-floette-zard | 58 | 55.7–60.4 | 47.6 | 58.3 | 59 | 66.7 | 56.5 | 62.5 | 48.8 | 46.3 | 66.2 |
+| 17 | g15-raichu-regirock | 56.4 | 54–58.7 | 47.2 | 69 | 38.4 | 51.4 | 54.4 | 63.4 | 30.3 | 79.4 | 64.6 |
+| 18 | g06-salamence-arcanine | 54.7 | 52.4–57.1 | 51.3 | 67.8 | 50.9 | 53.7 | 62.7 | 50.9 | 25.9 | 71.8 | 54.2 |
+| 19 | g12-latios-ape-veil | 53.3 | 50.9–55.6 | 47.2 | 58.6 | 58.3 | 42.1 | 50.5 | 50 | 47.9 | 62.3 | 56.5 |
+| 20 | g05-camerupt-tr | 51.9 | 49.5–54.2 | 45.3 | 37.5 | 42.4 | 69 | 41.2 | 65.3 | 48.6 | 61.1 | 50 |
+| 21 | ★ **gardevoir-trickroom** | 50.7 | 48.3–53 | 53.7 | 58.3 | 65.3 | 65.7 | 32.4 | 41.4 | 42.6 | 47.5 | 52.1 |
+| 22 | g14-zard-metagross-indeedee | 46.4 | 44.1–48.8 | 47.3 | 48.4 | 68.3 | 41.4 | 55.1 | 32.4 | 45.6 | 35.9 | 44.4 |
+| 23 | g13-sun-rain-swampert | 45.3 | 43–47.7 | 33.8 | 47.5 | 45.8 | 49.8 | 49.1 | 64.4 | 27.1 | 22.2 | 56.9 |
+| 24 | g16-gardevoir-gengar-tr | 41 | 38.7–43.3 | 39.2 | 52.8 | 39.1 | 35.4 | 22 | 46.5 | 38.9 | 43.5 | 49.8 |
 
 Lists: **h01** Whimsicott / Gholdengo / Regidrago / Incineroar / Mega Raichu Y / Basculegion (Friday Fight Night 86 winner); **h02** Mega Charizard Y / Venusaur / Rhyperior / Farigiraf / Rillaboom / Sylveon sun + Trick Room (FFN86 runner-up); **h03** Mega Staraptor / Mega Raichu Y / Whimsicott / Gholdengo / Basculegion / Baxcalibur tailwind offense (METAVGC Arena #8 runner-up); **h04** Mega Tyranitar / Excadrill / Mega Staraptor / Milotic / Gholdengo / Sinistcha sand (METAVGC Arena #8 winner); **h05** Pelipper / Basculegion / Archaludon / Grimmsnarl / Mega Metagross / Scarf Garchomp rain (Chadweezy95 M-D runner-up); **h06** Mega Froslass / Sneasler / Rillaboom / Kingambit / Mega Garchomp Z / Talonflame (FFN86 top 8); **h07** Mega Latias / Heatran / Mega Raichu Y / Rillaboom / Kingambit / Basculegion (FFN86 top 8); **h08** Dragapult / Indeedee-F / Armarouge / Milotic / Mega Metagross / Mega Raichu Y Psychic Terrain + Trick Room (FFN86 top 4).
 
@@ -371,8 +372,8 @@ Every team plays 10 top-cut teams from official Play! Pokémon events (Latin Ame
 | 7 | ★ **raichu-salamence-offense** | 60.5 | 58.5–62.6 | 63.2 | 74.1 | 44 | 46.8 | 66 | 60.6 | 61.8 | 57.2 | 61.1 | 58.8 | 75 |
 | 8 | ★ **sun-psyterrain-tailwind** | 60.3 | 58.2–62.3 | 62.5 | 84.5 | 61.6 | 43.5 | 75.9 | 32.6 | 45.8 | 63.2 | 48.4 | 70.4 | 76.9 |
 | 9 | ★ **floette-goodstuff** | 59.2 | 57.1–61.2 | 64.4 | 83.6 | 48.1 | 60.9 | 45.8 | 59 | 43.1 | 49.1 | 60.2 | 53.9 | 88 |
-| 10 | g08-floette-basculegion | 57.4 | 55.3–59.5 | 55.1 | 84.3 | 59.7 | 66.7 | 38.9 | 52.3 | 46.8 | 54.6 | 52.5 | 55.1 | 63 |
-| 11 | ★ **tyranitar-sand** | 57.2 | 55.1–59.3 | 61.2 | 73.1 | 65.7 | 53 | 49.8 | 38.7 | 63.9 | 49.3 | 56.5 | 50.9 | 71.3 |
+| 10 | ★ **tyranitar-sand** | 58.2 | 56.1–60.3 | 61.2 | 73.6 | 59 | 41 | 52.1 | 53.5 | 49.1 | 50 | 65.7 | 58.8 | 79.6 |
+| 11 | g08-floette-basculegion | 57.4 | 55.3–59.5 | 55.1 | 84.3 | 59.7 | 66.7 | 38.9 | 52.3 | 46.8 | 54.6 | 52.5 | 55.1 | 63 |
 | 12 | g06-salamence-arcanine | 56.2 | 54.1–58.3 | 51.3 | 66.4 | 44.4 | 59.7 | 63.7 | 51.9 | 29.9 | 57.6 | 54.6 | 56.9 | 77.1 |
 | 13 | ★ **gardevoir-trickroom** | 56.1 | 54–58.2 | 53.7 | 75.7 | 53.9 | 54.6 | 51.2 | 36.6 | 59.5 | 45.8 | 51.2 | 59 | 73.6 |
 | 14 | g10-heatran-mega-tr | 55.9 | 53.8–58 | 51.3 | 76.9 | 44 | 60 | 61.6 | 52.1 | 46.5 | 41 | 56.5 | 58.8 | 62 |
@@ -404,9 +405,9 @@ Every team plays 12 more teams: official top-16 finishers (Las Vegas, Stuttgart,
 | 7 | ★ **raichu-salamence-offense** | 58.5 | 56.6–60.4 | 63.2 | 53.2 | 57.9 | 53 | 67.6 | 74.3 | 53.2 | 53.2 | 58.8 | 59 | 60.2 | 62.5 | 48.6 |
 | 8 | g12-latios-ape-veil | 58.2 | 56.3–60.1 | 47.2 | 47.7 | 62.5 | 53.5 | 57.4 | 63.4 | 70.6 | 58.3 | 47.9 | 60.6 | 51.9 | 67.4 | 57.6 |
 | 9 | g11-salamence-basculegion | 57.8 | 55.8–59.6 | 56.4 | 49.5 | 64.4 | 47.7 | 58.8 | 71.3 | 70.6 | 41.2 | 56.9 | 55.1 | 55.1 | 59 | 63.4 |
-| 10 | ★ **sun-psyterrain-tailwind** | 56.6 | 54.6–58.5 | 62.5 | 54.4 | 45.6 | 74.5 | 72.7 | 39.6 | 45.6 | 41.7 | 72.2 | 36.1 | 81.9 | 51.6 | 62.7 |
-| 11 | g15-raichu-regirock | 55.9 | 54–57.8 | 47.2 | 66.7 | 71.3 | 27.5 | 43.5 | 72.9 | 56.9 | 57.6 | 51.9 | 38 | 55.3 | 57.9 | 71.1 |
-| 12 | ★ **tyranitar-sand** | 55.8 | 53.9–57.7 | 61.2 | 61.3 | 72.2 | 47.7 | 63.2 | 49.3 | 33.8 | 40.5 | 66 | 67.6 | 50.9 | 68.5 | 48.6 |
+| 10 | ★ **tyranitar-sand** | 57.6 | 55.6–59.5 | 61.2 | 44.7 | 60.2 | 35.2 | 57.6 | 73.4 | 53.2 | 47 | 63.7 | 60.2 | 47.2 | 77.3 | 71.1 |
+| 11 | ★ **sun-psyterrain-tailwind** | 56.6 | 54.6–58.5 | 62.5 | 54.4 | 45.6 | 74.5 | 72.7 | 39.6 | 45.6 | 41.7 | 72.2 | 36.1 | 81.9 | 51.6 | 62.7 |
+| 12 | g15-raichu-regirock | 55.9 | 54–57.8 | 47.2 | 66.7 | 71.3 | 27.5 | 43.5 | 72.9 | 56.9 | 57.6 | 51.9 | 38 | 55.3 | 57.9 | 71.1 |
 | 13 | g10-heatran-mega-tr | 55.5 | 53.6–57.4 | 51.3 | 52.1 | 69.9 | 62 | 49.5 | 72 | 53 | 52.5 | 52.3 | 47.2 | 54.6 | 45.1 | 56 |
 | 14 | ★ **gardevoir-trickroom** | 54.9 | 53–56.8 | 53.7 | 53.7 | 87.3 | 47 | 61.6 | 52.1 | 50.2 | 44 | 60.6 | 45.1 | 63.9 | 45.1 | 48.4 |
 | 15 | g09-whimsi-floette-zard | 53.8 | 51.8–55.7 | 47.6 | 50 | 60.2 | 65.3 | 53.2 | 55.6 | 42.4 | 38.2 | 47.2 | 39.1 | 72.7 | 63 | 58.3 |
@@ -421,6 +422,46 @@ Every team plays 12 more teams: official top-16 finishers (Las Vegas, Stuttgart,
 | 24 | g13-sun-rain-swampert | 37.4 | 35.5–39.3 | 33.8 | 56.9 | 22.2 | 43.1 | 15.3 | 37 | 20.1 | 39.4 | 63.2 | 25 | 60.4 | 37.3 | 28.7 |
 
 Lists: **q01** Mega Delphox / Mega Floette / Sinistcha / Incineroar / Kingambit / Sneasler (2027 Las Vegas Regional top 8, Reg M-C; fully legal in M-D); **q02** Mega Froslass / Mega Raichu Y / Armarouge / Indeedee-F / Sneasler / Milotic psychic terrain + veil (2027 Las Vegas Regional top 8, Reg M-C; fully legal in M-D); **q03** Mega Staraptor / Mega Glimmora / Volcarona / Kingambit / Dragapult / Rillaboom tailwind (2027 Stuttgart Regional top 8, Reg M-C; fully legal in M-D); **q04** Mega Charizard Y / Dragapult / Milotic / Incineroar / Sneasler / Rillaboom (2027 Las Vegas Regional top 8, Reg M-C; fully legal in M-D); **q05** Mega Blastoise / Mega Gardevoir / Armarouge / Indeedee-F / Sneasler / Whimsicott psychic terrain + Trick Room (2027 Las Vegas Regional top 16, Reg M-C; fully legal in M-D); **q06** Mega Charizard Y / Mega Salamence / Whimsicott / Basculegion / Kingambit / Sneasler tailwind (2027 Las Vegas Regional top 16, Reg M-C; fully legal in M-D); **q07** Mega Charizard Y / Mega Aerodactyl / Sylveon / Farigiraf / Kingambit / Garchomp sun + tailwind/Trick Room (2027 Buenos Aires Special runner-up, Reg M-C; fully legal in M-D); **q08** Mega Gengar / Mega Raichu Y / Kommo-o / Primarina / Incineroar / Rillaboom perish + grassy (VR December Challenge #1 runner-up, Reg M-D); **q09** Mega Tyranitar / Mega Salamence / Excadrill / Primarina / Sneasler / Rillaboom sand (VR December Challenge #1 top 4, Reg M-D); **q10** Mega Golisopod / Mega Charizard Y / Politoed (Specs) / Venusaur / Archaludon / Farigiraf sun + rain + Trick Room (Maddo's Cup #14 top 8, Reg M-D); **q11** Mega Salamence / Armarouge (Weakness Policy) / Indeedee-F / Sneasler / Regidrago / Primarina psychic terrain (VR December Challenge #1 top 8, Reg M-D); **q12** Mega Tatsugiri / Golurk / Arcanine / Farigiraf / Ninetales-Alola / Sneasler Trick Room (VR December Challenge #1 top 16, Reg M-D).
+
+## Cross-check with the Engine simulator
+
+Engine: `results/engine/rr_search20_matrix.tsv` (search player on both sides, closed sheets). This simulator: the main tournament (`results/tournament-pool.json`), the same 17 gauntlet lists.
+
+| Team | Engine | ± | This simulator |
+|---|---|---|---|
+| **tyranitar-sand** (earlier build (Staraptor / Dragapult), replaced Dec 20) | 75.3 | 2.3 | — |
+| **floette-goodstuff** | 73.5 | 2.4 | 64.4 |
+| engine-S | 70.3 | 2.5 | — |
+| **raichu-salamence-offense** | 54.1 | 2.7 | 63.2 |
+| **froslass-eleki-veil** | 50.6 | 2.7 | 60.3 |
+| **sun-psyterrain-tailwind** | 47.9 | 2.7 | 62.5 |
+| **gardevoir-trickroom** | 47.1 | 2.7 | 53.8 |
+| **salamence-kingambit-arcanine** | 43.8 | 2.7 | 59 |
+
+Agreement per team and list (102 cells): Pearson 0.32, mean absolute difference 20.3 points.
+
+**Which matches real results?** Each list's strength (100 − our teams' average win rate against it) against its real tournament win rate (15 lists): Engine Pearson 0.51 / Spearman 0.57; this simulator -0.03 / 0.29.
+
+| List | Real win rate | Engine strength | This simulator strength |
+|---|---|---|---|
+| g01-zard-whimsicott | 47.88 | 35.2 | 39.2 |
+| g02-froslass-eleki-chomp | 46.77 | 36 | 50.3 |
+| g03-froslass-eleki-sneasler | 47.81 | 30.3 | 37.7 |
+| g04-raichu-salamence | 48.35 | 56.7 | 41.8 |
+| g05-camerupt-tr | 52.45 | 37.5 | 34.8 |
+| g06-salamence-arcanine | 75.36 | 61 | 43.7 |
+| g07-floette-chomp-mega | 68.33 | 65.3 | 45.2 |
+| g08-floette-basculegion | 67 | 59.2 | 40.7 |
+| g09-whimsi-floette-zard | 65 | 35.3 | 41.5 |
+| g10-heatran-mega-tr | 63.64 | 67.7 | 41 |
+| g11-salamence-basculegion | 63.38 | 44.7 | 40.7 |
+| g12-latios-ape-veil | 63.27 | 51.7 | 39.2 |
+| g13-sun-rain-swampert | 63.2 | 36.3 | 28.5 |
+| g14-zard-metagross-indeedee | 61.29 | 26.5 | 32 |
+| g15-raichu-regirock | 60.94 | 61.7 | 31.8 |
+| g16-gardevoir-gengar-tr | — | 38.3 | 37.5 |
+| g17-rain-golisopod | — | 36.7 | 45.3 |
+
 
 ## Meta forecast for the next event
 

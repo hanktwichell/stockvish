@@ -138,6 +138,12 @@ for (const [set, title, what] of HOLDOUTS) {
 	L(`Lists: ${H.holdout.map(h => `**${h.id.split('-')[0]}** ${h.name}`).join('; ')}.`);
 	L('');
 }
+// Cross-check with the Engine simulator (scripts/engine-xcheck.mjs).
+const EXF = path.join(ROOT, 'results/engine-xcheck.md');
+if (fs.existsSync(EXF)) {
+	for (const line of fs.readFileSync(EXF, 'utf8').split('\n')) L(line.replace(/^# /, '## '));
+	L('');
+}
 // Meta forecast (scripts/forecast.mjs): predicted field at the next event and our teams against it.
 const FCF = path.join(ROOT, 'results/forecast.json');
 if (fs.existsSync(FCF)) {

@@ -99,6 +99,17 @@ const data = {
 			prep: F.prep.filter(p => p.expected != null).map(p => ({ name: teams.find(t => t.id === p.id)?.name ?? p.id, expected: +p.expected.toFixed(1) })),
 		};
 	})(),
+	// Second opinion: the Engine simulator (scripts/engine-xcheck.mjs).
+	engine: (() => {
+		const f = path.join(ROOT, 'results/engine-xcheck.json');
+		if (!fs.existsSync(f)) return null;
+		const X = JSON.parse(fs.readFileSync(f, 'utf8'));
+		const nm = id => id === 'engine-S' ? 'Engine\'s ladder team (reference)' : teams.find(t => t.id === id)?.name ?? id;
+		return {
+			note: `The Engine is a separate simulator in this project, written to match Pokémon Showdown game for game, with its own search-based player. It played our teams against the same 17 gauntlet lists (${X.teams[0].games} games per team, about ±${Math.round(2 * X.teams[0].sd)} points). The two simulators agree only loosely: across ${X.agreement.cells} team-and-list pairs the correlation is ${X.agreement.pearson} and the average gap ${X.agreement.meanAbsDiff} points. As a referee, each simulator's rating of the 15 gauntlet lists with known tournament records was compared with how those lists actually did. The Engine tracks reality (correlation ${X.reality.engine.pearson}, rank ${X.reality.engine.spearman}); this page's simulator does not (${X.reality.js.pearson}, rank ${X.reality.js.spearman}). It makes several real top performers (Salamence / Arcanine, the Mega Floette lists, Mega Heatran Trick Room, Raichu / Regirock) look weak, because its AI pilots them poorly, and that inflates the teams tuned against them. Read the leaderboard with that in mind: Floette (and the earlier Sand build, which the Engine has not yet played in its rebuilt form) are strong in both simulators; the Salamence / Kingambit / Arcanine, Charizard-Y Sun and Froslass veil teams are near or below 50% in the Engine.`,
+			rows: X.teams.map(t => ({ name: nm(t.id) + (t.stale ? ' — earlier build' : ''), ours: t.ours, engine: t.engine, js: t.js })),
+		};
+	})(),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
