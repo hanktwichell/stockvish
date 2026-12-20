@@ -1,0 +1,307 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732010881",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T19:26:52.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732010881",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1702,
+  "ratingAfter": 1711,
+  "preview": [
+   "Raichu",
+   "Salamence",
+   "Rillaboom",
+   "Heatran",
+   "Sneasler",
+   "Gholdengo"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Gholdengo",
+   "Sneasler",
+   "Salamence"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Make It Rain"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide",
+     "Dire Claw"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Hyper Voice",
+     "Dragon Pulse"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1497,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Basculegion",
+   "Salamence",
+   "Sneasler"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Salamence",
+   "Sneasler"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Calm Mind"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Flare Blitz",
+     "Fake Out",
+     "Parting Shot"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Flamethrower"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect",
+     "Dire Claw"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3625",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.761",
+    "oppbring {\"mons\":[{\"name\":\"Floette-Eternal\",\"lead\":0.392,\"bring\":0.724},{\"name\":\"Incineroar\",\"lead\":0.194,\"bring\":0.460},{\"name\":\"Rillaboom\",\"lead\":0.392,\"bring\":0.724},{\"name\":\"Basculegion\",\"lead\":0.261,\"bring\":0.741},{\"name\":\"Salamence\",\"lead\":0.392,\"bring\":0.724},{\"name\":\"Sneasler\",\"lead\":0.368,\"bring\":0.628}],\"leads\":[{\"lead\":[\"Rillaboom\",\"Salamence\"],\"p\":0.097},{\"lead\":[\"Floette-Eternal\",\"Rillaboom\"],\"p\":0.097},{\"lead\":[\"Floette-Eternal\",\"Salamence\"],\"p\":0.097},{\"lead\":[\"Rillaboom\",\"Sneasler\"],\"p\":0.095},{\"lead\":[\"Floette-Eternal\",\"Sneasler\"],\"p\":0.095}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3625",
+     "p": 0.588
+    },
+    {
+     "choice": "team 5623",
+     "p": 0.405
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 1",
+   "engine": true,
+   "info": [
+    "sims 47824 rows 98 cols 61 dets 4 value 0.776 time 1381 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.725
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.275
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3, move 1",
+   "engine": true,
+   "info": [
+    "sims 35695 rows 22 cols 41 dets 4 value 0.888 time 832 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 60395 rows 2 cols 1 dets 4 value 0.905 time 818 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3, move 1 mega",
+   "engine": true,
+   "info": [
+    "sims 36155 rows 41 cols 55 dets 4 value 0.896 time 819 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1 mega",
+     "p": 0.982
+    },
+    {
+     "choice": "move 2 1, move 1 mega",
+     "p": 0.017
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 1",
+   "engine": true,
+   "info": [
+    "sims 44949 rows 41 cols 49 dets 4 value 0.961 time 838 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 4, move 1",
+   "engine": true,
+   "info": [
+    "sims 47638 rows 41 cols 47 dets 4 value 0.985 time 808 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1 2, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 36408 rows 47 cols 54 dets 4 value 1.000 time 805 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.987
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.013
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

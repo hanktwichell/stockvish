@@ -1,0 +1,301 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732000181",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:59:30.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732000181",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Team A-Volcarona (run6 built-04)",
+  "ratingBefore": 1549,
+  "ratingAfter": 1532,
+  "preview": [
+   "Volcarona",
+   "Farigiraf",
+   "Kingambit",
+   "Basculegion",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Volcarona",
+   "Dragonite",
+   "Kingambit",
+   "Basculegion"
+  ],
+  "leads": [
+   "Volcarona",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Volcarona",
+    "moves": [
+     "Struggle Bug",
+     "Protect",
+     "Rage Powder"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse",
+     "Heat Wave"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1649,
+  "preview": [
+   "Whimsicott",
+   "Regidrago",
+   "Heatran",
+   "Farigiraf",
+   "Rillaboom",
+   "Basculegion"
+  ],
+  "brought": [
+   "Whimsicott",
+   "Regidrago",
+   "Rillaboom",
+   "Basculegion"
+  ],
+  "leads": [
+   "Whimsicott",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind",
+     "Moonblast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1534",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.811",
+    "oppbring {\"mons\":[{\"name\":\"Whimsicott\",\"lead\":0.258,\"bring\":0.412},{\"name\":\"Regidrago\",\"lead\":0.405,\"bring\":0.762},{\"name\":\"Heatran\",\"lead\":0.305,\"bring\":0.676},{\"name\":\"Farigiraf\",\"lead\":0.289,\"bring\":0.609},{\"name\":\"Rillaboom\",\"lead\":0.427,\"bring\":0.799},{\"name\":\"Basculegion\",\"lead\":0.316,\"bring\":0.741}],\"leads\":[{\"lead\":[\"Regidrago\",\"Rillaboom\"],\"p\":0.115},{\"lead\":[\"Farigiraf\",\"Rillaboom\"],\"p\":0.083},{\"lead\":[\"Heatran\",\"Rillaboom\"],\"p\":0.081},{\"lead\":[\"Whimsicott\",\"Regidrago\"],\"p\":0.080},{\"lead\":[\"Whimsicott\",\"Rillaboom\"],\"p\":0.079}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1534",
+     "p": 0.888
+    },
+    {
+     "choice": "team 4536",
+     "p": 0.101
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 36697 rows 34 cols 47 dets 4 value 0.763 time 817 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 1 2 mega",
+     "p": 0.952
+    },
+    {
+     "choice": "move 4, move 1 2 mega",
+     "p": 0.048
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2, switch 3",
+   "engine": true,
+   "info": [
+    "sims 35585 rows 34 cols 39 dets 4 value 0.370 time 805 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, switch 3",
+     "p": 0.936
+    },
+    {
+     "choice": "move 2, move 2",
+     "p": 0.064
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 29329 rows 52 cols 44 dets 4 value 0.837 time 814 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.4
+    },
+    {
+     "choice": "move 2, move 3 2",
+     "p": 0.307
+    },
+    {
+     "choice": "move 3, move 1 2",
+     "p": 0.292
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 61956 rows 2 cols 1 dets 4 value 0.146 time 815 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 48024 rows 31 cols 53 dets 4 value 0.281 time 805 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 33714 rows 35 cols 48 dets 4 value 0.413 time 804 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 3 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

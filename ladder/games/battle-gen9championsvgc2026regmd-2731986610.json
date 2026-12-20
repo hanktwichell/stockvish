@@ -1,0 +1,308 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731986610",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:24:10.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "loss",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731986610",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team B (run3 built-02)",
+  "ratingBefore": 1516,
+  "ratingAfter": 1495,
+  "preview": [
+   "Milotic",
+   "Indeedee-F",
+   "Dragonite",
+   "Basculegion",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "brought": [
+   "Milotic",
+   "Sneasler",
+   "Basculegion",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Milotic",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Milotic",
+    "moves": [
+     "Icy Wind",
+     "Scald",
+     "Ice Beam"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1502,
+  "preview": [
+   "Heatran",
+   "Rillaboom",
+   "Froslass",
+   "Kingambit",
+   "Basculegion",
+   "Salamence"
+  ],
+  "brought": [
+   "Froslass",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Froslass",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Aurora Veil",
+     "Blizzard"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Grassy Glide",
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1645",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.606",
+    "oppbring {\"mons\":[{\"name\":\"Heatran\",\"lead\":0.295,\"bring\":0.589},{\"name\":\"Rillaboom\",\"lead\":0.331,\"bring\":0.605},{\"name\":\"Froslass\",\"lead\":0.558,\"bring\":0.871},{\"name\":\"Kingambit\",\"lead\":0.161,\"bring\":0.564},{\"name\":\"Basculegion\",\"lead\":0.325,\"bring\":0.767},{\"name\":\"Salamence\",\"lead\":0.331,\"bring\":0.605}],\"leads\":[{\"lead\":[\"Froslass\",\"Basculegion\"],\"p\":0.159},{\"lead\":[\"Froslass\",\"Salamence\"],\"p\":0.121},{\"lead\":[\"Rillaboom\",\"Froslass\"],\"p\":0.121},{\"lead\":[\"Heatran\",\"Froslass\"],\"p\":0.099},{\"lead\":[\"Rillaboom\",\"Salamence\"],\"p\":0.076}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1634",
+     "p": 0.71
+    },
+    {
+     "choice": "team 1645",
+     "p": 0.29
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 73014 rows 46 cols 52 dets 4 value 0.558 time 2005 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 3 2",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 63775 rows 54 cols 58 dets 4 value 0.363 time 2015 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.515
+    },
+    {
+     "choice": "move 3, move 4",
+     "p": 0.482
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 117466 rows 2 cols 1 dets 4 value 0.076 time 2002 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 88016 rows 55 cols 46 dets 4 value 0.149 time 2010 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.954
+    },
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.042
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 87794 rows 42 cols 46 dets 4 value 0.004 time 2006 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.564
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.379
+    },
+    {
+     "choice": "move 1 2, move 4 2",
+     "p": 0.033
+    },
+    {
+     "choice": "move 3, move 1 2",
+     "p": 0.01
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 1, pass",
+   "engine": true,
+   "info": [
+    "sims 108824 rows 6 cols 28 dets 4 value 0.000 time 2001 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 3, pass",
+   "engine": true,
+   "info": [
+    "sims 125078 rows 6 cols 23 dets 4 value 0.000 time 2001 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

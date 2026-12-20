@@ -1,0 +1,270 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731981818",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:11:48.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731981818",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1539,
+  "ratingAfter": 1558,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu",
+   "Ceruledge",
+   "Kingambit"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Shadow Sneak"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1522,
+  "preview": [
+   "Regidrago",
+   "Ninetales-Alola",
+   "Rillaboom",
+   "Gengar",
+   "Kingambit",
+   "Sneasler"
+  ],
+  "brought": [
+   "Regidrago",
+   "Sneasler",
+   "Gengar",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Regidrago",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "High Horsepower",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1345",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.593",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.341,\"bring\":0.735},{\"name\":\"Ninetales-Alola\",\"lead\":0.116,\"bring\":0.341},{\"name\":\"Rillaboom\",\"lead\":0.282,\"bring\":0.645},{\"name\":\"Gengar\",\"lead\":0.585,\"bring\":0.854},{\"name\":\"Kingambit\",\"lead\":0.179,\"bring\":0.660},{\"name\":\"Sneasler\",\"lead\":0.497,\"bring\":0.765}],\"leads\":[{\"lead\":[\"Gengar\",\"Sneasler\"],\"p\":0.251},{\"lead\":[\"Regidrago\",\"Gengar\"],\"p\":0.124},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.103},{\"lead\":[\"Rillaboom\",\"Gengar\"],\"p\":0.099},{\"lead\":[\"Rillaboom\",\"Sneasler\"],\"p\":0.074}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1345",
+     "p": 0.671
+    },
+    {
+     "choice": "team 2314",
+     "p": 0.137
+    },
+    {
+     "choice": "team 1324",
+     "p": 0.111
+    },
+    {
+     "choice": "team 3412",
+     "p": 0.08
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 73363 rows 61 cols 61 dets 4 value 0.877 time 2038 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2 mega",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 114353 rows 2 cols 1 dets 4 value 0.711 time 2030 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 83648 rows 41 cols 40 dets 4 value 0.871 time 2018 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 110732 rows 41 cols 55 dets 4 value 0.985 time 2008 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 97508 rows 35 cols 36 dets 4 value 1.000 time 2003 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.499
+    },
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.499
+    }
+   ]
+  }
+ ]
+}

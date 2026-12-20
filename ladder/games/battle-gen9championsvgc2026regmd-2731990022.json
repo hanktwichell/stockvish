@@ -1,0 +1,304 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731990022",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:33:15.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731990022",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1515,
+  "ratingAfter": 1536,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Tyranitar",
+   "Excadrill",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "leads": [
+   "Tyranitar",
+   "Excadrill"
+  ],
+  "revealed": [
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Rock Slide",
+     "Knock Off"
+    ],
+    "item": "Tyranitarite",
+    "ability": null,
+    "mega": "Tyranitar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Excadrill",
+    "moves": [
+     "High Horsepower",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1526,
+  "preview": [
+   "Whimsicott",
+   "Glimmora",
+   "Kingambit",
+   "Garchomp",
+   "Charizard",
+   "Metagross"
+  ],
+  "brought": [
+   "Kingambit",
+   "Garchomp",
+   "Metagross",
+   "Glimmora"
+  ],
+  "leads": [
+   "Kingambit",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Stomping Tantrum"
+    ],
+    "item": "Choice Scarf",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Metagross",
+    "moves": [],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Sludge Bomb"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1356",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.898",
+    "oppbring {\"mons\":[{\"name\":\"Whimsicott\",\"lead\":0.669,\"bring\":0.957},{\"name\":\"Glimmora\",\"lead\":0.166,\"bring\":0.310},{\"name\":\"Kingambit\",\"lead\":0.234,\"bring\":0.805},{\"name\":\"Garchomp\",\"lead\":0.358,\"bring\":0.905},{\"name\":\"Charizard\",\"lead\":0.189,\"bring\":0.437},{\"name\":\"Metagross\",\"lead\":0.384,\"bring\":0.587}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Metagross\"],\"p\":0.238},{\"lead\":[\"Whimsicott\",\"Garchomp\"],\"p\":0.169},{\"lead\":[\"Whimsicott\",\"Glimmora\"],\"p\":0.103},{\"lead\":[\"Whimsicott\",\"Charizard\"],\"p\":0.089},{\"lead\":[\"Whimsicott\",\"Kingambit\"],\"p\":0.070}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1356",
+     "p": 0.736
+    },
+    {
+     "choice": "team 1345",
+     "p": 0.264
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 37309 rows 54 cols 79 dets 4 value 0.676 time 813 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 2 2",
+     "p": 0.603
+    },
+    {
+     "choice": "move 1 mega, move 1 1",
+     "p": 0.387
+    },
+    {
+     "choice": "move 1 mega, move 4",
+     "p": 0.01
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, switch 4",
+   "engine": true,
+   "info": [
+    "sims 30240 rows 54 cols 70 dets 4 value 0.636 time 897 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 63686 rows 2 cols 2 dets 4 value 0.812 time 809 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 4 1",
+   "engine": true,
+   "info": [
+    "sims 45970 rows 53 cols 55 dets 4 value 0.745 time 814 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 44549 rows 41 cols 112 dets 4 value 0.851 time 823 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.424
+    },
+    {
+     "choice": "move 4, switch 4",
+     "p": 0.288
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.163
+    },
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.125
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 2, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 59490 rows 36 cols 36 dets 4 value 0.917 time 802 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.987
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

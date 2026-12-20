@@ -9,6 +9,7 @@
  *    a static table of the data files the VGC formats need (base gen9 data + their mods).
  *  - Smogon usage stats are pre-baked into site/data/usage/<format>.json (smogon.com has no CORS).
  */
+import { workerOps } from '../src/engine/rust-host.ts';
 import { build, type Plugin } from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -138,7 +139,7 @@ async function main() {
   writeFileSync(indexPath, html
     .replace('<script src="app.js"></script>', '<script src="web-api.js"></script>\n  <script src="app.js"></script>')
     // On the project site the logo links back to the overview (site/ sits at /app/site/).
-    .replace(brand, '<a class="brand" href="../../" title="vgc-engine project home">$1</a>'));
+    .replace(brand, '<a class="brand" href="../../" title="Stockvish project home">$1</a>'));
 
   const result = await build({
     entryPoints: { 'api-worker': path.join(WEB_SRC, 'api-worker.ts'), 'sim-worker': path.join(WEB_SRC, 'sim-worker.ts') },
@@ -181,10 +182,12 @@ async function main() {
   if (!flag('no-engine') && existsSync(path.join(engineDist, 'worker.js')) && existsSync(path.join(engineDist, 'vgc.wasm'))) {
     mkdirSync(path.join(OUT, 'engine'), { recursive: true });
     for (const f of ['worker.js', 'vgc.wasm']) cpSync(path.join(engineDist, f), path.join(OUT, 'engine', f));
-    cpSync(path.join(WEB_SRC, 'engine-boot.js'), path.join(OUT, 'engine/boot.js'));
     let commit = '';
-    try { commit = execFileSync('git', ['-C', engineDist, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
+    // The last commit that changed the engine's sources (engine/ beside the dist), not whatever HEAD is.
+    try { commit = execFileSync('git', ['-C', engineDist, 'log', '-1', '--format=%h', '--', '../..'], { encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
     engineFrom = `${path.relative(ROOT, engineDist)}${commit ? ` @ ${commit}` : ''}`;
+    // Which ops this build answers, so the page doesn't have to try one to find out (e.g. `policy`).
+    writeFileSync(path.join(OUT, 'engine/features.json'), JSON.stringify({ ops: workerOps(readFileSync(path.join(OUT, 'engine/worker.js'), 'utf8')) }));
     writeFileSync(path.join(OUT, 'engine/SOURCE.txt'), `Built by the Engine project's engine/web/build.js; copied from ${engineFrom}.\n`);
   } else console.warn(`  no Engine build at ${path.relative(ROOT, engineDist)}: the web app will offer only the TypeScript engine`);
 

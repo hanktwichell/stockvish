@@ -83,54 +83,35 @@ export const TEAMS = [
 	{
 		id: 'raichu-salamence-offense',
 		name: 'Mega Raichu-Y / Mega Salamence Offense',
-		summary: 'Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, Heatran/Rillaboom/Gholdengo core.',
+		summary: 'The source list, played as published (Dec 2026 Engine check): Fake Out + No Guard Zap Cannon/Focus Blast pressure, Mega Salamence Tailwind mode, White Herb Fake Out Sneasler, Calm Mind Primarina, Heatran and Rillaboom.',
 		members: [
 			{
-				tune: true,
 				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Fake Out', 'Zap Cannon', 'Focus Blast', 'Protect'] },
-				notes: 'No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss. Lightning Rod before Mega-evolving draws Regieleki\'s Electric attacks.',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Zap Cannon', 'Focus Blast', 'Fake Out', 'Protect'] },
+				notes: 'Why the team is back to its source list: our tuned build (Specs Gholdengo for Primarina, Grassy Seed Sneasler, Dragon Pulse Salamence) beat this list in this simulator, but in the Engine (a Showdown-accurate simulator whose ratings track real tournament results) it lost to it: 41.1% vs 64.5% on 22 lists neither was tuned on, 49.4% vs 61.9% on the 8 online M-D lists. One change at a time on 30 unseen lists (results/engine/raichu-ablation.md): Gholdengo for Primarina 65.3% → 54.3%, Dragon Pulse for Draco Meteor → 58.0%, the Grassy Seed Sneasler → 64.0%, our Raichu spread → 66.7% (noise). No Guard makes 120 BP Zap Cannon (100% paralysis) and Focus Blast never miss; Lightning Rod before Mega-evolving draws Regieleki\'s Electric attacks.',
 			},
 			{
-				tune: true,
+				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Dire Claw', 'Fake Out', 'Protect'] },
+				notes: 'Second Fake Out. White Herb restores the Close Combat drops and triggers Unburden.',
+			},
+			{
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Dragon Pulse', 'Tailwind', 'Protect'] },
-				notes: 'Dragon Pulse over Draco Meteor (Dec 2026 move and item search, results/edits/raichu-salamence-offense.md): +0.7 on the screen and +1.4 on confirmation, then against the strongest half of the gauntlet 60.9% → 61.4% and against the weakest 62.0% → 66.3% on fresh seeds. Draco Meteor\'s −2 SpA cost the spread Hyper Voices that are this set\'s real job.',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+				notes: 'Draco Meteor, not Dragon Pulse: the Engine rated the Dragon Pulse version 7 points lower.',
 			},
 			{
-				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',
-					moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
-				optimize: {
-					natures: ['Adamant'], vary: ['hp', 'atk', 'def', 'spe'], objective: 'atk',
-					benches: [
-						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
-						{ survive: { attacker: T('Salamence'), move: 'Hyper Voice' } },
-						{ survive: { attacker: T('Sneasler'), move: 'Dire Claw' } },
-					],
-				},
+				set: { species: 'Primarina', item: 'Leftovers', ability: 'Liquid Voice', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Hyper Voice', 'Moonblast', 'Calm Mind', 'Protect'] },
+				notes: 'Liquid Voice turns Hyper Voice into a Water spread move; Calm Mind wins long games. Worth 11 points over Specs Gholdengo in the Engine.',
 			},
 			{
-				set: { species: 'Heatran', item: 'Shuca Berry', ability: 'Flash Fire',
-					moves: ['Heat Wave', 'Earth Power', 'Flash Cannon', 'Protect'] },
-				optimize: {
-					natures: ['Modest'], vary: ['hp', 'spa', 'spd', 'spe'], objective: 'spa',
-					benches: [
-						{ survive: { attacker: T('Rillaboom'), move: 'High Horsepower', field: GRASSY } },
-						{ survive: { attacker: T('Primarina'), move: 'Hyper Voice' } },
-						{ survive: { attacker: T('Garchomp-MegaZ'), move: 'Earth Power' } },
-						{ outspeed: 97, label: 'uninvested Heatran (mirror)' },
-					],
-				},
+				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
 			},
 			{
-				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
-					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
-				notes: 'The Floette team\'s set (Dec 2026 member search, results/members/raichu-salamence-offense.md). Our Rillaboom\'s Grassy Terrain fires the seed on turn 1: +1 Def and Unburden doubles its Speed (140 → 280), so the Speed points go to HP. Over the Jolly White Herb set, against the strongest half of the gauntlet 53.5% → 62.2%, then 53.9% → 58.1% on fresh seeds (all 17 lists 58.3% → 62.3% and 56.0% → 59.6%). Lead it with Rillaboom.',
-			},
-			{
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
-					sps: { hp: 32, spa: 32, spe: 2 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				notes: 'Replaced Primarina after simulation: Steel/Ghost is immune to Fake Out and Close Combat and resists Ice, Good as Gold blocks Encore, Parting Shot and status, and Make It Rain / Shadow Ball hit Mega Froslass super-effectively. Modest 32 HP / 32 SpA (the most-used Zard / Whimsicott list\'s spread) over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread: positive in all three tests of the Dec 2026 member search, and with the Grassy Seed Sneasler the team went from 56.0% to 62.3% on fresh seeds (strongest half 53.9% → 60.4%, weakest 57.8% → 64.0%).',
+				set: { species: 'Heatran', item: 'Shuca Berry', ability: 'Flash Fire', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Heat Wave', 'Earth Power', 'Flash Cannon', 'Protect'] },
 			},
 		],
 	},
@@ -191,51 +172,35 @@ export const TEAMS = [
 	{
 		id: 'tyranitar-sand',
 		name: 'Mega Tyranitar Sand',
-		summary: 'Mega Tyranitar sand + Sand Rush Excadrill, Mega Staraptor Tailwind, Fake Out Sneasler and Life Orb Dragapult (Will-O-Wisp) against the physical attackers that wall sand.',
+		summary: 'Rebuilt (Dec 2026) from Ryan Loseto\'s VR December Challenge #1 top-4 list (9-2 of 280): Mega Tyranitar Dragon Dance + Sand Rush Excadrill, Mega Salamence Tailwind, Fake Out Rillaboom, with Specs Gholdengo over Primarina and the Grassy Seed Sneasler over White Herb Coaching.',
 		members: [
 			{
-				set: { species: 'Tyranitar', item: 'Tyranitarite', ability: 'Sand Stream',
-					moves: ['Rock Slide', 'Knock Off', 'Dragon Dance', 'Protect'] },
-				optimize: {
-					natures: ['Adamant', 'Jolly'], vary: ['hp', 'atk', 'spd', 'spe'], objective: 'atk',
-					benches: [
-						{ survive: { attacker: T('Primarina'), move: 'Moonblast', field: { weather: 'sand' } } },
-						{ survive: { attacker: T('Garchomp-MegaZ'), move: 'Earth Power', field: { weather: 'sand' } } },
-						{ outspeed: 133, label: '133 (so +1 Speed beats max Speed Mega Raichu-Y at 200)' },
-					],
-				},
+				set: { species: 'Tyranitar', item: 'Tyranitarite', ability: 'Sand Stream', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Rock Slide', 'Knock Off', 'Dragon Dance', 'Protect'] },
+				notes: 'Why the rebuild: the previous Sand team (Staraptor / Dragapult / Sneasler around Tyranitar, Excadrill and Gholdengo) rated 63.2% against the gauntlet it was tuned on but 45.4% against eight newer online M-D lists, so it was overfit. Two member searches (from it and from this list) ranked swaps on the gauntlet plus those eight lists; the four best builds were then tested on 22 lists neither search used (official top cuts and top 16s, VR December Challenge and Maddo\'s Cup; 72 games x 3 seeds, pilot pool): this build 59.7%, the old team 58.1%, the two Mega Golisopod builds 57.2% and 58.2%. It is the only build at or near the top on every set: 63.1% gauntlet, 60.2% online lists, 59.7% unseen (results/members/sand-from-q09.md, results/candidates/sand-final2.md). The source list is one of the 22 unseen lists; this build scores 58% against it. Spreads on the source-list members are guessed (no Stat Points published).',
 			},
 			{
-				tune: { minSpe: 139 },  // Sand Rush: 2x Speed must beat Regieleki (277)
-				set: { species: 'Excadrill', item: 'Focus Sash', ability: 'Sand Rush', nature: 'Jolly',
+				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+				notes: 'Special Mega Salamence (Aerilate Hyper Voice) with Tailwind, from the source list. Intimidate plus Tailwind covers the slow Tyranitar outside sand.',
+			},
+			{
+				set: { species: 'Excadrill', item: 'Focus Sash', ability: 'Sand Rush', nature: 'Adamant',
 					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['High Horsepower', 'Iron Head', 'Rock Slide', 'Protect'] },
 			},
 			{
-				tune: true,
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold',
-					moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				optimize: {
-					natures: ['Modest'], vary: ['hp', 'spa', 'spd', 'spe'], objective: 'spa',
-					benches: [
-						{ survive: { attacker: T('Heatran'), move: 'Heat Wave' } },
-						{ outspeed: 105, label: 'uninvested Adamant Rillaboom' },
-					],
-				},
+				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
+					sps: { hp: 21, def: 8, spa: 32, spd: 3, spe: 2 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
+				notes: 'Replaced Primarina (Dec 2026 member search, results/members/sand-from-q09.md). Steel/Ghost is immune to Fake Out and Close Combat and Make It Rain answers Mega Floette and Mega Froslass. The previous Sand team\'s benchmark spread (survives Heatran Heat Wave, outspeeds uninvested Rillaboom).',
 			},
 			{
-				set: { species: 'Sneasler', item: 'White Herb', ability: 'Unburden', nature: 'Adamant',
-					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Fake Out', 'Close Combat', 'Dire Claw', 'Protect'] },
-				notes: 'Replaced Milotic (Dec 2026), together with Dragapult over Sinistcha: against the eight strongest gauntlet lists the team went from 44.5% / 43.1% to 58.2% / 57.8% (two independent pairs of seeds, pilot pool). Fake Out and Close Combat answer the Rillaboom, Heatran and Kingambit that walled the old team; White Herb resets the Close Combat drops and fires Unburden. Spread: Adamant 32 HP / 32 Def by simulation (see Staraptor): it lives to Fake Out and Close Combat more than once, and after White Herb fires Unburden doubles its uninvested 140 Speed.',
+				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
+				notes: 'The Floette team\'s set over the source list\'s White Herb Coaching Sneasler: Rillaboom\'s Grassy Terrain fires the seed on turn 1 (+1 Def, Unburden doubles Speed 140 -> 280). Together with Gholdengo: 53.0% -> 63.1% against the gauntlet and 52.8% -> 60.2% against the online lists on fresh seeds.',
 			},
 			{
-				set: { species: 'Dragapult', item: 'Life Orb', ability: 'Clear Body', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Shadow Ball', 'Draco Meteor', 'Will-O-Wisp', 'Protect'] },
-				notes: 'Replaced Sinistcha (Dec 2026, see Sneasler). Immune to Fake Out and Close Combat, burns the physical attackers (Sneasler, Rillaboom, Kingambit, Arcanine) that beat Tyranitar and Excadrill, and outspeeds the meta at 213.',
-			},
-			{
-				set: { species: 'Staraptor', item: 'Staraptite', ability: 'Intimidate', nature: 'Adamant',
-					sps: { hp: 32, def: 17, spd: 17 }, moves: ['Brave Bird', 'Close Combat', 'Tailwind', 'Protect'] },
-				notes: 'Mega Staraptor has Contrary: Close Combat raises its Def/SpD instead of lowering them, so bulk compounds. Adamant 32 HP / 17 Def / 17 SpD over Jolly max offense by simulation (Dec 2026 spread search, results/spreads/tyranitar-sand.md): every bulky spread scored +2.5 to +3.0 for the team; with the bulky Sneasler the team went from 59.7% to 62.5% against the strongest half of the gauntlet and from 59.1% to 62.0% against the weakest (whole-team test, three fresh seeds, pilot pool). It sets Tailwind, so its own Speed matters less.',
+				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Wood Hammer', 'Grassy Glide', 'High Horsepower', 'Fake Out'] },
 			},
 		],
 	},
@@ -243,13 +208,12 @@ export const TEAMS = [
 	{
 		id: 'salamence-kingambit-arcanine',
 		name: 'Mega Salamence / Kingambit / Arcanine-Hisui',
-		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners; Specs Gholdengo and Annihilape over the source list\'s Mega Raichu-Y and Sneasler.',
+		summary: 'Built from the highest-WR Reg M-D list on Pikalytics (75.4%, 52-17): Fake Out + Intimidate pressure, Mega Salamence Tailwind spread damage, Kingambit and Arcanine-H as priority cleaners; Annihilape over the source list\'s Sneasler, Brick Break on Kingambit and bulkier Arcanine and Rillaboom; the source list\'s Mega Raichu-Y and Draco Meteor Salamence, which our simulator had replaced, are back after the Engine check (Dec 20).',
 		members: [
 			{
-				tune: true,
 				set: { species: 'Salamence', item: 'Salamencite', ability: 'Intimidate', nature: 'Timid',
-					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Dragon Pulse', 'Tailwind', 'Protect'] },
-				notes: 'Dragon Pulse over Draco Meteor (Dec 2026 move and item search, results/edits/salamence-kingambit-arcanine.md): every replacement for Draco Meteor screened positive, and in a whole-team test on fresh seeds Dragon Pulse went 59.5% → 62.5% against the strongest half and 61.2% → 62.3% against the weakest (Brick Break: 62.9% / 59.4%). The Raichu team\'s Salamence made the same change.',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+				notes: 'The source list\'s set. Dragon Pulse (Dec 2026 move search in this simulator) was undone after the Engine check: one change at a time on 30 unseen lists, Dragon Pulse took the source list from 60.7% to 56.7% (results/engine/kingambit-ablation.md), and the Raichu team showed the same.',
 			},
 			{
 				tune: true,
@@ -258,9 +222,9 @@ export const TEAMS = [
 				notes: 'Replaced Fake Out Sneasler (Dec 2026 member search, results/members/salamence-kingambit-arcanine.md): against the strongest half of the gauntlet 58.9% → 64.7%, then 59.3% → 62.0% on fresh seeds (pilot pool; all 17 lists 58.6% → 62.4% and 59.0% → 60.7%). Fighting/Ghost is immune to Fake Out and Extreme Speed, a second Defiant punishes Intimidate, and Rage Fist grows every time it is hit. Set from the Latios / Annihilape veil list.',
 			},
 			{
-				set: { species: 'Gholdengo', item: 'Choice Specs', ability: 'Good as Gold', nature: 'Modest',
-					sps: { hp: 32, def: 2, spa: 32 }, moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Trick'] },
-				notes: 'Replaced Mega Raichu-Y after simulation (Dec 2026): against the 16 other gauntlet lists 49.5% → 57.2% (greedy pilot) and 53.0% → 56.7% (pilot pool), where the source list scores 48.2% / 52.5%. Steel/Ghost is immune to Fake Out and Close Combat, and Make It Rain answers Mega Floette and Mega Froslass. Modest 32 HP / 32 SpA over the 15 HP / 12 Def / 32 SpA / 7 SpD benchmark spread (Dec 2026 spread search with Annihilape in, results/spreads/salamence-kingambit-arcanine.md): +1.3 on confirmation, then against the strongest half 57.7% → 62.7% in a whole-team test on fresh seeds (weakest half 61.1% → 61.2%).',
+				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Zap Cannon', 'Focus Blast', 'Fake Out', 'Protect'] },
+				notes: 'The source list\'s Mega Raichu-Y, back in place of Specs Gholdengo after the Engine check (Dec 20). In this simulator Gholdengo had won 49.5% → 57.2%; in the Engine (Showdown-accurate, and its ratings track real results) it cost 6 points on 30 unseen lists and 23 on the 8 online M-D lists (results/engine/kingambit-ablation.md). The final build (this list plus Annihilape, Brick Break and our Arcanine and Rillaboom spreads) scored 68.8% against the source list\'s 65.5% on a fresh seed (results/engine/kingambit-confirm.md). No Guard Zap Cannon and Focus Blast never miss; Fake Out with Rillaboom.',
 			},
 			{
 				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Adamant',
@@ -278,7 +242,7 @@ export const TEAMS = [
 						{ ko: { defender: T('Froslass'), move: 'Sucker Punch', minChance: 0.5 } },
 					],
 				},
-				notes: 'Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers. Brick Break (over Iron Head) shatters Aurora Veil before it hits and gives Fighting coverage for opposing Kingambit; Gholdengo covers the Fairies Iron Head was for. It raised the head-to-head against the source list from 48% to 57% (10 preparation seeds, pilot pool).',
+				notes: 'Defiant punishes Intimidate; Sucker Punch picks off Mega Froslass and weakened attackers. Brick Break (over Iron Head) shatters Aurora Veil before it hits and gives Fighting coverage for opposing Kingambit; It raised the head-to-head against the source list from 48% to 57% (10 preparation seeds, pilot pool).',
 			},
 			{
 				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge',

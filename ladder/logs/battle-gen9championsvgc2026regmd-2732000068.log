@@ -1,0 +1,148 @@
+|t:|1797793153
+|gametype|doubles
+|player|p1|Opponent|102|1438
+|player|p2|Stockvishy|101|1537
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797793177
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797793190
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|73/100
+|cant|p1b: Sneasler|flinch
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Staraptor|62/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Sneasler|4/100
+|faint|p1a: Staraptor
+|
+|-heal|p1b: Sneasler|10/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797793192
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797793198
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|136/187
+|cant|p2b: Sneasler|flinch
+|move|p1b: Sneasler|Gunk Shot|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|116/205
+|
+|-heal|p2b: Sneasler|147/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|128/205|[from] Grassy Terrain
+|-heal|p1b: Sneasler|15/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797793205
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|14/100
+|
+|-heal|p2b: Sneasler|158/187|[from] Grassy Terrain
+|-heal|p1b: Sneasler|21/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797793207
+|switch|p2a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2a: Floette|Fairy Aura
+|turn|4
+|
+|t:|1797793213
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|34/187
+|
+|-heal|p2b: Sneasler|45/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|26/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797793215
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1797793219
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Sneasler|56/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797793222
+|move|p2b: Sneasler|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|60/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Floette|Moonblast|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

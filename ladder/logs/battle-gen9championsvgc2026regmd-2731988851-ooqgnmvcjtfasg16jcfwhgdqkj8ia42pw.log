@@ -1,0 +1,100 @@
+|t:|1797791408
+|gametype|doubles
+|player|p1|Opponent|veteranf|1523
+|player|p2|Stockvishy|101|1574
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Registeel, L50|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Latias, L50, F, shiny|
+|poke|p1|Incineroar, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797791421
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Registeel|Registeel, L50|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Gholdengo|Gholdengo, L50|194/194
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797791449
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Gholdengo|Trick|p1a: Registeel
+|-activate|p2b: Gholdengo|move: Trick|[of] p1a: Registeel
+|-item|p1a: Registeel|Choice Specs|[from] move: Trick
+|-item|p2b: Gholdengo|Leftovers|[from] move: Trick
+|move|p2a: Rillaboom|Wood Hammer|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|16/100
+|-damage|p2a: Rillaboom|148/204|[from] Recoil
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|2
+|
+|-heal|p2a: Rillaboom|160/204|[from] Grassy Terrain
+|-heal|p1b: Grimmsnarl|22/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797791458
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p2b: Gholdengo|Shadow Ball|p1a: Garchomp
+|-damage|p1a: Garchomp|67/100
+|
+|-heal|p1a: Garchomp|72/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|172/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797791462
+|switch|p1b: Registeel|Registeel, L50|100/100
+|turn|3
+|
+|t:|1797791470
+|move|p1a: Garchomp|Earthquake|p2b: Gholdengo|[spread] p1b,p2a,p2b
+|-supereffective|p1b: Registeel|1
+|-resisted|p2a: Rillaboom|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p1b: Registeel|69/100
+|-damage|p2a: Rillaboom|149/204
+|-damage|p2b: Gholdengo|98/194
+|-damage|p1a: Garchomp|63/100|[from] item: Life Orb
+|move|p2b: Gholdengo|Shadow Ball|p1b: Registeel
+|-damage|p1b: Registeel|52/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Rillaboom|124/204|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2a: Rillaboom|85/204|[from] Recoil
+|move|p1b: Registeel|Body Press|p2a: Rillaboom
+|-damage|p2a: Rillaboom|32/204
+|
+|-heal|p2b: Gholdengo|110/194|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|122/194|[from] item: Leftovers
+|-heal|p2a: Rillaboom|44/204|[from] Grassy Terrain
+|-heal|p1b: Registeel|58/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797791473
+|switch|p1a: Latias|Latias, L50, F, shiny|100/100
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

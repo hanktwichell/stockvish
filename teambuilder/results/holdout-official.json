@@ -110,26 +110,6 @@
    }
   },
   {
-   "id": "salamence-kingambit-arcanine",
-   "ours": true,
-   "wr": 62.9,
-   "lo": 60.8,
-   "hi": 64.9,
-   "games": 2160,
-   "per": {
-    "p01-taoka-perish-rain-gengar-swampert": 79.4,
-    "p02-malaviya-delphox-chompz-sun-tr": 61.6,
-    "p03-kinugawa-ttar-salamence-sand": 72.7,
-    "p04-pereira-raichu-staraptor-arcanine": 63.7,
-    "p05-nunez-raichu-dragonite-sylveon": 35.6,
-    "p06-holdeman-froslass-milotic-chomp": 66.2,
-    "p07-pietrusinski-froslass-salamence-volcarona": 59,
-    "p08-ugarte-zard-sylveon-chomp-tr": 52.8,
-    "p09-hojnielsen-zard-annihilape-primarina": 57.9,
-    "p10-bustamante-raichu-baxcalibur-volcarona": 79.9
-   }
-  },
-  {
    "id": "g12-latios-ape-veil",
    "ours": false,
    "wr": 61,
@@ -166,26 +146,6 @@
     "p07-pietrusinski-froslass-salamence-volcarona": 58.6,
     "p08-ugarte-zard-sylveon-chomp-tr": 69.7,
     "p09-hojnielsen-zard-annihilape-primarina": 49.1,
-    "p10-bustamante-raichu-baxcalibur-volcarona": 75
-   }
-  },
-  {
-   "id": "raichu-salamence-offense",
-   "ours": true,
-   "wr": 60.5,
-   "lo": 58.5,
-   "hi": 62.6,
-   "games": 2160,
-   "per": {
-    "p01-taoka-perish-rain-gengar-swampert": 74.1,
-    "p02-malaviya-delphox-chompz-sun-tr": 44,
-    "p03-kinugawa-ttar-salamence-sand": 46.8,
-    "p04-pereira-raichu-staraptor-arcanine": 66,
-    "p05-nunez-raichu-dragonite-sylveon": 60.6,
-    "p06-holdeman-froslass-milotic-chomp": 61.8,
-    "p07-pietrusinski-froslass-salamence-volcarona": 57.2,
-    "p08-ugarte-zard-sylveon-chomp-tr": 61.1,
-    "p09-hojnielsen-zard-annihilape-primarina": 58.8,
     "p10-bustamante-raichu-baxcalibur-volcarona": 75
    }
   },
@@ -230,6 +190,46 @@
    }
   },
   {
+   "id": "salamence-kingambit-arcanine",
+   "ours": true,
+   "wr": 58.8,
+   "lo": 56.7,
+   "hi": 60.9,
+   "games": 2160,
+   "per": {
+    "p01-taoka-perish-rain-gengar-swampert": 83.6,
+    "p02-malaviya-delphox-chompz-sun-tr": 51.9,
+    "p03-kinugawa-ttar-salamence-sand": 75.5,
+    "p04-pereira-raichu-staraptor-arcanine": 44.4,
+    "p05-nunez-raichu-dragonite-sylveon": 36.3,
+    "p06-holdeman-froslass-milotic-chomp": 55.6,
+    "p07-pietrusinski-froslass-salamence-volcarona": 55.1,
+    "p08-ugarte-zard-sylveon-chomp-tr": 49.3,
+    "p09-hojnielsen-zard-annihilape-primarina": 61.3,
+    "p10-bustamante-raichu-baxcalibur-volcarona": 75
+   }
+  },
+  {
+   "id": "tyranitar-sand",
+   "ours": true,
+   "wr": 58.2,
+   "lo": 56.1,
+   "hi": 60.3,
+   "games": 2160,
+   "per": {
+    "p01-taoka-perish-rain-gengar-swampert": 73.6,
+    "p02-malaviya-delphox-chompz-sun-tr": 59,
+    "p03-kinugawa-ttar-salamence-sand": 41,
+    "p04-pereira-raichu-staraptor-arcanine": 52.1,
+    "p05-nunez-raichu-dragonite-sylveon": 53.5,
+    "p06-holdeman-froslass-milotic-chomp": 49.1,
+    "p07-pietrusinski-froslass-salamence-volcarona": 50,
+    "p08-ugarte-zard-sylveon-chomp-tr": 65.7,
+    "p09-hojnielsen-zard-annihilape-primarina": 58.8,
+    "p10-bustamante-raichu-baxcalibur-volcarona": 79.6
+   }
+  },
+  {
    "id": "g08-floette-basculegion",
    "ours": false,
    "wr": 57.4,
@@ -250,23 +250,23 @@
    }
   },
   {
-   "id": "tyranitar-sand",
+   "id": "raichu-salamence-offense",
    "ours": true,
-   "wr": 57.2,
-   "lo": 55.1,
-   "hi": 59.3,
+   "wr": 56.5,
+   "lo": 54.4,
+   "hi": 58.6,
    "games": 2160,
    "per": {
-    "p01-taoka-perish-rain-gengar-swampert": 73.1,
-    "p02-malaviya-delphox-chompz-sun-tr": 65.7,
-    "p03-kinugawa-ttar-salamence-sand": 53,
-    "p04-pereira-raichu-staraptor-arcanine": 49.8,
-    "p05-nunez-raichu-dragonite-sylveon": 38.7,
-    "p06-holdeman-froslass-milotic-chomp": 63.9,
-    "p07-pietrusinski-froslass-salamence-volcarona": 49.3,
-    "p08-ugarte-zard-sylveon-chomp-tr": 56.5,
-    "p09-hojnielsen-zard-annihilape-primarina": 50.9,
-    "p10-bustamante-raichu-baxcalibur-volcarona": 71.3
+    "p01-taoka-perish-rain-gengar-swampert": 81.9,
+    "p02-malaviya-delphox-chompz-sun-tr": 55.6,
+    "p03-kinugawa-ttar-salamence-sand": 54.2,
+    "p04-pereira-raichu-staraptor-arcanine": 60,
+    "p05-nunez-raichu-dragonite-sylveon": 50,
+    "p06-holdeman-froslass-milotic-chomp": 25,
+    "p07-pietrusinski-froslass-salamence-volcarona": 38.9,
+    "p08-ugarte-zard-sylveon-chomp-tr": 72.7,
+    "p09-hojnielsen-zard-annihilape-primarina": 53.2,
+    "p10-bustamante-raichu-baxcalibur-volcarona": 73.8
    }
   },
   {

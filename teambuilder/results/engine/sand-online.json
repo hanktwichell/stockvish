@@ -1,0 +1,57 @@
+{
+ "player": "search:20",
+ "games": 320,
+ "seed": 1,
+ "against": [
+  "holdout"
+ ],
+ "candidates": [
+  "s0-old-build",
+  "s1-new-loseto-A"
+ ],
+ "seconds": 284,
+ "engineStdout": [
+  "0.628 ±0.053  s1-new-loseto-A  Tyranitar / Salamence / Excadrill / Gholdengo / Sneasler / Rillaboom",
+  "0.434 ±0.054  s0-old-build  Tyranitar / Excadrill / Gholdengo / Sneasler / Dragapult / Staraptor"
+ ],
+ "rows": [
+  {
+   "id": "s1-new-loseto-A",
+   "wr": 62.8,
+   "sd": 2.7,
+   "games": 320,
+   "bySet": {
+    "holdout": 62.8
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "27/50",
+    "h02-darxzy-zard-sun-tr": "29/40",
+    "h03-braydenthe-staraptor-baxcalibur": "22/34",
+    "h04-tzegu-ttar-sand": "20/44",
+    "h05-wbvg-rain-metagross": "32/40",
+    "h06-disciplined-froslass-talonflame": "10/36",
+    "h07-ibrahim-latias-mega": "25/34",
+    "h08-jspecs-psyterrain-tr": "36/42"
+   }
+  },
+  {
+   "id": "s0-old-build",
+   "wr": 43.4,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 43.4
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "23/50",
+    "h02-darxzy-zard-sun-tr": "19/40",
+    "h03-braydenthe-staraptor-baxcalibur": "14/34",
+    "h04-tzegu-ttar-sand": "11/44",
+    "h05-wbvg-rain-metagross": "24/40",
+    "h06-disciplined-froslass-talonflame": "18/36",
+    "h07-ibrahim-latias-mega": "12/34",
+    "h08-jspecs-psyterrain-tr": "18/42"
+   }
+  }
+ ]
+}

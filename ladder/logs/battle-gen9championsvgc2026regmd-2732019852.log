@@ -1,0 +1,138 @@
+|t:|1797796183
+|gametype|doubles
+|player|p1|Opponent|miku-ghost|1323
+|player|p2|Stockvishy|101|1363
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797796188
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797796189
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Indeedee
+|-damage|p2a: Indeedee|54/177
+|-status|p2a: Indeedee|par
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797796191
+|cant|p2a: Indeedee|par
+|move|p2b: Farigiraf|Psychic|p1a: Raichu
+|-damage|p1a: Raichu|29/100
+|move|p1b: Primarina|Hyper Voice|p2a: Indeedee|[spread] p2a,p2b
+|-crit|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Farigiraf|134/224
+|faint|p2a: Indeedee
+|move|p1a: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|13/224
+|-status|p2b: Farigiraf|par
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|69/224 par|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797796191
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797796192
+|cant|p2b: Farigiraf|par
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|39/100
+|move|p1b: Primarina|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kingambit|92/207
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1b: Primarina|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797796193
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|turn|4
+|
+|t:|1797796194
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Primarina|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|48/168
+|move|p2a: Dragonite|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Primarina|36/100
+|faint|p1a: Raichu
+|
+|-heal|p1b: Primarina|42/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797796194
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1797796195
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Primarina|Moonblast|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-heal|p1b: Primarina|48/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|54/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797796195
+|move|p2a: Dragonite|Protect||[still]
+|-fail|p2a: Dragonite
+|move|p1a: Rillaboom|Grassy Glide|p2a: Dragonite
+|-resisted|p2a: Dragonite|2
+|-damage|p2a: Dragonite|33/168
+|move|p1b: Primarina|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|win|Opponent

@@ -1,0 +1,99 @@
+|t:|1797792827
+|gametype|doubles
+|player|p1|Stockvishy|101|1541
+|player|p2|Opponent|265|1383
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Tsareena, L50, F|
+|teampreview|4
+|
+|t:|1797792850
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|170/170
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797792864
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Annihilape|63/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|109/187|[from] item: Sitrus Berry
+|faint|p1a: Salamence
+|move|p2b: Gholdengo|Shadow Ball|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|upkeep
+|
+|t:|1797792865
+|switch|p1a: Gholdengo|Gholdengo, L50|194/194
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1797792886
+|switch|p2a: Tsareena|Tsareena, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2a: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p1b: Kingambit
+|move|p2b: Gholdengo|Shadow Ball|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|upkeep
+|turn|3
+|
+|t:|1797792899
+|move|p2b: Gholdengo|Shadow Ball|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|142/207
+|move|p2a: Tsareena|High Jump Kick|p1b: Kingambit|[miss]
+|-miss|p2a: Tsareena|p1b: Kingambit
+|-damage|p2a: Tsareena|50/100g|[from] highjumpkick
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Tsareena
+|-damage|p2a: Tsareena|0 fnt
+|faint|p2a: Tsareena
+|-damage|p1b: Kingambit|122/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797792917
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797792922
+|move|p2a: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|14/207
+|move|p2b: Gholdengo|Shadow Ball|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

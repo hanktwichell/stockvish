@@ -1,0 +1,120 @@
+|t:|1797789148
+|gametype|doubles
+|player|p1|Opponent|169|1422
+|player|p2|Stockvishy|101|1385
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797789151
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797789153
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2a: Ninetales|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Froslass|75/100
+|-damage|p1b: Kingambit|82/100
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789154
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1797789157
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Ninetales|Blizzard|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Heatran|94/100
+|-damage|p1b: Basculegion|84/100
+|move|p1a: Heatran|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Staraptor|88/189
+|faint|p2a: Ninetales
+|-damage|p1a: Heatran|84/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789160
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797789161
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|1/100
+|move|p1a: Heatran|Heat Wave|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|90/160
+|-damage|p1a: Heatran|0 fnt|[from] item: Life Orb
+|faint|p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789162
+|switch|p1a: Kingambit|Kingambit, L50, M|82/100
+|turn|4
+|
+|t:|1797789163
+|move|p1b: Basculegion|Last Respects|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|win|Opponent

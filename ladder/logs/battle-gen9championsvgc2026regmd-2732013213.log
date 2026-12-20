@@ -1,0 +1,162 @@
+|t:|1797795172
+|gametype|doubles
+|player|p1|Opponent|265|1552
+|player|p2|Stockvishy|101|1667
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797795178
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1797795191
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Dragonite|Heat Wave|p1a: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Garchomp|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Garchomp|93/100
+|-damage|p1b: Froslass|63/100
+|-status|p1b: Froslass|brn
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Froslass|57/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797795204
+|move|p2a: Farigiraf|Psychic|p1b: Froslass
+|-damage|p1b: Froslass|34/100 brn
+|move|p2b: Dragonite|Dragon Pulse|p1b: Froslass
+|-damage|p1b: Froslass|2/100 brn
+|move|p1a: Garchomp|Rock Slide|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|190/226
+|-damage|p2b: Dragonite|135/168
+|move|p1b: Froslass|Blizzard|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|2
+|-damage|p2a: Farigiraf|105/226
+|-damage|p2b: Dragonite|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|161/226|[from] item: Sitrus Berry
+|faint|p2b: Dragonite
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Froslass|0 fnt|[from] brn
+|faint|p1b: Froslass
+|upkeep
+|
+|t:|1797795206
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797795217
+|move|p2b: Kingambit|Iron Head|p1b: Regidrago
+|-damage|p1b: Regidrago|66/100
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|41/100
+|cant|p1b: Regidrago|flinch
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|73/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797795228
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797795229
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1797795238
+|move|p2a: Farigiraf|Psychic|p1a: Garchomp
+|-damage|p1a: Garchomp|77/100
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Garchomp|Poison Jab|p2a: Farigiraf
+|-damage|p2a: Farigiraf|109/226
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797795239
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|6
+|
+|t:|1797795246
+|move|p1b: Sneasler|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|10/226
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Garchomp|Dragon Claw|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Basculegion|Last Respects|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|upkeep
+|turn|7
+|
+|t:|1797795248
+|move|p1b: Sneasler|Gunk Shot|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|135/210
+|-status|p2b: Basculegion|psn
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

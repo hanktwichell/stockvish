@@ -2,7 +2,10 @@
  * The static web build's "server": runs src/api.ts inside a Web Worker so searches never block
  * the page. The page posts {id, method, path, body}; the worker answers {id, status, body}.
  */
-import { handleApi } from '../src/api.ts';
+import { handleApi, provideRust } from '../src/api.ts';
+import { webRust } from './rust-web.ts';
+
+provideRust(webRust);
 
 self.onmessage = async (e: MessageEvent) => {
   const { id, method, path, body } = e.data;

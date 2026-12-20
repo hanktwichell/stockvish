@@ -1,0 +1,119 @@
+|t:|1797789737
+|gametype|doubles
+|player|p1|Stockvishy|101|1447
+|player|p2|Opponent|102|1446
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, M, shiny|
+|poke|p2|Rillaboom, L50, M, shiny|
+|poke|p2|Incineroar, L50, F, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797789740
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797789742
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|87/100
+|cant|p2a: Raichu|flinch
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2a: Raichu|28/100
+|-damage|p2b: Kommo-o|15/100
+|move|p2b: Kommo-o|Clanging Scales|p1b: Raichu|[spread] p1b
+|-immune|p1a: Ninetales
+|-damage|p1b: Raichu|56/137
+|-unboost|p2b: Kommo-o|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kommo-o|21/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797789744
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Ninetales|Freeze-Dry|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kommo-o|27/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797789744
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|turn|3
+|
+|t:|1797789747
+|switch|p2b: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p1b: Raichu|Zap Cannon|p2a: Gengar
+|-damage|p2a: Gengar|15/100
+|-status|p2a: Gengar|par
+|move|p1a: Ninetales|Blizzard|p2a: Gengar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Gengar|0 fnt
+|-damage|p2b: Incineroar|84/100
+|faint|p2a: Gengar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797789748
+|switch|p2a: Kommo-o|Kommo-o, L50, M, shiny|27/100
+|turn|4
+|
+|t:|1797789750
+|move|p2b: Incineroar|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|24/137
+|cant|p1b: Raichu|flinch
+|move|p1a: Ninetales|Blizzard|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Kommo-o|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Kommo-o|0 fnt
+|-damage|p2b: Incineroar|68/100
+|-status|p2b: Incineroar|frz
+|faint|p2a: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797789753
+|move|p1b: Raichu|Focus Blast|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Stockvishy

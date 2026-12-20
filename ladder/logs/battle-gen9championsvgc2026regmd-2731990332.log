@@ -1,0 +1,176 @@
+|t:|1797791644
+|gametype|doubles
+|player|p1|Stockvishy|101|1557
+|player|p2|Opponent|101|1635
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797791650
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1797791652
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|95/100
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|48/137
+|cant|p2a: Heatran|flinch
+|move|p1b: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|24/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797791654
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Raichu|Zap Cannon|p2a: Heatran
+|-damage|p2a: Heatran|27/100
+|-status|p2a: Heatran|par
+|cant|p2a: Heatran|par
+|
+|upkeep
+|
+|t:|1797791655
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797791656
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|47/100
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|2/100 par
+|
+|upkeep
+|
+|t:|1797791659
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797791661
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Heatran|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|49/207
+|
+|upkeep
+|turn|5
+|
+|t:|1797791663
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Primarina
+|-damage|p2b: Primarina|78/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Heatran
+|-end|p2a: Heatran|Substitute
+|move|p2a: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|50/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|87/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|6
+|
+|t:|1797791665
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Primarina|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|cant|p2a: Heatran|par
+|
+|upkeep
+|
+|t:|1797791666
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|7
+|
+|t:|1797791667
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p1a: Glimmora|Sludge Bomb|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|upkeep
+|
+|t:|1797791668
+|switch|p2a: Basculegion|Basculegion, L50, M|47/100
+|turn|8
+|
+|t:|1797791669
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Glimmora|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|1/100
+|-status|p2b: Primarina|psn
+|-enditem|p2b: Primarina|Sitrus Berry|[eat]
+|-heal|p2b: Primarina|26/100 psn|[from] item: Sitrus Berry
+|
+|-damage|p2b: Primarina|14/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1797791670
+|move|p2a: Basculegion|Aqua Jet|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|60/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Glimmora|Power Gem|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Primarina|Hyper Voice|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

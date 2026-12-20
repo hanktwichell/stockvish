@@ -11,6 +11,10 @@ import { loadEvents, assignArchetypes, matchArchetype } from '../teambuilder/src
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const arch = assignArchetypes(loadEvents(path.join(HERE, '..', 'teambuilder', 'meta', 'events')));
 
+// team ids (teams/showdown-teams.json): a game's team name → the team's file id (teambuilder) or engine/recommended/X
+const ids = new Map();
+try { for (const t of JSON.parse(fs.readFileSync(path.join(HERE, '..', 'teams', 'showdown-teams.json'), 'utf8'))) { ids.set(t.name, t.id); ids.set(t.orig, t.id); } } catch {}
+
 const dir = path.join(HERE, 'games');
 const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.json')).map(f => {
   const g = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
@@ -19,7 +23,7 @@ const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.ends
   return {
     room: g.room, date: g.date, result: g.result, turns: g.turns, version: g.version ?? null, arm: g.arm ?? null,
     bot: String(g.us.name || 'Stockvish 1.0').replace(/^[^A-Za-z0-9]+/, ''),
-    team: g.us.team || 'Recommended S (ladder Snow)',
+    team: g.us.team || 'Recommended S (ladder Snow)', teamId: ids.get(g.us.team || 'Recommended S (ladder Snow)') || null,
     rating: g.us.ratingBefore ?? null, ratingAfter: g.us.ratingAfter ?? null, oppRating: g.them.rating ?? null,
     ourBrought: order(g.us), oppTeam: g.them.preview, oppBrought: order(g.them),
     archetype: a ? a.name : 'Unlisted (no tournament archetype)',

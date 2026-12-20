@@ -1,0 +1,179 @@
+|t:|1797794336
+|gametype|doubles
+|player|p1|Stockvishy|101|1532
+|player|p2|Opponent|266|1628
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797794392
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, F|192/192
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1797794405
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797794417
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|77/207
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|11/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797794431
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Volcarona
+|-activate|p1a: Volcarona|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797794438
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Basculegion|Aqua Jet|p1a: Volcarona
+|-supereffective|p1a: Volcarona|1
+|-damage|p1a: Volcarona|68/192
+|-damage|p2a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|move|p2b: Kingambit|Sucker Punch|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|-damage|p2b: Kingambit|0 fnt|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|faint|p1a: Volcarona
+|faint|p2b: Kingambit
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797794439
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Froslass|Froslass-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1797794451
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|move|p1b: Dragonite|Heat Wave|p2b: Froslass|[spread] 
+|-miss|p1b: Dragonite|p2a: Staraptor
+|-miss|p1b: Dragonite|p2b: Froslass
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|40/100
+|move|p2b: Froslass|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Basculegion|166/210
+|-damage|p1b: Dragonite|60/168
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1797794459
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Froslass|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-damage|p2a: Staraptor|56/100
+|move|p1a: Basculegion|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|6/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|7
+|
+|t:|1797794471
+|switch|p2a: Basculegion|Basculegion, L50, M|83/100
+|move|p2b: Froslass|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|2/210
+|move|p1b: Dragonite|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Basculegion|60/100
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797794471
+|switch|p2a: Staraptor|Staraptor, L50, M|6/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|8
+|
+|t:|1797794473
+|switch|p1a: Kingambit|Kingambit, L50, M|77/207
+|move|p2a: Staraptor|Brave Bird|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|35/207
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

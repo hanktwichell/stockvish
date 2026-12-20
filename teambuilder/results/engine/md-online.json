@@ -1,0 +1,267 @@
+{
+ "player": "search:20",
+ "games": 320,
+ "seed": 1,
+ "against": [
+  "holdout"
+ ],
+ "candidates": [
+  "froslass-eleki-veil",
+  "ours-floette-goodstuff",
+  "ours-gardevoir-trickroom",
+  "ours-raichu-salamence-offense",
+  "ours-salamence-kingambit-arcanine",
+  "ours-sun-psyterrain-tailwind",
+  "src-g04-raichu-salamence",
+  "src-g06-salamence-arcanine",
+  "src-g08-floette-basculegion",
+  "src-g14-zard-metagross-indeedee",
+  "src-g16-gardevoir-gengar-tr",
+  "tyranitar-sand"
+ ],
+ "seconds": 1101,
+ "engineStdout": [
+  "0.756 ±0.047  src-g06-salamence-arcanine  Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.647 ±0.052  tyranitar-sand  Tyranitar / Salamence / Excadrill / Gholdengo / Sneasler / Rillaboom",
+  "0.619 ±0.053  src-g04-raichu-salamence  Raichu / Sneasler / Salamence / Primarina / Rillaboom / Heatran",
+  "0.588 ±0.054  src-g08-floette-basculegion  Floette-Eternal / Incineroar / Rillaboom / Garchomp / Basculegion / Sneasler",
+  "0.581 ±0.054  ours-floette-goodstuff  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Garchomp",
+  "0.550 ±0.055  ours-salamence-kingambit-arcanine  Salamence / Annihilape / Gholdengo / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.500 ±0.055  froslass-eleki-veil  Froslass / Regieleki / Garchomp / Rillaboom / Primarina / Heatran",
+  "0.494 ±0.055  ours-raichu-salamence-offense  Raichu / Salamence / Rillaboom / Heatran / Sneasler / Gholdengo",
+  "0.487 ±0.055  ours-sun-psyterrain-tailwind  Charizard / Kingambit / Regidrago / Indeedee-F / Whimsicott / Sneasler",
+  "0.450 ±0.055  ours-gardevoir-trickroom  Gardevoir / Indeedee-F / Regidrago / Incineroar / Sneasler / Gengar",
+  "0.391 ±0.053  src-g16-gardevoir-gengar-tr  Regidrago / Indeedee-F / Gardevoir / Talonflame / Terrakion / Gengar",
+  "0.284 ±0.049  src-g14-zard-metagross-indeedee  Whimsicott / Regidrago / Indeedee-F / Sneasler / Charizard / Metagross"
+ ],
+ "rows": [
+  {
+   "id": "src-g06-salamence-arcanine",
+   "wr": 75.6,
+   "sd": 2.4,
+   "games": 320,
+   "bySet": {
+    "holdout": 75.6
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "34/50",
+    "h02-darxzy-zard-sun-tr": "31/40",
+    "h03-braydenthe-staraptor-baxcalibur": "20/34",
+    "h04-tzegu-ttar-sand": "44/44",
+    "h05-wbvg-rain-metagross": "30/40",
+    "h06-disciplined-froslass-talonflame": "16/36",
+    "h07-ibrahim-latias-mega": "31/34",
+    "h08-jspecs-psyterrain-tr": "36/42"
+   }
+  },
+  {
+   "id": "tyranitar-sand",
+   "wr": 64.7,
+   "sd": 2.7,
+   "games": 320,
+   "bySet": {
+    "holdout": 64.7
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "27/50",
+    "h02-darxzy-zard-sun-tr": "31/40",
+    "h03-braydenthe-staraptor-baxcalibur": "22/34",
+    "h04-tzegu-ttar-sand": "17/44",
+    "h05-wbvg-rain-metagross": "33/40",
+    "h06-disciplined-froslass-talonflame": "15/36",
+    "h07-ibrahim-latias-mega": "26/34",
+    "h08-jspecs-psyterrain-tr": "36/42"
+   }
+  },
+  {
+   "id": "src-g04-raichu-salamence",
+   "wr": 61.9,
+   "sd": 2.7,
+   "games": 320,
+   "bySet": {
+    "holdout": 61.9
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "28/50",
+    "h02-darxzy-zard-sun-tr": "31/40",
+    "h03-braydenthe-staraptor-baxcalibur": "12/34",
+    "h04-tzegu-ttar-sand": "30/44",
+    "h05-wbvg-rain-metagross": "23/40",
+    "h06-disciplined-froslass-talonflame": "18/36",
+    "h07-ibrahim-latias-mega": "24/34",
+    "h08-jspecs-psyterrain-tr": "32/42"
+   }
+  },
+  {
+   "id": "src-g08-floette-basculegion",
+   "wr": 58.8,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 58.8
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "32/50",
+    "h02-darxzy-zard-sun-tr": "7/40",
+    "h03-braydenthe-staraptor-baxcalibur": "16/34",
+    "h04-tzegu-ttar-sand": "22/44",
+    "h05-wbvg-rain-metagross": "28/40",
+    "h06-disciplined-froslass-talonflame": "30/36",
+    "h07-ibrahim-latias-mega": "20/34",
+    "h08-jspecs-psyterrain-tr": "33/42"
+   }
+  },
+  {
+   "id": "ours-floette-goodstuff",
+   "wr": 58.1,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 58.1
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "39/50",
+    "h02-darxzy-zard-sun-tr": "19/40",
+    "h03-braydenthe-staraptor-baxcalibur": "14/34",
+    "h04-tzegu-ttar-sand": "21/44",
+    "h05-wbvg-rain-metagross": "19/40",
+    "h06-disciplined-froslass-talonflame": "29/36",
+    "h07-ibrahim-latias-mega": "19/34",
+    "h08-jspecs-psyterrain-tr": "26/42"
+   }
+  },
+  {
+   "id": "ours-salamence-kingambit-arcanine",
+   "wr": 55,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 55
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "34/50",
+    "h02-darxzy-zard-sun-tr": "11/40",
+    "h03-braydenthe-staraptor-baxcalibur": "3/34",
+    "h04-tzegu-ttar-sand": "18/44",
+    "h05-wbvg-rain-metagross": "31/40",
+    "h06-disciplined-froslass-talonflame": "27/36",
+    "h07-ibrahim-latias-mega": "18/34",
+    "h08-jspecs-psyterrain-tr": "34/42"
+   }
+  },
+  {
+   "id": "froslass-eleki-veil",
+   "wr": 50,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 50
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "19/50",
+    "h02-darxzy-zard-sun-tr": "27/40",
+    "h03-braydenthe-staraptor-baxcalibur": "11/34",
+    "h04-tzegu-ttar-sand": "17/44",
+    "h05-wbvg-rain-metagross": "22/40",
+    "h06-disciplined-froslass-talonflame": "21/36",
+    "h07-ibrahim-latias-mega": "11/34",
+    "h08-jspecs-psyterrain-tr": "32/42"
+   }
+  },
+  {
+   "id": "ours-raichu-salamence-offense",
+   "wr": 49.4,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 49.4
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "19/50",
+    "h02-darxzy-zard-sun-tr": "15/40",
+    "h03-braydenthe-staraptor-baxcalibur": "14/34",
+    "h04-tzegu-ttar-sand": "12/44",
+    "h05-wbvg-rain-metagross": "32/40",
+    "h06-disciplined-froslass-talonflame": "33/36",
+    "h07-ibrahim-latias-mega": "17/34",
+    "h08-jspecs-psyterrain-tr": "16/42"
+   }
+  },
+  {
+   "id": "ours-sun-psyterrain-tailwind",
+   "wr": 48.8,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 48.8
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "28/50",
+    "h02-darxzy-zard-sun-tr": "37/40",
+    "h03-braydenthe-staraptor-baxcalibur": "3/34",
+    "h04-tzegu-ttar-sand": "20/44",
+    "h05-wbvg-rain-metagross": "13/40",
+    "h06-disciplined-froslass-talonflame": "16/36",
+    "h07-ibrahim-latias-mega": "12/34",
+    "h08-jspecs-psyterrain-tr": "27/42"
+   }
+  },
+  {
+   "id": "ours-gardevoir-trickroom",
+   "wr": 45,
+   "sd": 2.8,
+   "games": 320,
+   "bySet": {
+    "holdout": 45
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "12/50",
+    "h02-darxzy-zard-sun-tr": "36/40",
+    "h03-braydenthe-staraptor-baxcalibur": "7/34",
+    "h04-tzegu-ttar-sand": "14/44",
+    "h05-wbvg-rain-metagross": "26/40",
+    "h06-disciplined-froslass-talonflame": "24/36",
+    "h07-ibrahim-latias-mega": "7/34",
+    "h08-jspecs-psyterrain-tr": "18/42"
+   }
+  },
+  {
+   "id": "src-g16-gardevoir-gengar-tr",
+   "wr": 39.1,
+   "sd": 2.7,
+   "games": 320,
+   "bySet": {
+    "holdout": 39.1
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "21/50",
+    "h02-darxzy-zard-sun-tr": "23/40",
+    "h03-braydenthe-staraptor-baxcalibur": "21/34",
+    "h04-tzegu-ttar-sand": "19/44",
+    "h05-wbvg-rain-metagross": "10/40",
+    "h06-disciplined-froslass-talonflame": "17/36",
+    "h07-ibrahim-latias-mega": "3/34",
+    "h08-jspecs-psyterrain-tr": "11/42"
+   }
+  },
+  {
+   "id": "src-g14-zard-metagross-indeedee",
+   "wr": 28.4,
+   "sd": 2.5,
+   "games": 320,
+   "bySet": {
+    "holdout": 28.4
+   },
+   "per": {
+    "h01-maruki-whimsi-ghold-raichu": "14/50",
+    "h02-darxzy-zard-sun-tr": "37/40",
+    "h03-braydenthe-staraptor-baxcalibur": "6/34",
+    "h04-tzegu-ttar-sand": "9/44",
+    "h05-wbvg-rain-metagross": "7/40",
+    "h06-disciplined-froslass-talonflame": "8/36",
+    "h07-ibrahim-latias-mega": "4/34",
+    "h08-jspecs-psyterrain-tr": "6/42"
+   }
+  }
+ ]
+}

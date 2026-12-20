@@ -1,0 +1,132 @@
+|t:|1797793979
+|gametype|doubles
+|player|p1|Stockvishy|101|1565
+|player|p2|Opponent|scientist-gen4dp|1562
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797793982
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Armarouge|Armarouge, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Armarouge|atk|1
+|-ability|p1a: Gardevoir|Liquid Voice|Trace|[from] ability: Trace|[of] p2a: Primarina
+|turn|1
+|
+|t:|1797793993
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Incineroar|Fake Out|p2a: Primarina
+|-crit|p2a: Primarina
+|-damage|p2a: Primarina|77/100
+|move|p2b: Armarouge|Heat Wave|p1a: Gardevoir|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Gardevoir|119/171
+|-damage|p1b: Incineroar|139/172
+|move|p1a: Gardevoir|Hyper Voice|p2a: Primarina|[spread] p2a,p2b
+|-crit|p2a: Primarina
+|-resisted|p2b: Armarouge|1
+|-damage|p2a: Primarina|33/100
+|-damage|p2b: Armarouge|70/100
+|cant|p2a: Primarina|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797794005
+|move|p2a: Primarina|Aqua Jet|p2b: Armarouge
+|-supereffective|p2b: Armarouge|1
+|-damage|p2b: Armarouge|57/100
+|-ability|p2b: Armarouge|Weak Armor|boost
+|-unboost|p2b: Armarouge|def|1
+|-boost|p2b: Armarouge|spe|2
+|-enditem|p2b: Armarouge|Weakness Policy
+|-boost|p2b: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p2b: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p2b: Armarouge|Heat Wave|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Gardevoir|19/171
+|-damage|p1b: Incineroar|70/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|113/172|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Throat Chop|p2b: Armarouge
+|-supereffective|p2b: Armarouge|1
+|-damage|p2b: Armarouge|0 fnt
+|faint|p2b: Armarouge
+|move|p1a: Gardevoir|Hyper Voice|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1797794006
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|3
+|
+|t:|1797794017
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Double-Edge|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2a: Salamence|97/100|[from] Recoil
+|move|p2b: Regidrago|Dragon Energy|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1797794018
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p1a: Gengar|Gengar, L50, M|135/135
+|turn|4
+|
+|t:|1797794030
+|move|p1b: Sneasler|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|87/100
+|move|p2a: Salamence|Double-Edge|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|-start|p2a: Salamence|Disable|Double-Edge|[from] ability: Cursed Body|[of] p1a: Gengar
+|faint|p1a: Gengar
+|-damage|p2a: Salamence|74/100|[from] Recoil
+|cant|p2b: Regidrago|flinch
+|
+|upkeep
+|turn|5
+|
+|t:|1797794042
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Sneasler
+|
+|win|Opponent

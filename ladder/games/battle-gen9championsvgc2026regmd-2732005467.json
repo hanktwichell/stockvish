@@ -1,0 +1,299 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732005467",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T19:12:59.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732005467",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Gardevoir + Indeedee Trick Room",
+  "ratingBefore": 1593,
+  "ratingAfter": 1571,
+  "preview": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Regidrago",
+   "Incineroar",
+   "Sneasler",
+   "Gengar"
+  ],
+  "brought": [
+   "Gardevoir",
+   "Incineroar",
+   "Sneasler",
+   "Gengar"
+  ],
+  "leads": [
+   "Gardevoir",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Liquid Voice",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Fake Out",
+     "Throat Chop"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1562,
+  "preview": [
+   "Primarina",
+   "Armarouge",
+   "Indeedee-F",
+   "Salamence",
+   "Sneasler",
+   "Regidrago"
+  ],
+  "brought": [
+   "Primarina",
+   "Armarouge",
+   "Regidrago",
+   "Salamence"
+  ],
+  "leads": [
+   "Primarina",
+   "Armarouge"
+  ],
+  "revealed": [
+   {
+    "species": "Primarina",
+    "moves": [
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Armarouge",
+    "moves": [
+     "Heat Wave"
+    ],
+    "item": "Weakness Policy",
+    "ability": "Weak Armor",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Double-Edge",
+     "Tailwind"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1456",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.715",
+    "oppbring {\"mons\":[{\"name\":\"Primarina\",\"lead\":0.197,\"bring\":0.669},{\"name\":\"Armarouge\",\"lead\":0.270,\"bring\":0.576},{\"name\":\"Indeedee-F\",\"lead\":0.342,\"bring\":0.682},{\"name\":\"Salamence\",\"lead\":0.342,\"bring\":0.682},{\"name\":\"Sneasler\",\"lead\":0.501,\"bring\":0.704},{\"name\":\"Regidrago\",\"lead\":0.348,\"bring\":0.686}],\"leads\":[{\"lead\":[\"Armarouge\",\"Sneasler\"],\"p\":0.116},{\"lead\":[\"Sneasler\",\"Regidrago\"],\"p\":0.104},{\"lead\":[\"Indeedee-F\",\"Sneasler\"],\"p\":0.097},{\"lead\":[\"Salamence\",\"Sneasler\"],\"p\":0.097},{\"lead\":[\"Indeedee-F\",\"Salamence\"],\"p\":0.087}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1456",
+     "p": 0.975
+    },
+    {
+     "choice": "team 1436",
+     "p": 0.025
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 28200 rows 75 cols 47 dets 4 value 0.751 time 1066 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 1 1",
+     "p": 0.989
+    },
+    {
+     "choice": "move 1 mega, move 4 1",
+     "p": 0.01
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 4 2",
+   "engine": true,
+   "info": [
+    "sims 25622 rows 61 cols 33 dets 4 value 0.789 time 826 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 4 2",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 38196 rows 61 cols 20 dets 4 value 0.447 time 810 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.443
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.442
+    },
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.055
+    },
+    {
+     "choice": "move 1, move 4 2",
+     "p": 0.024
+    },
+    {
+     "choice": "move 1, move 3 -1",
+     "p": 0.018
+    },
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.014
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [
+    "sims 69996 rows 2 cols 1 dets 4 value 0.114 time 800 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 47510 rows 42 cols 30 dets 4 value 0.618 time 802 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 66573 rows 5 cols 12 dets 4 value 0.010 time 800 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

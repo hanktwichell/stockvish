@@ -1,0 +1,134 @@
+|t:|1797788718
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1269
+|player|p2|Stockvishy|101|1456
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797788721
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Gengar|Gengar, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797788724
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p2b: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|85/100
+|move|p1b: Gengar|Shadow Ball|p2a: Glimmora
+|-damage|p2a: Glimmora|63/160
+|cant|p1a: Sneasler|flinch
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797788725
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1797788727
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Sludge Bomb|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|72/100
+|
+|upkeep
+|
+|t:|1797788728
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797788731
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|33/100
+|
+|upkeep
+|
+|t:|1797788733
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|4
+|
+|t:|1797788735
+|move|p2a: Ninetales|Blizzard|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|2
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Garchomp
+|faint|p1b: Regidrago
+|move|p2b: Kingambit|Kowtow Cleave|p1: Garchomp|[notarget]
+|-fail|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797788736
+|switch|p1a: Gengar|Gengar-Mega, L50, M|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Gengar
+|turn|5
+|
+|t:|1797788737
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797788739
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Gengar|Sludge Bomb|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|win|Stockvishy

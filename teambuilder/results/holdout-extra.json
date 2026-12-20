@@ -1,0 +1,589 @@
+{
+ "set": "holdout-extra",
+ "games": 72,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "holdout": [
+  {
+   "id": "q01-vasquez-delphox-floette-sinistcha",
+   "name": "Mega Delphox / Mega Floette / Sinistcha / Incineroar / Kingambit / Sneasler (2027 Las Vegas Regional top 8, Reg M-C; fully legal in M-D)"
+  },
+  {
+   "id": "q02-rauchwerk-froslass-raichu-armarouge",
+   "name": "Mega Froslass / Mega Raichu Y / Armarouge / Indeedee-F / Sneasler / Milotic psychic terrain + veil (2027 Las Vegas Regional top 8, Reg M-C; fully legal in M-D)"
+  },
+  {
+   "id": "q03-ghisini-staraptor-glimmora-volcarona",
+   "name": "Mega Staraptor / Mega Glimmora / Volcarona / Kingambit / Dragapult / Rillaboom tailwind (2027 Stuttgart Regional top 8, Reg M-C; fully legal in M-D)"
+  },
+  {
+   "id": "q04-irwin-zard-dragapult-milotic",
+   "name": "Mega Charizard Y / Dragapult / Milotic / Incineroar / Sneasler / Rillaboom (2027 Las Vegas Regional top 8, Reg M-C; fully legal in M-D)"
+  },
+  {
+   "id": "q05-grissmer-blastoise-gardevoir-tr",
+   "name": "Mega Blastoise / Mega Gardevoir / Armarouge / Indeedee-F / Sneasler / Whimsicott psychic terrain + Trick Room (2027 Las Vegas Regional top 16, Reg M-C; fully legal in M-D)"
+  },
+  {
+   "id": "q06-singh-zard-salamence-whimsicott",
+   "name": "Mega Charizard Y / Mega Salamence / Whimsicott / Basculegion / Kingambit / Sneasler tailwind (2027 Las Vegas Regional top 16, Reg M-C; fully legal in M-D)"
+  },
+  {
+   "id": "q07-quiroga-zard-aerodactyl-sylveon",
+   "name": "Mega Charizard Y / Mega Aerodactyl / Sylveon / Farigiraf / Kingambit / Garchomp sun + tailwind/Trick Room (2027 Buenos Aires Special runner-up, Reg M-C; fully legal in M-D)"
+  },
+  {
+   "id": "q08-minami-gengar-raichu-kommoo",
+   "name": "Mega Gengar / Mega Raichu Y / Kommo-o / Primarina / Incineroar / Rillaboom perish + grassy (VR December Challenge #1 runner-up, Reg M-D)"
+  },
+  {
+   "id": "q09-loseto-ttar-salamence-primarina",
+   "name": "Mega Tyranitar / Mega Salamence / Excadrill / Primarina / Sneasler / Rillaboom sand (VR December Challenge #1 top 4, Reg M-D)"
+  },
+  {
+   "id": "q10-imstone-golisopod-zard-politoed",
+   "name": "Mega Golisopod / Mega Charizard Y / Politoed (Specs) / Venusaur / Archaludon / Farigiraf sun + rain + Trick Room (Maddo's Cup #14 top 8, Reg M-D)"
+  },
+  {
+   "id": "q11-kimura-salamence-armarouge-psyterrain",
+   "name": "Mega Salamence / Armarouge (Weakness Policy) / Indeedee-F / Sneasler / Regidrago / Primarina psychic terrain (VR December Challenge #1 top 8, Reg M-D)"
+  },
+  {
+   "id": "q12-kelsch-tatsugiri-mega-tr",
+   "name": "Mega Tatsugiri / Golurk / Arcanine / Farigiraf / Ninetales-Alola / Sneasler Trick Room (VR December Challenge #1 top 16, Reg M-D)"
+  }
+ ],
+ "rows": [
+  {
+   "id": "floette-goodstuff",
+   "ours": true,
+   "wr": 64.1,
+   "lo": 62.2,
+   "hi": 65.9,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 60.9,
+    "q02-rauchwerk-froslass-raichu-armarouge": 66.2,
+    "q03-ghisini-staraptor-glimmora-volcarona": 63.9,
+    "q04-irwin-zard-dragapult-milotic": 73.8,
+    "q05-grissmer-blastoise-gardevoir-tr": 76.4,
+    "q06-singh-zard-salamence-whimsicott": 65.3,
+    "q07-quiroga-zard-aerodactyl-sylveon": 47,
+    "q08-minami-gengar-raichu-kommoo": 66.9,
+    "q09-loseto-ttar-salamence-primarina": 52.3,
+    "q10-imstone-golisopod-zard-politoed": 71.8,
+    "q11-kimura-salamence-armarouge-psyterrain": 51.9,
+    "q12-kelsch-tatsugiri-mega-tr": 72.5
+   }
+  },
+  {
+   "id": "g08-floette-basculegion",
+   "ours": false,
+   "wr": 63.2,
+   "lo": 61.3,
+   "hi": 65,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 69.9,
+    "q02-rauchwerk-froslass-raichu-armarouge": 70.1,
+    "q03-ghisini-staraptor-glimmora-volcarona": 57.9,
+    "q04-irwin-zard-dragapult-milotic": 61.6,
+    "q05-grissmer-blastoise-gardevoir-tr": 74.3,
+    "q06-singh-zard-salamence-whimsicott": 59.7,
+    "q07-quiroga-zard-aerodactyl-sylveon": 46.8,
+    "q08-minami-gengar-raichu-kommoo": 68.3,
+    "q09-loseto-ttar-salamence-primarina": 50,
+    "q10-imstone-golisopod-zard-politoed": 68.1,
+    "q11-kimura-salamence-armarouge-psyterrain": 52.5,
+    "q12-kelsch-tatsugiri-mega-tr": 78.7
+   }
+  },
+  {
+   "id": "froslass-eleki-veil",
+   "ours": true,
+   "wr": 61.3,
+   "lo": 59.4,
+   "hi": 63.2,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 40,
+    "q02-rauchwerk-froslass-raichu-armarouge": 70.1,
+    "q03-ghisini-staraptor-glimmora-volcarona": 53.2,
+    "q04-irwin-zard-dragapult-milotic": 53.5,
+    "q05-grissmer-blastoise-gardevoir-tr": 72,
+    "q06-singh-zard-salamence-whimsicott": 60,
+    "q07-quiroga-zard-aerodactyl-sylveon": 72.7,
+    "q08-minami-gengar-raichu-kommoo": 63.7,
+    "q09-loseto-ttar-salamence-primarina": 55.6,
+    "q10-imstone-golisopod-zard-politoed": 66.2,
+    "q11-kimura-salamence-armarouge-psyterrain": 76.2,
+    "q12-kelsch-tatsugiri-mega-tr": 52.5
+   }
+  },
+  {
+   "id": "g02-froslass-eleki-chomp",
+   "ours": false,
+   "wr": 61,
+   "lo": 59.1,
+   "hi": 62.8,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 45.1,
+    "q02-rauchwerk-froslass-raichu-armarouge": 63.2,
+    "q03-ghisini-staraptor-glimmora-volcarona": 46.5,
+    "q04-irwin-zard-dragapult-milotic": 60.9,
+    "q05-grissmer-blastoise-gardevoir-tr": 67.8,
+    "q06-singh-zard-salamence-whimsicott": 56.3,
+    "q07-quiroga-zard-aerodactyl-sylveon": 72.2,
+    "q08-minami-gengar-raichu-kommoo": 60,
+    "q09-loseto-ttar-salamence-primarina": 62,
+    "q10-imstone-golisopod-zard-politoed": 68.1,
+    "q11-kimura-salamence-armarouge-psyterrain": 72.5,
+    "q12-kelsch-tatsugiri-mega-tr": 57.2
+   }
+  },
+  {
+   "id": "g03-froslass-eleki-sneasler",
+   "ours": false,
+   "wr": 59.4,
+   "lo": 57.5,
+   "hi": 61.2,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 48.1,
+    "q02-rauchwerk-froslass-raichu-armarouge": 64.8,
+    "q03-ghisini-staraptor-glimmora-volcarona": 58.8,
+    "q04-irwin-zard-dragapult-milotic": 40.5,
+    "q05-grissmer-blastoise-gardevoir-tr": 61.3,
+    "q06-singh-zard-salamence-whimsicott": 56.9,
+    "q07-quiroga-zard-aerodactyl-sylveon": 73.8,
+    "q08-minami-gengar-raichu-kommoo": 61.1,
+    "q09-loseto-ttar-salamence-primarina": 57.4,
+    "q10-imstone-golisopod-zard-politoed": 67.1,
+    "q11-kimura-salamence-armarouge-psyterrain": 72.7,
+    "q12-kelsch-tatsugiri-mega-tr": 49.5
+   }
+  },
+  {
+   "id": "salamence-kingambit-arcanine",
+   "ours": true,
+   "wr": 59.3,
+   "lo": 57.4,
+   "hi": 61.2,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 62.3,
+    "q02-rauchwerk-froslass-raichu-armarouge": 57.6,
+    "q03-ghisini-staraptor-glimmora-volcarona": 50,
+    "q04-irwin-zard-dragapult-milotic": 53.9,
+    "q05-grissmer-blastoise-gardevoir-tr": 71.1,
+    "q06-singh-zard-salamence-whimsicott": 54.4,
+    "q07-quiroga-zard-aerodactyl-sylveon": 44.9,
+    "q08-minami-gengar-raichu-kommoo": 62.5,
+    "q09-loseto-ttar-salamence-primarina": 64.8,
+    "q10-imstone-golisopod-zard-politoed": 61.1,
+    "q11-kimura-salamence-armarouge-psyterrain": 61.1,
+    "q12-kelsch-tatsugiri-mega-tr": 67.6
+   }
+  },
+  {
+   "id": "g12-latios-ape-veil",
+   "ours": false,
+   "wr": 58.2,
+   "lo": 56.3,
+   "hi": 60.1,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 47.7,
+    "q02-rauchwerk-froslass-raichu-armarouge": 62.5,
+    "q03-ghisini-staraptor-glimmora-volcarona": 53.5,
+    "q04-irwin-zard-dragapult-milotic": 57.4,
+    "q05-grissmer-blastoise-gardevoir-tr": 63.4,
+    "q06-singh-zard-salamence-whimsicott": 70.6,
+    "q07-quiroga-zard-aerodactyl-sylveon": 58.3,
+    "q08-minami-gengar-raichu-kommoo": 47.9,
+    "q09-loseto-ttar-salamence-primarina": 60.6,
+    "q10-imstone-golisopod-zard-politoed": 51.9,
+    "q11-kimura-salamence-armarouge-psyterrain": 67.4,
+    "q12-kelsch-tatsugiri-mega-tr": 57.6
+   }
+  },
+  {
+   "id": "g11-salamence-basculegion",
+   "ours": false,
+   "wr": 57.8,
+   "lo": 55.8,
+   "hi": 59.6,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 49.5,
+    "q02-rauchwerk-froslass-raichu-armarouge": 64.4,
+    "q03-ghisini-staraptor-glimmora-volcarona": 47.7,
+    "q04-irwin-zard-dragapult-milotic": 58.8,
+    "q05-grissmer-blastoise-gardevoir-tr": 71.3,
+    "q06-singh-zard-salamence-whimsicott": 70.6,
+    "q07-quiroga-zard-aerodactyl-sylveon": 41.2,
+    "q08-minami-gengar-raichu-kommoo": 56.9,
+    "q09-loseto-ttar-salamence-primarina": 55.1,
+    "q10-imstone-golisopod-zard-politoed": 55.1,
+    "q11-kimura-salamence-armarouge-psyterrain": 59,
+    "q12-kelsch-tatsugiri-mega-tr": 63.4
+   }
+  },
+  {
+   "id": "tyranitar-sand",
+   "ours": true,
+   "wr": 57.6,
+   "lo": 55.6,
+   "hi": 59.5,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 44.7,
+    "q02-rauchwerk-froslass-raichu-armarouge": 60.2,
+    "q03-ghisini-staraptor-glimmora-volcarona": 35.2,
+    "q04-irwin-zard-dragapult-milotic": 57.6,
+    "q05-grissmer-blastoise-gardevoir-tr": 73.4,
+    "q06-singh-zard-salamence-whimsicott": 53.2,
+    "q07-quiroga-zard-aerodactyl-sylveon": 47,
+    "q08-minami-gengar-raichu-kommoo": 63.7,
+    "q09-loseto-ttar-salamence-primarina": 60.2,
+    "q10-imstone-golisopod-zard-politoed": 47.2,
+    "q11-kimura-salamence-armarouge-psyterrain": 77.3,
+    "q12-kelsch-tatsugiri-mega-tr": 71.1
+   }
+  },
+  {
+   "id": "sun-psyterrain-tailwind",
+   "ours": true,
+   "wr": 56.6,
+   "lo": 54.6,
+   "hi": 58.5,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 54.4,
+    "q02-rauchwerk-froslass-raichu-armarouge": 45.6,
+    "q03-ghisini-staraptor-glimmora-volcarona": 74.5,
+    "q04-irwin-zard-dragapult-milotic": 72.7,
+    "q05-grissmer-blastoise-gardevoir-tr": 39.6,
+    "q06-singh-zard-salamence-whimsicott": 45.6,
+    "q07-quiroga-zard-aerodactyl-sylveon": 41.7,
+    "q08-minami-gengar-raichu-kommoo": 72.2,
+    "q09-loseto-ttar-salamence-primarina": 36.1,
+    "q10-imstone-golisopod-zard-politoed": 81.9,
+    "q11-kimura-salamence-armarouge-psyterrain": 51.6,
+    "q12-kelsch-tatsugiri-mega-tr": 62.7
+   }
+  },
+  {
+   "id": "g15-raichu-regirock",
+   "ours": false,
+   "wr": 55.9,
+   "lo": 54,
+   "hi": 57.8,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 66.7,
+    "q02-rauchwerk-froslass-raichu-armarouge": 71.3,
+    "q03-ghisini-staraptor-glimmora-volcarona": 27.5,
+    "q04-irwin-zard-dragapult-milotic": 43.5,
+    "q05-grissmer-blastoise-gardevoir-tr": 72.9,
+    "q06-singh-zard-salamence-whimsicott": 56.9,
+    "q07-quiroga-zard-aerodactyl-sylveon": 57.6,
+    "q08-minami-gengar-raichu-kommoo": 51.9,
+    "q09-loseto-ttar-salamence-primarina": 38,
+    "q10-imstone-golisopod-zard-politoed": 55.3,
+    "q11-kimura-salamence-armarouge-psyterrain": 57.9,
+    "q12-kelsch-tatsugiri-mega-tr": 71.1
+   }
+  },
+  {
+   "id": "g10-heatran-mega-tr",
+   "ours": false,
+   "wr": 55.5,
+   "lo": 53.6,
+   "hi": 57.4,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 52.1,
+    "q02-rauchwerk-froslass-raichu-armarouge": 69.9,
+    "q03-ghisini-staraptor-glimmora-volcarona": 62,
+    "q04-irwin-zard-dragapult-milotic": 49.5,
+    "q05-grissmer-blastoise-gardevoir-tr": 72,
+    "q06-singh-zard-salamence-whimsicott": 53,
+    "q07-quiroga-zard-aerodactyl-sylveon": 52.5,
+    "q08-minami-gengar-raichu-kommoo": 52.3,
+    "q09-loseto-ttar-salamence-primarina": 47.2,
+    "q10-imstone-golisopod-zard-politoed": 54.6,
+    "q11-kimura-salamence-armarouge-psyterrain": 45.1,
+    "q12-kelsch-tatsugiri-mega-tr": 56
+   }
+  },
+  {
+   "id": "gardevoir-trickroom",
+   "ours": true,
+   "wr": 54.9,
+   "lo": 53,
+   "hi": 56.8,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 53.7,
+    "q02-rauchwerk-froslass-raichu-armarouge": 87.3,
+    "q03-ghisini-staraptor-glimmora-volcarona": 47,
+    "q04-irwin-zard-dragapult-milotic": 61.6,
+    "q05-grissmer-blastoise-gardevoir-tr": 52.1,
+    "q06-singh-zard-salamence-whimsicott": 50.2,
+    "q07-quiroga-zard-aerodactyl-sylveon": 44,
+    "q08-minami-gengar-raichu-kommoo": 60.6,
+    "q09-loseto-ttar-salamence-primarina": 45.1,
+    "q10-imstone-golisopod-zard-politoed": 63.9,
+    "q11-kimura-salamence-armarouge-psyterrain": 45.1,
+    "q12-kelsch-tatsugiri-mega-tr": 48.4
+   }
+  },
+  {
+   "id": "g09-whimsi-floette-zard",
+   "ours": false,
+   "wr": 53.8,
+   "lo": 51.8,
+   "hi": 55.7,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 50,
+    "q02-rauchwerk-froslass-raichu-armarouge": 60.2,
+    "q03-ghisini-staraptor-glimmora-volcarona": 65.3,
+    "q04-irwin-zard-dragapult-milotic": 53.2,
+    "q05-grissmer-blastoise-gardevoir-tr": 55.6,
+    "q06-singh-zard-salamence-whimsicott": 42.4,
+    "q07-quiroga-zard-aerodactyl-sylveon": 38.2,
+    "q08-minami-gengar-raichu-kommoo": 47.2,
+    "q09-loseto-ttar-salamence-primarina": 39.1,
+    "q10-imstone-golisopod-zard-politoed": 72.7,
+    "q11-kimura-salamence-armarouge-psyterrain": 63,
+    "q12-kelsch-tatsugiri-mega-tr": 58.3
+   }
+  },
+  {
+   "id": "raichu-salamence-offense",
+   "ours": true,
+   "wr": 53.6,
+   "lo": 51.7,
+   "hi": 55.5,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 52.3,
+    "q02-rauchwerk-froslass-raichu-armarouge": 49.8,
+    "q03-ghisini-staraptor-glimmora-volcarona": 50.2,
+    "q04-irwin-zard-dragapult-milotic": 44.7,
+    "q05-grissmer-blastoise-gardevoir-tr": 56.7,
+    "q06-singh-zard-salamence-whimsicott": 50.9,
+    "q07-quiroga-zard-aerodactyl-sylveon": 52.8,
+    "q08-minami-gengar-raichu-kommoo": 65.7,
+    "q09-loseto-ttar-salamence-primarina": 56.9,
+    "q10-imstone-golisopod-zard-politoed": 50.9,
+    "q11-kimura-salamence-armarouge-psyterrain": 60,
+    "q12-kelsch-tatsugiri-mega-tr": 52.3
+   }
+  },
+  {
+   "id": "g04-raichu-salamence",
+   "ours": false,
+   "wr": 52.5,
+   "lo": 50.6,
+   "hi": 54.4,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 52.3,
+    "q02-rauchwerk-froslass-raichu-armarouge": 53.9,
+    "q03-ghisini-staraptor-glimmora-volcarona": 44.4,
+    "q04-irwin-zard-dragapult-milotic": 55.6,
+    "q05-grissmer-blastoise-gardevoir-tr": 52.1,
+    "q06-singh-zard-salamence-whimsicott": 48.8,
+    "q07-quiroga-zard-aerodactyl-sylveon": 48.4,
+    "q08-minami-gengar-raichu-kommoo": 62.5,
+    "q09-loseto-ttar-salamence-primarina": 56,
+    "q10-imstone-golisopod-zard-politoed": 50.5,
+    "q11-kimura-salamence-armarouge-psyterrain": 55.3,
+    "q12-kelsch-tatsugiri-mega-tr": 50
+   }
+  },
+  {
+   "id": "g07-floette-chomp-mega",
+   "ours": false,
+   "wr": 52.4,
+   "lo": 50.4,
+   "hi": 54.3,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 59.3,
+    "q02-rauchwerk-froslass-raichu-armarouge": 46.1,
+    "q03-ghisini-staraptor-glimmora-volcarona": 51.2,
+    "q04-irwin-zard-dragapult-milotic": 49.3,
+    "q05-grissmer-blastoise-gardevoir-tr": 56.7,
+    "q06-singh-zard-salamence-whimsicott": 43.1,
+    "q07-quiroga-zard-aerodactyl-sylveon": 41,
+    "q08-minami-gengar-raichu-kommoo": 67.6,
+    "q09-loseto-ttar-salamence-primarina": 49.8,
+    "q10-imstone-golisopod-zard-politoed": 60.6,
+    "q11-kimura-salamence-armarouge-psyterrain": 42.6,
+    "q12-kelsch-tatsugiri-mega-tr": 61.3
+   }
+  },
+  {
+   "id": "g17-rain-golisopod",
+   "ours": false,
+   "wr": 52.4,
+   "lo": 50.5,
+   "hi": 54.3,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 59,
+    "q02-rauchwerk-froslass-raichu-armarouge": 46.3,
+    "q03-ghisini-staraptor-glimmora-volcarona": 59.3,
+    "q04-irwin-zard-dragapult-milotic": 52.3,
+    "q05-grissmer-blastoise-gardevoir-tr": 60.2,
+    "q06-singh-zard-salamence-whimsicott": 50.9,
+    "q07-quiroga-zard-aerodactyl-sylveon": 43.8,
+    "q08-minami-gengar-raichu-kommoo": 44.9,
+    "q09-loseto-ttar-salamence-primarina": 52.3,
+    "q10-imstone-golisopod-zard-politoed": 57.4,
+    "q11-kimura-salamence-armarouge-psyterrain": 63,
+    "q12-kelsch-tatsugiri-mega-tr": 39.4
+   }
+  },
+  {
+   "id": "g06-salamence-arcanine",
+   "ours": false,
+   "wr": 51.4,
+   "lo": 49.5,
+   "hi": 53.3,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 49.3,
+    "q02-rauchwerk-froslass-raichu-armarouge": 42.1,
+    "q03-ghisini-staraptor-glimmora-volcarona": 44,
+    "q04-irwin-zard-dragapult-milotic": 59.3,
+    "q05-grissmer-blastoise-gardevoir-tr": 52.8,
+    "q06-singh-zard-salamence-whimsicott": 59.3,
+    "q07-quiroga-zard-aerodactyl-sylveon": 37,
+    "q08-minami-gengar-raichu-kommoo": 49.3,
+    "q09-loseto-ttar-salamence-primarina": 60.2,
+    "q10-imstone-golisopod-zard-politoed": 41.7,
+    "q11-kimura-salamence-armarouge-psyterrain": 58.8,
+    "q12-kelsch-tatsugiri-mega-tr": 63.2
+   }
+  },
+  {
+   "id": "g14-zard-metagross-indeedee",
+   "ours": false,
+   "wr": 49.1,
+   "lo": 47.2,
+   "hi": 51,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 49.1,
+    "q02-rauchwerk-froslass-raichu-armarouge": 54.6,
+    "q03-ghisini-staraptor-glimmora-volcarona": 56,
+    "q04-irwin-zard-dragapult-milotic": 54.4,
+    "q05-grissmer-blastoise-gardevoir-tr": 57.2,
+    "q06-singh-zard-salamence-whimsicott": 39.4,
+    "q07-quiroga-zard-aerodactyl-sylveon": 34,
+    "q08-minami-gengar-raichu-kommoo": 50.2,
+    "q09-loseto-ttar-salamence-primarina": 48.1,
+    "q10-imstone-golisopod-zard-politoed": 55.8,
+    "q11-kimura-salamence-armarouge-psyterrain": 48.1,
+    "q12-kelsch-tatsugiri-mega-tr": 42.1
+   }
+  },
+  {
+   "id": "g01-zard-whimsicott",
+   "ours": false,
+   "wr": 47.8,
+   "lo": 45.8,
+   "hi": 49.7,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 49.8,
+    "q02-rauchwerk-froslass-raichu-armarouge": 31.3,
+    "q03-ghisini-staraptor-glimmora-volcarona": 59.5,
+    "q04-irwin-zard-dragapult-milotic": 42.1,
+    "q05-grissmer-blastoise-gardevoir-tr": 52.3,
+    "q06-singh-zard-salamence-whimsicott": 31,
+    "q07-quiroga-zard-aerodactyl-sylveon": 33.6,
+    "q08-minami-gengar-raichu-kommoo": 61.6,
+    "q09-loseto-ttar-salamence-primarina": 42.1,
+    "q10-imstone-golisopod-zard-politoed": 71.8,
+    "q11-kimura-salamence-armarouge-psyterrain": 58.1,
+    "q12-kelsch-tatsugiri-mega-tr": 40
+   }
+  },
+  {
+   "id": "g05-camerupt-tr",
+   "ours": false,
+   "wr": 46.1,
+   "lo": 44.2,
+   "hi": 48,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 42.8,
+    "q02-rauchwerk-froslass-raichu-armarouge": 54.9,
+    "q03-ghisini-staraptor-glimmora-volcarona": 47,
+    "q04-irwin-zard-dragapult-milotic": 43.1,
+    "q05-grissmer-blastoise-gardevoir-tr": 56,
+    "q06-singh-zard-salamence-whimsicott": 43.1,
+    "q07-quiroga-zard-aerodactyl-sylveon": 38.9,
+    "q08-minami-gengar-raichu-kommoo": 39.1,
+    "q09-loseto-ttar-salamence-primarina": 45.8,
+    "q10-imstone-golisopod-zard-politoed": 47.7,
+    "q11-kimura-salamence-armarouge-psyterrain": 50.5,
+    "q12-kelsch-tatsugiri-mega-tr": 44
+   }
+  },
+  {
+   "id": "g16-gardevoir-gengar-tr",
+   "ours": false,
+   "wr": 45.5,
+   "lo": 43.6,
+   "hi": 47.4,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 25.2,
+    "q02-rauchwerk-froslass-raichu-armarouge": 63.2,
+    "q03-ghisini-staraptor-glimmora-volcarona": 45.1,
+    "q04-irwin-zard-dragapult-milotic": 65.7,
+    "q05-grissmer-blastoise-gardevoir-tr": 47.5,
+    "q06-singh-zard-salamence-whimsicott": 40.3,
+    "q07-quiroga-zard-aerodactyl-sylveon": 37.3,
+    "q08-minami-gengar-raichu-kommoo": 47.9,
+    "q09-loseto-ttar-salamence-primarina": 36.8,
+    "q10-imstone-golisopod-zard-politoed": 42.1,
+    "q11-kimura-salamence-armarouge-psyterrain": 45.6,
+    "q12-kelsch-tatsugiri-mega-tr": 49.1
+   }
+  },
+  {
+   "id": "g13-sun-rain-swampert",
+   "ours": false,
+   "wr": 37.4,
+   "lo": 35.5,
+   "hi": 39.3,
+   "games": 2592,
+   "per": {
+    "q01-vasquez-delphox-floette-sinistcha": 56.9,
+    "q02-rauchwerk-froslass-raichu-armarouge": 22.2,
+    "q03-ghisini-staraptor-glimmora-volcarona": 43.1,
+    "q04-irwin-zard-dragapult-milotic": 15.3,
+    "q05-grissmer-blastoise-gardevoir-tr": 37,
+    "q06-singh-zard-salamence-whimsicott": 20.1,
+    "q07-quiroga-zard-aerodactyl-sylveon": 39.4,
+    "q08-minami-gengar-raichu-kommoo": 63.2,
+    "q09-loseto-ttar-salamence-primarina": 25,
+    "q10-imstone-golisopod-zard-politoed": 60.4,
+    "q11-kimura-salamence-armarouge-psyterrain": 37.3,
+    "q12-kelsch-tatsugiri-mega-tr": 28.7
+   }
+  }
+ ]
+}

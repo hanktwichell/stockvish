@@ -1,0 +1,249 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731960736-wn1vnfnr0hglcry9hf6vlp5hk553suspw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:16:21.000Z",
+ "version": "1.1",
+ "arm": "A",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1380,
+  "ratingAfter": 1403,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu",
+   "Kingambit",
+   "Glimmora"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1430,
+  "preview": [
+   "Armarouge",
+   "Dondozo",
+   "Tatsugiri-Droopy",
+   "Indeedee-F",
+   "Froslass",
+   "Regieleki"
+  ],
+  "brought": [
+   "Armarouge",
+   "Indeedee-F",
+   "Dondozo",
+   "Tatsugiri-Droopy"
+  ],
+  "leads": [
+   "Armarouge",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Armarouge",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Trick Room"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Wave Crash",
+     "Body Press"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Tatsugiri-Droopy",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1324",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.871",
+    "oppbring {\"mons\":[{\"name\":\"Armarouge\",\"lead\":0.212,\"bring\":0.545},{\"name\":\"Dondozo\",\"lead\":0.295,\"bring\":0.654},{\"name\":\"Tatsugiri-Droopy\",\"lead\":0.327,\"bring\":0.615},{\"name\":\"Indeedee-F\",\"lead\":0.317,\"bring\":0.646},{\"name\":\"Froslass\",\"lead\":0.495,\"bring\":0.851},{\"name\":\"Regieleki\",\"lead\":0.354,\"bring\":0.690}],\"leads\":[{\"lead\":[\"Froslass\",\"Regieleki\"],\"p\":0.127},{\"lead\":[\"Tatsugiri-Droopy\",\"Froslass\"],\"p\":0.109},{\"lead\":[\"Indeedee-F\",\"Froslass\"],\"p\":0.105},{\"lead\":[\"Dondozo\",\"Froslass\"],\"p\":0.096},{\"lead\":[\"Tatsugiri-Droopy\",\"Regieleki\"],\"p\":0.064}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1324",
+     "p": 0.68
+    },
+    {
+     "choice": "team 1234",
+     "p": 0.32
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 31738 rows 61 cols 54 dets 4 value 0.697 time 877 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1 mega",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, switch 4",
+   "engine": true,
+   "info": [
+    "sims 36194 rows 47 cols 35 dets 4 value 0.874 time 805 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, switch 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 24056 rows 61 cols 5 dets 4 value 0.804 time 817 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 56154 rows 2 cols 1 dets 4 value 0.740 time 802 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 39578 rows 47 cols 6 dets 4 value 0.992 time 805 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 1
+    }
+   ]
+  }
+ ]
+}

@@ -17,20 +17,57 @@
   },
   {
    "version": "1.1",
-   "start": null,
+   "start": "2026-12-20T17:10:16Z",
    "end": null,
-   "accounts": [],
-   "engine": null,
+   "accounts": [
+    "Stockvishy"
+   ],
+   "engine": "1f312c4",
    "player": "A/B test, one arm drawn at random per game: A = eng:800:cts (the 1.0 player, the control); B = the candidate: 2 s search (team preview 2.4 s) with the Reg M-D value network (weather and terrain turns) and the Reg M-D human policy, playing the search's likeliest move (pick=max) instead of drawing from its mixed strategy",
-   "team": "Team S (ladder Snow)",
-   "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request",
-   "notes": "Not started yet.",
+   "team": "Team S for Stockvishy's first run; from its second run, a rotation of all 11 of our teams (teams/showdown-teams.txt), one dealt per game from a shuffled deck",
+   "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request; from Stockvishy's second run, an obvious move (the only legal choice, a search at least 95% sure of one choice, or a decided game) is sent as soon as the engine decides",
+   "notes": "The plateau rule (switch after 100 games without a new high) was dropped on Dec 20.",
    "spec": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
    "arms": {
     "A": "eng:800:cts (control)",
     "B": "eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json (candidate)"
    },
    "evidence": "Showdown's sim, closed sheets, held-out ladder teams: the 2 s search with the new networks beat A 36-24 (60 games); the same with pick=max beat it 50-30 (80 games, 62.5%, CI 51.5-72.3)"
+  },
+  {
+   "version": "pilots",
+   "kind": "pilots",
+   "label": "Pilot campaign",
+   "start": "2026-12-20T19:46:11Z",
+   "end": null,
+   "accounts": [
+    "Stockvishy"
+   ],
+   "engine": "f34204f",
+   "player": "The teambuilder's six play styles (teambuilder/src/ai.mjs, ported to Showdown as teambuilder/showdown/pilots.cjs), not the engine: one style and one of our 11 teams dealt per game from a shuffled deck of every team × style pair",
+   "arms": {
+    "greedy": "pilot:greedy",
+    "lookahead": "pilot:lookahead",
+    "aggressive": "pilot:aggressive",
+    "cautious": "pilot:cautious",
+    "minimax": "pilot:minimax",
+    "erratic": "pilot:erratic"
+   },
+   "spec": "greedy|lookahead|aggressive|cautious|minimax|erratic",
+   "target": {
+    "perTeam": 1000,
+    "perCell": 167
+   },
+   "team": "rotation of all 11 of our teams (teams/showdown-teams.txt)",
+   "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent as soon as the style picks it",
+   "notes": "Not started yet. Goal: about 1,000 games per team, about 167 per team × style pair (11 teams × 6 styles, about 11,000 games). Engine versions pause on Stockvishy while it runs (Showdown allows one search per account). Its games are kept out of the engine versions' records."
+  }
+ ],
+ "rotation": [
+  {
+   "date": "2026-12-20T18:50:00Z",
+   "takes_effect": "Stockvishy's next run after this date (a run reads the team file when it starts)",
+   "change": "raichu-salamence-offense back to its source list; salamence-kingambit-arcanine gets Mega Raichu-Y back for Specs Gholdengo and Draco Meteor on Salamence (teambuilder 35dc6b6)"
   }
  ]
 }

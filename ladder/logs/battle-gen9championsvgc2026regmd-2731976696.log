@@ -1,0 +1,191 @@
+|t:|1797789498
+|gametype|doubles
+|player|p1|Stockvishy|101|1352
+|player|p2|Opponent|266|1351
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797789519
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797789532
+|move|p1a: Ninetales|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Heatran|91/100
+|-damage|p2b: Rillaboom|51/100
+|move|p2a: Heatran|Flash Cannon|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2b: Rillaboom|High Horsepower|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|97/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797789535
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1797789542
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|22/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p1a: Glimmora|Sludge Bomb|p2b: Staraptor
+|-damage|p2b: Staraptor|21/100
+|move|p2a: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-unboost|p1a: Glimmora|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p2a: Heatran|27/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797789547
+|switch|p2a: Rillaboom|Rillaboom, L50, M|57/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Glimmora|Power Gem|p2a: Rillaboom
+|-damage|p2a: Rillaboom|25/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Glimmora|21/160|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|31/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797789553
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|173/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p1b: Staraptor|flinch
+|move|p1a: Glimmora|Power Gem|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|37/100|[from] Grassy Terrain
+|-heal|p1a: Glimmora|31/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797789554
+|switch|p2b: Heatran|Heatran, L50, M|27/100
+|turn|5
+|
+|t:|1797789559
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Heatran|Heat Wave|p1b: Staraptor|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p1b: Staraptor|122/189
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|77/189
+|-damage|p2a: Rillaboom|30/100|[from] Recoil
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|none
+|-heal|p1a: Glimmora|41/160|[from] Grassy Terrain
+|-heal|p2b: Heatran|33/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|36/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797789562
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|25/189|[from] Recoil
+|move|p1a: Glimmora|Earth Power|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1797789563
+|switch|p2a: Rillaboom|Rillaboom, L50, M|36/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1797789571
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|8/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Glimmora|Power Gem|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Glimmora|51/160|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|42/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797789578
+|move|p2a: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Glimmora|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy

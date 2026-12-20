@@ -1,0 +1,223 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731988851-ooqgnmvcjtfasg16jcfwhgdqkj8ia42pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T18:30:08.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1593,
+  "ratingAfter": 1609,
+  "preview": [
+   "Raichu",
+   "Salamence",
+   "Rillaboom",
+   "Heatran",
+   "Sneasler",
+   "Gholdengo"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Gholdengo"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Wood Hammer",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Trick",
+     "Shadow Ball"
+    ],
+    "item": "Leftovers",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1523,
+  "preview": [
+   "Registeel",
+   "Grimmsnarl",
+   "Basculegion",
+   "Garchomp",
+   "Latias",
+   "Incineroar"
+  ],
+  "brought": [
+   "Registeel",
+   "Grimmsnarl",
+   "Garchomp",
+   "Latias"
+  ],
+  "leads": [
+   "Registeel",
+   "Grimmsnarl"
+  ],
+  "revealed": [
+   {
+    "species": "Registeel",
+    "moves": [
+     "Amnesia",
+     "Body Press"
+    ],
+    "item": "Choice Specs",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Grimmsnarl",
+    "moves": [
+     "Light Screen"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Earthquake"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Latias",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3625",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.718",
+    "oppbring {\"mons\":[{\"name\":\"Registeel\",\"lead\":0.349,\"bring\":0.700},{\"name\":\"Grimmsnarl\",\"lead\":0.488,\"bring\":0.605},{\"name\":\"Basculegion\",\"lead\":0.244,\"bring\":0.729},{\"name\":\"Garchomp\",\"lead\":0.318,\"bring\":0.770},{\"name\":\"Latias\",\"lead\":0.347,\"bring\":0.661},{\"name\":\"Incineroar\",\"lead\":0.254,\"bring\":0.535}],\"leads\":[{\"lead\":[\"Grimmsnarl\",\"Garchomp\"],\"p\":0.135},{\"lead\":[\"Registeel\",\"Grimmsnarl\"],\"p\":0.115},{\"lead\":[\"Grimmsnarl\",\"Latias\"],\"p\":0.094},{\"lead\":[\"Grimmsnarl\",\"Incineroar\"],\"p\":0.072},{\"lead\":[\"Grimmsnarl\",\"Basculegion\"],\"p\":0.072}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3624",
+     "p": 0.602
+    },
+    {
+     "choice": "team 3546",
+     "p": 0.252
+    },
+    {
+     "choice": "team 3625",
+     "p": 0.145
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2, move 4 1",
+   "engine": true,
+   "info": [
+    "sims 70299 rows 98 cols 54 dets 4 value 0.746 time 2036 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 77335 rows 78 cols 19 dets 4 value 0.815 time 2010 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 69703 rows 78 cols 29 dets 4 value 0.962 time 2017 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4 2, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 80686 rows 68 cols 6 dets 4 value 0.997 time 2002 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+|t:|1797791703
+|gametype|doubles
+|player|p1|Stockvishy|101|1557
+|player|p2|Opponent|169|1516
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Meowscarada, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Runerigus, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797791707
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|185/185
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Runerigus|Runerigus, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797791710
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Indeedee|Helping Hand|p1a: Charizard
+|-singleturn|p1a: Charizard|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Heatran|[spread] 
+|-activate|p2a: Indeedee|move: Protect
+|-start|p2b: Heatran|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797791713
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p2b: Heatran|Heat Wave|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Charizard|86/185
+|-damage|p1b: Regidrago|161/275
+|-damage|p2b: Heatran|90/100|[from] item: Life Orb
+|move|p1a: Charizard|Weather Ball|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|59/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Primarina|65/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797791716
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p1b: Regidrago|Earth Power|p2b: Indeedee
+|-damage|p2b: Indeedee|72/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797791717
+|switch|p2a: Heatran|Heatran, L50, F|90/100
+|turn|4
+|
+|t:|1797791719
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-crit|p1a: Charizard
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Regidrago|77/275
+|-status|p1b: Regidrago|brn
+|-enditem|p1b: Regidrago|Sitrus Berry|[eat]
+|-heal|p1b: Regidrago|145/275 brn|[from] item: Sitrus Berry
+|faint|p1a: Charizard
+|-damage|p2a: Heatran|80/100|[from] item: Life Orb
+|move|p1b: Regidrago|Earth Power|p2b: Indeedee
+|-damage|p2b: Indeedee|41/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Regidrago|128/275 brn|[from] brn
+|upkeep
+|
+|t:|1797791721
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1797791723
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Sneasler|156/187|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p2a: Heatran|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Sneasler|35/187
+|-damage|p1b: Regidrago|45/275 brn
+|-damage|p2a: Heatran|71/100|[from] item: Life Orb
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|none
+|-damage|p1b: Regidrago|28/275 brn|[from] brn
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797791723
+|switch|p2a: Runerigus|Runerigus, L50, M|100/100
+|turn|6
+|
+|t:|1797791725
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Runerigus|Protect|p2a: Runerigus
+|-singleturn|p2a: Runerigus|Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Runerigus
+|-activate|p2a: Runerigus|move: Protect
+|
+|-damage|p1b: Regidrago|11/275 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797791727
+|move|p1a: Indeedee|Psychic|p2a: Runerigus
+|-damage|p2a: Runerigus|67/100
+|move|p1b: Regidrago|Draco Meteor|p2a: Runerigus
+|-damage|p2a: Runerigus|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Runerigus
+|
+|win|Stockvishy

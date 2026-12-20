@@ -7,11 +7,16 @@
  * gave up against its best play, halved when the position is already decided (both above 75 or both
  * below 25). Doubles turns are mixed strategies, so a play the equilibrium mixes in (mix ≥ 10%) is
  * never graded below Good.
+ *
+ * With `rust`, the Engine project's simulator ranks each turn instead (its `best` op, through
+ * positionLog()). It can't be asked about one play the way bestMove()'s `include` can, so a play
+ * outside the choices its search explored isn't graded.
  */
 import type { SetFactory } from '../data/sets.ts';
 import type { ReplayData, ReplayAction } from '../data/replay.ts';
 import { inferReplaySets, boardFromReplay, labelMatches } from './replay-board.ts';
 import { bestMove, type Quality } from './search.ts';
+import { rustBoardRanking, type RustEngine } from './rust-search.ts';
 
 export type Grade = 'best' | 'excellent' | 'good' | 'inaccuracy' | 'mistake' | 'blunder';
 export const GRADE_LIMITS: [Grade, number][] = [['excellent', 0.75], ['good', 2], ['inaccuracy', 4.5], ['mistake', 9], ['blunder', Infinity]];
@@ -30,6 +35,8 @@ export interface ReviewTurn {
   /** Why this turn wasn't graded. */
   skipped?: string;
 }
+/** Review with the Engine project's simulator: `ms` of search per turn. */
+export interface RustReview { engine: RustEngine; ms: number }
 export interface ReviewResult {
   player: string;
   side: 0 | 1;
@@ -40,6 +47,8 @@ export interface ReviewResult {
   /** Did the reviewed side win? (null if the log has no winner.) Ends the eval graph at 100 or 0. */
   won: boolean | null;
   ms: number;
+  /** Which search ranked the turns. */
+  engine?: 'ts' | 'rust';
 }
 
 export function gradeOf(regret: number, rank: number, mix: number): Grade {
@@ -50,7 +59,7 @@ export function gradeOf(regret: number, rank: number, mix: number): Grade {
 const CREDIT: Record<Grade, number> = { best: 1, excellent: 1, good: 0.85, inaccuracy: 0.55, mistake: 0.25, blunder: 0 };
 
 export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory, quality: Quality,
-  onProgress?: (msg: string, frac: number) => void, maxTurns = Infinity): Promise<ReviewResult> {
+  onProgress?: (msg: string, frac: number) => void, maxTurns = Infinity, rust?: RustReview): Promise<ReviewResult> {
   const t0 = Date.now();
   const sets = inferReplaySets(r, factory);
   const sheets = r.sets[1 - side] ? 'open' : 'closed';
@@ -68,13 +77,22 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
     const gradable = played.length >= actors;
     const matchesPlayed = (labels: string[]) => played.every(x => labels.some(l => labelMatches(l, x)));
     try {
-      const res = await bestMove(boardFromReplay(r, t, side, sets, sheets), quality, undefined, gradable ? { top: 3, include: matchesPlayed } : { top: 3 });
-      const best = res.best[0];
-      const mine = res.included?.[0];
+      const board = boardFromReplay(r, t, side, sets, sheets);
+      let best: { labels: string[]; score: number }, mine: { labels: string[]; score: number; rank: number; mix: number } | undefined;
+      if (rust) {
+        const ranked = (await rustBoardRanking(rust.engine, board, factory, rust.ms)).best;
+        best = ranked[0];
+        if (!best) throw new Error('no choices ranked');
+        mine = ranked.find(x => matchesPlayed(x.labels));
+      } else {
+        const res = await bestMove(board, quality, undefined, gradable ? { top: 3, include: matchesPlayed } : { top: 3 });
+        best = res.best[0];
+        mine = res.included?.[0];
+      }
       entry.engine = best.labels;
       entry.engineScore = best.score;
       if (!gradable) { entry.skipped = "A Pokémon didn't get to act (fainted first, flinched, asleep...), so its choice isn't in the log."; continue; }
-      if (!mine) { entry.skipped = "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
+      if (!mine) { entry.skipped = rust ? "The Rust engine's search didn't explore this play, so it can't grade it." : "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
       entry.playedLabels = mine.labels;
       entry.playedScore = mine.score;
       entry.rank = mine.rank;
@@ -90,5 +108,5 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
   const graded = turns.filter(t => t.grade);
   const accuracy = graded.length ? Math.round(graded.reduce((a, t) => a + CREDIT[t.grade!], 0) / graded.length * 100) : null;
   const won = r.winner ? r.winner === r.players[side] : null;
-  return { player: r.players[side], side, turns, accuracy, counts, won, ms: Date.now() - t0 };
+  return { player: r.players[side], side, turns, accuracy, counts, won, ms: Date.now() - t0, engine: rust ? 'rust' : 'ts' };
 }

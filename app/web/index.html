@@ -24,7 +24,7 @@
         <option value="deep">Deep</option>
       </select>
     </label>
-    <label class="field-inline hidden" id="engine-field" title="Which engine answers “Best move” (Champions regulations)">Engine
+    <label class="field-inline hidden" id="engine-field" title="Which engine answers Best move, team preview and reviews (Champions regulations)">Engine
       <select id="engine">
         <option value="rust">Rust (recommended)</option>
         <option value="ts">Stockvish TS (full analysis)</option>
@@ -106,6 +106,9 @@
               <div id="opp-species" class="species-grid"></div>
             </div>
             <div id="opp-team" class="team-strip"></div>
+            <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
+              <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)."></textarea>
+            </details>
           </div>
         </div>
         <div class="row">
@@ -127,9 +130,12 @@
         <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
         <div class="row">
           <button id="best-move" class="primary">Find best move</button>
+          <button id="compare-engines" class="hidden" title="Run the Rust engine and Stockvish's own search on this board, side by side">Compare engines</button>
           <button id="next-turn">Next turn ▸</button>
-          <span class="muted small">After each turn, update HP, boosts and the field, then ask again. “Next turn” counts down durations for you.</span>
+          <button id="share-position" title="Copy a link that opens this board and both teams">Share position</button>
+          <span id="share-status" class="muted small"></span>
         </div>
+        <p class="muted small">After each turn, update HP, boosts and the field, then ask again. “Next turn” counts down durations for you.</p>
         <div id="move-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
       <div id="move-results"></div>

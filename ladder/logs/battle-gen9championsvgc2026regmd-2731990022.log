@@ -1,0 +1,153 @@
+|t:|1797791595
+|gametype|doubles
+|player|p1|Opponent|1|1526
+|player|p2|Stockvishy|101|1530
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797791598
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797791602
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|14/100
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|57/177
+|move|p2a: Tyranitar|Rock Slide|p1a: Kingambit|[spread] p1a
+|-miss|p2a: Tyranitar|p1b: Garchomp
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|2/100
+|cant|p1a: Kingambit|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797791605
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|168/207
+|move|p2a: Tyranitar|Knock Off|p1b: Garchomp
+|-damage|p1b: Garchomp|35/100
+|-damage|p2a: Tyranitar|35/177|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-enditem|p1b: Garchomp|Choice Scarf|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|156/207|[from] Sandstorm
+|-heal|p1b: Garchomp|41/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|168/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797791606
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1a: Metagross|Metagross, L50|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797791609
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|move|p2b: Rillaboom|Fake Out|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|94/100
+|move|p2a: Sneasler|Close Combat|p1a: Metagross
+|-crit|p1a: Metagross
+|-damage|p1a: Metagross|19/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|cant|p1a: Metagross|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|156/207|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|168/207|[from] Grassy Terrain
+|-heal|p1a: Metagross|25/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797791612
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Sneasler|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Metagross
+|move|p1b: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|18/207
+|-status|p2b: Rillaboom|psn
+|move|p2b: Rillaboom|High Horsepower|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|6/207 psn|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Glimmora|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|18/207 psn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|0 fnt|[from] psn
+|faint|p2b: Rillaboom
+|upkeep
+|
+|t:|1797791612
+|switch|p1a: Garchomp|Garchomp, L50, F|41/100
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|turn|5
+|
+|t:|1797791614
+|move|p2a: Sneasler|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p2b: Excadrill|Iron Head|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Excadrill|164/187|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|
+|win|Stockvishy

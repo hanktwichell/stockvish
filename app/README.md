@@ -14,22 +14,22 @@ Supported regulations: every current Showdown VGC format from 2024 on. That incl
 
 ## In the browser (no install)
 
-Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/vgc-engine/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
+Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/stockvish/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
 
 - **First load** downloads about 6 MB (the simulator and engine, about 1 MB compressed), plus about 1 MB of usage stats per regulation.
 - **Speed.** Searches run on up to 6 threads (2 on devices with 4 GB of memory or less), so **Deep** is slower than on the desktop app with all its cores.
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
-- **Two engines.** For Champions regulations, **Best move** and **Team preview** use the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for its full analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick.
+- **Two engines.** For Champions regulations, **Best move**, **Team preview** and the **game and player reviews** use the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for its full analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick. When the Rust build has it, Stockvish's search also uses the Engine project's model of how people play to predict the opponent.
 
 ## Install and run
 
 You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
 
 ```bash
-git clone https://github.com/hanktwichell/vgc-engine.git
-cd vgc-engine/app
+git clone https://github.com/hanktwichell/stockvish.git
+cd stockvish/app
 npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
 npm start        # opens http://localhost:3000 in your browser
 ```
@@ -50,10 +50,10 @@ Pick a **Regulation** and a **Search depth** (Fast / Normal / Deep) in the top b
 
 Click **Find best teams**. You can optionally name Pokémon to build around or leave out. Each result shows:
 
-- its win rate against simulated metagame teams
+- its win rate against the metagame: recent tournament top-cut teams (when the Teams project has event results for the regulation) plus teams sampled from usage stats
 - its speed control, Fake Out, Intimidate, redirection and weather cores
 - shared weaknesses
-- its best and worst matchups
+- its best and worst matchups, naming the tournament teams (e.g. "Tzegu's team (1st)")
 - a Showdown export
 
 **Use as my team** loads a result into the Battle Assistant.
@@ -87,6 +87,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
    - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
+   - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
 2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
@@ -105,6 +106,8 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - A **Crits** toggle redoes every calc as a critical hit.
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
+   - **Compare engines** (Champions regulations, when the Rust engine is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
+   - **Share position** copies a link that opens this board and both teams in anyone's Stockvish. Everything travels inside the link; nothing is uploaded. Links from the web version work anywhere; links from the desktop app open that computer's app.
 
 What the numbers mean:
 
@@ -131,7 +134,7 @@ What the numbers mean:
 | Player review | `src/engine/profile.ts` | Reviews a player's recent games and groups their mistakes into patterns. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
-| Team finder | `src/engine/teamfinder.ts` | Models the metagame as usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |
+| Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 

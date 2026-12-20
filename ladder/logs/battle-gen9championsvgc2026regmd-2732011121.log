@@ -1,0 +1,190 @@
+|t:|1797794851
+|gametype|doubles
+|player|p1|Stockvishy|101|1657
+|player|p2|Opponent|101|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sinistcha-Masterpiece, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797794869
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|185/185
+|switch|p1b: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1797794873
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2a: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Garchomp|71/100
+|-damage|p2b: Basculegion|57/100
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|5/185
+|-damage|p2b: Basculegion|27/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797794875
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|75/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797794877
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797794880
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|155/167
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797794880
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|4
+|
+|t:|1797794882
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|46/100
+|-unboost|p2a: Kingambit|spa|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Metagross|Psychic Fangs|p1a: Regidrago
+|-damage|p1a: Regidrago|92/275
+|-enditem|p1a: Regidrago|Sitrus Berry|[eat]
+|-heal|p1a: Regidrago|160/275|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797794883
+|switch|p2a: Garchomp|Garchomp, L50, M|71/100
+|turn|5
+|
+|t:|1797794885
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Metagross|[spread] p2b
+|-activate|p2a: Garchomp|move: Protect
+|-resisted|p2b: Metagross|1
+|-damage|p2b: Metagross|75/100
+|move|p2b: Metagross|Psychic Fangs|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|none
+|upkeep
+|
+|t:|1797794886
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen2|[silent]
+|turn|6
+|
+|t:|1797794888
+|move|p2a: Garchomp|Protect||[still]
+|-fail|p2a: Garchomp
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Whimsicott|Moonblast|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|19/100
+|-unboost|p2a: Garchomp|spa|1
+|-enditem|p2a: Garchomp|Sitrus Berry|[eat]
+|-heal|p2a: Garchomp|44/100|[from] item: Sitrus Berry
+|move|p2b: Metagross|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|upkeep
+|turn|7
+|
+|t:|1797794890
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797794892
+|move|p2a: Garchomp|Protect||[still]
+|-fail|p2a: Garchomp
+|move|p2b: Metagross|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|160/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Kingambit|135/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1797794895
+|move|p1a: Kingambit|Sucker Punch|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|win|Stockvishy

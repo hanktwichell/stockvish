@@ -9,7 +9,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exec } from 'node:child_process';
-import { handleApi, listVgcFormats, loadUsage } from './api.ts';
+import { handleApi, listVgcFormats, loadUsage, provideRust } from './api.ts';
+import { workerOps, RustHost } from './engine/rust-host.ts';
 import { getPool } from './engine/pool.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,6 +19,17 @@ const ENGINE_DIST = process.env.VGC_ENGINE_DIST || path.join(ROOT, '..', 'engine
 const PORT = Number(process.env.PORT || 3000);
 /** 127.0.0.1 by default (this computer only). HOST=0.0.0.0 lets a phone on the same Wi-Fi use it. */
 const HOST = process.env.HOST || '127.0.0.1';
+
+// Reviews with the Rust engine run it in a child process (started on first use, kept for the session).
+let rustHost: RustHost | null = null;
+provideRust(async () => {
+  if (!existsSync(path.join(ENGINE_DIST, 'worker.js'))) return null;
+  if (!rustHost) {
+    rustHost = new RustHost(ENGINE_DIST);
+    process.once('exit', () => rustHost?.close());
+  }
+  return rustHost;
+});
 
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm' };
 
@@ -46,11 +58,14 @@ const server = http.createServer(async (req, res) => {
     // The Engine project's simulator, when it has been built next door (cd ../engine/web && node build.js).
     if (url.pathname.startsWith('/engine/')) {
       const name = url.pathname.slice('/engine/'.length);
-      const file = name === 'boot.js' ? path.join(ROOT, 'web-src/engine-boot.js')
-        : ['worker.js', 'vgc.wasm'].includes(name) ? path.join(ENGINE_DIST, name) : '';
-      if (!file) { res.writeHead(404); return res.end(); }
-      // Not built: the page's HEAD probe gets 204 ("nothing here"), which a browser doesn't log as an error.
-      if (!existsSync(path.join(ENGINE_DIST, 'worker.js'))) { res.writeHead(name === 'boot.js' ? 204 : 404); return res.end(); }
+      const built = existsSync(path.join(ENGINE_DIST, 'worker.js'));
+      // Not built: the page's probe (features.json) gets 204 ("nothing here"), which a browser doesn't log as an error.
+      if (name === 'features.json') {
+        if (!built) { res.writeHead(204); return res.end(); }
+        return send(res, 200, { ops: workerOps(await readFile(path.join(ENGINE_DIST, 'worker.js'), 'utf8')) });
+      }
+      if (!built || !['worker.js', 'vgc.wasm'].includes(name)) { res.writeHead(404); return res.end(); }
+      const file = path.join(ENGINE_DIST, name);
       const data = await readFile(file);
       res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
       return res.end(data);

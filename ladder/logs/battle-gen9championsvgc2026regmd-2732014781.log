@@ -1,0 +1,135 @@
+|t:|1797795415
+|gametype|doubles
+|player|p1|Opponent|102|1595
+|player|p2|Stockvishy|101|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797795442
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797795455
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Garchomp|Earth Power|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Indeedee|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|102/183
+|
+|upkeep
+|turn|2
+|
+|t:|1797795469
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Garchomp|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|67/100
+|move|p1b: Metagross|Stomping Tantrum|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|16/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|59/172|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Throat Chop|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Incineroar|31/172|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797795481
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|-enditem|p1a: Farigiraf|Psychic Seed
+|-boost|p1a: Farigiraf|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797795494
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Garchomp|Earth Power|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|21/100
+|-start|p1a: Farigiraf|Throat Chop|[silent]
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1797795507
+|move|p1a: Farigiraf|Expanding Force|p2b: Garchomp|[spread] p2b
+|-immune|p2a: Incineroar
+|-damage|p2b: Garchomp|9/183
+|move|p2a: Incineroar|Flare Blitz|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|move|p2b: Garchomp|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797795515
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1797795519
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Floette|Moonblast|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797795523
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|9/183
+|move|p2a: Floette|Moonblast|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

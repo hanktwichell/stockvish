@@ -1,0 +1,77 @@
+|t:|1797786652
+|gametype|doubles
+|player|p1|Opponent|korrina-masters|1067
+|player|p2|Stockvishy|101|1000
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Meowscarada, L50, F|
+|poke|p1|Luxray, L50, F|
+|poke|p1|Meowstic-F, L50, F|
+|poke|p1|Perrserker, L50, F|
+|poke|p1|Zangoose, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797786676
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Luxray|Luxray, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p1b: Luxray|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797786687
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|96/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Luxray
+|-damage|p1b: Luxray|0 fnt
+|faint|p1b: Luxray
+|cant|p1a: Incineroar|flinch
+|
+|upkeep
+|
+|t:|1797786694
+|switch|p1b: Zangoose|Zangoose, L50, M|100/100
+|turn|2
+|
+|t:|1797786699
+|move|p1b: Zangoose|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|193/207
+|move|p2a: Raichu|Zap Cannon|p1b: Zangoose
+|-damage|p1b: Zangoose|0 fnt
+|faint|p1b: Zangoose
+|move|p1a: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|61/207
+|-damage|p1a: Incineroar|74/100|[from] Recoil
+|cant|p2b: Kingambit|flinch
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

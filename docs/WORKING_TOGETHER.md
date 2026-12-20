@@ -48,12 +48,17 @@ current.
 | Engine | `engine` binary text protocol (`engine/docs/ENGINE.md`, "Protocol"): positions in, best action, values and policy out | App (local server) |
 | Engine | WebAssembly build (`engine/web/build.js` → `vgc.wasm` + `worker.js`): game review in the browser | Site `/review/` (built into `review/`); App (browser build) |
 | Engine | `teameval` / `teamplan` / `arena` (`engine/docs/ENGINE.md`, "Players", "Team building") | Teams (cross-check ratings) |
+| Engine | Team × list results `engine/bench/teams_rr/*_matrix.tsv` ("wins/games" cells) | Teams (`scripts/engine-xcheck.mjs`, through a copy in `teambuilder/results/engine/`) |
+| Engine | Worker ops `review`, `best`, `policy` (`engine/web/src/worker.js`) | App (Best move, Team preview: a copy in `app/site/engine/`, `SOURCE.txt` names the commit) |
+| Engine | Ladder client `engine/harness/ladder.js`, game JSON with `arm` and `thinking` | Integrator (`ladder/record.js`) |
 | Teams | Tournament event lists `teambuilder/meta/events/*.json` (schema below), gauntlet `teambuilder/meta/gauntlet/`, holdout sets `teambuilder/meta/holdout*/` | Engine (usage priors, held-out tests), App (Team Finder) |
 | Teams | Meta forecast for the next event: `teambuilder/results/forecast.json` (`scripts/forecast.mjs`) | App, Engine |
 | Teams | Ranked teams with pastes, `teambuilder/teams/*.txt`, `teambuilder/docs/TEAMS.md` | App (recommended teams), Engine (verification) |
 | Teams | Ratings page `teambuilder/site/index.html` (`npm run site`) | Site `/teams/` |
 | App | Showdown replay import and board state (`app/src/data/replay.ts`, `app/src/engine/replay-board.ts`) | Engine (review cross-checks), Teams |
 | All | Teams as Showdown export text | All |
+| Integrator | All teams as one Showdown backup file `teams/showdown-teams.txt` (`scripts/build-showdown-teams.cjs`) | Anyone importing into Showdown's Teambuilder |
+| Integrator | Ladder versions `ladder/versions.json` and games `ladder/games/*.json` | Engine (reviews of ladder games), site `/ladder/` |
 
 ### Event lists (`teambuilder/meta/events/`)
 
@@ -104,6 +109,6 @@ Whatever is committed on `main` is live within a minute or two.
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
 | `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
 
-- Pages use relative URLs only: the site lives under `/vgc-engine/`.
+- Pages use relative URLs only: the site lives under `/stockvish/`.
 - Link back to the overview with a relative path: `../` from `review/`, `../../` from `teambuilder/site/`.
 - Built files that Pages serves must be committed. The integrator rebuilds `review/` when merging engine changes.

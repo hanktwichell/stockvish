@@ -1,0 +1,126 @@
+|t:|1797792209
+|gametype|doubles
+|player|p1|Stockvishy|101|1609
+|player|p2|Opponent|101|1688
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Kommo-o, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797792235
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1797792250
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Raichu|Zap Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|126/168
+|-status|p1b: Dragonite|par
+|move|p2a: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Farigiraf|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|58/100
+|
+|upkeep
+|
+|t:|1797792251
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1797792272
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|31/155
+|-status|p1b: Sneasler|par
+|move|p2a: Primarina|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|157/226
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797792273
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1797792283
+|move|p1a: Farigiraf|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|9/100
+|move|p2a: Primarina|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|113/210
+|-unboost|p1b: Basculegion|spa|1
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p2b: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1797792284
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|turn|4
+|
+|t:|1797792286
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|76/100
+|move|p2a: Gengar|Perish Song|p2a: Gengar
+|-start|p1a: Farigiraf|perish3|[silent]
+|-start|p2a: Gengar|perish3|[silent]
+|-start|p2b: Rillaboom|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-heal|p1a: Farigiraf|171/226|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|82/100|[from] Grassy Terrain
+|-start|p1a: Farigiraf|perish3
+|-start|p2b: Rillaboom|perish3
+|-start|p2a: Gengar|perish3
+|upkeep
+|turn|5
+|
+|t:|1797792288
+|move|p1a: Farigiraf|Psychic|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|31/100
+|-start|p1a: Farigiraf|Disable|Psychic|[from] ability: Cursed Body|[of] p2a: Gengar
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|24/226
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|80/226|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|58/100|[from] Recoil
+|move|p2a: Gengar|Sludge Bomb|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Opponent

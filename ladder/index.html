@@ -77,6 +77,12 @@
     <table id="vers"><thead><tr><th>Version</th><th>Played (UTC)</th><th class="hide-m">Accounts</th><th class="num">Record</th><th class="num">Rating</th><th class="hide-m">What it was</th></tr></thead><tbody></tbody></table>
   </div>
 
+  <div class="card" id="pilots-card" hidden>
+    <h2>Pilot campaign: team × play style</h2>
+    <p class="note" id="pilots-note" style="margin-top:0"></p>
+    <div style="overflow-x:auto"><table id="pilots"><thead></thead><tbody></tbody></table></div>
+  </div>
+
   <div class="card">
     <h2>Record against each archetype</h2>
     <table id="arch"><thead><tr>
@@ -122,11 +128,25 @@ function versTable() {
     const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
     const r = gs.find(g => g.ratingAfter != null);
     const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
-    return `<tr><td><b>${esc(v.version)}</b></td><td class="num">${esc(when)}</td><td class="hide-m">${esc(v.accounts.join(', ') || '–')}</td>
+    return `<tr><td><b>${esc(v.label || v.version)}</b></td><td class="num">${esc(when)}</td><td class="hide-m">${esc(v.accounts.join(', ') || '–')}</td>
       <td class="num">${gs.length ? `${w}-${l}` : '–'}${v.arms ? Object.keys(v.arms).map(a => { const x = gs.filter(g => g.arm === a);
-        return `<div class="small">arm ${esc(a)}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}</div>`; }).join('') : ''}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
+        return `<div class="small">${v.kind === 'pilots' ? '' : 'arm '}${esc(a)}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}</div>`; }).join('') : ''}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
       <td class="hide-m small">${esc(v.player)}; ${esc(v.team)}. ${esc(v.notes)}${v.engine ? ` Engine <code>${esc(v.engine)}</code>.` : ''}</td></tr>`;
   }).join('');
+}
+
+function pilotTable() {
+  const pv = versions.find(v => v.kind === 'pilots'), pg = games.filter(g => g.version === 'pilots' && (!state.bot || g.bot === state.bot));
+  $('pilots-card').hidden = !pv || !pg.length; if ($('pilots-card').hidden) return;
+  const styles = Object.keys(pv.arms), teams = [...new Set(pg.map(g => g.team))].sort(), goal = pv.target ? pv.target.perCell : 0;
+  const cell = gs => { const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
+    return `${w}-${l}<div class="small">${pct(w, w + l)}${goal ? ` · ${gs.length}/${goal}` : ''}</div>`; };
+  $('pilots-note').textContent = `The teambuilder's six play styles playing each of our teams on the ladder: ${pg.length} games so far` +
+    (pv.target ? `, aiming for about ${pv.target.perCell} per pair (${pv.target.perTeam} per team).` : '.') + ' Each cell: wins-losses, win rate, games played of the goal.';
+  $('pilots').querySelector('thead').innerHTML = `<tr><th>Team</th>${styles.map(x => `<th class="num">${esc(x)}</th>`).join('')}<th class="num">All</th></tr>`;
+  $('pilots').querySelector('tbody').innerHTML = teams.map(t => { const tg = pg.filter(g => g.team === t);
+    return `<tr><td>${esc(t)}</td>${styles.map(x => `<td class="num">${cell(tg.filter(g => g.arm === x))}</td>`).join('')}<td class="num">${cell(tg).replace(/ · \d+\/\d+/, '')}</td></tr>`; }).join('') +
+    `<tr><td><b>All</b></td>${styles.map(x => `<td class="num">${cell(pg.filter(g => g.arm === x)).replace(/ · \d+\/\d+/, '')}</td>`).join('')}<td class="num"><b>${cell(pg).replace(/ · \d+\/\d+/, '')}</b></td></tr>`;
 }
 
 function tiles() {
@@ -176,14 +196,14 @@ function gameTable() {
     <td class="num">${g.turns}</td>
     <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
     <td class="num hide-m">${g.oppRating ?? ''}</td>
-    <td><div class="small">${esc(g.bot)}${g.version ? ' · v' + esc(g.version) : ''}${g.arm ? ' arm ' + esc(g.arm) : ''} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : (g.version ? ' · v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="note" style="margin:4px 0 0">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
   </tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted)">No games match.</td></tr>';
   for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
 }
 
-function render() { versTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
+function render() { versTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
 
 function setup() {
   const opts = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
@@ -191,7 +211,7 @@ function setup() {
   $('f-bot').insertAdjacentHTML('beforeend', bots.map(b => `<button data-v="${esc(b)}">${esc(b)}</button>`).join(''));
   $('f-bot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     state.bot = b.dataset.v; for (const x of $('f-bot').children) x.classList.toggle('on', x === b); render(); });
-  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">v${esc(v.version)}</button>`).join(''));
+  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">${v.kind === 'pilots' ? 'Pilots' : 'v' + esc(v.version)}</button>`).join(''));
   $('f-ver').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     state.ver = b.dataset.v; for (const x of $('f-ver').children) x.classList.toggle('on', x === b); render(); });
   opts($('f-team'), [...new Set(games.map(g => g.team))].sort());

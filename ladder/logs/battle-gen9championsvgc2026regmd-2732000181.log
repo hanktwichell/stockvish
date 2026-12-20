@@ -1,0 +1,142 @@
+|t:|1797793170
+|gametype|doubles
+|player|p1|Stockvishy|101|1563
+|player|p2|Opponent|101|1649
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797793190
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1797793209
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Volcarona|7/192
+|-damage|p1b: Dragonite|16/168
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Volcarona|Struggle Bug|p2a: Whimsicott
+|-damage|p2a: Whimsicott|62/100
+|-unboost|p2a: Whimsicott|spa|1
+|
+|upkeep
+|
+|t:|1797793211
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1797793224
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|159/207
+|move|p1a: Volcarona|Struggle Bug|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Whimsicott|32/100
+|-damage|p2b: Basculegion|91/100
+|-unboost|p2a: Whimsicott|spa|1
+|-unboost|p2b: Basculegion|spa|1
+|
+|-heal|p2a: Whimsicott|38/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|97/100|[from] Grassy Terrain
+|-heal|p1a: Volcarona|19/192|[from] Grassy Terrain
+|-heal|p1b: Kingambit|171/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797793240
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|134/207
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Basculegion|75/100|[from] Recoil
+|
+|-heal|p2a: Whimsicott|44/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|81/100|[from] Grassy Terrain
+|-heal|p1a: Volcarona|31/192|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797793241
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1797793245
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2a: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|167/210
+|move|p2b: Basculegion|Wave Crash|p1a: Volcarona
+|-supereffective|p1a: Volcarona|1
+|-damage|p1a: Volcarona|0 fnt
+|-damage|p2b: Basculegion|65/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|-status|p2b: Basculegion|brn|[from] ability: Flame Body|[of] p1a: Volcarona
+|faint|p1a: Volcarona
+|-damage|p2b: Basculegion|60/100 brn|[from] Recoil
+|move|p1b: Basculegion|Last Respects|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-heal|p2b: Basculegion|66/100 brn|[from] Grassy Terrain
+|-heal|p1b: Basculegion|180/210|[from] Grassy Terrain
+|-damage|p2b: Basculegion|60/100 brn|[from] brn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797793247
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|16/168
+|turn|5
+|
+|t:|1797793250
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Dragonite|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Rillaboom|58/100
+|-damage|p2b: Basculegion|47/100 brn
+|-status|p2a: Rillaboom|brn
+|move|p2b: Basculegion|Wave Crash|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|-damage|p2b: Basculegion|44/100 brn|[from] Recoil
+|
+|win|Opponent

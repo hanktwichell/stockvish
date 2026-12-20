@@ -28,7 +28,7 @@ Principles:
   - Replay or log import (see the roadmap) should fill the board, not bypass it.
 
 - **Phones.** Below 640 px the layout goes to one column: rows wrap, the header stops being sticky, and wide tables scroll inside their cards. The server listens on 127.0.0.1 unless `HOST` is set, so using it from a phone is an explicit opt-in (`HOST=0.0.0.0`). There is no auth, so the README warns to do this only on a trusted network.
-- **Local-first storage.** Saved teams, the last pasted teams and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
+- **Local-first storage.** Saved teams, the last pasted teams, the sheets mode, opponent notes and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
 
 ## Brand
 
@@ -68,7 +68,7 @@ The Team Finder shows the Teams project's work next to the engine's own (`src/da
 
 ## Two engines: Stockvish and the Engine project's simulator
 
-For Champions regulations, an **Engine** selector in the top bar switches **Best move** and **Team preview** between the Engine project's simulator (the default, since it agrees with strong players more often: [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)) and Stockvish's own search. The Engine project's simulator is Rust compiled to WebAssembly (`engine/`). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
+For Champions regulations, an **Engine** selector in the top bar switches **Best move**, **Team preview** and the **game and player reviews** between the Engine project's simulator (the default, since it agrees with strong players more often: [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)) and Stockvish's own search. The Engine project's simulator is Rust compiled to WebAssembly (`engine/`). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
 
 **Position format.** The Engine reads a position the way its ladder bot does: the battle log as the player saw it plus the player's `|request|` (agreed with the Engine agent; their `best` op in `engine/docs/ENGINE.md`). Imported games have a real log. A board typed in by hand doesn't, so `src/engine/position-log.ts` writes one (`POST /api/engine-position`):
 
@@ -81,9 +81,16 @@ For Champions regulations, an **Engine** selector in the top bar switches **Best
 
 Its card ranks a replay's actual play the same way the TS card does. The benchmark runs the same worker in Node (`scripts/rust-host.cjs`, `src/engine/rust-host.ts`, `npm run benchmark -- --engine rust`), so both engines are scored on identical positions.
 
-**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). It costs two searches, about 3 s on Fast.
+**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). The two searches run at once in two workers (the page keeps worker slots for this), so preview takes about as long as one search.
 
-What's not wired up yet: game review with the Rust engine. Its grades need per-choice values for the played move, which the worker's pruned `values` list doesn't always include. The bundle also needs a CommonJS `module` global, so `web-src/engine-boot.js` defines one before loading it (reported to the Engine).
+**Opponent's likely plays on the Rust card.** While its search runs, a second worker answers the `policy` op for the opponent: how people tend to play in this spot, mapped to our labels by what they do. That fills the same panel the Stockvish card has, at no extra wait.
+
+**Human-play prior for Stockvish's search.** When the build has the Engine's `policy` op, the page asks it for both sides' human-model distributions (no search, so quick) and sends them with the move job. The server maps them to our labels: our side by choice string, the opponent's by what they do in words (`priorFromPolicy`, `actionWords`). The search then blends the opponent's equilibrium mix 30/70 with that model (`PRIOR_WEIGHTS`; see [BENCHMARKS.md](BENCHMARKS.md#human-play-prior-in-the-ts-search)), and the card says so. Older builds would treat an unknown op as a request for a review. So the build publishes the ops its worker answers in `engine/features.json` (the desktop server computes it on the fly), and the page only asks when `policy` is listed. The same file is the page's check that a build exists at all.
+
+**Game and player review** use it too (`body.engine: 'rust'` on the review jobs). The review loop runs inside the API, so the API gets the simulator through `provideRust()`: the local server hands it a child process (`RustHost`, started on first use), and the web build's API worker a nested Worker on `engine/worker.js` (`web-src/rust-web.ts`). `rustRanking()` (`src/engine/rust-search.ts`, no Node imports) turns the worker's `best` answer into labelled, ranked choices, for the reviews and the benchmark alike. Each turn's ranking comes from `positionLog()` of the replay board, and the played choice is found among the ranked ones by label.
+- The worker can't be asked about one given play, as `bestMove()`'s `include` can. A play its search didn't explore therefore isn't graded; the turn says so. That's about 1 in 5 turns.
+- Its values are win chances, not position points, but over top players' plays the two regret scales match (mean 4.0 vs 4.3 on the shared closed-sheet set; median 0.1 vs 0.5). So the review uses the same grade limits for both.
+- Values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun.
 
 ## Static web build (`/app/`)
 
@@ -162,7 +169,7 @@ Choices:
   - Scores all 90 × 90 bring/lead pairs with a 1-on-1 damage/speed matrix.
   - Solves that matrix game, then plays simulated games between the best candidates.
 - **Team finder (`teamfinder.ts`).**
-  - Metagame teams are sampled by teammate lift.
+  - The metagame is up to half real teams: the most recent tournament top cuts for the regulation (`teambuilder/meta/events`, newest first, no repeats, each Pokémon as its Mega forme when it Mega Evolved in that run). Their Pokémon join the candidate pool even when usage stats rank them low. The rest are sampled by teammate lift. The two kinds alternate, so the simulated games cover both, and results name the event teams ("Tzegu's team (1st)").
   - A pool-wide matchup table feeds a fast fitness score.
   - Several beam searches are each anchored on a different popular Pokémon, so results don't all collapse to one core.
   - A diversity filter keeps finalists sharing fewer than 4 members. Finalists then play simulated games.
@@ -333,3 +340,9 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - the Team Finder
 - `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
+
+## Sharing, comparing, notes
+
+- **Position links.** `#pos=` + base64url of the deflate-compressed JSON `{v: 1, format, sheets, my, opp | species + hints, board}`. The board is the page's own board object, so a link restores exactly what was on screen. A typical link is about 1.7 KB, well within what browsers and chat apps accept. Opening one replaces the current pastes (saved teams are untouched), then clears the hash so a reload doesn't bring it back over later edits. Nothing goes to a server: the web build has none, and the link only needs the page.
+- **Compare engines.** The Rust worker (slot 0) and the TS move job run at once, after the quick human-policy call the TS search uses as a prior. Plays are matched by their labels, so "both #3" means the other engine ranks the same play third. The two scales differ (win chance vs position score), so the card compares orderings, not numbers.
+- **Opponent notes.** Keyed by regulation plus the opponent's six base species, sorted. A team with a different Mega or set still matches, which is the point for closed sheets. Notes open by themselves when the team has some.

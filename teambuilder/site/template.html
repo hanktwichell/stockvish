@@ -159,6 +159,15 @@ a{color:inherit}
 </div>
 </section>
 
+<section class="band" aria-labelledby="eng-h" id="eng-band" hidden>
+<div class="wrap">
+<h2 id="eng-h">Second opinion: a Showdown-accurate simulator</h2>
+<div id="engnow" hidden><h3 style="margin-top:16px">Our teams now, against every list</h3><p id="engnow-note"></p><div class="scroll" style="margin-top:12px"><table class="plain" id="engnow-t"></table></div><h3 style="margin-top:20px">The cross-check: the gauntlet in both simulators</h3></div>
+<p id="eng-note"></p>
+<div class="scroll" style="margin-top:12px"><table class="plain" id="eng-t"></table></div>
+</div>
+</section>
+
 <section class="band" aria-labelledby="fc-h" id="fc-band" hidden>
 <div class="wrap">
 <h2 id="fc-h">What the next event will look like</h2>
@@ -191,7 +200,7 @@ a{color:inherit}
 <div class="wrap">
 <h2 id="log-h">Updates</h2>
 <ul class="log" id="log"></ul>
-<footer style="margin-top:24px">Built from the vgc-engine repository: simulator results in <code>results/</code>, team guides in <code>docs/TEAMS.md</code>. Real tournament win rates are from Pikalytics' Champions tournament data.</footer>
+<footer style="margin-top:24px">Built from the stockvish repository: simulator results in <code>results/</code>, team guides in <code>docs/TEAMS.md</code>. Real tournament win rates are from Pikalytics' Champions tournament data.</footer>
 </div>
 </section>
 </main>
@@ -235,7 +244,7 @@ const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
 	<div class="sets">${t.members.map(m => `<div class="set"><h4>${esc(m.species)}</h4><div class="meta">@ ${esc(m.item || 'no item')} · ${esc(m.ability)} · ${esc(m.nature)}</div><ul>${m.moves.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
 	<div class="facts">
 		<div><h5>Worst matchups</h5><ol>${t.worst.map(w => `<li>${esc(w.name)}: ${esc(w.wr)}%</li>`).join('')}</ol></div>
-		<div><h5>${t.ours ? 'Real-world evidence' : 'Real tournament win rate'}</h5><p style="margin:0">${t.ours ? esc(t.evidence ?? 'None recorded.') : t.realWR != null ? esc(t.realWR) + '% (Pikalytics)' : 'Not recorded (top-cut or winning list).'}</p></div>
+		<div><h5>${t.ours ? 'Real-world evidence' : 'Real tournament win rate'}</h5><p style="margin:0">${t.ours ? esc(t.evidence ?? 'None recorded.') : t.realWR != null ? esc(t.realWR) + '% (Pikalytics)' : 'Not recorded (top-cut or winning list).'}</p></div>${t.engineText ? `<div><h5>Engine (Showdown-accurate), all 47 lists</h5><p style="margin:0">${esc(t.engineText)}</p></div>` : ''}
 	</div>
 	<h5 style="margin:16px 0 0;font-size:14px;color:var(--mute);font-weight:500">Every matchup, by the pilot style playing this team (opponents strongest first)</h5>
 	<div class="scroll"><table class="mx"><thead><tr><th style="text-align:left">Opponent</th><th>Strength</th><th>All</th>${D.pilots.map(p => `<th title="${esc(pname(p.name))}">${esc(pname(p.name)[0])}</th>`).join('')}</tr></thead>
@@ -301,6 +310,17 @@ if (D.holdouts?.length) {
 	<div class="scroll" style="margin-top:12px"><table class="plain"><thead><tr><th>Team</th><th>vs these lists</th><th>Main rating</th>${H.lists.map(l => `<th title="${esc(l.name)}">${esc(l.short)}</th>`).join('')}</tr></thead>
 	<tbody>${H.rows.map((r, i) => `<tr${r.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${i + 1}. ${esc(r.name)}</th>${cellv(r.wr)}<td>${r.gauntlet == null ? '—' : pct(r.gauntlet)}</td>${H.lists.map(l => cell(r.per[l.id])).join('')}</tr>`).join('')}</tbody></table></div>
 	<ul style="margin-top:12px;font-size:13px">${H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('')}</ul>`).join('');
+}
+
+if (D.engineNow) {
+	$('eng-band').hidden = false; $('engnow').hidden = false;
+	$('engnow-note').textContent = D.engineNow.note;
+	$('engnow-t').innerHTML = `<thead><tr><th>Team</th><th>All lists</th>${D.engineNow.sets.map(s => `<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>${D.engineNow.rows.map(r => `<tr><th scope="row">${esc(r.name)}</th>${cellv(r.all)}${r.per.map(v => v == null ? '<td>—</td>' : cellv(v)).join('')}</tr>`).join('')}</tbody>`;
+}
+if (D.engine) {
+	$('eng-band').hidden = false;
+	$('eng-note').textContent = D.engine.note;
+	$('eng-t').innerHTML = `<thead><tr><th>Team</th><th>Engine</th><th>This page's simulator</th></tr></thead><tbody>${D.engine.rows.map(r => `<tr${r.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${esc(r.name)}</th>${cellv(r.engine)}${r.js == null ? '<td>—</td>' : cellv(r.js)}</tr>`).join('')}</tbody>`;
 }
 
 if (D.forecast) {

@@ -1,0 +1,203 @@
+|t:|1797793282
+|gametype|doubles
+|player|p1|Stockvishy|101|1506
+|player|p2|Opponent|101|1626
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797793302
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797793322
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Dire Claw|p2b: Incineroar
+|-damage|p2b: Incineroar|78/100
+|-status|p2b: Incineroar|slp
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|99/187
+|-status|p1b: Sneasler|par
+|move|p1a: Indeedee|Psychic|p2a: Raichu
+|-damage|p2a: Raichu|49/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797793342
+|switch|p2b: Gengar|Gengar, L50, F|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Indeedee|Psychic|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797793362
+|switch|p2a: Incineroar|Incineroar, L50, F|78/100 slp
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|62/100 slp
+|move|p2b: Gengar|Sludge Bomb|p1a: Indeedee
+|-damage|p1a: Indeedee|100/154
+|move|p1a: Indeedee|Psychic|p2a: Incineroar
+|-immune|p2a: Incineroar
+|
+|upkeep
+|turn|4
+|
+|t:|1797793376
+|switch|p1b: Charizard|Charizard, L50, F|185/185
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|49/100
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Indeedee|Psychic|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1797793383
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|19/154
+|-status|p1a: Indeedee|par
+|move|p2b: Gengar|Sludge Bomb|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p1b: Charizard|Heat Wave|p2b: Gengar|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Gengar|29/100
+|faint|p2a: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797793385
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|99/187 par
+|turn|6
+|
+|t:|1797793389
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Charizard|Heat Wave|p2a: Primarina|[spread] p2a
+|-activate|p2b: Gengar|move: Protect
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|70/100
+|move|p2a: Primarina|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797793389
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|7
+|
+|t:|1797793393
+|switch|p2a: Incineroar|Incineroar, L50, F|62/100 slp
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Charizard|atk|1
+|move|p2b: Gengar|Perish Song|p2b: Gengar
+|-start|p1a: Regidrago|perish3|[silent]
+|-start|p1b: Charizard|perish3|[silent]
+|-start|p2a: Incineroar|perish3|[silent]
+|-start|p2b: Gengar|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|41/100 slp
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|66/100 slp|[from] item: Sitrus Berry
+|move|p1a: Regidrago|Dragon Energy|p2b: Gengar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|1/100 slp
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|-weather|SunnyDay|[upkeep]
+|-start|p1b: Charizard|perish3
+|-start|p1a: Regidrago|perish3
+|-start|p2a: Incineroar|perish3
+|upkeep
+|
+|t:|1797793394
+|switch|p2b: Primarina|Primarina, L50, F|70/100
+|turn|8
+|
+|t:|1797793396
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|cant|p2a: Incineroar|slp
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|-start|p1b: Charizard|perish2
+|-start|p1a: Regidrago|perish2
+|upkeep
+|turn|9
+|
+|t:|1797793398
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy

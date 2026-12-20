@@ -30,6 +30,32 @@ export interface EnginePosition {
    * targets catches moves one side writes a target for and the other doesn't.
    */
   labels: Record<string, string[]>;
+  /** The same for the opponent's joint choices (Showdown strings from their side's view). */
+  labelsOpp: Record<string, string[]>;
+  /**
+   * The opponent's choices keyed by what they do in words (actionWords()), for answers about
+   * sets we sampled differently: on closed sheets "move 3" can be another move in the Engine's guess.
+   */
+  wordsOpp: Record<string, string[]>;
+}
+
+/**
+ * A joint choice as words, one spelling for both engines: "fakeout 2 | tailwind",
+ * "dragondance mega | protect", "switch incineroar". From the Engine's labels
+ * ("Fake Out 2, Dragon Dance mega, switch Incineroar") or from our actions.
+ */
+export function actionWords(engineLabel: string): string {
+  return engineLabel.split(',').map(part => {
+    const t = part.trim().split(/\s+/);
+    if (t[0] === 'switch') return 'switch ' + toID(t.slice(1).join(''));
+    const flags: string[] = [];
+    let target = '';
+    while (t.length > 1 && /^(-?\d+|mega|tera|terastallize)$/i.test(t[t.length - 1])) {
+      const x = t.pop()!.toLowerCase();
+      if (/^-?\d+$/.test(x)) target = x; else flags.push(x.startsWith('tera') ? 'tera' : x);
+    }
+    return [toID(t.join('')), target, ...flags.sort()].filter(Boolean).join(' ');
+  }).join(' | ');
 }
 
 /** Showdown choice strings in one spelling: "move 1 mega, move 1 2" and "move 1 2 mega" differ only in order. */
@@ -202,15 +228,28 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
   }
   L.push('|', `|turn|${Math.max(target, turn + 1)}`);
 
-  const labels: Record<string, string[]> = {};
-  for (const j of jointActions(battle, 0)) {
-    const text = j.actions.map(a => describeAction(battle, 0, a)).filter(Boolean);
-    labels[canonicalChoice(j.choice)] = text;
-    labels[canonicalChoice(j.choice, false)] ??= text;
+  const labelsFor = (side: 0 | 1) => {
+    const out: Record<string, string[]> = {};
+    for (const j of jointActions(battle, side)) {
+      const text = j.actions.map(a => describeAction(battle, side, a)).filter(Boolean);
+      out[canonicalChoice(j.choice)] = text;
+      out[canonicalChoice(j.choice, false)] ??= text;
+    }
+    return out;
+  };
+
+  const wordsOpp: Record<string, string[]> = {};
+  for (const j of jointActions(battle, 1)) {
+    const words = j.actions.filter(a => a.kind !== 'pass').map(a => a.kind === 'switch'
+      ? `switch ${toID(battle.sides[1].pokemon[a.switchTo! - 1].species.name)}`
+      : [a.moveId, a.target ? String(a.target) : '', a.mega ? 'mega' : '', a.tera ? 'tera' : ''].filter(Boolean).join(' ')).join(' | ');
+    wordsOpp[words] = j.actions.map(a => describeAction(battle, 1, a)).filter(Boolean);
   }
 
   return {
-    labels,
+    labels: labelsFor(0),
+    labelsOpp: labelsFor(1),
+    wordsOpp,
     log: L.join('\n'),
     request,
     teams: [exportTeam(teamSets[0]), closed ? '' : exportTeam(teamSets[1])],
@@ -252,4 +291,21 @@ export function previewPosition(formatId: string, mine: PokemonSet[], theirs: Po
     sheets,
     team: b.sides[0].pokemon.map((p: PSPokemon) => p.species.name),
   };
+}
+
+/** A joint play's labels as one key (the same play in every sampled world). */
+export const labelKey = (labels: string[]) => labels.join(' / ');
+
+/**
+ * The Engine's `policy` answer ([[choice, p, words]...]) as a prior keyed by labelKey: ours by
+ * choice string (same sets), theirs by what they do in words, since on closed sheets the Engine's
+ * guess at their sets can order moves differently from ours.
+ */
+export function priorFromPolicy(pos: EnginePosition, who: 'self' | 'opp', policy: [string, number, string?][]): Record<string, number> {
+  const prior: Record<string, number> = {};
+  for (const [c, p, words] of policy) {
+    const l = who === 'self' ? pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] : pos.wordsOpp[actionWords(words || '')];
+    if (l) prior[labelKey(l)] = (prior[labelKey(l)] || 0) + p;
+  }
+  return prior;
 }

@@ -103,15 +103,72 @@ The last two rows run the Engine's WebAssembly build in Node (`--engine rust`, `
 
 **Open sheets agree less than closed.** This was the opposite of what we expected. A second world for open sheets (`worldsOpen 2`, the same count closed sheets use) barely changed it: 19.9% vs 19.2% top-1 on the 151 positions both runs finished. So the gap isn't noise from a smaller search. The two modes are about even at top-1; the difference is in top-3 (43% vs 35% on those positions). Our reading: with exact opponent sets the search commits to sharp, exploitative plays, while averaging over plausible sets ranks robust plays higher, and players often pick those even with the sheet in hand. The next step is to try a "softened" open mode that blends the sheet sets with one usage-sampled world, and to look at why the Engine does better on open sheets.
 
-**Why the Engine agrees more: a model of human play.** The Engine's per-turn rows (`engine/bench/results/shared_regmd_30_open_review.jsonl`) include `played_policy`, the share its search gives the played choice. Its search mixes a policy learned from human games (Reg M-A/M-B, so no leak: the held-out set shows the same pattern) into the opponent's and its own play, with weight 0.9.
-- Where that share is above 0.95 (25% of positions), its top choice is the played one 99% of the time.
+**Why the Engine agrees more: a model of human play.** The Engine's search mixes a policy learned from human games (Reg M-A/M-B, so no leak) into both sides' play, with weight 0.9. Its per-turn rows (`engine/bench/results/shared_regmd_30_open_review.jsonl`) show the effect through `played_policy`, its search's final mix weight on the played choice:
+- Where that weight is above 0.95 (25% of positions), its top choice is the played one 99% of the time.
 - Everywhere else, its top-1 is about 4%, well below our 17–21%.
 
-So most of its lead comes from positions where a human model is sure what a player does: turn-1 Fake Out and Tailwind, Mega Evolving and attacking rather than Mega + Protect, Rock Slide into Fake Out. Our search has no such prior. It plays the game-theory mix on position value and favours hedges (Protect on turn 1, attack into the slot that can't Protect).
+The field is the search's mix, not the human prior itself, but the prior drives many of those confident turns: turn-1 Fake Out and Tailwind, Mega Evolving and attacking rather than Mega + Protect, Rock Slide into Fake Out. Our search had no such prior. It plays the game-theory mix on position value and favours hedges (Protect on turn 1, attack into the slot that can't Protect).
 
-**Same engine, two front ends.** Fed our converted positions, the Rust engine picks the same top move as in its own run in 46.5% of positions, against 18.4% for our TS search. Several things differ: 1 thread against 4, our spreads (`likelySpread`) against its usage fill, and search noise. We've asked how repeatable its own runs are to separate these. Top-1 lands within noise of its own number (26.6% vs 30.3%, about one standard error), so the converter isn't losing anything that matters.
+**Same engine, two front ends.** The Rust engine on our converted positions picks the same top move as its own review in 49.7% of turns on open sheets and 44.3% on closed. (These numbers normalize formes; without that, Floette-Eternal/Floette and Ninetales-Alola/Ninetales count as false mismatches.) Our TS search matches its review in 18.9%. The Engine's own runs at different seeds agree 72–80%, and so do two of ours (78%, at 1.5 s and 6 s). So the difference is systematic, not noise, and the usual suspects aren't it:
 
-**Decision:** the app now uses the Rust engine for Best move by default where it's available (Champions regulations, web build or with `engine/` built). Stockvish's TS search stays one click away; it's the "full analysis" view (worst case, opponent's likely plays, two-turn tags) and is still what Team preview, game review and the Team Finder use.
+| Variant (open sheets, 1.5 s unless noted) | Top-1 | Top-3 | Same best as its review |
+|---|---|---|---|
+| Our converter (the app) | 26.6% | 46.8% | 49.7% |
+| 6 s instead of 1.5 s (about the samples of its 4 threads) | 27.7% | 45.2% | 49.7% |
+| Teams without EVs, so it fills spreads itself | 23.9% | 42.6% | 42.2% |
+| The replay's real log up to the turn instead of our synthetic one | 28.7% | 50.0% | 49.7% |
+
+Our best guess is that its `review` op ranks every legal choice, while the `best` op the app uses reports only the choices its search kept. Top-1 through our converter is within noise of its own number, so the converter isn't losing what matters.
+
+**Decision:** the app now uses the Rust engine for Best move and Team preview by default where it's available (Champions regulations, web build or with `engine/` built). Stockvish's TS search stays one click away. It's the "full analysis" view (worst case, opponent's likely plays, two-turn tags) and is still what game review and the Team Finder use.
+
+### Human-play prior in the TS search
+
+The Engine's worker now has a `policy` op: its human model's distribution over one side's joint choices, with no search. Stockvish's search can use it as a prior (`SearchOptions.prior`, `npm run benchmark -- --prior rust --prior-opp W --prior-self W`):
+- **Opponent:** their mix becomes (1 − W) × equilibrium + W × the model, in the one-turn ranking, the second-turn lookahead and the playouts. The model's likeliest plays are always among their candidates.
+- **Self:** our plays get W × 100 × p score points.
+
+The two sides are mapped differently. Our side's choices are matched by Showdown choice string, because the sets are identical. The opponent's are matched by what they do in words ("Protect, High Horsepower 1"), because on closed sheets "move 3" can be a different move in the Engine's guess than in our sampled sets.
+
+Shared set, open sheets, `fast`, winner's side:
+
+| Prior (opp, self) | Top-1 | Top-3 | Per-Pokémon |
+|---|---|---|---|
+| none | 17.6% | 34.0% | 39.5% |
+| 0, 0.3 | 17.6% | 37.8% | 40.9% |
+| 0.5, 0.3 | 22.9% | 40.4% | 47.6% |
+| 0.9, 0.3 | 22.3% | 43.1% | 47.8% |
+| **0.7, 0** | 21.8% | 44.7% | 48.4% |
+| 0.7, 1 | 21.3% | 43.6% | 46.8% |
+
+The opponent prior does the work; the self bonus adds nothing, so it's off. Validated on the held-out set (`engine/bench/heldout_regmd_30.txt`, 165 positions), which wasn't used for tuning:
+
+| Held-out | Top-1 | Top-3 | Per-Pokémon |
+|---|---|---|---|
+| no prior | 16.4% | 36.4% | 37.2% |
+| prior 0.7, 0 | 19.4% | 37.0% | 40.7% |
+
+Closed sheets, same weights (prior 0.7, 0), both sets:
+
+| Closed sheets | Top-1 | Top-3 | Per-Pokémon |
+|---|---|---|---|
+| shared, no prior | 20.7% | 42.0% | 42.7% |
+| shared, prior | 20.2% | 44.7% | 46.0% |
+| held-out, no prior | 16.4% | 32.7% | 32.8% |
+| held-out, prior | 20.0% | 39.4% | 37.5% |
+
+Paired by position (same replay, turn and side), counting positions where only one of the two runs has the played choice in its top-1 or top-3:
+
+| Run | Positions | Top-1 +/− | Top-3 +/− |
+|---|---|---|---|
+| shared, open (tuning set) | 188 | +20 / −12 | +29 / −9 |
+| held-out, open | 165 | +15 / −10 | +18 / −17 |
+| shared, closed | 188 | +15 / −16 | +20 / −15 |
+| held-out, closed | 165 | +12 / −6 | +20 / −9 |
+| **all four** | 706 | **+62 / −44** (p = 0.10) | **+87 / −50** (p = 0.002) |
+| held-out only | 330 | +27 / −16 (p = 0.13) | +38 / −26 (p = 0.17) |
+
+Seven of the eight comparisons favour the prior; shared closed top-1 is a wash. Top-3 and per-Pokémon gains are the steadier ones. On closed sheets the per-Pokémon match rises by 3–5 points. The prior costs no search time. So it's on in the app, open and closed, whenever the Engine build has the op (`engine/features.json`), and off otherwise.
 
 Rejected experiments, on the same replay set:
 

@@ -1,0 +1,247 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731968074",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:35:48.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "loss",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731968074",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1554,
+  "ratingAfter": 1547,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ninetales-Alola"
+  ],
+  "leads": [
+   "Glimmora",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1811,
+  "preview": [
+   "Regidrago",
+   "Metagross",
+   "Kingambit",
+   "Dragonite",
+   "Whimsicott",
+   "Gengar"
+  ],
+  "brought": [
+   "Metagross",
+   "Kingambit"
+  ],
+  "leads": [
+   "Metagross",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Metagross",
+    "moves": [
+     "Psychic Fangs",
+     "Bullet Punch"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect",
+     "Low Kick",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2314",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.724",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.379,\"bring\":0.901},{\"name\":\"Metagross\",\"lead\":0.477,\"bring\":0.739},{\"name\":\"Kingambit\",\"lead\":0.203,\"bring\":0.920},{\"name\":\"Dragonite\",\"lead\":0.083,\"bring\":0.183},{\"name\":\"Whimsicott\",\"lead\":0.645,\"bring\":0.965},{\"name\":\"Gengar\",\"lead\":0.213,\"bring\":0.292}],\"leads\":[{\"lead\":[\"Metagross\",\"Whimsicott\"],\"p\":0.279},{\"lead\":[\"Regidrago\",\"Whimsicott\"],\"p\":0.147},{\"lead\":[\"Regidrago\",\"Metagross\"],\"p\":0.120},{\"lead\":[\"Whimsicott\",\"Gengar\"],\"p\":0.111},{\"lead\":[\"Kingambit\",\"Whimsicott\"],\"p\":0.066}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1346",
+     "p": 0.318
+    },
+    {
+     "choice": "team 1345",
+     "p": 0.273
+    },
+    {
+     "choice": "team 2314",
+     "p": 0.199
+    },
+    {
+     "choice": "team 2413",
+     "p": 0.09
+    },
+    {
+     "choice": "team 3412",
+     "p": 0.061
+    },
+    {
+     "choice": "team 4513",
+     "p": 0.058
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 73948 rows 61 cols 79 dets 4 value 0.668 time 2016 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1 mega",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 119494 rows 2 cols 1 dets 4 value 0.601 time 2001 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 91304 rows 47 cols 62 dets 4 value 0.594 time 2036 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.643
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.242
+    },
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.115
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 1",
+   "engine": true,
+   "info": [
+    "sims 70759 rows 25 cols 79 dets 4 value 0.060 time 2020 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.989
+    }
+   ]
+  }
+ ]
+}

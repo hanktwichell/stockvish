@@ -1,0 +1,151 @@
+|t:|1797787640
+|gametype|doubles
+|player|p1|Stockvishy|101|1421
+|player|p2|Opponent|gentleman|1363
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Venusaur, L50, F|
+|teampreview|4
+|
+|t:|1797787642
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|1
+|
+|t:|1797787645
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Grimmsnarl|Light Screen|p2a: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1b: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|59/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Glimmora|Sludge Bomb|p2a: Grimmsnarl
+|-supereffective|p2a: Grimmsnarl|1
+|-damage|p2a: Grimmsnarl|44/100
+|-status|p2a: Grimmsnarl|psn
+|move|p2b: Archaludon|Flash Cannon|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|2/160
+|
+|-damage|p2a: Grimmsnarl|32/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797787648
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Grimmsnarl|Reflect|p2a: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1b: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|14/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|193/207
+|-damage|p1b: Raichu|109/137
+|-unboost|p1a: Kingambit|spa|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Raichu|spa|1
+|
+|-damage|p2a: Grimmsnarl|19/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797787650
+|move|p2a: Grimmsnarl|Parting Shot|p1b: Raichu
+|-unboost|p1b: Raichu|atk|1
+|-unboost|p1b: Raichu|spa|1
+|
+|t:|1797787650
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100|[from] Parting Shot
+|move|p1b: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797787651
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|19/100 psn
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1797787653
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Grimmsnarl|Parting Shot|p1b: Raichu
+|-unboost|p1b: Raichu|atk|1
+|-unboost|p1b: Raichu|spa|1
+|move|p1a: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|38/100
+|move|p1b: Raichu|Zap Cannon|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|1/100
+|-status|p2a: Charizard|par
+|move|p2a: Charizard|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Grimmsnarl|7/100 psn|[from] psn
+|upkeep
+|
+|t:|1797787655
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p1a: Glimmora|Glimmora, L50, F|2/160
+|turn|5
+|
+|t:|1797787657
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Glimmora|Power Gem|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797787660
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Stockvishy

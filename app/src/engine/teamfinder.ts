@@ -2,7 +2,8 @@
  * Team finder: search for strong 6-Pokémon teams for a regulation.
  *
  * 1. Candidate pool: the most-used Pokémon with their most common sets (usage stats).
- * 2. Metagame model: representative opponent teams sampled from usage and teammate data.
+ * 2. Metagame model: recent tournament top-cut teams (teambuilder/meta/events, up to half the
+ *    model), plus representative opponent teams sampled from usage and teammate data.
  * 3. A pairwise matchup table over the whole pool (damage calcs + speed).
  * 4. Beam search + local swaps over 6-Pokémon teams using a fast fitness (how well a team answers
  *    the metagame, plus composition bonuses: speed control, Fake Out, Intimidate, proven cores).
@@ -17,6 +18,7 @@ import { solveZeroSum } from './nash.ts';
 import { getPool } from './pool.ts';
 import type { ConcreteBoard } from './state.ts';
 import type { GameItem } from './sim.ts';
+import { loadCurated, type EventTop } from '../data/curated.ts';
 
 export interface FinderOptions {
   quality?: 'fast' | 'normal' | 'deep';
@@ -41,6 +43,8 @@ export interface FinderResult {
   source: { month: string; rating: number; battles: number; borrowedFrom?: string };
   teams: FoundTeam[];
   meta: string[][];
+  /** Where each metagame team came from: "Tzegu, 1st at METAVGC ARENA #8 (2026-12-19)", or "" if sampled from usage. */
+  metaSource?: string[];
   games: number;
   ms: number;
 }
@@ -231,6 +235,37 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
         entry: entry || { species: sp.name, usage: 0.001, abilities: [], items: [], spreads: [], moves: [], teras: [], teammates: [] }, mega: !!sp.isMega, restricted: isRestricted(factory.dex, sp.name), speed: 0 });
     }
   }
+  // Recent tournament top cuts: their Pokémon join the pool (as Megas when they Mega Evolved).
+  let events: EventTop[] = [];
+  try { events = (await loadCurated(format.id))?.events || []; } catch { /* no teambuilder data */ }
+  const eventTeams: { species: string[]; source: string; short: string }[] = [];
+  const addToPool = (name: string): boolean => {
+    const sp = factory.dex.species.get(name);
+    if (!sp.exists || !factory.isLegalSpecies(sp.name)) return false;
+    if (exclude.has(toID(factory.baseSpeciesOf(sp.name))) || exclude.has(sp.id)) return false;
+    if (pool.some(p => p.species === sp.name)) return true;
+    let set: PokemonSet;
+    try { set = factory.likelySet(sp.name); } catch { return false; }
+    if (!set.moves.length) return false;
+    const entry = factory.entriesFor(sp.name)[0];
+    pool.push({ key: sp.name, species: sp.name, base: factory.baseSpeciesOf(sp.name), set, usage: entry?.usage || 0.001,
+      entry: entry || { species: sp.name, usage: 0.001, abilities: [], items: [], spreads: [], moves: [], teras: [], teammates: [] }, mega: !!sp.isMega, restricted: isRestricted(factory.dex, sp.name), speed: 0 });
+    return true;
+  };
+  const ordinal = (n: number | null) => n === null ? '' : n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `top ${n <= 4 ? 4 : 8}`;
+  for (const ev of [...events].sort((a, b) => b.date.localeCompare(a.date))) {
+    for (const t of ev.teams) {
+      // Each Pokémon as its Mega forme if it Mega Evolved in that run.
+      const species = t.pokemon.map(n => t.megaForms.find(f => factory.baseSpeciesOf(f) === factory.baseSpeciesOf(n)) || n);
+      if (species.length === 6 && species.every(addToPool)) {
+        eventTeams.push({
+          species,
+          source: `${t.player}${t.place ? `, ${ordinal(t.place)}` : ''} at ${ev.name.replace(/\s*\|.*$/, '').trim()} (${ev.date})`,
+          short: `${t.player}'s team${t.place ? ` (${ordinal(t.place)})` : ''}`,
+        });
+      }
+    }
+  }
   pool = pool.filter((p, i) => pool.findIndex(q => q.key === p.key) === i);
   const includeIdx = (opts.include || []).map(name => {
     const sp = factory.dex.species.get(name);
@@ -240,7 +275,26 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   onProgress?.('Calculating matchups across the metagame', 0.06);
   const { m } = poolTable(format.id, pool);
   const rng = makeRng(20261219);
-  const meta = sampleMeta(pool, Q.meta, rng);
+  // Metagame: up to half recent tournament teams (newest first, no repeats), the rest sampled from
+  // usage, interleaved so the test games (the first simMeta) cover both kinds.
+  const real: number[][] = [], realSource: string[] = [], realShort: string[] = [];
+  const seenTeam = new Set<string>();
+  for (const t of eventTeams) {
+    if (real.length >= Math.floor(Q.meta / 2)) break;
+    const idx = t.species.map(n => pool.findIndex(p => p.species === n));
+    const key = [...idx].sort((a, b) => a - b).join(',');
+    if (idx.some(i => i < 0) || !legalTeam(pool, idx) || seenTeam.has(key)) continue;
+    seenTeam.add(key);
+    real.push(idx);
+    realSource.push(t.source);
+    realShort.push(t.short);
+  }
+  const sampled = sampleMeta(pool, Q.meta - real.length, rng);
+  const meta: number[][] = [], metaSource: string[] = [], metaShort: string[] = [];
+  for (let i = 0; i < Math.max(real.length, sampled.length); i++) {
+    if (i < real.length) { meta.push(real[i]); metaSource.push(realSource[i]); metaShort.push(realShort[i]); }
+    if (i < sampled.length) { meta.push(sampled[i]); metaSource.push(''); metaShort.push(''); }
+  }
 
   // Fast fitness: average heuristic advantage against the metagame teams + composition.
   const fitCache = new Map<string, number>();
@@ -365,7 +419,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     });
     const winRate = per.reduce((a, x) => a + x.w, 0) / per.length;
     const sorted = [...per].sort((a, b) => b.w - a.w);
-    const name = (o: number[]) => o.map(i => pool[i].species).join(', ');
+    const name = (o: number[]) => metaShort[meta.indexOf(o)] || o.map(i => pool[i].species).join(', ');
     return {
       species: t.map(i => pool[i].species),
       paste: exportTeam(finalistSets[ti]),
@@ -381,6 +435,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     source: { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom },
     teams: out,
     meta: meta.map(o => o.map(i => pool[i].species)),
+    metaSource,
     games: items.length,
     ms: Date.now() - t0,
   };

@@ -28,7 +28,7 @@ const species = details => details.split(',')[0].trim();
 const VERSIONS = JSON.parse(fs.readFileSync(path.join(OUT, 'versions.json'), 'utf8')).versions;
 function versionAt(date) {
   let v = null;
-  for (const x of VERSIONS) if (x.start && x.start <= date && (!v || x.start > v.start)) v = x;
+  for (const x of VERSIONS) if (x.kind !== 'pilots' && x.start && x.start <= date && (!v || x.start > v.start)) v = x;
   return v ? v.version : null;
 }
 
@@ -148,7 +148,7 @@ function main() {
       date: info.start ? new Date(info.start * 1000).toISOString() : fs.statSync(path.join(dir, f)).mtime.toISOString(),
       version: null, arm: g.arm || null,
       result: g.result, turns: info.turns || g.turns, openSheets: !!g.ots, showdownReplay: g.replay || null,
-      us: {name: ourName, side: us, team: ourPaste().name, ratingBefore: rating ? rating.before : info.sides[us].rating,
+      us: {name: ourName, side: us, team: g.teamName ? String(g.teamName).replace(/^.*\//, '').replace(/^Team S \(ladder Snow\)$/, ourPaste().name) : ourPaste().name, ratingBefore: rating ? rating.before : info.sides[us].rating,
         ratingAfter: rating ? rating.after : null, preview: info.sides[us].preview, brought: info.sides[us].brought,
         leads: info.sides[us].leads, revealed: Object.values(info.sides[us].mons)},
       them: {name: 'Opponent', side: them, rating: info.sides[them].rating, preview: info.sides[them].preview,
@@ -160,6 +160,7 @@ function main() {
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
     rec.version = versionAt(rec.date);
+    if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     const {p1, p2, ...data} = rec;
     fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
     games.push(rec);
@@ -183,9 +184,9 @@ function results(games) {
   const out = [];
   out.push('# Ladder results', '');
   out.push(`The engine plays the Pokémon Showdown ladder as two bots, ${bots.map(b => `**${b}**`).join(' and ')}: ` +
-    `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, both with team S, the best team we have. ` +
+    `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. ` +
     'Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, ' +
-    'and each move sent 1-3 s after the request; the Version history says which engine played. Showdown never pairs two players from the same address, ' +
+    'and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Showdown never pairs two players from the same address, ' +
     'so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client\'s game files.', '');
   { const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length, t = games.length - w - l;
     out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'} (both bots).`, ''); }
@@ -198,9 +199,9 @@ function results(games) {
   for (const v of [...VERSIONS].reverse()) {
     const gs = games.filter(g => g.version === v.version);
     const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
-    out.push(`| **${v.version}** | ${when} | ${v.accounts.join(', ') || '–'} | ${v.engine ? '`' + v.engine + '`' : '–'} | ` +
+    out.push(`| **${v.label || v.version}** | ${when} | ${v.accounts.join(', ') || '–'} | ${v.engine ? '`' + v.engine + '`' : '–'} | ` +
       `${gs.length ? record(gs) : '–'}${v.arms ? Object.keys(v.arms).map(a => { const x = gs.filter(g => g.arm === a);
-        return `<br>arm ${a}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}`; }).join('') : ''} | ${v.player}; ${v.team}; ${v.settings}. ${v.notes} |`);
+        return `<br>${v.kind === 'pilots' ? '' : 'arm '}${a}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}`; }).join('') : ''} | ${v.player}; ${v.team}; ${v.settings}. ${v.notes} |`);
   }
   out.push('');
   out.push('Each game links to its replay on Showdown (uploaded at the end of the game), a replay file (download it and open ' +
@@ -227,7 +228,23 @@ function results(games) {
       out.push('');
     });
   }
-  out.push(`## Our team: ${team.name}`, '', '```', team.paste, '```', '');
+  { const pv = VERSIONS.find(v => v.kind === 'pilots'), pg = games.filter(g => g.version === 'pilots');
+    if (pv && pg.length) {
+      const styles = Object.keys(pv.arms), teams = [...new Set(pg.map(g => g.us.team))].sort();
+      const wl = gs => `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`;
+      out.push('## Pilot campaign', '', `The teambuilder's six play styles on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +
+        `${pv.target.perCell} per team × style pair (${pv.target.perTeam} per team). Each cell is wins-losses.`, '');
+      out.push(`| Team | ${styles.join(' | ')} | All |`, `|---|${styles.map(() => '---|').join('')}---|`);
+      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => wl(tg.filter(g => g.arm === s))).join(' | ')} | ${wl(tg)} |`); }
+      out.push(`| **All** | ${styles.map(s => wl(pg.filter(g => g.arm === s))).join(' | ')} | **${wl(pg)}** |`, ''); } }
+  out.push(`## Our teams`, '', 'The engine\'s games with each team (the pilot campaign has its own table above).', '');
+  { const by = new Map();
+    for (const g of games.filter(g => g.version !== 'pilots')) { const t = g.us.team || team.name, x = by.get(t) || {w: 0, l: 0}; if (g.result === 'win') x.w++; else if (g.result === 'loss') x.l++; by.set(t, x); }
+    out.push('| Team | Record | Win rate |', '|---|---|---|');
+    for (const [t, x] of [...by].sort((a, b) => (b[1].w + b[1].l) - (a[1].w + a[1].l)))
+      out.push(`| ${t} | ${x.w}-${x.l} | ${x.w + x.l ? Math.round(100 * x.w / (x.w + x.l)) + '%' : '–'} |`);
+    out.push(''); }
+  out.push('The rotation\'s pastes are in [`teams/showdown-teams.txt`](../teams/showdown-teams.txt). Team S:', '', '```', team.paste, '```', '');
   return out.join('\n');
 }
 
