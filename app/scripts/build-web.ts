@@ -16,6 +16,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { listVgcFormats } from '../src/data/formats.ts';
 import { loadUsage } from '../src/data/usage.ts';
+import { loadCurated } from '../src/data/curated.ts';
 import { Dex } from '../src/ps.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -96,6 +97,7 @@ const webPlugin: Plugin = {
       [/(^|\/)ps\.ts$/, 'ps-web.ts'],
       [/(^|\/)pool\.ts$/, 'pool-web.ts'],
       [/(^|\/)usage\.ts$/, 'usage-web.ts'],
+      [/(^|\/)curated\.ts$/, 'curated-web.ts'],
     ];
     b.onResolve({ filter: /\.ts$/ }, a => {
       if (a.importer.startsWith(WEB_SRC) || a.kind === 'entry-point') return undefined;
@@ -171,8 +173,12 @@ async function main() {
     writeFileSync(path.join(OUT, 'data/usage', `${f.id}.json`), JSON.stringify(data));
   }
 
+  // Tournament teams from teambuilder/ (read at build time, like usage).
+  mkdirSync(path.join(OUT, 'data/curated'), { recursive: true });
+  for (const f of formats) writeFileSync(path.join(OUT, 'data/curated', `${f.id}.json`), JSON.stringify(await loadCurated(f.id)));
+
   // Offline support (web-src/sw.js): precache everything but the other regulations' usage stats.
-  const files = listFiles(OUT).filter(f => !f.startsWith('data/usage/') || f === `data/usage/${formats[0].id}.json`);
+  const files = listFiles(OUT).filter(f => !/^data\/(usage|curated)\//.test(f) || f.endsWith(`/${formats[0].id}.json`));
   const buildId = createHash('sha256').update(files.map(f => f + readFileSync(path.join(OUT, f)).length).join()).digest('hex').slice(0, 12);
   writeFileSync(path.join(OUT, 'sw.js'), readFileSync(path.join(WEB_SRC, 'sw.js'), 'utf8')
     .replace('__BUILD_ID__', buildId)

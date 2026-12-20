@@ -124,6 +124,16 @@ async function waitForServer() {
     assert.ok(teams >= 3, 'team finder returns several teams');
     console.log(`  finder: ${teams} teams, best: ${(await page.locator('#finder-results .team-card .team-strip').first().innerText()).replace(/\n/g, ', ')}`);
 
+    // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
+    if (await page.locator('#curated .event-table').count()) {
+      await page.locator('#curated [data-ev-opp]').first().click();
+      await page.waitForFunction(() => document.querySelector('input[name=sheets][value=closed]').checked);
+      await page.waitForSelector('#opp-team details pre', { state: 'attached' });
+      const sets = await page.locator('#opp-team details pre').textContent();
+      assert.match(sets, /@ [\w ]+ite( [XYZ])? *\n/, 'event team keeps its Mega Stone');
+      console.log(`  tournament teams: opponent from ${await page.locator('#curated .event summary b').first().innerText()}`);
+    } else console.log('  tournament teams: none for this regulation (teambuilder/ missing?)');
+
     assert.deepEqual(errors, [], 'no page errors');
     console.log(SITE ? 'Web build test passed.' : 'UI test passed.');
   } finally {

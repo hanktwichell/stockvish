@@ -85,6 +85,7 @@ async function init() {
   $('#my-paste').value = localStorage.getItem('vgc.myPaste') || '';
   $('#opp-paste').value = localStorage.getItem('vgc.oppPaste') || '';
   try { S.opp.species = JSON.parse(localStorage.getItem('vgc.oppSpecies')) || S.opp.species; } catch { /* ignore */ }
+  try { S.opp.itemHints = JSON.parse(localStorage.getItem('vgc.oppHints')) || {}; } catch { /* ignore */ }
 
   sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); });
   $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
@@ -132,6 +133,7 @@ async function loadSpecies() {
   } catch (e) {
     $('#source').textContent = `Could not load usage stats: ${e.message}`;
   }
+  loadCurated();
 }
 
 function renderSheetsMode() {
@@ -217,7 +219,9 @@ async function parseOpp() {
     } else {
       const species = S.opp.species.filter(Boolean);
       if (!species.length) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
-      const r = await api('/api/likely-sets', { format: S.format, species });
+      // Known Mega Stones from a tournament team sheet (setOpponent), if any.
+      const hints = S.opp.itemHints || {};
+      const r = await api('/api/likely-sets', { format: S.format, species, known: species.map(sp => (hints[sp] ? { item: hints[sp] } : {})) });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats)</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
     }
@@ -578,6 +582,85 @@ async function findTeams() {
     parseMine();
     showTab('battle');
   }));
+}
+
+/* ---------------- tournament teams (from teambuilder/) ---------------- */
+
+async function loadCurated() {
+  const out = $('#curated');
+  const format = S.format;
+  let c;
+  try { c = await api(`/api/curated?format=${format}`); } catch { c = null; }
+  if (format !== S.format) return;
+  S.curated = c;
+  if (!c) { out.innerHTML = ''; return; }
+  const strip = (species, megas = []) => species.map(sp => {
+    const mega = megas.some(f => toID(f).startsWith(toID(sp)));
+    return `<span class="mon-chip${mega ? ' mega' : ''}" title="${mega ? 'Mega Evolves' : ''}">${showdownSprite(sp)}${esc(sp)}</span>`;
+  }).join('');
+  const teams = c.teams.map((t, i) => `
+    <div class="team-card">
+      <div class="head">
+        <div>${t.rank ? `<span class="muted">#${t.rank}</span> ` : ''}<b>${esc(t.name)}</b></div>
+        <div class="row">
+          <button class="small" data-cur-copy="${i}">Copy team</button>
+          <button class="small" data-cur-mine="${i}">Use as my team</button>
+          <button class="small" data-cur-opp="${i}">Use as opponent</button>
+        </div>
+      </div>
+      ${t.blurb ? `<p class="muted small">${esc(t.blurb)}</p>` : ''}
+      <div class="team-strip">${strip(t.species)}</div>
+      <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
+    </div>`).join('');
+  const events = c.events.map((e, ei) => `
+    <details class="event"${ei === 0 ? ' open' : ''}>
+      <summary><b>${esc(e.name)}</b> <span class="muted small">${esc(e.date)} · ${esc(e.kind)}${e.players ? ` · ${e.players} players` : ''}</span></summary>
+      <table class="event-table">${e.teams.map((t, ti) => `<tr>
+        <td class="num">${t.place}</td><td class="nowrap">${esc(t.player)}<br><span class="muted small">${esc(t.record)}</span></td>
+        <td class="team-strip">${strip(t.pokemon, t.megaForms)}</td>
+        <td><button class="small" data-ev-opp="${ei}:${ti}" title="Closed sheet: sets filled in from usage stats, with this player's Mega Stones">Use as opponent</button></td></tr>`).join('')}
+      </table>
+      ${/^https?:/.test(e.source) ? `<p class="small"><a href="${esc(e.source)}" target="_blank" rel="noopener">Full standings</a></p>` : ''}
+    </details>`).join('');
+  out.innerHTML = `<div class="card curated">
+    <h2>Tournament teams <span class="muted small">Reg ${esc(c.regulation)}</span></h2>
+    ${teams ? `<h3>Tested teams</h3><p class="muted small">Built from archetypes that won events and tested in simulated tournaments by the project's team builder (<code>teambuilder/docs/TEAMS.md</code>), ranked by real results first.</p>${teams}` : ''}
+    ${events ? `<h3>Recent event top cuts</h3>${events}` : ''}
+  </div>`;
+  $$('[data-cur-copy]', out).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(c.teams[Number(b.dataset.curCopy)].paste); b.textContent = 'Copied'; }));
+  $$('[data-cur-mine]', out).forEach(b => b.addEventListener('click', () => {
+    $('#my-paste').value = c.teams[Number(b.dataset.curMine)].paste;
+    localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+    parseMine();
+    showTab('battle');
+  }));
+  $$('[data-cur-opp]', out).forEach(b => b.addEventListener('click', () => {
+    setOpponent({ paste: c.teams[Number(b.dataset.curOpp)].paste });
+  }));
+  $$('[data-ev-opp]', out).forEach(b => b.addEventListener('click', () => {
+    const [ei, ti] = b.dataset.evOpp.split(':').map(Number);
+    const t = c.events[ei].teams[ti];
+    setOpponent({ species: t.pokemon, items: t.items });
+  }));
+}
+
+/** Fill the opponent from a full paste (open sheets) or a species list (closed sheets). */
+function setOpponent({ paste, species, items }) {
+  if (paste) {
+    S.sheets = 'open';
+    $('#opp-paste').value = paste;
+    localStorage.setItem('vgc.oppPaste', paste);
+  } else {
+    S.sheets = 'closed';
+    S.opp.species = [...species, '', '', '', '', '', ''].slice(0, 6);
+    S.opp.itemHints = Object.fromEntries(species.map((sp, i) => [sp, items?.[i] || '']).filter(([, it]) => it));
+    localStorage.setItem('vgc.oppSpecies', JSON.stringify(S.opp.species));
+    localStorage.setItem('vgc.oppHints', JSON.stringify(S.opp.itemHints));
+  }
+  $$('input[name=sheets]').forEach(x => { x.checked = x.value === S.sheets; });
+  renderSheetsMode();
+  parseOpp();
+  showTab('battle');
 }
 
 /* ---------------- team preview ---------------- */

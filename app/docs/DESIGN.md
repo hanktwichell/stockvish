@@ -57,6 +57,15 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 | `worker_threads` pool, cores − 1 | Simulation is CPU-bound and embarrassingly parallel. | Single thread (5–10× slower) |
 | Battles are cloned through a JSON string | Restoring from the serialized object shared arrays between clones and caused "infinite loop" errors. | Structured clone (same sharing problem) |
 
+## Tournament teams
+
+The Team Finder shows the Teams project's work next to the engine's own (`src/data/curated.ts`, `GET /api/curated`):
+
+- **Tested teams** come from `teambuilder/teams/*.txt`. A file's `#` comment lines give its name and blurb, and its rank comes from the ranking table in `teambuilder/docs/TEAMS.md`. The table names teams a little differently from the files, so each row goes to the file whose name shares the most of its words. They are shown only for the regulation TEAMS.md names (Reg M-D today).
+- **Event top cuts** are the top 8 of the 12 most recent events of the regulation, from `teambuilder/meta/events/*.json`.
+- **"Use as opponent" on an event team** sets closed sheets with those six species and passes each Mega's stone (the Mega forme's `requiredItem`) to set inference as a known item. Without it, a two-Mega team such as Tyranitar + Staraptor would get whatever item usage favours.
+- **Read-only, and optional.** The app reads `../teambuilder` (or `VGC_TEAMBUILDER_DIR`) when it exists and shows nothing otherwise. The web build bakes the data into `site/data/curated/` at build time, so rebuild the site when the Teams project adds events.
+
 ## Static web build (`/app/`)
 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.

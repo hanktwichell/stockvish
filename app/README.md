@@ -54,6 +54,11 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 
 **Use as my team** loads a result into the Battle Assistant.
 
+**Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
+
+- **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
+- **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones; usage stats supply the rest of each set.
+
 ### Battle Assistant
 
 0. **Import a replay (optional).** Paste a Showdown replay link or a whole battle log, or press **Browse top-rated games** to pick from the highest-rated public games of the selected regulation. Then choose which player you are and pick a turn.

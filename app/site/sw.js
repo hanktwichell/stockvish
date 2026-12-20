@@ -3,9 +3,9 @@
  * the network when it answers and from the cache when it doesn't, except content-hashed chunks and
  * images, which never change and come from the cache first. Each build gets its own cache.
  */
-const CACHE = 'stockvish-5ee825f48b4e';
+const CACHE = 'stockvish-76e14231279e';
 /** The app shell, the engine and the default regulation's usage stats, cached on install. */
-const PRECACHE = ["./","api-worker.js","app.js","chunks/chunk-FDTHO7I3.js","chunks/chunk-MYVEYSLL.js","chunks/sets-PYXVHNOM.js","data/usage/gen9championsvgc2026regmd.json","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","sim-worker.js","style.css","web-api.js"];
+const PRECACHE = ["./","api-worker.js","app.js","chunks/chunk-FDTHO7I3.js","chunks/chunk-MYVEYSLL.js","chunks/sets-PYXVHNOM.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","sim-worker.js","style.css","web-api.js"];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
