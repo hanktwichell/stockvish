@@ -1,0 +1,195 @@
+|t:|1797761420
+|gametype|doubles
+|player|p1|Stockvish 1.0|2|1510
+|player|p2|Opponent|1|1352
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797761423
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1797761426
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|86/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|42/100
+|move|p2a: Heatran|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1797761428
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1797761432
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|45/160
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Glimmora|Earth Power|p2a: Primarina
+|-damage|p2a: Primarina|71/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|44/100
+|
+|-heal|p2a: Primarina|50/100g|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797761435
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2b: Sneasler|74/100|[from] Spiky Shield|[of] p1a: Glimmora
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|25/100
+|move|p2a: Primarina|Hyper Voice|p1a: Glimmora|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|48/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|85/150|[from] item: Sitrus Berry
+|
+|-heal|p2a: Primarina|31/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797761437
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1b: Ceruledge|144/150|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|move|p2a: Primarina|Hyper Voice|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|10/150
+|
+|-heal|p2a: Primarina|37/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797761440
+|switch|p2b: Heatran|Heatran, L50, M|42/100
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|5
+|
+|t:|1797761443
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-unboost|p1a: Staraptor|def|1
+|-unboost|p1a: Staraptor|spd|1
+|faint|p2b: Heatran
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-heal|p2a: Primarina|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797761443
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-status|p2b: Rillaboom|tox
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1797761445
+|move|p2b: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|138/189
+|cant|p1a: Staraptor|flinch
+|move|p1b: Ceruledge|Bitter Blade|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|1/100 tox
+|-heal|p1b: Ceruledge|109/150|[from] drain|[of] p2b: Rillaboom
+|move|p2a: Primarina|Hyper Voice|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Staraptor|14/189
+|-damage|p1b: Ceruledge|19/150
+|
+|-heal|p1b: Ceruledge|28/150|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|6/100 tox|[from] Grassy Terrain
+|-heal|p2a: Primarina|50/100g|[from] Grassy Terrain
+|-heal|p2a: Primarina|56/100|[from] item: Leftovers
+|-damage|p2b: Rillaboom|1/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797761447
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Primarina|Hyper Voice|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-heal|p1b: Ceruledge|37/150|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|6/100 tox|[from] Grassy Terrain
+|-heal|p2a: Primarina|62/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|68/100|[from] item: Leftovers
+|-damage|p2b: Rillaboom|0 fnt|[from] psn
+|faint|p2b: Rillaboom
+|upkeep
+|turn|8
+|
+|t:|1797761448
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|43/100
+|-heal|p1b: Ceruledge|60/150|[from] drain|[of] p2a: Primarina
+|move|p2a: Primarina|Hyper Voice|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

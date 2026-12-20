@@ -12,18 +12,29 @@ Battle mechanics come from the [Pokémon Showdown](https://github.com/smogon/pok
 
 Supported regulations: every current Showdown VGC format from 2024 on. That includes Pokémon Champions **VGC 2026 Reg M-D / M-C / M-B** and Scarlet/Violet **Reg I / Reg G**.
 
+## In the browser (no install)
+
+Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/vgc-engine/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
+
+- **First load** downloads about 6 MB (the simulator and engine, about 1 MB compressed), plus about 1 MB of usage stats per regulation.
+- **Speed.** Searches run on up to 6 threads (2 on devices with 4 GB of memory or less), so **Deep** is slower than on the desktop app with all its cores.
+- **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
+- **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
+
 ## Install and run
 
 You need **Node.js 22.18 or newer** ([nodejs.org](https://nodejs.org)) and **git**. Both are usually already on a developer laptop; check with `node -v` and `git --version`.
 
 ```bash
-git clone <this repo> stockvish
-cd stockvish
+git clone https://github.com/hanktwichell/vgc-engine.git
+cd vgc-engine/app
 npm install      # first time only: downloads and builds the Showdown simulator (~2-3 min)
 npm start        # opens http://localhost:3000 in your browser
 ```
 
 Stop the app with `Ctrl+C`. In Chrome or Edge you can also install it as a desktop app (address bar → **Install Stockvish**). It still needs `npm start` running. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
+
+**On your phone.** The layout works on a phone, for checking plays between games. Start the app with `HOST=0.0.0.0 npm start` (PowerShell: `$env:HOST="0.0.0.0"; npm start`). It prints an address such as `http://192.168.1.20:3000` to open on a phone on the same Wi-Fi. Anyone on that network can use the app while it runs, so only do this on a network you trust. Without `HOST`, the app only answers on your own computer.
 
 The first time you pick a regulation, the app downloads its usage stats (about 10 MB) and caches them in `./cache`. After that it works offline, except for the Pokémon sprites.
 
@@ -115,9 +126,10 @@ What the numbers mean:
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 
-`npm test` runs three tests:
+`npm test` runs four tests:
 
 - the replay parser
+- player-review mistake classification
 - board effects
 - an end-to-end smoke test: stats, sets, team preview, the damage panel, and move search with open and closed sheets
 
@@ -130,6 +142,8 @@ What the numbers mean:
 - the Team Finder
 
 It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`) and skips if they're missing.
+
+`npm run build:web` builds the static web version into `site/` (served by the project site at `/app/`). Commit `site/` after rebuilding: Pages serves it as it is. `npm run test:web` builds into `scratch/` and runs the browser test against that build.
 
 `npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 

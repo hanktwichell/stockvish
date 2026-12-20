@@ -1,0 +1,142 @@
+|t:|1797761099
+|gametype|doubles
+|player|p1|Stockvish 1.0|2|1500
+|player|p2|Opponent|1|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Delphox, L50, F|
+|teampreview|4
+|
+|t:|1797761102
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1797761105
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|97/100
+|move|p2a: Sneasler|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|98/137
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|21/100
+|cant|p2b: Kingambit|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797761109
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797761109
+|switch|p2b: Sneasler|Sneasler, L50, M|21/100
+|turn|3
+|
+|t:|1797761112
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|41/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|66/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797761113
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|4
+|
+|t:|1797761115
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Torkoal|Eruption|p1b: Raichu|[spread] 
+|-activate|p1b: Raichu|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2a: Farigiraf|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|98/150
+|move|p1a: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797761117
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|move|p2b: Torkoal|Eruption|p1a: Ceruledge|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-resisted|p1b: Glimmora|1
+|-crit|p1b: Glimmora
+|-damage|p1b: Glimmora|31/160
+|move|p1a: Ceruledge|Bitter Blade|p2b: Torkoal
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|55/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797761120
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Torkoal|Eruption|p1a: Ceruledge|[spread] 
+|-activate|p1b: Glimmora|move: Protect
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|move|p1a: Ceruledge|Bitter Blade|p2b: Torkoal
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|12/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797761122
+|move|p2b: Torkoal|Weather Ball|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p1a: Ceruledge|Bitter Blade|p2b: Torkoal
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|win|Stockvish 1.0

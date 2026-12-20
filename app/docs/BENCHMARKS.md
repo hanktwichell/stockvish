@@ -45,6 +45,7 @@ All runs: Reg M-C, the 12 top-rated replays as of December 2026 (ladder ratings 
 | v4 | **Second-turn lookahead** for the top 4 plays against the likeliest 4 replies (blend 0.85), and **common random numbers** in the matrix and lookahead. Searches take about 3.5 s. | 23.6% | 33.7% | 74.2% | 44.9% | n/a* |
 | v5 | The benchmarked side's "brought" 4 come from the whole game, so a switch to a Pokémon that hadn't appeared yet is possible (a correctness fix found by the game review). Searches take about 4.9 s here, with the test suite running alongside. | 22.5% | 37.1% | 74.2% | 43.2% | n/a* |
 | v6 | When the opponent's likely replies are fewer than the lookahead's column budget, the spare budget goes to extra seeds per cell (up to 4). Same cost, less noise. | 22.5% | 37.1% | 74.2% | 43.8% | n/a* |
+| v7 | **30-game set** (228 positions, frozen) and a **deterministic engine**: the damage cache key covers all state that changes damage, and the cache is cleared per task. Not comparable with the rows above (different set). | 20.2% | 39.5% | 77.2% | 40.9% | n/a* |
 
 \* Regret isn't comparable once the lookahead is on. Refined plays are scored two turns deep and the rest one turn deep, so the gap between them mixes scales. Use the game review's regret, which evaluates the played move the same way as the best.
 
@@ -59,6 +60,30 @@ Lookahead experiments, with v3 as the starting point:
 | **Lookahead 0.85 + common random numbers** | **23.6%** | 33.7% | **44.9%** | Shipped as v4. Best per-Pokémon agreement, which has twice the samples and is the steadiest metric. |
 
 **From v7 on, results use the frozen 30-game set** (`cache/replays/set-<format>-30.json`, which includes the 12 games above) and a deterministic engine. Before that, the same build could differ by a position or two between runs, so differences under about 3 points were noise.
+
+Sweep on the 30-game set (v7 baseline), one change at a time with `VGC_TUNE`:
+
+| Try | Top-1 | Top-3 | Considered | Per-Pokémon | Verdict |
+|---|---|---|---|---|---|
+| v7 baseline | 20.2% | 39.5% | 77.2% | 40.9% | |
+| 2 seeds per lookahead cell (`laSeeds 2`) | 19.3% | 38.2% | 77.2% | 38.1% | Rejected. Worse, and 25% slower. |
+| 6 lookahead rows instead of 4 (`laRows 6`) | 18.9% | 39.0% | 77.2% | 38.1% | Rejected. Plays ranked 5th–6th after one turn get two-turn scores and leapfrog better plays. |
+| Speed control worth twice as much (`speedCtl 0.12`) | 20.6% | 39.9% | 77.6% | 40.4% | Neutral overall, but it helps where it should: 8 of the 14 Tailwind / Trick Room turns rank better, several reaching #1. The engine's top play then uses speed control 23 times against the players' 14, so it overshoots elsewhere. |
+| Tailwind scaled by the speed matchups it flips (`tailwindFlip 1, speedCtl 0.1`) | 20.2% | 40.4% | 77.6% | 40.2% | Neutral. |
+| 6 more candidates per side (`kBonus 6`) | 20.2% | 38.2% | 80.7% | 41.1% | Neutral. More played turns get considered (+3.5), but they don't rank higher. |
+| Lighter lookahead blend (`lookaheadWeight 0.6`) | 20.2% | 38.2% | 77.2% | 39.5% | Neutral to slightly worse. The blend weight isn't the bottleneck. |
+
+The pattern: every change that leans harder on the lookahead (more seeds, more rows) lowers agreement, and a lighter blend doesn't help either. These knobs have reached a plateau within about a point. The defaults stay.
+
+Where the misses are (v7, per Pokémon action):
+
+| Action played | Times | Engine's top play had the same move |
+|---|---|---|
+| Attack or other move | 354 | 53% |
+| Protect | 54 | 35% (engine's top plays Protect 48 times) |
+| Switch | 30 | 27% (engine's top plays switch 39 times) |
+
+The engine Protects and switches about as often as players do, but rarely on the same turn. Both are guessing games, where an equilibrium mixes, so a single top play can't match a player's pick most of the time. Raising agreement further probably needs information the search doesn't use yet: how this player, or top players in general, behave in similar spots (see the roadmap).
 
 Rejected experiments, on the same replay set:
 

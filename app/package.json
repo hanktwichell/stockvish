@@ -10,10 +10,13 @@
   "scripts": {
     "postinstall": "node scripts/build-showdown.mjs",
     "start": "tsx src/server.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web-src",
     "test": "tsx test/replay.ts && tsx test/profile.ts && tsx test/effects.ts && tsx test/smoke.ts",
     "benchmark": "tsx scripts/benchmark.ts",
-    "test:ui": "node test/ui.cjs"
+    "test:ui": "node test/ui.cjs",
+    "choose-selftest": "tsx scripts/choose-selftest.ts",
+    "build:web": "tsx scripts/build-web.ts",
+    "test:web": "tsx scripts/build-web.ts --out scratch/site-test && node test/ui.cjs --site scratch/site-test"
   },
   "dependencies": {
     "pokemon-showdown": "git+https://github.com/smogon/pokemon-showdown.git#5788de5991785334e710b4e5e1b0373329d5494a",
@@ -21,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "esbuild": "^0.25.12",
     "typescript": "^5.9.3"
   }
 }

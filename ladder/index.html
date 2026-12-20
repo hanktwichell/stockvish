@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockvish · ladder games</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../app/web/img/icon-32.png">
+<style>
+  :root { --bg:#0f1419; --panel:#171e26; --panel-2:#1e2731; --line:#2b3643; --text:#e6edf3; --muted:#8b98a7;
+          --blue:#7cc4ec; --red:#e0505a; --win:#2fb67c; --loss:#e5534b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
+  header.top { border-bottom:1px solid var(--line); background:#0b1015; }
+  header.top .wrap { display:flex; align-items:center; gap:16px; height:56px; }
+  .brand { display:flex; align-items:center; gap:8px; color:#f2f6fa; font-weight:800; font-size:20px; letter-spacing:-.02em; }
+  .brand img { width:32px; height:32px; }
+  .brand b { background:linear-gradient(90deg,var(--blue),var(--red)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  nav { margin-left:auto; display:flex; gap:20px; font-size:14px; } nav a { color:var(--muted); } nav a.on { color:var(--text); }
+  h1 { font-size:30px; letter-spacing:-.02em; margin:32px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .tiles { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:28px; }
+  .tile { background:var(--panel); padding:16px 18px; }
+  .tile .n { font-size:28px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .tile .l { color:var(--muted); font-size:13px; }
+  h2 { font-size:19px; margin:0 0 12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:24px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; }
+  th.sort { cursor:pointer; user-select:none; } th.sort:hover { color:var(--text); }
+  th.sort[data-dir="asc"]::after { content:" ▲"; } th.sort[data-dir="desc"]::after { content:" ▼"; }
+  tr.arch { cursor:pointer; } tr.arch:hover td { background:var(--panel-2); } tr.arch.on td { background:#22303d; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .bar { height:6px; background:#2c3946; border-radius:3px; overflow:hidden; min-width:80px; }
+  .bar i { display:block; height:100%; background:var(--win); }
+  .res { font-weight:700; } .res.win { color:var(--win); } .res.loss { color:var(--loss); }
+  .mons { display:flex; flex-wrap:wrap; gap:3px 4px; }
+  .mon { font-size:12.5px; padding:1px 7px; border-radius:4px; background:var(--panel-2); border:1px solid var(--line); white-space:nowrap; }
+  .mon.out { opacity:.45; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+  .filters label { color:var(--muted); font-size:13px; display:flex; gap:6px; align-items:center; }
+  select, input { background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:14px; }
+  input { width:200px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .seg button { background:transparent; color:var(--muted); border:0; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#08121a; font-weight:600; }
+  .count { margin-left:auto; color:var(--muted); font-size:13px; }
+  .links a { margin-right:10px; white-space:nowrap; }
+  .note { color:var(--muted); font-size:13px; margin:-8px 0 24px; }
+  @media (max-width:900px) { .tiles { grid-template-columns:repeat(2,1fr); } .hide-m { display:none; } input { width:140px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../app/web/img/dracovish.png" alt=""><span>Stock<b>vish</b></span></a>
+  <nav><a href="../app/">App</a><a href="../review/">Game review</a><a href="../teams/">Team ratings</a><a class="on" href="./">Ladder</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Ladder games</h1>
+  <p class="sub" id="sub">The engine on the Pokémon Showdown ladder as <b>Stockvish 1.0</b> and <b>Stockvishy</b>, [Gen 9 Champions] VGC 2026 Reg M-D.</p>
+  <div class="filters"><div class="seg" id="f-bot"><button data-v="" class="on">Both bots</button></div>
+    <div class="seg" id="f-ver"><button data-v="" class="on">All versions</button></div></div>
+
+  <div class="tiles">
+    <div class="tile"><div class="n" id="t-rec">–</div><div class="l">record (W-L)</div></div>
+    <div class="tile"><div class="n" id="t-pct">–</div><div class="l">win rate</div></div>
+    <div class="tile"><div class="n" id="t-games">–</div><div class="l">games played</div></div>
+    <div class="tile"><div class="n" id="t-rating">–</div><div class="l">ladder rating</div></div>
+    <div class="tile"><div class="n" id="t-peak">–</div><div class="l">peak rating</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Version history</h2>
+    <table id="vers"><thead><tr><th>Version</th><th>Played (UTC)</th><th class="hide-m">Accounts</th><th class="num">Record</th><th class="num">Rating</th><th class="hide-m">What it was</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>Record against each archetype</h2>
+    <table id="arch"><thead><tr>
+      <th class="sort" data-k="name">Opponent archetype</th><th class="sort num" data-k="n">Games</th>
+      <th class="sort num" data-k="w">Wins</th><th class="sort num" data-k="l">Losses</th><th class="sort num" data-k="pct">Win rate</th><th class="hide-m"></th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+  <p class="note">Archetypes come from 50 Champions tournaments (Stockvish Teams' event lists): an opponent's team belongs to the archetype it shares 4+ Pokémon with. Click a row to filter the games below.</p>
+
+  <div class="card">
+    <h2>Games</h2>
+    <div class="filters">
+      <div class="seg" id="f-res"><button data-v="" class="on">All</button><button data-v="win">Wins</button><button data-v="loss">Losses</button></div>
+      <label>Our team <select id="f-team"><option value="">All</option></select></label>
+      <label>Archetype <select id="f-arch"><option value="">All</option></select></label>
+      <label>Pokémon <input id="f-mon" placeholder="e.g. Kingambit" list="mons"></label>
+      <datalist id="mons"></datalist>
+      <span class="count" id="count"></span>
+    </div>
+    <table id="games"><thead><tr>
+      <th class="sort" data-k="date" data-dir="desc">Date (UTC)</th><th class="sort" data-k="result">Result</th>
+      <th class="sort num" data-k="turns">Turns</th><th class="sort num" data-k="rating">Rating</th>
+      <th class="sort num hide-m" data-k="oppRating">Opp.</th><th class="sort" data-k="team">Our team · brought</th>
+      <th class="sort" data-k="archetype">Their team · archetype</th><th>Replay</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let games = [], versions = [], state = {ver: '', bot: '', res: '', team: '', arch: '', mon: '', sort: 'date', dir: 'desc', asort: 'n', adir: 'desc'};
+
+const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '–';
+const mons = (all, brought) => '<div class="mons">' + all.map(m =>
+  `<span class="mon${brought && !brought.includes(m) ? ' out' : ''}">${esc(m)}</span>`).join('') + '</div>';
+
+const view = () => games.filter(g => (!state.bot || g.bot === state.bot) && (!state.ver || g.version === state.ver));
+
+function versTable() {
+  $('vers').querySelector('tbody').innerHTML = [...versions].reverse().map(v => {
+    const gs = games.filter(g => g.version === v.version && (!state.bot || g.bot === state.bot));
+    const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
+    const r = gs.find(g => g.ratingAfter != null);
+    const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
+    return `<tr><td><b>${esc(v.version)}</b></td><td class="num">${esc(when)}</td><td class="hide-m">${esc(v.accounts.join(', ') || '–')}</td>
+      <td class="num">${gs.length ? `${w}-${l}` : '–'}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
+      <td class="hide-m small">${esc(v.player)}; ${esc(v.team)}. ${esc(v.notes)}${v.engine ? ` Engine <code>${esc(v.engine)}</code>.` : ''}</td></tr>`;
+  }).join('');
+}
+
+function tiles() {
+  const games = view();
+  const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length;
+  $('t-rec').textContent = `${w}-${l}`;
+  $('t-pct').textContent = pct(w, w + l);
+  $('t-games').textContent = games.length;
+  const now = bot => { const gs = games.filter(g => g.bot === bot);
+    const x = gs.find(g => g.ratingAfter != null) || gs.find(g => g.rating != null); return x ? (x.ratingAfter ?? x.rating) : '–'; };
+  const bots = [...new Set(games.map(g => g.bot))];
+  $('t-rating').textContent = bots.length ? bots.map(now).join(' · ') : '–';
+  $('t-rating').nextElementSibling.textContent = bots.length > 1 ? `ladder rating (${bots.join(' · ')})` : 'ladder rating';
+  const all = games.flatMap(g => [g.rating, g.ratingAfter]).filter(x => x != null);
+  $('t-peak').textContent = all.length ? Math.max(...all) : '–';
+}
+
+function archTable() {
+  const games = view();
+  const m = new Map();
+  for (const g of games) {
+    const a = m.get(g.archetype) || {name: g.archetype, n: 0, w: 0, l: 0};
+    a.n++; if (g.result === 'win') a.w++; else if (g.result === 'loss') a.l++;
+    m.set(g.archetype, a);
+  }
+  const rows = [...m.values()].map(a => ({...a, pct: a.w + a.l ? a.w / (a.w + a.l) : 0}));
+  const k = state.asort, d = state.adir === 'asc' ? 1 : -1;
+  rows.sort((x, y) => (x[k] > y[k] ? 1 : x[k] < y[k] ? -1 : 0) * d || y.n - x.n);
+  $('arch').querySelector('tbody').innerHTML = rows.map(a => `<tr class="arch${state.arch === a.name ? ' on' : ''}" data-a="${esc(a.name)}">
+    <td>${esc(a.name)}</td><td class="num">${a.n}</td><td class="num">${a.w}</td><td class="num">${a.l}</td>
+    <td class="num">${pct(a.w, a.w + a.l)}</td><td class="hide-m"><div class="bar"><i style="width:${Math.round(a.pct * 100)}%"></i></div></td></tr>`).join('');
+  for (const th of $('arch').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.asort ? state.adir : '';
+}
+
+function gameTable() {
+  const q = state.mon.trim().toLowerCase();
+  const games = view();
+  let rows = games.filter(g => (!state.res || g.result === state.res) && (!state.team || g.team === state.team) &&
+    (!state.arch || g.archetype === state.arch) &&
+    (!q || [...g.oppTeam, ...g.ourBrought].some(m => m.toLowerCase().includes(q))));
+  const k = state.sort, d = state.dir === 'asc' ? 1 : -1;
+  rows.sort((x, y) => { const a = x[k] ?? '', b = y[k] ?? ''; return (a > b ? 1 : a < b ? -1 : 0) * d || y.date.localeCompare(x.date); });
+  $('count').textContent = `${rows.length} of ${games.length} games · ${rows.filter(g => g.result === 'win').length}-${rows.filter(g => g.result === 'loss').length}`;
+  $('games').querySelector('tbody').innerHTML = rows.map(g => `<tr>
+    <td class="num">${esc(g.date.slice(0, 16).replace('T', ' '))}</td>
+    <td class="res ${g.result}">${g.result === 'win' ? 'Win' : g.result === 'loss' ? 'Loss' : 'Tie'}</td>
+    <td class="num">${g.turns}</td>
+    <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
+    <td class="num hide-m">${g.oppRating ?? ''}</td>
+    <td><div class="small">${esc(g.bot)} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td>${mons(g.oppTeam, g.oppBrought)}<div class="note" style="margin:4px 0 0">${esc(g.archetype)}</div></td>
+    <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
+  </tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted)">No games match.</td></tr>';
+  for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
+}
+
+function render() { versTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
+
+function setup() {
+  const opts = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
+  const bots = [...new Set(['Stockvish 1.0', 'Stockvishy', ...games.map(g => g.bot)])];
+  $('f-bot').insertAdjacentHTML('beforeend', bots.map(b => `<button data-v="${esc(b)}">${esc(b)}</button>`).join(''));
+  $('f-bot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    state.bot = b.dataset.v; for (const x of $('f-bot').children) x.classList.toggle('on', x === b); render(); });
+  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">v${esc(v.version)}</button>`).join(''));
+  $('f-ver').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    state.ver = b.dataset.v; for (const x of $('f-ver').children) x.classList.toggle('on', x === b); render(); });
+  opts($('f-team'), [...new Set(games.map(g => g.team))].sort());
+  opts($('f-arch'), [...new Set(games.map(g => g.archetype))].sort());
+  $('mons').innerHTML = [...new Set(games.flatMap(g => g.oppTeam))].sort().map(m => `<option value="${esc(m)}">`).join('');
+  $('f-res').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    state.res = b.dataset.v; for (const x of $('f-res').children) x.classList.toggle('on', x === b); gameTable(); });
+  $('f-team').onchange = e => { state.team = e.target.value; gameTable(); };
+  $('f-arch').onchange = e => { state.arch = e.target.value; render(); };
+  $('f-mon').oninput = e => { state.mon = e.target.value; gameTable(); };
+  $('arch').querySelector('tbody').addEventListener('click', e => { const r = e.target.closest('tr.arch'); if (!r) return;
+    state.arch = state.arch === r.dataset.a ? '' : r.dataset.a; render(); $('games').scrollIntoView({behavior: 'smooth'}); });
+  $('arch').querySelector('thead').addEventListener('click', e => { const th = e.target.closest('th.sort'); if (!th) return;
+    state.adir = state.asort === th.dataset.k && state.adir === 'desc' ? 'asc' : 'desc'; state.asort = th.dataset.k; archTable(); });
+  $('games').querySelector('thead').addEventListener('click', e => { const th = e.target.closest('th.sort'); if (!th) return;
+    state.dir = state.sort === th.dataset.k && state.dir === 'desc' ? 'asc' : 'desc'; state.sort = th.dataset.k; gameTable(); });
+}
+
+fetch('games.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  games = d.games; versions = d.versions || [];
+  $('sub').insertAdjacentHTML('beforeend', ` Updated ${esc(d.updated.slice(0, 16).replace('T', ' '))} UTC.`);
+  setup(); render();
+}).catch(e => { $('sub').textContent = 'Could not load the games: ' + e.message; });
+</script>
+</body>
+</html>

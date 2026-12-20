@@ -21,6 +21,7 @@ h3 { font-size: 14px; margin: 12px 0 6px; }
 .hidden { display: none !important; }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 10px 20px; background: #0b1015; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; }
+a.brand { text-decoration: none; color: inherit; }
 .brand img { width: 40px; height: 40px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
 .wordmark { font-weight: 800; font-size: 22px; letter-spacing: -.02em; line-height: 1; }
 .wordmark .a { color: #f2f6fa; }
@@ -194,3 +195,25 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .why { margin: -4px 0 10px; padding-left: 18px; color: var(--muted); font-size: 13px; }
 .why b { color: var(--text); font-weight: 600; }
 .why li { margin: 2px 0; }
+
+/* Narrow windows and phones */
+.import .row { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .topbar { position: static; gap: 8px 12px; padding: 8px 12px; }
+  .tabs { margin-left: 0; }
+  main { padding: 10px 8px 40px; }
+  .card { padding: 12px; }
+  .row, .field-inline { flex-wrap: wrap; }
+  .row > * { max-width: 100%; }
+  .import .field-inline { flex: 1 1 100%; }
+  .import input[type=range] { flex: 1; width: auto; min-width: 160px; }
+  .replay-list, .calc-blocks { grid-template-columns: 1fr; }
+  .player-name { flex: 1 1 140px; width: auto; }
+  .result-grid > div, .review, #player-box, .calc-block { overflow-x: auto; }
+  .review-head { gap: 12px; }
+  .mon .boosts { flex-wrap: wrap; }
+  .two-col, .actives, .result-grid, .report-grid { grid-template-columns: minmax(0, 1fr); }
+  .two-col > *, .actives > *, .result-grid > *, .report-grid > * { min-width: 0; }
+  .team-strip { flex-wrap: wrap; }
+  .species-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
