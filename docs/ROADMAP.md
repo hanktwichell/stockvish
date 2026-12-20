@@ -32,7 +32,6 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Try 2 seeds per lookahead cell on `fast` now that common random numbers make them cheap to compare.
 2. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
-   - Track a player's accuracy over time (save profiles locally).
 
 ## Later
 

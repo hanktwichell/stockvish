@@ -9,18 +9,34 @@ import { estimateDamage, isSpread, type DamageEstimate } from './calc.ts';
 const cache = new Map<string, { min: number; max: number; acc: number; eff: number }>();
 export function clearDamageCache() { cache.clear(); }
 
+/**
+ * The cache key must hold everything that changes a damage roll, or a result depends on what the
+ * worker happened to compute before. HP only matters at a few thresholds (full: Multiscale; 1/2:
+ * Defeatist, Brine; 1/3: Blaze and friends), except for HP-scaled moves, which add the exact HP.
+ */
+const HP_MOVES = new Set(['eruption', 'waterspout', 'dragonenergy', 'reversal', 'flail', 'wringout', 'crushgrip', 'hardpress']);
+const FIELD_ABILITIES = new Set(['swordofruin', 'beadsofruin', 'tabletsofruin', 'vesselofruin', 'friendguard', 'battery', 'powerspot', 'steelyspirit',
+  'flowergift', 'fairyaura', 'darkaura', 'aurabreak', 'neutralizinggas', 'plus', 'minus', 'cloudnine', 'airlock']);
+function hpBand(p: PSPokemon): string {
+  if (p.hp === p.maxhp) return 'F';
+  return p.hp * 2 > p.maxhp ? 'h' : p.hp * 3 > p.maxhp ? 'm' : 'l';
+}
 function monKey(p: PSPokemon): string {
   const b = p.boosts;
-  return `${p.species.id}|${p.ability}|${p.item}|${p.status}|${p.terastallized || ''}|${b.atk}${b.def}${b.spa}${b.spd}${b.spe}${b.accuracy}${b.evasion}|${p.hp === p.maxhp ? 'F' : ''}|${p.volatiles.substitute ? 'S' : ''}${p.volatiles.unburden ? 'U' : ''}${p.volatiles.protosynthesis || p.volatiles.quarkdrive ? 'Q' : ''}${p.volatiles.flashfire ? 'Fl' : ''}`;
+  return `${p.species.id}|${p.ability}|${p.item}|${p.status}|${p.terastallized || ''}|${b.atk}${b.def}${b.spa}${b.spd}${b.spe}${b.accuracy}${b.evasion}|${hpBand(p)}|${p.abilityState?.fallen ?? ''}|${p.volatiles.substitute ? 'S' : ''}${p.volatiles.unburden ? 'U' : ''}${p.volatiles.protosynthesis || p.volatiles.quarkdrive ? 'Q' : ''}${p.volatiles.flashfire ? 'Fl' : ''}${p.volatiles.charge ? 'C' : ''}`;
 }
 function fieldKey(battle: PSBattle, defender: PSPokemon): string {
   const sc = defender.side.sideConditions;
-  return `${battle.field.weather}|${battle.field.terrain}|${sc.reflect ? 'R' : ''}${sc.lightscreen ? 'L' : ''}${sc.auroraveil ? 'A' : ''}|${defender.side.totalFainted}|${defender.side.foe.totalFainted}`;
+  // Abilities on the field that change other Pokémon's damage (Ruin abilities, Friend Guard, Battery...).
+  let fieldAb = '';
+  for (const side of battle.sides) for (const q of side.active) if (q && !q.fainted && FIELD_ABILITIES.has(q.ability)) fieldAb += `${side.n}${q.position}${q.ability},`;
+  return `${battle.field.weather}|${battle.field.terrain}|${sc.reflect ? 'R' : ''}${sc.lightscreen ? 'L' : ''}${sc.auroraveil ? 'A' : ''}|${defender.side.totalFainted}|${defender.side.foe.totalFainted}|${fieldAb}|${battle.field.pseudoWeather.gravity ? 'G' : ''}`;
 }
 
 /** Cached damage estimate; KO chance recomputed against the defender's current HP. */
 export function damage(battle: PSBattle, attacker: PSPokemon, defender: PSPokemon, moveId: string, spread = false, tera = false): DamageEstimate {
-  const key = `${monKey(attacker)}>${monKey(defender)}>${moveId}${spread ? 's' : ''}${tera ? 't' : ''}>${fieldKey(battle, defender)}`;
+  const hpExact = HP_MOVES.has(moveId) ? `${attacker.hp}/${defender.hp}` : '';
+  const key = `${monKey(attacker)}>${monKey(defender)}>${moveId}${spread ? 's' : ''}${tera ? 't' : ''}${hpExact}>${fieldKey(battle, defender)}`;
   let c = cache.get(key);
   if (!c) {
     const d = estimateDamage(battle, attacker, defender, moveId, { spread, tera });
@@ -163,10 +179,21 @@ export function evaluate(battle: PSBattle): number {
   };
   const sp0 = avgSpe(s0), sp1 = avgSpe(s1);
   const tw = (side: any) => side.sideConditions.tailwind ? Math.min(3, side.sideConditions.tailwind.duration - 1) : 0;
-  fieldScore += 0.06 * (tw(s0) - tw(s1));
+  // With tailwindFlip on, Tailwind is worth more the more speed matchups it actually turns around
+  // (their mon faster than ours, but slower than ours doubled), between 0.5x and 1.5x the base weight.
+  const flips = (mine: PSPokemon[], theirs: PSPokemon[]) => {
+    if (!TUNE.tailwindFlip || !mine.length || !theirs.length) return 1;
+    let n = 0;
+    for (const a of mine) for (const b of theirs) {
+      const sa = a.getStat('spe', true, true), sb = b.getStat('spe', true, true);
+      if (sa <= sb && sa * 2 > sb) n++;
+    }
+    return 0.5 + n / (mine.length * theirs.length);
+  };
+  fieldScore += TUNE.speedCtl * (tw(s0) * flips(alive0, alive1) - tw(s1) * flips(alive1, alive0));
   if (field.pseudoWeather.trickroom) {
     const turns = Math.min(3, field.pseudoWeather.trickroom.duration - 1);
-    fieldScore += 0.06 * turns * Math.sign(sp1 - sp0);
+    fieldScore += TUNE.speedCtl * turns * Math.sign(sp1 - sp0);
   }
   const screens = (side: any) => ['reflect', 'lightscreen', 'auroraveil'].reduce((a, id) => a + (side.sideConditions[id] ? Math.min(3, side.sideConditions[id].duration - 1) * 0.025 : 0), 0);
   fieldScore += screens(s0) - screens(s1);

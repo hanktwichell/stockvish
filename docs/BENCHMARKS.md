@@ -58,6 +58,8 @@ Lookahead experiments, with v3 as the starting point:
 | Lookahead 0.4 + common random numbers | 22.5% | 38.2% | 41.5% | Best top-3. |
 | **Lookahead 0.85 + common random numbers** | **23.6%** | 33.7% | **44.9%** | Shipped as v4. Best per-Pokémon agreement, which has twice the samples and is the steadiest metric. |
 
+**From v7 on, results use the frozen 30-game set** (`cache/replays/set-<format>-30.json`, which includes the 12 games above) and a deterministic engine. Before that, the same build could differ by a position or two between runs, so differences under about 3 points were noise.
+
 Rejected experiments, on the same replay set:
 
 | Try | Top-1 | Top-3 | Considered | Per-Pokémon | Regret | Verdict |

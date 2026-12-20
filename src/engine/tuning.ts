@@ -15,5 +15,9 @@ export const TUNE = {
   lookaheadWeight: 0.85,
   /** Common random numbers in the payoff matrix and lookahead (1) or independent seeds per cell (0). */
   crn: 1,
+  /** Eval weight per remaining turn of Tailwind / Trick Room. */
+  speedCtl: 0.06,
+  /** 1 = scale Tailwind's value by the speed matchups it flips (0.5x-1.5x). */
+  tailwindFlip: 0,
   ...(JSON.parse(process.env.VGC_TUNE || '{}') as Record<string, number>),
 };

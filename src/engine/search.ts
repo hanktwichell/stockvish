@@ -18,6 +18,7 @@ import { SetFactory, makeRng } from '../data/sets.ts';
 import { loadUsage } from '../data/usage.ts';
 import type { Board } from './types.ts';
 import { TUNE } from './tuning.ts';
+import { clearDamageCache } from './eval.ts';
 import type { PairItem } from './sim.ts';
 
 export type Quality = 'fast' | 'normal' | 'deep';
@@ -83,6 +84,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   const t0 = Date.now();
   const errs = validateBoard(board);
   if (errs.length) throw new Error(errs.join(' '));
+  clearDamageCache(); // same answer for the same board, whatever was searched before
   // VGC_TUNE can override preset fields for benchmark sweeps, e.g. {"laSeeds":2}.
   const preset = { ...PRESETS[quality], ...Object.fromEntries(Object.entries(TUNE).filter(([k]) => k in PRESETS[quality])) } as Preset;
   const usage = await loadUsage(board.formatId);

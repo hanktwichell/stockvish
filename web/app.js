@@ -207,6 +207,14 @@ async function reviewPlayer() {
   try {
     p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), quality: $('#quality').value }, $('#player-progress'), $('#player-review'));
   } catch { return; }
+  // Past reviews of this player (this browser only), so progress shows over time.
+  const histKey = `vgc.playerHistory.${baseId(p.player)}`;
+  const history = JSON.parse(localStorage.getItem(histKey) || '[]');
+  if (p.accuracy != null) {
+    localStorage.setItem(histKey, JSON.stringify([...history, { at: Date.now(), format: S.format, accuracy: p.accuracy, games: p.games.length }].slice(-12)));
+  }
+  const past = history.filter(h => h.format === S.format);
+  const historyLine = past.length ? `<p class="muted small">Earlier reviews here: ${past.map(h => `<b>${h.accuracy}</b> (${h.games} game${h.games === 1 ? '' : 's'}, ${new Date(h.at).toLocaleDateString()})`).join(' → ')} → <b>${p.accuracy ?? '—'}</b> now</p>` : '';
   const badge = g => `<span class="grade g-${g}">${GRADES[g].sym} ${GRADES[g].label}</span>`;
   const lines = ls => ls.map(l => `<span class="play-line">${esc(l)}</span>`).join('');
   const open = (id, side, turn, label = 'Open') => `<button class="small" data-open-game="${esc(id)}" data-side="${side}" data-turn="${turn}">${esc(label)}</button>`;
@@ -223,6 +231,7 @@ async function reviewPlayer() {
       <div class="accuracy"><span class="big-num">${p.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
       <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${p.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
     </div>
+    ${historyLine}
     ${mistakes ? `<h3>What to work on</h3>
     <table><tr><th>Pattern</th><th class="num">Times</th><th class="num">Cost</th><th>Examples</th></tr>${mistakes}</table>
     <p class="muted small">From the Inaccuracies, Mistakes and Blunders, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No inaccuracies or worse in these games.</p>'}

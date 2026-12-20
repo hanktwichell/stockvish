@@ -2,10 +2,11 @@ import { parentPort } from 'node:worker_threads';
 import { evalPairs, rolloutPairs, playGames, lookaheadPairs } from './sim.ts';
 import { clearDamageCache } from './eval.ts';
 
-let lastKey = '';
 parentPort!.on('message', (msg: any) => {
   try {
-    if (msg.key !== lastKey) { clearDamageCache(); lastKey = msg.key; }
+    // A fresh damage cache per task keeps results independent of which worker ran what before,
+    // so the same search gives the same answer every time.
+    clearDamageCache();
     let out: number[];
     if (msg.type === 'pairs') out = evalPairs(msg.json, msg.items, msg.extraTurns || 0);
     else if (msg.type === 'rollouts') out = rolloutPairs(msg.json, msg.items);

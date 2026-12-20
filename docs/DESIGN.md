@@ -99,6 +99,9 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   - **Turn-2 candidates.** They come from the heuristic player (`rankJointChoices` / `policyCandidates`), not simulation screening. That keeps a turn-2 game to k² simulations, so all of it runs inside a worker task.
   - **Noise was the first problem.** With independent random seeds per cell, the lookahead made agreement *worse* (top-1 18% → 10%): random damage rolls and crits reordered close plays.
   - **Fix: common random numbers.** Every play compared against the same opponent reply uses the same seed (`crnSeed`). With that, the same lookahead raised top-1 to 22–24%. CRN is also used in the main payoff matrix.
+- **Determinism.** The same board gives the same answer every time. That matters for the game review (a verdict that changes on rerun isn't credible) and for tuning (a 2-point difference must come from the change, not from scheduling).
+  - All seeds are derived from the position (`crnSeed`) or fixed counters, never the clock.
+  - The damage cache used by the evaluation lives in each worker. It used to survive across tasks, and its key missed state that changes damage (abilities on the field such as the Ruin abilities or Friend Guard, Supreme Overlord's count, HP thresholds), so a result could depend on which worker had computed what before. The key now covers that state, and the cache is cleared at the start of every task and every search. Cost: about 5% speed.
   - **Cost.** Searches take about 0.5–1 s longer on `fast`. The work runs in the worker pool, so more cores help directly.
 - **Closed sheets (`worlds.ts`).**
   - Determinization: sample several plausible opponent sets, consistent with what has been revealed, then average.
@@ -232,6 +235,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 
   Patterns are ranked by total cost (position points given up), not by count: one 15-point blunder matters more than three 1-point slips.
 - **Why labels and not actions.** The review already stores the played and engine labels, and the labels carry everything the patterns need. Parsing them (`parseLabel`) keeps the profile independent of the simulator's choice format. `test/profile.ts` pins the label format.
+- **History.** Each player review's accuracy is kept in the browser's localStorage (last 12 per player), and the next review of that player in the same regulation shows the trend. Nothing is stored on the server.
 - **Cost.** A review is one search per turn. On `fast` that's roughly a minute per game on a 4-core laptop, so the default is 5 games and the job shows progress per game.
 
 ## Benchmark and tuning

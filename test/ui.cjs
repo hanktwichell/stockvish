@@ -47,6 +47,7 @@ async function waitForServer() {
     await page.click('[data-lead="0"]');
     await page.waitForSelector('#board-report .report-grid', { timeout: 30000 });
     assert.ok((await page.locator('#board-report .calc-block').count()) >= 4, 'damage panel shows matchups');
+    assert.match(await page.locator('#board-report').innerText(), /Switch-ins/, 'damage panel shows switch-ins');
     const card = page.locator('#board .side.me .actives .mon').first();
     const who = (await card.locator('.name').innerText()).trim();
     await card.locator('details.fx summary').click();
