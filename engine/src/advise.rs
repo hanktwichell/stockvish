@@ -64,3 +64,63 @@ pub fn best(state: &Value, ms: u64, threads: usize, seed: u64, top: usize, human
     json!({"choice": b.choice_string(side, &r.best()), "policy": policy, "values": values, "value": round(r.value),
         "p1_win": round(to_p1(r.value)), "sims": r.sims, "dets": boards.len()})
 }
+
+/// The human model's distribution over a side's choices, with no search (`wasm::vgc_policy`): `opp` false for the
+/// player whose position this is, true for the opponent (closed sheets: its unknown sets filled from usage).
+/// `{side: 0|1, policy: [[choice, p, label]...]}`, the `top` likeliest: `choice` is the Showdown string from that
+/// side's view (switch numbers follow the battle's team order), `label` the same in words ("Fake Out 1, Tailwind",
+/// "switch Incineroar"). Team preview: `[[team string, p]...]` for this side only.
+pub fn policy(state: &Value, top: usize, opp: bool) -> Value {
+    use crate::search::human::model;
+    let pos = match from_json(state) {
+        Ok(p) => p,
+        Err(e) => return json!({"error": e}),
+    };
+    let Some(hm) = model() else { return json!({"error": "no human model"}) };
+    let b = &pos.battle;
+    let side = if opp { 1 - pos.side } else { pos.side };
+    let round = |x: f32| ((x as f64) * 1000.0).round() / 1000.0;
+    if b.request == RequestKind::TeamPreview {
+        if opp {
+            return json!({"error": "team preview: this side only"});
+        }
+        let opts = crate::search::preview::preview_options(b.sides[side].n as usize);
+        let q = hm.preview_probs(b, side, &opts);
+        let mut order: Vec<usize> = (0..opts.len()).collect();
+        order.sort_by(|&a, &c| q[c].partial_cmp(&q[a]).unwrap());
+        let pol: Vec<Value> = order.iter().take(top).map(|&i| json!([team_choice_string(&pos, &opts[i].0), round(q[i])])).collect();
+        return json!({"side": side, "policy": pol});
+    }
+    let legal = b.legal_choices(side, false);
+    let q = hm.joint_probs(b, side, &legal);
+    let d = crate::dex::dex();
+    let label = |c: &crate::sim::choice::Choice| -> String {
+        use crate::sim::choice::SlotChoice;
+        let parts: Vec<String> = (0..2)
+            .filter_map(|slot| {
+                let p = crate::state::Pos::new(side, slot);
+                let m = b.mon(p)?;
+                Some(match c.slots[slot] {
+                    SlotChoice::Pass => "pass".to_string(),
+                    SlotChoice::Switch(i) => format!("switch {}", d.sp(b.sides[side].mons[i as usize].species).name),
+                    SlotChoice::Move { slot: ms, target, mega } => {
+                        let mid = if ms >= 4 { crate::ids::ids().m_struggle } else { m.moves[ms as usize] };
+                        let mut s = d.mv(mid).name.clone();
+                        if target != 0 {
+                            s += &format!(" {target}");
+                        }
+                        if mega {
+                            s += " mega";
+                        }
+                        s
+                    }
+                })
+            })
+            .collect();
+        parts.join(", ")
+    };
+    let mut order: Vec<usize> = (0..legal.len()).collect();
+    order.sort_by(|&a, &c| q[c].partial_cmp(&q[a]).unwrap());
+    let pol: Vec<Value> = order.iter().take(top).map(|&i| json!([b.choice_string(side, &legal[i]), round(q[i]), label(&legal[i])])).collect();
+    json!({"side": side, "policy": pol})
+}
