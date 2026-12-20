@@ -27,6 +27,7 @@ Principles:
   - The user describes the position. The engine never needs a live battle connection.
   - Replay or log import (see the roadmap) should fill the board, not bypass it.
 
+- **Phones.** Below 640 px the layout goes to one column: rows wrap, the header stops being sticky, and wide tables scroll inside their cards. The server listens on 127.0.0.1 unless `HOST` is set, so using it from a phone is an explicit opt-in (`HOST=0.0.0.0`). There is no auth, so the README warns to do this only on a trusted network.
 - **Local-first storage.** Saved teams, the last pasted teams and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
 
 ## Brand

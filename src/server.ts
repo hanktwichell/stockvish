@@ -3,6 +3,7 @@
  * Long-running work (team search, previews, move search) runs as jobs the UI polls.
  */
 import http from 'node:http';
+import { networkInterfaces } from 'node:os';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +26,8 @@ import type { Board } from './engine/types.ts';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = path.join(ROOT, 'web');
 const PORT = Number(process.env.PORT || 3000);
+/** 127.0.0.1 by default (this computer only). HOST=0.0.0.0 lets a phone on the same Wi-Fi use it. */
+const HOST = process.env.HOST || '127.0.0.1';
 
 interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number }
 const jobs = new Map<string, Job>();
@@ -258,9 +261,13 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, HOST, () => {
   const url = `http://localhost:${PORT}`;
   console.log(`\n  Stockvish is running at ${url}\n  (${getPool().size} simulation threads; press Ctrl+C to stop)\n`);
+  if (HOST !== '127.0.0.1' && HOST !== 'localhost') {
+    const lan = Object.values(networkInterfaces()).flat().filter(a => a && a.family === 'IPv4' && !a.internal).map(a => `http://${a!.address}:${PORT}`);
+    if (lan.length) console.log(`  On your phone (same Wi-Fi): ${lan.join('  ')}\n  Anyone on this network can use it while it runs.\n`);
+  }
   if (!process.env.NO_OPEN) {
     const cmd = process.platform === 'darwin' ? `open ${url}` : process.platform === 'win32' ? `start "" ${url}` : `xdg-open ${url}`;
     exec(cmd, () => { /* browser may not be available; ignore */ });

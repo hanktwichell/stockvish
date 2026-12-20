@@ -25,6 +25,8 @@ npm start        # opens http://localhost:3000 in your browser
 
 Stop the app with `Ctrl+C`. In Chrome or Edge you can also install it as a desktop app (address bar → **Install Stockvish**). It still needs `npm start` running. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
 
+**On your phone.** The layout works on a phone, for checking plays between games. Start the app with `HOST=0.0.0.0 npm start` (PowerShell: `$env:HOST="0.0.0.0"; npm start`). It prints an address such as `http://192.168.1.20:3000` to open on a phone on the same Wi-Fi. Anyone on that network can use the app while it runs, so only do this on a network you trust. Without `HOST`, the app only answers on your own computer.
+
 The first time you pick a regulation, the app downloads its usage stats (about 10 MB) and caches them in `./cache`. After that it works offline, except for the Pokémon sprites.
 
 ## Using it
