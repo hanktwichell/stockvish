@@ -163,6 +163,7 @@ a{color:inherit}
 <div class="wrap">
 <h2 id="eng-h">Second opinion: a Showdown-accurate simulator</h2>
 <p id="eng-note"></p>
+<div id="engnow" hidden><h3 style="margin-top:16px">Our teams now, against every list</h3><p id="engnow-note"></p><div class="scroll" style="margin-top:12px"><table class="plain" id="engnow-t"></table></div><h3 style="margin-top:20px">The cross-check: the gauntlet in both simulators</h3></div>
 <div class="scroll" style="margin-top:12px"><table class="plain" id="eng-t"></table></div>
 </div>
 </section>
@@ -311,6 +312,11 @@ if (D.holdouts?.length) {
 	<ul style="margin-top:12px;font-size:13px">${H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('')}</ul>`).join('');
 }
 
+if (D.engineNow) {
+	$('eng-band').hidden = false; $('engnow').hidden = false;
+	$('engnow-note').textContent = D.engineNow.note;
+	$('engnow-t').innerHTML = `<thead><tr><th>Team</th><th>All lists</th>${D.engineNow.sets.map(s => `<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>${D.engineNow.rows.map(r => `<tr><th scope="row">${esc(r.name)}</th>${cellv(r.all)}${r.per.map(v => v == null ? '<td>—</td>' : cellv(v)).join('')}</tr>`).join('')}</tbody>`;
+}
 if (D.engine) {
 	$('eng-band').hidden = false;
 	$('eng-note').textContent = D.engine.note;
