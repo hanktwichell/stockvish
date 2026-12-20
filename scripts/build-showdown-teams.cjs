@@ -7,11 +7,12 @@ const teams = [];
 for (const b of fs.readFileSync(`${R}/engine/teams/recommended.txt`, 'utf8').split(/^(?====)/m).filter(b => b.trim())) {
   const [head, ...rest] = b.split('\n');
   const name = head.replace(/^=+\s*(\[[^\]]*\]\s*)?|\s*=+\s*$/g, '').replace(/^Recommended (\S+) \((.*)\)$/, 'Stockvish $1 ($2)');
-  teams.push({name, paste: rest.join('\n').trim()});
+  const orig = head.replace(/^=+\s*(\[[^\]]*\]\s*)?|\s*=+\s*$/g, '');
+  teams.push({name, paste: rest.join('\n').trim(), id: 'engine/recommended/' + (orig.match(/^Recommended (\S+)/) || [, orig])[1], source: 'engine/teams/recommended.txt', orig});
 }
 for (const f of fs.readdirSync(`${R}/teambuilder/teams`).filter(f => f.endsWith('.txt')).sort()) {
   const t = fs.readFileSync(`${R}/teambuilder/teams/${f}`, 'utf8');
-  teams.push({name: t.match(/^# (.*)/)[1].trim(), paste: t.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()});
+  teams.push({id: f.replace(/\.txt$/, ''), source: `teambuilder/teams/${f}`, orig: t.match(/^# (.*)/)[1].trim(), name: t.match(/^# (.*)/)[1].trim(), paste: t.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()});
 }
 // team S first: it's the one the bots play
 teams.sort((a, b) => (b.name.startsWith('Stockvish S ') ? 1 : 0) - (a.name.startsWith('Stockvish S ') ? 1 : 0));
@@ -25,3 +26,5 @@ for (const t of teams) {
 }
 fs.writeFileSync(`${R}/teams/showdown-teams.txt`, teams.map(t => `=== [${FMT}] Stockvish/${t.name} ===\n\n${t.paste}\n`).join('\n'));
 console.log(teams.length, 'teams,', bad, 'invalid');
+// the rotation's names (as the ladder records them) → stable team ids, for ladder/build-index.mjs and teambuilder's ladder-teams.mjs
+fs.writeFileSync(`${R}/teams/showdown-teams.json`, JSON.stringify(teams.map(t => ({name: t.name, orig: t.orig, id: t.id, source: t.source})), null, 1) + '\n');
