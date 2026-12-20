@@ -46,10 +46,12 @@ function readTeams(regulation: string): CuratedTeam[] {
     const name = comments[0] || f.replace(/\.txt$/, '');
     out.push({ id: f.replace(/\.txt$/, ''), name, blurb: comments.slice(1).join(' '), rank: null, species: speciesOf(paste), paste });
   }
-  // The ranking table ("| 1 | **Mega Floette Goodstuff** | …") names teams a little differently
-  // from their files, so match each row to the file whose name shares the most of its words.
+  // Ranking table rows: "| 1 | **Mega Floette Goodstuff** (`floette-goodstuff`) | …". The file id
+  // is exact; rows without one go to the file whose name shares the most of their words.
   const words = (n: string) => new Set(n.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
-  for (const m of md.matchAll(/^\|\s*(\d+)\s*\|\s*\*\*(.+?)\*\*/gm)) {
+  for (const m of md.matchAll(/^\|\s*(\d+)\s*\|\s*\*\*(.+?)\*\*(?:\s*\(`([\w-]+)`\))?/gm)) {
+    const byId = m[3] && out.find(t => t.id === m[3]);
+    if (byId) { byId.rank = Number(m[1]); continue; }
     const row = words(m[2]);
     let best: CuratedTeam | null = null, bestScore = 0.6;
     for (const t of out) {
