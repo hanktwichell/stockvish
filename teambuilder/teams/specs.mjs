@@ -350,4 +350,39 @@ export const TEAMS = [
 			},
 		],
 	},
+	// ---------------------------------------------------------------------------------
+	{
+		id: 'raichu-staraptor-tailwind',
+		name: 'Mega Raichu-Y / Mega Staraptor Tailwind (Pereira)',
+		summary: 'Samuel Pereira\'s LAIC 2027 top-4 team (4th of 652 Masters, 10-2 Swiss; the same six also placed 8th at LAIC and 3rd at the Buenos Aires Special), played as published: Mega Staraptor Tailwind and Intimidate, No Guard Mega Raichu-Y, Rock Head Arcanine-H, Nasty Plot Gholdengo, Competitive Milotic and Fake Out Rillaboom. Added Dec 20 after an Engine screen of seven strong real lists to replace the Sun team.',
+		members: [
+			{
+				set: { species: 'Raichu', item: 'Raichunite Y', ability: 'Lightning Rod', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Zap Cannon', 'Focus Blast', 'Fake Out', 'Protect'] },
+				notes: 'Why this team: in the Engine (the Showdown-accurate simulator whose ratings track real results) it won 66.2% against all 47 lists in this project, the best of seven strong real lists screened and 27 points above the Sun team it replaces (39.1%; results/engine/sun-replacements.md). Played as published; the open team list has no Stat Points, so the spreads are the usual guesses. No Guard Zap Cannon and Focus Blast never miss.',
+			},
+			{
+				set: { species: 'Staraptor', item: 'Staraptite', ability: 'Intimidate', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Brave Bird', 'Tailwind', 'Protect'] },
+				notes: 'Intimidate on entry, then Mega Staraptor sets Tailwind and hits with Close Combat and Brave Bird.',
+			},
+			{
+				set: { species: 'Arcanine-Hisui', item: 'Focus Sash', ability: 'Rock Head', nature: 'Adamant',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Flare Blitz', 'Head Smash', 'Extreme Speed', 'Protect'] },
+			},
+			{
+				set: { species: 'Gholdengo', item: 'Life Orb', ability: 'Good as Gold', nature: 'Modest',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Make It Rain', 'Shadow Ball', 'Nasty Plot', 'Protect'] },
+			},
+			{
+				set: { species: 'Milotic', item: 'Leftovers', ability: 'Competitive', nature: 'Calm',
+					sps: { hp: 32, def: 2, spd: 32 }, moves: ['Muddy Water', 'Hypnosis', 'Coil', 'Protect'] },
+				notes: 'Competitive punishes Intimidate with +2 SpA.',
+			},
+			{
+				set: { species: 'Rillaboom', item: 'Miracle Seed', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Wood Hammer', 'Grassy Glide', 'High Horsepower', 'Fake Out'] },
+			},
+		],
+	},
 ];
