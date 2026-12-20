@@ -71,6 +71,11 @@ async function waitForServer() {
     await page.waitForSelector('#opp-team .mon-chip');
     await page.click('#analyse-preview');
     await page.waitForSelector('#preview-results .card', { timeout: 240000 });
+    const previewEngine = /Rust engine/.test(await page.locator('#preview-results h2').innerText()) ? 'Rust' : 'TS';
+    const lead = await page.locator('#preview-results .recommend').innerText();
+    assert.match(lead, /Bring .+ and lead .+ \+ /, `preview recommends a bring and a lead: ${lead}`);
+    assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
+    console.log(`  preview [${previewEngine}]: ${lead}`);
     await page.click('[data-lead="0"]');
     await page.waitForSelector('#board-report .report-grid', { timeout: 30000 });
     assert.ok((await page.locator('#board-report .calc-block').count()) >= 4, 'damage panel shows matchups');

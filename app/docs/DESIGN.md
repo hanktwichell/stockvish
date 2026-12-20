@@ -68,7 +68,7 @@ The Team Finder shows the Teams project's work next to the engine's own (`src/da
 
 ## Two engines: Stockvish and the Engine project's simulator
 
-For Champions regulations, an **Engine** selector in the top bar switches **Best move** between the Engine project's simulator (the default, since it agrees with strong players more often: [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)) and Stockvish's own search. The Engine project's simulator is Rust compiled to WebAssembly (`engine/`). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
+For Champions regulations, an **Engine** selector in the top bar switches **Best move** and **Team preview** between the Engine project's simulator (the default, since it agrees with strong players more often: [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)) and Stockvish's own search. The Engine project's simulator is Rust compiled to WebAssembly (`engine/`). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
 
 **Position format.** The Engine reads a position the way its ladder bot does: the battle log as the player saw it plus the player's `|request|` (agreed with the Engine agent; their `best` op in `engine/docs/ENGINE.md`). Imported games have a real log. A board typed in by hand doesn't, so `src/engine/position-log.ts` writes one (`POST /api/engine-position`):
 
@@ -81,7 +81,9 @@ For Champions regulations, an **Engine** selector in the top bar switches **Best
 
 Its card ranks a replay's actual play the same way the TS card does. The benchmark runs the same worker in Node (`scripts/rust-host.cjs`, `src/engine/rust-host.ts`, `npm run benchmark -- --engine rust`), so both engines are scored on identical positions.
 
-What's not wired up yet: team preview and game review with the Rust engine. Its worker can do both, but the app's preview table and review grades need values the two engines report differently. The bundle also needs a CommonJS `module` global, so `web-src/engine-boot.js` defines one before loading it (reported to the Engine).
+**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). It costs two searches, about 3 s on Fast.
+
+What's not wired up yet: game review with the Rust engine. Its grades need per-choice values for the played move, which the worker's pruned `values` list doesn't always include. The bundle also needs a CommonJS `module` global, so `web-src/engine-boot.js` defines one before loading it (reported to the Engine).
 
 ## Static web build (`/app/`)
 
