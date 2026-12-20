@@ -246,3 +246,10 @@ button.link { background: none; border: none; color: #8fb3cc; padding: 0 4px; cu
 .bad-text { color: #f08a8a; }
 .test-team .team-strip { margin-top: 6px; }
 .good-text { color: #7fd69a; }
+.puzzle-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 10px 0; }
+.puzzle-option { text-align: left; padding: 10px 12px; }
+.puzzle-option.picked { outline: 2px solid #7cc4ec; }
+.speed-wrap { margin-top: 12px; }
+.speed-table { max-width: 560px; }
+.speed-table tr.mine-row td { background: rgba(127, 214, 154, 0.08); }
+[data-speed-mode].active { outline: 2px solid #7cc4ec; }

@@ -52,6 +52,7 @@
           </label>
           <button id="find-teams" class="primary">Find best teams</button>
           <button id="test-team" title="Test the team pasted under “Your team” in the Battle Assistant against this metagame">Test my team</button>
+          <select id="compare-with" title="Also test a saved team against the same metagame, side by side"></select>
           <button id="beat-team" title="Find teams built to beat the opponent's team in the Battle Assistant (e.g. an event winner you expect to face)">Beat their team</button>
         </div>
         <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
@@ -69,6 +70,7 @@
           <button id="replay-load">Load</button>
         </div>
         <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
+          <button id="puzzle-start" class="small" title="A turn from a random top-rated game: guess the play, then see how the engine and the player rate it">Puzzle: guess the play</button>
           <span class="muted small">or review a player's recent games:</span>
           <input id="player-name" class="player-name" placeholder="Showdown username" autocomplete="off">
           <select id="player-count" title="How many of their most recent games"><option value="3">3 games</option><option value="5" selected>5 games</option><option value="10">10 games</option><option value="20">20 games</option></select>
@@ -114,6 +116,15 @@
             </details>
           </div>
         </div>
+        <details id="speed-wrap" class="speed-wrap"><summary>Speed tiers <span class="muted small">— your team, theirs and the metagame's most used Pokémon</span></summary>
+          <div class="row small">
+            <button class="small" data-speed-mode="normal">Normal</button>
+            <button class="small" data-speed-mode="tw-mine">Your Tailwind</button>
+            <button class="small" data-speed-mode="tw-opp">Their Tailwind</button>
+            <button class="small" data-speed-mode="tr">Trick Room</button>
+          </div>
+          <div id="speed-tiers"></div>
+        </details>
         <div class="row">
           <button id="analyse-preview" class="primary">Analyse team preview (best bring &amp; lead)</button>
         </div>
