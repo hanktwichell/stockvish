@@ -148,7 +148,7 @@ function main() {
       date: info.start ? new Date(info.start * 1000).toISOString() : fs.statSync(path.join(dir, f)).mtime.toISOString(),
       version: null, arm: g.arm || null,
       result: g.result, turns: info.turns || g.turns, openSheets: !!g.ots, showdownReplay: g.replay || null,
-      us: {name: ourName, side: us, team: ourPaste().name, ratingBefore: rating ? rating.before : info.sides[us].rating,
+      us: {name: ourName, side: us, team: g.teamName ? String(g.teamName).replace(/^.*\//, '').replace(/^Team S \(ladder Snow\)$/, ourPaste().name) : ourPaste().name, ratingBefore: rating ? rating.before : info.sides[us].rating,
         ratingAfter: rating ? rating.after : null, preview: info.sides[us].preview, brought: info.sides[us].brought,
         leads: info.sides[us].leads, revealed: Object.values(info.sides[us].mons)},
       them: {name: 'Opponent', side: them, rating: info.sides[them].rating, preview: info.sides[them].preview,
@@ -183,7 +183,7 @@ function results(games) {
   const out = [];
   out.push('# Ladder results', '');
   out.push(`The engine plays the Pokémon Showdown ladder as two bots, ${bots.map(b => `**${b}**`).join(' and ')}: ` +
-    `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, both with team S, the best team we have. ` +
+    `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. ` +
     'Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, ' +
     'and each move sent 1-3 s after the request; the Version history says which engine played. Showdown never pairs two players from the same address, ' +
     'so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client\'s game files.', '');
@@ -227,7 +227,14 @@ function results(games) {
       out.push('');
     });
   }
-  out.push(`## Our team: ${team.name}`, '', '```', team.paste, '```', '');
+  out.push(`## Our teams`, '');
+  { const by = new Map();
+    for (const g of games) { const t = g.us.team || team.name, x = by.get(t) || {w: 0, l: 0}; if (g.result === 'win') x.w++; else if (g.result === 'loss') x.l++; by.set(t, x); }
+    out.push('| Team | Record | Win rate |', '|---|---|---|');
+    for (const [t, x] of [...by].sort((a, b) => (b[1].w + b[1].l) - (a[1].w + a[1].l)))
+      out.push(`| ${t} | ${x.w}-${x.l} | ${x.w + x.l ? Math.round(100 * x.w / (x.w + x.l)) + '%' : '–'} |`);
+    out.push(''); }
+  out.push('The rotation\'s pastes are in [`teams/showdown-teams.txt`](../teams/showdown-teams.txt). Team S:', '', '```', team.paste, '```', '');
   return out.join('\n');
 }
 

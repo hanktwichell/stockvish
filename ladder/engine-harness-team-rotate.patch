@@ -1,0 +1,32 @@
+224a225,233
+>       // --team-rotate: each search deals the next team from a shuffled deck of the file's teams
+>       if (this.opts.teams && this.opts.teams.length) {
+>         if (!this.deck || !this.deck.length) {
+>           this.deck = [...this.opts.teams];
+>           for (let i = this.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [this.deck[i], this.deck[j]] = [this.deck[j], this.deck[i]]; }
+>         }
+>         this.searchTeam = this.deck.pop();
+>         this.opts.team = this.searchTeam.sets;
+>       }
+271a281
+>     g.team = this.searchTeam || null;   // the team this game was searched with (--team-rotate)
+375c385
+<       battle: null, side, sideIndex, format: this.opts.format, team: this.opts.team, oppSheet: [],
+---
+>       battle: null, side, sideIndex, format: this.opts.format, team: (g.team && g.team.sets) || this.opts.team, oppSheet: [],
+478c488
+<       player: g.player.name || ''};
+---
+>       player: g.player.name || '', teamName: g.team ? g.team.name : (this.opts.teamName || null)};
+526a537
+>     else if (k === '--team-rotate') a.teamRotate = true;
+578a590,594
+>   let rotate = null;
+>   if (a.teamRotate) {
+>     rotate = teams.filter(x => { const p = validate(x.sets); if (p.length) console.error(`skipping ${x.name}: ${p.join('; ')}`); return !p.length; });
+>     console.log(`rotating ${rotate.length} teams: ${rotate.map(x => x.name).join(', ')}`);
+>   }
+584c600
+<   const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets});
+---
+>   const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets, teamName: t.name, teams: rotate});
