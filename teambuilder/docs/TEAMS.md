@@ -188,34 +188,42 @@ This departs from the exact 12-0 list, which ran Primarina; the original six is 
 
 ---
 
-## 4. Mega Tyranitar Sand — `teams/tyranitar-sand.txt`
+## 4. Mega Tyranitar Sand — `teams/tyranitar-sand.txt` *(rebuilt Dec 2026)*
+
+**Source:** Ryan Loseto's list, 4th of 280 (9-2) at VR December Challenge #1 (Reg M-D, 12 Dec 2026); the same six were 7-1 after eight rounds of December Challenge #2. We keep Mega Tyranitar, Mega Salamence, Excadrill and Rillaboom, and run **Specs Gholdengo** over Primarina and the **Grassy Seed Sneasler** over White Herb Coaching. The source list has no published Stat Points, so those four spreads are guessed (standard 2 / 32 / 32 or 32 / 32 / 2).
 
 **Identity:**
-- Mega Tyranitar sets sand. Sand Rush Excadrill (Focus Sash) then moves at 278 Speed, just above Regieleki, and Mega Tyranitar can Dragon Dance.
-- Mega Staraptor brings Intimidate and Tailwind, and Contrary Close Combat raises its defenses.
-- **Fake Out Sneasler** and **Life Orb Dragapult** deal with the physical attackers that wall sand (Rillaboom, Sneasler, Kingambit, Arcanine): Fake Out and Close Combat, and Will-O-Wisp from a Ghost that is immune to both.
-- Specs Gholdengo hits from the back.
-- Tyranitar can also win the weather war against Charizard-Y's sun and Froslass's snow: whichever weather is set last stays.
+- Mega Tyranitar sets sand and can Dragon Dance; Sand Rush Excadrill (Focus Sash) then moves at double Speed.
+- Special Mega Salamence (Aerilate Hyper Voice, Draco Meteor) brings Intimidate and Tailwind, so the slow Tyranitar is covered outside sand too.
+- Rillaboom's Fake Out and Grassy Terrain fire Sneasler's Grassy Seed on turn 1: +1 Def, and Unburden doubles its Speed (140 → 280).
+- Specs Gholdengo is immune to Fake Out and Close Combat and spreads Make It Rain into the Fairies and Froslass.
 
-**Rebuilt for the strong lists (Dec 2026).** The original exact list (with Sinistcha and Milotic) won 59% against the weakest half of the gauntlet but only 41–45% against the strongest eight lists. Every legal swap of Milotic, Sinistcha, Gholdengo and Staraptor for a set from the gauntlet, our teams and the extra meta sets was screened (180 teams). The best were then replayed under all six pilots.
-- **Dragapult (for Sinistcha) + Fake Out Sneasler (for Milotic)** won 58.2% and 57.8% against the strongest half on two independent seed pairs, against 44.5% and 43.1% for the original, without losing anything against the weak half.
-- The runners-up: Sneasler + Rillaboom (54.9%), and Rillaboom + Sneasler (53.6%).
-- The spread search then made Mega Staraptor (Adamant 32 HP / 17 Def / 17 SpD) and Sneasler (Adamant 32 HP / 32 Def) bulky, for another +3 against both halves. Contrary Close Combat makes bulk compound on Staraptor, and Unburden after White Herb doubles Sneasler's uninvested 140 Speed.
-- This is no longer the exact list that went 11-0: two of the six are changed, so the real-world evidence applies only to the sand core.
+**Why it was rebuilt.** The previous build (Tyranitar, Excadrill, Gholdengo, Fake Out Sneasler, Life Orb Dragapult, Mega Staraptor) scored 63.2% against the 17-list gauntlet it was tuned on, but only 45.4% against eight newer online Reg M-D lists. It was overfit to the gauntlet. Two member searches, one from it and one from Loseto's list, ranked every single swap on the gauntlet plus those eight lists. The four best builds were then played against 22 lists neither search had used (official top cuts and top 16s, VR December Challenge and Maddo's Cup; 72 games × 3 seeds per pairing, pilot pool):
+
+| Build | Gauntlet (17) | Online M-D lists (8) | Unseen (22) |
+|---|---|---|---|
+| **This build** | 63.1 | 60.2 | **59.7** |
+| Old build (Staraptor / Dragapult / Fake Out Sneasler) | 63.2 | 45.4 | 58.1 |
+| Old build + Mega Golisopod over Staraptor | 61.5 | 62.7 | 57.2 |
+| … and Scarf Garchomp over Gholdengo | 61.5 | 65.1 | 58.2 |
+
+On the unseen lists the builds are close (a 1.6-point lead), so the case for this one is that it is the only build at or near the top on every set. The source list is one of the 22 unseen lists; this build scores 58% against it. Details: `results/members/sand-from-q09.md`, `results/members/sand-from-current.md`, `results/candidates/sand-final2.md`.
+
+The Engine's simulator (a separate engine that matches Showdown) rated the old build 75% against the gauntlet with its search player, the best of our teams. It has not yet played this build or the newer lists; that check is queued.
 
 **Key numbers**
-- Mega Tyranitar Knock Off OHKOs Mega Raichu-Y. After one Dragon Dance (134 Spe → 201) it outspeeds max-Speed Mega Raichu-Y, and in sand it takes only 57–67% from Primarina Moonblast.
-- Excadrill High Horsepower OHKOs Mega Raichu-Y and does 82–97% to Shuca Heatran.
-- Mega Staraptor Brave Bird OHKOs Sneasler and AV Rillaboom; Close Combat OHKOs Kingambit. Bulky, it takes 15–18% from Grassy Glide and 33–39% from Shuca Heatran's Heat Wave; Mega Raichu-Y Zap Cannon still OHKOs it.
-- Sneasler (no Attack investment) Close Combat still OHKOs Life Orb Kingambit and Incineroar (88%) and does 91–107% to Shuca Heatran. It takes only 29–35% from an opposing Sneasler's Close Combat.
-- Life Orb Dragapult (213 Speed) Draco Meteor OHKOs Mega Salamence and Life Orb Garchomp; Shadow Ball does 85–100% to Specs Gholdengo.
-- Specs Make It Rain OHKOs Mega Floette and 2HKOs Primarina and Rillaboom (spread).
+- Mega Tyranitar Knock Off OHKOs Mega Raichu-Y in sand (113–134%).
+- Excadrill High Horsepower does 89–106% to Shuca Heatran in sand.
+- Mega Salamence Draco Meteor OHKOs Life Orb Garchomp (130–154%) and Life Orb Regidrago (114–135%); spread Hyper Voice does 35–42% to Regieleki.
+- Specs Gholdengo spread Make It Rain OHKOs Mega Floette (108–126%) and Mega Froslass (173–205%).
+- Grassy Seed Sneasler Close Combat (no Speed investment, 32 Atk) OHKOs Sitrus Incineroar (144–171%), Shuca Heatran in Grassy Terrain (109–128%) and Life Orb Kingambit.
+- Danger: Life Orb Garchomp's spread Earthquake does 134–158% to Excadrill (Focus Sash holds only from full HP), and its Stomping Tantrum does 68–81% to Mega Tyranitar in sand.
 
 **Leads**
-- *Default:* **Tyranitar + Excadrill** (immediate sand, Protect + Rock Slide / High Horsepower).
-- *Vs Fake Out / Rillaboom / Sneasler leads:* **Sneasler + Tyranitar** or **Sneasler + Dragapult**. Fake Out the biggest threat while Tyranitar Dragon Dances, or Dragapult burns it.
+- *Default:* **Tyranitar + Excadrill** for immediate sand, or **Rillaboom + Sneasler** to fire the seed with Fake Out support.
+- *Vs Fake Out / Trick Room:* Rillaboom Fake Out back, Salamence Tailwind behind it.
 
-**Watch out for:** Mega Raichu-Y (Zap Cannon OHKOs Staraptor; Focus Blast hits Tyranitar and Excadrill) and Close Combat on Tyranitar (4×). Burn the physical attackers early.
+**Watch out for:** Close Combat on Tyranitar (4×) and Excadrill (2×), spread Earthquake into Tyranitar and Excadrill together, and opposing weather setters (Charizard-Y, Mega Froslass, Pelipper): whichever weather is set last stays.
 
 ---
 
