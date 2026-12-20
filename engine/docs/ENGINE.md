@@ -562,3 +562,11 @@ See the log at the end of this file.
     which sd_arena's player doesn't, so the sim tests understate the ladder player a little.
   - On a loaded machine, the search's first pass (every pair twice: rows × columns × guesses, about 55,000 turns
     with 4 guesses) can overrun a short budget: 1.2-1.6 s against 120 ms. At 2 s it fits.
+  - Two variants of C, 80 games each against C in Showdown: `pick=br` (the choice worth most against the
+    predicted play, instead of the likeliest) 39-41, and `pvpick=max` (the likeliest team preview too) 39-41.
+    Neither helps; C stays as it is.
+  - C's decision times through the ladder's own player (`harness/engine_player.js`, closed-sheet inference
+    included), on a loaded machine: moves 2.0-2.2 s, team preview 2.6 s, all inside the 1-3 s window.
+  - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
+    features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
+    and a whole turn about 5%: not worth giving up a portable binary now.
