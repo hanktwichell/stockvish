@@ -46,22 +46,26 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Engine v1.2 (in progress, Dec 20)
+## Engine v1.2 (ready, Dec 20; commit f732bc5)
 
 **Versions (the owner, Dec 20).** The engine playing on Showdown now is **v1.1**: the A|C A/B on Stockvishy
 since 17:10 UTC, built from main at 1f312c4. Any change to that engine or its weights makes **v1.2**; nothing
 changes v1.1 while it plays. Changes to logging, docs or tools that don't change a decision keep the version.
 
 Ladder versions: 1.0 played `eng:800:cts` (32-7, rating 1541); 1.1 is the A/B of 1.0 against C
-(`eng:2000:cts:pv=2400:pick=max`, the M-D value network and human policy), started on the owner's go-ahead (Dec 20,
-evening; the integrator runs it, target 1,000 games). What is built from here is engine v1.2. A candidate goes to the ladder only once it
-beats C in Showdown (closed sheets, held-out ladder teams). Under way:
+(`eng:2000:cts:pv=2400:pick=max`, the M-D value network and human policy). From 19:46 Stockvishy played the
+team builder's six heuristic pilots (13-31 in their first 44 games, rating 1587 to 1136).
 
-- Teams with the C engine on both sides, 160 games each against the same held-out ladder teams (seed 91): S
-  104-56 (65.0%), the Teams agent's earlier sand build 100-60, floette-goodstuff 100-60. None separates from S.
-- S's weak matchups: S against all 2,345 held-out ladder teams (search 20 ms), grouped by the species the
-  opponent brings, to find where its losses come from (preview and bring choices, or the team).
-- The newest M-D Bo3 replays, to refit the human policy and the value network on more games.
+v1.2, sent to the integrator to freeze (specs in docs/ENGINE.md, Dec 20 log):
+- **Per-opponent memory** (`mem=FILE`): sets, picks and leads of players met before with the same team; their
+  preview history feeds the preview search.
+- **Adaptive prior** (`ad`), one belief per game, carried between games by the memory.
+- **The six player archetypes on the engine** (`style=greedy|lookahead|minimax|aggressive|cautious|erratic`),
+  in place of the heuristic pilots. Each beats its heuristic pilot in Showdown's sim (cautious 34-6,
+  erratic 34-6, lookahead 31-9, aggressive 30-10, greedy 29-11, minimax 25-15).
+- Against C on the same four repeat opponents in Showdown's sim (200 games each): 148-52 against 136-64. In
+  our sim the adaptive prior beats the fixed one head to head 170-130, and cuts a best responder's score from
+  65.5% to 54.7%.
 
 ## Next steps
 

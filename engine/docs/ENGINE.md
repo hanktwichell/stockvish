@@ -683,3 +683,17 @@ See the log at the end of this file.
   build 98-62 (61.3%). S stays. At search:20 over 22 holdout lists (440 games a team): old sand 0.661, S 0.643, new
   sand 0.614 (each +-0.045): the cheap player ranks them differently, inside its noise. bench/teams_rr/ has the
   round robins.
+- Dec 20, evening: what the exploit queue and the archetype tests found (our sim, 40 ms, held-out ladder teams).
+  - Against the exploiter that best-responds to the engine: `hp=0.9:max` 0.345, `hp=0.9:ad:max` 0.453,
+    `hp=0.5:max` 0.458; drawing from the mix, 0.330 and with `ad` 0.492.
+  - Against the human bots: `max` 0.950 (sampled) / 0.885 (its likeliest), `ad:max` 0.960 / 0.865, `hp=0.5:max`
+    0.945 / 0.840.
+  - Head to head: `ad:max` beats `max` 170-130 (+47 Elo). The equilibrium with no human prior (`hp=0:max`, the
+    minimax style) beats `hp=0.9:max` 193-107 (+102) and the human bot 0.927.
+  - Leaning on the human model wins against people who play like the model and loses to anyone who plays
+    better. The adaptive prior gets most of both; it is in every v1.2 spec.
+  - The human model predicts strong players better than weak ones (fresh M-D replays by the side's rating, top-1
+    per Pokémon: under 1100 36.6%, 1100-1250 36.9%, 1250-1400 37.9%, 1400+ 40.6%; log loss 1.68 to 1.56). It
+    isn't why the engine misjudges 1400+ players on the ladder, so there is no rating-split refit.
+  - The newest replay fetch (19,829 games, 16,544 with both ratings) overlaps the training set almost entirely
+    (14,347 of 14,997 games): no refit from it.
