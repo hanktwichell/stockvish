@@ -567,6 +567,8 @@ See the log at the end of this file.
     Neither helps; C stays as it is.
   - C's decision times through the ladder's own player (`harness/engine_player.js`, closed-sheet inference
     included), on a loaded machine: moves 2.0-2.2 s, team preview 2.6 s, all inside the 1-3 s window.
+  - C with 8 guesses at the hidden sets (`d8`) instead of 4, 80 games against C in Showdown: 44-36 (55%, CI
+    44-65, +35 Elo, -41 to +111). Not significant; C stays at 4 until a replication says otherwise.
   - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
     features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
     and a whole turn about 5%: not worth giving up a portable binary now.
