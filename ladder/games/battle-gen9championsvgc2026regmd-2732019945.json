@@ -1,0 +1,144 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732019945",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T19:49:57.000Z",
+ "version": "pilots",
+ "arm": "aggressive",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732019945",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Team B (run3 built-02)",
+  "ratingBefore": 1204,
+  "ratingAfter": 1189,
+  "preview": [
+   "Milotic",
+   "Indeedee-F",
+   "Dragonite",
+   "Basculegion",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Basculegion",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet",
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1357,
+  "preview": [
+   "Salamence",
+   "Primarina",
+   "Rillaboom",
+   "Regidrago",
+   "Sneasler",
+   "Heatran"
+  ],
+  "brought": [
+   "Salamence",
+   "Regidrago",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Salamence",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Double-Edge",
+     "Protect"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:aggressive",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": null
+}
