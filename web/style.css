@@ -109,3 +109,33 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .recommend { font-size: 15px; }
 .recommend b { color: #9fc8ff; }
 .problems { color: var(--warn); font-size: 12px; margin-top: 6px; }
+
+/* Live damage & speed panel */
+.report { margin: 12px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); padding: 8px 12px; }
+.report > summary { cursor: pointer; font-weight: 600; }
+.report-grid { display: grid; grid-template-columns: minmax(260px, 1fr) 3fr; gap: 18px; align-items: start; }
+@media (max-width: 1000px) { .report-grid { grid-template-columns: 1fr; } }
+.report table { border-collapse: collapse; width: 100%; }
+.report td, .report th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.report th { font-weight: 500; font-size: 12px; color: var(--muted); }
+.report .num { text-align: right; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.dot.me { background: #7cc4ec; }
+.dot.opp { background: #e0505a; }
+.calc-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.calc-block { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--panel); }
+.calc-block.me { border-left: 3px solid #7cc4ec; }
+.calc-block.opp { border-left: 3px solid #e0505a; }
+.calc-head { margin-bottom: 4px; }
+.tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 9px; background: #2f3d4d; color: #cfe3f3; font-weight: 500; }
+.dmg { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px; }
+.dmg .range { display: inline-block; min-width: 86px; padding: 0 4px; border-radius: 4px;
+  background: linear-gradient(90deg, rgba(124,196,236,.28) var(--w), transparent var(--w)); }
+.dmg.maybe .range { background: linear-gradient(90deg, rgba(214,162,42,.35) var(--w), transparent var(--w)); }
+.dmg.kill .range { background: linear-gradient(90deg, rgba(224,80,90,.45) var(--w), transparent var(--w)); }
+.ko { font-size: 11px; color: var(--warn); margin-left: 4px; }
+.ko.sure { color: #ff8a8f; font-weight: 700; }
+.eff { font-size: 10px; margin-left: 4px; padding: 0 3px; border-radius: 3px; }
+.eff.se { color: #9be39b; }
+.eff.nve { color: var(--muted); }
+.nowrap { white-space: nowrap; }

@@ -358,10 +358,18 @@ function renderBoard() {
     ${renderSide('mine')}
   </div>`;
   bindBoard();
+  refreshReport();
 }
 
 function bindBoard() {
   const root = $('#board');
+  if (!root.dataset.reportBound) {
+    root.dataset.reportBound = '1';
+    root.addEventListener('change', () => refreshReport());
+    root.addEventListener('input', e => { if (e.target.type === 'range') refreshReport(); });
+    $('#report-wrap').addEventListener('toggle', () => refreshReport());
+    $('#lead-turn').addEventListener('change', () => refreshReport());
+  }
   $$('.mon', root).forEach(card => {
     const side = card.dataset.side, i = Number(card.dataset.i);
     const m = S.board[side].mons[i];
@@ -480,6 +488,61 @@ function engineBoard() {
     }),
   });
   return { formatId: S.format, sheets: S.sheets, leadTurn: b.leadTurn, turn: b.turn, field: b.field, mine: side('mine', S.my.team), opp: side('opp', S.opp.team) };
+}
+
+// ---- Live damage & speed panel ----
+let reportSeq = 0;
+const refreshReport = debounce(async () => {
+  if (!S.board || !$('#report-wrap').open) return;
+  const seq = ++reportSeq;
+  $('#report-status').textContent = 'updating…';
+  try {
+    const r = await api('/api/report', { board: engineBoard() });
+    if (seq !== reportSeq) return;
+    $('#board-report').innerHTML = renderReport(r);
+    $('#report-status').textContent = '';
+  } catch (e) {
+    if (seq !== reportSeq) return;
+    $('#report-status').textContent = '— ' + e.message;
+  }
+}, 300);
+
+function renderReport(r) {
+  const sideName = s => s === 0 ? 'me' : 'opp';
+  const speedRows = r.speed.map((e, i) => `<tr class="${sideName(e.side)}"><td class="num">${i + 1}</td><td class="nowrap"><span class="dot ${sideName(e.side)}"></span>${esc(e.species)}</td>
+    <td class="num">${e.speed}</td>
+    <td class="small">${[e.megaSpeed ? `Mega: ${e.megaSpeed}` : '', e.maxSpeed ? `up to ${e.maxSpeed}` : '', ...e.priority.map(p => `${esc(p.move)} ${p.priority > 0 ? '+' : ''}${p.priority}`)].filter(Boolean).join(' · ')}</td></tr>`).join('');
+  const groups = new Map();
+  for (const c of r.calcs) {
+    const key = `${c.attackerSide}|${c.attacker}|${c.variant}`;
+    if (!groups.has(key)) groups.set(key, { side: c.attackerSide, attacker: c.attacker, variant: c.variant, defs: [] });
+    groups.get(key).defs.push(c);
+  }
+  const cell = (l, hp) => {
+    if (!l) return '<td class="muted">—</td>';
+    if (!l.effectiveness && !l.max) return '<td class="muted">immune</td>';
+    const ko = l.ko >= 100 ? '<span class="ko sure">KO</span>' : l.ko > 0 ? `<span class="ko">${l.ko}% KO</span>` : '';
+    const eff = l.effectiveness >= 2 ? `<span class="eff se">×${l.effectiveness}</span>` : l.effectiveness > 0 && l.effectiveness < 1 ? `<span class="eff nve">×${l.effectiveness}</span>` : '';
+    return `<td class="dmg ${l.ko >= 100 ? 'kill' : l.ko > 0 ? 'maybe' : ''}"><span class="range" style="--w:${Math.min(100, (l.max / Math.max(1, hp)) * 100)}%" title="${l.min}–${l.max}% of max HP; the bar is against current HP">${l.min}–${l.max}%</span> ${ko}${eff}${l.note ? `<span class="muted small"> ${esc(l.note)}</span>` : ''}</td>`;
+  };
+  const blocks = [...groups.values()].map(g => {
+    const moves = [...new Set(g.defs.flatMap(d => d.lines.map(l => l.move)))];
+    const tag = g.variant === 'mega' ? '<span class="tag">if Mega</span>' : g.variant === 'tera' ? '<span class="tag">if Tera</span>' : '';
+    return `<div class="calc-block ${sideName(g.side)}"><div class="calc-head"><span class="dot ${sideName(g.side)}"></span><b>${esc(g.attacker)}</b> ${tag}</div>
+      <table><tr><th></th>${g.defs.map(d => `<th>→ ${esc(d.defender)} <span class="muted small">${d.defenderHp}%</span></th>`).join('')}</tr>
+      ${moves.map(mv => `<tr><td class="small">${esc(mv)}${g.defs[0].lines.find(l => l.move === mv)?.spread ? ' <span class="muted">(spread)</span>' : ''}</td>${g.defs.map(d => cell(d.lines.find(l => l.move === mv), d.defenderHp)).join('')}</tr>`).join('')}
+      </table></div>`;
+  });
+  return `<div class="report-grid">
+    <div><h3>Speed order${r.trickRoom ? ' <span class="tag">Trick Room: slowest first</span>' : ''}</h3>
+      <table class="speed">${speedRows}</table>
+      ${r.notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join('')}
+      ${r.assumed.length ? `<p class="muted small">Assumed: ${r.assumed.map(a => `${esc(a.species)} @ ${esc(a.item || 'no item')} (${esc(a.nature)}, ${a.spe} Spe)`).join('; ')}</p>` : ''}
+    </div>
+    <div><h3>Damage <span class="muted small">(after current boosts, field and effects; no crits)</span></h3>
+      <div class="calc-blocks">${blocks.join('') || '<p class="muted">No damaging moves on the field.</p>'}</div>
+    </div>
+  </div>`;
 }
 
 async function bestMove() {

@@ -102,6 +102,21 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   - Uses the largest-sample month among the 6 most recent, at the highest rating cutoff whose file is at least min(1.5 MB, 50% of the largest).
   - New regulations with no stats yet borrow the previous regulation's stats.
 
+## Damage & speed panel
+
+`src/engine/report.ts`, served by `POST /api/report`.
+
+- **Why synchronous:** it takes about 20–40 ms, so it skips the job queue and refreshes on every board edit. Edits are debounced by 300 ms, and stale responses are dropped by a sequence number.
+- **What's computed:** world 0 of the closed-sheet worlds, which holds the most likely sets. Damage comes from the same `estimateDamage` the search uses, so the panel and the engine never disagree.
+- **Mega and Tera variants:**
+  - A Mega variant clones the battle and runs Showdown's own Mega Evolution. Ability changes (Drought, Mega Launcher...) and stat changes then apply, including the new speed for that turn.
+  - Tera uses `estimateDamage`'s `tera` flag.
+- **Damage bars:** they show the max roll against the target's **current** HP, so a full red bar means a KO. The numbers stay as % of max HP, matching how players read calcs.
+- **Closed sheets:**
+  - Each opponent also gets an "up to" Speed: max Speed investment plus a +Spe nature, with the same item, boosts and field.
+  - The assumed sets are listed, so the user knows what the numbers rest on.
+- **KO blockers:** a KO blocked by Focus Sash, Sturdy or a Substitute is labelled with the reason.
+
 ## Board effects
 
 These can be edited per active Pokémon, under **Effects**:

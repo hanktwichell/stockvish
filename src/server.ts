@@ -12,6 +12,7 @@ import { loadUsage } from './data/usage.ts';
 import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts';
 import { findTeams } from './engine/teamfinder.ts';
 import { analysePreview } from './engine/preview.ts';
+import { boardReport } from './engine/report.ts';
 import { bestMove } from './engine/search.ts';
 import { getPool } from './engine/pool.ts';
 import { toID, type PokemonSet } from './ps.ts';
@@ -152,6 +153,12 @@ async function api(req: http.IncomingMessage, res: http.ServerResponse, url: URL
     const board: Board = body.board;
     const job = startJob('move', prog => bestMove(board, body.quality, prog));
     return send(res, 200, { id: job.id });
+  }
+  if (req.method === 'POST' && p === '/api/report') {
+    // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.
+    const body = await readBody(req);
+    const board: Board = body.board;
+    return send(res, 200, boardReport(board, await factoryFor(board.formatId)));
   }
   const m = /^\/api\/jobs\/([\w-]+)$/.exec(p);
   if (req.method === 'GET' && m) {

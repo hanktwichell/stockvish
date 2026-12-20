@@ -8,6 +8,7 @@ import { loadUsage } from '../src/data/usage.ts';
 import { SetFactory, exportTeam, validateTeam } from '../src/data/sets.ts';
 import { analysePreview } from '../src/engine/preview.ts';
 import { bestMove } from '../src/engine/search.ts';
+import { boardReport } from '../src/engine/report.ts';
 import { getPool } from '../src/engine/pool.ts';
 import type { Board } from '../src/engine/types.ts';
 
@@ -48,6 +49,10 @@ const board = (sheets: 'open' | 'closed'): Board => ({
   mine: { mons: [...pick.lead, ...pick.back].map(n => mine.find(s => s.species === n)!).map((set, i) => ({ species: set.species, set, hp: 100, slot: i < 2 ? i as 0 | 1 : null, brought: true })) },
   opp: { mons: theirs.map(set => ({ species: set.species, set: sheets === 'open' ? set : undefined, hp: 100, slot: opp.lead.includes(set.species) ? opp.lead.indexOf(set.species) as 0 | 1 : null })) },
 });
+const report = boardReport(board('closed'), factory);
+assert.equal(report.speed.length, 4, 'speed order lists all four actives');
+assert.ok(report.calcs.length >= 8 && report.calcs.every(c => c.lines.every(l => l.max >= l.min)), 'damage calcs for every matchup');
+console.log(`Report: ${report.calcs.length} matchups, fastest ${report.speed[0].species} (${report.speed[0].speed})`);
 for (const sheets of ['open', 'closed'] as const) {
   const r = await bestMove(board(sheets), 'fast');
   assert.ok(r.best.length > 0, 'search returns moves');

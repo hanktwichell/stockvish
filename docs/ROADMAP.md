@@ -9,25 +9,28 @@ This is a living plan. Move items between sections as they land or get repriorit
 - Best move for any board state, with open or closed team sheets, a Nash mix and win chances.
 - Board effects: Encore, Substitute, Perish Song, Taunt, Disable, confusion, Leech Seed, Salt Cure, Yawn, Throat Chop, charging two-turn moves and recharge. All are enforced by the engine.
 - Stockvish branding: logo A in the header, icon B as favicon, Apple touch icon and installable PWA.
+- Live **Damage & speed** panel under the board:
+  - Every active matchup, with damage ranges, KO chances and "if Mega" / "if Tera" variants.
+  - The speed order, with Mega Speed, closed-sheet max Speed, priority moves and ties.
 
 ## Next up
 
-1. **Live damage and speed panel under the board.**
-   - For the current board, list every active matchup with its damage range and KO chance, plus the turn's speed order (Trick Room, Tailwind, priority and paralysis included).
-   - Reuses `calc.ts`. Only needs a cheap synchronous endpoint, no job.
-   - Why: players check calcs constantly, and this makes the engine's reasoning visible.
-2. **Import a Showdown replay or battle log to fill the board.**
+1. **Import a Showdown replay or battle log to fill the board.**
    - Paste a replay URL or the raw log, then pick a turn. The board is filled with HP, status, boosts, field, revealed sets and effects.
    - The replay search API (`replay.pokemonshowdown.com/search.json`) is reachable.
    - Why: typing a mid-game board by hand is the main friction in the Battle Assistant.
-3. **Benchmark against high-rated replays.**
+2. **Benchmark against high-rated replays.**
    - For each turn in top-ladder replays, ask how often the engine's top play, or its top 3, matches what the winner clicked.
    - Track this number per release, and use it to tune the eval weights (volatile multipliers, threat weight).
-4. **Promote the Playwright UI flow into `test/`.**
+3. **Promote the Playwright UI flow into `test/`.**
    - Behind a flag, so `npm test` stays fast.
 
 ## Later
 
+- **Damage panel follow-ups:**
+  - Crit and min/max-roll toggles.
+  - Calcs against the opponent's bench, for switch-ins.
+  - Let a user pin an opponent's set for the whole match.
 - **More board effects:** Torment, Heal Block, Destiny Bond, Imprison, Ally Switch's protect counter, Commander, Wide Guard / Quick Guard history, Focus Energy, Laser Focus, and partial trapping (Whirlpool, Fire Spin) with turns.
 - **Two-turn lookahead** for the top candidate plays. This matters most for Perish Song endgames, Trick Room turn counts and Protect stalling.
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.

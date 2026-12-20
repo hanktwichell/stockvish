@@ -60,6 +60,10 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - **Effects** (per active Pokémon): Encore (move + turns), Substitute (HP left), Perish Song count, Taunt and Disable (move + turns), confusion, Leech Seed, Salt Cure, drowsy from Yawn, Throat Chop, charging a two-turn move (with target), and must recharge. The engine enforces these: an Encored Pokémon can only use its Encored move, Taunt and Disable remove moves, a charging Pokémon is locked in, and Perish Song faints at 0.
 
    Keep **Lead turn** ticked on turn 1 so switch-in effects (Intimidate, weather, terrain) are applied for you.
+   The **Damage & speed** panel under the board updates as you edit:
+   - Every active matchup, with damage ranges and KO chances, plus what changes if a Pokémon Mega Evolves or Terastallizes.
+   - The turn's speed order (Tailwind, Trick Room, paralysis and Mega Speed included), with priority moves and speed ties.
+   - Under closed sheets, it also shows how fast each opponent could be.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
 
 What the numbers mean:
@@ -78,6 +82,7 @@ What the numbers mean:
 | Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |
 | Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility, volatile effects, and the move restrictions they cause. |
 | Damage | `src/engine/calc.ts` | Runs Showdown's damage formula with a fixed roll and no crits, so every modifier applies. |
+| Damage & speed panel | `src/engine/report.ts` | Calcs for every active matchup (with Mega/Tera variants) and the speed order, fast enough to refresh on every edit. |
 | Evaluation | `src/engine/eval.ts` | Scores a position: remaining HP and status, boosts, immediate KO threats (with speed order), speed control, screens, Tera in reserve. |
 | Heuristic player | `src/engine/policy.ts` | A fast rule-and-damage-based player used for playouts and as the default opponent. |
 | Move search | `src/engine/search.ts` | For each scenario: enumerate both sides' joint actions, screen them by simulation, build a payoff matrix, solve for the Nash equilibrium, expand it with best responses, then play out the top options for win chances. |
