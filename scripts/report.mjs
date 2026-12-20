@@ -119,6 +119,7 @@ for (const id of ours) {
 const HOLDOUTS = [
 	['holdout', 'Holdout test: new online tournament lists', 'Reg M-D lists from large online events after the gauntlet was fetched'],
 	['holdout-official', 'Holdout test: official Play! Pokémon event teams', 'top-cut teams from official Play! Pokémon events (Latin America International, Stuttgart and Las Vegas Regionals, Buenos Aires Special; Nov–Dec 2026, played under Reg M-C, whose teams are all legal in M-D)'],
+	['holdout-extra', 'Holdout test: more official top-16 and VR December Challenge teams', 'more teams: official top-16 finishers (Las Vegas, Stuttgart, Buenos Aires; Reg M-C) and VR December Challenge #1 and Maddo\'s Cup #14 top finishers (Reg M-D)'],
 ];
 for (const [set, title, what] of HOLDOUTS) {
 	const HOF = path.join(ROOT, `results/${set}.json`);

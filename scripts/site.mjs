@@ -66,7 +66,7 @@ const data = {
 	field: Object.fromEntries(R.pilotNames.map(p => [p, +(teams.reduce((a, t) => a + t.pilots[p], 0) / teams.length).toFixed(1)])),
 	teams, gauntlet,
 	// Out-of-sample checks (scripts/holdout.mjs): every team against lists nothing was tuned on.
-	holdouts: [['holdout', 'New online tournament lists'], ['holdout-official', 'Official Play! Pokémon event teams']].map(([set, title]) => {
+	holdouts: [['holdout', 'New online tournament lists'], ['holdout-official', 'Official Play! Pokémon event teams'], ['holdout-extra', 'More official top-16 and VR December Challenge teams']].map(([set, title]) => {
 		const f = path.join(ROOT, `results/${set}.json`);
 		if (!fs.existsSync(f)) return null;
 		const H = JSON.parse(fs.readFileSync(f, 'utf8'));

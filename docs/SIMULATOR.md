@@ -73,7 +73,8 @@ evidence from a model, with the limits listed below.
 ## What is not modeled (known gaps)
 
 - **Missing moves and abilities used in the meta:** Commander (Dondozo and Tatsugiri), Ally Switch, Instruct. Gauntlet sets avoid these moves.
-- **Missing abilities:** Trace before Mega Evolution, Emergency Exit, Illusion, Imposter, Disguise, Weak Armor, and several rarely used abilities. An ability that isn't modeled does nothing.
+- **Missing abilities:** Trace before Mega Evolution, Emergency Exit, Illusion, Imposter, Disguise, Weak Armor, Toxic Debris, Unnerve, and several rarely used abilities.
+- **Other gaps seen in tournament teams:** Fling (does nothing; King's Rock Whimsicott uses it to flinch), Psychic Noise's heal block, Beat Up into a Rage Fist partner. An ability that isn't modeled does nothing.
 - **Accuracy and evasion:** accuracy is the move's base value plus No Guard and weather exceptions only. Accuracy and evasion stat stages are ignored.
 - **Players:** hidden information is ignored. Both pilots can see the opponent's full sets, just as team preview plus open team lists does in practice. Neither pilot models what the opponent is thinking or reads them across turns.
 
