@@ -1,0 +1,183 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2731958742",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T17:10:52.000Z",
+ "version": "1.1",
+ "arm": "B",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731958742",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1134,
+  "ratingAfter": 1154,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1067,
+  "preview": [
+   "Incineroar",
+   "Meowscarada",
+   "Luxray",
+   "Meowstic-F",
+   "Perrserker",
+   "Zangoose"
+  ],
+  "brought": [
+   "Incineroar",
+   "Luxray",
+   "Zangoose"
+  ],
+  "leads": [
+   "Incineroar",
+   "Luxray"
+  ],
+  "revealed": [
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Luxray",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Zangoose",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:800:cts|eng:2000:cts:pv=2400:pick=max:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3426",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.969",
+    "oppbring {\"mons\":[{\"name\":\"Incineroar\",\"lead\":0.192,\"bring\":0.393},{\"name\":\"Meowscarada\",\"lead\":0.296,\"bring\":0.670},{\"name\":\"Luxray\",\"lead\":0.322,\"bring\":0.656},{\"name\":\"Meowstic-F\",\"lead\":0.546,\"bring\":0.858},{\"name\":\"Perrserker\",\"lead\":0.317,\"bring\":0.707},{\"name\":\"Zangoose\",\"lead\":0.328,\"bring\":0.715}],\"leads\":[{\"lead\":[\"Luxray\",\"Meowstic-F\"],\"p\":0.164},{\"lead\":[\"Meowstic-F\",\"Zangoose\"],\"p\":0.131},{\"lead\":[\"Meowstic-F\",\"Perrserker\"],\"p\":0.106},{\"lead\":[\"Meowscarada\",\"Meowstic-F\"],\"p\":0.088},{\"lead\":[\"Meowscarada\",\"Perrserker\"],\"p\":0.071}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2346",
+     "p": 0.592
+    },
+    {
+     "choice": "team 3426",
+     "p": 0.289
+    },
+    {
+     "choice": "team 1346",
+     "p": 0.118
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 1 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 61304 rows 79 cols 97 dets 4 value 0.954 time 2754 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1 mega, move 1 2",
+     "p": 0.729
+    },
+    {
+     "choice": "move 2 1 mega, move 1 2",
+     "p": 0.162
+    },
+    {
+     "choice": "move 1 1 mega, move 1 2",
+     "p": 0.107
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 64313 rows 61 cols 71 dets 4 value 0.998 time 2044 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 1
+    }
+   ]
+  }
+ ]
+}
