@@ -9,6 +9,9 @@
 //   noinfer    CTS without harness/infer.js (the engine fills unknowns from usage alone)
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
+//   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
+//   pick=mix|max|br   how the move is taken from the search; pvpick=mix|max the same for team preview
+//   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
 // e.g. engine:500:cts:t2, stub-cts, eng:300:ots:t1 (agent 1's tools/engine_player.js syntax works too).
 // The binary is $VGC_ENGINE, else target/release/engine (or target/release/vgc-engine).
 //
@@ -280,6 +283,12 @@ function enginePlayer(o = {}) {
       stats.engine++;
     }
     m.sb.chose(request, choice);
+    // what the engine thought, per decision, for the game's record (the ladder client saves ctx.memo.thinking)
+    const turnLine = (ctx.log() || []).filter(l => l.startsWith('|turn|')).pop();
+    (m.thinking ||= []).push({turn: turnLine ? +turnLine.slice(6) : 0, preview: !!request.teamPreview, choice,
+      engine: !why, why: why || undefined, info: m.lastInfo || [], policy: m.lastPolicy || null});
+    m.lastInfo = null;
+    m.lastPolicy = null;
     if (o.onDecision) o.onDecision({ctx, request, choice, fromEngine: !why, why, policy: m.lastPolicy, info: m.lastInfo});
     return choice;
   }
@@ -294,8 +303,29 @@ function enginePlayer(o = {}) {
   };
 }
 
-/** Player from a CLI spec (see the header). */
+/**
+ * "SPEC_A|SPEC_B|...": an A/B test, one arm drawn uniformly per game (ctx.memo.arm: 'A', 'B', ... in the order
+ * given; the ladder client saves it with the game). Each arm is its own player with its own engine process.
+ */
+function abPlayer(specs) {
+  const arms = specs.map(single);
+  const names = specs.map((_, i) => String.fromCharCode(65 + i));
+  const choose = (request, ctx) => {
+    if (!ctx.memo.arm) ctx.memo.arm = names[Math.floor(Math.random() * arms.length)];
+    return arms[names.indexOf(ctx.memo.arm)].choose(request, ctx);
+  };
+  return {name: specs.join('|'), choose, arms: names, stats: Object.fromEntries(names.map((n, i) => [n, arms[i].stats])),
+    engineId: () => arms.map(a => a.engineId()).join('|'),
+    close: () => Promise.all(arms.map(a => a.close()))};
+}
+
+/** Player from a CLI spec (see the header); "A|B|..." for an A/B test. */
 function fromSpec(spec) {
+  const specs = spec.split('|');
+  return specs.length > 1 ? abPlayer(specs) : single(spec);
+}
+
+function single(spec) {
   const [kind, ...opts] = spec.split(':');
   const o = {name: spec};
   if (kind.endsWith('-cts')) o.mode = 'cts';
@@ -316,6 +346,14 @@ function fromSpec(spec) {
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
+    else if (/^pv=\d+$/.test(p)) o.previewTime = +p.slice(3);
+    else if (/^(u|h|w|pick|pvpick)=/.test(p)) {
+      // engine settings by environment: usage priors, human policy, value network, how moves are picked
+      const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];
+      const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW'};
+      // relative files are the engine folder's (where data/ is), wherever the client runs from
+      o.env = {...(o.env || {}), [ENV[k]]: /^(u|h|w)$/.test(k) && !path.isAbsolute(v) ? path.join(REPO, v) : v};
+    }
     else if (p.startsWith('fault=') && isStub) {
       const [f, at] = p.slice(6).split('@');
       Object.assign(o.env, {STUB_FAULT: f, STUB_FAULT_AT: at || '3'});
