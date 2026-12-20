@@ -573,6 +573,22 @@ See the log at the end of this file.
     games against C: 39-41 (48.8%, CI 38-60). No gain in play, as the stability proxy (0.762 against 0.725 modal
     agreement) suggested; `VGC_CRN` stays off. The run had 4 choices Showdown rejected (of about 1,400; the harness
     asks again), with no logs kept to say why; none of the 39 ladder games had one.
+  - Which of the opponent's unseen Pokémon were brought. With closed sheets the engine guessed uniformly among the
+    unrevealed entries. `bring` (`$VGC_BRING=1`) keeps the human preview model's distribution over the opponent's
+    bring and leads from team preview and, at each move, conditions it on the actual leads and every entry seen
+    (`info bring` shows the odds). `previewcheck` now also scores the back pair given the leads:
+
+    | Preview model | Held-out Reg M-D previews (466) | Back pair top-1 | Back pair log loss |
+    |---|---|---|---|
+    | uniform (the engine until now) | | 16.7% | 1.792 |
+    | per-species rates, fitted on Reg M-A/M-B | log loss 4.425 | 22.5% | 1.755 |
+    | per-species rates, refitted on Reg M-D (22,685 previews) | 4.271 | 33.3% | 1.676 |
+    | preview network, fitted on Reg M-A/M-B (the default) | 4.225 | 27.9% | 1.631 |
+    | preview network, refitted on Reg M-D | **4.014** | **37.3%** | **1.517** |
+
+    `data/candidates/human_policy_md_pv.json` is the M-D human policy with both refits (the preview search reads
+    the rates; `bring` and the human bots read the network). The held-out games are the 400 `rev_games` left out
+    of every Reg M-D fit.
   - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
     features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
     and a whole turn about 5%: not worth giving up a portable binary now.
