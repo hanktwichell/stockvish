@@ -20,11 +20,12 @@ const r1 = x => x == null ? null : +x.toFixed(1);
 const teamsMd = fs.readFileSync(path.join(ROOT, 'docs/TEAMS.md'), 'utf8');
 const sectionFile = Object.fromEntries([...teamsMd.matchAll(/^## (\d+)\. .*?`teams\/([\w-]+)\.txt`/gm)].map(m => [m[1], m[2]]));
 const evidence = {};
-// Each row names its team file: | N | **Name** (`file-id`) | evidence | engine |. Rows without an
-// id fall back to the section of the same number.
-for (const m of teamsMd.matchAll(/^\| (\d+) \| \*\*(.+?)\*\*(?: \(`([\w-]+)`\))?.*?\| (.+?) \| (.+?) \|$/gm)) {
+// Each row names its team file: | N | **Name** (`file-id`) | evidence | Engine | this simulator |.
+// Rows without an id fall back to the section of the same number.
+for (const m of teamsMd.matchAll(/^\| (\d+) \| \*\*(.+?)\*\*(?: \(`([\w-]+)`\))?[^|]*\| ([^|]+?) \|(.*)\|$/gm)) {
 	const id = m[3] ?? sectionFile[m[1]];
-	if (id) evidence[id] = { rank: +m[1], text: m[4].replace(/\*/g, '') };
+	const rest = m[5].split(' | ').map(c => c.trim().replace(/\*/g, ''));
+	if (id) evidence[id] = { rank: +m[1], text: m[4].replace(/\*/g, ''), engine: rest.length > 1 ? rest[0] : null };
 }
 
 const header = file => fs.readFileSync(file, 'utf8').split('\n').filter(l => l.startsWith('#')).map(l => l.replace(/^#\s*/, ''));
@@ -46,7 +47,7 @@ const teams = ids.map(id => {
 		id, ours: t.group === 'ours', file: t.file, name: h[0], note: t.group === 'ours' ? h[1] ?? '' : '',
 		realWR: lt.realWR, wr: s.simWR, ci: s.ci, pilots: s.pilots,
 		worst: s.worst.map(([o, w]) => ({ name: name(o), wr: w })),
-		evidence: evidence[id]?.text ?? null, guideRank: evidence[id]?.rank ?? null,
+		evidence: evidence[id]?.text ?? null, engineText: evidence[id]?.engine ?? null, guideRank: evidence[id]?.rank ?? null,
 		members: lt.sets.map(member), paste: exportTeam(lt.sets),
 		vs: s.vs,
 		// Strength of schedule (src/rating.mjs).
@@ -106,8 +107,20 @@ const data = {
 		const X = JSON.parse(fs.readFileSync(f, 'utf8'));
 		const nm = id => id === 'engine-S' ? 'Engine\'s ladder team (reference)' : teams.find(t => t.id === id)?.name ?? id;
 		return {
-			note: `The Engine is a separate simulator in this project, written to match Pokémon Showdown game for game, with its own search-based player. It played our teams against the same 17 gauntlet lists (${X.teams[0].games} games per team, about ±${Math.round(2 * X.teams[0].sd)} points). The two simulators agree only loosely: across ${X.agreement.cells} team-and-list pairs the correlation is ${X.agreement.pearson} and the average gap ${X.agreement.meanAbsDiff} points. As a referee, each simulator's rating of the 15 gauntlet lists with known tournament records was compared with how those lists actually did. The Engine tracks reality (correlation ${X.reality.engine.pearson}, rank ${X.reality.engine.spearman}); this page's simulator does not (${X.reality.js.pearson}, rank ${X.reality.js.spearman}). It makes several real top performers (Salamence / Arcanine, the Mega Floette lists, Mega Heatran Trick Room, Raichu / Regirock) look weak, because its AI pilots them poorly, and that inflates the teams tuned against them. Read the leaderboard with that in mind: Floette (and the earlier Sand build, which the Engine has not yet played in its rebuilt form) are strong in both simulators; the Salamence / Kingambit / Arcanine, Charizard-Y Sun and Froslass veil teams are near or below 50% in the Engine.`,
+			note: `The Engine is a separate simulator in this project, written to match Pokémon Showdown game for game, with its own search-based player. It played our teams against the same 17 gauntlet lists (${X.teams[0].games} games per team, about ±${Math.round(2 * X.teams[0].sd)} points). The two simulators agree only loosely: across ${X.agreement.cells} team-and-list pairs the correlation is ${X.agreement.pearson} and the average gap ${X.agreement.meanAbsDiff} points. As a referee, each simulator's rating of the 15 gauntlet lists with known tournament records was compared with how those lists actually did. The Engine tracks reality (correlation ${X.reality.engine.pearson}, rank ${X.reality.engine.spearman}); this page's simulator does not (${X.reality.js.pearson}, rank ${X.reality.js.spearman}). It makes several real top performers (Salamence / Arcanine, the Mega Floette lists, Mega Heatran Trick Room, Raichu / Regirock) look weak, because its AI pilots them poorly, and that inflates the teams tuned against them. Read the leaderboard with that in mind. The table below is the Engine's original round robin; rows marked \"earlier build\" are teams that have since changed, and the table above has them as they are now.`,
 			rows: X.teams.map(t => ({ name: nm(t.id) + (t.stale ? ' — earlier build' : ''), ours: t.ours, engine: t.engine, js: t.js })),
+		};
+	})(),
+	// Our current teams in the Engine against every list we have (scripts/engine-rate.mjs).
+	engineNow: (() => {
+		const f = path.join(ROOT, 'results/engine/ours-all47.json');
+		if (!fs.existsSync(f)) return null;
+		const E = JSON.parse(fs.readFileSync(f, 'utf8'));
+		const sets = [['gauntlet', 'Gauntlet (17)'], ['holdout', 'Online M-D (8)'], ['holdout-official', 'Official top cuts (10)'], ['holdout-extra', 'Top 16s and Dec online (12)']];
+		return {
+			note: `All seven of our teams as they are now, played by the Engine against every list in this project (${E.games} games per team, ${E.player} player, about ±${Math.round(2 * E.rows[0].sd)} points overall). The Engine also checks every change: a swap found by this page's simulator is kept only if it beats the team without it on lists neither was tuned on. On Dec 20 that check undid two of this simulator's swaps on two teams: Specs Gholdengo in place of Primarina (Raichu) or Mega Raichu-Y (Kingambit), and Dragon Pulse over Draco Meteor. Both cost 4 to 23 points in the Engine.`,
+			sets: sets.map(([, t]) => t),
+			rows: E.rows.map(r => ({ name: teams.find(t => t.id === r.id)?.name ?? r.id, all: r.wr, per: sets.map(([k]) => r.bySet[k] ?? null) })),
 		};
 	})(),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),

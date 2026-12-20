@@ -11,7 +11,11 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith('--') ? a.push([x.slice(2), all[i + 1]]) : 0, a), []));
 const MATRIX = path.resolve(ROOT, args.matrix ?? 'results/engine/rr_search20_matrix.tsv');
 // Rows of the matrix whose team has changed since the Engine ran it.
-const STALE = { 'tyranitar-sand': 'earlier build (Staraptor / Dragapult), replaced Dec 20' };
+const STALE = {
+	'tyranitar-sand': 'earlier build (Staraptor / Dragapult), replaced Dec 20',
+	'raichu-salamence-offense': 'earlier build (Gholdengo / Grassy Seed Sneasler), back to its source list Dec 20',
+	'salamence-kingambit-arcanine': 'earlier build (Gholdengo / Dragon Pulse), Raichu back Dec 20',
+};
 
 const L = fs.readFileSync(MATRIX, 'utf8').trim().split('\n').map(l => l.split('\t'));
 const lists = L[0].slice(1);
