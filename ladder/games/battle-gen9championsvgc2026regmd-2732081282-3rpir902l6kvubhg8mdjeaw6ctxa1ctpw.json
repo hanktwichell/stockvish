@@ -1,0 +1,205 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732081282-3rpir902l6kvubhg8mdjeaw6ctxa1ctpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T22:32:22.000Z",
+ "version": "1.2",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1347,
+  "ratingAfter": 1361,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Tyranitar",
+   "Sneasler",
+   "Excadrill"
+  ],
+  "leads": [
+   "Tyranitar",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Knock Off"
+    ],
+    "item": "Tyranitarite",
+    "ability": null,
+    "mega": "Tyranitar-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Excadrill",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1240,
+  "preview": [
+   "Farigiraf",
+   "Tatsugiri",
+   "Kangaskhan",
+   "Sylveon",
+   "Torkoal",
+   "Dondozo"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Tatsugiri"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Tatsugiri"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Helping Hand"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [
+     "Muddy Water"
+    ],
+    "item": "Tatsugirinite",
+    "ability": "Special Order",
+    "mega": "Tatsugiri-Curly-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=lookahead",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1536",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.928",
+    "oppbring {\"mons\":[{\"name\":\"Farigiraf\",\"lead\":0.733,\"bring\":0.825},{\"name\":\"Tatsugiri\",\"lead\":0.180,\"bring\":0.552},{\"name\":\"Kangaskhan\",\"lead\":0.841,\"bring\":0.930},{\"name\":\"Sylveon\",\"lead\":0.038,\"bring\":0.395},{\"name\":\"Torkoal\",\"lead\":0.035,\"bring\":0.719},{\"name\":\"Dondozo\",\"lead\":0.173,\"bring\":0.579}],\"leads\":[{\"lead\":[\"Farigiraf\",\"Kangaskhan\"],\"p\":0.627},{\"lead\":[\"Kangaskhan\",\"Dondozo\"],\"p\":0.096},{\"lead\":[\"Tatsugiri\",\"Kangaskhan\"],\"p\":0.093},{\"lead\":[\"Farigiraf\",\"Tatsugiri\"],\"p\":0.045},{\"lead\":[\"Farigiraf\",\"Dondozo\"],\"p\":0.036}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1536",
+     "p": 0.362
+    },
+    {
+     "choice": "team 3614",
+     "p": 0.286
+    },
+    {
+     "choice": "team 3615",
+     "p": 0.152
+    },
+    {
+     "choice": "team 5614",
+     "p": 0.115
+    },
+    {
+     "choice": "team 1645",
+     "p": 0.079
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 69141 rows 54 cols 40 dets 4 value 0.833 time 2023 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1 mega, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 105468 rows 2 cols 1 dets 4 value 0.852 time 2002 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 83470 rows 41 cols 40 dets 4 value 0.863 time 2016 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 3",
+     "p": 0.578
+    },
+    {
+     "choice": "move 3, move 3",
+     "p": 0.421
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}
