@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:09:40.251Z",
+ "updated": "2026-12-20T21:14:14.361Z",
  "versions": [
   {
    "version": "1.0",
@@ -92,6 +92,119 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732050718",
+   "date": "2026-12-20T21:09:38.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "pilots",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1121,
+   "ratingAfter": 1091,
+   "oppRating": 1050,
+   "ourBrought": [
+    "Salamence",
+    "Rillaboom",
+    "Sneasler",
+    "Gholdengo"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Kingambit",
+    "Whimsicott",
+    "Sneasler",
+    "Garchomp",
+    "Charizard"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732050718",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732050718.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732050718.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732050681",
+   "date": "2026-12-20T21:09:32.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "pilots",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1091,
+   "ratingAfter": 1079,
+   "oppRating": 1271,
+   "ourBrought": [
+    "Farigiraf",
+    "Dragonite",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Gholdengo",
+    "Sneasler",
+    "Rillaboom",
+    "Incineroar",
+    "Salamence",
+    "Milotic"
+   ],
+   "oppBrought": [
+    "Gholdengo",
+    "Milotic",
+    "Incineroar"
+   ],
+   "archetype": "Mega Floette / Mega Salamence / Dragonite / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732050681",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732050681.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732050681.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732049943",
+   "date": "2026-12-20T21:07:33.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "pilots",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1178,
+   "ratingAfter": 1147,
+   "oppRating": 1099,
+   "ourBrought": [
+    "Indeedee-F",
+    "Farigiraf",
+    "Kingambit",
+    "Dragonite"
+   ],
+   "oppTeam": [
+    "Archaludon",
+    "Pelipper",
+    "Swampert",
+    "Golisopod",
+    "Whimsicott",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Archaludon",
+    "Basculegion",
+    "Pelipper",
+    "Swampert"
+   ],
+   "archetype": "Mega Swampert / Mega Dragonite / Archaludon / Golisopod",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732049943",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732049943.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732049943.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2732049761",
    "date": "2026-12-20T21:07:04.000Z",
@@ -205,6 +318,43 @@
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2732049313-gr5dsc93fwenm95uqeoha9jbluo7d83pw.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732049313-gr5dsc93fwenm95uqeoha9jbluo7d83pw.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732049297",
+   "date": "2026-12-20T21:05:49.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "pilots",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1147,
+   "ratingAfter": 1121,
+   "oppRating": 1133,
+   "ourBrought": [
+    "Gardevoir",
+    "Indeedee-F",
+    "Regidrago",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Altaria",
+    "Dragapult",
+    "Heatran",
+    "Archaludon",
+    "Rillaboom",
+    "Talonflame"
+   ],
+   "oppBrought": [
+    "Archaludon",
+    "Heatran",
+    "Altaria"
+   ],
+   "archetype": "Unlisted (no tournament archetype)",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732049297",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732049297.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732049297.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2732048957",
