@@ -1,0 +1,148 @@
+|t:|1797800056
+|gametype|doubles
+|player|p1|Opponent|miku-ghost|1288
+|player|p2|Stockvishy|101|1293
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797800062
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797800064
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|52/204
+|faint|p2a: Salamence
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|53/100
+|
+|-heal|p1b: Regidrago|59/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|64/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800064
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1797800065
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|37/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Whimsicott|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|3/204
+|
+|-heal|p2b: Rillaboom|15/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800066
+|switch|p1b: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1797800067
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|68/100
+|move|p1a: Whimsicott|Moonblast|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Metagross|Stomping Tantrum|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|69/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2a: Kingambit|49/207|[from] item: Life Orb
+|
+|-heal|p1a: Whimsicott|74/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|61/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797800068
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|4
+|
+|t:|1797800072
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Arcanine
+|-damage|p2b: Arcanine|114/202
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797800072
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Arcanine|Head Smash|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797800073
+|move|p2b: Arcanine|Head Smash|p1b: Indeedee|[miss]
+|-miss|p2b: Arcanine|p1b: Indeedee
+|move|p1b: Indeedee|Psychic|p2b: Arcanine
+|-damage|p2b: Arcanine|29/202
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|27/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Kingambit|7/207|[from] item: Life Orb
+|
+|win|Stockvishy
