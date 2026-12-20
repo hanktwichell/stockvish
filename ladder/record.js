@@ -139,7 +139,7 @@ function main() {
       room: g.room, format: (log.find(l => l.startsWith('|tier|')) || '|tier|' + g.format).slice(6),
       date: info.start ? new Date(info.start * 1000).toISOString() : fs.statSync(path.join(dir, f)).mtime.toISOString(),
       result: g.result, turns: info.turns || g.turns, openSheets: !!g.ots, showdownReplay: g.replay || null,
-      us: {name: ourName, side: us, ratingBefore: rating ? rating.before : info.sides[us].rating,
+      us: {name: ourName, side: us, team: ourPaste().name, ratingBefore: rating ? rating.before : info.sides[us].rating,
         ratingAfter: rating ? rating.after : null, preview: info.sides[us].preview, brought: info.sides[us].brought,
         leads: info.sides[us].leads, revealed: Object.values(info.sides[us].mons)},
       them: {name: 'Opponent', side: them, rating: info.sides[them].rating, preview: info.sides[them].preview,
@@ -155,6 +155,7 @@ function main() {
   }
   games.sort((a, b) => a.date.localeCompare(b.date));
   fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games));
+  require('child_process').execFileSync(process.execPath, [path.join(OUT, 'build-index.mjs')], {stdio: 'ignore'});   // the page's data
   console.log(`recorded ${games.length} games`);
 }
 

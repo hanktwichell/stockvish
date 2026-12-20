@@ -2,7 +2,7 @@
 
 The engine plays the Pokémon Showdown ladder as **Stockvish 1.0**: [Gen 9 Champions] VGC 2026 Reg M-D, up to three games at a time, team S, closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request (0.8 s of search). Written by `ladder/record.js` from the ladder client's game files.
 
-**Record: 14-0** in 14 games.
+**Record: 17-0** in 17 games · ladder rating 1435.
 
 Each game links to its replay on Showdown (uploaded at the end of the game), a replay file (download it and open it in a browser: Showdown's replay player, turn by turn) and its log (the battle protocol, every action in order). In the files here opponents' names are replaced with "Opponent"; the Showdown replays are as played.
 
@@ -24,6 +24,9 @@ Each game links to its replay on Showdown (uploaded at the end of the game), a r
 | 12 | 2026-12-20 09:58 | **Win** | 5 | 1269 | 1274 | Raichu, Ceruledge, Ninetales-Alola | Basculegion-F, Pelipper, Archaludon, Golisopod | [file](replays/battle-gen9championsvgc2026regmd-2731834160.html) · [log](logs/battle-gen9championsvgc2026regmd-2731834160.log) |
 | 13 | 2026-12-20 09:58 | **Win** | 4 | 1323 | 1218 | Ninetales-Alola, Raichu, Kingambit, Glimmora | Gholdengo, Milotic, Rillaboom, Salamence | [file](replays/battle-gen9championsvgc2026regmd-2731834210.html) · [log](logs/battle-gen9championsvgc2026regmd-2731834210.log) |
 | 14 | 2026-12-20 09:59 | **Win** | 6 | 1323 | 1435 | Ninetales-Alola, Ceruledge, Glimmora, Staraptor | Heatran, Sneasler, Primarina, Rillaboom | [file](replays/battle-gen9championsvgc2026regmd-2731834258.html) · [log](logs/battle-gen9championsvgc2026regmd-2731834258.log) |
+| 15 | 2026-12-20 10:01 | **Win** | 8 | 1401 → 1421 | 1409 | Ninetales-Alola, Glimmora, Staraptor, Kingambit | Incineroar, Floette-Eternal, Rillaboom, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731834640) · [file](replays/battle-gen9championsvgc2026regmd-2731834640.html) · [log](logs/battle-gen9championsvgc2026regmd-2731834640.log) |
+| 16 | 2026-12-20 10:01 | **Win** | 6 | 1378 → 1401 | 1431 | Ninetales-Alola, Glimmora, Ceruledge, Raichu | Heatran, Sneasler, Primarina, Rillaboom | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731834648) · [file](replays/battle-gen9championsvgc2026regmd-2731834648.html) · [log](logs/battle-gen9championsvgc2026regmd-2731834648.log) |
+| 17 | 2026-12-20 10:01 | **Win** | 6 | 1421 → 1435 | 1312 | Raichu, Kingambit, Glimmora, Ninetales-Alola | Charizard, Grimmsnarl, Archaludon, Pelipper | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731834682) · [file](replays/battle-gen9championsvgc2026regmd-2731834682.html) · [log](logs/battle-gen9championsvgc2026regmd-2731834682.log) |
 
 ## Opponents' teams
 
@@ -152,6 +155,33 @@ Team preview: Froslass, Salamence, Heatran, Rillaboom, Primarina, Sneasler
 - Sneasler (fainted): @ White Herb · Gunk Shot, Fake Out
 - Primarina (fainted)
 - Rillaboom (fainted): Grassy Glide
+
+### 15. Win in 8 turns (2026-12-20)
+
+Team preview: Floette-Eternal, Incineroar, Rillaboom, Basculegion, Salamence, Sneasler
+
+- Incineroar (fainted): Intimidate · Snarl, Flare Blitz
+- Floette-Eternal (fainted): @ Floettite · Fairy Aura · → Floette-Mega · Protect, Dazzling Gleam
+- Rillaboom (fainted): Fake Out
+- Basculegion (fainted): @ Focus Sash · Liquidation, Last Respects, Aqua Jet, Protect
+
+### 16. Win in 6 turns (2026-12-20)
+
+Team preview: Froslass, Salamence, Heatran, Rillaboom, Primarina, Sneasler
+
+- Heatran (fainted): @ Shuca Berry · Heat Wave
+- Sneasler (fainted): Fake Out
+- Primarina (fainted): Protect, Hyper Voice
+- Rillaboom (fainted): Fake Out
+
+### 17. Win in 6 turns (2026-12-20)
+
+Team preview: Charizard, Garchomp, Gholdengo, Archaludon, Pelipper, Grimmsnarl
+
+- Charizard (fainted): @ Charizardite Y · → Charizard-Mega-Y · Protect
+- Grimmsnarl (fainted): Reflect, Light Screen, Parting Shot
+- Archaludon (fainted): Stamina
+- Pelipper (fainted)
 
 ## Our team: Recommended S (ladder Snow)
 
