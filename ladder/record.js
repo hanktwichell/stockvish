@@ -154,6 +154,7 @@ function main() {
       them: {name: 'Opponent', side: them, rating: info.sides[them].rating, preview: info.sides[them].preview,
         brought: info.sides[them].brought, leads: info.sides[them].leads, revealed: Object.values(info.sides[them].mons)},
       engine: {player: g.player, decisions: (g.choices || []).length, rejected: (g.errors || []).length},
+      thinking: g.thinking || null,   // each decision: turn, choice, the engine's info line and policy (or why it fell back)
       p1: info.sides.p1.name || 'p1', p2: info.sides.p2.name || 'p2',
     };
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
