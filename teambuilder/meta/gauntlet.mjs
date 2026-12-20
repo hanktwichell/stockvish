@@ -1,0 +1,42 @@
+// The gauntlet: real Reg M-D tournament teams (Pikalytics Champions team lists,
+// fetched 2026-12-17). `realWR` is the team's recorded tournament game win rate;
+// `lists` is how many registered lists it covers (small samples regress to 50%).
+// Sets come from meta/threats.txt and meta/sets-extra.txt (by name or nickname).
+// `node scripts/build-gauntlet.mjs` writes meta/gauntlet/<id>.txt and validates them.
+export const GAUNTLET = [
+	{ id: 'g01-zard-whimsicott', name: 'Most-used: Zard-Y / Whimsicott / Gholdengo', realWR: 47.88, lists: 208,
+		members: ['Whimsicott', 'Charizard', 'Gholdengo', 'Sneasler', 'Rillaboom', 'Regidrago'] },
+	{ id: 'g02-froslass-eleki-chomp', name: 'Froslass / Regieleki / Garchomp veil', realWR: 46.77, lists: 109,
+		members: ['Froslass', 'Regieleki', 'Garchomp', 'Rillaboom', 'Primarina', 'Heatran'] },
+	{ id: 'g03-froslass-eleki-sneasler', name: 'Froslass / Regieleki / Sneasler veil', realWR: 47.81,
+		members: ['Froslass', 'Heatran', 'Regieleki', 'Rillaboom', 'Primarina', 'Sneasler'] },
+	{ id: 'g04-raichu-salamence', name: 'Raichu-Y / Salamence / Primarina', realWR: 48.35,
+		members: ['Raichu', 'Sneasler', 'Salamence', 'Primarina', 'Rillaboom', 'Heatran'] },
+	{ id: 'g05-camerupt-tr', name: 'Mega Camerupt Trick Room (Farigiraf)', realWR: 52.45,
+		members: ['Camerupt', 'Raichu', 'Rillaboom', 'Incineroar', 'Primarina', 'Farigiraf-Herb'] },
+	{ id: 'g06-salamence-arcanine', name: 'Mega Salamence / Arcanine-H / Kingambit', realWR: 75.36, lists: 10, games: 69,
+		members: ['Salamence', 'Sneasler-FakeOut', 'Raichu', 'Arcanine-Hisui', 'Kingambit', 'Rillaboom'] },
+	{ id: 'g07-floette-chomp-mega', name: 'Mega Floette / Kingambit / Mega Garchomp', realWR: 68.33,
+		members: ['Floette-Eternal', 'Incineroar', 'Sneasler', 'Kingambit', 'Garchomp-Mega', 'Rillaboom'] },
+	{ id: 'g08-floette-basculegion', name: 'Mega Floette / Basculegion / Garchomp-Z', realWR: 67.0, games: 100,
+		members: ['Floette-Eternal', 'Incineroar', 'Rillaboom', 'Garchomp-MegaZ', 'Basculegion', 'Sneasler'] },
+	{ id: 'g09-whimsi-floette-zard', name: 'Whimsicott / Floette / Zard-Y / Kingambit', realWR: 65.0,
+		members: ['Whimsicott', 'Regidrago', 'Floette-Eternal', 'Basculegion', 'Charizard', 'Kingambit-Supreme'] },
+	{ id: 'g10-heatran-mega-tr', name: 'Mega Heatran / Farigiraf TR + Staraptor', realWR: 63.64,
+		members: ['Heatran-MegaUser', 'Rillaboom', 'Regidrago', 'Farigiraf', 'Primarina', 'Staraptor'] },
+	{ id: 'g11-salamence-basculegion', name: 'Mega Salamence / Raichu-Y / Basculegion', realWR: 63.38, games: 142,
+		members: ['Salamence', 'Heatran', 'Sneasler', 'Rillaboom', 'Raichu', 'Basculegion'] },
+	{ id: 'g12-latios-ape-veil', name: 'Latios / Annihilape / Ninetales-A veil', realWR: 63.27,
+		members: ['Latios', 'Annihilape', 'Raichu', 'Rillaboom', 'Ninetales-Alola', 'Heatran'] },
+	{ id: 'g13-sun-rain-swampert', name: 'Archaludon / Zard-Y / Pelipper / Mega Swampert', realWR: 63.2,
+		members: ['Archaludon', 'Charizard', 'Grimmsnarl', 'Pelipper', 'Swampert', 'Venusaur'] },
+	{ id: 'g14-zard-metagross-indeedee', name: 'Zard-Y / Mega Metagross / Indeedee-F', realWR: 61.29, games: 186,
+		members: ['Whimsicott', 'Regidrago', 'Indeedee-F-Sun', 'Sneasler', 'Charizard', 'Metagross'] },
+	{ id: 'g15-raichu-regirock', name: 'Raichu-Y / Floette / Regirock balance', realWR: 60.94, games: 192,
+		members: ['Raichu', 'Floette-Eternal', 'Regirock', 'Basculegion', 'Incineroar', 'Rillaboom'] },
+	// Tournament winners without a WR sample (not used for validation).
+	{ id: 'g16-gardevoir-gengar-tr', name: 'Mega Gardevoir / Mega Gengar / Indeedee TR (13-1 top cut)',
+		members: ['Regidrago', 'Indeedee-F-TR', 'Gardevoir', 'Talonflame', 'Terrakion-Belt', 'Gengar'] },
+	{ id: 'g17-rain-golisopod', name: 'Rain: Pelipper / Mega Golisopod / Raichu-X (Regional winner)',
+		members: ['Raichu-MegaX', 'Golisopod', 'Archaludon', 'Pelipper', 'Basculegion-F', 'Sneasler'] },
+];

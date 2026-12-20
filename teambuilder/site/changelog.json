@@ -1,0 +1,62 @@
+[
+ {
+  "date": "2026-12-20",
+  "text": "Move and item search by simulation for all six teams (every single move and item change, preparation and seeds held fixed, winners re-tested on fresh seeds). Sun's Regidrago carries Sitrus Berry over Life Orb (Dragon Energy scales with HP): with Kingambit it rose from 55.6% to 61.7% (#5), 57.4% against the strongest half. Both Mega Salamence teams run Dragon Pulse over Draco Meteor: Raichu 61.5% → 63.9% (#2), Kingambit 61.3% → 62.5% and #1 against the strongest half. Floette, Sand and Gardevoir TR kept their moves and items. Perish Song is now in the simulator; a Mega Gengar Perish trap peaked at about 53% and did as well without Perish Song, so it does not make the list."
+ },
+ {
+  "date": "2026-12-19",
+  "text": "Member search by simulation (scripts/member-search.mjs): every legal single swap screened against the strongest half of the gauntlet, the best confirmed against all 17 lists on new seeds, and every adoption re-checked on fresh seeds. Gardevoir Trick Room gets Fake Out Sneasler and fast Incineroar over Terrakion and Talonflame (42.5% → 55.9% across the gauntlet). Kingambit gets Annihilape over Sneasler and a bulky Modest 32 HP / 32 SpA Gholdengo (strongest half 57.7% → 62.7% from the Gholdengo alone). Raichu gets the Floette team's Grassy Seed Sneasler and the same bulky Gholdengo (56.0% → 62.3% on fresh seeds). Sun swaps Mega Metagross for Black Glasses Kingambit (strongest half 49.4% → 51.8%, weakest 58.7% → 63.8%). Floette and Sand searched and kept: no swap beat them. A Follow Me AI change was tested and dropped (no effect)."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Spread search by simulation for every set on all six teams: each set tried the classic spread shapes and natures in games against the gauntlet, and the winners had to beat the old build in a whole-team test. Floette's Incineroar goes fast (Adamant 2 HP / 32 Atk / 32 Spe, wins the Fake Out war against Rillaboom): 60.4% → 64.3% against the strongest half with a bulky Sneasler, and the standard bulky Careful Incineroar was the worst build tested (55.4%). Sneasler wants HP over Speed on all three teams that seed it; Sun's Charizard-Y, Metagross and Whimsicott and Sand's Mega Staraptor go bulky; Kingambit's Arcanine-H goes Adamant 32 HP / 32 Atk. Raichu and Gardevoir keep their spreads."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Sand rebuilt for the strong lists: Life Orb Dragapult and Fake Out Sneasler replace Sinistcha and Milotic, then bulky Staraptor and Sneasler. Against the strongest half of the gauntlet it went from 44% to about 62% in testing. Sun: no member or move change helped against the strong lists, but four bulkier spreads took it from 42% to 48% (and 53% to 60% against the weak half)."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Strength of schedule. Each team is now also rated by a Bradley-Terry fit over every game (a win over a strong list counts for more), by its win rate against the strongest and weakest halves of the gauntlet, and weighted by meta usage, for every pilot style. Floette's lead holds: #1 on every measure, 59% against the strongest eight lists (66% against the weakest eight) and #1 against them under four of six pilot styles. Sand and Sun are the teams most padded by weak lists."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Mega Salamence / Kingambit / Arcanine-H now beats its source list: Specs Gholdengo replaces Mega Raichu-Y and Kingambit runs Brick Break over Iron Head. 48.5% (#16) → 57.5% (#4) in the tournament against the source's 52.8%, and 57–60% head-to-head."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Simulator: Brick Break, Psychic Fangs and Raging Bull now shatter Reflect, Light Screen and Aurora Veil before they hit, and the AI values doing so. Before this, screens could not be broken, which flattered the veil lists."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Six pilot styles instead of two. Every pairing is now played under all 36 combinations of greedy, lookahead, aggressive, cautious, minimax and erratic pilots, and each team is rated across all of them (87,696 games). Floette and Raichu beat the field under every style; Sun and the Trick Room teams gain most from careful play."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "No more template spreads. The 2/32/32 and 32/32/2 sets were re-tuned: keep every Speed relation and every OHKO/2HKO against the meta, move the rest into surviving more meta attacks. Most fast attackers stay at 32/32 (every point there is a speed tie or a KO); Excadrill, both Gholdengo, Metagross, Gengar and Whimsicott changed. In five A/B runs the tuned teams were level with the old ones (mean −0.4 points, within noise)."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Mega Raichu-Y / Mega Salamence: Gholdengo replaces Primarina. Against the Froslass / Sneasler veil list it went from 34% to 60% (greedy) and 48% to 65% (lookahead) on fresh seeds, and against the whole gauntlet from 50% to 58% / 59% to 60%."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Matchup preparation now samples candidates separately for each Mega and adds a best-response round over every legal pick. It had been judging the Raichu team only with Mega Salamence against Mega Froslass, which made that matchup look like 8% instead of about 43%."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Matchup preparation: both AI pilots now solve the bring / lead / Mega choice for each pairing as a game and vary their picks, like players with open team sheets. Floette vs Mega Heatran Trick Room went from 7% to 50%, and pairings more lopsided than 90–10 dropped from about 10–13% to 2.5%."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "Trick Room plan: the AI now leads and protects its setter, never cancels its own room, and focuses the opposing setter. Trick Room teams went from 38% to 56% against the previous pilot (greedy AI)."
+ },
+ {
+  "date": "2026-12-18",
+  "text": "First simulated tournament: 6 engine-built teams against 17 real Reg M-D tournament lists, under a greedy and a lookahead AI pilot. Two new teams added (Mega Salamence / Kingambit / Arcanine-H, Mega Gardevoir Trick Room)."
+ },
+ {
+  "date": "2026-12-17",
+  "text": "Damage calculator, Stat Point spread optimizer and the first four teams, built on archetypes with real Reg M-D tournament wins."
+ }
+]

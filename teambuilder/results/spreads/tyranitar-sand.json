@@ -1,0 +1,787 @@
+{
+ "team": "tyranitar-sand",
+ "games": 36,
+ "screenSeeds": [
+  1
+ ],
+ "confirmSeeds": [
+  2,
+  3,
+  4
+ ],
+ "pilots": [
+  "greedy",
+  "lookahead",
+  "aggressive",
+  "cautious",
+  "minimax",
+  "erratic"
+ ],
+ "base": {
+  "screen": 54.00326797385621,
+  "confirm": 55.85511982570806,
+  "byPilot": {
+   "greedy": 48.69281045751634,
+   "lookahead": 70.91503267973856,
+   "aggressive": 45.09803921568628,
+   "cautious": 52.12418300653595,
+   "minimax": 66.33986928104575,
+   "erratic": 51.96078431372549
+  },
+  "games": 1836
+ },
+ "sets": [
+  {
+   "species": "Tyranitar",
+   "current": "Jolly 3 HP / 32 Atk / 31 Spe",
+   "screened": [
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "delta": 1.8
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 Def",
+     "shape": "HP + offense (Def)",
+     "delta": 1.6
+    },
+    {
+     "build": "Adamant 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": 1
+    },
+    {
+     "build": "Adamant 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": 0.7
+    },
+    {
+     "build": "Jolly 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 0.4
+    },
+    {
+     "build": "Jolly 32 HP / 2 Def / 32 Spe",
+     "shape": "HP + Speed",
+     "delta": -0.2
+    },
+    {
+     "build": "Adamant 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": -0.3
+    },
+    {
+     "build": "Impish 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": -0.3
+    },
+    {
+     "build": "Careful 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": -0.7
+    },
+    {
+     "build": "Careful 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": -0.7
+    },
+    {
+     "build": "Adamant 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": -1
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Adamant 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "delta": 0.9,
+     "byPilot": {
+      "greedy": 0.2,
+      "lookahead": 1.5,
+      "aggressive": 1,
+      "cautious": 2.1,
+      "minimax": 1.3,
+      "erratic": -0.5
+     }
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 Def",
+     "shape": "HP + offense (Def)",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "def": 2
+     },
+     "delta": 0.3,
+     "byPilot": {
+      "greedy": 4.2,
+      "lookahead": 0.3,
+      "aggressive": -0.7,
+      "cautious": 0.5,
+      "minimax": -0.5,
+      "erratic": -2.1
+     }
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "spd": 2
+     },
+     "delta": 0,
+     "byPilot": {
+      "greedy": 4.2,
+      "lookahead": -0.7,
+      "aggressive": -1.5,
+      "cautious": -0.2,
+      "minimax": -0.5,
+      "erratic": -1.5
+     }
+    }
+   ],
+   "best": {
+    "build": "Adamant 32 HP / 17 Def / 17 SpD",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "def": 17,
+     "spd": 17
+    },
+    "delta": 0.9
+   }
+  },
+  {
+   "species": "Excadrill",
+   "current": "Jolly 32 Atk / 4 Def / 11 SpD / 19 Spe",
+   "screened": [
+    {
+     "build": "Adamant 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 3.7
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 Def",
+     "shape": "HP + offense (Def)",
+     "delta": 2.8
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "delta": 2.6
+    },
+    {
+     "build": "Adamant 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": 2
+    },
+    {
+     "build": "Impish 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": 1.6
+    },
+    {
+     "build": "Jolly 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 1.2
+    },
+    {
+     "build": "Adamant 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": 1.1
+    },
+    {
+     "build": "Careful 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": -0.3
+    },
+    {
+     "build": "Careful 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": -0.3
+    },
+    {
+     "build": "Adamant 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": -0.5
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Adamant 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "nature": "Adamant",
+     "sps": {
+      "atk": 32,
+      "spe": 32,
+      "hp": 2
+     },
+     "delta": 1.1,
+     "byPilot": {
+      "greedy": 1.3,
+      "lookahead": -0.5,
+      "aggressive": 1.5,
+      "cautious": 1.5,
+      "minimax": 2.3,
+      "erratic": 0.7
+     }
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "spd": 2
+     },
+     "delta": 0.9,
+     "byPilot": {
+      "greedy": 1.3,
+      "lookahead": 0.2,
+      "aggressive": 1.5,
+      "cautious": 0.8,
+      "minimax": 0.3,
+      "erratic": 1.3
+     }
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 Def",
+     "shape": "HP + offense (Def)",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "def": 2
+     },
+     "delta": 0.7,
+     "byPilot": {
+      "greedy": 1.3,
+      "lookahead": 0.5,
+      "aggressive": 1.1,
+      "cautious": 0.7,
+      "minimax": -0.3,
+      "erratic": 1
+     }
+    }
+   ],
+   "best": {
+    "build": "Adamant 2 HP / 32 Atk / 32 Spe",
+    "nature": "Adamant",
+    "sps": {
+     "atk": 32,
+     "spe": 32,
+     "hp": 2
+    },
+    "delta": 1.1
+   }
+  },
+  {
+   "species": "Gholdengo",
+   "current": "Modest 21 HP / 8 Def / 32 SpA / 3 SpD / 2 Spe",
+   "screened": [
+    {
+     "build": "Modest 32 HP / 32 SpA / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "delta": -1
+    },
+    {
+     "build": "Modest 32 HP / 2 Def / 32 SpA",
+     "shape": "HP + offense (Def)",
+     "delta": -1.9
+    },
+    {
+     "build": "Modest 2 HP / 32 SpA / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": -2.9
+    },
+    {
+     "build": "Modest 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": -3.6
+    },
+    {
+     "build": "Calm 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": -3.8
+    },
+    {
+     "build": "Timid 2 HP / 32 SpA / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": -4
+    },
+    {
+     "build": "Calm 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": -4.1
+    },
+    {
+     "build": "Modest 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": -4.5
+    },
+    {
+     "build": "Modest 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": -4.8
+    },
+    {
+     "build": "Bold 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": -5.8
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Modest 2 HP / 32 SpA / 32 Spe",
+     "shape": "max offense + Speed",
+     "nature": "Modest",
+     "sps": {
+      "spa": 32,
+      "spe": 32,
+      "hp": 2
+     },
+     "delta": -1,
+     "byPilot": {
+      "greedy": 2.3,
+      "lookahead": -0.2,
+      "aggressive": -1.8,
+      "cautious": -1.8,
+      "minimax": -1.5,
+      "erratic": -3.1
+     }
+    },
+    {
+     "build": "Modest 32 HP / 32 SpA / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "nature": "Modest",
+     "sps": {
+      "hp": 32,
+      "spa": 32,
+      "spd": 2
+     },
+     "delta": -1.5,
+     "byPilot": {
+      "greedy": -2.5,
+      "lookahead": -2.6,
+      "aggressive": -1.6,
+      "cautious": -0.2,
+      "minimax": -1.1,
+      "erratic": -0.8
+     }
+    },
+    {
+     "build": "Modest 32 HP / 2 Def / 32 SpA",
+     "shape": "HP + offense (Def)",
+     "nature": "Modest",
+     "sps": {
+      "hp": 32,
+      "spa": 32,
+      "def": 2
+     },
+     "delta": -1.6,
+     "byPilot": {
+      "greedy": -2.1,
+      "lookahead": -3.1,
+      "aggressive": -1,
+      "cautious": 0.2,
+      "minimax": -2.5,
+      "erratic": -1.1
+     }
+    }
+   ],
+   "best": null
+  },
+  {
+   "species": "Sneasler",
+   "current": "Jolly 2 HP / 32 Atk / 32 Spe",
+   "screened": [
+    {
+     "build": "Adamant 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": 4.9
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "delta": 4.8
+    },
+    {
+     "build": "Careful 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": 4.4
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 Def",
+     "shape": "HP + offense (Def)",
+     "delta": 3.8
+    },
+    {
+     "build": "Adamant 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 3.6
+    },
+    {
+     "build": "Impish 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": 3.3
+    },
+    {
+     "build": "Adamant 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": 2.8
+    },
+    {
+     "build": "Careful 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": 2.2
+    },
+    {
+     "build": "Adamant 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": 1.4
+    },
+    {
+     "build": "Jolly 32 HP / 2 Def / 32 Spe",
+     "shape": "HP + Speed",
+     "delta": 0.2
+    },
+    {
+     "build": "Jolly 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 0
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Adamant 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 32,
+      "spd": 2
+     },
+     "delta": 2.3,
+     "byPilot": {
+      "greedy": 4.2,
+      "lookahead": -0.8,
+      "aggressive": 1.3,
+      "cautious": 3.8,
+      "minimax": 4.9,
+      "erratic": 0.7
+     }
+    },
+    {
+     "build": "Careful 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "nature": "Careful",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "delta": 2,
+     "byPilot": {
+      "greedy": 1.6,
+      "lookahead": -0.8,
+      "aggressive": 2,
+      "cautious": -1,
+      "minimax": 6.9,
+      "erratic": 3.4
+     }
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "spd": 2
+     },
+     "delta": 1.8,
+     "byPilot": {
+      "greedy": 2.5,
+      "lookahead": -0.5,
+      "aggressive": -1.3,
+      "cautious": 5.6,
+      "minimax": 4.2,
+      "erratic": 0.3
+     }
+    }
+   ],
+   "best": {
+    "build": "Adamant 32 HP / 32 Def / 2 SpD",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "def": 32,
+     "spd": 2
+    },
+    "delta": 2.3
+   }
+  },
+  {
+   "species": "Dragapult",
+   "current": "Timid 2 HP / 32 SpA / 32 Spe",
+   "screened": [
+    {
+     "build": "Timid 2 HP / 32 SpA / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 0
+    },
+    {
+     "build": "Modest 2 HP / 32 SpA / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": -0.9
+    },
+    {
+     "build": "Timid 32 HP / 2 Def / 32 Spe",
+     "shape": "HP + Speed",
+     "delta": -3.7
+    },
+    {
+     "build": "Modest 32 HP / 32 SpA / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "delta": -5.9
+    },
+    {
+     "build": "Modest 32 HP / 2 Def / 32 SpA",
+     "shape": "HP + offense (Def)",
+     "delta": -6.5
+    },
+    {
+     "build": "Modest 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": -8.9
+    },
+    {
+     "build": "Calm 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": -9.5
+    },
+    {
+     "build": "Bold 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": -10.2
+    },
+    {
+     "build": "Calm 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": -10.7
+    },
+    {
+     "build": "Modest 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": -10.8
+    },
+    {
+     "build": "Modest 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": -11.2
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Timid 2 HP / 32 SpA / 32 Spe",
+     "shape": "max offense + Speed",
+     "nature": "Timid",
+     "sps": {
+      "spa": 32,
+      "spe": 32,
+      "hp": 2
+     },
+     "delta": 0,
+     "byPilot": {
+      "greedy": 0,
+      "lookahead": 0,
+      "aggressive": 0,
+      "cautious": 0,
+      "minimax": 0,
+      "erratic": 0
+     }
+    },
+    {
+     "build": "Modest 2 HP / 32 SpA / 32 Spe",
+     "shape": "max offense + Speed",
+     "nature": "Modest",
+     "sps": {
+      "spa": 32,
+      "spe": 32,
+      "hp": 2
+     },
+     "delta": -1.4,
+     "byPilot": {
+      "greedy": -1.1,
+      "lookahead": 2.9,
+      "aggressive": -3.6,
+      "cautious": -4.7,
+      "minimax": -1,
+      "erratic": -0.8
+     }
+    },
+    {
+     "build": "Timid 32 HP / 2 Def / 32 Spe",
+     "shape": "HP + Speed",
+     "nature": "Timid",
+     "sps": {
+      "hp": 32,
+      "spe": 32,
+      "def": 2
+     },
+     "delta": -4,
+     "byPilot": {
+      "greedy": -5.9,
+      "lookahead": -3.9,
+      "aggressive": -5.7,
+      "cautious": -3.3,
+      "minimax": -3.9,
+      "erratic": -1.1
+     }
+    }
+   ],
+   "best": null
+  },
+  {
+   "species": "Staraptor",
+   "current": "Jolly 32 Atk / 2 Def / 32 Spe",
+   "screened": [
+    {
+     "build": "Careful 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": 5.9
+    },
+    {
+     "build": "Adamant 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": 5.6
+    },
+    {
+     "build": "Careful 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "delta": 5
+    },
+    {
+     "build": "Adamant 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": 4.2
+    },
+    {
+     "build": "Adamant 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "delta": 3.8
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 Def",
+     "shape": "HP + offense (Def)",
+     "delta": 3.3
+    },
+    {
+     "build": "Adamant 32 HP / 32 Atk / 2 SpD",
+     "shape": "HP + offense (SpD)",
+     "delta": 3.3
+    },
+    {
+     "build": "Jolly 32 HP / 2 Def / 32 Spe",
+     "shape": "HP + Speed",
+     "delta": 2.9
+    },
+    {
+     "build": "Impish 32 HP / 32 Def / 2 SpD",
+     "shape": "HP / Def",
+     "delta": 2
+    },
+    {
+     "build": "Adamant 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 0.7
+    },
+    {
+     "build": "Jolly 2 HP / 32 Atk / 32 Spe",
+     "shape": "max offense + Speed",
+     "delta": 0.2
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Adamant 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "delta": 3,
+     "byPilot": {
+      "greedy": 5.6,
+      "lookahead": -2.6,
+      "aggressive": 3.3,
+      "cautious": 8.2,
+      "minimax": 4.7,
+      "erratic": -1.3
+     }
+    },
+    {
+     "build": "Careful 32 HP / 2 Def / 32 SpD",
+     "shape": "HP / SpD",
+     "nature": "Careful",
+     "sps": {
+      "hp": 32,
+      "spd": 32,
+      "def": 2
+     },
+     "delta": 2.7,
+     "byPilot": {
+      "greedy": 5.7,
+      "lookahead": -2,
+      "aggressive": 1.3,
+      "cautious": 5.9,
+      "minimax": 4.7,
+      "erratic": 0.3
+     }
+    },
+    {
+     "build": "Careful 32 HP / 17 Def / 17 SpD",
+     "shape": "HP / split bulk",
+     "nature": "Careful",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "delta": 2.5,
+     "byPilot": {
+      "greedy": 2.9,
+      "lookahead": -4.4,
+      "aggressive": 2.5,
+      "cautious": 8,
+      "minimax": 4.9,
+      "erratic": 1
+     }
+    }
+   ],
+   "best": {
+    "build": "Adamant 32 HP / 17 Def / 17 SpD",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "def": 17,
+     "spd": 17
+    },
+    "delta": 3
+   }
+  }
+ ]
+}

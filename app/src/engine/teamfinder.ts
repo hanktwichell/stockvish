@@ -1,0 +1,399 @@
+/**
+ * Team finder: search for strong 6-Pokémon teams for a regulation.
+ *
+ * 1. Candidate pool: the most-used Pokémon with their most common sets (usage stats).
+ * 2. Metagame model: representative opponent teams sampled from usage and teammate data.
+ * 3. A pairwise matchup table over the whole pool (damage calcs + speed).
+ * 4. Beam search + local swaps over 6-Pokémon teams using a fast fitness (how well a team answers
+ *    the metagame, plus composition bonuses: speed control, Fake Out, Intimidate, proven cores).
+ * 5. The best teams play simulated games against the metagame teams; ranked by win rate.
+ */
+import { Dex, toID, type PokemonSet } from '../ps.ts';
+import { getFormat, isRestricted } from '../data/formats.ts';
+import { loadUsage, type UsageData, type UsageEntry } from '../data/usage.ts';
+import { SetFactory, makeRng, exportTeam, type Rng } from '../data/sets.ts';
+import { calcBattle, pairCalc, heuristicMatrix } from './preview.ts';
+import { solveZeroSum } from './nash.ts';
+import { getPool } from './pool.ts';
+import type { ConcreteBoard } from './state.ts';
+import type { GameItem } from './sim.ts';
+
+export interface FinderOptions {
+  quality?: 'fast' | 'normal' | 'deep';
+  /** Species that must be on every team. */
+  include?: string[];
+  /** Species to leave out. */
+  exclude?: string[];
+}
+export interface FoundTeam {
+  species: string[];
+  paste: string;
+  /** Simulated win rate against the metagame teams (0-100). */
+  winRate: number;
+  /** Heuristic fitness used during the search. */
+  fitness: number;
+  highlights: string[];
+  bestMatchups: string[];
+  worstMatchups: string[];
+}
+export interface FinderResult {
+  format: string;
+  source: { month: string; rating: number; battles: number; borrowedFrom?: string };
+  teams: FoundTeam[];
+  meta: string[][];
+  games: number;
+  ms: number;
+}
+
+interface PoolMon {
+  key: string;
+  species: string;
+  base: string;
+  set: PokemonSet;
+  usage: number;
+  entry: UsageEntry;
+  mega: boolean;
+  restricted: boolean;
+  speed: number;
+}
+
+const SPEED_CONTROL = ['tailwind', 'trickroom', 'icywind', 'electroweb', 'thunderwave'];
+const SETTERS: Record<string, string> = { drought: 'sun', drizzle: 'rain', sandstream: 'sand', snowwarning: 'snow', orichalcumpulse: 'sun' };
+const ABUSERS: Record<string, string[]> = {
+  sun: ['chlorophyll', 'solarpower', 'protosynthesis', 'harvest', 'flowergift'],
+  rain: ['swiftswim', 'raindish', 'dryskin', 'hydration'],
+  sand: ['sandrush', 'sandforce'],
+  snow: ['slushrush', 'icebody'],
+};
+
+function buildPool(factory: SetFactory, usage: UsageData, size: number, exclude: Set<string>): PoolMon[] {
+  const out: PoolMon[] = [];
+  const seenBase = new Map<string, number>();
+  for (const e of usage.entries) {
+    if (out.length >= size) break;
+    const sp = factory.dex.species.get(e.species);
+    if (!sp.exists || !factory.isLegalSpecies(e.species)) continue;
+    const base = factory.baseSpeciesOf(e.species);
+    if (exclude.has(toID(base)) || exclude.has(sp.id)) continue;
+    // At most two formes per base species (e.g. Charizard-Mega-Y and Charizard-Mega-X).
+    const n = seenBase.get(base) || 0;
+    if (n >= 2) continue;
+    seenBase.set(base, n + 1);
+    let set: PokemonSet;
+    try { set = factory.likelySet(e.species); } catch { continue; }
+    if (!set.moves.length) continue;
+    out.push({ key: e.species, species: e.species, base, set, usage: e.usage, entry: e, mega: !!sp.isMega, restricted: isRestricted(factory.dex, e.species), speed: 0 });
+  }
+  return out;
+}
+
+/** Full pairwise table over the pool, in blocks (custom games allow up to 24 per side). */
+function poolTable(formatId: string, pool: PoolMon[]): { m: number[][]; dmg: number[][] } {
+  const n = pool.length;
+  const dmg = Array.from({ length: n }, () => new Array(n).fill(0));
+  const faster = Array.from({ length: n }, () => new Array(n).fill(false));
+  const B = 20;
+  for (let i0 = 0; i0 < n; i0 += B) {
+    for (let j0 = 0; j0 < n; j0 += B) {
+      const A = pool.slice(i0, i0 + B), D = pool.slice(j0, j0 + B);
+      const b = calcBattle(formatId, A.map(x => x.set), D.map(x => x.set));
+      A.forEach((_, a) => {
+        const pa = b.sides[0].pokemon[a];
+        if (j0 === 0) pool[i0 + a].speed = pa.getStat('spe', false, false);
+        D.forEach((__, d) => {
+          const h = pairCalc(b, pa, b.sides[1].pokemon[d]);
+          dmg[i0 + a][j0 + d] = h.dmg;
+          faster[i0 + a][j0 + d] = h.faster;
+        });
+      });
+    }
+  }
+  const hits = (x: number) => (x <= 0 ? 8 : Math.min(8, Math.ceil(0.98 / x)));
+  const m = dmg.map((row, i) => row.map((d, j) => {
+    const edge = hits(dmg[j][i]) - hits(d) + (faster[i][j] && !faster[j][i] ? 0.5 : !faster[i][j] && faster[j][i] ? -0.5 : 0);
+    return Math.tanh(0.8 * edge);
+  }));
+  return { m, dmg };
+}
+
+function teammateLift(pool: PoolMon[], i: number, j: number): number {
+  const tm = pool[i].entry.teammates.find(([s]) => s === pool[j].species)?.[1] || 0;
+  return tm / Math.max(0.01, pool[j].usage);
+}
+
+/** Sample metagame teams: usage-weighted, with partners drawn by teammate correlation. */
+function sampleMeta(pool: PoolMon[], count: number, rng: Rng): number[][] {
+  const teams: number[][] = [];
+  const seen = new Set<string>();
+  for (let t = 0; t < count * 4 && teams.length < count; t++) {
+    const team: number[] = [];
+    const pickW = (w: number[]) => {
+      let r = rng() * w.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < w.length; i++) if ((r -= w[i]) <= 0) return i;
+      return w.length - 1;
+    };
+    team.push(pickW(pool.map(p => p.usage)));
+    while (team.length < 6) {
+      const w = pool.map((p, j) => {
+        if (team.includes(j)) return 0;
+        if (team.some(i => pool[i].base === p.base)) return 0;
+        if (!legalTeam(pool, [...team, j])) return 0;
+        if (p.mega && team.filter(i => pool[i].mega).length >= 2) return 0;
+        const lift = team.reduce((a, i) => a + teammateLift(pool, i, j), 0) / team.length;
+        return p.usage * Math.pow(0.2 + lift, 2);
+      });
+      if (w.every(x => x <= 0)) break;
+      team.push(pickW(w));
+    }
+    if (team.length < 6) continue;
+    const key = [...team].sort().join(',');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    teams.push(team);
+  }
+  return teams;
+}
+
+function weaknesses(set: PokemonSet): string[] {
+  const sp = Dex.species.get(set.species);
+  return Dex.types.names().filter((t: string) => Dex.getEffectiveness(t, sp.types) > 0 && Dex.getImmunity(t, sp.types));
+}
+
+function composition(pool: PoolMon[], team: number[]): { score: number; notes: string[] } {
+  const sets = team.map(i => pool[i].set);
+  const has = (ids: string[]) => sets.filter(s => s.moves.some(m => ids.includes(toID(m))));
+  let s = 0;
+  const notes: string[] = [];
+  const sc = SPEED_CONTROL.filter(id => sets.some(x => x.moves.some(m => toID(m) === id)));
+  s += Math.min(2, sc.length) * 0.03;
+  if (sc.length) notes.push('Speed control: ' + sc.map(id => Dex.moves.get(id).name).join(', '));
+  const fo = has(['fakeout']);
+  if (fo.length) { s += 0.03 + (fo.length > 1 ? 0.01 : 0); notes.push('Fake Out: ' + fo.map(x => x.species).join(', ')); }
+  const intim = sets.filter(x => toID(x.ability) === 'intimidate');
+  if (intim.length) { s += 0.03; notes.push('Intimidate: ' + intim.map(x => x.species).join(', ')); }
+  const redirect = has(['followme', 'ragepowder']);
+  if (redirect.length) { s += 0.02; notes.push('Redirection: ' + redirect.map(x => x.species).join(', ')); }
+  const megas = team.filter(i => pool[i].mega).length;
+  if (megas === 0) s -= 0.03;
+  if (megas > 2) s -= 0.08 * (megas - 2);
+  // Weather cores.
+  for (const set of sets) {
+    const weather = SETTERS[toID(set.ability)] || (toID(set.item) === 'charizarditey' ? 'sun' : '');
+    if (!weather) continue;
+    const abusers = sets.filter(x => x !== set && (ABUSERS[weather].includes(toID(x.ability)) ||
+      (weather === 'sun' && x.moves.some(m => ['weatherball', 'solarbeam', 'hydrosteam'].includes(toID(m)))) ||
+      (weather === 'rain' && x.moves.some(m => ['weatherball', 'thunder', 'hurricane'].includes(toID(m))))));
+    if (abusers.length) { s += 0.04; notes.push(`${weather[0].toUpperCase() + weather.slice(1)} core: ${set.species} + ${abusers.map(a => a.species).join(', ')}`); }
+  }
+  // Shared weaknesses.
+  const weak = new Map<string, number>();
+  for (const set of sets) for (const t of weaknesses(set)) weak.set(t, (weak.get(t) || 0) + 1);
+  for (const [t, n] of weak) if (n >= 3) { s -= 0.025 * (n - 2); notes.push(`Watch out: ${n} Pokémon weak to ${t}`); }
+  // Proven partnerships from the stats.
+  let lift = 0, pairs = 0;
+  for (let a = 0; a < team.length; a++) for (let b = a + 1; b < team.length; b++) { lift += Math.log(0.25 + teammateLift(pool, team[a], team[b])); pairs++; }
+  s += 0.02 * (lift / pairs);
+  return { score: s, notes };
+}
+
+let restrictedLimit: number | null = null;
+function legalTeam(pool: PoolMon[], team: number[]): boolean {
+  const bases = new Set(team.map(i => pool[i].base));
+  if (bases.size !== team.length) return false;
+  if (restrictedLimit !== null && team.filter(i => pool[i].restricted).length > restrictedLimit) return false;
+  return team.filter(i => pool[i].mega).length <= 2;
+}
+
+export async function findTeams(formatId: string, opts: FinderOptions = {}, onProgress?: (msg: string, frac: number) => void): Promise<FinderResult> {
+  const t0 = Date.now();
+  const format = getFormat(formatId);
+  restrictedLimit = format.restrictedLimit;
+  const quality = opts.quality || 'normal';
+  const Q = {
+    fast: { pool: 36, meta: 16, beam: 16, top: 5, simMeta: 10, games: 2 },
+    normal: { pool: 48, meta: 24, beam: 30, top: 8, simMeta: 16, games: 4 },
+    deep: { pool: 64, meta: 36, beam: 48, top: 12, simMeta: 24, games: 8 },
+  }[quality];
+  onProgress?.('Loading usage statistics', 0.02);
+  const usage = await loadUsage(format.id);
+  if (!usage) throw new Error(`No usage statistics are available for ${format.name}.`);
+  const factory = new SetFactory(format.id, usage);
+  const exclude = new Set((opts.exclude || []).map(toID));
+  let pool = buildPool(factory, usage, Q.pool, exclude);
+  // Make sure requested Pokémon are present.
+  for (const name of opts.include || []) {
+    const sp = factory.dex.species.get(name);
+    if (!sp.exists) throw new Error(`Unknown Pokémon: ${name}`);
+    if (!pool.some(p => p.base === factory.baseSpeciesOf(sp.name) || p.species === sp.name)) {
+      const entry = factory.entriesFor(sp.name)[0];
+      const set = factory.likelySet(sp.name);
+      pool.push({ key: sp.name, species: sp.name, base: factory.baseSpeciesOf(sp.name), set, usage: entry?.usage || 0.001,
+        entry: entry || { species: sp.name, usage: 0.001, abilities: [], items: [], spreads: [], moves: [], teras: [], teammates: [] }, mega: !!sp.isMega, restricted: isRestricted(factory.dex, sp.name), speed: 0 });
+    }
+  }
+  pool = pool.filter((p, i) => pool.findIndex(q => q.key === p.key) === i);
+  const includeIdx = (opts.include || []).map(name => {
+    const sp = factory.dex.species.get(name);
+    return pool.findIndex(p => p.species === sp.name || (p.base === factory.baseSpeciesOf(sp.name) && !sp.isMega));
+  }).filter(i => i >= 0);
+
+  onProgress?.('Calculating matchups across the metagame', 0.06);
+  const { m } = poolTable(format.id, pool);
+  const rng = makeRng(20261219);
+  const meta = sampleMeta(pool, Q.meta, rng);
+
+  // Fast fitness: average heuristic advantage against the metagame teams + composition.
+  const fitCache = new Map<string, number>();
+  const fitness = (team: number[]): number => {
+    const key = [...team].sort((a, b) => a - b).join(',');
+    const c = fitCache.get(key);
+    if (c !== undefined) return c;
+    let v = 0;
+    for (const o of meta) {
+      let answer = 0, exposed = 0;
+      for (const j of o) { let b = -1; for (const i of team) if (m[i][j] > b) b = m[i][j]; answer += b; }
+      for (const i of team) {
+        // Expected exposure: average of the worst two matchups each of our Pokémon faces.
+        const row = o.map(j => m[i][j]).sort((x, y) => x - y);
+        exposed += (row[0] + row[1]) / 2;
+      }
+      v += (answer / o.length + exposed / team.length) / 2;
+    }
+    v /= meta.length;
+    v += composition(pool, team).score;
+    fitCache.set(key, v);
+    return v;
+  };
+
+  // Beam searches, each anchored on a different popular Pokémon so the finalists differ.
+  onProgress?.('Searching team combinations', 0.12);
+  const n = pool.length;
+  const beamSearch = (forced: number[], width: number): number[][] => {
+    let beam: number[][] = [];
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+      const t = [a, b];
+      if (forced.length && !forced.some(x => t.includes(x))) continue;
+      if (!legalTeam(pool, t)) continue;
+      beam.push(t);
+    }
+    beam.sort((x, y) => fitness(y) - fitness(x));
+    beam = beam.slice(0, width * 2);
+    for (let size = 3; size <= 6; size++) {
+      const next = new Map<string, number[]>();
+      for (const t of beam) {
+        for (let j = 0; j < n; j++) {
+          if (t.includes(j)) continue;
+          const nt = [...t, j];
+          if (!legalTeam(pool, nt)) continue;
+          if (forced.filter(x => !nt.includes(x)).length > 6 - nt.length) continue;
+          next.set([...nt].sort((a, b) => a - b).join(','), nt);
+        }
+      }
+      beam = [...next.values()].sort((a, b) => fitness(b) - fitness(a)).slice(0, width);
+    }
+    // Local search: single swaps (forced members stay).
+    return beam.map(t => {
+      let best = t, bestF = fitness(t);
+      for (let pass = 0; pass < 2; pass++) {
+        for (let k = 0; k < 6; k++) {
+          if (forced.includes(best[k])) continue;
+          for (let j = 0; j < n; j++) {
+            if (best.includes(j)) continue;
+            const nt = [...best]; nt[k] = j;
+            if (!legalTeam(pool, nt)) continue;
+            const f = fitness(nt);
+            if (f > bestF) { best = nt; bestF = f; }
+          }
+        }
+      }
+      return best;
+    });
+  };
+  const anchors = includeIdx.length ? [includeIdx] : [[] as number[], ...pool.map((_, i) => [i]).slice(0, Q.top * 2)];
+  const found = new Map<string, number[]>();
+  anchors.forEach((anchor, k) => {
+    for (const t of beamSearch(anchor, includeIdx.length ? Q.beam * 2 : Q.beam)) found.set([...t].sort((a, b) => a - b).join(','), t);
+    onProgress?.('Searching team combinations', 0.12 + 0.26 * (k + 1) / anchors.length);
+  });
+  const teams = [...found.values()].sort((a, b) => fitness(b) - fitness(a));
+  // Keep the finalists diverse: no two teams sharing 5 of 6 members.
+  const finalists: number[][] = [];
+  for (const t of teams) {
+    if (finalists.some(f => f.filter(x => t.includes(x)).length >= 4)) continue;
+    finalists.push(t);
+    if (finalists.length >= Q.top) break;
+  }
+
+  // Simulated games against the metagame, with both sides picking by the preview heuristic.
+  onProgress?.('Playing test games against the metagame', 0.4);
+  const simMeta = meta.slice(0, Q.simMeta);
+  const items: GameItem[] = [];
+  const index: { t: number; o: number }[] = [];
+  let seed = 1;
+  const itemsFixed = (team: number[]) => fixItems(factory, pool, team);
+  const finalistSets = finalists.map(itemsFixed);
+  const metaSets = simMeta.map(itemsFixed);
+  for (const [ti, t] of finalists.entries()) {
+    for (const [oi, o] of simMeta.entries()) {
+      const mSub = t.map(i => o.map(j => m[i][j]));
+      const speed = new Map<PokemonSet, number>();
+      finalistSets[ti].forEach((s, k) => speed.set(s, pool[t[k]].speed));
+      metaSets[oi].forEach((s, k) => speed.set(s, pool[o[k]].speed));
+      const { myOpts, theirOpts, heur } = heuristicMatrix(mSub, finalistSets[ti], metaSets[oi], s => speed.get(s) || 100, format.pickedTeamSize);
+      const nash = solveZeroSum(heur, 400);
+      for (let g = 0; g < Q.games; g++) {
+        const r = makeRng(seed * 31);
+        const pickIdx = (probs: number[]) => { let x = r(); let i = 0; while (i < probs.length - 1 && (x -= probs[i]) > 0) i++; return i; };
+        const mo = myOpts[pickIdx(nash.row)], po = theirOpts[pickIdx(nash.col)];
+        const board: ConcreteBoard = {
+          formatId: format.id, leadTurn: true, turn: 1, field: {},
+          sides: [
+            { mons: [...mo.lead, ...mo.back].map((i, k) => ({ set: finalistSets[ti][i], board: { species: finalistSets[ti][i].species, hp: 100, slot: k < 2 ? k as 0 | 1 : null } })), conditions: { mons: [] } },
+            { mons: [...po.lead, ...po.back].map((i, k) => ({ set: metaSets[oi][i], board: { species: metaSets[oi][i].species, hp: 100, slot: k < 2 ? k as 0 | 1 : null } })), conditions: { mons: [] } },
+          ],
+        };
+        items.push({ board, seed: seed++ * 104729 });
+        index.push({ t: ti, o: oi });
+      }
+    }
+  }
+  const results = await getPool().run({ type: 'games', key: 'finder' }, items, (d, t) => onProgress?.('Playing test games against the metagame', 0.4 + 0.58 * d / t));
+  const out: FoundTeam[] = finalists.map((t, ti) => {
+    const per = simMeta.map((o, oi) => {
+      const r = results.filter((_, k) => index[k].t === ti && index[k].o === oi && !Number.isNaN(results[k]));
+      return { o, w: r.length ? r.reduce((a, b) => a + b, 0) / r.length : 0.5 };
+    });
+    const winRate = per.reduce((a, x) => a + x.w, 0) / per.length;
+    const sorted = [...per].sort((a, b) => b.w - a.w);
+    const name = (o: number[]) => o.map(i => pool[i].species).join(', ');
+    return {
+      species: t.map(i => pool[i].species),
+      paste: exportTeam(finalistSets[ti]),
+      winRate: Math.round(winRate * 1000) / 10,
+      fitness: Math.round(fitness(t) * 1000) / 1000,
+      highlights: composition(pool, t).notes,
+      bestMatchups: sorted.slice(0, 2).map(x => `${Math.round(x.w * 100)}% vs ${name(x.o)}`),
+      worstMatchups: sorted.slice(-2).reverse().map(x => `${Math.round(x.w * 100)}% vs ${name(x.o)}`),
+    };
+  }).sort((a, b) => b.winRate + 20 * b.fitness - (a.winRate + 20 * a.fitness));
+  return {
+    format: format.name,
+    source: { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom },
+    teams: out,
+    meta: meta.map(o => o.map(i => pool[i].species)),
+    games: items.length,
+    ms: Date.now() - t0,
+  };
+}
+
+/** Resolve Item Clause conflicts by giving later members their next most common item. */
+function fixItems(factory: SetFactory, pool: PoolMon[], team: number[]): PokemonSet[] {
+  const used = new Set<string>();
+  return team.map(i => {
+    let set = pool[i].set;
+    const id = toID(set.item);
+    if (id && used.has(id)) set = factory.likelySet(pool[i].species, {}, used);
+    if (set.item) used.add(toID(set.item));
+    return { ...set, name: set.species };
+  });
+}
