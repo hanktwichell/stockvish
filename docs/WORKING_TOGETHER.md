@@ -48,11 +48,27 @@ current.
 | Engine | `engine` binary text protocol (`engine/docs/ENGINE.md`, "Protocol"): positions in, best action, values and policy out | App (local server) |
 | Engine | WebAssembly build (`engine/web/build.js` → `vgc.wasm` + `worker.js`): game review in the browser | Site `/review/` (built into `review/`); App (browser build) |
 | Engine | `teameval` / `teamplan` / `arena` (`engine/docs/ENGINE.md`, "Players", "Team building") | Teams (cross-check ratings) |
-| Teams | Tournament event lists `teambuilder/meta/events/*.json`, gauntlet `teambuilder/meta/gauntlet/`, holdout sets | Engine (usage priors, held-out tests), App (Team Finder) |
+| Teams | Tournament event lists `teambuilder/meta/events/*.json` (schema below), gauntlet `teambuilder/meta/gauntlet/`, holdout sets `teambuilder/meta/holdout*/` | Engine (usage priors, held-out tests), App (Team Finder) |
+| Teams | Meta forecast for the next event: `teambuilder/results/forecast.json` (`scripts/forecast.mjs`) | App, Engine |
 | Teams | Ranked teams with pastes, `teambuilder/teams/*.txt`, `teambuilder/docs/TEAMS.md` | App (recommended teams), Engine (verification) |
 | Teams | Ratings page `teambuilder/site/index.html` (`npm run site`) | Site `/teams/` |
 | App | Showdown replay import and board state (`app/src/data/replay.ts`, `app/src/engine/replay-board.ts`) | Engine (review cross-checks), Teams |
 | All | Teams as Showdown export text | All |
+
+### Event lists (`teambuilder/meta/events/`)
+
+One JSON file per Champions event, indexed in `teambuilder/meta/events/INDEX.md`. As of Dec 20 it covers 50 events
+(13 Sep – 19 Dec 2026) and 7,407 teams.
+
+```
+{ name, date: "YYYY-MM-DD" (last day), regulation: "M-B" | "M-C" | "M-D", kind: "official" | "online",
+  players, source, notes,
+  teams: [ { place (null if dropped), player, record: "W-L",
+             pokemon: [6 species, dex names], megas: [species holding a Mega Stone], megaForms: ["Raichu-Mega-Y", ...],
+             paste (URL), dropped? } ] }
+```
+
+Official events list only Day 2 / top-cut teams. No official M-D event has published lists yet.
 
 ## What we build together
 
