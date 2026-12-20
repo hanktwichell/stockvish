@@ -1,0 +1,141 @@
+|t:|1797796579
+|gametype|doubles
+|player|p1|Opponent|2|1098
+|player|p2|Stockvishy|101|1168
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Oranguru, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Toxtricity-Low-Key, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Mawile, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797796584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Oranguru|Oranguru, L50, M|100/100
+|switch|p1b: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Oranguru|unboost|atk|[from] ability: Inner Focus|[of] p1a: Oranguru
+|-fail|p1b: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1b: Kangaskhan
+|turn|1
+|
+|t:|1797796591
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Kangaskhan|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|142/189
+|-damage|p1b: Kangaskhan|90/100|[from] item: Life Orb
+|cant|p2a: Staraptor|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kangaskhan
+|-damage|p1b: Kangaskhan|30/100
+|move|p1a: Oranguru|Trick Room|p1a: Oranguru
+|-fieldstart|move: Trick Room|[of] p1a: Oranguru
+|
+|upkeep
+|turn|2
+|
+|t:|1797796614
+|move|p1a: Oranguru|Protect|p1a: Oranguru
+|-singleturn|p1a: Oranguru|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Kangaskhan
+|-damage|p1b: Kangaskhan|0 fnt
+|faint|p1b: Kangaskhan
+|
+|upkeep
+|
+|t:|1797796621
+|switch|p1b: Camerupt|Camerupt, L50, M|100/100
+|turn|3
+|
+|t:|1797796628
+|detailschange|p1b: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1b: Camerupt|Camerupt|Cameruptite
+|move|p1b: Camerupt|Eruption|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Staraptor|12/189
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Oranguru|Instruct|p1b: Camerupt
+|-singleturn|p1b: Camerupt|move: Instruct|[of] p1a: Oranguru
+|move|p1b: Camerupt|Eruption|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1797796628
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797796638
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Camerupt|Earth Power|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Oranguru|Instruct|p1b: Camerupt
+|-singleturn|p1b: Camerupt|move: Instruct|[of] p1a: Oranguru
+|move|p1b: Camerupt|Earth Power|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Glimmora|Earth Power|p1b: Camerupt
+|-supereffective|p1b: Camerupt|1
+|-damage|p1b: Camerupt|31/100
+|-unboost|p1b: Camerupt|spd|1
+|
+|upkeep
+|turn|5
+|
+|t:|1797796645
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Camerupt
+|-damage|p1b: Camerupt|9/100
+|move|p1b: Camerupt|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1a: Oranguru|Instruct|p1b: Camerupt
+|-singleturn|p1b: Camerupt|move: Instruct|[of] p1a: Oranguru
+|move|p1b: Camerupt|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|move|p2a: Glimmora|Earth Power|p1b: Camerupt
+|-supereffective|p1b: Camerupt|1
+|-damage|p1b: Camerupt|0 fnt
+|faint|p1b: Camerupt
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797796655
+|switch|p1b: Toxtricity|Toxtricity-Low-Key, L50, M|100/100
+|turn|6
+|
+|t:|1797796658
+|move|p2a: Glimmora|Earth Power|p1b: Toxtricity
+|-supereffective|p1b: Toxtricity|2
+|-damage|p1b: Toxtricity|0 fnt
+|faint|p1b: Toxtricity
+|move|p1a: Oranguru|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent

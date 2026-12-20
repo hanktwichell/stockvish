@@ -1,0 +1,149 @@
+|t:|1797796862
+|gametype|doubles
+|player|p1|Stockvishy|101|1155
+|player|p2|Opponent|102|1240
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri-Stretchy, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Flamigo, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797796935
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797796950
+|switch|p2b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|-activate|p2b: tatsugiristretchy|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Garchomp|Draco Meteor|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797796966
+|move|p1a: Rillaboom|Grassy Glide|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|76/100
+|move|p1b: Garchomp|Draco Meteor|p2a: Dondozo
+|-damage|p2a: Dondozo|44/100
+|-unboost|p1b: Garchomp|spa|2
+|move|p2a: Dondozo|Order Up|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-boost|p2a: Dondozo|spe|1
+|
+|-heal|p2a: Dondozo|50/100g|[from] Grassy Terrain
+|-heal|p2a: Dondozo|57/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797796966
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1797796981
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|63/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|69/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797796996
+|move|p2a: Dondozo|Wave Crash|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2a: Dondozo|47/100|[from] Recoil
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|-damage|p1a: Rillaboom|164/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|176/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797797012
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: tatsugiristretchy|atk|1
+|turn|5
+|
+|t:|1797797027
+|detailschange|p2b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p2b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p2b: tatsugiristretchy|Special Order|boost
+|-boost|p2b: tatsugiristretchy|spa|1
+|move|p1b: Incineroar|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|84/100
+|cant|p2a: Regidrago|flinch
+|move|p2b: tatsugiristretchy|Muddy Water|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Rillaboom|130/204
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Rillaboom|Wood Hammer|p2b: tatsugiristretchy
+|-damage|p2b: tatsugiristretchy|0 fnt
+|faint|p2b: tatsugiristretchy
+|-damage|p1a: Rillaboom|82/204|[from] Recoil
+|
+|-heal|p2a: Regidrago|90/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|94/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797797028
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1797797043
+|move|p2b: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|67/204
+|cant|p1a: Rillaboom|flinch
+|move|p2a: Regidrago|Dragon Energy|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

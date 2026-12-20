@@ -1,0 +1,147 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732024305",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T20:01:28.000Z",
+ "version": "pilots",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732024305",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Charizard-Y + Kingambit Psychic Terrain Tailwind",
+  "ratingBefore": 1114,
+  "ratingAfter": 1137,
+  "preview": [
+   "Charizard",
+   "Kingambit",
+   "Regidrago",
+   "Indeedee-F",
+   "Whimsicott",
+   "Sneasler"
+  ],
+  "brought": [
+   "Charizard",
+   "Indeedee-F",
+   "Kingambit"
+  ],
+  "leads": [
+   "Charizard",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Charizard",
+    "moves": [
+     "Protect",
+     "Heat Wave"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Psychic",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1087,
+  "preview": [
+   "Sneasler",
+   "Alakazam",
+   "Indeedee-F",
+   "Whimsicott",
+   "Aerodactyl",
+   "Froslass"
+  ],
+  "brought": [
+   "Aerodactyl",
+   "Whimsicott",
+   "Alakazam",
+   "Indeedee-F"
+  ],
+  "leads": [
+   "Aerodactyl",
+   "Whimsicott"
+  ],
+  "revealed": [
+   {
+    "species": "Aerodactyl",
+    "moves": [
+     "Dual Wingbeat"
+    ],
+    "item": "Aerodactylite",
+    "ability": null,
+    "mega": "Aerodactyl-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind",
+     "Encore",
+     "Endeavor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Alakazam",
+    "moves": [
+     "Expanding Force"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:cautious",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": null
+}

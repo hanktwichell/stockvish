@@ -1,0 +1,137 @@
+|t:|1797796888
+|gametype|doubles
+|player|p1|Opponent|ltsurge|1087
+|player|p2|Stockvishy|101|1137
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Alakazam, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Aerodactyl, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797796905
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Aerodactyl|Aerodactyl, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, M|185/185
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1797796923
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Aerodactyl|Dual Wingbeat|p2b: Indeedee
+|-damage|p2b: Indeedee|115/154
+|-damage|p1a: Aerodactyl|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p2b: Indeedee|82/154
+|-damage|p1a: Aerodactyl|66/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-hitcount|p2b: Indeedee|2
+|move|p2b: Indeedee|Psychic|p1a: Aerodactyl
+|-damage|p1a: Aerodactyl|11/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797796939
+|detailschange|p1a: Aerodactyl|Aerodactyl-Mega, L50, F
+|-mega|p1a: Aerodactyl|Aerodactyl|Aerodactylite
+|move|p1b: Whimsicott|Encore|p2a: Charizard
+|-start|p2a: Charizard|Encore
+|move|p2a: Charizard|Protect||[still]
+|-fail|p2a: Charizard
+|move|p1a: Aerodactyl|Dual Wingbeat|p2b: Indeedee
+|-damage|p2b: Indeedee|24/154
+|-damage|p1a: Aerodactyl|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p1a: Aerodactyl
+|-hitcount|p2b: Indeedee|1
+|move|p2b: Indeedee|Psychic|p1b: Whimsicott
+|-crit|p1b: Whimsicott
+|-damage|p1b: Whimsicott|8/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797796952
+|switch|p1a: Alakazam|Alakazam, L50, F|100/100
+|turn|3
+|
+|t:|1797796959
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Alakazam|Expanding Force|p2b: Indeedee|[spread] 
+|-activate|p2a: Charizard|move: Protect
+|-activate|p2b: Indeedee|move: Protect
+|move|p1b: Whimsicott|Endeavor|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797796965
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Alakazam|Expanding Force|p2b: Kingambit|[spread] 
+|-activate|p2a: Charizard|move: Protect
+|-immune|p2b: Kingambit
+|move|p1b: Whimsicott|Endeavor|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2a: Charizard|Encore
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797796975
+|move|p1a: Alakazam|Expanding Force|p2b: Kingambit|[spread] p2a
+|-immune|p2b: Kingambit
+|-damage|p2a: Charizard|47/185
+|move|p1b: Whimsicott|Endeavor|p2a: Charizard
+|-damage|p2a: Charizard|11/185
+|move|p2a: Charizard|Heat Wave|p1a: Alakazam|[spread] p1a,p1b
+|-crit|p1a: Alakazam
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Alakazam|0 fnt
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1a: Alakazam
+|faint|p1b: Whimsicott
+|move|p2b: Kingambit|Kowtow Cleave|p1: Alakazam|[notarget]
+|-fail|p2b: Kingambit
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797796984
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

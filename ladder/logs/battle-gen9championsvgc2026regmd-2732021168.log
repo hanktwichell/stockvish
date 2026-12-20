@@ -1,0 +1,148 @@
+|t:|1797796394
+|gametype|doubles
+|player|p1|Stockvishy|101|1146
+|player|p2|Opponent|rocketgrunt|1085
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Altaria, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1797796452
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Altaria|Altaria, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Altaria|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797796474
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Altaria|Altaria-Mega, L50, M
+|-mega|p2b: Altaria|Altaria|Altarianite
+|move|p1b: Rillaboom|Fake Out|p2a: Whimsicott
+|-damage|p2a: Whimsicott|75/100
+|cant|p2a: Whimsicott|flinch
+|move|p1a: Salamence|Draco Meteor|p2b: Altaria
+|-immune|p2b: Altaria
+|move|p2b: Altaria|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|22/172
+|-damage|p1b: Rillaboom|143/207
+|
+|-heal|p2a: Whimsicott|81/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|155/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797796496
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Altaria|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|85/207
+|faint|p1a: Salamence
+|move|p1b: Rillaboom|Wood Hammer|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|15/100
+|-damage|p1b: Rillaboom|55/207|[from] Recoil
+|
+|-heal|p2a: Whimsicott|21/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|67/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797796496
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|turn|3
+|
+|t:|1797796525
+|move|p2a: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p2b: Altaria|Fire Blast|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|3/187
+|move|p1a: Excadrill|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Altaria|80/100
+|faint|p2a: Whimsicott
+|move|p1b: Rillaboom|Wood Hammer|p2b: Altaria
+|-resisted|p2b: Altaria|1
+|-damage|p2b: Altaria|42/100
+|-damage|p1b: Rillaboom|45/207|[from] Recoil
+|
+|-heal|p2b: Altaria|48/100|[from] Grassy Terrain
+|-heal|p1a: Excadrill|14/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|57/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797796580
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1797796596
+|move|p2a: Archaludon|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Altaria|Hyper Voice|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-heal|p2b: Altaria|54/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797796596
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797796621
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Archaludon
+|move|p2b: Altaria|Hyper Voice|p1a: Sneasler
+|-damage|p1a: Sneasler|18/187
+|
+|-heal|p1a: Sneasler|29/187|[from] Grassy Terrain
+|-heal|p2b: Altaria|60/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797796676
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797796697
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

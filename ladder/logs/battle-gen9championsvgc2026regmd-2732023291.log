@@ -1,0 +1,103 @@
+|t:|1797796725
+|gametype|doubles
+|player|p1|Opponent|265|1067
+|player|p2|Stockvishy|101|1081
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Samurott-Hisui, L50, F|
+|poke|p1|Zangoose, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Greninja, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797796743
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Greninja|Greninja, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797796752
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Greninja|Protect|p1b: Greninja
+|-singleturn|p1b: Greninja|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Rillaboom|Grassy Glide|p1b: Greninja
+|-activate|p1b: Greninja|move: Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797796779
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Ninetales
+|-damage|p1b: Ninetales|55/100
+|move|p1a: Whimsicott|Moonblast|p2b: Froslass
+|-damage|p2b: Froslass|104/147
+|move|p2b: Froslass|Blizzard|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Ninetales|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Ninetales|30/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p1b: Ninetales|36/100|[from] Grassy Terrain
+|-heal|p2b: Froslass|113/147|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797796790
+|switch|p1a: Zangoose|Zangoose, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p2b: Froslass|Blizzard|p1a: Zangoose
+|-damage|p1a: Zangoose|0 fnt
+|faint|p1a: Zangoose
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|122/147|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797796799
+|switch|p1b: Greninja|Greninja, L50, M|100/100
+|switch|p1a: Whimsicott|Whimsicott, L50, M|6/100
+|turn|4
+|
+|t:|1797796817
+|move|p2a: Rillaboom|Grassy Glide|p1b: Greninja
+|-supereffective|p1b: Greninja|1
+|-damage|p1b: Greninja|0 fnt
+|faint|p1b: Greninja
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|168/207
+|move|p2b: Froslass|Blizzard|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Stockvishy
