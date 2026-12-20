@@ -1,0 +1,123 @@
+|t:|1797793155
+|gametype|doubles
+|player|p1|Stockvishy|101|1537
+|player|p2|Opponent|101|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797793175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|135/135
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Gengar|Gengar, L50, F|100/100
+|turn|1
+|
+|t:|1797793179
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2a: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-crit|p1a: Raichu
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Heatran|138/198
+|faint|p1a: Raichu
+|move|p2b: Gengar|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|35/198
+|move|p1b: Heatran|Flash Cannon|p2a: Regidrago
+|-damage|p2a: Regidrago|46/100
+|
+|upkeep
+|
+|t:|1797793180
+|switch|p1a: Salamence|Salamence, L50, M|170/170
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Gengar|atk|1
+|turn|2
+|
+|t:|1797793181
+|switch|p2b: Dragonite|Dragonite, L50, F|100/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Salamence|36/170
+|-damage|p1b: Heatran|8/198
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Regidrago|23/100
+|-damage|p2b: Dragonite|93/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797793183
+|move|p2b: Dragonite|Extreme Speed|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Salamence|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-damage|p2a: Regidrago|1/100
+|-damage|p2b: Dragonite|81/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|30/170
+|
+|upkeep
+|
+|t:|1797793183
+|switch|p1b: Gholdengo|Gholdengo, L50|194/194
+|turn|4
+|
+|t:|1797793184
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Dragonite|Extreme Speed|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Gholdengo|Make It Rain|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|61/100
+|-damage|p2b: Dragonite|37/100
+|-unboost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|5
+|
+|t:|1797793185
+|switch|p2b: Regidrago|Regidrago, L50|1/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|44/100
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Regidrago
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Opponent
