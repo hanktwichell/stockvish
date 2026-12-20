@@ -1,0 +1,145 @@
+|t:|1797804269
+|gametype|doubles
+|player|p1|Opponent|1|1255
+|player|p2|Stockvishy|101|1136
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797804272
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|-ability|p2a: Salamence|Intimidate|boost
+|-block|p1a: Rillaboom|ability: Flower Veil|[of] p1b: Floette
+|-unboost|p1b: Floette|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797804276
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|8/100
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Floette|Draining Kiss|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|20/172
+|-heal|p1b: Floette|72/100|[from] drain|[of] p2a: Salamence
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Rillaboom|90/100|[from] item: Life Orb
+|
+|-heal|p1b: Floette|79/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797804276
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|turn|2
+|
+|t:|1797804280
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Rillaboom|Grassy Glide|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-heal|p1b: Floette|85/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797804288
+|move|p2b: Rillaboom|Grassy Glide|p1b: Floette
+|-damage|p1b: Floette|45/100
+|move|p2a: Salamence|Hyper Voice|p1b: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Floette|16/100
+|faint|p1a: Rillaboom
+|move|p1b: Floette|Draining Kiss|p2b: Rillaboom
+|-damage|p2b: Rillaboom|146/207
+|-heal|p1b: Floette|42/100|[from] drain|[of] p2b: Rillaboom
+|
+|-heal|p2b: Rillaboom|158/207|[from] Grassy Terrain
+|-heal|p1b: Floette|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797804289
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797804293
+|move|p2b: Rillaboom|Grassy Glide|p2a: Salamence
+|-resisted|p2a: Salamence|2
+|-damage|p2a: Salamence|5/172
+|move|p1a: Basculegion|Aqua Jet|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1b: Floette|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|50/207
+|
+|-heal|p2b: Rillaboom|62/207|[from] Grassy Terrain
+|-heal|p1b: Floette|55/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797804293
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|turn|5
+|
+|t:|1797804301
+|move|p1b: Floette|Moonblast|p2a: Primarina
+|-damage|p2a: Primarina|69/187
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Primarina|Moonblast|p2: Rillaboom|[notarget]
+|-fail|p2a: Primarina
+|
+|-heal|p1b: Floette|61/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|80/187|[from] Grassy Terrain
+|-heal|p2a: Primarina|91/187|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797804305
+|move|p1b: Floette|Moonblast|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|win|Opponent

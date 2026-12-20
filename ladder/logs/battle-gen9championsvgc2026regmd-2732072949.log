@@ -1,0 +1,155 @@
+|t:|1797804566
+|gametype|doubles
+|player|p1|Opponent|101|1064
+|player|p2|Stockvishy|101|1107
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Meowscarada, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797804591
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1797804603
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p1b: Regieleki|Safeguard|p1b: Regieleki
+|-sidestart|p1: Opponent|Safeguard
+|move|p2b: Dragonite|Dragon Pulse|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p2a: Farigiraf|Psychic|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797804620
+|move|p1b: Regieleki|Volt Switch|p2b: Dragonite
+|-damage|p2b: Dragonite|133/168
+|
+|t:|1797804624
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100|[from] Volt Switch
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|85/100
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|73/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797804639
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|57/100
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797804639
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797804649
+|move|p2b: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|45/100
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|31/100
+|move|p1b: Dondozo|Earthquake|p2a: Farigiraf|[spread] p2a,p2b
+|-crit|p2a: Farigiraf
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|93/226
+|-damage|p2b: Kingambit|53/207
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|149/226|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|5
+|
+|t:|1797804660
+|move|p2b: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|20/100y
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|7/100
+|move|p1b: Dondozo|Earthquake|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|54/226
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-sideend|p1: Opponent|Safeguard
+|upkeep
+|
+|t:|1797804660
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1797804673
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Dondozo|Earthquake|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Basculegion|82/210
+|faint|p2a: Farigiraf
+|move|p2b: Basculegion|Liquidation|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1797804684
+|switch|p1b: Meowscarada|Meowscarada, L50, M|100/100
+|turn|7
+|
+|t:|1797804695
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2b: Basculegion|Liquidation|p1b: Meowscarada
+|-resisted|p1b: Meowscarada|1
+|-damage|p1b: Meowscarada|56/100
+|move|p1a: Tatsugiri|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|-unboost|p1a: Tatsugiri|spa|2
+|faint|p2b: Basculegion
+|
+|win|Opponent

@@ -1,0 +1,71 @@
+|t:|1797804488
+|gametype|doubles
+|player|p1|Stockvishy|101|1104
+|player|p2|Opponent|ingo|1054
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Zoroark-Hisui, L50, M, shiny|
+|poke|p2|Tsareena, L50, F, shiny|
+|poke|p2|Alakazam, L50, F|
+|poke|p2|Sylveon, L50, M, shiny|
+|poke|p2|Indeedee, L50, M, shiny|
+|poke|p2|Bastiodon, L50, F, shiny|
+|teampreview|4
+|
+|t:|1797804504
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Bastiodon|Bastiodon, L50, F, shiny|100/100
+|switch|p2b: Tsareena|Tsareena, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797804522
+|move|p2a: Bastiodon|Swords Dance|p2a: Bastiodon
+|-boost|p2a: Bastiodon|atk|2
+|move|p1a: Arcanine|Flare Blitz|p2b: Tsareena
+|-supereffective|p2b: Tsareena|1
+|-damage|p2b: Tsareena|0 fnt
+|faint|p2b: Tsareena
+|move|p1b: Rillaboom|High Horsepower|p2a: Bastiodon
+|-damage|p2a: Bastiodon|23/100
+|replace|p2a: Zoroark|Zoroark-Hisui, L50, M, shiny
+|-end|p2a: Zoroark|Illusion
+|
+|-heal|p2a: Zoroark|29/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797804535
+|switch|p2b: Indeedee|Indeedee, L50, M, shiny|100/100
+|turn|2
+|
+|t:|1797804549
+|move|p1b: Rillaboom|Grassy Glide|p2a: Zoroark
+|-damage|p2a: Zoroark|0 fnt
+|faint|p2a: Zoroark
+|move|p2b: Indeedee|Mystical Fire|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|109/207
+|-unboost|p1b: Rillaboom|spa|1
+|move|p1a: Arcanine|Flare Blitz|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-heal|p1b: Rillaboom|121/207|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
