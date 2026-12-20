@@ -1,45 +1,49 @@
-114048 games in 1360s
+143856 games in 1831s
 
-* floette-goodstuff              sim  66.9% [65.4–68.4]   worst: g06 50.7, g17 54.4, g02 56
-* tyranitar-sand                 sim  64.2% [62.6–65.7]   worst: g06 42.8, g04 52.5, g01 53
-  g03-froslass-eleki-sneasler    sim  62.4% [60.8–64]  real 47.81%   worst: g11 50.5, g14 50.5, g01 51.4
-* froslass-eleki-veil-naive      sim  62.1% [60.5–63.6]   worst: g11 38.9, g03 50.2, g04 54.6
-* sun-psyterrain-tailwind        sim  58.9% [57.3–60.5]   worst: g02 31.9, g12 44.9, g08 45.8
-* froslass-eleki-veil            sim  56.9% [55.3–58.5]   worst: g08 39.8, g03 41, g17 41.7
-* sun-psyterrain-tailwind-naive  sim  56.7% [55.1–58.3]   worst: g11 31.9, g10 35.6, g12 38.4
-* tyranitar-sand-naive           sim  56.2% [54.6–57.8]   worst: g06 38, g03 38.7, g02 45.1
-  g02-froslass-eleki-chomp       sim  55.8% [54.2–57.5]  real 46.77%   worst: g07 38.9, g03 40.7, g12 41
-* salamence-kingambit-arcanine   sim  55.7% [54.1–57.3]   worst: g07 34.7, g12 34.7, g08 47.7
-  g01-zard-whimsicott            sim  55.3% [53.6–56.9]  real 47.88%   worst: g11 40.7, g06 43.1, g09 44.4
-  g07-floette-chomp-mega         sim  55.1% [53.5–56.8]  real 68.33%   worst: g17 38, g03 43.5, g11 45.4
-* gardevoir-trickroom            sim  54.7% [53.1–56.3]   worst: g01 41.4, g08 42.4, g06 48.6
-* gardevoir-trickroom-naive      sim  52.8% [51.2–54.4]   worst: g02 38.7, g06 39.8, g01 40
-  g11-salamence-basculegion      sim  52.6% [51–54.3]  real 63.38%   worst: g17 43.1, g08 43.3, g02 46.3
-* floette-goodstuff-naive        sim  52.4% [50.8–54]   worst: g03 32.4, g10 33.8, g08 41.9
-  g04-raichu-salamence           sim  52.1% [50.5–53.8]  real 48.35%   worst: g03 28.7, g17 43.1, g08 46.3
-* raichu-salamence-offense       sim  51.9% [50.3–53.5]   worst: g11 40.5, g17 41.4, g14 44
-* salamence-kingambit-arcanine-naive sim  51.7% [50.1–53.3]   worst: g02 29.9, g10 36.1, g11 38.9
-  g08-floette-basculegion        sim  51.3% [49.6–52.9]  real 67%   worst: g17 33.6, g03 39.4, g01 43.1
-  g06-salamence-arcanine         sim  50.6% [49–52.3]  real 75.36%   worst: g03 35.2, g02 39.1, g17 44.2
-  g12-latios-ape-veil            sim  50.6% [48.9–52.3]  real 63.27%   worst: g03 37.7, g07 41.2, g04 45.4
-* raichu-salamence-offense-naive sim  50.4% [48.8–52]   worst: g02 37, g04 40.3, g03 42.6
-  g14-zard-metagross-indeedee    sim  50.1% [48.5–51.8]  real 61.29%   worst: g02 31.7, g09 32.4, g07 40.7
-  g09-whimsi-floette-zard        sim  49.9% [48.3–51.6]  real 65%   worst: g02 38, g04 39.4, g05 39.4
-  g17-rain-golisopod             sim  49.6% [47.9–51.2]   worst: g01 29.6, g03 31.5, g14 32.4
-  g10-heatran-mega-tr            sim  49.0% [47.3–50.7]  real 63.64%   worst: g03 25, g02 27.8, g01 41.4
-  g15-raichu-regirock            sim  48.6% [47–50.3]  real 60.94%   worst: g01 31.5, g03 33.8, g11 37.5
-* raichu-staraptor-tailwind      sim  45.4% [43.8–47]   worst: g01 28, g10 30.6, g02 32.4
-* raichu-staraptor-tailwind-naive sim  43.5% [41.9–45.1]   worst: g02 22.2, g14 30.6, g01 31.5
-  g05-camerupt-tr                sim  43.5% [41.8–45.1]  real 52.45%   worst: g03 32.4, g15 36.6, g10 36.8
-  g16-gardevoir-gengar-tr        sim  41.1% [39.5–42.8]   worst: g01 22.9, g07 25.7, g04 34.7
-  g13-sun-rain-swampert          sim  32.2% [30.6–33.8]  real 63.2%   worst: g03 14.4, g06 17.6, g01 25
+* floette-goodstuff              sim  66.7% [65.2–68.2]   worst: g17 35.4, g06 57.9, g11 58.6
+* tyranitar-sand                 sim  61.1% [59.5–62.6]   worst: g06 40.7, g01 49.8, g07 51.9
+* sun-psyterrain-tailwind        sim  60.5% [58.9–62.1]   worst: g16 41.7, g02 42.1, g08 53.7
+  g03-froslass-eleki-sneasler    sim  60.3% [58.6–61.9]  real 47.81%   worst: g01 34.7, g08 51.6, g14 52.8
+* froslass-eleki-veil-naive      sim  58.0% [56.4–59.6]   worst: g03 39.6, g02 46.3, g11 52.5
+  g02-froslass-eleki-chomp       sim  58.0% [56.3–59.6]  real 46.77%   worst: g03 34.3, g07 45.8, g12 48.6
+* froslass-eleki-veil            sim  57.4% [55.7–58.9]   worst: g03 38.7, g07 45.8, g08 46.8
+* tyranitar-sand-naive           sim  56.7% [55.1–58.3]   worst: g17 41.7, g02 44.2, g10 50.5
+* salamence-kingambit-arcanine   sim  55.5% [53.8–57.1]   worst: g07 40, g15 46.3, g08 46.5
+* sun-psyterrain-tailwind-naive  sim  55.3% [53.6–56.9]   worst: g02 31, g07 37.3, g11 38.2
+* floette-goodstuff-naive        sim  54.9% [53.3–56.5]   worst: g17 40, g04 40.7, g10 43.3
+  g01-zard-whimsicott            sim  54.9% [53.2–56.5]  real 47.88%   worst: g02 35.9, g06 42.8, g09 43.1
+  g08-floette-basculegion        sim  54.6% [52.9–56.2]  real 67%   worst: g17 28.7, g01 41.2, g02 47.7
+  g11-salamence-basculegion      sim  53.9% [52.3–55.6]  real 63.38%   worst: g08 38.9, g10 42.6, g03 43.5
+* gardevoir-trickroom            sim  53.4% [51.8–55]   worst: g17 30.1, g06 39.1, g14 42.8
+  g07-floette-chomp-mega         sim  52.5% [50.9–54.2]  real 68.33%   worst: g06 39.6, g11 43.1, g01 45.8
+  g06-salamence-arcanine         sim  52.2% [50.5–53.8]  real 75.36%   worst: g03 35.2, g17 38, g02 41.2
+* zard-aerodactyl-hybrid-naive   sim  52.1% [50.5–53.8]   worst: g02 31.7, g15 36.1, g03 39.4
+* salamence-kingambit-arcanine-naive sim  52.0% [50.4–53.6]   worst: g12 37.3, g02 38, g10 43.3
+* raichu-salamence-offense-naive sim  51.6% [50–53.2]   worst: g17 34.7, g03 42.6, g08 43.1
+* raichu-salamence-offense       sim  50.5% [48.9–52.2]   worst: g11 34.7, g01 35.2, g03 39.1
+* gardevoir-trickroom-naive      sim  50.5% [48.9–52.1]   worst: g01 35.6, g10 37, g17 41.2
+  g04-raichu-salamence           sim  50.5% [48.8–52.2]  real 48.35%   worst: g14 35.9, g12 41, g03 41.7
+* zard-aerodactyl-hybrid         sim  50.2% [48.6–51.8]   worst: g02 23.1, g03 23.8, g12 33.6
+  g09-whimsi-floette-zard        sim  49.6% [48–51.3]  real 65%   worst: g11 27.5, g12 29.2, g06 38.2
+  g15-raichu-regirock            sim  49.4% [47.7–51]  real 60.94%   worst: g11 35.2, g04 38, g01 38.2
+  g12-latios-ape-veil            sim  48.9% [47.3–50.6]  real 63.27%   worst: g15 30.8, g08 33.3, g17 38
+  g14-zard-metagross-indeedee    sim  48.9% [47.2–50.5]  real 61.29%   worst: g08 26.4, g09 27.8, g02 33.3
+  g17-rain-golisopod             sim  48.2% [46.5–49.9]   worst: g09 32.6, g02 37, g13 37
+  g10-heatran-mega-tr            sim  47.7% [46–49.4]  real 63.64%   worst: g03 25, g01 29.9, g02 33.1
+* delphox-floette-balance-naive  sim  47.6% [46–49.2]   worst: g08 28.2, g04 32.6, g17 34.3
+* delphox-floette-balance        sim  46.6% [45–48.3]   worst: g08 22.2, g17 28.2, g11 29.6
+* raichu-staraptor-tailwind      sim  46.0% [44.4–47.6]   worst: g02 27.1, g03 31.5, g11 34.7
+  g05-camerupt-tr                sim  44.9% [43.2–46.5]  real 52.45%   worst: g01 35.2, g03 35.9, g04 37
+* raichu-staraptor-tailwind-naive sim  43.8% [42.2–45.4]   worst: g01 26.2, g06 30.6, g10 32.4
+  g16-gardevoir-gengar-tr        sim  40.8% [39.1–42.4]   worst: g09 25.5, g07 32.9, g15 32.9
+  g13-sun-rain-swampert          sim  34.9% [33.3–36.5]  real 63.2%   worst: g03 16.2, g02 22.2, g12 24.1
 
 Pilots (win rate vs all pilots; Protect / switch share of actions; double-targeting share of turns; turns per game):
-  greedy       43.5%  Protect 3.3%  switch 1.6%  focus 25.9%  5.2 turns
-  lookahead    63.7%  Protect 13.6%  switch 3%  focus 19.4%  5.6 turns
-  aggressive   40.4%  Protect 0.3%  switch 0.4%  focus 36.6%  4.9 turns
-  cautious     46.9%  Protect 8.7%  switch 2.3%  focus 21.8%  5.5 turns
-  minimax      62.9%  Protect 12.9%  switch 3.1%  focus 19.1%  5.6 turns
-  erratic      42.7%  Protect 3.3%  switch 1.6%  focus 25.9%  5.1 turns
+  greedy       43.2%  Protect 3.2%  switch 1.7%  focus 25%  5.2 turns
+  lookahead    64.0%  Protect 13.3%  switch 2.9%  focus 19.1%  5.5 turns
+  aggressive   40.1%  Protect 0.3%  switch 0.4%  focus 35.4%  4.9 turns
+  cautious     46.7%  Protect 8.5%  switch 2.3%  focus 20.9%  5.5 turns
+  minimax      63.2%  Protect 12.7%  switch 3%  focus 18.7%  5.6 turns
+  erratic      42.8%  Protect 3.2%  switch 1.7%  focus 25%  5.1 turns
 
-Validation (gauntlet sim WR vs real WR, n=15): Pearson r=-0.312, Spearman ρ=-0.275
+Validation (gauntlet sim WR vs real WR, n=15): Pearson r=-0.296, Spearman ρ=-0.214
