@@ -21,14 +21,14 @@
    "end": null,
    "accounts": [],
    "engine": null,
-   "player": "A/B test, one arm drawn at random per game: A = eng:800:cts (the 1.0 player), B = eng:2000:cts with the Reg M-D value network (weather and terrain turns) and the Reg M-D human policy, 2 s a decision",
+   "player": "A/B test, one arm drawn at random per game: A = eng:800:cts (the 1.0 player), B = eng:2000:cts with the Reg M-D value network (weather and terrain turns) and the Reg M-D human policy, 2 s a decision (team preview 2.4 s)",
    "team": "Team S (ladder Snow)",
    "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request",
    "notes": "Not started yet.",
-   "spec": "eng:800:cts|eng:2000:cts:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
+   "spec": "eng:800:cts|eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json",
    "arms": {
     "A": "eng:800:cts (current)",
-    "B": "eng:2000:cts:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json (candidate)"
+    "B": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json (candidate)"
    }
   }
  ]
