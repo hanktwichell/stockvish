@@ -273,6 +273,10 @@ pub struct SearchResult {
     /// off; may be empty), and the human policy's probabilities of its choices (empty when not computed).
     pub opp_eq: Vec<f32>,
     pub opp_human: Vec<f32>,
+    /// Each of our choices' expected win probability against the opponent's play as the search ends (its strategy,
+    /// mixed with the human policy by the prior's weight): what a choice is worth, for game review. Empty when not
+    /// computed.
+    pub row_values: Vec<f32>,
     pub sims: u64,
     pub ms: u64,
 }
@@ -420,9 +424,20 @@ pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
 /// side must be the same in all). The opponent picks a strategy per guess, we pick one against them all
 /// (a Bayesian matrix game, `nash::solve_blocks`). The opponent's choices and policy returned are the first guess's.
 pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchResult {
+    search_multi_with(dets, side, p, &[])
+}
+
+/// `search_multi` with `extra` choices of ours added to the candidates (a choice the candidates prune, such as one a
+/// player made in a game under review, still gets a value).
+pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: &[Choice]) -> SearchResult {
     let t0 = Instant::now();
     let b = &dets[0];
-    let mine = candidates(b, side);
+    let mut mine = candidates(b, side);
+    for c in extra {
+        if !mine.contains(c) {
+            mine.push(*c);
+        }
+    }
     let mut theirs_k: Vec<Vec<Choice>> = vec![];
     let mut blocks: Vec<(usize, usize, f32)> = vec![];
     let mut col_of: Vec<(u16, u16)> = vec![];
@@ -641,6 +656,12 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
         sims = cost.load(std::sync::atomic::Ordering::Relaxed);
         sol = solve(&sum, &cnt, &dsum, &dcnt, lam).0;
     }
+    let (sol_m, m_final) = solve(&sum, &cnt, &dsum, &dcnt, lam);
+    let csum: f32 = sol_m.col.iter().sum::<f32>().max(1e-9);
+    let row_values: Vec<f32> = (0..rows)
+        .map(|i| (0..cols).map(|j| m_final[i * cols + j] * sol_m.col[j]).sum::<f32>() / csum)
+        .collect();
+    let sol = sol_m;
     let opp_policy = sol.col[..theirs.len()].to_vec();
     let opp_eq = if lam > 0.0 { solve(&sum, &cnt, &dsum, &dcnt, 0.0).0.col[..theirs.len()].to_vec() } else { opp_policy.clone() };
     let opp_human = if q_human.len() >= theirs.len() { q_human[..theirs.len()].to_vec() } else { vec![] };
@@ -652,6 +673,7 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
         opp_policy,
         opp_eq,
         opp_human,
+        row_values,
         sims,
         ms: t0.elapsed().as_millis() as u64,
     }

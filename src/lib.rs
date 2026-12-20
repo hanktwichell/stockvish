@@ -7,3 +7,4 @@ pub mod state;
 pub mod team;
 pub mod usage;
 pub mod position;
+pub mod logmatch;

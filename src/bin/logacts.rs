@@ -15,15 +15,11 @@
 //! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
 //! probability of each, summed, then `human::PN` pair features) and OUT_PREFIX.pg (decision number, chosen).
 use std::io::{BufRead, Write};
-use vgc::dex::dex;
+use vgc::logmatch::match_act;
 use vgc::position::from_json;
 use vgc::search::human::{model, option_features, pair_features, N, PN};
 use vgc::sim::choice::SlotChoice;
 use vgc::state::Pos;
-
-fn norm(s: &str) -> String {
-    s.chars().filter(|c| c.is_ascii_alphanumeric()).collect::<String>().to_ascii_lowercase()
-}
 
 fn fnv(s: &str) -> u64 {
     let mut h = 0xcbf29ce484222325u64;
@@ -59,7 +55,6 @@ fn main() {
         (None, None)
     };
     let mut pair_decisions = 0i32;
-    let d = dex();
     let (mut decisions, mut rows, mut unmatched, mut bad) = (0i32, 0u64, 0u64, 0u64);
     let mut miss: std::collections::BTreeMap<&'static str, u64> = Default::default();
     for line in inp.lines() {
@@ -116,50 +111,7 @@ fn main() {
                     continue;
                 }
                 let m = b.m(p);
-                let chosen: Option<usize> = if let Some(sp) = act["switchTo"].as_str() {
-                    let want = norm(sp);
-                    opts.iter().position(|o| match *o {
-                        SlotChoice::Switch(i) => {
-                            let t = &b.sides[s].mons[i as usize];
-                            let n1 = norm(&d.sp(t.species).name);
-                            let n2 = norm(&d.sp(t.base_species).name);
-                            want == n1 || want == n2 || want.starts_with(&n2)
-                        }
-                        _ => false,
-                    })
-                } else {
-                    let mv = act["move"].as_str().unwrap_or("");
-                    let mega = act["mega"].as_bool().unwrap_or(false);
-                    let ms = match d.move_id(mv) {
-                        Some(id) if id == vgc::ids::ids().m_struggle => Some(4u8),
-                        Some(id) => (0..m.nmoves as usize).find(|&i| m.moves[i] == id).map(|i| i as u8),
-                        None => None,
-                    };
-                    match ms {
-                        None => None,
-                        Some(ms) => {
-                            let loc = act["target"].as_array().map(|t| {
-                                let (ts, tk) = (t[0].as_i64().unwrap_or(0) as usize, t[1].as_i64().unwrap_or(0) as i8);
-                                if ts != s {
-                                    tk + 1
-                                } else {
-                                    -(tk + 1)
-                                }
-                            });
-                            let cands: Vec<usize> = opts
-                                .iter()
-                                .enumerate()
-                                .filter(|(_, o)| matches!(o, SlotChoice::Move { slot, mega: mg, .. } if *slot == ms && *mg == mega))
-                                .map(|(i, _)| i)
-                                .collect();
-                            let by_target = cands.iter().copied().find(|&i| match opts[i] {
-                                SlotChoice::Move { target, .. } => Some(target) == loc,
-                                _ => false,
-                            });
-                            by_target.or_else(|| if cands.len() == 1 { Some(cands[0]) } else { None })
-                        }
-                    }
-                };
+                let chosen: Option<usize> = match_act(b, s, k, &opts, act).ok();
                 let Some(c) = chosen else {
                     unmatched += 1;
                     *miss.entry(if act["switchTo"].is_string() { "switch" } else { "move" }).or_default() += 1;

@@ -311,6 +311,7 @@ impl Player for QuickPlayer {
             opp_policy: sol.col,
             opp_eq: vec![],
             opp_human: vec![],
+            row_values: vec![],
             sims: (r * c) as u64,
             ms: 0,
         };
