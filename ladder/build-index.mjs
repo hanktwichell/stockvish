@@ -18,6 +18,7 @@ const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.ends
   const order = s => [...s.leads, ...s.brought.filter(x => !s.leads.includes(x))];
   return {
     room: g.room, date: g.date, result: g.result, turns: g.turns,
+    bot: String(g.us.name || 'Stockvish 1.0').replace(/^[^A-Za-z0-9]+/, ''),
     team: g.us.team || 'Recommended S (ladder Snow)',
     rating: g.us.ratingBefore ?? null, ratingAfter: g.us.ratingAfter ?? null, oppRating: g.them.rating ?? null,
     ourBrought: order(g.us), oppTeam: g.them.preview, oppBrought: order(g.them),
