@@ -225,10 +225,15 @@ class LadderClient {
       // --team-rotate: each search deals the next team from a shuffled deck of the file's teams
       if (this.opts.teams && this.opts.teams.length) {
         if (!this.deck || !this.deck.length) {
-          this.deck = [...this.opts.teams];
+          // --balance: one card per (team, A/B arm) pair, so every team plays every arm equally often
+          const arms = this.opts.pilots ? this.opts.pilots.flatMap(p => Array(p.weight || 1).fill(p))
+            : (this.opts.balanceArms || [null]).map(arm => arm && {name: arm});
+          this.deck = this.opts.teams.flatMap(t => arms.map(p => ({...t, arm: p ? p.name : null, spec: p ? p.spec || null : null})));
           for (let i = this.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [this.deck[i], this.deck[j]] = [this.deck[j], this.deck[i]]; }
         }
         this.searchTeam = this.deck.pop();
+        this.searchArm = this.searchTeam.arm || null;
+        this.searchSpec = this.searchTeam.spec || null;
         this.opts.team = this.searchTeam.sets;
       }
       this.send(`|/utm ${Teams.pack(this.opts.team)}`);
@@ -277,8 +282,10 @@ class LadderClient {
       ots: 'none', oppSheet: [], otsSince: 0, timers: {},
       // when a request is ready to answer (its log has arrived): see ready()
       order: null, sawPreview: false, turnLines: 0, turnDecided: 0, linesAtRequest: 0, linesAtDecision: 0};
-    g.player = this.opts.playerFactory ? this.opts.playerFactory() : this.player;
     g.team = this.searchTeam || null;   // the team this game was searched with (--team-rotate)
+    g.arm = this.searchArm || null;     // the A/B arm or pilot dealt with it (--balance, --pilot)
+    g.spec = this.searchSpec || null;   // that pilot's player spec (--pilot NAME=SPEC)
+    g.player = this.opts.playerFactory ? this.opts.playerFactory(g.spec) : this.player;
     this.games.set(room, g);
     return g;
   }
@@ -383,7 +390,7 @@ class LadderClient {
     }
     g.ctx = {
       battle: null, side, sideIndex, format: this.opts.format, team: (g.team && g.team.sets) || this.opts.team, oppSheet: [],
-      log: () => g.lines, memo: {}, error: null, request: null, room: g.room,
+      log: () => g.lines, memo: g.arm ? {arm: g.arm} : {}, error: null, request: null, room: g.room,
       rng: rng(hashSeed(g.room + ':' + side)),
     };
   }
@@ -466,6 +473,8 @@ class LadderClient {
           obvious = legal === 1 || !!(last && Array.isArray(last.policy) && last.policy.length && Math.max(...last.policy.map(x => +x.p || 0)) >= 0.95) || v >= 0.98 || v <= 0.02;
           if (last) last.obvious = obvious;
         }
+        // a pilot that doesn't search (--pilot NAME=pilot:STYLE) has nothing to think about: no wait
+        if (g.spec && g.spec.startsWith('pilot:')) obvious = true;
         if (this.opts.thinkMax && !obvious) {
           const target = this.opts.thinkMin + Math.random() * (this.opts.thinkMax - this.opts.thinkMin);
           const wait = target - (Date.now() - t0);
@@ -509,7 +518,7 @@ class LadderClient {
       }
       if (!this.closed) try { this.send(`|/leave ${g.room}`); } catch {}
     }, 8000);
-    this.results.push(rec);
+    this.results.push({...rec, arm: (g.ctx && g.ctx.memo.arm) || null});
     this.log(`[${g.room}] ${result} vs ${rec.opponent} in ${rec.turns} turns` +
       (g.errors.length ? ` (${g.errors.length} rejected choices)` : ''));
     this.games.delete(g.room);
@@ -547,6 +556,8 @@ function parseArgs(argv) {
     else if (k === '--team-index') a.teamIndex = +v();
     else if (k === '--team-rotate') a.teamRotate = true;
     else if (k === '--fast-obvious') a.fastObvious = true;
+    else if (k === '--balance') a.balance = true;
+    else if (k === '--pilot') { const [n, ...rest] = v().split('='); const [spec, w] = rest.join('=').split('@'); (a.pilots ||= []).push({name: n, spec, weight: +w || 1}); }
     else if (k === '--search') a.mode = 'search';
     else if (k === '--challenge') { a.mode = 'challenge'; a.opponent = v(); }
     else if (k === '--accept') {
@@ -584,7 +595,7 @@ const USAGE = `usage: node harness/ladder.js --player SPEC --team FILE [--team-i
 async function main() {
   let a;
   try { a = parseArgs(process.argv.slice(2)); } catch (e) { console.error(e.message + '\n' + USAGE); process.exit(2); }
-  if (a.help || !a.player || !a.team || !a.mode) { console.error(USAGE); process.exit(a.help ? 0 : 2); }
+  if (a.help || (!a.player && !a.pilots) || !a.team || !a.mode) { console.error(USAGE); process.exit(a.help ? 0 : 2); }
   const guard = liveGuard(a.server, a);
   if (guard) { console.error(guard); process.exit(3); }
   const name = process.env.SHOWDOWN_USER || a.name;
@@ -604,18 +615,28 @@ async function main() {
     rotate = teams.filter(x => { const p = validate(x.sets); if (p.length) console.error(`skipping ${x.name}: ${p.join('; ')}`); return !p.length; });
     console.log(`rotating ${rotate.length} teams: ${rotate.map(x => x.name).join(', ')}`);
   }
-  const {makePlayer} = require('./players');
+  const {makePlayer: makeHarnessPlayer} = require('./players');
+  // "pilot:STYLE": one of the Teams agent's play styles, ported to Showdown (teambuilder/showdown/pilots.cjs; $PILOTS_MODULE)
+  const makePlayer = spec => {
+    if (!String(spec).startsWith('pilot:')) return makeHarnessPlayer(spec);
+    const mod = require(process.env.PILOTS_MODULE || path.join(__dirname, '..', '..', 'teambuilder', 'showdown', 'pilots.cjs'));
+    return mod.makePilot(String(spec).slice(6));
+  };
+  if (a.pilots && !a.player) a.player = a.pilots[0].spec;
+  if (a.pilots) for (const p of a.pilots) { const x = makePlayer(p.spec); if (x.close) Promise.resolve(x.close()).catch(() => {}); }   // fail fast on a bad spec
   const player = makePlayer(a.player);
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
   const agent = proxy && !isLocal(a.server) ? new (require('https-proxy-agent').HttpsProxyAgent)(proxy) : null;
-  const playerFactory = (a.concurrent || 1) > 1 ? () => makePlayer(a.player) : null;
-  const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets, teamName: t.name, teams: rotate});
+  const playerFactory = (a.concurrent || 1) > 1 || a.pilots ? spec => makePlayer(spec || a.player) : null;
+  const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets, teamName: t.name, teams: rotate,
+    balanceArms: a.balance && rotate ? String(a.player).split('|').map((_, i) => String.fromCharCode(65 + i)) : null});
   client.stopFile = a.stopFile || null;
   const stop = () => { console.error('interrupted'); process.exit(130); };
   process.on('SIGINT', stop);
   try {
     const results = await client.run();
-    console.log(summary(results, `${player.name || a.player} (${t.name})`));
+    if (a.pilots) for (const arm of [...new Set(results.map(r => r.arm))]) console.log(summary(results.filter(r => r.arm === arm), 'pilot:' + arm));
+    else console.log(summary(results, `${player.name || a.player} (${t.name})`));
     if (player.stats) console.log('engine stats: ' + JSON.stringify(player.stats));
     process.exit(0);
   } catch (e) {
