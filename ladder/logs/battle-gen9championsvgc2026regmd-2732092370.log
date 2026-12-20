@@ -1,0 +1,140 @@
+|t:|1797807781
+|gametype|doubles
+|player|p1|Opponent|266|1389
+|player|p2|Stockvishy|101|1335
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797807786
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1797807790
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|5/100
+|-status|p1b: Rillaboom|par
+|move|p1a: Garchomp|Dragon Claw|p2b: Sneasler
+|-damage|p2b: Sneasler|138/187
+|move|p2a: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Incineroar|169/172|[from] Recoil
+|
+|-heal|p2b: Sneasler|149/187|[from] Grassy Terrain
+|-heal|p2a: Incineroar|172/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807791
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797807793
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|move|p1b: Sneasler|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|51/183
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p2b: Sneasler|Close Combat|p1a: Froslass
+|-immune|p1a: Froslass
+|
+|-heal|p1b: Sneasler|93/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|160/187|[from] Grassy Terrain
+|-heal|p2a: Garchomp|62/183|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797807795
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Sneasler|Rock Slide|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Froslass|55/100
+|-damage|p1b: Garchomp|88/100
+|move|p2a: Garchomp|Draco Meteor|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2a: Garchomp|spa|2
+|faint|p1b: Garchomp
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Garchomp|1
+|-crit|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p2b: Sneasler|61/187
+|faint|p2a: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|72/187|[from] Grassy Terrain
+|-heal|p1a: Froslass|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807797
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Sneasler|Sneasler, L50, M|93/100
+|turn|4
+|
+|t:|1797807800
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|41/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Basculegion|Wave Crash|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Basculegion|175/205|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|52/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|187/205|[from] Grassy Terrain
+|-heal|p1b: Sneasler|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797807802
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Sneasler|atk|1
+|move|p2a: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Basculegion|127/205|[from] Recoil
+|
+|win|Stockvishy

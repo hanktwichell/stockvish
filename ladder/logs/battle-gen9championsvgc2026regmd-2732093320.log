@@ -1,0 +1,191 @@
+|t:|1797807941
+|gametype|doubles
+|player|p1|Stockvishy|101|1427
+|player|p2|Opponent|102|1456
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, M, shiny|
+|poke|p2|Incineroar, L50, F, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797807942
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kommo-o|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797807944
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Raichu|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|163/172
+|cant|p1a: Salamence|flinch
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|67/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|4/100
+|
+|-heal|p2b: Kommo-o|73/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|79/100|[from] item: Leftovers
+|-heal|p2a: Raichu|10/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797807946
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Kommo-o|Clanging Scales|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|119/207
+|faint|p1a: Salamence
+|-unboost|p2b: Kommo-o|def|1
+|
+|-heal|p2b: Kommo-o|85/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|91/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|131/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807947
+|switch|p2a: Incineroar|Incineroar, L50, F, shiny|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|3
+|
+|t:|1797807949
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|1/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|26/100|[from] item: Sitrus Berry
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|58/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Kommo-o
+|-resisted|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|39/100
+|-damage|p1b: Rillaboom|121/207|[from] Recoil
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Incineroar|1/100|[from] Recoil
+|
+|-heal|p2b: Kommo-o|45/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|50/100g|[from] item: Leftovers
+|-heal|p1b: Rillaboom|133/207|[from] Grassy Terrain
+|-heal|p2a: Incineroar|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807950
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|turn|4
+|
+|t:|1797807950
+|move|p2a: Incineroar|Helping Hand|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Helping Hand|[of] p2a: Incineroar
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Kommo-o|Aura Sphere|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2b: Kommo-o|56/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|62/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|145/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807951
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797807952
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2b: Kommo-o|Aura Sphere|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Rillaboom|Wood Hammer|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|26/100
+|-damage|p1b: Rillaboom|99/207|[from] Recoil
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p2b: Kommo-o|68/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|74/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|111/207|[from] Grassy Terrain
+|-heal|p2a: Primarina|32/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797807952
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|3/100
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p2b: Kommo-o|80/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797807953
+|move|p2b: Kommo-o|Aura Sphere|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

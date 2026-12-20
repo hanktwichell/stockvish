@@ -1,0 +1,149 @@
+|t:|1797807694
+|gametype|doubles
+|player|p1|Stockvishy|101|1317
+|player|p2|Opponent|1|1275
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797807703
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Garchomp|Garchomp, L50, M|185/185
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|1
+|
+|t:|1797807715
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Froslass|Blizzard|p2b: Grimmsnarl|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-damage|p2b: Grimmsnarl|61/100
+|move|p1b: Garchomp|Rock Slide|p2b: Grimmsnarl|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-crit|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|22/100
+|-damage|p1b: Garchomp|167/185|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797807725
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Froslass|Blizzard|p2b: Grimmsnarl|[spread] p2a,p2b
+|-damage|p2a: Charizard|71/100
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|move|p1b: Garchomp|Rock Slide|p2a: Charizard
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|-damage|p1b: Garchomp|149/185|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797807737
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|3
+|
+|t:|1797807746
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|49/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Garchomp|131/185|[from] item: Life Orb
+|move|p2b: Archaludon|Dragon Pulse|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p2a: Pelipper|Hurricane|p1a: Regieleki
+|-resisted|p1a: Regieleki|1
+|-damage|p1a: Regieleki|103/157
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797807748
+|switch|p1b: Froslass|Froslass-Mega, L50, F|147/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|4
+|
+|t:|1797807761
+|move|p1a: Regieleki|Thunderbolt|p2a: Pelipper
+|-supereffective|p2a: Pelipper|2
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p2b: Archaludon|Dragon Pulse|p1a: Regieleki
+|-damage|p1a: Regieleki|23/157
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Archaludon|61/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797807767
+|move|p1a: Regieleki|Volt Switch|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|51/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|t:|1797807767
+|switch|p1a: Heatran|Heatran, L50, M|198/198|[from] Volt Switch
+|move|p1b: Froslass|Blizzard|p2b: Archaludon
+|-damage|p2b: Archaludon|14/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|180/198
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Archaludon|20/100y|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797807776
+|switch|p1a: Regieleki|Regieleki, L50|23/157
+|move|p1b: Froslass|Blizzard|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Stockvishy
