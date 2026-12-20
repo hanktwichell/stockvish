@@ -1,0 +1,255 @@
+# Reg M-D meta threat library.
+# Moves/items/abilities: Pikalytics Champions tournament data (6,240 teams, updated 2026-12-16).
+# Spreads are ASSUMED standard spreads (no public SP data): offensive = 32 attack stat / 32 Spe,
+# bulky = 32 HP + 32 attack stat. `# usage:` is the share of tournament teams.
+# Mega Stone holders are analyzed in Mega form.
+
+# usage: 60.96
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+# usage: 39.81
+Sneasler @ White Herb
+Ability: Unburden
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+# usage: 31.14
+Heatran @ Shuca Berry
+Ability: Flash Fire
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+# usage: 24.73
+Primarina @ Leftovers
+Ability: Liquid Voice
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Calm Mind
+- Protect
+
+# usage: 23.56
+Whimsicott @ Focus Sash
+Ability: Prankster
+EVs: 32 HP / 2 Def / 32 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Encore
+- Protect
+
+# usage: 22.00
+Regidrago @ Life Orb
+Ability: Dragon's Maw
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Dragon Energy
+- Earth Power
+- Draco Meteor
+- Protect
+
+# usage: 21.52
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Fake Out
+- Protect
+
+# usage: 21.19
+Basculegion @ Choice Scarf
+Ability: Adaptability
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Wave Crash
+- Aqua Jet
+- Flip Turn
+
+# usage: 18.41
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+EVs: 32 HP / 2 Def / 32 SpD
+Careful Nature
+- Fake Out
+- Flare Blitz
+- Parting Shot
+- Darkest Lariat
+
+# usage: 17.98
+Regieleki @ Focus Sash
+Ability: Transistor
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Electroweb
+- Volt Switch
+- Thunderbolt
+- Protect
+
+# usage: 17.82
+Froslass @ Froslassite
+Ability: Cursed Body
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Shadow Ball
+- Aurora Veil
+- Protect
+
+# usage: 14.79
+Farigiraf @ Sitrus Berry
+Ability: Armor Tail
+EVs: 32 HP / 32 Def / 2 SpD
+Relaxed Nature
+- Trick Room
+- Helping Hand
+- Psychic
+- Protect
+
+# usage: 14.07
+Charizard @ Charizardite Y
+Ability: Blaze
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
+- Weather Ball
+- Solar Beam
+- Protect
+
+# usage: 13.48
+Kingambit @ Life Orb
+Ability: Defiant
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Protect
+
+# usage: 12.60
+Gholdengo @ Choice Specs
+Ability: Good as Gold
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Power Gem
+- Trick
+
+# usage: 11.39
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Dazzling Gleam
+- Moonblast
+- Calm Mind
+- Protect
+
+# usage: 11.04
+Garchomp @ Life Orb
+Ability: Rough Skin
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Protect
+
+# usage: 10.38
+Staraptor @ Staraptite
+Ability: Intimidate
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Tailwind
+- Protect
+
+# usage: 10.30
+Salamence @ Salamencite
+Ability: Intimidate
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hyper Voice
+- Draco Meteor
+- Tailwind
+- Protect
+
+# usage: 8.64
+Heatran-MegaUser (Heatran) @ Heatranite
+Ability: Flash Fire
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+# usage: 7.42
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Blizzard
+- Aurora Veil
+- Encore
+- Protect
+
+# usage: 6.60
+Archaludon @ Assault Vest
+Ability: Stamina
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Electro Shot
+- Flash Cannon
+- Dragon Pulse
+- Snarl
+
+# usage: 6.59
+Pelipper @ Damp Rock
+Ability: Drizzle
+EVs: 32 HP / 32 SpA / 2 Spe
+Modest Nature
+- Hurricane
+- Weather Ball
+- Tailwind
+- Wide Guard
+
+# usage: 6.12
+Garchomp-MegaZ (Garchomp) @ Garchompite Z
+Ability: Rough Skin
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Earth Power
+- Power Gem
+- Draco Meteor
+- Protect
+
+# usage: 5.29
+Sinistcha @ Sitrus Berry
+Ability: Hospitality
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Matcha Gotcha
+- Rage Powder
+- Trick Room
+- Protect

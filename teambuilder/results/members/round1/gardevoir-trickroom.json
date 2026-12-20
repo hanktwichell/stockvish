@@ -1,0 +1,807 @@
+{
+ "team": "gardevoir-trickroom",
+ "keep": [
+  "Gardevoir",
+  "Indeedee-F",
+  "Sneasler"
+ ],
+ "strongest": [
+  "g02-froslass-eleki-chomp",
+  "g03-froslass-eleki-sneasler",
+  "g01-zard-whimsicott",
+  "g08-floette-basculegion",
+  "g06-salamence-arcanine",
+  "g07-floette-chomp-mega",
+  "g12-latios-ape-veil",
+  "g11-salamence-basculegion"
+ ],
+ "screen": {
+  "games": 36,
+  "seeds": [
+   4
+  ]
+ },
+ "confirm": {
+  "games": 72,
+  "seeds": [
+   5,
+   6,
+   7
+  ]
+ },
+ "screened": [
+  {
+   "name": "current",
+   "strong": 47.9
+  },
+  {
+   "name": "Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "strong": 57.5
+  },
+  {
+   "name": "Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "strong": 55.2
+  },
+  {
+   "name": "Regidrago → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "strong": 53.6
+  },
+  {
+   "name": "Regidrago → Kingambit @ Life Orb (salamence-kingambit-arcanine)",
+   "strong": 51.4
+  },
+  {
+   "name": "Regidrago → Rillaboom @ Assault Vest (floette-goodstuff)",
+   "strong": 51.2
+  },
+  {
+   "name": "Regidrago → Rillaboom @ Assault Vest (g01-zard-whimsicott)",
+   "strong": 50.9
+  },
+  {
+   "name": "Regidrago → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "strong": 50
+  },
+  {
+   "name": "Gengar → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "strong": 49
+  },
+  {
+   "name": "Regidrago → Kingambit @ Life Orb (g06-salamence-arcanine)",
+   "strong": 48.6
+  },
+  {
+   "name": "Regidrago → Regidrago @ Life Orb (gardevoir-trickroom)",
+   "strong": 47.9
+  },
+  {
+   "name": "Talonflame → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "strong": 47.7
+  },
+  {
+   "name": "Talonflame → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "strong": 47.6
+  },
+  {
+   "name": "Gengar → Rillaboom @ Assault Vest (g01-zard-whimsicott)",
+   "strong": 47.6
+  },
+  {
+   "name": "Talonflame → Raichu @ Raichunite Y (g04-raichu-salamence)",
+   "strong": 47.4
+  },
+  {
+   "name": "Regidrago → Pelipper @ Damp Rock (g13-sun-rain-swampert)",
+   "strong": 47
+  },
+  {
+   "name": "Gengar → Tyranitar @ Tyranitarite (tyranitar-sand)",
+   "strong": 46.9
+  },
+  {
+   "name": "Talonflame → Golisopod @ Golisopite (g17-rain-golisopod)",
+   "strong": 46.5
+  },
+  {
+   "name": "Talonflame → Rillaboom @ Assault Vest (g01-zard-whimsicott)",
+   "strong": 46.4
+  },
+  {
+   "name": "Talonflame → Incineroar @ Sitrus Berry (g05-camerupt-tr)",
+   "strong": 46
+  },
+  {
+   "name": "Talonflame → Tyranitar @ Tyranitarite (tyranitar-sand)",
+   "strong": 46
+  },
+  {
+   "name": "Regidrago → Incineroar @ Sitrus Berry (g05-camerupt-tr)",
+   "strong": 45.8
+  },
+  {
+   "name": "Talonflame → Rillaboom @ Assault Vest (floette-goodstuff)",
+   "strong": 45.8
+  },
+  {
+   "name": "Talonflame → Raichu @ Raichunite Y (raichu-salamence-offense)",
+   "strong": 45.7
+  },
+  {
+   "name": "Gengar → Raichu @ Raichunite Y (raichu-salamence-offense)",
+   "strong": 45.7
+  },
+  {
+   "name": "Regidrago → Primarina @ Leftovers (g02-froslass-eleki-chomp)",
+   "strong": 45.5
+  },
+  {
+   "name": "Gengar → Incineroar @ Sitrus Berry (g05-camerupt-tr)",
+   "strong": 45.3
+  },
+  {
+   "name": "Regidrago → Raichu @ Raichunite X (g17-rain-golisopod)",
+   "strong": 44.4
+  },
+  {
+   "name": "Gengar → Rillaboom @ Assault Vest (floette-goodstuff)",
+   "strong": 44.1
+  },
+  {
+   "name": "Regidrago → Tyranitar @ Tyranitarite (tyranitar-sand)",
+   "strong": 43.9
+  },
+  {
+   "name": "Talonflame → Raichu @ Raichunite X (g17-rain-golisopod)",
+   "strong": 43.8
+  },
+  {
+   "name": "Regidrago → Golisopod @ Golisopite (g17-rain-golisopod)",
+   "strong": 43.4
+  },
+  {
+   "name": "Gengar → Raichu @ Raichunite Y (g04-raichu-salamence)",
+   "strong": 42.9
+  },
+  {
+   "name": "Talonflame → Farigiraf @ Mental Herb (g05-camerupt-tr)",
+   "strong": 42.7
+  },
+  {
+   "name": "Gengar → Camerupt @ Cameruptite (g05-camerupt-tr)",
+   "strong": 42.5
+  },
+  {
+   "name": "Talonflame → Pelipper @ Damp Rock (g13-sun-rain-swampert)",
+   "strong": 42.2
+  },
+  {
+   "name": "Gengar → Grimmsnarl @ Light Clay (g13-sun-rain-swampert)",
+   "strong": 42
+  },
+  {
+   "name": "Gengar → Swampert @ Swampertite (g13-sun-rain-swampert)",
+   "strong": 41.1
+  },
+  {
+   "name": "Gengar → Golisopod @ Golisopite (g17-rain-golisopod)",
+   "strong": 41.1
+  },
+  {
+   "name": "Gengar → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "strong": 40.1
+  },
+  {
+   "name": "Regidrago → Swampert @ Swampertite (g13-sun-rain-swampert)",
+   "strong": 39.4
+  },
+  {
+   "name": "Gengar → Pelipper @ Damp Rock (g13-sun-rain-swampert)",
+   "strong": 39.4
+  },
+  {
+   "name": "Talonflame → Primarina @ Leftovers (g02-froslass-eleki-chomp)",
+   "strong": 39.2
+  },
+  {
+   "name": "Gengar → Raichu @ Raichunite X (g17-rain-golisopod)",
+   "strong": 38.7
+  },
+  {
+   "name": "Regidrago → Raichu @ Raichunite Y (raichu-salamence-offense)",
+   "strong": 37.8
+  },
+  {
+   "name": "Talonflame → Grimmsnarl @ Light Clay (g13-sun-rain-swampert)",
+   "strong": 37.8
+  },
+  {
+   "name": "Regidrago → Camerupt @ Cameruptite (g05-camerupt-tr)",
+   "strong": 37.7
+  },
+  {
+   "name": "Regidrago → Farigiraf @ Mental Herb (g05-camerupt-tr)",
+   "strong": 37.7
+  },
+  {
+   "name": "Gengar → Farigiraf @ Sitrus Berry (g10-heatran-mega-tr)",
+   "strong": 37.5
+  },
+  {
+   "name": "Regidrago → Farigiraf @ Sitrus Berry (g10-heatran-mega-tr)",
+   "strong": 37.2
+  },
+  {
+   "name": "Talonflame → Camerupt @ Cameruptite (g05-camerupt-tr)",
+   "strong": 37.2
+  },
+  {
+   "name": "Gengar → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "strong": 37.2
+  },
+  {
+   "name": "Regidrago → Raichu @ Raichunite Y (g04-raichu-salamence)",
+   "strong": 36.5
+  },
+  {
+   "name": "Gengar → Primarina @ Leftovers (g02-froslass-eleki-chomp)",
+   "strong": 36.3
+  },
+  {
+   "name": "Regidrago → Grimmsnarl @ Light Clay (g13-sun-rain-swampert)",
+   "strong": 35.4
+  },
+  {
+   "name": "Gengar → Farigiraf @ Mental Herb (g05-camerupt-tr)",
+   "strong": 35.4
+  },
+  {
+   "name": "Talonflame → Farigiraf @ Sitrus Berry (g10-heatran-mega-tr)",
+   "strong": 35.1
+  },
+  {
+   "name": "Talonflame → Swampert @ Swampertite (g13-sun-rain-swampert)",
+   "strong": 34.9
+  }
+ ],
+ "confirmed": [
+  {
+   "name": "current",
+   "screen": 47.9,
+   "strong": 50.4,
+   "weak": 54.4,
+   "all": 52.5,
+   "per": {
+    "g04-raichu-salamence": 64.4,
+    "g01-zard-whimsicott": 28.9,
+    "g02-froslass-eleki-chomp": 43.1,
+    "g03-froslass-eleki-sneasler": 59.3,
+    "g07-floette-chomp-mega": 47.7,
+    "g05-camerupt-tr": 61.1,
+    "g08-floette-basculegion": 49.5,
+    "g06-salamence-arcanine": 53.5,
+    "g09-whimsi-floette-zard": 41.9,
+    "g10-heatran-mega-tr": 59,
+    "g12-latios-ape-veil": 60.2,
+    "g11-salamence-basculegion": 61.1,
+    "g13-sun-rain-swampert": 61.8,
+    "g15-raichu-regirock": 53.5,
+    "g14-zard-metagross-indeedee": 49.1,
+    "g16-gardevoir-gengar-tr": 51.2,
+    "g17-rain-golisopod": 47.5
+   },
+   "sets": []
+  },
+  {
+   "name": "Regidrago → Kingambit @ Life Orb (salamence-kingambit-arcanine)",
+   "screen": 51.4,
+   "strong": 53.5,
+   "weak": 46.3,
+   "all": 49.7,
+   "per": {
+    "g04-raichu-salamence": 53.9,
+    "g01-zard-whimsicott": 35.2,
+    "g02-froslass-eleki-chomp": 51.4,
+    "g03-froslass-eleki-sneasler": 54.6,
+    "g07-floette-chomp-mega": 54.2,
+    "g06-salamence-arcanine": 55.3,
+    "g05-camerupt-tr": 56.5,
+    "g08-floette-basculegion": 59.5,
+    "g09-whimsi-floette-zard": 40.3,
+    "g11-salamence-basculegion": 69,
+    "g12-latios-ape-veil": 49.1,
+    "g10-heatran-mega-tr": 32.9,
+    "g14-zard-metagross-indeedee": 49.8,
+    "g13-sun-rain-swampert": 35.9,
+    "g15-raichu-regirock": 45.1,
+    "g16-gardevoir-gengar-tr": 67.8,
+    "g17-rain-golisopod": 34.7
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Kingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Brick Break\n- Protect",
+     "src": "salamence-kingambit-arcanine"
+    }
+   ]
+  },
+  {
+   "name": "Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "screen": 55.2,
+   "strong": 52.3,
+   "weak": 59.2,
+   "all": 55.9,
+   "per": {
+    "g03-froslass-eleki-sneasler": 63.4,
+    "g02-froslass-eleki-chomp": 47.7,
+    "g04-raichu-salamence": 58.6,
+    "g01-zard-whimsicott": 54.9,
+    "g07-floette-chomp-mega": 45.1,
+    "g05-camerupt-tr": 69.4,
+    "g06-salamence-arcanine": 51.9,
+    "g08-floette-basculegion": 43.8,
+    "g10-heatran-mega-tr": 58.6,
+    "g09-whimsi-floette-zard": 53.5,
+    "g11-salamence-basculegion": 58.1,
+    "g12-latios-ape-veil": 53.5,
+    "g13-sun-rain-swampert": 62,
+    "g14-zard-metagross-indeedee": 54.2,
+    "g15-raichu-regirock": 64.4,
+    "g16-gardevoir-gengar-tr": 53.7,
+    "g17-rain-golisopod": 58.1
+   },
+   "sets": [
+    {
+     "slot": 3,
+     "replaces": "Talonflame",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard)",
+   "screen": 57.5,
+   "strong": 50.8,
+   "weak": 44.9,
+   "all": 47.7,
+   "per": {
+    "g04-raichu-salamence": 50.9,
+    "g02-froslass-eleki-chomp": 58.1,
+    "g03-froslass-eleki-sneasler": 58.6,
+    "g01-zard-whimsicott": 34.3,
+    "g07-floette-chomp-mega": 40,
+    "g05-camerupt-tr": 43.5,
+    "g08-floette-basculegion": 53.9,
+    "g06-salamence-arcanine": 55.3,
+    "g10-heatran-mega-tr": 42.4,
+    "g12-latios-ape-veil": 50,
+    "g09-whimsi-floette-zard": 35.2,
+    "g11-salamence-basculegion": 56.5,
+    "g14-zard-metagross-indeedee": 47.5,
+    "g13-sun-rain-swampert": 38.4,
+    "g15-raichu-regirock": 45.1,
+    "g16-gardevoir-gengar-tr": 66.2,
+    "g17-rain-golisopod": 35.2
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Kingambit @ Black Glasses\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Protect",
+     "src": "g09-whimsi-floette-zard"
+    }
+   ]
+  },
+  {
+   "name": "Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff) + Regidrago → Rillaboom @ Assault Vest (floette-goodstuff)",
+   "screen": null,
+   "strong": 49.9,
+   "weak": 52.4,
+   "all": 51.2,
+   "per": {
+    "g03-froslass-eleki-sneasler": 64.8,
+    "g01-zard-whimsicott": 30.3,
+    "g04-raichu-salamence": 57.6,
+    "g02-froslass-eleki-chomp": 47.2,
+    "g05-camerupt-tr": 52.3,
+    "g07-floette-chomp-mega": 53.7,
+    "g08-floette-basculegion": 66.4,
+    "g06-salamence-arcanine": 43.3,
+    "g09-whimsi-floette-zard": 44.4,
+    "g12-latios-ape-veil": 48.6,
+    "g10-heatran-mega-tr": 47.5,
+    "g11-salamence-basculegion": 44.9,
+    "g13-sun-rain-swampert": 58.3,
+    "g15-raichu-regirock": 77.5,
+    "g14-zard-metagross-indeedee": 31.7,
+    "g16-gardevoir-gengar-tr": 66,
+    "g17-rain-golisopod": 36.1
+   },
+   "sets": [
+    {
+     "slot": 3,
+     "replaces": "Talonflame",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Rillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Rillaboom @ Assault Vest (g01-zard-whimsicott)",
+   "screen": 50.9,
+   "strong": 49.8,
+   "weak": 43.7,
+   "all": 46.6,
+   "per": {
+    "g02-froslass-eleki-chomp": 51.2,
+    "g04-raichu-salamence": 53.7,
+    "g03-froslass-eleki-sneasler": 62.7,
+    "g01-zard-whimsicott": 17.4,
+    "g07-floette-chomp-mega": 47.9,
+    "g08-floette-basculegion": 60.6,
+    "g05-camerupt-tr": 34,
+    "g06-salamence-arcanine": 39.4,
+    "g09-whimsi-floette-zard": 35,
+    "g12-latios-ape-veil": 54.4,
+    "g11-salamence-basculegion": 65,
+    "g10-heatran-mega-tr": 37,
+    "g13-sun-rain-swampert": 41.7,
+    "g15-raichu-regirock": 66.7,
+    "g14-zard-metagross-indeedee": 29.9,
+    "g16-gardevoir-gengar-tr": 67.8,
+    "g17-rain-golisopod": 27.3
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Rillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower",
+     "src": "g01-zard-whimsicott"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "screen": 50,
+   "strong": 48.6,
+   "weak": 40.5,
+   "all": 44.3,
+   "per": {
+    "g03-froslass-eleki-sneasler": 50.2,
+    "g01-zard-whimsicott": 34.3,
+    "g04-raichu-salamence": 54.6,
+    "g02-froslass-eleki-chomp": 50.5,
+    "g07-floette-chomp-mega": 52.8,
+    "g08-floette-basculegion": 47.5,
+    "g05-camerupt-tr": 39.4,
+    "g06-salamence-arcanine": 47,
+    "g09-whimsi-floette-zard": 40.3,
+    "g12-latios-ape-veil": 50.5,
+    "g11-salamence-basculegion": 56,
+    "g10-heatran-mega-tr": 30.3,
+    "g13-sun-rain-swampert": 28.2,
+    "g14-zard-metagross-indeedee": 37.5,
+    "g15-raichu-regirock": 50,
+    "g16-gardevoir-gengar-tr": 59.5,
+    "g17-rain-golisopod": 25
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Rillaboom @ Assault Vest (floette-goodstuff)",
+   "screen": 51.2,
+   "strong": 48.4,
+   "weak": 44,
+   "all": 46.1,
+   "per": {
+    "g03-froslass-eleki-sneasler": 59.3,
+    "g02-froslass-eleki-chomp": 44.4,
+    "g04-raichu-salamence": 52.1,
+    "g01-zard-whimsicott": 24.1,
+    "g07-floette-chomp-mega": 48.4,
+    "g08-floette-basculegion": 61.3,
+    "g06-salamence-arcanine": 43.8,
+    "g05-camerupt-tr": 32.6,
+    "g09-whimsi-floette-zard": 38.2,
+    "g12-latios-ape-veil": 50.2,
+    "g11-salamence-basculegion": 55.6,
+    "g10-heatran-mega-tr": 39.6,
+    "g13-sun-rain-swampert": 47,
+    "g14-zard-metagross-indeedee": 28.9,
+    "g15-raichu-regirock": 69.9,
+    "g16-gardevoir-gengar-tr": 57.6,
+    "g17-rain-golisopod": 29.9
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Rillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) + Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "screen": null,
+   "strong": 48.2,
+   "weak": 51,
+   "all": 49.6,
+   "per": {
+    "g02-froslass-eleki-chomp": 60.6,
+    "g04-raichu-salamence": 43.8,
+    "g03-froslass-eleki-sneasler": 56.7,
+    "g01-zard-whimsicott": 36.6,
+    "g05-camerupt-tr": 61.8,
+    "g06-salamence-arcanine": 42.4,
+    "g07-floette-chomp-mega": 43.8,
+    "g08-floette-basculegion": 53.9,
+    "g09-whimsi-floette-zard": 44.4,
+    "g10-heatran-mega-tr": 43.5,
+    "g12-latios-ape-veil": 41.9,
+    "g11-salamence-basculegion": 49.5,
+    "g13-sun-rain-swampert": 47,
+    "g14-zard-metagross-indeedee": 47,
+    "g15-raichu-regirock": 58.6,
+    "g16-gardevoir-gengar-tr": 71.8,
+    "g17-rain-golisopod": 40.7
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Kingambit @ Black Glasses\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Protect",
+     "src": "g09-whimsi-floette-zard"
+    },
+    {
+     "slot": 3,
+     "replaces": "Talonflame",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "screen": 53.6,
+   "strong": 47.7,
+   "weak": 41.8,
+   "all": 44.6,
+   "per": {
+    "g01-zard-whimsicott": 31,
+    "g03-froslass-eleki-sneasler": 46.5,
+    "g04-raichu-salamence": 56.7,
+    "g02-froslass-eleki-chomp": 37.7,
+    "g07-floette-chomp-mega": 61.3,
+    "g05-camerupt-tr": 36.1,
+    "g06-salamence-arcanine": 64.8,
+    "g08-floette-basculegion": 41.9,
+    "g09-whimsi-floette-zard": 35.4,
+    "g12-latios-ape-veil": 44,
+    "g10-heatran-mega-tr": 33.6,
+    "g11-salamence-basculegion": 54.2,
+    "g15-raichu-regirock": 56.9,
+    "g14-zard-metagross-indeedee": 39.6,
+    "g13-sun-rain-swampert": 30.6,
+    "g16-gardevoir-gengar-tr": 61.3,
+    "g17-rain-golisopod": 26.4
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Regirock @ Grassy Seed\nAbility: Clear Body\nLevel: 50\nEVs: 32 HP / 2 Atk / 32 Def\nImpish Nature\n- Body Press\n- Iron Defense\n- Rock Slide\n- Protect",
+     "src": "g15-raichu-regirock"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) + Talonflame → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "screen": null,
+   "strong": 45.9,
+   "weak": 44.8,
+   "all": 45.3,
+   "per": {
+    "g03-froslass-eleki-sneasler": 53.2,
+    "g04-raichu-salamence": 49.5,
+    "g01-zard-whimsicott": 26.6,
+    "g02-froslass-eleki-chomp": 48.1,
+    "g05-camerupt-tr": 53.9,
+    "g07-floette-chomp-mega": 50.9,
+    "g06-salamence-arcanine": 56.5,
+    "g08-floette-basculegion": 50.2,
+    "g10-heatran-mega-tr": 31.5,
+    "g09-whimsi-floette-zard": 49.5,
+    "g11-salamence-basculegion": 48.6,
+    "g12-latios-ape-veil": 32.9,
+    "g15-raichu-regirock": 53.2,
+    "g14-zard-metagross-indeedee": 42.8,
+    "g16-gardevoir-gengar-tr": 61.1,
+    "g13-sun-rain-swampert": 35.2,
+    "g17-rain-golisopod": 26.4
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Kingambit @ Black Glasses\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Protect",
+     "src": "g09-whimsi-floette-zard"
+    },
+    {
+     "slot": 3,
+     "replaces": "Talonflame",
+     "set": "Regirock @ Grassy Seed\nAbility: Clear Body\nLevel: 50\nEVs: 32 HP / 2 Atk / 32 Def\nImpish Nature\n- Body Press\n- Iron Defense\n- Rock Slide\n- Protect",
+     "src": "g15-raichu-regirock"
+    }
+   ]
+  },
+  {
+   "name": "Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff) + Regidrago → Kingambit @ Life Orb (salamence-kingambit-arcanine)",
+   "screen": null,
+   "strong": 45.9,
+   "weak": 49.4,
+   "all": 47.7,
+   "per": {
+    "g02-froslass-eleki-chomp": 50.5,
+    "g03-froslass-eleki-sneasler": 52.8,
+    "g04-raichu-salamence": 46.1,
+    "g01-zard-whimsicott": 33.3,
+    "g05-camerupt-tr": 56.7,
+    "g07-floette-chomp-mega": 49.3,
+    "g06-salamence-arcanine": 46.8,
+    "g08-floette-basculegion": 52.1,
+    "g10-heatran-mega-tr": 42.4,
+    "g09-whimsi-floette-zard": 52.3,
+    "g11-salamence-basculegion": 42.1,
+    "g12-latios-ape-veil": 40.3,
+    "g13-sun-rain-swampert": 38.9,
+    "g14-zard-metagross-indeedee": 33.1,
+    "g15-raichu-regirock": 64.4,
+    "g16-gardevoir-gengar-tr": 76.9,
+    "g17-rain-golisopod": 33.8
+   },
+   "sets": [
+    {
+     "slot": 3,
+     "replaces": "Talonflame",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Kingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Brick Break\n- Protect",
+     "src": "salamence-kingambit-arcanine"
+    }
+   ]
+  },
+  {
+   "name": "Gengar → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "screen": 49,
+   "strong": 45.7,
+   "weak": 54.4,
+   "all": 50.3,
+   "per": {
+    "g04-raichu-salamence": 49.8,
+    "g03-froslass-eleki-sneasler": 32.4,
+    "g01-zard-whimsicott": 48.8,
+    "g02-froslass-eleki-chomp": 31.7,
+    "g07-floette-chomp-mega": 49.5,
+    "g06-salamence-arcanine": 44.7,
+    "g05-camerupt-tr": 71.5,
+    "g08-floette-basculegion": 38.4,
+    "g10-heatran-mega-tr": 51.9,
+    "g09-whimsi-floette-zard": 50,
+    "g11-salamence-basculegion": 60.4,
+    "g12-latios-ape-veil": 59.7,
+    "g13-sun-rain-swampert": 47.5,
+    "g14-zard-metagross-indeedee": 59.3,
+    "g15-raichu-regirock": 40.3,
+    "g16-gardevoir-gengar-tr": 59.5,
+    "g17-rain-golisopod": 60
+   },
+   "sets": [
+    {
+     "slot": 5,
+     "replaces": "Gengar",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Regidrago → Kingambit @ Black Glasses (g09-whimsi-floette-zard) + Gengar → Incineroar @ Sitrus Berry (floette-goodstuff)",
+   "screen": null,
+   "strong": 45.5,
+   "weak": 47.1,
+   "all": 46.4,
+   "per": {
+    "g01-zard-whimsicott": 40,
+    "g04-raichu-salamence": 45.8,
+    "g03-froslass-eleki-sneasler": 50,
+    "g02-froslass-eleki-chomp": 36.3,
+    "g07-floette-chomp-mega": 47.5,
+    "g05-camerupt-tr": 46.3,
+    "g06-salamence-arcanine": 55.1,
+    "g08-floette-basculegion": 49.5,
+    "g09-whimsi-floette-zard": 48.4,
+    "g10-heatran-mega-tr": 38.4,
+    "g12-latios-ape-veil": 41,
+    "g11-salamence-basculegion": 44.9,
+    "g13-sun-rain-swampert": 38.4,
+    "g14-zard-metagross-indeedee": 44.4,
+    "g16-gardevoir-gengar-tr": 74.1,
+    "g15-raichu-regirock": 49.8,
+    "g17-rain-golisopod": 38
+   },
+   "sets": [
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Kingambit @ Black Glasses\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Protect",
+     "src": "g09-whimsi-floette-zard"
+    },
+    {
+     "slot": 5,
+     "replaces": "Gengar",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    }
+   ]
+  },
+  {
+   "name": "Talonflame → Incineroar @ Sitrus Berry (floette-goodstuff) + Regidrago → Regirock @ Grassy Seed (g15-raichu-regirock)",
+   "screen": null,
+   "strong": 44.5,
+   "weak": 42.3,
+   "all": 43.3,
+   "per": {
+    "g03-froslass-eleki-sneasler": 49.1,
+    "g01-zard-whimsicott": 30.6,
+    "g02-froslass-eleki-chomp": 43.1,
+    "g04-raichu-salamence": 47.7,
+    "g05-camerupt-tr": 38.2,
+    "g06-salamence-arcanine": 51.9,
+    "g07-floette-chomp-mega": 59.5,
+    "g08-floette-basculegion": 40.3,
+    "g10-heatran-mega-tr": 36.6,
+    "g09-whimsi-floette-zard": 39.1,
+    "g11-salamence-basculegion": 50.2,
+    "g12-latios-ape-veil": 31.5,
+    "g14-zard-metagross-indeedee": 35,
+    "g15-raichu-regirock": 63.9,
+    "g13-sun-rain-swampert": 38.4,
+    "g16-gardevoir-gengar-tr": 60.4,
+    "g17-rain-golisopod": 21.3
+   },
+   "sets": [
+    {
+     "slot": 3,
+     "replaces": "Talonflame",
+     "set": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop",
+     "src": "floette-goodstuff"
+    },
+    {
+     "slot": 2,
+     "replaces": "Regidrago",
+     "set": "Regirock @ Grassy Seed\nAbility: Clear Body\nLevel: 50\nEVs: 32 HP / 2 Atk / 32 Def\nImpish Nature\n- Body Press\n- Iron Defense\n- Rock Slide\n- Protect",
+     "src": "g15-raichu-regirock"
+    }
+   ]
+  }
+ ]
+}

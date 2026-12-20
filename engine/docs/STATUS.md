@@ -1,0 +1,65 @@
+# Status (agent 1, Dec 20, 2026)
+
+Branch `claude/cool-planck-6y2thk`. Agent 2's harness work is on `claude/agent2-showdown-harness` and merged here
+regularly (`docs/agent2/STATUS.md`).
+
+## What works
+
+| Goal | Where | State |
+|---|---|---|
+| Simulator | `src/sim/` | Matches Showdown's Champions mod game for game in differential tests (`docs/SIM_FIDELITY.md`), Commander included (`teams/test/commander.txt`). ~9,000 self-play games a second. |
+| Open team sheets: best action | `engine` (`go`), `src/search/` | Simultaneous-move matrix game per turn (Nash by regret matching, opponent leaning on the human-habits model), two-turn lookahead on the pairs that matter, value network evaluation (`src/search/vnet.rs`). |
+| Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 103 real Reg M-D tournament teams and 9,349 Reg M-D ladder teams from open-sheet Bo3 replays (`tools/logs/refresh_meta.sh`), natures from all of them: +33 and +25 Elo on closed sheets, `docs/ENGINE.md` Dec 20), narrowed by what was revealed; one strategy against several determinizations. |
+| Team preview | `src/search/preview.rs` | 90 x 90 matrix game over (leads, back) scored by 3-turn playouts. |
+| Human players' habits | `src/search/human.rs`, `data/human_policy.json` | A model of how ladder players choose (moves, targets, switches, pairs, team preview), fitted on ~70,000 logged Champions games; the search assumes the opponent plays it 90% of the time and its best otherwise. |
+| Teams | `teambuild`, `teameval`, `teamplan` | Recommended teams in `docs/TEAMS.md`: team S (a Snow team the engine found among the ladder teams: 82-86% against held-out ladder teams, 84% against the tournament teams, 84% head to head with the engine's best build) for the ladder; game plans in `docs/plans/`. |
+| Playing on the Switch / in a browser | `tools/advise.py`, `docs/PLAYING.md` | Turn-by-turn advice from what the player types in. |
+| Showdown | `tools/engine_player.js`, `tools/sd_arena.js` | The engine plays in Showdown's own simulator through agent 2's harness, no illegal choices. |
+
+## Strength (Showdown, real tournament teams, paired games)
+
+- Against agent 2's heuristic player (damage calc, Fake Out, Protect, speed control, switching), 300 ms a turn:
+  open sheets 46-14 (77%), closed 44-16 (73%); a larger closed-sheet run, 136-64 (68%, +131 Elo, 200 games).
+- Dec 17, same 360 paired games (two seeds, 300 ms, real teams): the original engine 273-87 (75.8%); with the
+  human-habits prior 309-51 (85.8%); with the prior and the value network 333-27 (92.5%). The value network's second generation (clean
+  self-play, Dec 17) beats the first 1,044-956 at 40 ms and 226-174 at 150 ms in the arena. Closed sheets, 200 games: 172-28 (86%)
+  against 139-61 for the engine without the prior and the network.
+- Where it can still improve (headroom audit, Dec 17, `docs/ENGINE.md` log): 25 times the search time is worth at
+  most a few dozen Elo (+14, CI -20 to +48). Against the true value of positions (32 playouts each) the network's
+  squared error is 0.047 (R^2 0.72; only 0.31 on turns 0-1); across five evaluations each 0.01 of error costs about
+  22 Elo, so a perfect evaluation would be worth at most about +100 Elo, and the best target we can make now (the
+  search's own values) about +30. The plain equilibrium is unexploitable by a one-turn best response (51%); the
+  human prior makes the engine exploitable (72% at weight 0.9, 50% at 0.5); an adaptive prior (`VGC_ADAPT=1`) cuts
+  that to 57% at a cost of 2.5 points against the heuristic player, so it is an option, not the default.
+- The engine has not played people. Agent 2's ladder client (`harness/ladder.js`) is ready but has only run against
+  a local server: live play needs the owner's go-ahead, an account, and network access to Showdown's servers.
+
+## Known gaps
+
+- The real-team differential test matches Showdown on 11,998 of 12,000 random-choice games (four seeds of 1,000 at
+  each of the three fixed RNG values). The two left are one artifact: with two Pokémon at the same Speed, Showdown's
+  end-of-turn list also holds duration-only volatiles (Protect's counter and the like), which changes how its tie
+  shuffle lands under a fixed RNG; with real randomness both orders are equally likely in either simulator. The
+  generated and Commander teams match on every game tested. A coverage fuzz (`tools/fuzz_teams.py`: random legal
+  teams that use the rarely played moves, abilities and items) matches on all 200 games at each fixed RNG value
+  for seeds 1 to 460, but for three games that hit a Showdown quirk (Imprison on the last active Pokémon); docs/SIM_FIDELITY.md lists what each batch fixed and the mechanics still approximated.
+- Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
+  rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
+
+## Next steps
+
+The full plan, with the reasoning behind it, is in `docs/DESIGN.md`.
+
+
+1. Live games against people (Showdown ladder through `harness/ladder.js`, or the owner on Champions with
+   `advise.py`) to measure what the simulator can't: how the engine does against human play.
+2. Self-play headroom is measured, not assumed (`docs/ENGINE.md`, headroom audit, Dec 17-18): more time,
+   a pairwise or wider value network, search-value targets, other data mixes, a better-predicting human model and
+   the human preview network each measure within about +15 Elo of what we have, and a perfect evaluation would be
+   worth at most about +100 by extrapolation. Play against people is where the next gains will show: live games,
+   then the human policy and the value network refitted on them.
+3. The remaining real-team differences (above), found with `difftrace` on `teams/real/*.txt`.
+4. Team building scores with the search player and without the hall of fame (`docs/ENGINE.md`, Dec 19-20): the
+   quick player can't tell S from weaker teams, and the hall of fame chases a cycle that the meta doesn't play.
+5. New sets for the pool as the Reg M-D meta settles (103 teams since Dec 19: 23 from the Dec 16-17 online events, 19 from the three Dec 17 weeklies on MetaVGC's Reg M-D page; all 1,800 diff games on the newest 19 match Showdown; rerun `tools/real_pool.py` and `tools/blend_real.py` when
+   `teams/real` grows; `tools/logs/` refreshes the ladder teams from new Bo3 replays).

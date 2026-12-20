@@ -1,0 +1,1887 @@
+{
+ "team": "sun-psyterrain-tailwind",
+ "games": 36,
+ "screenSeeds": [
+  1
+ ],
+ "confirmSeeds": [
+  2,
+  3,
+  4
+ ],
+ "pilots": [
+  "greedy",
+  "lookahead",
+  "aggressive",
+  "cautious",
+  "minimax",
+  "erratic"
+ ],
+ "base": {
+  "screen": 59.47712418300654,
+  "confirm": 57.59803921568628,
+  "byPilot": {
+   "greedy": 52.12418300653595,
+   "lookahead": 76.30718954248366,
+   "aggressive": 40.68627450980392,
+   "cautious": 52.77777777777778,
+   "minimax": 72.22222222222223,
+   "erratic": 51.470588235294116
+  },
+  "games": 1836
+ },
+ "sets": [
+  {
+   "species": "Charizard",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Weather Ball → Ancient Power",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Solar Beam → Ancient Power",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "delta": -0.6
+    },
+    {
+     "build": "Weather Ball → Focus Blast",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Protect → Ancient Power",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Protect → Dragon Pulse",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Protect → Brick Break",
+     "shape": "move",
+     "delta": -1.2
+    },
+    {
+     "build": "Protect → Rock Slide",
+     "shape": "move",
+     "delta": -1.2
+    },
+    {
+     "build": "Weather Ball → Dragon Pulse",
+     "shape": "move",
+     "delta": -1.3
+    },
+    {
+     "build": "Solar Beam → Brick Break",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Protect → Will-O-Wisp",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Solar Beam → Focus Blast",
+     "shape": "move",
+     "delta": -1.6
+    },
+    {
+     "build": "Protect → Helping Hand",
+     "shape": "move",
+     "delta": -1.8
+    },
+    {
+     "build": "Solar Beam → Rock Slide",
+     "shape": "move",
+     "delta": -2
+    },
+    {
+     "build": "Protect → Dragon Claw",
+     "shape": "move",
+     "delta": -2.2
+    },
+    {
+     "build": "Solar Beam → Dragon Pulse",
+     "shape": "move",
+     "delta": -2.3
+    },
+    {
+     "build": "Solar Beam → Will-O-Wisp",
+     "shape": "move",
+     "delta": -2.4
+    },
+    {
+     "build": "Protect → Dragon Dance",
+     "shape": "move",
+     "delta": -2.4
+    },
+    {
+     "build": "Weather Ball → Brick Break",
+     "shape": "move",
+     "delta": -2.5
+    },
+    {
+     "build": "Weather Ball → Hurricane",
+     "shape": "move",
+     "delta": -2.6
+    },
+    {
+     "build": "Heat Wave → Rock Slide",
+     "shape": "move",
+     "delta": -2.7
+    },
+    {
+     "build": "Solar Beam → Dragon Dance",
+     "shape": "move",
+     "delta": -2.7
+    },
+    {
+     "build": "Heat Wave → Brick Break",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Solar Beam → Dragon Claw",
+     "shape": "move",
+     "delta": -3
+    },
+    {
+     "build": "Protect → Hurricane",
+     "shape": "move",
+     "delta": -3.5
+    },
+    {
+     "build": "Solar Beam → Flare Blitz",
+     "shape": "move",
+     "delta": -3.6
+    },
+    {
+     "build": "Protect → Flare Blitz",
+     "shape": "move",
+     "delta": -3.7
+    },
+    {
+     "build": "Heat Wave → Ancient Power",
+     "shape": "move",
+     "delta": -3.8
+    },
+    {
+     "build": "Weather Ball → Dragon Dance",
+     "shape": "move",
+     "delta": -4.2
+    },
+    {
+     "build": "Solar Beam → Helping Hand",
+     "shape": "move",
+     "delta": -4.4
+    },
+    {
+     "build": "Heat Wave → Will-O-Wisp",
+     "shape": "move",
+     "delta": -4.5
+    },
+    {
+     "build": "Weather Ball → Will-O-Wisp",
+     "shape": "move",
+     "delta": -4.5
+    },
+    {
+     "build": "Weather Ball → Dragon Claw",
+     "shape": "move",
+     "delta": -4.6
+    },
+    {
+     "build": "Weather Ball → Rock Slide",
+     "shape": "move",
+     "delta": -4.6
+    },
+    {
+     "build": "Solar Beam → Hurricane",
+     "shape": "move",
+     "delta": -4.6
+    },
+    {
+     "build": "Heat Wave → Focus Blast",
+     "shape": "move",
+     "delta": -4.7
+    },
+    {
+     "build": "Weather Ball → Flare Blitz",
+     "shape": "move",
+     "delta": -5
+    },
+    {
+     "build": "Heat Wave → Dragon Dance",
+     "shape": "move",
+     "delta": -5.4
+    },
+    {
+     "build": "Weather Ball → Helping Hand",
+     "shape": "move",
+     "delta": -5.4
+    },
+    {
+     "build": "Heat Wave → Helping Hand",
+     "shape": "move",
+     "delta": -5.5
+    },
+    {
+     "build": "Heat Wave → Dragon Claw",
+     "shape": "move",
+     "delta": -6.2
+    },
+    {
+     "build": "Heat Wave → Flare Blitz",
+     "shape": "move",
+     "delta": -6.5
+    },
+    {
+     "build": "Heat Wave → Dragon Pulse",
+     "shape": "move",
+     "delta": -7.5
+    },
+    {
+     "build": "Heat Wave → Hurricane",
+     "shape": "move",
+     "delta": -7.6
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Weather Ball → Ancient Power",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "hp": 32,
+      "spa": 32,
+      "spd": 2
+     },
+     "item": "Charizardite Y",
+     "moves": [
+      "Heat Wave",
+      "Ancient Power",
+      "Solar Beam",
+      "Protect"
+     ],
+     "delta": 2.1,
+     "byPilot": {
+      "greedy": 1.5,
+      "lookahead": -0.7,
+      "aggressive": 4.2,
+      "cautious": 3.4,
+      "minimax": 3.4,
+      "erratic": 0.8
+     }
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "hp": 32,
+      "spa": 32,
+      "spd": 2
+     },
+     "item": "Charizardite Y",
+     "moves": [
+      "Heat Wave",
+      "Weather Ball",
+      "Solar Beam",
+      "Focus Blast"
+     ],
+     "delta": 1.1,
+     "byPilot": {
+      "greedy": -0.3,
+      "lookahead": 1.3,
+      "aggressive": 2.8,
+      "cautious": 0.3,
+      "minimax": 0.7,
+      "erratic": 1.8
+     }
+    },
+    {
+     "build": "Solar Beam → Ancient Power",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "hp": 32,
+      "spa": 32,
+      "spd": 2
+     },
+     "item": "Charizardite Y",
+     "moves": [
+      "Heat Wave",
+      "Weather Ball",
+      "Ancient Power",
+      "Protect"
+     ],
+     "delta": 0.9,
+     "byPilot": {
+      "greedy": 2.9,
+      "lookahead": -1,
+      "aggressive": 2.1,
+      "cautious": 2.3,
+      "minimax": 2,
+      "erratic": -2.9
+     }
+    }
+   ],
+   "best": {
+    "build": "Weather Ball → Ancient Power",
+    "nature": "Modest",
+    "sps": {
+     "hp": 32,
+     "spa": 32,
+     "spd": 2
+    },
+    "item": "Charizardite Y",
+    "moves": [
+     "Heat Wave",
+     "Ancient Power",
+     "Solar Beam",
+     "Protect"
+    ],
+    "delta": 2.1
+   }
+  },
+  {
+   "species": "Kingambit",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Iron Head → Iron Defense",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Iron Head → Focus Blast",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "delta": 0.1
+    },
+    {
+     "build": "Protect → Iron Defense",
+     "shape": "move",
+     "delta": 0.1
+    },
+    {
+     "build": "Kowtow Cleave → Snarl",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Protect → Flash Cannon",
+     "shape": "move",
+     "delta": 0
+    },
+    {
+     "build": "Kowtow Cleave → Throat Chop",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Protect → Snarl",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Black Glasses → White Herb",
+     "shape": "item",
+     "delta": -0.1
+    },
+    {
+     "build": "Kowtow Cleave → Focus Blast",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Iron Head → Snarl",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Black Glasses → Expert Belt",
+     "shape": "item",
+     "delta": -0.2
+    },
+    {
+     "build": "Kowtow Cleave → Brick Break",
+     "shape": "move",
+     "delta": -0.3
+    },
+    {
+     "build": "Iron Head → Brick Break",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Black Glasses → Leftovers",
+     "shape": "item",
+     "delta": -0.4
+    },
+    {
+     "build": "Kowtow Cleave → Flash Cannon",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Kowtow Cleave → Iron Defense",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Protect → Brick Break",
+     "shape": "move",
+     "delta": -0.6
+    },
+    {
+     "build": "Black Glasses → Sitrus Berry",
+     "shape": "item",
+     "delta": -0.6
+    },
+    {
+     "build": "Protect → Throat Chop",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Black Glasses → Damp Rock",
+     "shape": "item",
+     "delta": -0.9
+    },
+    {
+     "build": "Black Glasses → Grassy Seed",
+     "shape": "item",
+     "delta": -0.9
+    },
+    {
+     "build": "Black Glasses → Light Clay",
+     "shape": "item",
+     "delta": -0.9
+    },
+    {
+     "build": "Black Glasses → Mental Herb",
+     "shape": "item",
+     "delta": -0.9
+    },
+    {
+     "build": "Black Glasses → Sharp Beak",
+     "shape": "item",
+     "delta": -0.9
+    },
+    {
+     "build": "Black Glasses → Shuca Berry",
+     "shape": "item",
+     "delta": -1
+    },
+    {
+     "build": "Iron Head → Flash Cannon",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Iron Head → Throat Chop",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Sucker Punch → Snarl",
+     "shape": "move",
+     "delta": -2.8
+    },
+    {
+     "build": "Sucker Punch → Focus Blast",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Sucker Punch → Iron Defense",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Sucker Punch → Flash Cannon",
+     "shape": "move",
+     "delta": -3
+    },
+    {
+     "build": "Sucker Punch → Throat Chop",
+     "shape": "move",
+     "delta": -3.2
+    },
+    {
+     "build": "Sucker Punch → Brick Break",
+     "shape": "move",
+     "delta": -3.9
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "spd": 2
+     },
+     "item": "Black Glasses",
+     "moves": [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Iron Head",
+      "Focus Blast"
+     ],
+     "delta": -0.2,
+     "byPilot": {
+      "greedy": 0,
+      "lookahead": 0,
+      "aggressive": 0.3,
+      "cautious": -0.2,
+      "minimax": -1,
+      "erratic": -0.3
+     }
+    },
+    {
+     "build": "Iron Head → Iron Defense",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "spd": 2
+     },
+     "item": "Black Glasses",
+     "moves": [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Iron Defense",
+      "Protect"
+     ],
+     "delta": -0.6,
+     "byPilot": {
+      "greedy": -2.6,
+      "lookahead": 0.3,
+      "aggressive": 1.1,
+      "cautious": -0.3,
+      "minimax": -0.7,
+      "erratic": -1.6
+     }
+    },
+    {
+     "build": "Iron Head → Focus Blast",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "spd": 2
+     },
+     "item": "Black Glasses",
+     "moves": [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Focus Blast",
+      "Protect"
+     ],
+     "delta": -0.8,
+     "byPilot": {
+      "greedy": -2.9,
+      "lookahead": -0.7,
+      "aggressive": 0.5,
+      "cautious": -0.7,
+      "minimax": 0,
+      "erratic": -1
+     }
+    }
+   ],
+   "best": null
+  },
+  {
+   "species": "Regidrago",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Life Orb → Sitrus Berry",
+     "shape": "item",
+     "delta": 1.6
+    },
+    {
+     "build": "Protect → Ancient Power",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Protect → Dragon Pulse",
+     "shape": "move",
+     "delta": 0.1
+    },
+    {
+     "build": "Life Orb → Leftovers",
+     "shape": "item",
+     "delta": 0.1
+    },
+    {
+     "build": "Protect → Dragon Claw",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Protect → Dragon Dance",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Reflect",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Life Orb → White Herb",
+     "shape": "item",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Light Screen",
+     "shape": "move",
+     "delta": -0.3
+    },
+    {
+     "build": "Draco Meteor → Dragon Pulse",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Earth Power → Ancient Power",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Earth Power → Dragon Pulse",
+     "shape": "move",
+     "delta": -0.4
+    },
+    {
+     "build": "Life Orb → Grassy Seed",
+     "shape": "item",
+     "delta": -0.5
+    },
+    {
+     "build": "Earth Power → Light Screen",
+     "shape": "move",
+     "delta": -0.6
+    },
+    {
+     "build": "Draco Meteor → Ancient Power",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Earth Power → Reflect",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Draco Meteor → Dragon Claw",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Earth Power → Dragon Claw",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Earth Power → Dragon Dance",
+     "shape": "move",
+     "delta": -1.2
+    },
+    {
+     "build": "Draco Meteor → Reflect",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Life Orb → Damp Rock",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "Life Orb → Light Clay",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "Life Orb → Mental Herb",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "Life Orb → Sharp Beak",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "Life Orb → Shuca Berry",
+     "shape": "item",
+     "delta": -1.4
+    },
+    {
+     "build": "Life Orb → Expert Belt",
+     "shape": "item",
+     "delta": -1.5
+    },
+    {
+     "build": "Draco Meteor → Dragon Dance",
+     "shape": "move",
+     "delta": -1.6
+    },
+    {
+     "build": "Draco Meteor → Light Screen",
+     "shape": "move",
+     "delta": -1.6
+    },
+    {
+     "build": "Dragon Energy → Dragon Pulse",
+     "shape": "move",
+     "delta": -3.3
+    },
+    {
+     "build": "Dragon Energy → Dragon Claw",
+     "shape": "move",
+     "delta": -3.9
+    },
+    {
+     "build": "Dragon Energy → Light Screen",
+     "shape": "move",
+     "delta": -4.8
+    },
+    {
+     "build": "Dragon Energy → Reflect",
+     "shape": "move",
+     "delta": -5.1
+    },
+    {
+     "build": "Dragon Energy → Dragon Dance",
+     "shape": "move",
+     "delta": -5.4
+    },
+    {
+     "build": "Dragon Energy → Ancient Power",
+     "shape": "move",
+     "delta": -5.8
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Life Orb → Sitrus Berry",
+     "shape": "item",
+     "nature": "Modest",
+     "sps": {
+      "def": 2,
+      "spa": 32,
+      "spd": 32
+     },
+     "item": "Sitrus Berry",
+     "moves": [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Protect"
+     ],
+     "delta": 3.1,
+     "byPilot": {
+      "greedy": 3.3,
+      "lookahead": 1.8,
+      "aggressive": 7.8,
+      "cautious": 2.8,
+      "minimax": 2.3,
+      "erratic": 0.7
+     }
+    },
+    {
+     "build": "Protect → Dragon Pulse",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "def": 2,
+      "spa": 32,
+      "spd": 32
+     },
+     "item": "Life Orb",
+     "moves": [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Dragon Pulse"
+     ],
+     "delta": -0.1,
+     "byPilot": {
+      "greedy": 0.5,
+      "lookahead": -1.1,
+      "aggressive": 0,
+      "cautious": 0.3,
+      "minimax": 1.6,
+      "erratic": -1.6
+     }
+    },
+    {
+     "build": "Protect → Ancient Power",
+     "shape": "move",
+     "nature": "Modest",
+     "sps": {
+      "def": 2,
+      "spa": 32,
+      "spd": 32
+     },
+     "item": "Life Orb",
+     "moves": [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Ancient Power"
+     ],
+     "delta": -0.3,
+     "byPilot": {
+      "greedy": -0.5,
+      "lookahead": -2.1,
+      "aggressive": 0.7,
+      "cautious": -0.3,
+      "minimax": 0.3,
+      "erratic": 0
+     }
+    }
+   ],
+   "best": {
+    "build": "Life Orb → Sitrus Berry",
+    "nature": "Modest",
+    "sps": {
+     "def": 2,
+     "spa": 32,
+     "spd": 32
+    },
+    "item": "Sitrus Berry",
+    "moves": [
+     "Dragon Energy",
+     "Draco Meteor",
+     "Earth Power",
+     "Protect"
+    ],
+    "delta": 3.1
+   }
+  },
+  {
+   "species": "Indeedee-F",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Protect → Light Screen",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Protect → Reflect",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Helping Hand → Light Screen",
+     "shape": "move",
+     "delta": 0.6
+    },
+    {
+     "build": "Follow Me → Shadow Ball",
+     "shape": "move",
+     "delta": 0.1
+    },
+    {
+     "build": "Protect → Dazzling Gleam",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Protect → Trick",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Rocky Helmet → Grassy Seed",
+     "shape": "item",
+     "delta": -0.2
+    },
+    {
+     "build": "Helping Hand → Shadow Ball",
+     "shape": "move",
+     "delta": -0.3
+    },
+    {
+     "build": "Follow Me → Hyper Voice",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Helping Hand → Reflect",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Protect → Calm Mind",
+     "shape": "move",
+     "delta": -0.5
+    },
+    {
+     "build": "Rocky Helmet → Sitrus Berry",
+     "shape": "item",
+     "delta": -0.5
+    },
+    {
+     "build": "Rocky Helmet → Leftovers",
+     "shape": "item",
+     "delta": -0.7
+    },
+    {
+     "build": "Protect → Shadow Ball",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Protect → Fake Out",
+     "shape": "move",
+     "delta": -0.8
+    },
+    {
+     "build": "Helping Hand → Hyper Voice",
+     "shape": "move",
+     "delta": -0.9
+    },
+    {
+     "build": "Follow Me → Light Screen",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Protect → Hyper Voice",
+     "shape": "move",
+     "delta": -1
+    },
+    {
+     "build": "Rocky Helmet → Expert Belt",
+     "shape": "item",
+     "delta": -1
+    },
+    {
+     "build": "Helping Hand → Dazzling Gleam",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Helping Hand → Trick",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Protect → Drain Punch",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Rocky Helmet → Damp Rock",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "Rocky Helmet → Light Clay",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "Rocky Helmet → Mental Herb",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "Rocky Helmet → Sharp Beak",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "Rocky Helmet → Shuca Berry",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "Rocky Helmet → White Herb",
+     "shape": "item",
+     "delta": -1.1
+    },
+    {
+     "build": "Helping Hand → Calm Mind",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Follow Me → Dazzling Gleam",
+     "shape": "move",
+     "delta": -1.3
+    },
+    {
+     "build": "Protect → Trick Room",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Follow Me → Trick",
+     "shape": "move",
+     "delta": -1.5
+    },
+    {
+     "build": "Follow Me → Calm Mind",
+     "shape": "move",
+     "delta": -1.6
+    },
+    {
+     "build": "Helping Hand → Fake Out",
+     "shape": "move",
+     "delta": -1.6
+    },
+    {
+     "build": "Helping Hand → Drain Punch",
+     "shape": "move",
+     "delta": -1.7
+    },
+    {
+     "build": "Follow Me → Reflect",
+     "shape": "move",
+     "delta": -1.8
+    },
+    {
+     "build": "Helping Hand → Trick Room",
+     "shape": "move",
+     "delta": -1.9
+    },
+    {
+     "build": "Follow Me → Drain Punch",
+     "shape": "move",
+     "delta": -2
+    },
+    {
+     "build": "Follow Me → Fake Out",
+     "shape": "move",
+     "delta": -2.6
+    },
+    {
+     "build": "Follow Me → Trick Room",
+     "shape": "move",
+     "delta": -3
+    },
+    {
+     "build": "Psychic → Hyper Voice",
+     "shape": "move",
+     "delta": -3.3
+    },
+    {
+     "build": "Psychic → Shadow Ball",
+     "shape": "move",
+     "delta": -3.9
+    },
+    {
+     "build": "Psychic → Drain Punch",
+     "shape": "move",
+     "delta": -5
+    },
+    {
+     "build": "Psychic → Light Screen",
+     "shape": "move",
+     "delta": -5.5
+    },
+    {
+     "build": "Psychic → Dazzling Gleam",
+     "shape": "move",
+     "delta": -5.6
+    },
+    {
+     "build": "Psychic → Trick",
+     "shape": "move",
+     "delta": -7.6
+    },
+    {
+     "build": "Psychic → Reflect",
+     "shape": "move",
+     "delta": -7.7
+    },
+    {
+     "build": "Psychic → Calm Mind",
+     "shape": "move",
+     "delta": -8
+    },
+    {
+     "build": "Psychic → Fake Out",
+     "shape": "move",
+     "delta": -8.3
+    },
+    {
+     "build": "Psychic → Trick Room",
+     "shape": "move",
+     "delta": -8.7
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Helping Hand → Light Screen",
+     "shape": "move",
+     "nature": "Calm",
+     "sps": {
+      "hp": 9,
+      "def": 32,
+      "spd": 25
+     },
+     "item": "Rocky Helmet",
+     "moves": [
+      "Follow Me",
+      "Light Screen",
+      "Psychic",
+      "Protect"
+     ],
+     "delta": 0.9,
+     "byPilot": {
+      "greedy": 3.9,
+      "lookahead": 0.2,
+      "aggressive": 1.6,
+      "cautious": -2.5,
+      "minimax": 0.7,
+      "erratic": 1.5
+     }
+    },
+    {
+     "build": "Protect → Reflect",
+     "shape": "move",
+     "nature": "Calm",
+     "sps": {
+      "hp": 9,
+      "def": 32,
+      "spd": 25
+     },
+     "item": "Rocky Helmet",
+     "moves": [
+      "Follow Me",
+      "Helping Hand",
+      "Psychic",
+      "Reflect"
+     ],
+     "delta": 0.6,
+     "byPilot": {
+      "greedy": 1.1,
+      "lookahead": 0.3,
+      "aggressive": 0.3,
+      "cautious": 0.5,
+      "minimax": 0.3,
+      "erratic": 1.1
+     }
+    },
+    {
+     "build": "Protect → Light Screen",
+     "shape": "move",
+     "nature": "Calm",
+     "sps": {
+      "hp": 9,
+      "def": 32,
+      "spd": 25
+     },
+     "item": "Rocky Helmet",
+     "moves": [
+      "Follow Me",
+      "Helping Hand",
+      "Psychic",
+      "Light Screen"
+     ],
+     "delta": 0.2,
+     "byPilot": {
+      "greedy": 3.1,
+      "lookahead": -0.8,
+      "aggressive": -0.7,
+      "cautious": -1.8,
+      "minimax": 0.7,
+      "erratic": 1
+     }
+    }
+   ],
+   "best": {
+    "build": "Helping Hand → Light Screen",
+    "nature": "Calm",
+    "sps": {
+     "hp": 9,
+     "def": 32,
+     "spd": 25
+    },
+    "item": "Rocky Helmet",
+    "moves": [
+     "Follow Me",
+     "Light Screen",
+     "Psychic",
+     "Protect"
+    ],
+    "delta": 0.9
+   }
+  },
+  {
+   "species": "Whimsicott",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Protect → Light Screen",
+     "shape": "move",
+     "delta": 1.6
+    },
+    {
+     "build": "Protect → Dazzling Gleam",
+     "shape": "move",
+     "delta": 0.7
+    },
+    {
+     "build": "Encore → Light Screen",
+     "shape": "move",
+     "delta": 0.5
+    },
+    {
+     "build": "Encore → Dazzling Gleam",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Protect → Solar Beam",
+     "shape": "move",
+     "delta": 0.4
+    },
+    {
+     "build": "Protect → Shadow Ball",
+     "shape": "move",
+     "delta": 0.2
+    },
+    {
+     "build": "Focus Sash → Expert Belt",
+     "shape": "item",
+     "delta": 0.2
+    },
+    {
+     "build": "Encore → Grassy Glide",
+     "shape": "move",
+     "delta": -0.1
+    },
+    {
+     "build": "Encore → Solar Beam",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Protect → Hurricane",
+     "shape": "move",
+     "delta": -0.2
+    },
+    {
+     "build": "Focus Sash → Sitrus Berry",
+     "shape": "item",
+     "delta": -0.2
+    },
+    {
+     "build": "Focus Sash → White Herb",
+     "shape": "item",
+     "delta": -0.3
+    },
+    {
+     "build": "Protect → Grassy Glide",
+     "shape": "move",
+     "delta": -0.6
+    },
+    {
+     "build": "Focus Sash → Damp Rock",
+     "shape": "item",
+     "delta": -0.7
+    },
+    {
+     "build": "Focus Sash → Light Clay",
+     "shape": "item",
+     "delta": -0.7
+    },
+    {
+     "build": "Focus Sash → Mental Herb",
+     "shape": "item",
+     "delta": -0.7
+    },
+    {
+     "build": "Focus Sash → Sharp Beak",
+     "shape": "item",
+     "delta": -0.7
+    },
+    {
+     "build": "Focus Sash → Shuca Berry",
+     "shape": "item",
+     "delta": -0.7
+    },
+    {
+     "build": "Protect → Psychic",
+     "shape": "move",
+     "delta": -0.7
+    },
+    {
+     "build": "Moonblast → Dazzling Gleam",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Encore → Hurricane",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Encore → Psychic",
+     "shape": "move",
+     "delta": -1.1
+    },
+    {
+     "build": "Encore → Shadow Ball",
+     "shape": "move",
+     "delta": -1.6
+    },
+    {
+     "build": "Focus Sash → Grassy Seed",
+     "shape": "item",
+     "delta": -1.6
+    },
+    {
+     "build": "Focus Sash → Leftovers",
+     "shape": "item",
+     "delta": -1.8
+    },
+    {
+     "build": "Protect → Helping Hand",
+     "shape": "move",
+     "delta": -2.3
+    },
+    {
+     "build": "Protect → Trick Room",
+     "shape": "move",
+     "delta": -2.7
+    },
+    {
+     "build": "Encore → Trick Room",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Encore → Helping Hand",
+     "shape": "move",
+     "delta": -3.3
+    },
+    {
+     "build": "Moonblast → Psychic",
+     "shape": "move",
+     "delta": -3.6
+    },
+    {
+     "build": "Moonblast → Shadow Ball",
+     "shape": "move",
+     "delta": -5.5
+    },
+    {
+     "build": "Moonblast → Hurricane",
+     "shape": "move",
+     "delta": -5.6
+    },
+    {
+     "build": "Moonblast → Grassy Glide",
+     "shape": "move",
+     "delta": -6.9
+    },
+    {
+     "build": "Moonblast → Light Screen",
+     "shape": "move",
+     "delta": -7.8
+    },
+    {
+     "build": "Moonblast → Solar Beam",
+     "shape": "move",
+     "delta": -8.4
+    },
+    {
+     "build": "Tailwind → Trick Room",
+     "shape": "move",
+     "delta": -9.8
+    },
+    {
+     "build": "Moonblast → Trick Room",
+     "shape": "move",
+     "delta": -10.4
+    },
+    {
+     "build": "Moonblast → Helping Hand",
+     "shape": "move",
+     "delta": -12
+    },
+    {
+     "build": "Tailwind → Dazzling Gleam",
+     "shape": "move",
+     "delta": -12.7
+    },
+    {
+     "build": "Tailwind → Psychic",
+     "shape": "move",
+     "delta": -13.3
+    },
+    {
+     "build": "Tailwind → Helping Hand",
+     "shape": "move",
+     "delta": -13.8
+    },
+    {
+     "build": "Tailwind → Light Screen",
+     "shape": "move",
+     "delta": -14.1
+    },
+    {
+     "build": "Tailwind → Grassy Glide",
+     "shape": "move",
+     "delta": -14.2
+    },
+    {
+     "build": "Tailwind → Solar Beam",
+     "shape": "move",
+     "delta": -14.9
+    },
+    {
+     "build": "Tailwind → Shadow Ball",
+     "shape": "move",
+     "delta": -15.4
+    },
+    {
+     "build": "Tailwind → Hurricane",
+     "shape": "move",
+     "delta": -16.2
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Protect → Light Screen",
+     "shape": "move",
+     "nature": "Calm",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "item": "Focus Sash",
+     "moves": [
+      "Tailwind",
+      "Moonblast",
+      "Encore",
+      "Light Screen"
+     ],
+     "delta": 1.6,
+     "byPilot": {
+      "greedy": 2.9,
+      "lookahead": 2.6,
+      "aggressive": 0,
+      "cautious": 6.7,
+      "minimax": -1.3,
+      "erratic": -1.3
+     }
+    },
+    {
+     "build": "Encore → Light Screen",
+     "shape": "move",
+     "nature": "Calm",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "item": "Focus Sash",
+     "moves": [
+      "Tailwind",
+      "Moonblast",
+      "Light Screen",
+      "Protect"
+     ],
+     "delta": 0.4,
+     "byPilot": {
+      "greedy": 2.3,
+      "lookahead": 1,
+      "aggressive": 0.3,
+      "cautious": 2.9,
+      "minimax": -2.6,
+      "erratic": -1.3
+     }
+    },
+    {
+     "build": "Protect → Dazzling Gleam",
+     "shape": "move",
+     "nature": "Calm",
+     "sps": {
+      "hp": 32,
+      "def": 17,
+      "spd": 17
+     },
+     "item": "Focus Sash",
+     "moves": [
+      "Tailwind",
+      "Moonblast",
+      "Encore",
+      "Dazzling Gleam"
+     ],
+     "delta": 0.2,
+     "byPilot": {
+      "greedy": 1.6,
+      "lookahead": -1.5,
+      "aggressive": 0.5,
+      "cautious": 4.7,
+      "minimax": -1.6,
+      "erratic": -2.3
+     }
+    }
+   ],
+   "best": {
+    "build": "Protect → Light Screen",
+    "nature": "Calm",
+    "sps": {
+     "hp": 32,
+     "def": 17,
+     "spd": 17
+    },
+    "item": "Focus Sash",
+    "moves": [
+     "Tailwind",
+     "Moonblast",
+     "Encore",
+     "Light Screen"
+    ],
+    "delta": 1.6
+   }
+  },
+  {
+   "species": "Sneasler",
+   "current": "current",
+   "screened": [
+    {
+     "build": "Protect → Throat Chop",
+     "shape": "move",
+     "delta": 1.6
+    },
+    {
+     "build": "Protect → Shadow Ball",
+     "shape": "move",
+     "delta": 1.4
+    },
+    {
+     "build": "Protect → Calm Mind",
+     "shape": "move",
+     "delta": 1.2
+    },
+    {
+     "build": "Protect → Sludge Bomb",
+     "shape": "move",
+     "delta": 1.2
+    },
+    {
+     "build": "Protect → Bulk Up",
+     "shape": "move",
+     "delta": 1.1
+    },
+    {
+     "build": "Protect → Focus Blast",
+     "shape": "move",
+     "delta": 1.1
+    },
+    {
+     "build": "Protect → Fake Out",
+     "shape": "move",
+     "delta": 0.8
+    },
+    {
+     "build": "Protect → Brick Break",
+     "shape": "move",
+     "delta": 0.3
+    },
+    {
+     "build": "Rock Slide → Fake Out",
+     "shape": "move",
+     "delta": -1.4
+    },
+    {
+     "build": "Rock Slide → Calm Mind",
+     "shape": "move",
+     "delta": -1.9
+    },
+    {
+     "build": "Rock Slide → Throat Chop",
+     "shape": "move",
+     "delta": -2
+    },
+    {
+     "build": "Rock Slide → Brick Break",
+     "shape": "move",
+     "delta": -2.1
+    },
+    {
+     "build": "Rock Slide → Bulk Up",
+     "shape": "move",
+     "delta": -2.2
+    },
+    {
+     "build": "Rock Slide → Focus Blast",
+     "shape": "move",
+     "delta": -2.4
+    },
+    {
+     "build": "Close Combat → Brick Break",
+     "shape": "move",
+     "delta": -2.5
+    },
+    {
+     "build": "Dire Claw → Throat Chop",
+     "shape": "move",
+     "delta": -2.7
+    },
+    {
+     "build": "Psychic Seed → White Herb",
+     "shape": "item",
+     "delta": -2.7
+    },
+    {
+     "build": "Rock Slide → Shadow Ball",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Rock Slide → Sludge Bomb",
+     "shape": "move",
+     "delta": -2.9
+    },
+    {
+     "build": "Dire Claw → Fake Out",
+     "shape": "move",
+     "delta": -3.7
+    },
+    {
+     "build": "Dire Claw → Bulk Up",
+     "shape": "move",
+     "delta": -3.8
+    },
+    {
+     "build": "Dire Claw → Calm Mind",
+     "shape": "move",
+     "delta": -3.8
+    },
+    {
+     "build": "Dire Claw → Focus Blast",
+     "shape": "move",
+     "delta": -3.8
+    },
+    {
+     "build": "Dire Claw → Brick Break",
+     "shape": "move",
+     "delta": -3.9
+    },
+    {
+     "build": "Dire Claw → Shadow Ball",
+     "shape": "move",
+     "delta": -3.9
+    },
+    {
+     "build": "Psychic Seed → Sitrus Berry",
+     "shape": "item",
+     "delta": -3.9
+    },
+    {
+     "build": "Psychic Seed → Shuca Berry",
+     "shape": "item",
+     "delta": -4.2
+    },
+    {
+     "build": "Dire Claw → Sludge Bomb",
+     "shape": "move",
+     "delta": -4.4
+    },
+    {
+     "build": "Psychic Seed → Grassy Seed",
+     "shape": "item",
+     "delta": -4.7
+    },
+    {
+     "build": "Close Combat → Fake Out",
+     "shape": "move",
+     "delta": -6
+    },
+    {
+     "build": "Close Combat → Focus Blast",
+     "shape": "move",
+     "delta": -6.1
+    },
+    {
+     "build": "Close Combat → Throat Chop",
+     "shape": "move",
+     "delta": -6.2
+    },
+    {
+     "build": "Close Combat → Shadow Ball",
+     "shape": "move",
+     "delta": -6.3
+    },
+    {
+     "build": "Psychic Seed → Expert Belt",
+     "shape": "item",
+     "delta": -6.5
+    },
+    {
+     "build": "Psychic Seed → Damp Rock",
+     "shape": "item",
+     "delta": -6.6
+    },
+    {
+     "build": "Psychic Seed → Light Clay",
+     "shape": "item",
+     "delta": -6.6
+    },
+    {
+     "build": "Psychic Seed → Mental Herb",
+     "shape": "item",
+     "delta": -6.6
+    },
+    {
+     "build": "Psychic Seed → Sharp Beak",
+     "shape": "item",
+     "delta": -6.6
+    },
+    {
+     "build": "Close Combat → Sludge Bomb",
+     "shape": "move",
+     "delta": -6.8
+    },
+    {
+     "build": "Close Combat → Calm Mind",
+     "shape": "move",
+     "delta": -6.9
+    },
+    {
+     "build": "Psychic Seed → Leftovers",
+     "shape": "item",
+     "delta": -6.9
+    },
+    {
+     "build": "Close Combat → Bulk Up",
+     "shape": "move",
+     "delta": -7
+    }
+   ],
+   "confirmed": [
+    {
+     "build": "Protect → Throat Chop",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "def": 2
+     },
+     "item": "Psychic Seed",
+     "moves": [
+      "Close Combat",
+      "Dire Claw",
+      "Rock Slide",
+      "Throat Chop"
+     ],
+     "delta": 0.8,
+     "byPilot": {
+      "greedy": 1.6,
+      "lookahead": 2,
+      "aggressive": 0.3,
+      "cautious": 2.1,
+      "minimax": -0.3,
+      "erratic": -0.7
+     }
+    },
+    {
+     "build": "Protect → Shadow Ball",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "def": 2
+     },
+     "item": "Psychic Seed",
+     "moves": [
+      "Close Combat",
+      "Dire Claw",
+      "Rock Slide",
+      "Shadow Ball"
+     ],
+     "delta": 0.1,
+     "byPilot": {
+      "greedy": -0.7,
+      "lookahead": -0.3,
+      "aggressive": 0,
+      "cautious": 1.5,
+      "minimax": 0.5,
+      "erratic": -0.7
+     }
+    },
+    {
+     "build": "Protect → Calm Mind",
+     "shape": "move",
+     "nature": "Adamant",
+     "sps": {
+      "hp": 32,
+      "atk": 32,
+      "def": 2
+     },
+     "item": "Psychic Seed",
+     "moves": [
+      "Close Combat",
+      "Dire Claw",
+      "Rock Slide",
+      "Calm Mind"
+     ],
+     "delta": -0.1,
+     "byPilot": {
+      "greedy": -0.3,
+      "lookahead": 0,
+      "aggressive": 0,
+      "cautious": 1.5,
+      "minimax": -0.5,
+      "erratic": -1
+     }
+    }
+   ],
+   "best": {
+    "build": "Protect → Throat Chop",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2
+    },
+    "item": "Psychic Seed",
+    "moves": [
+     "Close Combat",
+     "Dire Claw",
+     "Rock Slide",
+     "Throat Chop"
+    ],
+    "delta": 0.8
+   }
+  }
+ ]
+}

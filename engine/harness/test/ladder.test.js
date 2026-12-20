@@ -1,0 +1,261 @@
+'use strict';
+// harness/ladder.js against a small fake Showdown server (websocket, login, /search, battle rooms driven by an
+// in-process BattleStream, open team sheets), so the client is tested without a real server.
+const test = require('node:test');
+const assert = require('node:assert');
+const path = require('path');
+const {WebSocketServer} = require('ws');
+const {SD_DIR, FORMAT, Teams} = require('../lib/sd');
+const {BattleStream, getPlayerStreams} = require(path.join(SD_DIR, 'dist', 'sim'));
+const {LadderClient, liveGuard, isLocal} = require('../ladder');
+const {randomChoice} = require('../lib/choices');
+const {loadTeams} = require('../lib/teams');
+const {rng} = require('../lib/stats');
+const P = require('../players');
+
+const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'real'));
+
+/**
+ * opts: requestFirst (send each request before the log lines of its turn, as Showdown's servers usually do),
+ * botOts: 'accept' | 'reject' | 'silent' (the bot's answer to open team sheets), botTeam.
+ */
+class FakeServer {
+  constructor(opts = {}) {
+    this.opts = {botOts: 'accept', requestFirst: false, ...opts};
+    this.n = 0;
+    this.rooms = new Map();
+    this.received = [];
+  }
+  start() {
+    return new Promise(resolve => {
+      this.wss = new WebSocketServer({host: '127.0.0.1', port: 0, path: '/showdown/websocket'}, () => {
+        this.url = `ws://127.0.0.1:${this.wss.address().port}/showdown/websocket`;
+        resolve(this.url);
+      });
+      this.wss.on('connection', ws => {
+        const c = {ws, name: '', team: ''};
+        ws.send('|challstr|4|' + 'ab'.repeat(32));
+        ws.on('message', d => this.onMessage(c, String(d)));
+      });
+    });
+  }
+  stop() {
+    for (const r of this.rooms.values()) r.stream.writeEnd();
+    for (const ws of this.wss.clients) ws.terminate();
+    return new Promise(resolve => this.wss.close(resolve));
+  }
+  onMessage(c, msg) {
+    this.received.push(msg);
+    const [room, ...rest] = msg.split('|');
+    const body = rest.join('|');
+    let m;
+    if ((m = /^\/trn ([^,]+),0,(.*)$/.exec(body))) {
+      c.name = m[1];
+      c.ws.send(`|updateuser| ${c.name}|1|1|{}`);
+    } else if (body.startsWith('/utm ')) {
+      c.team = body.slice(5);
+    } else if (body.startsWith('/search ')) {
+      this.startBattle(c);
+    } else if (room && this.rooms.has(room)) {
+      const r = this.rooms.get(room);
+      if ((m = /^\/choose (.*)\|(\d+)$/.exec(body))) r.ps[r.clientSide].write(m[1]);
+      else if (body === '/acceptopenteamsheets') this.ots(r, true);
+      else if (body === '/rejectopenteamsheets') this.ots(r, false);
+    }
+  }
+  ots(r, accept) {
+    if (r.botOts === 'reject') {
+      r.send(['|error|An opponent has already rejected open team sheets.']);
+      return;
+    }
+    if (!accept) { r.send([`${r.clientName} rejected open team sheets.`]); return; }
+    r.send([`${r.clientName} has agreed to open team sheets.`]);
+    if (r.botOts === 'accept') {
+      r.send(['Bot has agreed to open team sheets.']);
+      r.ps.omniscient.write('>show-openteamsheets');
+    }
+  }
+  startBattle(c) {
+    const id = `battle-${FORMAT}-${++this.n}`;
+    const clientSide = this.n % 2 ? 'p1' : 'p2';
+    const botSide = clientSide === 'p1' ? 'p2' : 'p1';
+    const stream = new BattleStream();
+    const ps = getPlayerStreams(stream);
+    const r = {id, stream, ps, clientSide, clientName: c.name, botOts: this.opts.botOts, first: true, held: [],
+      timer: null, rqid: 0};
+    r.send = lines => {
+      const head = r.first ? ['|init|battle', `|title|${c.name} vs. Bot`, '|j|☆' + c.name] : [];
+      r.first = false;
+      if (c.ws.readyState === 1) c.ws.send(`>${id}\n` + [...head, ...lines].join('\n'));
+    };
+    this.rooms.set(id, r);
+    const botTeam = Teams.pack(this.opts.botTeam || teams[5].sets);
+    const names = {[clientSide]: c.name, [botSide]: 'Bot'};
+    const seed = [this.n, 2, 3, 4];
+    ps.omniscient.write(`>start ${JSON.stringify({formatid: FORMAT, seed})}\n` +
+      `>player p1 ${JSON.stringify({name: names.p1, team: clientSide === 'p1' ? c.team : botTeam})}\n` +
+      `>player p2 ${JSON.stringify({name: names.p2, team: clientSide === 'p2' ? c.team : botTeam})}`);
+    (async () => {
+      for await (const chunk of ps[clientSide]) {
+        // Showdown's RoomBattle numbers each request (rqid); /choose must echo it
+        const lines = chunk.split('\n').map(l => {
+          if (!l.startsWith('|request|')) return l;
+          const req = JSON.parse(l.slice(9));
+          req.rqid = ++r.rqid;
+          return '|request|' + JSON.stringify(req);
+        });
+        const isRequest = lines[0].startsWith('|request|') || lines[0].startsWith('|error|');
+        if (!this.opts.requestFirst) { r.send(lines); continue; }
+        // hold the log until the request that follows it has gone out
+        if (isRequest) {
+          r.send(lines);
+          clearTimeout(r.timer);
+          r.timer = setTimeout(() => { if (r.held.length) { r.send(r.held); r.held = []; } }, 50);
+        } else {
+          r.held.push(...lines);
+          clearTimeout(r.timer);
+          r.timer = setTimeout(() => { if (r.held.length) { r.send(r.held); r.held = []; } }, 40);
+        }
+      }
+    })();
+    const bot = rng(this.n);
+    (async () => {
+      for await (const chunk of ps[botSide]) {
+        for (const line of chunk.split('\n')) {
+          if (!line.startsWith('|request|')) continue;
+          const req = JSON.parse(line.slice(9));
+          if (req.wait) continue;
+          ps[botSide].write(randomChoice(req, bot));
+        }
+      }
+    })();
+  }
+}
+
+function client(url, extra = {}) {
+  const logs = [];
+  const c = new LadderClient({server: url, name: 'TestBot', team: teams[0].sets, mode: 'search', games: 2,
+    otsWait: 400, settle: 150, log: s => logs.push(s), player: P.makePlayer('heuristic'), ...extra});
+  c.logs = logs;
+  return c;
+}
+
+test('live guard: only local servers without --live and SHOWDOWN_LIVE=1', async () => {
+  assert.ok(isLocal('ws://127.0.0.1:8000/showdown/websocket'));
+  assert.ok(isLocal('ws://localhost:8000/showdown/websocket'));
+  assert.ok(!isLocal('wss://sim3.psim.us/showdown/websocket'));
+  const main = 'wss://sim3.psim.us/showdown/websocket';
+  assert.strictEqual(liveGuard('ws://127.0.0.1:8000/showdown/websocket', {}, {}), null);
+  assert.ok(liveGuard(main, {}, {}));
+  assert.ok(liveGuard(main, {live: true}, {}));
+  assert.ok(liveGuard(main, {}, {SHOWDOWN_LIVE: '1'}));
+  assert.strictEqual(liveGuard(main, {live: true}, {SHOWDOWN_LIVE: '1'}), null);
+  // the client refuses before opening any connection
+  class NoSocket { constructor() { throw new Error('must not connect'); } }
+  const prev = process.env.SHOWDOWN_LIVE;
+  delete process.env.SHOWDOWN_LIVE;
+  try {
+    const c = client(main, {WebSocket: NoSocket, live: true});
+    await assert.rejects(c.run(), /refusing to connect/);
+  } finally {
+    if (prev !== undefined) process.env.SHOWDOWN_LIVE = prev;
+  }
+});
+
+test('plays ladder games with open team sheets, log before request', async () => {
+  const srv = new FakeServer({botOts: 'accept'});
+  const url = await srv.start();
+  try {
+    const sheets = [];
+    const heur = P.makePlayer('heuristic');
+    const player = {name: 'spy', choose(req, ctx) {
+      if (req.teamPreview) sheets.push(ctx.oppSheet.length);
+      assert.strictEqual(ctx.battle, null);
+      return heur.choose(req, ctx);
+    }};
+    const c = client(url, {player});
+    const res = await c.run();
+    assert.strictEqual(res.length, 2);
+    assert.deepStrictEqual(res.map(r => r.side), ['p1', 'p2']);
+    for (const r of res) {
+      assert.ok(['win', 'loss', 'tie'].includes(r.result));
+      assert.ok(r.ots);
+      assert.deepStrictEqual(r.errors, []);
+      assert.ok(r.turns > 0);
+    }
+    assert.deepStrictEqual(sheets, [6, 6]);
+    assert.ok(srv.received.some(m => m.endsWith('|/acceptopenteamsheets')));
+  } finally {
+    await srv.stop();
+  }
+});
+
+test('request before log (as on Showdown servers), closed sheets, engine-free heuristic', async () => {
+  const srv = new FakeServer({requestFirst: true, botOts: 'reject'});
+  const url = await srv.start();
+  try {
+    const seen = [];
+    const heur = P.makePlayer('heuristic-cts');
+    const player = {name: 'spy', choose(req, ctx) {
+      // the decision is made with the log of the turn the request belongs to
+      if (req.active && !ctx.error) seen.push(ctx.log().filter(l => l.startsWith('|turn|')).length);
+      if (req.teamPreview) assert.deepStrictEqual(ctx.oppSheet, []);
+      return heur.choose(req, ctx);
+    }};
+    const c = client(url, {player, games: 1, settle: 2000});
+    const t0 = Date.now();
+    const res = await c.run();
+    assert.strictEqual(res.length, 1);
+    assert.strictEqual(res[0].ots, false);
+    assert.deepStrictEqual(res[0].errors, []);
+    // each move decision sees its own turn's |turn| line (the log arrived before deciding): 1, 2, 3, ...
+    assert.ok(seen.length > 0);
+    assert.deepStrictEqual(seen, seen.map((_, i) => i + 1));
+    // no settle timeouts: the log came 40 ms after the request each time
+    assert.ok(Date.now() - t0 < 2000 * Math.max(2, res[0].turns), 'decisions did not wait for the settle timer');
+  } finally {
+    await srv.stop();
+  }
+});
+
+test('opponent silent on open team sheets: decides after the wait; invalid choices are retried', async () => {
+  const srv = new FakeServer({botOts: 'silent'});
+  const url = await srv.start();
+  try {
+    const heur = P.makePlayer('heuristic');
+    let bad = 0;
+    const errorsSeen = [];
+    const player = {name: 'clumsy', choose(req, ctx) {
+      if (ctx.error) errorsSeen.push(ctx.error);
+      if (req.active && bad < 2 && !ctx.error) { bad++; return 'move 9, move 9'; }
+      return heur.choose(req, ctx);
+    }};
+    const c = client(url, {player, games: 1});
+    const res = await c.run();
+    assert.strictEqual(res.length, 1);
+    assert.strictEqual(res[0].ots, false);
+    assert.strictEqual(res[0].errors.length, 2);
+    assert.strictEqual(errorsSeen.length, 2);
+    assert.ok(errorsSeen.every(e => /Invalid choice/.test(e)));
+    assert.ok(res[0].choices.some(x => x.retry));
+  } finally {
+    await srv.stop();
+  }
+});
+
+test('the stub engine plays through the client', async () => {
+  const srv = new FakeServer({requestFirst: true});
+  const url = await srv.start();
+  const eng = P.makePlayer('stub:100');
+  try {
+    const c = client(url, {player: eng, games: 1});
+    const res = await c.run();
+    assert.strictEqual(res.length, 1);
+    assert.deepStrictEqual(res[0].errors, []);
+    assert.strictEqual(eng.stats.fallbacks, 0);
+    assert.ok(eng.stats.engine > 0);
+  } finally {
+    await srv.stop();
+    if (eng.close) await eng.close();
+  }
+});

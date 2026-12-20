@@ -1,0 +1,279 @@
+'use strict';
+// Checks the protocol tracker (which only reads one side's log) against Showdown's internal Battle state at every
+// decision of many games: field and side-condition durations, HP, status, boosts, volatiles, reveals.
+const test = require('node:test');
+const assert = require('node:assert');
+const path = require('path');
+const {runBattle} = require('../battle');
+const {randomPlayer, heuristicPlayer} = require('../players');
+const {loadTeams} = require('../lib/teams');
+const {replay} = require('../lib/replay');
+const {makeTracker} = require('../state');
+const {toID} = require('../lib/sd');
+
+const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'sample'));
+
+function compare(battle, tracker, sideId) {
+  const errs = [];
+  const turn = battle.turn;
+  const eq = (what, a, b) => { if (a !== b) errs.push(`t${turn} ${what}: tracker ${a} vs showdown ${b}`); };
+  const f = battle.field;
+  eq('weather', tracker.field.weather, f.weather === 'snow' ? 'snowscape' : f.weather);
+  if (f.weather) eq('weatherTurns', tracker.field.weatherTurns, f.weatherState.duration ?? 0);
+  eq('terrain', tracker.field.terrain, f.terrain);
+  if (f.terrain) eq('terrainTurns', tracker.field.terrainTurns, f.terrainState.duration);
+  for (const pw of ['trickroom', 'gravity']) {
+    eq(pw, tracker.field.pseudo[pw] || 0, f.pseudoWeather[pw] ? f.pseudoWeather[pw].duration : 0);
+  }
+  for (const side of battle.sides) {
+    const ts = tracker.sides[side.id];
+    for (const sc of ['tailwind', 'reflect', 'lightscreen', 'auroraveil']) {
+      eq(`${side.id} ${sc}`, ts.conditions[sc] ? ts.conditions[sc].turns : 0,
+        side.sideConditions[sc] ? side.sideConditions[sc].duration : 0);
+    }
+    for (const p of side.active) {
+      if (!p) continue;
+      const m = ts.active[p.position];
+      if (!m) { if (!p.fainted) errs.push(`t${turn} ${side.id} slot ${p.position}: tracker has no mon`); continue; }
+      const who = `${side.id} ${p.name}`;
+      eq(`${who} name`, m.name, p.name);
+      eq(`${who} fainted`, m.fainted, p.fainted);
+      if (p.fainted) continue;
+      eq(`${who} species`, toID(m.species), p.species.id);
+      if (side.id === sideId) eq(`${who} hp`, m.hp, p.hp);
+      else eq(`${who} hp%`, m.hp, Math.floor(100 * p.hp / p.maxhp) || 1);
+      eq(`${who} status`, m.status, p.status);
+      for (const b of ['atk', 'def', 'spa', 'spd', 'spe', 'accuracy', 'evasion']) {
+        eq(`${who} boost ${b}`, m.boosts[b] || 0, p.boosts[b] || 0);
+      }
+      eq(`${who} fakeoutused`, m.moveActions > 0, p.activeMoveActions > 0);
+      const stall = p.volatiles.stall;
+      // Showdown caps its counter at 3^6 (1/729); Wide/Quick Guard can push consecutive uses past 6
+      eq(`${who} protect_count`, Math.min(6, m.protectCount + (m.protectedThisTurn ? 1 : 0)),
+        stall ? Math.round(Math.log(stall.counter) / Math.log(3)) : 0);
+      if (p.status === 'slp') eq(`${who} sleep turns`, m.statusTurns, p.statusState.startTime - p.statusState.time);
+      if (p.status === 'tox') eq(`${who} toxic stage`, m.statusTurns, p.statusState.stage || 0);
+      for (const v of ['taunt', 'encore', 'yawn']) {
+        eq(`${who} ${v}`, m.volatiles[v] ? m.volatiles[v].turns : 0, p.volatiles[v] ? p.volatiles[v].duration : 0);
+      }
+      if (p.volatiles.choicelock && side.id === sideId) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
+      if (p.volatiles.perishsong) {
+        eq(`${who} perish`, m.volatiles.perishsong ? m.volatiles.perishsong.turns : 0, p.volatiles.perishsong.duration);
+      }
+      if (p.volatiles.substitute) eq(`${who} substitute`, !!m.volatiles.substitute, true);
+      if (p.volatiles.confusion) eq(`${who} confusion`, !!m.volatiles.confusion, true);
+      if (!tracker.midTurn) {
+        // locks: charge turn, recharge, Outrage-style rampage (updated at the residual, so not mid-turn)
+        const mv = v => (v ? v.move : '');
+        eq(`${who} twoturnmove`, mv(m.volatiles.twoturnmove), mv(p.volatiles.twoturnmove));
+        eq(`${who} mustrecharge`, !!m.volatiles.mustrecharge, !!p.volatiles.mustrecharge);
+        // a rampage the tracker marks 'maybe' (fatigue confusion possibly blocked silently) may have ended
+        const lk = m.volatiles.lockedmove;
+        if (!(lk && lk.maybe && !p.volatiles.lockedmove)) {
+          eq(`${who} lockedmove`, mv(lk), mv(p.volatiles.lockedmove));
+        }
+      }
+    }
+    // reveals are consistent with the truth
+    for (const m of ts.mons) {
+      const p = side.pokemon.find(x => x.name === m.name);
+      if (!p) { errs.push(`${side.id} ${m.name}: unknown mon`); continue; }
+      const real = p.baseMoveSlots.map(s => s.id);
+      for (const mv of m.moves) if (!real.includes(mv)) errs.push(`${side.id} ${m.name}: move ${mv} not in set`);
+      if (m.itemKnown) eq(`${side.id} ${m.name} item`, m.item, p.item);
+      if (m.baseAbility) eq(`${side.id} ${m.name} ability`, m.baseAbility, toID(p.set.ability));
+    }
+  }
+  return errs;
+}
+
+const sampleTeams = g => [teams[(2 * g) % teams.length].sets, teams[(2 * g + 1) % teams.length].sets];
+
+async function check(games, makeP1, makeP2, seed0, teamsFor = sampleTeams) {
+  const all = [];
+  for (let g = 0; g < games; g++) {
+    const [t1, t2] = teamsFor(g);
+    const res = await runBattle({seed: seed0 + g, p1: {name: 'a', team: t1, player: makeP1()},
+      p2: {name: 'b', team: t2, player: makeP2()}});
+    const {parseInputLog} = require('../lib/replay');
+    const {Teams} = require('../lib/sd');
+    const {players} = parseInputLog(res.inputLog);
+    for (const sideId of ['p1', 'p2']) {
+      // OTS item knowledge, so that rock/Light Clay durations are known (in CTS they are inferred)
+      const foe = sideId === 'p1' ? 'p2' : 'p1';
+      const tracker = makeTracker(sideId, {team: Teams.unpack(players[sideId].team), mode: 'ots',
+        oppSheet: Teams.unpack(players[foe].team)});
+      let fed = 0;
+      replay(res.inputLog, (battle, side, request, logs) => {
+        const lines = logs.get(sideId);
+        for (; fed < lines.length; fed++) tracker.feed(lines[fed]);
+        if (side !== sideId || request.teamPreview) return;
+        tracker.applyRequest(request);   // as buildState does
+        for (const e of compare(battle, tracker, sideId)) all.push(`game ${seed0 + g} ${sideId}: ${e}`);
+      });
+    }
+  }
+  return all;
+}
+
+if (process.env.TRACKER_SWEEP) {
+  const n = +process.env.TRACKER_SWEEP;
+  test('sweep', async () => {
+    const base = +(process.env.TRACKER_SEED || 5000);
+    const errs = [...await check(n, randomPlayer, randomPlayer, base), ...await check(Math.ceil(n / 3), heuristicPlayer,
+      heuristicPlayer, base + 50000)];
+    const kinds = {};
+    for (const e of errs) { const k = e.replace(/^game \d+ p\d: t\d+ /, '').replace(/: tracker.*/, ''); kinds[k] = kinds[k] || e; }
+    console.log(Object.values(kinds).slice(0, 40).join('\n'));
+    assert.strictEqual(errs.length, 0);
+  });
+}
+
+test('tracker matches Showdown internals (random games)', async () => {
+  const errs = await check(30, randomPlayer, randomPlayer, 1000);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+test('tracker matches Showdown internals (heuristic games)', async () => {
+  const errs = await check(20, heuristicPlayer, heuristicPlayer, 2000);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+// The sample teams have charge moves (Electro Shot, Solar Beam, Phantom Force) but no rampage or recharge moves.
+const {Teams: SDTeams} = require('../lib/sd');
+const LOCK_TEAMS = [`Dragonite @ Sitrus Berry
+Ability: Inner Focus
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Outrage
+- Hyper Beam
+- Protect
+- Substitute
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Outrage
+- Giga Impact
+- Protect
+- Earthquake
+
+Arcanine @ Leftovers
+Ability: Intimidate
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Raging Fury
+- Thrash
+- Protect
+- Snarl
+
+Lilligant @ Focus Sash
+Ability: Own Tempo
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Petal Dance
+- Sleep Powder
+- Protect
+- Hyper Beam
+
+Snorlax @ Chesto Berry
+Ability: Thick Fat
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Giga Impact
+- Rest
+- Outrage
+- Protect
+
+Tyranitar @ Chople Berry
+Ability: Sand Stream
+EVs: 32 HP / 32 Atk / 2 Def
+Adamant Nature
+- Thrash
+- Rock Slide
+- Protect
+- Hyper Beam`, `Gengar @ Focus Sash
+Ability: Cursed Body
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Substitute
+- Protect
+- Will-O-Wisp
+
+Clefable @ Leftovers
+Ability: Magic Guard
+EVs: 32 HP / 32 Def / 2 SpA
+Bold Nature
+- Moonblast
+- Follow Me
+- Protect
+- Thunder Wave
+
+Dragonite @ Lum Berry
+Ability: Multiscale
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Outrage
+- Extreme Speed
+- Protect
+- Giga Impact
+
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Spore
+- Rage Powder
+- Protect
+- Pollen Puff
+
+Tauros-Paldea-Blaze @ Charcoal
+Ability: Intimidate
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Raging Fury
+- Thrash
+- Protect
+- Close Combat
+
+Sylveon @ Throat Spray
+Ability: Pixilate
+EVs: 32 HP / 32 SpA / 2 Def
+Modest Nature
+- Hyper Voice
+- Hyper Beam
+- Protect
+- Quick Attack`].map(t => SDTeams.import(t));
+
+test('tracker follows rampage, recharge and charge locks', async () => {
+  const errs = [...await check(24, randomPlayer, randomPlayer, 3000, g => g % 2 ? LOCK_TEAMS : [...LOCK_TEAMS].reverse()),
+    ...await check(12, heuristicPlayer, randomPlayer, 3100, () => LOCK_TEAMS)];
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+module.exports = {compare, check};
+
+test('tracker swaps abilities on Skill Swap and Wandering Spirit lines', () => {
+  const {Teams} = require('../lib/sd');
+  const team = Teams.import('Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\n- Fake Out\n- Flare Blitz\n');
+  const t = makeTracker('p1', {team, mode: 'ots'});
+  t.feedAll([
+    '|switch|p1a: Incineroar|Incineroar, L50, F|100/100',
+    '|switch|p2a: Runerigus|Runerigus, L50, F|100/100',
+    '|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100',
+    // Wandering Spirit: |-activate|ATTACKER|Skill Swap|HOLDER'S|ATTACKER'S|[of] HOLDER
+    '|-activate|p1a: Incineroar|Skill Swap|Wandering Spirit|Intimidate|[of] p2a: Runerigus',
+  ]);
+  const inc = t.sides.p1.mons.find(m => m.name === 'Incineroar');
+  const rune = t.sides.p2.mons.find(m => m.name === 'Runerigus');
+  assert.strictEqual(inc.ability, 'wanderingspirit');
+  assert.strictEqual(rune.ability, 'intimidate');
+  assert.strictEqual(rune.baseAbility, 'wanderingspirit');
+  // between allies the names are hidden: the tracked abilities trade places
+  t.feed('|-activate|p2b: Indeedee|Skill Swap|||[of] p2a: Runerigus');
+  const ind = t.sides.p2.mons.find(m => m.name === 'Indeedee');
+  assert.strictEqual(ind.ability, 'intimidate');
+  assert.strictEqual(rune.ability, null);
+});
