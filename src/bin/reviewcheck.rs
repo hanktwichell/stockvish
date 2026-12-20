@@ -4,7 +4,11 @@
 //! SPEC players), with the same seeds for both, and reports which won more often.
 //!
 //!   reviewcheck REVIEW.jsonl POSITIONS.jsonl [n=100] [spec=search:50] [them=SPEC] [max=40] [min_loss=0.15]
-//!               [seed=1] [threads=4]
+//!               [seed=1] [threads=4] [keep_same=0|1] [shuffle=1|0]
+//!
+//! To compare two reviews of the same turns (say, by two evaluations): `min_loss=0 keep_same=1 shuffle=0` on each,
+//! the rows in the same order; turns where a review agrees with the player count as a gain of 0, and the seeds match
+//! row by row, so the mean gain of each review's best choice over the played one is a paired comparison.
 //!
 //! REVIEW.jsonl: `review --json` output; POSITIONS.jsonl: the records it reviewed (`tools/logs/ingest.js`). A verdict
 //! is confirmed when the best choice's win rate is above the played one's by more than two standard errors, refuted
@@ -78,6 +82,8 @@ fn main() {
     let min_loss: f64 = arg(&a, "min_loss", 0.15);
     let seed: u64 = arg(&a, "seed", 1);
     let threads: usize = arg(&a, "threads", 4);
+    let keep_same: u8 = arg(&a, "keep_same", 0);
+    let shuffle: u8 = arg(&a, "shuffle", 1);
     let mut pos: HashMap<(String, i64), Value> = HashMap::new();
     for l in std::fs::read_to_string(&a[2]).expect("positions").lines() {
         if let Ok(v) = serde_json::from_str::<Value>(l) {
@@ -89,11 +95,11 @@ fn main() {
         .expect("review")
         .lines()
         .filter_map(|l| serde_json::from_str::<Value>(l).ok())
-        .filter(|r| r["loss"].as_f64().unwrap_or(0.0) >= min_loss && r["same"] != json!(true))
+        .filter(|r| (r["loss"].as_f64().unwrap_or(0.0) >= min_loss && r["same"] != json!(true)) || (keep_same == 1 && r["same"] == json!(true)))
         .collect();
     // a fixed shuffle, so `max` takes a sample across games rather than the first games' turns
     let mut r = Xoshiro::new(seed);
-    for i in (1..rows.len()).rev() {
+    for i in (1..rows.len()).rev().filter(|_| shuffle == 1) {
         let j = (r.next_u64() % (i as u64 + 1)) as usize;
         rows.swap(i, j);
     }
@@ -104,6 +110,12 @@ fn main() {
         let g = row["g"].as_str().unwrap_or("").to_string();
         let turn = row["turn"].as_i64().unwrap_or(-1);
         let side = row["side"].as_u64().unwrap_or(0) as usize;
+        if row["same"] == json!(true) {
+            // the review agrees with the player: nothing gained, nothing to play out
+            diffs.push(0.0);
+            println!("{}", json!({"g": g, "turn": turn, "side": side, "loss": 0.0, "played": row["played"], "diff": 0.0, "call": "same"}));
+            continue;
+        }
         let Some(v) = pos.get(&(g.clone(), turn)) else { continue };
         let Ok(p) = from_json(&v["state"]) else { continue };
         let b = p.battle;
