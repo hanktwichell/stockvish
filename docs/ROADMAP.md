@@ -22,6 +22,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
 - **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
 - **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
+- **Why this play:** the calc and speed facts behind each recommended action.
 - **Crits toggle** in the damage panel.
 - **Saved teams** in the browser, per regulation.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
@@ -49,6 +50,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 
 ## Ideas parking lot
 
-- A "why" panel for each recommended play: the key calc, and the opponent reply it guards against.
+- "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
 - Opponent notes (sets and habits seen), stored locally next to saved teams.
 - Mobile layout for checking plays between games at events.

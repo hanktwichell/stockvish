@@ -868,6 +868,7 @@ const refreshReport = debounce(async () => {
   try {
     const r = await api('/api/report', { board: engineBoard(), crit: !!S.reportCrit });
     if (seq !== reportSeq) return;
+    S.lastReport = { board: JSON.stringify(engineBoard()), crit: !!S.reportCrit, report: r };
     $('#board-report').innerHTML = renderReport(r);
     $('#report-crit')?.addEventListener('change', e => { S.reportCrit = e.target.checked; refreshReport(); });
     $('#report-status').textContent = '';
@@ -953,6 +954,59 @@ function replayCompare(r) {
   return `<p class="replay-compare">In the replay, ${esc(rp.player)} played: <b>${text.map(esc).join(' / ')}</b> — ${rank === 0 ? 'the engine agrees ✔' : rank > 0 ? `the engine ranks it #${rank + 1}` : 'not in the engine\'s top list'}</p>`;
 }
 
+/**
+ * "Why this play": for each action of a recommended play, the numbers behind it, taken from the
+ * damage & speed report (no crits). Attacks show damage, KO chance and who moves first; switches show
+ * the most the incoming Pokémon takes from the attackers on the field. Returns HTML strings.
+ */
+async function whyLines(labels) {
+  const key = JSON.stringify(engineBoard());
+  let rep = S.lastReport && S.lastReport.board === key && !S.lastReport.crit ? S.lastReport.report : null;
+  if (!rep) {
+    try { rep = await api('/api/report', { board: engineBoard() }); } catch { return []; }
+  }
+  const sp = (side, species) => rep.speed.find(e => e.side === side && samePokemon(e.species, species));
+  const out = [];
+  for (const label of labels) {
+    const i = label.indexOf(': ');
+    const who = label.slice(0, i), what = label.slice(i + 2);
+    if (what.startsWith('switch to ')) {
+      const into = what.slice(10);
+      const s = (rep.switchIns || []).find(x => x.side === 0 && samePokemon(x.species, into));
+      if (!s || !s.hits.length) continue;
+      const worst = s.hits.reduce((a, h) => (h.max > a.max ? h : a));
+      out.push(`<b>${esc(into)}</b> comes in taking at most ${worst.min}–${worst.max}% (${esc(worst.attacker)}'s ${esc(worst.move)})${worst.ko >= 100 ? ' — <span class="ko sure">it can be KOd</span>' : worst.ko > 0 ? ` — ${worst.ko}% KO risk` : ''}${s.intimidate ? ', after its Intimidate' : ''}.`);
+      continue;
+    }
+    const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (ally )?(.+)| \(spread\))?$/.exec(what);
+    if (!m || m[4]) continue;
+    const [, mega, tera, move, , target] = m;
+    const variant = mega ? 'mega' : tera ? 'tera' : '';
+    const calcs = rep.calcs.filter(c => c.attackerSide === 0 && c.variant === variant && (variant === 'mega' ? samePokemon(c.attacker, who) || c.attacker.startsWith(who.split('-')[0]) : samePokemon(c.attacker, who)));
+    const hits = calcs.filter(c => !target || samePokemon(c.defender, target)).map(c => ({ c, l: c.lines.find(l => l.move === move) })).filter(x => x.l);
+    if (!hits.length) continue;
+    const me = sp(0, who);
+    const parts = hits.map(({ c, l }) => {
+      if (!l.effectiveness && !l.max) return `${esc(c.defender)} is immune`;
+      const ko = l.ko >= 100 ? ' — <span class="ko sure">KO</span>' : l.ko > 0 ? ` — ${l.ko}% to KO` : '';
+      return `${l.min}–${l.max}% to ${esc(c.defender)}${c.defenderHp < 100 ? ` (at ${c.defenderHp}%)` : ''}${ko}`;
+    });
+    let order = '';
+    const pr = me?.priority.find(x => x.move === move);
+    if (pr && pr.priority > 0) order = `priority +${pr.priority}`;
+    else if (me && target) {
+      const them = sp(1, target);
+      if (them) {
+        const faster = rep.trickRoom ? me.speed < them.speed : me.speed > them.speed;
+        order = me.speed === them.speed ? `speed tie with ${esc(target)}` : faster ? `moves before ${esc(target)} (${me.speed} vs ${them.speed}${rep.trickRoom ? ', Trick Room' : ''})` : `moves after ${esc(target)} (${me.speed} vs ${them.speed}${rep.trickRoom ? ', Trick Room' : ''})`;
+        if (faster && them.maxSpeed && them.maxSpeed >= me.speed && !rep.trickRoom) order += `, but it could be up to ${them.maxSpeed}`;
+      }
+    }
+    out.push(`<b>${esc(move)}</b>: ${parts.join('; ')}${order ? ` · ${order}` : ''}.`);
+  }
+  return out;
+}
+
 async function bestMove() {
   const out = $('#move-results');
   out.innerHTML = '';
@@ -962,9 +1016,11 @@ async function bestMove() {
   } catch { return; }
   const top = r.best[0];
   const bar = v => `<span class="score-bar" style="width:${Math.max(2, v * 0.6)}px"></span>`;
+  const why = await whyLines(top.labels);
   out.innerHTML = `<div class="card">
     <h2>Best move — turn ${S.board.turn}</h2>
     <p class="recommend">${top.labels.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
+    ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
     ${r.notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join('')}
     ${replayCompare(r)}
     <div class="result-grid">

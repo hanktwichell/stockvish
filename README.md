@@ -84,7 +84,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - Under closed sheets, it also shows how fast each opponent could be.
    - A **Crits** toggle redoes every calc as a critical hit.
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
-4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
+4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
 
 What the numbers mean:
 

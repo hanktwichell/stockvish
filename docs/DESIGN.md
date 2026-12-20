@@ -141,6 +141,15 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
   - Intimidate on entry is applied to the attackers first: −1 Atk, or the Defiant, Competitive and Guard Dog responses, and nothing for Clear Body and the other blockers.
   - Under closed sheets, their bench is the likeliest back two from world 0, and it's labelled that way.
 
+## "Why this play"
+
+Under the recommended play, one line per action, built in the browser from the damage & speed report (`whyLines` in `web/app.js`):
+
+- **Attack:** damage range and KO chance against the target (both foes for spread moves), and who moves first: priority, or the Speed comparison with Trick Room applied. Under closed sheets it warns when the target could outspeed with max investment.
+- **Switch:** the strongest hit the incoming Pokémon takes from the attackers on the field, after its own Intimidate.
+- **Why client-side:** the report already has these numbers and takes about 30 ms, so this needs no engine change and can't disagree with the damage panel. It always uses no-crit numbers, whatever the panel's toggle says.
+- **Not yet:** the opponent reply the play guards against. That needs the search to return each top play's payoff against each likely reply.
+
 ## Replay import
 
 `src/data/replay.ts` and `POST /api/import-replay`. The input is a replay link, a replay id or a raw log.

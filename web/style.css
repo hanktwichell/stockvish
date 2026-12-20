@@ -190,3 +190,7 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .saved-row { margin-bottom: 6px; gap: 6px; }
 .saved-row select { flex: 1; min-width: 0; }
 .crit-toggle { float: right; font-weight: 400; color: var(--muted); }
+
+.why { margin: -4px 0 10px; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.why b { color: var(--text); font-weight: 600; }
+.why li { margin: 2px 0; }
