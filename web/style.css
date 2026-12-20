@@ -186,3 +186,6 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .player-name { width: 180px; }
 #player-box h3 { margin-top: 14px; }
 .calc-block { overflow-x: auto; }
+
+.saved-row { margin-bottom: 6px; gap: 6px; }
+.saved-row select { flex: 1; min-width: 0; }

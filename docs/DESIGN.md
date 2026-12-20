@@ -27,6 +27,8 @@ Principles:
   - The user describes the position. The engine never needs a live battle connection.
   - Replay or log import (see the roadmap) should fill the board, not bypass it.
 
+- **Local-first storage.** Saved teams, the last pasted teams and player-review history live in the browser's localStorage. There are no accounts and nothing is stored on the server, which keeps the app a single local process with no database.
+
 ## Brand
 
 - **Name:** Stockvish.

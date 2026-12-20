@@ -81,6 +81,11 @@
         <div class="two-col">
           <div>
             <h3>Your team <span class="muted small">(Showdown export)</span></h3>
+            <div class="row saved-row">
+              <select id="my-saved" title="Teams saved in this browser"><option value="">Saved teams…</option></select>
+              <button id="my-save" class="small" title="Save this team in this browser">Save</button>
+              <button id="my-delete" class="small" title="Delete the selected saved team" disabled>Delete</button>
+            </div>
             <textarea id="my-paste" rows="14" placeholder="Paste your team in Showdown export format"></textarea>
             <div id="my-team" class="team-strip"></div>
           </div>

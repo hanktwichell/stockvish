@@ -85,6 +85,10 @@ async function init() {
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; renderSheetsMode(); parseOpp(); }));
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
+  $('#my-saved').addEventListener('change', loadSavedTeam);
+  $('#my-save').addEventListener('click', saveTeam);
+  $('#my-delete').addEventListener('click', deleteSavedTeam);
+  renderSavedTeams();
   $('#opp-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.oppPaste', $('#opp-paste').value); parseOpp(); }, 400));
   $('#find-teams').addEventListener('click', findTeams);
   $('#analyse-preview').addEventListener('click', analysePreview);
@@ -112,6 +116,7 @@ function showTab(name) {
 }
 
 async function loadSpecies() {
+  renderSavedTeams($('#my-saved').value);
   try {
     const data = await api(`/api/species?format=${S.format}`);
     const names = [...new Set([...data.popular.map(p => p.name), ...data.all])];
@@ -137,6 +142,50 @@ function renderSheetsMode() {
 function teamStrip(el, summaries, problems = []) {
   el.innerHTML = summaries.map(s => `<span class="mon-chip" title="${esc([s.item, s.ability, ...s.moves].filter(Boolean).join(' • '))}">${showdownSprite(s.species)}${esc(s.species)}${s.item ? `<span class="muted"> @ ${esc(s.item)}</span>` : ''}</span>`).join('') +
     (problems.length ? `<div class="problems">⚠ ${problems.map(esc).join('<br>⚠ ')}</div>` : '');
+}
+
+/* ---------------- saved teams (this browser only) ---------------- */
+
+const savedTeams = () => JSON.parse(localStorage.getItem('vgc.savedTeams') || '[]');
+const storeSavedTeams = list => localStorage.setItem('vgc.savedTeams', JSON.stringify(list));
+const formatLabel = id => (S.formats.find(f => f.id === id)?.name || id).replace(/^\[Gen 9( Champions)?\] /, '');
+
+/** The dropdown lists this regulation's teams first, then the rest under their regulation's name. */
+function renderSavedTeams(selected = '') {
+  const list = savedTeams();
+  const here = list.filter(t => t.format === S.format), other = list.filter(t => t.format !== S.format);
+  const opt = t => `<option value="${esc(t.name)}"${t.name === selected ? ' selected' : ''}>${esc(t.name)}</option>`;
+  $('#my-saved').innerHTML = `<option value="">${list.length ? 'Saved teams…' : 'No saved teams yet'}</option>${here.map(opt).join('')}` +
+    (other.length ? `<optgroup label="Other regulations">${other.map(t => `<option value="${esc(t.name)}"${t.name === selected ? ' selected' : ''}>${esc(t.name)} (${esc(formatLabel(t.format))})</option>`).join('')}</optgroup>` : '');
+  $('#my-delete').disabled = !selected;
+}
+
+function saveTeam() {
+  const paste = $('#my-paste').value.trim();
+  if (!paste) { $('#my-paste').focus(); return; }
+  const species = S.my.team.map(t => t.species).join(' / ') || 'My team';
+  const name = (prompt('Name this team', $('#my-saved').value || species) || '').trim();
+  if (!name) return;
+  const list = savedTeams().filter(t => t.name !== name);
+  list.push({ name, paste, format: S.format, at: Date.now() });
+  storeSavedTeams(list);
+  renderSavedTeams(name);
+}
+
+function loadSavedTeam() {
+  const t = savedTeams().find(x => x.name === $('#my-saved').value);
+  $('#my-delete').disabled = !t;
+  if (!t) return;
+  $('#my-paste').value = t.paste;
+  localStorage.setItem('vgc.myPaste', t.paste);
+  parseMine();
+}
+
+function deleteSavedTeam() {
+  const name = $('#my-saved').value;
+  if (!name || !confirm(`Delete the saved team "${name}"?`)) return;
+  storeSavedTeams(savedTeams().filter(t => t.name !== name));
+  renderSavedTeams();
 }
 
 async function parseMine() {

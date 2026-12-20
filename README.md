@@ -64,7 +64,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
      - **What to work on**: the mistake patterns they repeat (Protected when attacking was better, stayed in when a switch was better, wrong target...), ranked by how many position points they cost
      - the costliest turns, each with an **Open** button that loads it onto the board
 1. **Teams.** Choose **Open** or **Closed** team sheets.
-   - Paste your team in Showdown export format.
+   - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
    - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
 2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board.
