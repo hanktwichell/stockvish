@@ -271,6 +271,7 @@ pub fn search_mcts(dets: &[Battle], side: usize, time_ms: u64, max_iters: u64, s
         opp_eq: vec![],
         opp_human: vec![],
         row_values: vec![],
+            row_worst: vec![],
         sims: tree.sims,
         ms: t0.elapsed().as_millis() as u64,
     }

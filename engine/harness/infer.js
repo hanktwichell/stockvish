@@ -618,6 +618,8 @@ class Inference {
     this.usedDuring = new Map();      // side:mon -> {item, move}: item used up during that move
     this.preResidual = null;          // opponent HP% when the residual phase began
     this.debug = opts.debug || null;  // (info) => void, called for each damage likelihood evaluation
+    this.memory = opts.memory || null; // an opp_memory.js entry for this opponent and team
+    this.bringPrior = null;            // preview index -> how often it was brought before (from memory)
   }
 
   feedAll(lines) { for (const l of lines) this.feed(l); return this; }
@@ -638,7 +640,35 @@ class Inference {
   initBeliefs() {
     const prev = this.tracker.sides[this.foe].preview;
     this.beliefs = prev.map(p => new Belief(p.species, this.foe));
+    if (this.memory) this.applyMemory(this.memory);
     this.applyItemClause();
+  }
+
+  /** What this opponent showed in earlier games with this team (harness/opp_memory.js): each Pokémon's item,
+   *  ability, Mega and moves as if revealed, and how often each was brought. Set before the preview arrives
+   *  (opts.memory), or called once the beliefs exist. */
+  applyMemory(entry) {
+    this.memory = entry;
+    if (!this.beliefs || !entry) return;
+    const baseId = s => toID(String(s || '').replace(/-Mega(-[XYZ])?$/i, ''));
+    const prev = this.tracker.sides[this.foe].preview;
+    this.bringPrior = new Map();
+    prev.forEach((p, i) => {
+      const id = baseId(p.species);
+      const b = this.beliefs[i];
+      const s = (entry.sets || {})[id];
+      if (s && b) {
+        try {
+          if (s.item && dex.items.get(s.item).exists) b.forceItem(s.item);
+          if (s.mega) b.forceVariant(s.mega);
+          if (s.ability) b.forceAbility(s.ability);
+          for (const mv of (s.moves || []).slice(0, 4)) b.moves.add(mv);
+        } catch { /* an unknown name in the memory: skip it */ }
+      }
+      // brought in k of n games: (k + 0.5) / (n + 1), shrunk toward the 4-of-6 base rate
+      const n = entry.n || 0, k = (entry.brought || {})[id] || 0;
+      if (n) this.bringPrior.set(i, (k + 2 * 4 / 6) / (n + 2));
+    });
   }
 
   beliefFor(monName) {
@@ -1137,6 +1167,11 @@ class Inference {
     const nRevealed = roster.filter(r => r.mon && r.mon.revealed).length;
     const picked = 4;   // VGC: bring 4 of 6
     const nUn = roster.length - nRevealed;
+    // unrevealed Pokémon share the slots left; with memory, in proportion to how often each was brought before
+    const bp = this.bringPrior;
+    let unW = 0;
+    if (bp) roster.forEach((r, idx) => { if (!(r.mon && r.mon.revealed)) unW += bp.has(idx) ? bp.get(idx) : 4 / 6; });
+    const left = Math.max(0, picked - nRevealed);
     return roster.map((r, idx) => {
       const b = this.beliefs[idx];
       if (!b) return null;
@@ -1148,7 +1183,9 @@ class Inference {
       const round = m => Object.fromEntries([...m].sort((a, c) => c[1] - a[1]).filter(x => x[1] >= 0.005)
         .map(([k, v]) => [k, +v.toFixed(3)]));
       return {
-        brought: r.mon && r.mon.revealed ? 1 : (nUn ? Math.max(0, picked - nRevealed) / nUn : 0),
+        brought: r.mon && r.mon.revealed ? 1 : bp && unW > 0
+          ? Math.min(1, left * (bp.has(idx) ? bp.get(idx) : 4 / 6) / unW)
+          : (nUn ? left / nUn : 0),
         sets,
         itemProbs: round(itemW),
         abilityProbs: round(b.marginal(p => p.ability)),

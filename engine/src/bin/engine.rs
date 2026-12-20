@@ -1,5 +1,5 @@
 //! The engine's command loop (docs/ARCHITECTURE.md): `vgc`, `position <json>`, `go movetime N [threads N] [dets N]
-//! [human X]`, `oppdid A B`, `newgame`,
+//! [human X] [game ID [belief P]]`, `oppdid [game ID] A B`, `endgame ID`, `newgame`,
 //! `teampreview <json> [movetime N]`, `isready`, `quit`.
 //!
 //! The adaptive prior (docs/ENGINE.md, "How exploitable the engine is"): the opponent model's human weight is the
@@ -119,6 +119,10 @@ fn main() {
     let prior_odds = (ADAPT_PRIOR / (1.0 - ADAPT_PRIOR)).ln();
     let mut log_odds = prior_odds;
     let mut last: Option<(vgc::state::Battle, usize, vgc::search::SearchResult)> = None;
+    // the adaptive prior per game, for a client playing several games on one process (`go ... game ID [belief P]`,
+    // `oppdid game ID A B`): each game's last search and belief; without `game`, the single one above
+    let mut games: std::collections::HashMap<String, (Option<(vgc::state::Battle, usize, vgc::search::SearchResult)>, f32)> =
+        std::collections::HashMap::new();
     // VGC_PLAYER=SPEC: answer with that player instead of the search (`mbp`, `sh`, `greedy`...: a reference
     // opponent in real Showdown, tools/sd_arena.js's `eng:player=SPEC`)
     let mut fixed = std::env::var("VGC_PLAYER").ok().map(|s| vgc::search::player::from_spec(&s, rng.next_u64()));
@@ -186,6 +190,10 @@ fn main() {
                 } else if cmd == "teampreview" {
                     log_odds = prior_odds;
                     last = None;
+                    // the client's memory of this opponent's earlier previews (`oppPreview`: n, leads [[i, j, count]...],
+                    // brought [count per preview index])
+                    let hist = state_hist(parsed.as_ref().ok());
+                    vgc::search::preview::OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = hist);
                     let words: Vec<&str> = tail.split_whitespace().collect();
                     let human = arg(&words, "human", default_human);
                     go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
@@ -203,10 +211,23 @@ fn main() {
                 let cts = state.get("cts").and_then(|x| x.as_bool()).unwrap_or(false);
                 let dets = arg(&words, "dets", if cts { 4 } else { 2 });
                 let mut human = arg(&words, "human", default_human);
+                let game: Option<String> = words.iter().position(|w| *w == "game").and_then(|i| words.get(i + 1)).map(|x| x.to_string());
                 if adapt {
-                    human *= 1.0 / (1.0 + (-log_odds).exp());
+                    let lo = match &game {
+                        Some(g) => {
+                            // a new game starts from `belief P` (the client's memory of this opponent), else the prior
+                            let p0: f32 = arg(&words, "belief", ADAPT_PRIOR).clamp(0.001, 0.999);
+                            games.entry(g.clone()).or_insert((None, (p0 / (1.0 - p0)).ln())).1
+                        }
+                        None => log_odds,
+                    };
+                    human *= 1.0 / (1.0 + (-lo).exp());
                 }
-                last = go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), human, &mut rng);
+                let r = go(&mut out, &pos, &state, dets, arg(&words, "movetime", 1000), arg(&words, "threads", default_threads), human, &mut rng);
+                match &game {
+                    Some(g) if adapt => games.get_mut(g).unwrap().0 = r,
+                    _ => last = r,
+                }
             }
             "newgame" => {
                 bring = None;
@@ -214,18 +235,36 @@ fn main() {
                 last = None;
             }
             "oppdid" => {
-                let obs: Vec<Option<String>> =
-                    rest.split_whitespace().map(|w| if w == "-" { None } else { Some(w.to_string()) }).collect();
-                if let Some((b, side, r)) = last.take() {
+                let mut ws: Vec<&str> = rest.split_whitespace().collect();
+                let game = if ws.first() == Some(&"game") && ws.len() >= 2 {
+                    let g = ws[1].to_string();
+                    ws.drain(..2);
+                    Some(g)
+                } else {
+                    None
+                };
+                let obs: Vec<Option<String>> = ws.iter().map(|w| if *w == "-" { None } else { Some(w.to_string()) }).collect();
+                let (slot_last, slot_lo) = match &game {
+                    Some(g) => {
+                        let e = games.entry(g.clone()).or_insert((None, prior_odds));
+                        (&mut e.0, &mut e.1)
+                    }
+                    None => (&mut last, &mut log_odds),
+                };
+                if let Some((b, side, r)) = slot_last.take() {
                     let o = 1 - side;
                     let obs = [obs.first().cloned().flatten(), obs.get(1).cloned().flatten()];
                     if r.opp_eq.len() == r.opp_choices.len() && r.opp_human.len() == r.opp_choices.len() {
                         if let Some((ph, pe)) = obs_likelihoods(&b, o, &r.opp_choices, &r.opp_human, &r.opp_eq, &obs) {
-                            log_odds = (log_odds + (ph / pe).ln()).clamp(-8.0, 8.0);
+                            *slot_lo = (*slot_lo + (ph / pe).ln()).clamp(-8.0, 8.0);
                         }
                     }
                 }
-                writeln!(out, "info belief {:.3}", 1.0 / (1.0 + (-log_odds).exp())).ok();
+                writeln!(out, "info belief {:.3}", 1.0 / (1.0 + (-*slot_lo).exp())).ok();
+            }
+            "endgame" => {
+                // `endgame ID`: forget a finished game's adaptive state
+                games.remove(rest.trim());
             }
             "quit" => break,
             "" => {}
@@ -235,6 +274,24 @@ fn main() {
         }
         out.flush().ok();
     }
+}
+
+/// The per-opponent preview history in a team preview's JSON (`oppPreview`), if any.
+fn state_hist(v: Option<&Value>) -> Option<vgc::search::preview::PreviewHistory> {
+    let h = v?.get("oppPreview")?;
+    let n = h.get("n")?.as_f64()? as f32;
+    let mut out = vgc::search::preview::PreviewHistory { n, ..Default::default() };
+    for l in h.get("leads").and_then(|x| x.as_array()).into_iter().flatten() {
+        let a = l.as_array()?;
+        let (i, j, c) = (a.first()?.as_u64()? as u8, a.get(1)?.as_u64()? as u8, a.get(2)?.as_f64()? as f32);
+        if i < 6 && j < 6 {
+            out.leads.push(((i, j), c));
+        }
+    }
+    for (i, c) in h.get("brought").and_then(|x| x.as_array()).into_iter().flatten().enumerate().take(6) {
+        out.brought[i] = c.as_f64().unwrap_or(0.0) as f32;
+    }
+    Some(out)
 }
 
 /// Weight of the human policy in the opponent's play when `go` doesn't give one (`go ... human X`; docs/ENGINE.md,
@@ -306,6 +363,8 @@ fn go(
         writeln!(out, "bestmove default").ok();
         return None;
     };
+    // the minimax style searches the game with no human prior (the opponent finds its best replies)
+    let human = if vgc::search::style::Style::from_env() == Some(vgc::search::style::Style::Minimax) { 0.0 } else { human };
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
         let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3, human);
@@ -404,7 +463,10 @@ fn go(
             }
         }
     }
-    let pick = pick_choice(&r, rng);
+    let pick = match vgc::search::style::Style::from_env() {
+        Some(st) => vgc::search::style::pick(st, b, p.side, &r, rng),
+        None => pick_choice(&r, rng),
+    };
     writeln!(
         out,
         "info sims {} rows {} cols {} dets {} value {:.3} time {} human {:.3}",

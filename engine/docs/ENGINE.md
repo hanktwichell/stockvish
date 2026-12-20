@@ -78,6 +78,37 @@ evaluation; m=: another evaluation model; p=: team preview by the playout matrix
 heuristic; hp=X: the human policy's weight in the opponent's play), `human[:max]` (plays the human policy: a draw
 from it, or its likeliest choice; a stand-in for ladder players).
 
+### The six player archetypes (`st=NAME`, `style=NAME`)
+
+The team builder's pilot styles (teambuilder/src/ai.mjs, `PILOTS`) played on the engine's search: same search, a
+different way of taking the choice from it (`src/search/style.rs`). `st=NAME` in `arena`'s `search:` spec,
+`style=NAME` in the harness engine player (`$VGC_STYLE`; for moves it replaces `pick`).
+
+| Style | Takes |
+|---|---|
+| greedy | the search's likeliest choice, always the same in a position (`pick=max`) |
+| lookahead | a draw from the search's mixed strategy: the engine's own play |
+| minimax | the likeliest choice of the equilibrium with no human prior (searches with `hp` 0: the opponent finds its best replies); `$VGC_MINIMAX=mix` draws from it instead |
+| aggressive | among the good choices, the one that attacks hardest: damaging moves (more for more power), both into one target, a Mega; Protect and switches last |
+| cautious | among the good choices, the best worst case over the opponent's plausible replies (`row_worst`: the columns with 3% or more of the opponent model, and its three likeliest); Protect and switches break ties |
+| erratic | a draw from the search's mix flattened (each share to the power 1/2), dust under 1% left out |
+
+The good choices are the mix's support: the likeliest choice and every choice with 5% or more of the mix, within 4
+points of the likeliest's value. In an equilibrium every choice in the support is worth the same, so the style's
+taste costs little. A first version took the choices within a few points of the best *row value*; row values are
+noisy at short searches and picking by them cost 40 to 90 Elo (taking the best row value alone: -40).
+
+In our simulator (40 ms, 300 games each on held-out ladder teams, seed 201), against `search:40:hp=0.9:max` and
+against the human-policy bot:
+
+| Style | vs the engine | vs human bot |
+|---|---|---|
+| greedy (= `max`) | 0.500 | 0.950 |
+| lookahead | 0.497 | 0.957 |
+| aggressive | 0.453 | 0.963 |
+| cautious | 0.467 | 0.963 |
+| erratic | 0.480 | 0.940 |
+
 ## Team building
 
 ```bash
@@ -621,3 +652,48 @@ See the log at the end of this file.
   - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
     features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
     and a whole turn about 5%: not worth giving up a portable binary now.
+- Dec 20, ladder 1.1 (Stockvishy, A|C, 88 games, all with team S): 49-39. Arm A 22-19, arm C 27-20. Against players
+  rated under 1400 we went 22-3; at 1400 and up, 27-36. What the games show:
+  - Overconfident values. Our chosen move's value against the result: 0.6-0.7 won 41%, 0.7-0.8 56%, 0.8-0.9 70%,
+    0.9-1.0 96%. Below 0.9 the engine thinks it is ahead by more than it is.
+  - Repeat opponents. 42 distinct teams in 88 games. One team (Gengar, Incineroar, Kommo-o, Primarina, Raichu,
+    Rillaboom) went 8-1 against us, a sand team 6-3, a Froslass/Heatran/Kingambit team 3-0. The engine met each
+    as a stranger every time: same usage guesses for sets it had already seen, same human-average preview model.
+  - Read. Our targeted moves went into a Protect 12.9% of the time on 1.0, 15.5% on arm A and 18.0% on arm C (the
+    one with `pick=max`); theirs into ours 8-12%. Deterministic play gets read by people who meet it twice.
+  - Loss review (the 39 losses, 1.5 s a decision, sheets filled in with what the game revealed): our side 114
+    decisions, mean loss 0.024, 4 blunders of 0.15 or more; their side 184 decisions, mean 0.079. The engine
+    flags their Protects most (16) and they won anyway: they knew what we would click.
+- v1.2 (the owner: any change to v1.1's engine or weights is v1.2; v1.1 is the ladder's A|C from 1f312c4):
+  - Per-opponent memory (`mem=FILE`, harness/opp_memory.js; local only, it holds real names). Keyed by the
+    opponent's name and their six. It keeps each Pokémon's item, ability, Mega and moves as seen, how often each
+    was brought, each lead pair, our own picks and the result, and the adaptive prior's last belief. Next time,
+    infer.js starts from those sets (the Heatran that showed Heatranite is Heatranite from turn 1, not 52% Shuca
+    Berry) and the bring odds from their counts.
+  - Adaptive prior per game (`ad`): the engine binary keeps one belief per game id (`go ... game ID [belief P]`,
+    `oppdid game ID A B`, `endgame ID`), so concurrent ladder games don't share a belief. With memory the belief
+    starts where the last game against that player ended (0.8 of it, 0.2 of the 0.8 default).
+  - Preview history: the client sends `oppPreview` (games, lead pairs and brought counts by preview index) and
+    the preview search mixes the history's distribution into its model of their choice by n / (n + 3): after 3
+    games half of it is what they did, after 9 three quarters.
+  - Exploiter with argmax (`x:MS:OPP_MS[:max]` in `arena`): best response to a `pick=max` engine, to measure how
+    much determinism costs against someone who knows the engine.
+- Team head-to-heads with C on both sides (closed sheets, 160 games each against the same held-out ladder teams,
+  seed 91): S 104-56 (65.0%, CI 57-72), the old sand team 100-60 (62.5%), floette-goodstuff 100-60, the new sand
+  build 98-62 (61.3%). S stays. At search:20 over 22 holdout lists (440 games a team): old sand 0.661, S 0.643, new
+  sand 0.614 (each +-0.045): the cheap player ranks them differently, inside its noise. bench/teams_rr/ has the
+  round robins.
+- Dec 20, evening: what the exploit queue and the archetype tests found (our sim, 40 ms, held-out ladder teams).
+  - Against the exploiter that best-responds to the engine: `hp=0.9:max` 0.345, `hp=0.9:ad:max` 0.453,
+    `hp=0.5:max` 0.458; drawing from the mix, 0.330 and with `ad` 0.492.
+  - Against the human bots: `max` 0.950 (sampled) / 0.885 (its likeliest), `ad:max` 0.960 / 0.865, `hp=0.5:max`
+    0.945 / 0.840.
+  - Head to head: `ad:max` beats `max` 170-130 (+47 Elo). The equilibrium with no human prior (`hp=0:max`, the
+    minimax style) beats `hp=0.9:max` 193-107 (+102) and the human bot 0.927.
+  - Leaning on the human model wins against people who play like the model and loses to anyone who plays
+    better. The adaptive prior gets most of both; it is in every v1.2 spec.
+  - The human model predicts strong players better than weak ones (fresh M-D replays by the side's rating, top-1
+    per Pokémon: under 1100 36.6%, 1100-1250 36.9%, 1250-1400 37.9%, 1400+ 40.6%; log loss 1.68 to 1.56). It
+    isn't why the engine misjudges 1400+ players on the ladder, so there is no rating-split refit.
+  - The newest replay fetch (19,829 games, 16,544 with both ratings) overlaps the training set almost entirely
+    (14,347 of 14,997 games): no refit from it.
