@@ -48,32 +48,8 @@ function markLocks(state, request) {
   });
 }
 
-/** What each of the opponent's active Pokémon did in turn `turn`, from this side's protocol log: per slot (a, b)
- * `move:<id>`, `switch:<species id>` (a switch before any move), or `-`. For the engine's `oppdid`. */
-function oppDid(lines, oppSide, turn) {
-  const {toID} = require('../harness/lib/sd');
-  let i = lines.findIndex(l => l === `|turn|${turn}`);
-  if (i < 0) return null;
-  const out = ['-', '-'];
-  let moved = false;
-  for (i++; i < lines.length && !lines[i].startsWith('|turn|'); i++) {
-    const f = lines[i].split('|');
-    const who = f[2] || '';
-    const m = /^(p[12])([ab]): /.exec(who);
-    if (f[1] === 'move') {
-      const own = !f.slice(4).some(x => x.startsWith('[from]'));
-      if (m && own && m[1] === oppSide) {
-        const k = m[2] === 'a' ? 0 : 1;
-        if (out[k] === '-') out[k] = `move:${toID(f[3])}`;
-      }
-      moved = true;
-    } else if (f[1] === 'switch' && !moved && m && m[1] === oppSide) {
-      const k = m[2] === 'a' ? 0 : 1;
-      if (out[k] === '-') out[k] = `switch:${toID((f[3] || '').split(',')[0])}`;
-    }
-  }
-  return out;
-}
+// oppDid: what each of the opponent's active Pokémon did in a turn (harness/engine_player.js)
+const {oppDid} = require('../harness/engine_player');
 
 /** "SPEC_A|SPEC_B": an A/B test, one arm drawn at random per game (ctx.memo.arm, "A" or "B", saved with the game). */
 function abPlayer(specs) {

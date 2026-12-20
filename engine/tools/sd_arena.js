@@ -9,7 +9,9 @@ const {makePlayer} = require('../harness/players');
 const {loadTeams} = require('../harness/lib/teams');
 const {fromSpec} = require('./engine_player');
 
-const make = spec => spec.startsWith('eng') ? fromSpec(spec) : makePlayer(spec);
+// "harness:SPEC" runs the ladder's player (harness/engine_player.js) as the ladder does; "eng..." this folder's
+const make = spec => spec.startsWith('harness:') ? require('../harness/engine_player').fromSpec(spec.slice(8))
+  : spec.startsWith('eng') ? fromSpec(spec) : makePlayer(spec);
 
 function args() {
   const a = {p1: 'eng:300', p2: 'heuristic', games: 20, seed: 1, jobs: 1, teams: path.join(__dirname, '..', 'teams', 'sample')};

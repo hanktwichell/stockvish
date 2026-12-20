@@ -7,6 +7,10 @@
 //   N          movetime in ms (default 1000; team preview gets 3x)   ots | cts   team sheet mode (default ots)
 //   tN         engine threads (default 1)                              dN          determinizations ("go ... dets N")
 //   noinfer    CTS without harness/infer.js (the engine fills unknowns from usage alone)
+//   ad         the adaptive prior (docs/ENGINE.md): the opponent model leans on the human policy only as far as the
+//              opponent's play looks like it; each game's belief is its own, and with mem= it carries to the next game
+//   mem=FILE   per-opponent memory (harness/opp_memory.js): an opponent met before with the same team starts with
+//              the sets, Megas and picks it showed then; each finished game is added to FILE
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
@@ -176,6 +180,49 @@ function legalize(choice, request) {
   return {ok, choice: mine.join(', '), slots, corrected};
 }
 
+const toIDLocal = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** The opponent's name and their six at team preview, from the room's log (null before the preview). */
+function oppIdentity(ctx) {
+  const lines = (ctx.log && ctx.log()) || [];
+  const foe = ctx.side === 'p1' ? 'p2' : 'p1';
+  let name = '', self = '';
+  const preview = [];
+  for (const l of lines) {
+    const p = l.split('|');
+    if (p[1] === 'player' && p[3]) { if (p[2] === foe) name = p[3]; else if (p[2] === ctx.side) self = p[3]; }
+    else if (p[1] === 'poke' && p[2] === foe) preview.push(p[3].split(',')[0]);
+  }
+  return name && preview.length ? {name, self, preview} : null;
+}
+
+/** What each of the opponent's active Pokémon did in turn `turn`, from this side's protocol log: per slot (a, b)
+ * `move:<id>`, `switch:<species id>` (a switch before any move), or `-`. For the engine's `oppdid`. */
+function oppDid(lines, oppSide, turn) {
+  const {toID} = require('./lib/sd');
+  let i = lines.findIndex(l => l === `|turn|${turn}`);
+  if (i < 0) return null;
+  const out = ['-', '-'];
+  let moved = false;
+  for (i++; i < lines.length && !lines[i].startsWith('|turn|'); i++) {
+    const f = lines[i].split('|');
+    const who = f[2] || '';
+    const m = /^(p[12])([ab]): /.exec(who);
+    if (f[1] === 'move') {
+      const own = !f.slice(4).some(x => x.startsWith('[from]'));
+      if (m && own && m[1] === oppSide) {
+        const k = m[2] === 'a' ? 0 : 1;
+        if (out[k] === '-') out[k] = `move:${toID(f[3])}`;
+      }
+      moved = true;
+    } else if (f[1] === 'switch' && !moved && m && m[1] === oppSide) {
+      const k = m[2] === 'a' ? 0 : 1;
+      if (out[k] === '-') out[k] = `switch:${toID((f[3] || '').split(',')[0])}`;
+    }
+  }
+  return out;
+}
+
 /** Engine-backed player. o: {cmd, args, env, movetime, previewTime, mode, threads, dets, infer, fallback, slack} */
 function enginePlayer(o = {}) {
   o = {movetime: 1000, mode: 'ots', threads: 1, dets: null, infer: true, fallback: 'heuristic', slack: 5000, ...o};
@@ -186,6 +233,7 @@ function enginePlayer(o = {}) {
   const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
     crashes: 0, restarts: 0, ms: 0, lastError: '', lastInfo: ''};
   let eng = null;
+  const mem = o.memory ? new (require('./opp_memory').OppMemory)(o.memory) : null;
 
   async function engine() {
     if (eng && eng.alive) return eng;
@@ -209,8 +257,26 @@ function enginePlayer(o = {}) {
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
+    // the adaptive prior (ad): tell the engine what the opponent did on the turn it last chose for, per game
+    let adapt = '';
+    let pre = '';
+    if (o.adapt && !pv) {
+      m.gid ||= (ctx.room || 'g') + ':' + Math.random().toString(36).slice(2, 8);
+      adapt = ` game ${m.gid}${m.beliefStart ? ` belief ${m.beliefStart.toFixed(3)}` : ''}`;
+      const req = request;
+      if (req.active && !req.forceSwitch) {
+        const lines = ctx.log() || [];
+        const turns = lines.filter(l => l.startsWith('|turn|'));
+        const turn = turns.length ? +turns[turns.length - 1].slice(6) : 0;
+        if (m.askedTurn && m.askedTurn < turn) {
+          const did = oppDid(lines, ctx.side === 'p1' ? 'p2' : 'p1', m.askedTurn);
+          if (did) pre = `oppdid game ${m.gid} ${did.join(' ')}\n`;
+        }
+        m.askedTurn = turn;
+      }
+    }
     const cmd = pv ? `teampreview ${json} movetime ${budget} threads ${o.threads}\n`
-      : `position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}\n`;
+      : `${pre}position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}${adapt}\n`;
     const t0 = Date.now();
     const lines = await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack);
     stats.ms += Date.now() - t0;
@@ -219,6 +285,8 @@ function enginePlayer(o = {}) {
     if (r.info.length) stats.lastInfo = r.info[r.info.length - 1];
     m.lastPolicy = r.policy;
     m.lastInfo = r.info;
+    const bl = r.info.map(x => /^belief ([\d.]+)/.exec(x)).filter(Boolean).pop();
+    if (bl) m.belief = +bl[1];
     if (!r.bestmove || r.bestmove === 'default') return {why: 'no bestmove' + (r.errors[0] ? ': ' + r.errors[0] : '')};
     return {answer: r.bestmove};
   }
@@ -231,7 +299,13 @@ function enginePlayer(o = {}) {
       m.sb = new StateBuilder(ctx, m.mode);
       if (m.mode === 'cts' && o.infer) {
         const {Inference} = require('./infer');
-        m.inf = new Inference({side: ctx.side, team: ctx.team});
+        // per-opponent memory (mem=FILE): what this player showed with this team in earlier games
+        const opp = mem && oppIdentity(ctx);
+        const entry = opp && mem.lookup(opp.name, opp.preview);
+        if (entry) m.memEntry = entry;
+        // a reader of the engine stays one: the adaptive prior starts from where it ended last time
+        if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
+        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null});
         m.infFed = 0;
       }
     }
@@ -289,16 +363,38 @@ function enginePlayer(o = {}) {
     // what the engine thought, per decision, for the game's record (the ladder client saves ctx.memo.thinking)
     const turnLine = (ctx.log() || []).filter(l => l.startsWith('|turn|')).pop();
     (m.thinking ||= []).push({turn: turnLine ? +turnLine.slice(6) : 0, preview: !!request.teamPreview, choice,
-      engine: !why, why: why || undefined, info: m.lastInfo || [], policy: m.lastPolicy || null});
+      engine: !why, why: why || undefined, info: m.lastInfo || [], policy: m.lastPolicy || null,
+      memory: m.memEntry && request.teamPreview ? m.memEntry.n : undefined});
     m.lastInfo = null;
     m.lastPolicy = null;
     if (o.onDecision) o.onDecision({ctx, request, choice, fromEngine: !why, why, policy: m.lastPolicy, info: m.lastInfo});
     return choice;
   }
 
+  // at the game's end, add what the opponent showed to the memory
+  async function endGame(ctx, result) {
+    if (ctx && ctx.memo && ctx.memo.gid && eng && eng.alive) {
+      try { await eng.send(`endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000); } catch {}
+    }
+    if (!mem || !ctx || !ctx.log) return;
+    try {
+      const {factsFromLog} = require('./opp_memory');
+      const lines = ctx.log() || [];
+      const opp = oppIdentity(ctx);
+      if (!opp) return;
+      const foe = ctx.side === 'p1' ? 'p2' : 'p1';
+      const mine = factsFromLog(lines, ctx.side);
+      const won = result && result.winner !== undefined && result.winner !== '' &&
+        (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
+      mem.record(opp.name, factsFromLog(lines, foe), mine && {leads: mine.leads, brought: mine.brought}, won,
+        typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null);
+    } catch (e) { stats.lastError = 'memory: ' + e.message; }
+  }
+
   return {
     name: o.name || 'engine',
     choose,
+    endGame,
     stats,
     options: o,
     engineId: () => (eng ? eng.id : ''),
@@ -319,6 +415,10 @@ function abPlayer(specs) {
   };
   return {name: specs.join('|'), choose, arms: names, stats: Object.fromEntries(names.map((n, i) => [n, arms[i].stats])),
     engineId: () => arms.map(a => a.engineId()).join('|'),
+    endGame: (ctx, result) => {
+      const a = arms[names.indexOf(ctx && ctx.memo && ctx.memo.arm)];
+      return a && a.endGame ? a.endGame(ctx, result) : undefined;
+    },
     close: () => Promise.all(arms.map(a => a.close()))};
 }
 
@@ -346,6 +446,8 @@ function single(spec) {
     else if (/^t\d+$/.test(p)) o.threads = +p.slice(1);
     else if (/^d\d+$/.test(p)) o.dets = +p.slice(1);
     else if (p === 'noinfer') o.infer = false;
+    else if (p.startsWith('mem=')) o.memory = p.slice(4);
+    else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
@@ -369,4 +471,4 @@ function single(spec) {
   return enginePlayer(o);
 }
 
-module.exports = {enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};
+module.exports = {oppDid, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};

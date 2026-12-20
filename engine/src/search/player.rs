@@ -436,7 +436,8 @@ impl Player for SearchPlayer {
     }
 }
 
-/// The engine's exploiter (spec `x:MS:OPP_MS[:hp=X]`): it knows how the engine (`search:OPP_MS:hp=X`) plays, runs
+/// The engine's exploiter (spec `x:MS:OPP_MS[:hp=X][:max]`): it knows how the engine (`search:OPP_MS:hp=X`, with `max` one
+/// that plays its likeliest choice) plays, runs
 /// the engine's own search from the opponent's side to get the mix it will draw from (dust under 3% removed, as the
 /// engine does), and best-responds to that mix with a search of MS (the matrix game with the opponent's columns
 /// fixed to the mix). A measure of how exploitable the engine's turn-by-turn play is.
@@ -444,6 +445,8 @@ pub struct ExploitPlayer {
     pub ms: u64,
     pub opp: SearchParams,
     pub rng: Xoshiro,
+    /// the engine plays its likeliest choice (`pick=max`, spec `max`): best-respond to that one choice
+    pub argmax: bool,
 }
 
 impl Player for ExploitPlayer {
@@ -467,7 +470,9 @@ impl Player for ExploitPlayer {
             op.seed = self.rng.next_u64();
             let r = search(b, o, &op);
             let tot: f32 = r.policy.iter().filter(|&&q| q >= 0.03).sum();
-            if tot > 0.0 {
+            if self.argmax {
+                vec![(r.best(), 1.0)]
+            } else if tot > 0.0 {
                 r.choices.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.03).map(|(c, &q)| (*c, q / tot)).collect()
             } else {
                 vec![(r.best(), 1.0)]
@@ -604,6 +609,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 ms,
                 opp: SearchParams { time_ms: oms, deep: 0.5, threads: 1, max_sims: 0, seed, rollout: 0, tree_depth: 0, human: hp },
                 rng,
+                argmax: parts.contains(&"max"),
             })
         }
         _ => panic!("unknown player {spec}"),
