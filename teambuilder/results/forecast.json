@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T07:08:10.406Z",
+ "generated": "2026-12-20T13:37:25.067Z",
  "events": [
   {
    "date": "2026-09-13",
@@ -1603,34 +1603,39 @@
  "newMass": 0.05,
  "prep": [
   {
-   "id": "floette-goodstuff",
-   "expected": 65.80514289280495,
-   "coverage": 0.26681733569783705
+   "id": "salamence-kingambit-arcanine",
+   "expected": 64.27488921204605,
+   "coverage": 0.41168834820144196
   },
   {
-   "id": "salamence-kingambit-arcanine",
-   "expected": 63.534240075340875,
-   "coverage": 0.26681733569783705
+   "id": "floette-goodstuff",
+   "expected": 63.43548558405048,
+   "coverage": 0.41168834820144196
   },
   {
    "id": "raichu-salamence-offense",
-   "expected": 63.079767725227484,
-   "coverage": 0.26681733569783705
+   "expected": 60.66914006107631,
+   "coverage": 0.41168834820144196
   },
   {
-   "id": "tyranitar-sand",
-   "expected": 61.36798301696034,
-   "coverage": 0.26681733569783705
+   "id": "froslass-eleki-veil",
+   "expected": 57.448775648009835,
+   "coverage": 0.39694927874456687
   },
   {
    "id": "sun-psyterrain-tailwind",
-   "expected": 60.24682387412013,
-   "coverage": 0.26681733569783705
+   "expected": 55.85985228880203,
+   "coverage": 0.41168834820144196
+  },
+  {
+   "id": "tyranitar-sand",
+   "expected": 53.871613903809745,
+   "coverage": 0.41168834820144196
   },
   {
    "id": "gardevoir-trickroom",
-   "expected": 56.427090564090506,
-   "coverage": 0.26681733569783705
+   "expected": 47.52742029459515,
+   "coverage": 0.41168834820144196
   }
  ]
 }
