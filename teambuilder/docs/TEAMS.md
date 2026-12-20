@@ -279,7 +279,7 @@ The Engine's simulator (a separate engine that matches Showdown) rated the old b
 
 ## 7. Mega Froslass / Regieleki Aurora Veil — `teams/froslass-eleki-veil.txt` *(new Dec 2026)*
 
-**Where it comes from:** the Pikalytics Froslass / Regieleki / Garchomp veil list (gauntlet g02, 46.8% over 109 lists), the strongest list in this simulator's out-of-sample tests. It was added as our own team with the source sets unchanged, so it could be tuned and compared like the others. A member search is running.
+**Where it comes from:** the Pikalytics Froslass / Regieleki / Garchomp veil list (gauntlet g02, 46.8% over 109 lists), the strongest list in this simulator's out-of-sample tests. It was added as our own team with the source sets unchanged, so it could be tuned and compared like the others. **The source sets stay.** The member search here found that the Floette team's Grassy Seed Sneasler over Garchomp lifted it from 59.3% to 66.0% against the gauntlet (67.8% with Regidrago over Primarina). In the Engine (`results/engine/froslass-candidates.md`, 780 games per build over 39 lists) that swap gained 9 points on the gauntlet but lost 4–5 on both sets of lists nothing was tuned on (official top cuts 53.7 → 49.5, top-16 and December lists 56.4 → 51.7): overfit to the gauntlet. The two-swap builds did worse still.
 
 **Identity:**
 - Mega Froslass sets snow on entry (Snow Warning), so Aurora Veil goes up and Blizzard never misses.
