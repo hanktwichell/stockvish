@@ -17,6 +17,10 @@ cp "$ROOT/teambuilder/site/index.html" "$OUT/teams/index.html"
 
 if [ "${SKIP_REVIEW:-0}" != 1 ]; then
   (cd "$ROOT/engine/web" && npm ci --silent --no-audit --no-fund 2>/dev/null || npm install --silent --no-audit --no-fund)
+  # build the WASM first and put it where engine/web/build.js copies it from (deps/), whatever the cargo version
+  (cd "$ROOT/engine" && cargo rustc --lib --release --target wasm32-unknown-unknown --crate-type cdylib -- -C debuginfo=0 -C strip=symbols)
+  W="$ROOT/engine/target/wasm32-unknown-unknown/release"
+  if [ ! -f "$W/deps/vgc.wasm" ] && [ -f "$W/vgc.wasm" ]; then mkdir -p "$W/deps"; cp "$W/vgc.wasm" "$W/deps/vgc.wasm"; fi
   (cd "$ROOT/engine" && node web/build.js)
   # the sample game the page opens with, when the engine has one
   if [ -f "$ROOT/engine/web/sample.log" ]; then (cd "$ROOT/engine" && node web/make_sample.js); fi

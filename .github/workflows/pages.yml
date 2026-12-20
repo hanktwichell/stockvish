@@ -23,8 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.97.0   # the toolchain the engine is developed with
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
         with:
