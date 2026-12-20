@@ -1,6 +1,6 @@
 # Ladder results
 
-The engine plays the Pokémon Showdown ladder as two bots, **Stockvish 1.0** and **Stockvishy**: [Gen 9 Champions] VGC 2026 Reg M-D, both with team S, the best team we have. Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request (0.8 s of search). Showdown never pairs two players from the same address, so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client's game files.
+The engine plays the Pokémon Showdown ladder as two bots, **Stockvish 1.0** and **Stockvishy**: [Gen 9 Champions] VGC 2026 Reg M-D, both with team S, the best team we have. Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request; the Version history says which engine played. Showdown never pairs two players from the same address, so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client's game files.
 
 **Record: 32-7** in 39 games (both bots).
 
@@ -13,14 +13,14 @@ Each version is the engine and settings that played; `ladder/versions.json` list
 
 | Version | Played (UTC) | Accounts | Engine | Record | What it was |
 |---|---|---|---|---|---|
-| **1.1** | not started | – | – | – | engine-cts:800; Team S (ladder Snow); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request. Not started yet. |
+| **1.1** | not started | – | – | –<br>arm A: 0-0<br>arm B: 0-0 | A/B test, one arm drawn at random per game: A = eng:800:cts (the 1.0 player), B = eng:2000:cts with the Reg M-D value network (weather and terrain turns) and the Reg M-D human policy, 2 s a decision; Team S (ladder Snow); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request. Not started yet. |
 | **1.0** | 2026-12-20 09:50 – 10:16 | Stockvish 1.0 | `43c08dd` | **32-7** in 39 games · ladder rating 1541 | engine-cts:800: search with the value network and the human-habits prior, 0.8 s a decision; Team S (ladder Snow); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request. First ladder run: two rounds, 39 games. Stopped to register the account as a bot. |
 
 Each game links to its replay on Showdown (uploaded at the end of the game), a replay file (download it and open it in a browser: Showdown's replay player, turn by turn) and its log (the battle protocol, every action in order). In the files here opponents' names are replaced with "Opponent"; the Showdown replays are as played.
 
 ## Games
 
-| # | Date (UTC) | Version | Bot | Result | Turns | Rating | Opp. rating | We brought (leads first) | They brought (leads first) | Replay |
+| # | Date (UTC) | Version (arm) | Bot | Result | Turns | Rating | Opp. rating | We brought (leads first) | They brought (leads first) | Replay |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-20 09:53 | 1.0 | Stockvish 1.0 | **Win** | 5 | 1000 | 1148 | Ninetales-Alola, Raichu, Ceruledge, Kingambit | Charizard, Kingambit, Regidrago, Basculegion | [file](replays/battle-gen9championsvgc2026regmd-2731833070.html) · [log](logs/battle-gen9championsvgc2026regmd-2731833070.log) |
 | 2 | 2026-12-20 09:54 | 1.0 | Stockvish 1.0 | **Win** | 5 | 1000 | 1046 | Ninetales-Alola, Ceruledge, Staraptor, Glimmora | Rillaboom, Heatran, Whimsicott, Staraptor | [file](replays/battle-gen9championsvgc2026regmd-2731833113.html) · [log](logs/battle-gen9championsvgc2026regmd-2731833113.log) |

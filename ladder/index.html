@@ -123,7 +123,8 @@ function versTable() {
     const r = gs.find(g => g.ratingAfter != null);
     const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
     return `<tr><td><b>${esc(v.version)}</b></td><td class="num">${esc(when)}</td><td class="hide-m">${esc(v.accounts.join(', ') || '–')}</td>
-      <td class="num">${gs.length ? `${w}-${l}` : '–'}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
+      <td class="num">${gs.length ? `${w}-${l}` : '–'}${v.arms ? Object.keys(v.arms).map(a => { const x = gs.filter(g => g.arm === a);
+        return `<div class="small">arm ${esc(a)}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}</div>`; }).join('') : ''}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
       <td class="hide-m small">${esc(v.player)}; ${esc(v.team)}. ${esc(v.notes)}${v.engine ? ` Engine <code>${esc(v.engine)}</code>.` : ''}</td></tr>`;
   }).join('');
 }
@@ -175,7 +176,7 @@ function gameTable() {
     <td class="num">${g.turns}</td>
     <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
     <td class="num hide-m">${g.oppRating ?? ''}</td>
-    <td><div class="small">${esc(g.bot)} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td><div class="small">${esc(g.bot)}${g.version ? ' · v' + esc(g.version) : ''}${g.arm ? ' arm ' + esc(g.arm) : ''} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="note" style="margin:4px 0 0">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
   </tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted)">No games match.</td></tr>';
