@@ -12,7 +12,10 @@ import type { Board, MonBoard, SideBoard, StatusID } from './types.ts';
 export function inferReplaySets(r: ReplayData, f: SetFactory): [PokemonSet[], PokemonSet[]] {
   const last = r.turns[r.turns.length - 1];
   return [0, 1].map(s => {
-    if (r.sets[s]) return r.sets[s]!;
+    // Open team sheets carry no EVs / SP: fill each spread from usage (keeping the sheet's nature),
+    // or every opponent would be simulated with no investment at all.
+    if (r.sets[s]) return r.sets[s]!.map(set => hasSpread(set) ? set
+      : { ...set, evs: f.likelySpread(set.species, { item: set.item, nature: set.nature }) });
     const used = new Set<string>();
     return r.teams[s].map(species => {
       const seen = last?.sides[s].mons.find(m => m.species === species);
@@ -26,6 +29,8 @@ export function inferReplaySets(r: ReplayData, f: SetFactory): [PokemonSet[], Po
     });
   }) as [PokemonSet[], PokemonSet[]];
 }
+
+const hasSpread = (set: PokemonSet) => !!set.evs && Object.values(set.evs).some(v => v > 0);
 
 const baseId = (name: string) => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i, ''));
 /** Same Pokémon, allowing for formes (Floette vs Floette-Eternal, Charizard-Mega-Y vs Charizard). Species Clause makes this safe within a side. */
