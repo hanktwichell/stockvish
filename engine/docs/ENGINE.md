@@ -599,6 +599,16 @@ See the log at the end of this file.
     300 ms, human prior 0.9, `pv=h`, the same network: the best case for `bring`), 160 games, same seed and team
     pairs: C with the refitted policy and `bring` 101-59 (63.1%), C as it is 110-50 (68.8%). No gain, if anything
     a loss (the gap is about one standard error); neither goes to the ladder on its own.
+  - Fallbacks and rejected choices in the Showdown arena (a few per 80 games): logged with `ENGINE_DEBUG=1`, every
+    case was the engine choosing something the request didn't allow. A Choice-locked Dragapult mid-Phantom Force
+    was offered switches: the position didn't read the tracker's `twoturnmove`. Disabled moves the sim didn't know
+    about (Gigaton Hammer twice in a row, Fake Out after the first turn). And a test team's two-move Mega Alakazam
+    was padded to four moves from usage. sd_arena's player then kept the legal slot and took the fallback
+    player's other slot, which could make "switch 4, switch 4" (the rejections). Fixed: `twoturnmove` sets the
+    charging move, our own sets are never padded, the engine drops any choice outside the state's per-slot
+    `options` from its mix (`info masked`), and the merge never doubles a switch or a Mega. The ladder's player
+    checks whole joint choices (no merge), but an illegal answer there also meant the heuristic's move for the
+    turn, so the fix reaches the ladder through the engine binary.
   - Profile (callgrind, one 4 s search): turn simulation 46%, evaluation 40% (the network 23%, encoding and
     features most of the rest), one-time loading 11%. A `target-cpu=native` build makes the evaluation 19% faster
     and a whole turn about 5%: not worth giving up a portable binary now.
