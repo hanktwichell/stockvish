@@ -2,7 +2,7 @@
 
 The engine plays the Pokémon Showdown ladder as **Stockvish 1.0**: [Gen 9 Champions] VGC 2026 Reg M-D, up to three games at a time, team S, closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request (0.8 s of search). Written by `ladder/record.js` from the ladder client's game files.
 
-**Record: 26-4** in 30 games · ladder rating 1497.
+**Record: 27-4** in 31 games · ladder rating 1509.
 
 Each game links to its replay on Showdown (uploaded at the end of the game), a replay file (download it and open it in a browser: Showdown's replay player, turn by turn) and its log (the battle protocol, every action in order). In the files here opponents' names are replaced with "Opponent"; the Showdown replays are as played.
 
@@ -40,6 +40,7 @@ Each game links to its replay on Showdown (uploaded at the end of the game), a r
 | 28 | 2026-12-20 10:05 | Loss | 5 | 1540 → 1511 | 1421 | Glimmora, Raichu, Kingambit, Ninetales-Alola | Excadrill, Milotic, Staraptor, Tyranitar | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731835645) · [file](replays/battle-gen9championsvgc2026regmd-2731835645.html) · [log](logs/battle-gen9championsvgc2026regmd-2731835645.log) |
 | 29 | 2026-12-20 10:06 | Loss | 10 | 1549 → 1526 | 1490 | Glimmora, Raichu, Ninetales-Alola, Kingambit | Sneasler, Kingambit, Gengar, Regidrago | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731835747) · [file](replays/battle-gen9championsvgc2026regmd-2731835747.html) · [log](logs/battle-gen9championsvgc2026regmd-2731835747.log) |
 | 30 | 2026-12-20 10:07 | Loss | 10 | 1511 → 1497 | 1628 | Ninetales-Alola, Glimmora, Raichu, Ceruledge | Farigiraf, Raichu, Kingambit, Camerupt | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731836013) · [file](replays/battle-gen9championsvgc2026regmd-2731836013.html) · [log](logs/battle-gen9championsvgc2026regmd-2731836013.log) |
+| 31 | 2026-12-20 10:07 | **Win** | 6 | 1497 → 1509 | 1341 | Raichu, Kingambit, Glimmora | Charizard, Grimmsnarl, Archaludon, Pelipper | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731836134) · [file](replays/battle-gen9championsvgc2026regmd-2731836134.html) · [log](logs/battle-gen9championsvgc2026regmd-2731836134.log) |
 
 ## Opponents' teams
 
@@ -312,6 +313,15 @@ Team preview: Dragapult, Kingambit, Camerupt, Rillaboom, Farigiraf, Raichu
 - Raichu: @ Raichunite Y · → Raichu-Mega-Y · Fake Out, Focus Blast
 - Kingambit (fainted): Iron Head, Kowtow Cleave, Sucker Punch
 - Camerupt: Earth Power, Protect
+
+### 31. Win in 6 turns (2026-12-20)
+
+Team preview: Charizard, Garchomp, Gholdengo, Archaludon, Pelipper, Grimmsnarl
+
+- Charizard (fainted): @ Charizardite Y · → Charizard-Mega-Y · Protect
+- Grimmsnarl (fainted): Reflect, Light Screen, Parting Shot
+- Archaludon (fainted): Stamina · Flash Cannon, Protect
+- Pelipper (fainted)
 
 ## Our team: Recommended S (ladder Snow)
 
