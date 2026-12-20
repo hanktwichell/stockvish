@@ -138,6 +138,26 @@ for (const [set, title, what] of HOLDOUTS) {
 	L(`Lists: ${H.holdout.map(h => `**${h.id.split('-')[0]}** ${h.name}`).join('; ')}.`);
 	L('');
 }
+// Meta forecast (scripts/forecast.mjs): predicted field at the next event and our teams against it.
+const FCF = path.join(ROOT, 'results/forecast.json');
+if (fs.existsSync(FCF)) {
+	const F = JSON.parse(fs.readFileSync(FCF, 'utf8')), bt = F.backtest, ev = F.events;
+	const name = id => R.summary.find(x => x.id === id)?.name ?? id;
+	L('## Meta forecast for the next event');
+	L('');
+	L(`From ${ev.length} events (${ev[0].date} to ${ev.at(-1).date}, ${ev.reduce((a, e) => a + e.teams, 0)} teams). Archetype shares are decayed over recent events (half-life ${F.params.halfLife}) and pushed toward archetypes that win (eta ${F.params.eta}). Backtest, each event predicted from the ones before it, mean log-likelihood per team: model ${bt.model.toFixed(2)}, same as last event ${bt.last.toFixed(2)}, uniform ${bt.uniform.toFixed(2)}. Details in \`results/forecast.md\`.`);
+	L('');
+	L('| Archetype | Predicted share | Last event | Win rate |');
+	L('|---|---|---|---|');
+	for (const a of F.forecast.slice(0, 12)) L(`| ${a.name} | ${pct(100 * a.predicted)}% | ${pct(100 * (a.last ?? 0))}% | ${pct(100 * a.fit)}% |`);
+	L('');
+	L(`Our teams against the predicted field, over the archetypes we have results for (${pct(100 * F.prep[0].coverage)}% of it):`);
+	L('');
+	L('| Team | Expected win rate |');
+	L('|---|---|');
+	for (const p of F.prep) L(`| ${name(p.id)} | ${p.expected == null ? '—' : p.expected.toFixed(1)} |`);
+	L('');
+}
 // Spread search (scripts/spread-search.mjs) and the whole-team tests of its winners.
 const SPD = path.join(ROOT, 'results/spreads');
 if (fs.existsSync(SPD)) {

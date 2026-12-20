@@ -159,6 +159,17 @@ a{color:inherit}
 </div>
 </section>
 
+<section class="band" aria-labelledby="fc-h" id="fc-band" hidden>
+<div class="wrap">
+<h2 id="fc-h">What the next event will look like</h2>
+<p id="fc-note"></p>
+<div class="scroll" style="margin-top:12px"><table class="plain" id="fc-field"></table></div>
+<h3 style="margin-top:20px">Our teams against the predicted field</h3>
+<p id="fc-prep-note"></p>
+<div class="scroll" style="margin-top:12px"><table class="plain" id="fc-prep"></table></div>
+</div>
+</section>
+
 <section class="band" aria-labelledby="how-h">
 <div class="wrap">
 <h2 id="how-h">How the ratings are made, and how far to trust them</h2>
@@ -292,8 +303,19 @@ if (D.holdouts?.length) {
 	<ul style="margin-top:12px;font-size:13px">${H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('')}</ul>`).join('');
 }
 
-// On the Stockvish site (served at /teams/), link back to the overview.
-if (/\/teams\/(index\.html)?$/.test(location.pathname)) $('home').hidden = false;
+if (D.forecast) {
+	const F = D.forecast;
+	$('fc-band').hidden = false;
+	$('fc-note').textContent = F.note;
+	$('fc-field').innerHTML = `<thead><tr><th>Archetype</th><th>Predicted share</th><th>Last event</th><th>Its win rate</th></tr></thead><tbody>${F.field.map(a => `<tr><th scope="row">${esc(a.name)}</th><td>${pct(a.predicted)}%</td><td>${pct(a.last)}%</td><td>${pct(a.fit)}%</td></tr>`).join('')}</tbody>`;
+	$('fc-prep-note').textContent = F.prepNote;
+	$('fc-prep').innerHTML = `<thead><tr><th>Team</th><th>Expected win rate</th></tr></thead><tbody>${F.prep.map(p => `<tr><th scope="row">${esc(p.name)}</th>${cellv(p.expected)}</tr>`).join('')}</tbody>`;
+}
+
+// On the Stockvish site, link back to the overview: the page is served from teambuilder/site/
+// (and /teams/ forwards there). Hidden elsewhere, e.g. in the Claude artifact copy.
+if (/\/teambuilder\/site\/(index\.html)?$/.test(location.pathname)) { $('home').href = '../../'; $('home').hidden = false; }
+else if (/\/teams\/(index\.html)?$/.test(location.pathname)) $('home').hidden = false;
 $('log').innerHTML = D.changelog.map(c => `<li><time>${esc(date(c.date))}</time><span>${esc(c.text)}</span></li>`).join('');
 
 addEventListener('claude:export', e => e.detail.setRows('#board', T.map(t => ({
