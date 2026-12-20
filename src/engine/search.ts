@@ -17,6 +17,7 @@ import { buildWorlds, validateBoard } from './worlds.ts';
 import { SetFactory, makeRng } from '../data/sets.ts';
 import { loadUsage } from '../data/usage.ts';
 import type { Board } from './types.ts';
+import { TUNE } from './tuning.ts';
 import type { PairItem } from './sim.ts';
 
 export type Quality = 'fast' | 'normal' | 'deep';
@@ -63,7 +64,7 @@ interface WorldState {
 
 const toScore = (v: number) => Math.round((v + 1) * 500) / 10;
 
-export async function bestMove(board: Board, quality: Quality = 'normal', onProgress?: (msg: string, frac: number) => void): Promise<SearchResult> {
+export async function bestMove(board: Board, quality: Quality = 'normal', onProgress?: (msg: string, frac: number) => void, opts: { top?: number } = {}): Promise<SearchResult> {
   const t0 = Date.now();
   const errs = validateBoard(board);
   if (errs.length) throw new Error(errs.join(' '));
@@ -137,7 +138,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
       for (const x of sorted) {
         for (const a of x.j.actions) {
           const key = `${a.pos}:${a.kind}:${a.moveId || a.switchTo}`;
-          if (!seenOpt.has(key)) { seenOpt.add(key); if (chosen.size < k * 2) chosen.add(x.j.choice); }
+          if (!seenOpt.has(key)) { seenOpt.add(key); if (TUNE.coverAllOptions || chosen.size < k * 2) chosen.add(x.j.choice); }
         }
       }
       for (const d of defaultsList) chosen.add(d);
@@ -237,7 +238,7 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
 
   const { exportTeam } = await import('../data/sets.ts');
   return {
-    best: ranked.slice(0, 8),
+    best: ranked.slice(0, opts.top ?? 8),
     opponent: opponent.slice(0, 6),
     worlds: concrete.map(c => ({ opponentSets: c.sides[1].mons.map(m => exportTeam([m.set]).trim()) })),
     sims,

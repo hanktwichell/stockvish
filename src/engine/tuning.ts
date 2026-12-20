@@ -1,0 +1,11 @@
+/**
+ * Tunable engine weights. Defaults are the shipped values; the benchmark can try others without
+ * code changes, e.g. VGC_TUNE='{"stallFactor":1}' npm run benchmark (worker threads inherit it).
+ */
+export const TUNE = {
+  /** Value multiplier for an active Pokémon that Protected this turn (its next Protect will likely fail). */
+  stallFactor: 0.96,
+  /** Candidate screening: also add the best joint play for every individual option not yet covered (1) or cap at 2k (0). */
+  coverAllOptions: 1,
+  ...(JSON.parse(process.env.VGC_TUNE || '{}') as Record<string, number>),
+};

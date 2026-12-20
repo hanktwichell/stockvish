@@ -3,6 +3,7 @@
  * lookups it (and the rollout policy) rely on.
  */
 import type { PSBattle, PSPokemon } from '../ps.ts';
+import { TUNE } from './tuning.ts';
 import { estimateDamage, isSpread, type DamageEstimate } from './calc.ts';
 
 const cache = new Map<string, { min: number; max: number; acc: number; eff: number }>();
@@ -104,6 +105,7 @@ export function monValue(p: PSPokemon): number {
     if (vol.encore) v *= 0.9;
     if (vol.taunt) v *= 0.97;
     if (vol.mustrecharge) v *= 0.85;
+    if (vol.stall) v *= TUNE.stallFactor;
     const b = p.boosts;
     const physical = p.storedStats.atk >= p.storedStats.spa;
     const off = physical ? b.atk : b.spa;

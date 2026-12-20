@@ -82,8 +82,10 @@ export class SetFactory {
   baseSpeciesOf(name: string): string {
     const sp = this.dex.species.get(name);
     if (!sp.exists) return name;
+    // battleOnly names the forme it changes from (Floette-Mega comes from Floette-Eternal, not Floette).
+    if (typeof sp.battleOnly === 'string') return this.dex.species.get(sp.battleOnly).name;
     if (sp.isMega || sp.isPrimal) return this.dex.species.get(sp.baseSpecies).name;
-    return sp.battleOnly && typeof sp.battleOnly === 'string' ? sp.battleOnly : sp.name;
+    return sp.name;
   }
 
   /** Usage entries (base forme and any mega formes) for a team-sheet species, by usage. */
@@ -97,7 +99,7 @@ export class SetFactory {
     if (!sp.exists) return false;
     const key = 's:' + sp.id;
     if (!this.legalCache.has(key)) {
-      const set = this.blankSet(sp.isMega ? sp.baseSpecies : sp.name);
+      const set = this.blankSet(this.baseSpeciesOf(sp.name));
       set.moves = ['protect'];
       if (sp.isMega && sp.requiredItem) set.item = sp.requiredItem;
       const probs: string[] | null = this.validator.validateSet(set, {});
@@ -226,9 +228,9 @@ export class SetFactory {
     const entry = this.chooseEntry(species, known, rng);
     const entrySpecies = entry ? this.dex.species.get(entry.species) : spAsked;
     const isMega = !!(entrySpecies.exists && entrySpecies.isMega);
-    const baseName = spAsked.exists && spAsked.isMega ? spAsked.baseSpecies
-      : isMega ? entrySpecies.baseSpecies
-        : spAsked.exists ? (spAsked.battleOnly && typeof spAsked.battleOnly === 'string' ? spAsked.battleOnly : spAsked.name) : species;
+    const baseName = spAsked.exists && spAsked.isMega ? this.baseSpeciesOf(spAsked.name)
+      : isMega ? this.baseSpeciesOf(entrySpecies.name)
+        : spAsked.exists ? this.baseSpeciesOf(spAsked.name) : species;
     const set = this.blankSet(baseName);
     const baseSp = this.dex.species.get(set.species);
     const top = (d: Dist, filter?: (k: string) => boolean) =>

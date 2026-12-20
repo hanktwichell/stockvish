@@ -15,13 +15,14 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Replay / battle-log import:**
   - Load any turn of a Showdown game onto the board, with inferred sets.
   - Compare the engine's pick with what the player clicked.
+- **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning round doubled top-1 agreement, from 7.9% to 16.9%.
 
 ## Next up
 
-1. **Benchmark against high-rated replays.**
-   - For each turn in top-ladder replays, ask how often the engine's top play, or its top 3, matches what the winner clicked.
-   - Track this number per release, and use it to tune the eval weights (volatile multipliers, threat weight).
-   - The building blocks exist now: `parseReplay` gives the board and the clicked actions for every turn, and the UI comparison already ranks a played action.
+1. **Raise benchmark agreement.** Targets for the next round, from [BENCHMARKS.md](BENCHMARKS.md):
+   - Widen screening: score candidates against more opponent replies, so attack/target pairs players choose aren't dropped. About 26% of played turns are still never considered.
+   - Value setup and support (Calm Mind, Helping Hand, Follow Me, Psych Up) beyond one turn: a short second-turn lookahead for the top candidates, or eval credit for boosts gained relative to the threats they enable.
+   - Tune `stallFactor` and the threat weight with `VGC_TUNE` sweeps, on a larger replay set and on Reg I as well.
 2. **Promote the Playwright UI flow into `test/`.**
    - Behind a flag, so `npm test` stays fast.
 

@@ -2,7 +2,7 @@
   "name": "stockvish",
   "version": "0.1.0",
   "private": true,
-  "description": "Pokémon VGC engine: team finder, lead advisor and in-battle move recommender",
+  "description": "Pok\u00e9mon VGC engine: team finder, lead advisor and in-battle move recommender",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"
@@ -11,7 +11,8 @@
     "postinstall": "node scripts/build-showdown.mjs",
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx test/replay.ts && tsx test/effects.ts && tsx test/smoke.ts"
+    "test": "tsx test/replay.ts && tsx test/effects.ts && tsx test/smoke.ts",
+    "benchmark": "tsx scripts/benchmark.ts"
   },
   "dependencies": {
     "pokemon-showdown": "git+https://github.com/smogon/pokemon-showdown.git#5788de5991785334e710b4e5e1b0373329d5494a",

@@ -170,6 +170,8 @@ async function parseOpp() {
 /* ---------------- replay import ---------------- */
 
 const baseId = name => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i, ''));
+/** Same Pokémon, allowing for formes (Floette vs Floette-Eternal, Charizard-Mega-Y vs Charizard). */
+const samePokemon = (a, b) => { const x = baseId(a), y = baseId(b); return x === y || x.startsWith(y) || y.startsWith(x); };
 
 async function loadReplay() {
   const view = $('#replay-view');
@@ -666,12 +668,12 @@ function replayCompare(r) {
   // Does an engine label ("Charizard-Mega-Y: Mega Evolve + Heat Wave (spread)") describe a replay action?
   const matches = (label, x) => {
     const [who, ...rest] = label.split(': ');
-    if (baseId(who) !== baseId(x.species)) return false;
+    if (!samePokemon(who, x.species)) return false;
     const what = rest.join(': ');
-    if (x.kind === 'switch') return what.startsWith('switch to ') && baseId(what.slice(10)) === baseId(x.switchTo);
+    if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo);
     const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
     if (!m || toID(m[3]) !== toID(x.move) || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
-    return !m[4] || !x.targetSpecies || baseId(m[4]) === baseId(x.targetSpecies);
+    return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
   };
   const rank = r.best.findIndex(a => rp.actions.every(x => a.labels.some(l => matches(l, x))));
   return `<p class="replay-compare">In the replay, ${esc(rp.player)} played: <b>${text.map(esc).join(' / ')}</b> — ${rank === 0 ? 'the engine agrees ✔' : rank > 0 ? `the engine ranks it #${rank + 1}` : 'not in the engine\'s top list'}</p>`;

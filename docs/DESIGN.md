@@ -164,6 +164,13 @@ These can be edited per active Pokémon, under **Effects**:
 
 On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, drowsy becomes sleep, and one-turn effects clear. A Pokémon on the bench has its effects reset, because volatiles end on switch-out. The editor is therefore only shown for active Pokémon.
 
+## Benchmark and tuning
+
+- **Why a benchmark.** There is no ground truth for "best move" in doubles, but agreement with top-rated players over many positions is a useful, cheap signal. It found three real problems on its first run: Protect bias, switches cut by screening, and a Floette set-inference bug.
+- **How it's run.** `scripts/benchmark.ts` reuses the replay importer (`replay-board.ts`), so it exercises the same code path as the app. It runs under closed sheets: the engine knows only what the player knew at that turn.
+- **Weights.** Tunable weights live in `src/engine/tuning.ts`, and `VGC_TUNE` overrides them for A/B runs.
+- **Rule for weight changes.** A change ships only if the benchmark doesn't get worse on the same replay set. Log every run in [BENCHMARKS.md](BENCHMARKS.md).
+
 ## Testing
 
 - `npm test` runs two tests:

@@ -102,12 +102,21 @@ What the numbers mean:
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 
-`npm test` runs an end-to-end smoke test: stats, sets, team preview, and move search with open and closed sheets. `npm run typecheck` type-checks the code.
+`npm test` runs three tests:
+
+- the replay parser
+- board effects
+- an end-to-end smoke test: stats, sets, team preview, the damage panel, and move search with open and closed sheets
+
+`npm run typecheck` type-checks the code.
+
+`npm run benchmark` checks how often the engine picks what top-rated players clicked in public replays. Results and history are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Design and roadmap
 
 - [docs/DESIGN.md](docs/DESIGN.md): product direction, brand, and the reasoning behind architecture and engine choices.
 - [docs/ROADMAP.md](docs/ROADMAP.md): what's done, what's next, and ideas.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): agreement with top players, run by run.
 
 ## Limitations
 
