@@ -54,17 +54,21 @@ Protect calibration, the Protect shrink (`sh=X`) and bonus (`sb=X`) knobs (both 
 against real replies: docs/ENGINE.md, Dec 21), and a sim check against the ladder logs. Nothing yet changes v1.2's
 decisions; what does goes into v1.3 and through the A/B before it plays.
 
-v1.3 so far (docs/ENGINE.md, Dec 21):
-- **Data fixes** found by `logcheck`: formes read as their base in the training records, a player's own HP read
-  as percentages, an opponent's Mega keeping its pre-Mega ability (live in v1.2; fixed in `position.rs`).
-- **Retrained on the fixed data**: the human model (`data/candidates/human_policy_v13.json`) and the value net
-  (`vnet_v13.json`), both a little better on held-out M-D positions. The value net is in a 1,000-game arena A/B
-  against v1.2's.
-- **Looking further ahead** (the owner: "the lookahead should go to the end of the battle"). The persistent
-  lookahead tree (`t=99`) is on trial. Engine against engine it is level with the two-turn lookahead (457-443 at
-  300 ms, 102-98 at 1 s). Two variants are being tested: the human model as the tree's prior (`tp=X`, so deep
-  lines aren't played at random) and judgement against people's real replies with games played to the end
-  (`offeval --judge play:`).
+v1.3, proposed for freezing (Dec 21; docs/ENGINE.md has the measurements):
+- **Spec**: v1.2's with the v1.3 models:
+  `eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=FILE:pick=max:style=X`.
+- **Models**: the value net retrained on the forme-fixed records (`vnet_v13.json`: held-out M-D log loss 0.4475
+  against 0.4496; +17 Elo engine against engine, 1,000 games, CI -5 to +38). The human model refit on the
+  fixed records plus our ladder opponents' choices (`human_policy_v13f.json`, all 1,132 filled ladder games;
+  validated as `human_policy_v13l.json` on 80%: held-out ladder log loss 1.601 against v1.2's 1.623, top-1
+  39.4% against 37.9%; against real replies +0.002 a turn, not yet significant).
+- **Fixes in the engine and player**: an opponent's Mega keeps its Mega's ability (`position.rs`; live in v1.2),
+  in-battle formes restored; a switch rejected for a hidden trap goes back to the engine (`engine_player.js`).
+- **Checked, not changed**: the lookahead tree to the battle's end (`t=99`, `tp=X`) is no better than the
+  two-turn lookahead, engine against engine or against real replies judged to the game's end. It stays off.
+- **Gate**: the v1.3 models against v1.2's in Showdown's sim, closed sheets, our 11 teams, 1 s a move: 99-101
+  (engine against engine, as expected; the gains are in reading people). 0 fallbacks, errors or timeouts in
+  3,558 decisions. The ladder decides.
 
 ## Engine v1.2 (frozen Dec 20; commit f732bc5)
 
