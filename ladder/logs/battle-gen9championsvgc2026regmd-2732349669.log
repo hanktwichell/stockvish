@@ -1,0 +1,133 @@
+|t:|1797861133
+|gametype|doubles
+|player|p1|Stockvishy|266|1639
+|player|p2|Opponent|170|1816
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Meganium, L50, M|
+|teampreview|4
+|
+|t:|1797861138
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Meganium|Meganium, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797861164
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2b: Meganium|Meganium-Mega, L50, M
+|-mega|p2b: Meganium|Meganium|Meganiumite
+|move|p1b: Garchomp|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|55/100
+|move|p2b: Meganium|Solar Beam||[still]
+|-prepare|p2b: Meganium|Solar Beam
+|-activate|p2b: Meganium|ability: Mega Sol
+|-anim|p2b: Meganium|Solar Beam|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|89/183
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|108/187
+|
+|-heal|p1a: Sneasler|119/187|[from] Grassy Terrain
+|-heal|p2a: Kingambit|61/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797861175
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Garchomp|Earth Power|p2b: Meganium
+|-resisted|p2b: Meganium|1
+|-damage|p2b: Meganium|84/100
+|move|p2b: Meganium|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Meganium|90/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861177
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Latias|Latias, L50, F|100/100
+|turn|3
+|
+|t:|1797861185
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Latias|atk|1
+|-unboost|p2b: Meganium|atk|1
+|move|p2a: Latias|Protect|p2a: Latias
+|-singleturn|p2a: Latias|Protect
+|move|p1b: Garchomp|Draco Meteor|p2a: Latias
+|-activate|p2a: Latias|move: Protect
+|move|p2b: Meganium|Solar Beam||[still]
+|-prepare|p2b: Meganium|Solar Beam
+|-activate|p2b: Meganium|ability: Mega Sol
+|-anim|p2b: Meganium|Solar Beam|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-heal|p2b: Meganium|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861185
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|4
+|
+|t:|1797861188
+|move|p1b: Rillaboom|Fake Out|p2a: Latias
+|-damage|p2a: Latias|84/100
+|cant|p2a: Latias|flinch
+|move|p2b: Meganium|Weather Ball|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Incineroar|Throat Chop|p2a: Latias
+|-supereffective|p2a: Latias|1
+|-damage|p2a: Latias|0 fnt
+|faint|p2a: Latias
+|
+|-heal|p2b: Meganium|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861189
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797861192
+|move|p2a: Basculegion|Flip Turn|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Opponent

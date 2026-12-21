@@ -1,0 +1,134 @@
+|t:|1797860995
+|gametype|doubles
+|player|p1|Opponent|1|1677
+|player|p2|Stockvishy|266|1591
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797860998
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797861002
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Dazzling Gleam|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|53/100
+|-damage|p1b: Kingambit|53/100
+|move|p1a: Indeedee|Psyshock|p2a: Floette
+|-damage|p2a: Floette|121/173
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|3/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|64/173
+|
+|-heal|p2a: Floette|74/173|[from] Grassy Terrain
+|-heal|p1a: Indeedee|59/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|9/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797861006
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Floette|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2a: Floette|84/173|[from] Grassy Terrain
+|-heal|p1b: Kingambit|15/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861006
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1797861009
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|21/173
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Floette|Dazzling Gleam|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|2/100
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2a: Floette|31/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861010
+|switch|p1b: Indeedee|Indeedee-F, L50, F|59/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|4
+|
+|t:|1797861012
+|move|p2b: Incineroar|Fake Out|p1a: Staraptor
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Indeedee|Psyshock|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797861014
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797861017
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Rillaboom|Wood Hammer|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Rillaboom|135/204|[from] Recoil
+|
+|win|Stockvishy
