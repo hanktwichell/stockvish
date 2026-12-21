@@ -835,10 +835,13 @@ async function findTeams(target = false) {
       </div>
       <div class="team-strip">${t.species.map(s => `<span class="mon-chip">${showdownSprite(s)}${esc(s)}</span>`).join('')}</div>
       <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
-      <div class="small" style="margin-top:6px">
+      ${t.bestVs ? `<div class="vs-grid">
+        <div><div class="vs-head">Best into</div>${t.bestVs.map(v => vsChip(v, 'good')).join('')}</div>
+        <div><div class="vs-head">Struggles into</div>${t.worstVs.map(v => vsChip(v, 'bad')).join('')}</div>
+      </div>` : `<div class="small" style="margin-top:6px">
         <div>Best into: ${t.bestMatchups.map(m => `<span class="pill good">${esc(m)}</span>`).join('')}</div>
         <div>Struggles into: ${t.worstMatchups.map(m => `<span class="pill bad">${esc(m)}</span>`).join('')}</div>
-      </div>
+      </div>`}
       <details><summary>Team (Showdown export)</summary><pre class="paste">${esc(t.paste)}</pre></details>
     </div>`).join('') +
     `<details class="card"><summary>Metagame teams used for testing${(r.metaSource || []).some(Boolean) ? ` (${r.metaSource.filter(Boolean).length} from recent tournaments)` : ''}</summary>${r.meta.map((t, i) => `<div class="small">${t.map(esc).join(', ')}${r.metaSource?.[i] ? ` <span class="muted">— ${esc(r.metaSource[i])}</span>` : ' <span class="muted">— sampled from usage</span>'}</div>`).join('')}</details>`;
@@ -913,19 +916,19 @@ async function testMyTeam() {
       <div>
         <h3>Biggest threats</h3>
         ${r.threats.length ? `<table><tr><th>Their Pokémon</th><th>Beats</th><th>Your answers</th><th class="num">Teams</th></tr>
-        ${r.threats.map(x => `<tr><td>${showdownSprite(x.species)}${esc(x.species)}</td><td class="small">${x.beats.map(esc).join(', ')}</td><td class="small">${x.answers.map(esc).join(', ') || '<span class="bad-text">none</span>'}</td><td class="num">${x.share}%</td></tr>`).join('')}
+        ${r.threats.map(x => `<tr><td><span class="pk">${showdownSprite(x.species)}${esc(x.species)}</span></td><td class="small">${x.beats.map(esc).join(', ')}</td><td class="small">${x.answers.map(esc).join(', ') || '<span class="bad-text">none</span>'}</td><td class="num">${x.share}%</td></tr>`).join('')}
         </table>
         <p class="muted small">From one-on-one damage and speed: “Beats” = your Pokémon that lose to it, “answers” = yours that win. Teams = share of the metagame teams that bring it.</p>` : '<p class="muted">Nothing in this metagame beats more of your team than it answers.</p>'}
         ${r.swaps?.length ? `<h3>Swaps worth trying</h3>
         <table><tr><th>Swap</th><th class="num">Win rate</th><th></th></tr>
-        ${r.swaps.map((x, i) => `<tr><td>${esc(x.out)} → ${showdownSprite(x.in)}<b>${esc(x.in)}</b>${x.answers.length ? `<div class="muted small">answers ${x.answers.map(esc).join(', ')}</div>` : ''}</td>
+        ${r.swaps.map((x, i) => `<tr><td><span class="pk">${esc(x.out)} →&nbsp;${showdownSprite(x.in)}<b>${esc(x.in)}</b></span>${x.answers.length ? `<div class="muted small">answers ${x.answers.map(esc).join(', ')}</div>` : ''}</td>
           <td class="num">${x.winRate}% <span class="${x.delta > 0 ? 'good-text' : x.delta < 0 ? 'bad-text' : 'muted'}">(${x.delta > 0 ? '+' : ''}${x.delta})</span></td>
           <td><button class="small" data-swap="${i}" title="Put this version of the team under “Your team”">Use this version</button></td></tr>`).join('')}
         </table>
         <p class="muted small">The single swaps the team-building model likes best, each played against the same teams with the newcomer's most common set. Each matchup is only a few games, so a few points either way is noise; Normal or Deep plays more.</p>` : ''}
         ${r.tweaks?.length ? `<h3>Set tweaks worth trying</h3>
         <table><tr><th>Change</th><th class="num">Win rate</th><th></th></tr>
-        ${r.tweaks.map((x, i) => `<tr><td>${showdownSprite(x.species)}<b>${esc(x.species)}</b>: ${esc(x.what)}</td>
+        ${r.tweaks.map((x, i) => `<tr><td><span class="pk">${showdownSprite(x.species)}<b>${esc(x.species)}</b>:&nbsp;</span>${esc(x.what)}</td>
           <td class="num">${x.winRate}% <span class="${x.delta > 0 ? 'good-text' : x.delta < 0 ? 'bad-text' : 'muted'}">(${x.delta > 0 ? '+' : ''}${x.delta})</span></td>
           <td><button class="small" data-tweak="${i}" title="Change this set under “Your team”">Use this version</button></td></tr>`).join('')}
         </table>
@@ -934,7 +937,7 @@ async function testMyTeam() {
       <div>
         <h3>Every matchup <span class="muted small">worst first</span></h3>
         <table><tr><th>Team</th><th class="num">You win</th></tr>
-        ${t.matchups.map(x => `<tr><td class="small">${x.species.map(esc).join(', ')}<div class="muted">${x.source ? esc(x.source) : 'sampled from usage'}</div></td><td class="num"><span class="pill ${pctClass(x.win)}">${x.win}%</span></td></tr>`).join('')}
+        ${t.matchups.map(x => `<tr><td><span class="vs-mons" title="${esc(x.species.join(', '))}">${x.species.map(sp => showdownSprite(sp)).join('')}</span><div class="muted small">${x.source ? esc(x.source) : 'sampled from usage'}</div></td><td class="num"><span class="pill ${pctClass(x.win)}">${x.win}%</span></td></tr>`).join('')}
         </table>
         <p class="muted small">Win rates come from simulated games with both sides picking their bring and lead by the preview model; ${t.matchups.length ? Math.round(r.games / t.matchups.length) : 0} games per matchup, so treat single matchups as rough. Deeper search depth plays more.</p>
       </div>
@@ -1048,6 +1051,9 @@ function ensureTeams() {
   if (!S.my.team.length) throw new Error('Paste your team first.');
   if (!S.opp.team.length) throw new Error(S.sheets === 'open' ? "Paste the opponent's team sheet first." : "Enter the opponent's Pokémon first.");
 }
+
+/** One opposing team in a finder card: the win rate, its six as small sprites (names on hover), and its event label if it has one. */
+const vsChip = (v, cls) => `<div class="vs ${cls}" title="${esc(v.species.join(', '))}"><b class="vs-win">${v.win}%</b><span class="vs-mons">${v.species.map(s => showdownSprite(s)).join('')}</span><span class="vs-label">${esc(v.label || 'sampled from usage')}</span></div>`;
 
 /** A lead as chips (sprite + name, kept on one line each); the back two as plain names. */
 const leadCell = lead => `<span class="pick">${lead.map(n => `<span class="pk">${showdownSprite(n)}${esc(n)}</span>`).join('<span class="plus">+</span>')}</span>`;

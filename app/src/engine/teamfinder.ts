@@ -77,9 +77,13 @@ export interface FoundTeam {
   highlights: string[];
   bestMatchups: string[];
   worstMatchups: string[];
+  /** The same two best and two worst matchups, structured for the UI: species, and a label for named (tournament) teams. */
+  bestVs?: VsTeam[];
+  worstVs?: VsTeam[];
   /** Every metagame team played, worst first (testTeam() only). */
   matchups?: { species: string[]; source: string; win: number }[];
 }
+export interface VsTeam { win: number; species: string[]; label: string }
 export interface FinderResult {
   format: string;
   source: { month: string; rating: number; battles: number; borrowedFrom?: string };
@@ -596,6 +600,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     const winRate = per.reduce((a, x) => a + x.w, 0) / per.length;
     const sorted = [...per].sort((a, b) => b.w - a.w);
     const name = (o: number[]) => (o === targetIdx ? 'their team' : metaShort[meta.indexOf(o)] || o.map(i => pool[i].species).join(', '));
+    const vsTeam = (x: { o: number[]; w: number }): VsTeam => ({ win: Math.round(x.w * 100), species: x.o.map(i => pool[i].species), label: x.o === targetIdx ? 'their team' : metaShort[meta.indexOf(x.o)] || '' });
     return {
       species: t.map(i => pool[i].species),
       paste: exportTeam(finalistSets[ti]),
@@ -604,6 +609,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       highlights: composition(pool, t).notes,
       bestMatchups: sorted.slice(0, 2).map(x => `${Math.round(x.w * 100)}% vs ${name(x.o)}`),
       worstMatchups: sorted.slice(-2).reverse().map(x => `${Math.round(x.w * 100)}% vs ${name(x.o)}`),
+      bestVs: sorted.slice(0, 2).map(vsTeam),
+      worstVs: sorted.slice(-2).reverse().map(vsTeam),
       ...(testing ? { matchups: [...per].sort((a, b) => a.w - b.w).map(x => ({ species: x.o.map(i => pool[i].species), source: metaSource[meta.indexOf(x.o)] || '', win: Math.round(x.w * 1000) / 10 })) } : {}),
     };
   });
