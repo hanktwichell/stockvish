@@ -1,0 +1,155 @@
+|t:|1797839028
+|gametype|doubles
+|player|p1|Opponent|265|1566
+|player|p2|Stockvishy|266|1453
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797839031
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797839052
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797839054
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1797839070
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|35/100
+|move|p1b: Staraptor|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|78/183
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-damage|p1b: Staraptor|23/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p1a: Excadrill|High Horsepower|p2b: Basculegion
+|-damage|p2b: Basculegion|69/205
+|
+|-heal|p2b: Basculegion|81/205|[from] Grassy Terrain
+|-heal|p2a: Garchomp|89/183|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797839089
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Garchomp|Earth Power|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p2b: Basculegion|93/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839090
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|turn|4
+|
+|t:|1797839105
+|move|p2a: Garchomp|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|11/100
+|move|p2b: Basculegion|Last Respects|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Milotic|Ice Beam|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-heal|p2b: Basculegion|105/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839105
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1797839118
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Basculegion|117/205|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797839124
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797839129
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|14/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|39/100|[from] item: Sitrus Berry
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|178/204|[from] Recoil
+|
+|win|Stockvishy

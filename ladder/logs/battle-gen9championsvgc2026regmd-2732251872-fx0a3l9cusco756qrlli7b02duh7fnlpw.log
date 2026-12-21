@@ -1,0 +1,89 @@
+|t:|1797839454
+|gametype|doubles
+|player|p1|Opponent|170|1226
+|player|p2|Stockvishy|266|1443
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797839460
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p1b: Armarouge|Armarouge, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|1
+|
+|t:|1797839469
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Armarouge|Endure|p1b: Armarouge
+|-singleturn|p1b: Armarouge|move: Endure
+|move|p1a: Basculegion|Flip Turn|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|47/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|-enditem|p1b: Armarouge|Weakness Policy
+|-boost|p1b: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1b: Armarouge|spa|2|[from] item: Weakness Policy
+|
+|t:|1797839481
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100|[from] Flip Turn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|move|p2b: Basculegion|Flip Turn|p1a: Indeedee
+|-damage|p1a: Indeedee|63/100
+|
+|t:|1797839484
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p1b: Armarouge|53/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|70/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797839502
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Armarouge
+|-damage|p1b: Armarouge|29/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|cant|p1b: Armarouge|flinch
+|move|p2a: Floette|Dazzling Gleam|p1b: Armarouge|[spread] p1a,p1b
+|-resisted|p1b: Armarouge|1
+|-damage|p1a: Basculegion|8/100
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|
+|-heal|p1a: Basculegion|14/100|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

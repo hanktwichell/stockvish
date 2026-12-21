@@ -1,0 +1,235 @@
+|t:|1797839113
+|gametype|doubles
+|player|p1|Opponent|265|1565
+|player|p2|Stockvishy|266|1456
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797839121
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1797839136
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|42/100
+|move|p1b: Gholdengo|Shadow Ball|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|128/172
+|-damage|p1b: Gholdengo|33/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1797839147
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Milotic
+|-damage|p1a: Milotic|87/100
+|move|p2b: Garchomp|Earth Power|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|cant|p1a: Milotic|flinch
+|
+|upkeep
+|turn|3
+|
+|t:|1797839162
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|move|p2b: Garchomp|Earth Power|p1b: Staraptor
+|-immune|p1b: Staraptor
+|move|p2a: Incineroar|Flare Blitz|p1b: Staraptor
+|-damage|p1b: Staraptor|49/100
+|-damage|p2a: Incineroar|96/172|[from] Recoil
+|move|p1a: Milotic|Ice Beam|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|99/183
+|
+|upkeep
+|turn|4
+|
+|t:|1797839179
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Garchomp|Draco Meteor|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Milotic|Ice Beam|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|9/183
+|
+|upkeep
+|turn|5
+|
+|t:|1797839201
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|switch|p1b: Gholdengo|Gholdengo, L50|33/100
+|move|p2a: Basculegion|Wave Crash|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Basculegion|184/205|[from] Recoil
+|move|p1a: Milotic|Scald|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|183/204
+|
+|-heal|p2a: Basculegion|196/205|[from] Grassy Terrain
+|-heal|p1a: Milotic|93/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|195/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839201
+|switch|p1b: Staraptor|Staraptor, L50, F|49/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|6
+|
+|t:|1797839219
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Milotic|Ice Beam|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|119/204
+|
+|-heal|p2a: Basculegion|205/205|[from] Grassy Terrain
+|-heal|p1a: Milotic|99/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|131/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797839233
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|35/100
+|move|p2a: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Basculegion|183/205|[from] Recoil
+|move|p1a: Milotic|Icy Wind|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Basculegion|173/205
+|-damage|p2b: Rillaboom|99/204
+|-unboost|p2a: Basculegion|spe|1
+|-unboost|p2b: Rillaboom|spe|1
+|
+|-heal|p2a: Basculegion|185/205|[from] Grassy Terrain
+|-heal|p1a: Milotic|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|111/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839234
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|8
+|
+|t:|1797839247
+|move|p2b: Rillaboom|Grassy Glide|p1b: Excadrill
+|-damage|p1b: Excadrill|59/100
+|move|p1b: Excadrill|Rock Slide|p2b: Rillaboom|[spread] p2b
+|-miss|p1b: Excadrill|p2a: Basculegion
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|47/204
+|move|p2a: Basculegion|Wave Crash|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|-damage|p2a: Basculegion|148/205|[from] Recoil
+|move|p1a: Milotic|Ice Beam|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Basculegion|160/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839249
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|9/183
+|turn|9
+|
+|t:|1797839257
+|switch|p2a: Incineroar|Incineroar, L50, M|96/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|move|p2b: Garchomp|Draco Meteor|p1a: Milotic
+|-damage|p1a: Milotic|53/100
+|-unboost|p2b: Garchomp|spa|2
+|move|p1a: Milotic|Icy Wind|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Incineroar|77/172
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p2a: Incineroar|spe|1
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|120/172|[from] item: Sitrus Berry
+|faint|p2b: Garchomp
+|
+|-heal|p1a: Milotic|59/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|130/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797839257
+|switch|p2b: Basculegion|Basculegion, L50, M|160/205
+|turn|10
+|
+|t:|1797839263
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797839268
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|Stockvishy

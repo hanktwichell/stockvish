@@ -1,0 +1,214 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732251872-fx0a3l9cusco756qrlli7b02duh7fnlpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T07:50:54.000Z",
+ "version": "1.3",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1440,
+  "ratingAfter": 1449,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Basculegion",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Calm Mind",
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Flip Turn"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1226,
+  "preview": [
+   "Whimsicott",
+   "Regidrago",
+   "Basculegion-F",
+   "Indeedee-F",
+   "Gardevoir",
+   "Armarouge"
+  ],
+  "brought": [
+   "Basculegion-F",
+   "Armarouge",
+   "Indeedee-F"
+  ],
+  "leads": [
+   "Basculegion-F",
+   "Armarouge"
+  ],
+  "revealed": [
+   {
+    "species": "Basculegion-F",
+    "moves": [
+     "Flip Turn"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Armarouge",
+    "moves": [
+     "Endure"
+    ],
+    "item": "Weakness Policy",
+    "ability": "Weak Armor",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:pick=max:style=greedy:te=5",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1534",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.907",
+    "oppbring {\"mons\":[{\"name\":\"Whimsicott\",\"lead\":0.625,\"bring\":0.778},{\"name\":\"Regidrago\",\"lead\":0.301,\"bring\":0.587},{\"name\":\"Basculegion-F\",\"lead\":0.187,\"bring\":0.807},{\"name\":\"Indeedee-F\",\"lead\":0.282,\"bring\":0.584},{\"name\":\"Gardevoir\",\"lead\":0.365,\"bring\":0.775},{\"name\":\"Armarouge\",\"lead\":0.239,\"bring\":0.469}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Gardevoir\"],\"p\":0.218},{\"lead\":[\"Whimsicott\",\"Armarouge\"],\"p\":0.113},{\"lead\":[\"Whimsicott\",\"Regidrago\"],\"p\":0.099},{\"lead\":[\"Whimsicott\",\"Indeedee-F\"],\"p\":0.098},{\"lead\":[\"Whimsicott\",\"Basculegion-F\"],\"p\":0.097}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1534",
+     "p": 0.59
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.41
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 4 1",
+   "engine": true,
+   "info": [
+    "sims 52959 rows 68 cols 62 dets 4 value 0.818 time 2030 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 4 1",
+     "p": 0.524
+    },
+    {
+     "choice": "move 1 mega, move 2 2",
+     "p": 0.283
+    },
+    {
+     "choice": "move 3 mega, move 1 1",
+     "p": 0.12
+    },
+    {
+     "choice": "move 3 mega, move 2 2",
+     "p": 0.072
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 65760 rows 2 cols 1 dets 4 value 0.683 time 2032 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 53975 rows 68 cols 40 dets 4 value 0.950 time 2051 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

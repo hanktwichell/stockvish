@@ -1,0 +1,207 @@
+|t:|1797839002
+|gametype|doubles
+|player|p1|Stockvishy|266|1463
+|player|p2|Opponent|102|1396
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, F, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797839087
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797839110
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F, shiny
+|-mega|p2a: Gengar|Gengar|Gengarite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Basculegion|Wave Crash|p2a: Gengar
+|-damage|p2a: Gengar|49/100
+|-damage|p1b: Basculegion|177/205|[from] Recoil
+|move|p2a: Gengar|Sludge Bomb|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|23/173
+|move|p1a: Floette|Dazzling Gleam|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Gengar|1
+|-damage|p2a: Gengar|22/100
+|-damage|p2b: Rillaboom|62/100
+|
+|-heal|p1b: Basculegion|189/205|[from] Grassy Terrain
+|-heal|p2a: Gengar|28/100|[from] Grassy Terrain
+|-heal|p1a: Floette|33/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|68/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797839135
+|switch|p2a: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Basculegion|Wave Crash|p2a: Kommo-o
+|-resisted|p2a: Kommo-o|1
+|-damage|p2a: Kommo-o|74/100
+|-damage|p1b: Basculegion|176/205|[from] Recoil
+|
+|-heal|p1b: Basculegion|188/205|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|80/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|86/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|73/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839138
+|switch|p1a: Garchomp|Garchomp, L50, F|183/183
+|turn|3
+|
+|t:|1797839157
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p2b: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p2a: Kommo-o|Protect|p2a: Kommo-o
+|-singleturn|p2a: Kommo-o|Protect
+|move|p1a: Garchomp|Draco Meteor|p2a: Kommo-o
+|-activate|p2a: Kommo-o|move: Protect
+|
+|-heal|p2a: Kommo-o|92/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|98/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797839201
+|switch|p1b: Basculegion|Basculegion, L50, M|188/205
+|switch|p2a: Rillaboom|Rillaboom, L50, F, shiny|73/100
+|move|p1a: Garchomp|Draco Meteor|p2a: Rillaboom|[miss]
+|-miss|p1a: Garchomp|p2a: Rillaboom
+|move|p2b: Incineroar|Parting Shot|p1b: Basculegion
+|-unboost|p1b: Basculegion|atk|1
+|-unboost|p1b: Basculegion|spa|1
+|
+|t:|1797839217
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|98/100|[from] Parting Shot
+|
+|-heal|p1b: Basculegion|200/205|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|79/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797839229
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|move|p2a: Rillaboom|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|153/183
+|-damage|p2a: Rillaboom|67/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|cant|p1a: Garchomp|flinch
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|67/100
+|
+|-heal|p2b: Kommo-o|73/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|79/100|[from] item: Leftovers
+|-heal|p1a: Garchomp|164/183|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|73/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797839252
+|switch|p2a: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1a: Garchomp|Draco Meteor|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|77/100
+|
+|-heal|p2b: Kommo-o|85/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797839267
+|switch|p1b: Basculegion|Basculegion, L50, M|200/205
+|move|p2a: Incineroar|Fake Out|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2b: Kommo-o|Clanging Scales|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|1
+|-crit|p1b: Basculegion
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Garchomp
+|faint|p1b: Basculegion
+|-unboost|p2b: Kommo-o|def|1
+|
+|-heal|p2b: Kommo-o|91/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797839270
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|turn|8
+|
+|t:|1797839288
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Kommo-o|Clanging Scales|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Incineroar|Parting Shot|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p2b: Kommo-o|97/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797839300
+|switch|p2a: Gengar|Gengar-Mega, L50, F, shiny|28/100
+|move|p2b: Kommo-o|Clanging Scales|p1a: Sneasler
+|-damage|p1a: Sneasler|21/187
+|-unboost|p2b: Kommo-o|def|1
+|move|p1a: Sneasler|Dire Claw|p2b: Kommo-o
+|-damage|p2b: Kommo-o|33/100
+|
+|-heal|p2b: Kommo-o|39/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797839317
+|move|p2b: Kommo-o|Clanging Scales|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

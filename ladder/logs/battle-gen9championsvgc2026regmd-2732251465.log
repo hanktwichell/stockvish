@@ -1,0 +1,162 @@
+|t:|1797839347
+|gametype|doubles
+|player|p1|Opponent|101|1342
+|player|p2|Stockvishy|266|1448
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797839372
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797839380
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Garchomp|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|26/100
+|move|p1a: Gholdengo|Make It Rain|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|78/204
+|-damage|p2b: Garchomp|15/183
+|-unboost|p1a: Gholdengo|spa|2
+|
+|-heal|p1a: Gholdengo|32/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|90/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797839392
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Gholdengo|Make It Rain|p2b: Garchomp|[spread] p2b
+|-miss|p1a: Gholdengo|p2a: Rillaboom
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Garchomp
+|move|p2a: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|32/100
+|-damage|p2a: Rillaboom|59/204|[from] Recoil
+|
+|-heal|p1b: Whimsicott|37/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|39/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|71/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839395
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797839406
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Charizard
+|-immune|p1a: Charizard
+|
+|-heal|p1b: Whimsicott|43/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|83/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797839415
+|switch|p1b: Gholdengo|Gholdengo, L50|39/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Rillaboom|Grassy Glide|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|17/100
+|move|p2b: Sneasler|Rock Slide|p1b: Gholdengo|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Charizard|8/100
+|-damage|p1b: Gholdengo|5/100
+|move|p1a: Charizard|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|12/187
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Sneasler|23/187|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|11/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|95/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797839428
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Rillaboom
+|faint|p2b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Gholdengo|17/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797839430
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|6
+|
+|t:|1797839438
+|switch|p1b: Whimsicott|Whimsicott, L50, M|43/100
+|move|p2a: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797839439
+|switch|p1a: Gholdengo|Gholdengo, L50|17/100
+|turn|7
+|
+|t:|1797839443
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Gholdengo|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

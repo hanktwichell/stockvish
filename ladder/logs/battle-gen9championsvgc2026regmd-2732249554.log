@@ -1,0 +1,270 @@
+|t:|1797838852
+|gametype|doubles
+|player|p1|Opponent|265|1331
+|player|p2|Stockvishy|266|1513
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Dragalge, L50, M|
+|poke|p1|Scrafty, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797838900
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Scrafty|Scrafty, L50, F|100/100
+|switch|p1b: Dragalge|Dragalge, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Scrafty|atk|1
+|-unboost|p1b: Dragalge|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1a: Scrafty|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1797838910
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p1b: Dragalge|Dragalge-Mega, L50, M
+|-mega|p1b: Dragalge|Dragalge|Dragalgite
+|move|p1a: Scrafty|Protect|p1a: Scrafty
+|-singleturn|p1a: Scrafty|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Dragalge
+|-damage|p1b: Dragalge|91/100
+|cant|p1b: Dragalge|flinch
+|
+|-heal|p1b: Dragalge|97/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797838922
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|36/100
+|move|p2a: Incineroar|Parting Shot|p1b: Dragalge
+|-unboost|p1b: Dragalge|atk|1
+|-unboost|p1b: Dragalge|spa|1
+|
+|t:|1797838924
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204|[from] Parting Shot
+|move|p1b: Dragalge|Sludge Bomb|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|87/173
+|-status|p2b: Floette|psn
+|
+|-heal|p2b: Floette|97/173 psn|[from] Grassy Terrain
+|-heal|p1a: Primarina|42/100|[from] Grassy Terrain
+|-heal|p1b: Dragalge|100/100|[from] Grassy Terrain
+|-damage|p2b: Floette|76/173 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797838945
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Dragalge
+|-damage|p1b: Dragalge|86/100
+|move|p2b: Floette|Dazzling Gleam|p1a: Primarina|[spread] p1b
+|-activate|p1a: Primarina|move: Protect
+|-damage|p1b: Dragalge|54/100
+|cant|p1b: Dragalge|flinch
+|
+|-heal|p2b: Floette|86/173 psn|[from] Grassy Terrain
+|-heal|p1a: Primarina|48/100|[from] Grassy Terrain
+|-heal|p1b: Dragalge|60/100|[from] Grassy Terrain
+|-damage|p2b: Floette|65/173 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797838952
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Dragalge|85/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|85/100
+|move|p2b: Floette|Moonblast|p1a: Sinistcha
+|-damage|p1a: Sinistcha|5/100
+|-enditem|p1a: Sinistcha|Sitrus Berry|[eat]
+|-heal|p1a: Sinistcha|30/100|[from] item: Sitrus Berry
+|move|p1b: Dragalge|Sludge Bomb|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-heal|p1a: Sinistcha|36/100|[from] Grassy Terrain
+|-heal|p1b: Dragalge|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797838955
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Dragalge|atk|1
+|turn|5
+|
+|t:|1797838969
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p1a: Scrafty|Scrafty, L50, F|100/100
+|-ability|p1a: Scrafty|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|move|p2b: Incineroar|Flare Blitz|p1a: Scrafty
+|-crit|p1a: Scrafty
+|-damage|p1a: Scrafty|28/100
+|-status|p1a: Scrafty|brn
+|-damage|p2b: Incineroar|131/172|[from] Recoil
+|move|p1b: Dragalge|Sludge Bomb|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|107/187
+|
+|-heal|p2a: Sneasler|118/187|[from] Grassy Terrain
+|-heal|p2b: Incineroar|141/172|[from] Grassy Terrain
+|-heal|p1a: Scrafty|34/100 brn|[from] Grassy Terrain
+|-heal|p1b: Dragalge|97/100|[from] Grassy Terrain
+|-damage|p1a: Scrafty|28/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797838998
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-heal|p1b: Dragalge|100/100|[from] ability: Regenerator|[silent]
+|switch|p1b: Sinistcha|Sinistcha, L50|36/100
+|-heal|p1a: Scrafty|53/100 brn|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p1a: Scrafty|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|196/204
+|move|p2b: Incineroar|Throat Chop|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|
+|-heal|p2b: Incineroar|151/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1a: Scrafty|59/100 brn|[from] Grassy Terrain
+|-damage|p1a: Scrafty|53/100 brn|[from] brn
+|upkeep
+|
+|t:|1797839011
+|switch|p1b: Dragalge|Dragalge-Mega, L50, M|100/100
+|turn|7
+|
+|t:|1797839020
+|switch|p1a: Primarina|Primarina, L50, M|48/100
+|move|p2b: Incineroar|Parting Shot|p1b: Dragalge
+|-unboost|p1b: Dragalge|atk|1
+|-unboost|p1b: Dragalge|spa|1
+|
+|t:|1797839022
+|switch|p2b: Sneasler|Sneasler, L50, M|118/187|[from] Parting Shot
+|move|p2a: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2a: Rillaboom|174/204|[from] Recoil
+|move|p1b: Dragalge|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|76/204
+|
+|-heal|p2b: Sneasler|129/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|88/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839031
+|switch|p1a: Scrafty|Scrafty, L50, F|53/100 brn
+|-ability|p1a: Scrafty|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|8
+|
+|t:|1797839038
+|switch|p2b: Incineroar|Incineroar, L50, F|151/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Scrafty|atk|1
+|-unboost|p1b: Dragalge|atk|1
+|move|p1a: Scrafty|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|146/172
+|move|p2a: Rillaboom|High Horsepower|p1b: Dragalge
+|-supereffective|p1b: Dragalge|1
+|-damage|p1b: Dragalge|58/100
+|move|p1b: Dragalge|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Incineroar|156/172|[from] Grassy Terrain
+|-heal|p1a: Scrafty|59/100 brn|[from] Grassy Terrain
+|-heal|p1b: Dragalge|63/100|[from] Grassy Terrain
+|-damage|p1a: Scrafty|53/100 brn|[from] brn
+|upkeep
+|
+|t:|1797839039
+|switch|p2a: Sneasler|Sneasler, L50, M|129/187
+|turn|9
+|
+|t:|1797839052
+|move|p1a: Scrafty|Protect|p1a: Scrafty
+|-singleturn|p1a: Scrafty|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Scrafty
+|-activate|p1a: Scrafty|move: Protect
+|move|p2b: Incineroar|Throat Chop|p1b: Dragalge
+|-damage|p1b: Dragalge|25/100
+|-start|p1b: Dragalge|Throat Chop|[silent]
+|move|p1b: Dragalge|Scald|p2a: Sneasler
+|-damage|p2a: Sneasler|86/187
+|-status|p2a: Sneasler|brn
+|
+|-heal|p2a: Sneasler|97/187 brn|[from] Grassy Terrain
+|-heal|p2b: Incineroar|166/172|[from] Grassy Terrain
+|-heal|p1a: Scrafty|59/100 brn|[from] Grassy Terrain
+|-heal|p1b: Dragalge|30/100|[from] Grassy Terrain
+|-damage|p2a: Sneasler|86/187 brn|[from] brn
+|-damage|p1a: Scrafty|53/100 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797839067
+|move|p1b: Dragalge|Protect|p1b: Dragalge
+|-singleturn|p1b: Dragalge|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Scrafty
+|-supereffective|p1a: Scrafty|1
+|-damage|p1a: Scrafty|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Scrafty
+|move|p2b: Incineroar|Throat Chop|p1b: Dragalge
+|-activate|p1b: Dragalge|move: Protect
+|
+|-heal|p2a: Sneasler|97/187 brn|[from] Grassy Terrain
+|-heal|p2b: Incineroar|172/172|[from] Grassy Terrain
+|-heal|p1b: Dragalge|36/100|[from] Grassy Terrain
+|-damage|p2a: Sneasler|86/187 brn|[from] brn
+|-end|p1b: Dragalge|Throat Chop|[silent]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
