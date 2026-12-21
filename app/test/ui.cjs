@@ -123,6 +123,25 @@ async function waitForServer() {
     console.log(`  play a turn: ${(await page.locator("#play-panel h3").innerText()).replace(/\s+/g, " ")} — ${played} events, e.g. ${(await page.locator('#play-panel .play-log li').first().innerText())}`);
     await page.click('#board-back');
     assert.equal(await page.evaluate(() => JSON.stringify(S.board)), boardBefore, 'Back restores the board exactly');
+    // Practice: the engine picks their reply in secret, then says what it played.
+    await page.click('#play-turn');
+    await page.waitForSelector('#play-go');
+    await page.selectOption('#play-opp', 'engine');
+    await page.click('#play-go');
+    for (let k = 0; k < 4; k++) {
+      await page.waitForSelector('#play-switch, #play-next, #play-out .error', { timeout: 240000 });
+      if (await page.locator('#play-out .error').count()) throw new Error(await page.locator('#play-out .error').innerText());
+      if (!(await page.locator('#play-switch').count())) break;
+      await page.click('#play-switch');
+      await page.waitForTimeout(300);
+    }
+    await page.waitForSelector('#play-next');
+    const practice = await page.locator('#play-panel p.muted').first().innerText();
+    assert.match(practice, /The engine played .+ drawn from/, 'practice reveals the engine reply');
+    console.log(`  practice: ${practice}`);
+    await page.click('#board-back');
+    assert.equal(await page.evaluate(() => JSON.stringify(S.board)), boardBefore, 'Back after practice');
+    await page.evaluate(() => { S.practice = false; });
 
     // Speed tiers: both teams and the metagame, re-sorted for Trick Room.
     await page.click('#speed-wrap > summary');

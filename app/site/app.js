@@ -1368,27 +1368,72 @@ async function openPlayPanel() {
   const last = S.lastPlays && S.lastPlays.key === boardKey() ? S.lastPlays : null;
   const pickIdx = (list, labels) => (labels ? Math.max(0, list.findIndex(o => optLabel(o) === labels.join(' / '))) : 0);
   const select = (id, list, sel) => `<select id="${id}" class="play-select">${list.map((o, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(optLabel(o))}</option>`).join('')}</select>`;
-  S.play = { opts, seed: 1, switches: [] };
+  S.play = { opts, seed: 1, switches: [], oppPick: null };
   box.innerHTML = `<div class="play-grid">
       <label>Your play ${select('play-mine', opts.mine, pickIdx(opts.mine, last?.mine))}</label>
-      <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp))}</label>
+      <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp)).replace('>', `><option value="engine" ${S.practice ? 'selected' : ''}>🎲 Engine picks (hidden until played)</option>`)}</label>
     </div>
     <div class="row"><button class="primary" id="play-go">Play this turn</button>
       <span class="muted small">${last ? 'Preselected: the engine’s pick and its likeliest reply. ' : 'Run “Find best move” first to preselect the engine’s pick. '}${S.sheets === 'closed' ? 'Their sets are the likeliest from usage stats.' : ''}</span></div>
     <div id="play-out"></div>`;
-  $('#play-go').addEventListener('click', () => { S.play.seed = 1; S.play.switches = []; runPlay(); });
+  $('#play-opp').addEventListener('change', e => { S.practice = e.target.value === 'engine'; });
+  $('#play-go').addEventListener('click', () => { S.play.seed = 1; S.play.switches = []; S.play.oppPick = null; runPlay(); });
+}
+
+/**
+ * Practice mode: the opponent's reply, drawn from a model of their play. The Rust build's model of how
+ * people play when it's there (fast, human-like), else Stockvish's search (its mix of replies).
+ */
+async function engineReply(P) {
+  const plays = [];
+  let source = '';
+  if (useRust() && (S.rustOps || []).includes('policy')) {
+    try {
+      const pos = await api('/api/engine-position', { board: engineBoard() });
+      const res = await askRust({ log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, op: 'policy', who: 'opp', id: Date.now(), top: 30 }, 1);
+      for (const [, p, words] of res.policy || []) {
+        const labels = pos.wordsOpp[actionWords(words || '')];
+        if (labels) plays.push({ labels, p });
+      }
+      source = 'a model of how people play (the Engine project’s)';
+    } catch { /* fall back to the search */ }
+  }
+  if (!plays.length) {
+    const r = await runJob('/api/jobs/move', { board: engineBoard(), quality: 'fast', policy: await humanPolicy() }, $('#move-progress'), $('#play-go'));
+    for (const o of r.opponent || []) plays.push({ labels: o.labels, p: o.prob });
+    source = 'Stockvish’s search (its mix of replies)';
+  }
+  const options = plays.map(x => ({ ...x, i: P.opts.opp.findIndex(o => optLabel(o) === x.labels.join(' / ')) })).filter(x => x.i >= 0);
+  if (!options.length) return { i: 0, p: null, source: 'the first legal play (the model had none that matched)' };
+  const total = options.reduce((a, x) => a + x.p, 0);
+  let roll = Math.random() * total;
+  const pick = options.find(x => (roll -= x.p) <= 0) || options[options.length - 1];
+  return { i: pick.i, p: Math.round(pick.p / total * 1000) / 10, source };
 }
 
 async function runPlay() {
   const P = S.play;
-  const mine = P.opts.mine[Number($('#play-mine').value)], opp = P.opts.opp[Number($('#play-opp').value)];
+  const hidden = $('#play-opp').value === 'engine';
   const out = $('#play-out');
+  if (hidden && !P.oppPick) {
+    out.innerHTML = '<p class="muted small">The engine is choosing its reply…</p>';
+    try { P.oppPick = await engineReply(P); } catch (e) { out.innerHTML = `<p class="error small">${esc(e.message)}</p>`; return; }
+  }
+  const mine = P.opts.mine[Number($('#play-mine').value)], opp = P.opts.opp[hidden ? P.oppPick.i : Number($('#play-opp').value)];
   out.innerHTML = '<p class="muted small">Playing…</p>';
   let r;
   try { r = await api('/api/play-turn', { board: engineBoard(), mine: mine.choice, opp: opp.choice, seed: P.seed, switches: P.switches }); } catch (e) { out.innerHTML = `<p class="error small">${esc(e.message)}</p>`; return; }
   const events = `<ul class="play-log">${r.events.map(e => `<li class="${/^\s/.test(e) ? 'sub' : ''}">${esc(e.trim())}</li>`).join('')}</ul>`;
   if (r.pending) {
-    const pk = (side, list) => list ? `<label>${side === 'mine' ? 'You send in' : 'They send in'} <select data-switch="${side}">${list.map(o => `<option value="${esc(o.choice)}">${esc(o.labels.join(', ') || 'nothing')}</option>`).join('')}</select></label>` : '';
+    const sug = r.pending.suggested || {};
+    if (hidden && r.pending.opp && !r.pending.mine) {
+      // Practice: only they have to pick, and the engine does it.
+      P.switches = [...P.switches.slice(0, r.pending.stage), { opp: sug.opp }];
+      return runPlay();
+    }
+    const pk = (side, list) => !list ? '' : hidden && side === 'opp'
+      ? `<input type="hidden" data-switch="opp" value="${esc(sug.opp || list[0].choice)}"><span class="muted">they choose theirs in secret</span>`
+      : `<label>${side === 'mine' ? 'You send in' : 'They send in'} <select data-switch="${side}">${list.map(o => `<option value="${esc(o.choice)}" ${o.choice === sug[side] ? 'selected' : ''}>${esc(o.labels.join(', ') || 'nothing')}</option>`).join('')}</select></label>`;
     out.innerHTML = `${events}<div class="notice small"><b>${r.pending.endOfTurn ? 'Replace the fainted Pokémon' : 'Switch in the middle of the turn'}:</b>
       ${pk('mine', r.pending.mine)} ${pk('opp', r.pending.opp)} <button class="small primary" id="play-switch">Continue</button></div>`;
     $('#play-switch').addEventListener('click', () => {
@@ -1401,7 +1446,8 @@ async function runPlay() {
   (S.boardHistory ||= []).push(JSON.stringify(S.board));
   applyEngineBoard(r.board);
   const result = r.winner ? `<p class="recommend">${r.winner === 'mine' ? 'You win.' : r.winner === 'opp' ? 'They win.' : 'Draw.'}</p>` : '';
-  $('#play-panel').innerHTML = `<h3>Turn ${r.board.turn - 1}: ${esc(optLabel(mine))} <span class="muted">vs</span> ${esc(optLabel(opp))}</h3>${result}${events}
+  const reveal = hidden ? `<p class="muted small">The engine played ${esc(optLabel(opp))}${P.oppPick.p != null ? ` (${P.oppPick.p}% likely)` : ''}, drawn from ${P.oppPick.source}.</p>` : '';
+  $('#play-panel').innerHTML = `<h3>Turn ${r.board.turn - 1}: ${esc(optLabel(mine))} <span class="muted">vs</span> ${esc(optLabel(opp))}${hidden ? ' <span class="tag la">engine</span>' : ''}</h3>${reveal}${result}${events}
     <div class="row"><button class="small" id="play-reroll" title="Undo this turn and play it again with other random rolls (damage, accuracy, speed ties, crits)">Same plays, other luck</button>
       <button class="small" id="play-next">Play the next turn</button>
       <span class="muted small">The board above is now after turn ${r.board.turn - 1}. Back undoes it.</span></div>`;
@@ -1410,8 +1456,9 @@ async function runPlay() {
     const seed = P.seed + 1;
     await openPlayPanel();
     $('#play-mine').value = String(P.opts.mine.indexOf(mine));
-    $('#play-opp').value = String(P.opts.opp.indexOf(opp));
+    $('#play-opp').value = hidden ? 'engine' : String(P.opts.opp.indexOf(opp));
     S.play.seed = seed;
+    if (hidden) S.play.oppPick = P.oppPick;
     runPlay();
   });
   $('#play-next').addEventListener('click', openPlayPanel);
