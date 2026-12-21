@@ -1,0 +1,188 @@
+|t:|1797837687
+|gametype|doubles
+|player|p1|Opponent|170|1754
+|player|p2|Stockvishy|266|1612
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797837706
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797837724
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Rillaboom|Fake Out|p1a: Floette
+|-damage|p1a: Floette|89/100
+|move|p2b: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|42/100
+|-damage|p2b: Basculegion|178/205|[from] Recoil
+|cant|p1a: Floette|flinch
+|
+|-heal|p2b: Basculegion|190/205|[from] Grassy Terrain
+|-heal|p1a: Floette|49/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797837741
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Incineroar|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|167/187
+|move|p2b: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|1/100
+|-damage|p2b: Basculegion|162/205|[from] Recoil
+|move|p1a: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p2a: Sneasler|178/187|[from] Grassy Terrain
+|-heal|p1a: Floette|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797837743
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|3
+|
+|t:|1797837760
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Rillaboom|79/100
+|move|p2b: Garchomp|Power Gem|p1b: Rillaboom
+|-damage|p1b: Rillaboom|58/100
+|
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Floette|12/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|64/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797837765
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|161/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Garchomp|Earth Power|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-heal|p2a: Sneasler|172/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797837766
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|5
+|
+|t:|1797837771
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|15/100
+|-status|p1b: Rillaboom|psn
+|move|p2b: Garchomp|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|49/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|74/100|[from] item: Sitrus Berry
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|54/187
+|move|p1a: Incineroar|Parting Shot|p2b: Garchomp
+|-unboost|p2b: Garchomp|atk|1
+|-unboost|p2b: Garchomp|spa|1
+|
+|t:|1797837772
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100|[from] Parting Shot
+|
+|-heal|p2a: Sneasler|65/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|21/100 psn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|9/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797837776
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a
+|-miss|p2a: Sneasler|p1b: Rillaboom
+|-damage|p1a: Basculegion|83/100
+|move|p2b: Garchomp|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|31/100
+|-unboost|p2b: Garchomp|spa|2
+|move|p1a: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|67/183
+|move|p1b: Rillaboom|Grassy Glide|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|40/183
+|
+|-damage|p1b: Rillaboom|0 fnt|[from] psn
+|faint|p1b: Rillaboom
+|upkeep
+|
+|t:|1797837777
+|switch|p1b: Incineroar|Incineroar, L50, M|74/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|7
+|
+|t:|1797837779
+|move|p1b: Incineroar|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|46/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Garchomp|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1a: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1797837781
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|11/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Garchomp|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

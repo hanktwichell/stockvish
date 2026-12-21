@@ -1,0 +1,159 @@
+|t:|1797838113
+|gametype|doubles
+|player|p1|Opponent|170|1730
+|player|p2|Stockvishy|266|1601
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797838119
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797838135
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Incineroar|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|88/100
+|cant|p1a: Ninetales|flinch
+|move|p2a: Floette|Moonblast|p1a: Ninetales
+|-damage|p1a: Ninetales|9/100
+|-unboost|p1a: Ninetales|spa|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797838148
+|move|p1a: Ninetales|Hypnosis|p2b: Incineroar
+|-status|p2b: Incineroar|slp|[from] move: Hypnosis
+|move|p2a: Floette|Dazzling Gleam|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Heatran|92/100
+|faint|p1a: Ninetales
+|cant|p2b: Incineroar|slp
+|move|p1b: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|45/173
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797838149
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797838157
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|move|p1a: Basculegion|Last Respects|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Heatran|Earth Power|p2b: Garchomp
+|-damage|p2b: Garchomp|111/183
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797838159
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797838163
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Garchomp|Earth Power|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Garchomp
+|-damage|p2b: Garchomp|17/183
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797838168
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p2b: Garchomp|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Heatran|Heat Wave|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Basculegion|155/205
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-weather|none
+|upkeep
+|
+|t:|1797838169
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172 slp
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|6
+|
+|t:|1797838172
+|move|p2a: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|3/100
+|move|p1a: Regidrago|Draco Meteor|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Basculegion
+|cant|p2b: Incineroar|slp
+|move|p1b: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|30/172 slp
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|73/172 slp|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1797838174
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|-curestatus|p2b: Incineroar|slp|[msg]
+|move|p2b: Incineroar|Throat Chop|p1b: Heatran
+|-damage|p1b: Heatran|54/100
+|-start|p1b: Heatran|Throat Chop|[silent]
+|move|p1b: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

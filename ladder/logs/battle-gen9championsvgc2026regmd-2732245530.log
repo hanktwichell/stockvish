@@ -1,0 +1,186 @@
+|t:|1797837785
+|gametype|doubles
+|player|p1|Opponent|1|1603
+|player|p2|Stockvishy|266|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797837788
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797837793
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1b: Staraptor
+|-immune|p1b: Staraptor
+|move|p2a: Basculegion|Flip Turn|p1b: Staraptor
+|-damage|p1b: Staraptor|67/100
+|
+|t:|1797837795
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|move|p1a: Milotic|Ice Beam|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|91/183
+|
+|upkeep
+|turn|2
+|
+|t:|1797837798
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Garchomp|Draco Meteor|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Milotic|Hypnosis|p2a: Floette|[miss]
+|-miss|p1a: Milotic|p2a: Floette
+|
+|upkeep
+|turn|3
+|
+|t:|1797837802
+|move|p2b: Garchomp|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1b: Staraptor
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1797837803
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1797837807
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Garchomp|Earth Power|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Milotic|Hypnosis|p2b: Garchomp
+|-status|p2b: Garchomp|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|5
+|
+|t:|1797837811
+|cant|p2b: Garchomp|slp
+|move|p1b: Gholdengo|Make It Rain|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|53/173
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Garchomp
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Milotic|64/100
+|-damage|p1b: Gholdengo|59/100
+|move|p1a: Milotic|Hypnosis|p2a: Floette
+|-status|p2a: Floette|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1797837813
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1797837816
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Gholdengo|Make It Rain|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|165/205
+|-damage|p2b: Rillaboom|146/204
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|50/100y|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2b: Rillaboom|103/204|[from] Recoil
+|
+|-heal|p2a: Basculegion|177/205|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|56/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|115/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797837817
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1797837819
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|50/100g
+|
+|-heal|p1b: Gholdengo|62/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|127/204|[from] Grassy Terrain
+|-heal|p1a: Kingambit|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797837819
+|switch|p2a: Floette|Floette-Eternal, L50, F|53/173 slp
+|turn|8
+|
+|t:|1797837821
+|cant|p2a: Floette|slp
+|move|p1b: Gholdengo|Make It Rain|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Rillaboom|91/204
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Floette
+|-damage|p1b: Gholdengo|52/100|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent
