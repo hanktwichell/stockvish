@@ -1,0 +1,233 @@
+|t:|1797862000
+|gametype|doubles
+|player|p1|Stockvishy|266|1524
+|player|p2|Opponent|101|1436
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Venusaur, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Noivern, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797862014
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Venusaur|Venusaur, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Venusaur|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|-enditem|p2b: Gholdengo|White Herb
+|-clearnegativeboost|p2b: Gholdengo|[silent]
+|turn|1
+|
+|t:|1797862033
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Incineroar|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|92/100
+|move|p1b: Garchomp|Power Gem|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|82/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Garchomp
+|-damage|p1b: Garchomp|99/183
+|
+|upkeep
+|turn|2
+|
+|t:|1797862041
+|move|p2a: Incineroar|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|79/183
+|cant|p1b: Garchomp|flinch
+|move|p2b: Gholdengo|Make It Rain|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|125/172
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Garchomp
+|move|p1a: Incineroar|Throat Chop|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|80/100
+|-start|p2a: Incineroar|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1797862045
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1797862052
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|41/100
+|move|p1a: Incineroar|Parting Shot|p2a: Incineroar
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2a: Incineroar|spa|1
+|
+|t:|1797862052
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187|[from] Parting Shot
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|97/187
+|-damage|p2a: Incineroar|65/100|[from] Recoil
+|
+|-end|p2a: Incineroar|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1797862059
+|switch|p2a: Gholdengo|Gholdengo, L50|82/100
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Gholdengo
+|-immune|p2a: Gholdengo
+|
+|upkeep
+|turn|5
+|
+|t:|1797862064
+|switch|p2b: Venusaur|Venusaur, L50, F|100/100
+|switch|p1a: Incineroar|Incineroar, L50, F|125/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Venusaur|atk|1
+|switch|p2a: Incineroar|Incineroar, L50, M|65/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1b: Basculegion|Last Respects|p2b: Venusaur
+|-damage|p2b: Venusaur|42/100
+|
+|upkeep
+|turn|6
+|
+|t:|1797862071
+|switch|p1a: Sneasler|Sneasler, L50, M|97/187
+|move|p2b: Venusaur|Protect|p2b: Venusaur
+|-singleturn|p2b: Venusaur|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Venusaur
+|-activate|p2b: Venusaur|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Incineroar|49/100|[from] Recoil
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|74/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797862073
+|switch|p1a: Incineroar|Incineroar, L50, F|125/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Venusaur|atk|1
+|turn|7
+|
+|t:|1797862078
+|move|p1a: Incineroar|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|61/100
+|move|p1b: Basculegion|Last Respects|p2b: Venusaur
+|-damage|p2b: Venusaur|0 fnt
+|faint|p2b: Venusaur
+|cant|p2a: Incineroar|flinch
+|
+|upkeep
+|
+|t:|1797862081
+|switch|p2b: Garchomp|Garchomp, L50, F|41/100
+|turn|8
+|
+|t:|1797862085
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Incineroar|Parting Shot|p1a: Incineroar
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1a: Incineroar|spa|1
+|
+|t:|1797862088
+|switch|p2a: Gholdengo|Gholdengo, L50|82/100|[from] Parting Shot
+|
+|upkeep
+|turn|9
+|
+|t:|1797862091
+|move|p1b: Basculegion|Last Respects|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2b: Garchomp|31/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797862093
+|switch|p2a: Incineroar|Incineroar, L50, M|61/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Basculegion|atk|1
+|turn|10
+|
+|t:|1797862098
+|move|p1b: Basculegion|Last Respects|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|33/100
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Basculegion
+|-damage|p1b: Basculegion|76/205
+|-damage|p2b: Garchomp|22/100|[from] item: Life Orb
+|move|p2a: Incineroar|Parting Shot|p1b: Basculegion
+|-unboost|p1b: Basculegion|atk|1
+|-unboost|p1b: Basculegion|spa|1
+|
+|upkeep
+|turn|11
+|
+|t:|1797862102
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Incineroar|Snarl|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|14/205
+|-unboost|p1b: Basculegion|spa|1
+|
+|upkeep
+|turn|12
+|
+|t:|1797862105
+|move|p1b: Basculegion|Last Respects|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|11/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Incineroar|9/100|[from] Recoil
+|
+|win|Opponent
