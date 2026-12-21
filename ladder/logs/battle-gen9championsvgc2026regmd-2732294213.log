@@ -1,0 +1,97 @@
+|t:|1797849877
+|gametype|doubles
+|player|p1|Opponent|turo-ai|1406
+|player|p2|Stockvishy|266|1517
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Latias, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797849900
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797849913
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Rillaboom|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|153/183
+|cant|p2b: Garchomp|flinch
+|move|p2a: Basculegion|Last Respects|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|27/100
+|-enditem|p1a: Latias|Sitrus Berry|[eat]
+|-heal|p1a: Latias|51/100|[from] item: Sitrus Berry
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1797849927
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1b: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|172/204
+|move|p1a: Latias|Draco Meteor|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1a: Latias|spa|2
+|faint|p2b: Garchomp
+|
+|-heal|p2a: Rillaboom|184/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797849929
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797849933
+|move|p2a: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|84/100
+|cant|p1b: Rillaboom|flinch
+|move|p1a: Latias|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|135/187
+|-unboost|p1a: Latias|spa|2
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Sneasler|146/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|196/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797849969
+|switch|p1b: Cobalion|Cobalion, L50|100/100
+|-enditem|p1b: Cobalion|Grassy Seed
+|-boost|p1b: Cobalion|def|1|[from] item: Grassy Seed
+|turn|4
+|player|p1|
+|-message|Opponent lost due to inactivity.
+|
+|win|Stockvishy

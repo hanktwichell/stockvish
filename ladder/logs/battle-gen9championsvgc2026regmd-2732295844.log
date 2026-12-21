@@ -1,0 +1,158 @@
+|t:|1797850247
+|gametype|doubles
+|player|p1|Opponent|101|1543
+|player|p2|Stockvishy|266|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797850252
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797850257
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Garchomp|Power Gem|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|83/100
+|move|p2a: Sneasler|Dire Claw|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797850264
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Garchomp|Dragon Claw|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|1/183
+|move|p2b: Garchomp|Draco Meteor|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1a: Garchomp
+|move|p2a: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|
+|upkeep
+|
+|t:|1797850271
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1797850275
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Charizard|Weather Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|1/187
+|move|p2a: Sneasler|Rock Slide|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|15/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797850288
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|t:|1797850290
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Sneasler|12/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850292
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|15/100
+|turn|5
+|
+|t:|1797850298
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797850300
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|1/183
+|turn|6
+|
+|t:|1797850304
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|10/100
+|move|p2a: Garchomp|Draco Meteor|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|-unboost|p2a: Garchomp|spa|2
+|faint|p1b: Charizard
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Basculegion|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850304
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|7
+|
+|t:|1797850308
+|move|p2a: Garchomp|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2a: Garchomp|spa|2
+|faint|p1a: Basculegion
+|
+|win|Stockvishy
