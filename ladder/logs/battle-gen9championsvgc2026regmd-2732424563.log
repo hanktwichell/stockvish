@@ -1,0 +1,115 @@
+|t:|1797872508
+|gametype|doubles
+|player|p1|Opponent|101|1637
+|player|p2|Stockvishy|266|1526
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797872513
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797872541
+|move|p2b: Dragapult|Shadow Ball|p1a: Whimsicott
+|-damage|p1a: Whimsicott|30/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Whimsicott|Moonblast|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Rillaboom|Wood Hammer|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Rillaboom|190/204|[from] Recoil
+|move|p1b: Basculegion|Flip Turn|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|134/204
+|
+|t:|1797872542
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100|[from] Flip Turn
+|
+|-heal|p2a: Rillaboom|146/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797872545
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797872556
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|116/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|4/100
+|-status|p1b: Rillaboom|par
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Rillaboom|10/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797872556
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|3
+|
+|t:|1797872563
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Basculegion|74/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Garchomp|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|27/100
+|move|p1a: Basculegion|Last Respects|p2a: Garchomp
+|-crit|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-heal|p1a: Basculegion|33/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797872564
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797872567
+|move|p2b: Sneasler|Rock Slide|p1b: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Basculegion|9/100
+|-damage|p1b: Regidrago|82/100
+|cant|p1b: Regidrago|flinch
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent
