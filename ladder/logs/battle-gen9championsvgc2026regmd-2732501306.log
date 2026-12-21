@@ -1,0 +1,144 @@
+|t:|1797883166
+|gametype|doubles
+|player|p1|Opponent|169|1799
+|player|p2|Stockvishy|266|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797883175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|1
+|
+|t:|1797883181
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Sneasler
+|-status|p1a: Sneasler|brn
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|142/187
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Sneasler|Dire Claw|p1b: Farigiraf
+|-damage|p1b: Farigiraf|55/100
+|
+|-damage|p1a: Sneasler|94/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797883183
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Primarina
+|-damage|p1a: Primarina|62/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Sneasler|Close Combat|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797883186
+|move|p2b: Dragapult|Draco Meteor|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1b: Farigiraf
+|-damage|p2b: Dragapult|133/165|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-crit|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1797883191
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|94/100 brn
+|turn|4
+|
+|t:|1797883195
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Sneasler|Rock Slide|p1a: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-resisted|p1b: Sneasler|1
+|-damage|p1a: Charizard|13/100
+|-damage|p1b: Sneasler|77/100 brn
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|111/187
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Charizard|Heat Wave|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Rillaboom|4/204
+|faint|p2a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sneasler|82/100 brn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|16/204|[from] Grassy Terrain
+|-damage|p1b: Sneasler|77/100 brn|[from] brn
+|upkeep
+|
+|t:|1797883197
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|5
+|
+|t:|1797883199
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p2a: Garchomp|Earth Power|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sneasler|82/100 brn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|28/204|[from] Grassy Terrain
+|-damage|p1b: Sneasler|77/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797883202
+|switch|p2b: Dragapult|Dragapult, L50, F|133/165
+|move|p2a: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

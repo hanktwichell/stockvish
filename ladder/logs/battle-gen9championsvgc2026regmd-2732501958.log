@@ -1,0 +1,132 @@
+|t:|1797883264
+|gametype|doubles
+|player|p1|Opponent|169|1484
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797883267
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|turn|1
+|
+|t:|1797883269
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Gengar|Sludge Bomb|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|57/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Gengar|1
+|-damage|p1a: Gengar|72/100
+|-damage|p1b: Incineroar|54/100
+|move|p2b: Rillaboom|High Horsepower|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|move|p1b: Incineroar|Parting Shot|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|-unboost|p2b: Rillaboom|spa|1
+|
+|t:|1797883270
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100|[from] Parting Shot
+|
+|-heal|p2a: Floette|67/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797883270
+|switch|p1a: Incineroar|Incineroar, L50, M|54/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1797883272
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Floette|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-heal|p2a: Floette|77/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797883272
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1797883275
+|move|p1b: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Primarina|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|28/187
+|
+|-heal|p2b: Sneasler|39/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797883277
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|turn|4
+|
+|t:|1797883279
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p2b: Sneasler|50/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797883281
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2a: Rillaboom|142/204|[from] Recoil
+|
+|win|Stockvishy

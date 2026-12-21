@@ -1,0 +1,224 @@
+|t:|1797883230
+|gametype|doubles
+|player|p1|Opponent|canari|1498
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M, shiny|
+|poke|p1|Scovillain, L50, M, shiny|
+|poke|p1|Sneasler, L50, F, shiny|
+|poke|p1|Basculegion, L50, M, shiny|
+|poke|p1|Ninetales-Alola, L50, F, shiny|
+|poke|p1|Kingambit, L50, M, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797883258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Scovillain|Scovillain, L50, M, shiny|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F, shiny|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797883267
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|move|p1a: Scovillain|Protect|p1a: Scovillain
+|-singleturn|p1a: Scovillain|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Scovillain
+|-activate|p1a: Scovillain|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|141/183
+|-status|p2a: Garchomp|slp
+|-damage|p1b: Sneasler|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|-heal|p2a: Garchomp|152/183 slp|[from] Grassy Terrain
+|-heal|p1b: Sneasler|93/100|[from] Grassy Terrain
+|-ability|p1a: Scovillain|Moody|boost
+|-boost|p1a: Scovillain|spd|2
+|-unboost|p1a: Scovillain|def|1
+|upkeep
+|turn|2
+|
+|t:|1797883282
+|switch|p1a: Basculegion|Basculegion, L50, M, shiny|100/100
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|73/100
+|cant|p2a: Garchomp|slp
+|move|p1b: Sneasler|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|19/183 slp
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-heal|p1b: Sneasler|99/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|79/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797883294
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|switch|p1b: Scovillain|Scovillain, L50, M, shiny|100/100
+|move|p1a: Basculegion|Aqua Jet|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|80/172
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1b
+|-miss|p2b: Sneasler|p1a: Basculegion
+|-supereffective|p1b: Scovillain|1
+|-crit|p1b: Scovillain
+|-damage|p1b: Scovillain|19/100
+|
+|-heal|p1a: Basculegion|85/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|90/172|[from] Grassy Terrain
+|-heal|p1b: Scovillain|25/100|[from] Grassy Terrain
+|-ability|p1b: Scovillain|Moody|boost
+|-boost|p1b: Scovillain|def|2
+|-unboost|p1b: Scovillain|spd|1
+|upkeep
+|turn|4
+|
+|t:|1797883303
+|switch|p1a: Sneasler|Sneasler, L50, F, shiny|99/100
+|move|p1b: Scovillain|Protect|p1b: Scovillain
+|-singleturn|p1b: Scovillain|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Scovillain
+|-activate|p1b: Scovillain|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|71/100
+|-start|p1a: Sneasler|Throat Chop|[silent]
+|
+|-heal|p1a: Sneasler|77/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|100/172|[from] Grassy Terrain
+|-heal|p1b: Scovillain|31/100|[from] Grassy Terrain
+|-ability|p1b: Scovillain|Moody|boost
+|-boost|p1b: Scovillain|spa|2
+|-unboost|p1b: Scovillain|spd|1
+|upkeep
+|turn|5
+|
+|t:|1797883320
+|detailschange|p1b: Scovillain|Scovillain-Mega, L50, M, shiny
+|-mega|p1b: Scovillain|Scovillain|Scovillainite
+|move|p1b: Scovillain|Rage Powder|p1b: Scovillain
+|-singleturn|p1b: Scovillain|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1b: Scovillain
+|-supereffective|p1b: Scovillain|1
+|-damage|p1b: Scovillain|0 fnt
+|-status|p2b: Sneasler|brn|[from] ability: Spicy Spray|[of] p1b: Scovillain
+|faint|p1b: Scovillain
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Incineroar
+|
+|-heal|p1a: Sneasler|82/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|176/187 brn|[from] brn
+|-end|p1a: Sneasler|Throat Chop|[silent]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797883327
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F, shiny|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797883338
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|30/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|187/187 brn|[from] Grassy Terrain
+|-heal|p1a: Sneasler|88/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|42/204|[from] Grassy Terrain
+|-damage|p2b: Sneasler|176/187 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797883348
+|switch|p1a: Basculegion|Basculegion, L50, M, shiny|85/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Ninetales
+|-damage|p1b: Ninetales|65/100
+|move|p2b: Sneasler|Dire Claw|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|19/100
+|move|p1b: Ninetales|Blizzard|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|103/187 brn
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|114/187 brn|[from] Grassy Terrain
+|-heal|p1b: Ninetales|25/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|91/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|103/187 brn|[from] brn
+|upkeep
+|
+|t:|1797883348
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|19/183 slp
+|turn|8
+|
+|t:|1797883362
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p1b: Ninetales|Encore|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|114/187 brn|[from] Grassy Terrain
+|-heal|p1b: Ninetales|31/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|97/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|103/187 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797883365
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Ninetales|1
+|-damage|p1a: Basculegion|87/100
+|-damage|p1b: Ninetales|11/100
+|move|p1b: Ninetales|Blizzard|p2b: Sneasler
+|-damage|p2b: Sneasler|7/187 brn
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent
