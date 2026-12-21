@@ -101,7 +101,7 @@ test('engine faults fall back to the heuristic and the engine is restarted', asy
     const s = await match(`stub:50:slack=400:fault=${fault}@4`, 'random', 2, 'fault-' + fault);
     const st = s.statsA;
     assert.strictEqual(s.games, 2, fault);
-    assert.strictEqual(s.errors, 0, `${fault}: Showdown rejected a choice`);
+    assert.strictEqual(s.errors, s.trapped || 0, `${fault}: Showdown rejected a choice (other than a hidden trap)`);
     assert.ok(st.fallbacks > 0 && st.engine > 0 && ok(st), `${fault}: ${JSON.stringify(st)}`);
   }
 });
@@ -113,7 +113,7 @@ test('real engine smoke match (skipped unless target/release/engine is built)',
       const s = await match(spec, 'random', 2, 'smoke-' + spec);
       const st = s.statsA;
       assert.strictEqual(s.games, 2);
-      assert.strictEqual(s.errors, 0);
+      assert.strictEqual(s.errors, s.trapped || 0, `${spec}: Showdown rejected a choice (other than a hidden trap)`);
       assert.strictEqual(st.crashes + st.timeouts, 0, `${spec}: ${JSON.stringify(st)}`);
       // the engine may still answer the odd illegal choice; most decisions must be its own
       assert.ok(st.engine >= 0.8 * st.decisions, `${spec}: ${JSON.stringify(st)}`);
