@@ -1,0 +1,140 @@
+|t:|1797863687
+|gametype|doubles
+|player|p1|Opponent|2|1652
+|player|p2|Stockvishy|266|1687
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797863755
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|turn|1
+|
+|t:|1797863770
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|detailschange|p1a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p1a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1a: tatsugiristretchy|Special Order|boost
+|-boost|p1a: tatsugiristretchy|spa|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Dragapult|Draco Meteor|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|69/100
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: tatsugiristretchy|Muddy Water|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Dragapult|1
+|-damage|p2a: Floette|97/173
+|-damage|p2b: Dragapult|83/165
+|move|p2a: Floette|Dazzling Gleam|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: tatsugiristretchy|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: tatsugiristretchy|0 fnt
+|-damage|p1b: Heatran|58/100
+|faint|p1a: tatsugiristretchy
+|
+|upkeep
+|
+|t:|1797863785
+|switch|p1a: Flamigo|Flamigo, L50, F|100/100
+|-copyboost|p1a: Flamigo|p1b: Heatran|[from] ability: Costar
+|turn|2
+|
+|t:|1797863800
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Flamigo|[miss]
+|-miss|p2b: Dragapult|p1a: Flamigo
+|move|p1a: Flamigo|Tailwind|p1a: Flamigo
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Heatran|Flash Cannon|p2a: Garchomp
+|-crit|p2a: Garchomp
+|-damage|p2a: Garchomp|33/183
+|
+|upkeep
+|turn|3
+|
+|t:|1797863816
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Flamigo|Brave Bird|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|move|p1b: Heatran|Heat Wave|p2b: Dragapult|[spread] p2a
+|-activate|p2b: Dragapult|move: Protect
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|upkeep
+|
+|t:|1797863818
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797863833
+|switch|p2b: Floette|Floette-Mega, L50, F|97/173
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Flamigo|Brave Bird|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1a: Flamigo|79/100|[from] Recoil
+|move|p1b: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|35/187
+|move|p2a: Sneasler|Dire Claw|p1a: Flamigo
+|-damage|p1a: Flamigo|17/100
+|-status|p1a: Flamigo|slp
+|
+|upkeep
+|
+|t:|1797863833
+|switch|p2b: Dragapult|Dragapult, L50, M|83/165
+|turn|5
+|
+|t:|1797863848
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|cant|p1a: Flamigo|slp
+|move|p2b: Dragapult|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|20/100y
+|-damage|p2b: Dragapult|67/165|[from] item: Life Orb
+|move|p1b: Heatran|Flash Cannon|p2b: Dragapult
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797863864
+|-curestatus|p1a: Flamigo|slp|[msg]
+|move|p1a: Flamigo|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Flamigo|10/100|[from] Recoil
+|
+|win|Opponent

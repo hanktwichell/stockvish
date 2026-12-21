@@ -1,0 +1,73 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732363141",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T14:30:16.000Z",
+ "version": "1.3",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 0,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732363141",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1679,
+  "ratingAfter": 1700,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1697,
+  "preview": [
+   "Golisopod",
+   "Swampert",
+   "Grimmsnarl",
+   "Pelipper",
+   "Archaludon",
+   "Sinistcha"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:pick=max:style=greedy:te=5",
+  "decisions": 1,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1246",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.746",
+    "oppbring {\"mons\":[{\"name\":\"Golisopod\",\"lead\":0.240,\"bring\":0.455},{\"name\":\"Swampert\",\"lead\":0.550,\"bring\":0.926},{\"name\":\"Grimmsnarl\",\"lead\":0.409,\"bring\":0.548},{\"name\":\"Pelipper\",\"lead\":0.476,\"bring\":0.925},{\"name\":\"Archaludon\",\"lead\":0.250,\"bring\":0.693},{\"name\":\"Sinistcha\",\"lead\":0.076,\"bring\":0.454}],\"leads\":[{\"lead\":[\"Swampert\",\"Pelipper\"],\"p\":0.283},{\"lead\":[\"Swampert\",\"Grimmsnarl\"],\"p\":0.168},{\"lead\":[\"Golisopod\",\"Grimmsnarl\"],\"p\":0.105},{\"lead\":[\"Pelipper\",\"Archaludon\"],\"p\":0.099},{\"lead\":[\"Grimmsnarl\",\"Archaludon\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1246",
+     "p": 0.804
+    },
+    {
+     "choice": "team 3412",
+     "p": 0.195
+    }
+   ],
+   "memory": 4
+  }
+ ]
+}

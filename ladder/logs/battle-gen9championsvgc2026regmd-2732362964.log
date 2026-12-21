@@ -1,0 +1,150 @@
+|t:|1797863387
+|gametype|doubles
+|player|p1|Opponent|169|1711
+|player|p2|Stockvishy|266|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797863396
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1b: Gardevoir|Clear Body|Trace|[from] ability: Trace|[of] p2a: Dragapult
+|turn|1
+|
+|t:|1797863405
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2a: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-crit|p2a: Dragapult
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Dragapult
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797863408
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|turn|2
+|
+|t:|1797863411
+|move|p1a: Talonflame|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|100/172
+|-damage|p1a: Talonflame|84/100|[from] Recoil
+|move|p1b: Gardevoir|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-crit|p2b: Incineroar
+|-damage|p2a: Floette|106/173
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797863413
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Gardevoir|Calm Mind|p1b: Gardevoir
+|-boost|p1b: Gardevoir|spa|1
+|-boost|p1b: Gardevoir|spd|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|4
+|
+|t:|1797863415
+|switch|p1a: Talonflame|Talonflame, L50, M|84/100
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797863417
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Calm Mind|p1b: Gardevoir
+|-boost|p1b: Gardevoir|spa|1
+|-boost|p1b: Gardevoir|spd|1
+|move|p2a: Floette|Dazzling Gleam|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|23/100
+|-damage|p1b: Gardevoir|58/100
+|
+|upkeep
+|turn|6
+|
+|t:|1797863420
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Gardevoir|Calm Mind|p1b: Gardevoir
+|-boost|p1b: Gardevoir|spa|1
+|-boost|p1b: Gardevoir|spd|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1797863422
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Gardevoir|Hyper Voice|p2a: Floette
+|-damage|p2a: Floette|22/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Gardevoir|22/100
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797863425
+|switch|p1a: Talonflame|Talonflame, L50, M|84/100
+|turn|8
+|
+|t:|1797863429
+|move|p1a: Talonflame|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1a: Talonflame|80/100|[from] Recoil
+|
+|win|Opponent
