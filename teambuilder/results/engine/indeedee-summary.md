@@ -2,7 +2,9 @@
 
 **Question:** one repeat ladder opponent (Mega Charizard-Y, Mega Metagross, Life Orb Regidrago, Sneasler, Indeedee-F, Whimsicott) is 49-26 against our engine versions. Floette Goodstuff is 17-28 against it. How do our teams do against it, and is the new two-Mega team any better? Lists: `meta/ladder-indeedee/`.
 
-**Answer:** the two-Mega team (`garchomp-z-floette`) wins about 73% against it, where Floette Goodstuff wins about 40%. The gain needs Dragon Pulse on Garchomp-Z plus at least one of the other two changes. No single change is enough.
+> **Correction (Dec 21, 21:20 UTC): the ladder does not support this result.** In v1.3 the two-Mega team has met this exact six 6 times and is **1-5**. At a true 73% that happens less than 1% of the time. A variant with Primarina and Regieleki for Regidrago and Whimsicott went 5-1 for us. Against every team with Indeedee-F it is 19 points under its rating expectation (71 games, ±6). So the simulator reproduced Floette Goodstuff's record here, but its prediction for the new team looks wrong. The rebuild's spreads are guesses and both sides are our own engine, either of which could be the cause. Everything below is the simulator result as it was run.
+
+**Answer (simulator only):** the two-Mega team (`garchomp-z-floette`) wins about 73% against it, where Floette Goodstuff wins about 40%. The gain needs Dragon Pulse on Garchomp-Z plus at least one of the other two changes. No single change is enough.
 
 ## The repro
 
