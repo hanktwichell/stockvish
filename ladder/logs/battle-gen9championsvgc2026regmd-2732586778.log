@@ -1,0 +1,174 @@
+|t:|1797895784
+|gametype|doubles
+|player|p1|Opponent|265|1748
+|player|p2|Stockvishy|266|1599
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797895789
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797895808
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|82/100
+|-status|p1a: Gholdengo|frz
+|cant|p1a: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797895836
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|40/100
+|move|p2a: Ninetales|Blizzard|p1b: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|65/100 frz
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|cant|p1a: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895836
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|3
+|
+|t:|1797895849
+|move|p1b: Incineroar|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|132/150
+|move|p2b: Raichu|Zap Cannon|p1a: Gholdengo
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895849
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|4
+|
+|t:|1797895852
+|move|p1a: Whimsicott|Light Screen|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|70/100
+|-status|p1a: Whimsicott|par
+|move|p2a: Ninetales|Blizzard|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Whimsicott|12/100 par
+|-damage|p1b: Incineroar|88/100
+|move|p1b: Incineroar|Flare Blitz|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Incineroar|66/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895854
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1797895857
+|move|p2a: Ninetales|Blizzard|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Incineroar|54/100
+|faint|p1a: Whimsicott
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|51/207
+|-status|p2b: Kingambit|brn
+|-damage|p1b: Incineroar|29/100|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|54/100|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|42/100
+|
+|-weather|none
+|-damage|p2b: Kingambit|39/207 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797895861
+|move|p2a: Ninetales|Freeze-Dry|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|33/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ninetales
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2a: Ninetales|spa|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|19/100
+|
+|-damage|p2b: Kingambit|27/207 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797895863
+|move|p2a: Ninetales|Freeze-Dry|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|13/100
+|move|p1b: Incineroar|Darkest Lariat|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797895864
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|8
+|
+|t:|1797895866
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy
