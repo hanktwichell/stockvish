@@ -1,0 +1,84 @@
+|t:|1797863891
+|gametype|doubles
+|player|p1|Opponent|2|1666
+|player|p2|Stockvishy|266|1721
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, F, shiny|
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|player|p1|
+|player|p1|Opponent|2|
+|
+|t:|1797863951
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, F, shiny|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797863964
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|179/204
+|move|p2a: Incineroar|Parting Shot|p1a: Politoed
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1a: Politoed|spa|1
+|
+|t:|1797863966
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165|[from] Parting Shot
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Politoed|Weather Ball|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|102/165
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Dragapult|112/165|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|191/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797863988
+|switch|p1a: Farigiraf|Farigiraf, L50, M, shiny|100/100
+|move|p1b: Sneasler|Gunk Shot|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Sneasler
+|-status|p1b: Sneasler|brn
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Dragapult|122/165|[from] Grassy Terrain
+|-damage|p1b: Sneasler|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797863990
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|player|p1|
+|-message|Opponent lost due to inactivity.
+|
+|win|Stockvishy
