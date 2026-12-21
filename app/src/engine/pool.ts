@@ -8,6 +8,13 @@ import os from 'node:os';
 type Task = { type: 'pairs' | 'rollouts' | 'games' | 'lookahead'; key: string; json?: string; extraTurns?: number; k?: number };
 interface Job { msg: any; resolve: (v: number[]) => void; reject: (e: Error) => void }
 
+/** Worker threads: VGC_THREADS if it's a whole number from 1 to 64, else one fewer than the cores (at most 16). */
+function defaultSize(): number {
+  const n = Number(process.env.VGC_THREADS);
+  if (Number.isInteger(n) && n >= 1 && n <= 64) return n;
+  return Math.max(1, Math.min(16, (os.availableParallelism?.() || os.cpus().length) - 1));
+}
+
 export class SimPool {
   private workers: Worker[] = [];
   private idle: Worker[] = [];
@@ -17,7 +24,7 @@ export class SimPool {
   private nextId = 1;
   readonly size: number;
 
-  constructor(size = Math.max(1, Math.min(16, (os.availableParallelism?.() || os.cpus().length) - 1))) {
+  constructor(size = defaultSize()) {
     this.size = size;
     for (let i = 0; i < size; i++) this.spawn();
   }
