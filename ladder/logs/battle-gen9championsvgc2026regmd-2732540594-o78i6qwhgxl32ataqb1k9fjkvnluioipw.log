@@ -1,0 +1,172 @@
+|t:|1797888771
+|gametype|doubles
+|player|p1|Opponent|drayden|1619
+|player|p2|Stockvishy|266|1535
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sinistcha, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797888783
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p1b: Gardevoir|Grassy Surge|Trace|[from] ability: Trace|[of] p2b: Rillaboom
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Gardevoir
+|turn|1
+|
+|t:|1797888796
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Armarouge|Heat Wave|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|137/173
+|-damage|p2b: Rillaboom|78/204
+|move|p2b: Rillaboom|Wood Hammer|p1b: Indeedee
+|-damage|p1b: Indeedee|35/100
+|-enditem|p1b: Indeedee|Sitrus Berry|[eat]
+|-heal|p1b: Indeedee|60/100|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|40/204|[from] Recoil
+|
+|upkeep
+|turn|2
+|
+|t:|1797888815
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p1b: Indeedee|Helping Hand|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Floette|Dazzling Gleam|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|55/100
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Armarouge|Expanding Force|p2b: Incineroar|[spread] p2a
+|-immune|p2b: Incineroar
+|-damage|p2a: Floette|53/173
+|
+|upkeep
+|
+|t:|1797888829
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797888835
+|move|p1b: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1a: Armarouge|Scorching Sands|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|66/172
+|move|p2b: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Incineroar|15/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797888845
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|-ability|p1b: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Incineroar
+|-ability|p1b: Gardevoir|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Incineroar|atk|1
+|turn|4
+|
+|t:|1797888864
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Gardevoir|Hyper Voice|p2a: Dragapult|[spread] p2b
+|-activate|p2a: Dragapult|move: Protect
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1a: Armarouge|Expanding Force|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|
+|upkeep
+|
+|t:|1797888865
+|switch|p2b: Rillaboom|Rillaboom, L50, F|40/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1797888869
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p2a: Dragapult|Shadow Ball|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|
+|-heal|p1a: Armarouge|62/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|52/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797888881
+|move|p1b: Gardevoir|Shadow Sneak|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|44/100
+|-ability|p1a: Armarouge|Weak Armor|boost
+|-unboost|p1a: Armarouge|def|1
+|-boost|p1a: Armarouge|spe|2
+|-enditem|p1a: Armarouge|Weakness Policy
+|-boost|p1a: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p2b: Rillaboom|Grassy Glide|p1b: Gardevoir
+|-damage|p1b: Gardevoir|30/100
+|move|p1a: Armarouge|Expanding Force|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-heal|p1a: Armarouge|50/100g|[from] Grassy Terrain
+|-heal|p1b: Gardevoir|36/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|64/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797888895
+|move|p2b: Rillaboom|Grassy Glide|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p1a: Armarouge|Heat Wave|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

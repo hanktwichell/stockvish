@@ -1,0 +1,138 @@
+|t:|1797888825
+|gametype|doubles
+|player|p1|Opponent|drayden|1419
+|player|p2|Stockvishy|266|1475
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Terrakion, L50|
+|poke|p1|Metagross, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797888841
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: LA PAZZA|Whimsicott, L50, F|100/100
+|switch|p1b: MORGHOT|Charizard, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797888850
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: LA PAZZA|Sunny Day|p1a: LA PAZZA
+|-weather|SunnyDay
+|move|p1b: MORGHOT|Heat Wave|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Dragapult|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Dragapult|87/165
+|-damage|p2b: Garchomp|110/183
+|-status|p2a: Dragapult|brn
+|move|p2b: Garchomp|Power Gem|p1a: LA PAZZA
+|-damage|p1a: LA PAZZA|48/100
+|move|p2a: Dragapult|Shadow Ball|p1a: LA PAZZA
+|-damage|p1a: LA PAZZA|0 fnt
+|faint|p1a: LA PAZZA
+|-damage|p2a: Dragapult|71/165 brn|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: MORGHOT|87/100|[from] ability: Solar Power|[of] p1b: MORGHOT
+|-damage|p2a: Dragapult|61/165 brn|[from] brn
+|upkeep
+|
+|t:|1797888855
+|switch|p1a: Terrakion|Terrakion, L50|100/100
+|turn|2
+|
+|t:|1797888858
+|move|p1b: MORGHOT|Heat Wave|p2a: Dragapult|[spread] p2a,p2b
+|-resisted|p2a: Dragapult|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Garchomp|31/183
+|faint|p2a: Dragapult
+|move|p2b: Garchomp|Power Gem|p1b: MORGHOT
+|-supereffective|p1b: MORGHOT|2
+|-damage|p1b: MORGHOT|0 fnt
+|faint|p1b: MORGHOT
+|move|p1a: Terrakion|Rock Slide|p2b: Garchomp|[miss]
+|-miss|p1a: Terrakion|p2b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797888860
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797888864
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Bullet Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Rillaboom|Grassy Glide|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-damage|p1a: Terrakion|12/100
+|move|p1a: Terrakion|Rock Slide|p2a: Rillaboom
+|-damage|p2a: Rillaboom|92/204
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Terrakion|18/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|104/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888866
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797888870
+|move|p2a: Rillaboom|Grassy Glide|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-damage|p1a: Terrakion|0 fnt
+|faint|p1a: Terrakion
+|move|p1b: Metagross|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797888873
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Metagross|Iron Head|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797888875
+|move|p1b: Metagross|Iron Head|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|win|Opponent
