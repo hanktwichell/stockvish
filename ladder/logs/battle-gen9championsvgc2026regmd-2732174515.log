@@ -1,0 +1,180 @@
+|t:|1797822190
+|gametype|doubles
+|player|p1|Opponent|170|1752
+|player|p2|Stockvishy|266|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797822195
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797822219
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|136/150
+|move|p2b: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797822220
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|2
+|
+|t:|1797822236
+|move|p1b: Incineroar|Helping Hand|p1a: Raichu
+|-singleturn|p1a: Raichu|Helping Hand|[of] p1b: Incineroar
+|move|p2b: Raichu|Focus Blast|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|10/100
+|-unboost|p1b: Incineroar|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|35/100|[from] item: Sitrus Berry
+|move|p1a: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797822239
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1797822251
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|72/100
+|-status|p1b: Rillaboom|par
+|move|p2a: Glimmora|Earth Power|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|78/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797822257
+|move|p1b: Rillaboom|Grassy Glide|p2a: Glimmora
+|-damage|p2a: Glimmora|97/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|39/100
+|move|p1a: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Raichu|45/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|84/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797822257
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|5
+|
+|t:|1797822259
+|switch|p1a: Incineroar|Incineroar, L50, M|35/100
+|-status|p1a: Incineroar|psn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Raichu|atk|1
+|move|p2b: Raichu|Zap Cannon|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2a: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|26/100 par
+|move|p1b: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Rillaboom|4/100 par|[from] Recoil
+|
+|-weather|none
+|-heal|p1b: Rillaboom|10/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797822261
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|45/100
+|-status|p1a: Raichu|psn
+|turn|6
+|
+|t:|1797822263
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Raichu|Zap Cannon|p2a: Ceruledge
+|-damage|p2a: Ceruledge|56/150
+|-status|p2a: Ceruledge|par
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|93/150 par|[from] item: Sitrus Berry
+|
+|-heal|p1a: Raichu|52/100 psn|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|102/150 par|[from] Grassy Terrain
+|-damage|p1a: Raichu|39/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797822265
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-heal|p1a: Raichu|45/100 psn|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|111/150 par|[from] Grassy Terrain
+|-damage|p1a: Raichu|33/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797822267
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|8/100 psn
+|move|p1a: Raichu|Zap Cannon|p2a: Ceruledge
+|-damage|p2a: Ceruledge|18/150 par
+|
+|-damage|p1a: Raichu|0 fnt|[from] psn
+|faint|p1a: Raichu
+|
+|win|Stockvishy

@@ -1,0 +1,214 @@
+|t:|1797821748
+|gametype|doubles
+|player|p1|Stockvishy|266|1606
+|player|p2|Opponent|102|1747
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797821753
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797821761
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Ninetales|[spread] p1b
+|-immune|p1a: Ninetales
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Regidrago|2/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821763
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1797821770
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Ninetales|Freeze-Dry|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797821778
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Heatran|Flash Cannon|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797821785
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Staraptor|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p2b: Heatran|Power Gem|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|58/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|95/150|[from] item: Sitrus Berry
+|move|p1b: Ninetales|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Staraptor|22/100
+|-damage|p2b: Heatran|94/100
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797821789
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Ceruledge|Ally Switch||[still]
+|-fail|p1a: Ceruledge
+|move|p1b: Ninetales|Blizzard|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|88/100
+|move|p2b: Heatran|Heat Wave|p1a: Ceruledge|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|none
+|upkeep
+|
+|t:|1797821790
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|turn|6
+|
+|t:|1797821794
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|73/100
+|-singleturn|p2a: Staraptor|move: Roost
+|move|p1b: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1a: Ceruledge|Bitter Blade|p2a: Staraptor
+|-damage|p2a: Staraptor|29/100
+|-heal|p1a: Ceruledge|136/150|[from] drain|[of] p2a: Staraptor
+|
+|upkeep
+|
+|t:|1797821795
+|switch|p2b: Whimsicott|Whimsicott, L50, F|1/100
+|turn|7
+|
+|t:|1797821798
+|move|p2b: Whimsicott|Encore|p1b: Glimmora
+|-start|p1b: Glimmora|Encore
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|79/100
+|-singleturn|p2a: Staraptor|move: Roost
+|move|p1b: Glimmora|Earth Power|p2a: Staraptor
+|-damage|p2a: Staraptor|45/100
+|
+|upkeep
+|
+|t:|1797821798
+|switch|p2b: Regidrago|Regidrago, L50|2/100
+|turn|8
+|
+|t:|1797821800
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|57/160
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Glimmora|Earth Power|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797821802
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Staraptor|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|
+|upkeep
+|turn|10
+|
+|t:|1797821804
+|move|p2a: Staraptor|Brave Bird|p1a: Ceruledge
+|-damage|p1a: Ceruledge|25/150
+|-damage|p2a: Staraptor|25/100|[from] Recoil
+|move|p1a: Ceruledge|Bitter Blade|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-heal|p1a: Ceruledge|50/150|[from] drain|[of] p2a: Staraptor
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

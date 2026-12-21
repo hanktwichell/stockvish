@@ -1,0 +1,148 @@
+|t:|1797822161
+|gametype|doubles
+|player|p1|Opponent|170|1734
+|player|p2|Stockvishy|266|1688
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797822182
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797822204
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Gholdengo|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|83/100
+|move|p1b: Gholdengo|Make It Rain|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|2
+|-resisted|p2b: Raichu|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Raichu|77/137
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797822206
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1797822226
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|56/100
+|-status|p1a: Whimsicott|par
+|move|p1b: Gholdengo|Shadow Ball|p2b: Raichu
+|-damage|p2b: Raichu|29/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797822240
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|100/100
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797822245
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|28/100
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Glimmora|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797822246
+|switch|p1a: Whimsicott|Whimsicott, L50, F|56/100 par
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|29/137
+|turn|5
+|
+|t:|1797822249
+|cant|p1a: Whimsicott|par
+|move|p2a: Raichu|Zap Cannon|p1b: Gholdengo
+|-damage|p1b: Gholdengo|15/100
+|-status|p1b: Gholdengo|par
+|move|p2b: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Gholdengo|Make It Rain|p2b: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Raichu|1
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Raichu|0 fnt
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1797822249
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Glimmora|atk|1
+|turn|6
+|
+|t:|1797822252
+|move|p1a: Incineroar|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|win|Opponent

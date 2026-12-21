@@ -1,0 +1,173 @@
+|t:|1797822002
+|gametype|doubles
+|player|p1|Opponent|170|1717
+|player|p2|Stockvishy|266|1632
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797822007
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797822028
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Raichu|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797822049
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|16/100
+|move|p2a: Raichu|Zap Cannon|p1b: Raichu
+|-resisted|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1797822049
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1797822063
+|move|p1a: Rillaboom|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|96/137
+|cant|p2a: Raichu|flinch
+|move|p1b: Primarina|Hyper Voice|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|24/137
+|-damage|p2b: Kingambit|147/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|46/100
+|
+|-heal|p2a: Raichu|32/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|52/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|159/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797822067
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Raichu|40/137|[from] Grassy Terrain
+|-heal|p2b: Kingambit|171/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797822068
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1797822072
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|10/100
+|-status|p1b: Primarina|par
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Kingambit|72/207
+|faint|p2a: Raichu
+|
+|-heal|p2b: Kingambit|84/207|[from] Grassy Terrain
+|-heal|p1b: Primarina|16/100 par|[from] Grassy Terrain
+|-heal|p1b: Primarina|22/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1797822074
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1797822076
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Glimmora|Power Gem|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2b
+|-miss|p1a: Gholdengo|p2a: Glimmora
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Kingambit
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|28/100 par|[from] Grassy Terrain
+|-heal|p1b: Primarina|35/100 par|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797822077
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|7
+|
+|t:|1797822079
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797822081
+|move|p2a: Glimmora|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|39/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|win|Stockvishy
