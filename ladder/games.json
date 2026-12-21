@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:48:18.986Z",
+ "updated": "2026-12-21T06:49:05.915Z",
  "versions": [
   {
    "version": "1.0",
@@ -134,6 +134,44 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732237309",
+   "date": "2026-12-21T06:47:47.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1370,
+   "ratingAfter": 1391,
+   "oppRating": 1391,
+   "ourBrought": [
+    "Swampert",
+    "Politoed",
+    "Archaludon",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Rillaboom",
+    "Kingambit",
+    "Basculegion",
+    "Heatran",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Kingambit",
+    "Heatran",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732237309",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732237309.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732237309.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2732237270",
    "date": "2026-12-21T06:47:36.000Z",
