@@ -1,0 +1,102 @@
+|t:|1797857017
+|gametype|doubles
+|player|p1|Opponent|170|1750
+|player|p2|Stockvishy|266|1678
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797857022
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797857044
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Garchomp
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797857047
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1797857060
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-heal|p1a: Regidrago|96/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797857068
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Weather Ball|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Regidrago|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|26/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|69/172|[from] item: Sitrus Berry
+|-damage|p1a: Regidrago|86/100|[from] item: Life Orb
+|move|p2a: Incineroar|Throat Chop|p1a: Regidrago
+|-damage|p1a: Regidrago|42/100
+|-start|p1a: Regidrago|Throat Chop|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Regidrago|49/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|79/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797857070
+|move|p1b: Charizard|Weather Ball|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent
