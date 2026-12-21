@@ -1,0 +1,140 @@
+|t:|1797888571
+|gametype|doubles
+|player|p1|Opponent|265|1496
+|player|p2|Stockvishy|266|1530
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797888580
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|switch|p1b: Venusaur|Venusaur, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797888611
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Rillaboom|Grassy Glide|p1a: Swampert
+|-supereffective|p1a: Swampert|2
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p2b: Sneasler|Dire Claw|p1b: Venusaur
+|-damage|p1b: Venusaur|38/100
+|move|p1b: Venusaur|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|58/204
+|-status|p2a: Rillaboom|psn
+|
+|-heal|p1b: Venusaur|43/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|70/204 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|45/204 psn|[from] psn
+|upkeep
+|
+|t:|1797888612
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|2
+|
+|t:|1797888635
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Sneasler|Dire Claw|p1b: Archaludon
+|-immune|p1b: Archaludon
+|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|21/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|46/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|2/204 psn|[from] Recoil
+|move|p1a: Pelipper|Hurricane|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|41/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|52/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|14/204 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|0 fnt|[from] psn
+|faint|p2a: Rillaboom
+|upkeep
+|
+|t:|1797888637
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|3
+|
+|t:|1797888654
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|8/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Garchomp|Dragon Pulse|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|14/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888654
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|switch|p1a: Venusaur|Venusaur, L50, F|43/100
+|turn|4
+|
+|t:|1797888664
+|move|p1a: Venusaur|Protect|p1a: Venusaur
+|-singleturn|p1a: Venusaur|Protect
+|move|p2a: Garchomp|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p2b: Dragapult|Draco Meteor|p1a: Venusaur
+|-activate|p1a: Venusaur|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|49/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797888669
+|move|p1a: Venusaur|Protect||[still]
+|-fail|p1a: Venusaur
+|move|p2a: Garchomp|Power Gem|p1a: Venusaur
+|-damage|p1a: Venusaur|14/100
+|move|p2b: Dragapult|Shadow Ball|p1a: Venusaur
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|
+|win|Stockvishy

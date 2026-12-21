@@ -1,0 +1,199 @@
+|t:|1797888535
+|gametype|doubles
+|player|p1|Opponent|170|1509
+|player|p2|Stockvishy|266|1512
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Terrakion, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797888541
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797888565
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Heatran|Flash Cannon|p2a: Rillaboom
+|-damage|p2a: Rillaboom|135/204
+|move|p1a: Primarina|Icy Wind|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|87/204
+|-unboost|p2a: Rillaboom|spe|1
+|
+|-heal|p2a: Rillaboom|99/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797888592
+|move|p2a: Rillaboom|Grassy Glide|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|6/100
+|-enditem|p1a: Primarina|Sitrus Berry|[eat]
+|-heal|p1a: Primarina|31/100|[from] item: Sitrus Berry
+|move|p2b: Garchomp|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|43/100
+|move|p1b: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a
+|-miss|p1b: Heatran|p2b: Garchomp
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Primarina|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-heal|p1b: Heatran|49/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888594
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797888614
+|move|p2b: Sneasler|Rock Slide|p1b: Heatran|[spread] p1a,p1b
+|-damage|p1a: Primarina|15/100
+|-damage|p1b: Heatran|30/100
+|move|p2a: Dragapult|Shadow Ball|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Heatran|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|41/187
+|
+|-heal|p2b: Sneasler|52/187|[from] Grassy Terrain
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1b: Heatran|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888616
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|4
+|
+|t:|1797888631
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Sneasler|Rock Slide|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|63/100
+|-damage|p1b: Heatran|17/100
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Dragapult|143/165|[from] item: Life Orb
+|cant|p1b: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|63/187|[from] Grassy Terrain
+|-heal|p2a: Dragapult|153/165|[from] Grassy Terrain
+|-heal|p1b: Heatran|23/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888633
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1797888645
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|40/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Sneasler
+|-status|p1a: Sneasler|brn
+|move|p1b: Heatran|Heat Wave|p2b: Sneasler|[spread] p2b
+|-miss|p1b: Heatran|p2a: Dragapult
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dragapult|163/165|[from] Grassy Terrain
+|-heal|p1b: Heatran|29/100|[from] Grassy Terrain
+|-damage|p1a: Sneasler|94/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797888651
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Sneasler|88/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797888656
+|move|p2a: Dragapult|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Dragapult|147/165|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|127/165
+|-status|p2a: Dragapult|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Dragapult|107/165 psn|[from] psn
+|-damage|p1a: Sneasler|82/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797888659
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Dragapult|Draco Meteor|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|none
+|-damage|p2a: Dragapult|87/165 psn|[from] psn
+|-damage|p1a: Sneasler|76/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797888661
+|move|p2a: Dragapult|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Sneasler
+|-damage|p2a: Dragapult|71/165 psn|[from] item: Life Orb
+|
+|win|Stockvishy
