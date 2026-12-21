@@ -42,6 +42,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
 - **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
+- **UI pass:** a one-row top bar, recommendation callouts, sprite chips in pick tables, a sticky board action bar, and no sideways scrolling on phones ([DESIGN.md](DESIGN.md#layout-and-ui-conventions)).
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
 
 ## Next up
@@ -60,6 +61,10 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
 5. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
+6. **UI follow-ups.**
+   - A compact board: the bench cards are as tall as the actives. Collapse them to one line (sprite, HP bar, status) that expands on click.
+   - Win-chance bars in the options tables, so the gaps between plays are visible at a glance.
+   - Keyboard shortcuts for the board (B best move, P play a turn, ← back).
 
 ## Later
 

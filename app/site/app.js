@@ -23,7 +23,7 @@ const FX_DEFAULTS = { encoreMove: '', encoreTurns: 3, subHp: 0, perish: 0, taunt
 const fxCount = fx => Object.entries(fx).filter(([k, v]) => !['encoreTurns', 'disabledTurns', 'chargingTarget'].includes(k) && v && v !== FX_DEFAULTS[k]).length;
 const BOOST_LABEL = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
 
-const sprite = id => id ? `<img class="sprite" src="https://play.pokemonshowdown.com/sprites/gen5/${esc(id)}.png" onerror="this.style.visibility='hidden'">` : '';
+const sprite = id => id ? `<img class="sprite" src="https://play.pokemonshowdown.com/sprites/gen5/${esc(id)}.png" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sprite missing'}))">` : '';
 const spriteFor = name => sprite(toID(name).replace(/^(\w+?)(mega)(x|y|z)?$/, (m, a, b, c) => `${a}-mega${c ? '-' + c : ''}`));
 const showdownSprite = name => {
   // Showdown sprite ids: base-forme (e.g. charizard-megay, basculegion-f).
@@ -170,7 +170,10 @@ async function loadSpecies() {
     const names = [...new Set([...data.popular.map(p => p.name), ...data.all])];
     $('#species-list').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
     const src = data.source;
-    $('#source').textContent = src ? `Usage stats: ${src.month}, ${src.rating}+ rating${src.borrowedFrom ? ` (borrowed from ${src.borrowedFrom.replace(/^\[.*?\] /, '')})` : ''}` : 'No usage stats found for this regulation';
+    const full = src ? `Usage stats: ${src.month}, ${src.rating}+ rating${src.borrowedFrom ? ` (borrowed from ${src.borrowedFrom.replace(/^\[.*?\] /, '')})` : ''}` : 'No usage stats found for this regulation';
+    // Short in the top bar; the full sentence on hover.
+    $('#source').textContent = src ? `Usage ${src.month} · ${src.rating}+${src.borrowedFrom ? ` · from ${src.borrowedFrom.replace(/^\[.*?\] /, '').replace(/^VGC \d{4} /, '').replace(/ \(.*\)$/, '')}` : ''}` : full;
+    $('#source').title = full;
   } catch (e) {
     $('#source').textContent = `Could not load usage stats: ${e.message}`;
   }
@@ -207,8 +210,12 @@ function renderSavedTeams(selected = '') {
   $('#my-saved').innerHTML = `<option value="">${list.length ? 'Saved teams…' : 'No saved teams yet'}</option>${here.map(opt).join('')}` +
     (other.length ? `<optgroup label="Other regulations">${other.map(t => `<option value="${esc(t.name)}"${t.name === selected ? ' selected' : ''}>${esc(t.name)} (${esc(formatLabel(t.format))})</option>`).join('')}</optgroup>` : '');
   $('#my-delete').disabled = !selected;
+  // Nothing saved: no empty menu, just the Save button.
+  $('#my-saved').classList.toggle('hidden', !list.length);
+  $('#my-delete').classList.toggle('hidden', !list.length);
   const cur = $('#compare-with').value;
-  $('#compare-with').innerHTML = `<option value="">${here.length ? 'Compare with a saved team…' : 'No saved teams for this regulation'}</option>${here.map(t => `<option value="${esc(t.name)}"${t.name === cur ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}`;
+  $('#compare-with').innerHTML = `<option value="">Compare with a saved team…</option>${here.map(t => `<option value="${esc(t.name)}"${t.name === cur ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}`;
+  $('#compare-with').classList.toggle('hidden', !here.length);
 }
 
 function saveTeam() {
@@ -1042,23 +1049,42 @@ function ensureTeams() {
   if (!S.opp.team.length) throw new Error(S.sheets === 'open' ? "Paste the opponent's team sheet first." : "Enter the opponent's Pokémon first.");
 }
 
+/** A lead as chips (sprite + name, kept on one line each); the back two as plain names. */
+const leadCell = lead => `<span class="pick">${lead.map(n => `<span class="pk">${showdownSprite(n)}${esc(n)}</span>`).join('<span class="plus">+</span>')}</span>`;
+const backCell = back => `<span class="back">${back.map(n => `<span class="pk">${showdownSprite(n)}${esc(n)}</span>`).join('')}</span>`;
+/** The recommendation at the top of a preview card, with the actions that follow from it. */
+const previewCallout = (best, win) => `<div class="callout">
+      <div class="callout-main">
+        <div class="callout-label">Bring</div>
+        <div class="callout-pick">${leadCell(best.lead)}<span class="callout-sep">lead</span>${backCell(best.back)}<span class="callout-sep">back</span></div>
+        <div class="muted small">Win chance <b class="win">${win}</b></div>
+      </div>
+      <div class="callout-actions"><button class="primary" data-lead-best title="Put this bring and lead on the battle board">Start with this</button>${planBtn()}</div>
+    </div>`;
+
 /** The one-on-one matchup heat table (both engines' preview cards). */
 function matchupDetails(t) {
   const heat = v => { const g = Math.round(120 * (v + 1) / 2); return `background: hsla(${g}, 60%, 38%, ${0.25 + Math.abs(v) * 0.5})`; };
   return `<details open><summary>One-on-one matchups (your damage → their HP / their damage → your HP)</summary>
-      <table class="heat"><tr><th></th>${t.theirs.map(n => `<th>${showdownSprite(n)}<br>${esc(n)}</th>`).join('')}</tr>
-      ${t.mine.map((n, i) => `<tr><th>${showdownSprite(n)} ${esc(n)}</th>${t.theirs.map((_, j) => `<td style="${heat(t.m[i][j])}" title="${esc(t.myBest[i][j])} / ${esc(t.theirBest[j][i])}">${t.myDmg[i][j]}% / ${t.theirDmg[j][i]}%</td>`).join('')}</tr>`).join('')}
-      </table>
+      <div class="scroll-x"><table class="heat"><tr><th class="corner"></th>${t.theirs.map(n => `<th>${showdownSprite(n)}<span>${esc(n)}</span></th>`).join('')}</tr>
+      ${t.mine.map((n, i) => `<tr><th class="row-head" title="${esc(n)}"><span class="pk">${showdownSprite(n)}<span>${esc(n)}</span></span></th>${t.theirs.map((_, j) => `<td style="${heat(t.m[i][j])}" title="${esc(t.myBest[i][j])} / ${esc(t.theirBest[j][i])}">${t.myDmg[i][j]}%<span class="sep">/</span>${t.theirDmg[j][i]}%</td>`).join('')}</tr>`).join('')}
+      </table></div>
       <p class="muted small">Green = you win the 1-on-1 (KO first, counting speed); red = they do. Hover a cell for the moves used.</p>
     </details>`;
 }
 
 /* ---------------- game plan ---------------- */
 
-const planButton = () => `<div class="row plan-row"><button id="plan-btn" title="A one-page plan for this matchup: bring and lead, plan B, their likely leads, the speed order, and how each of their Pokémon is handled">Game plan</button></div><div id="game-plan"></div>`;
+/** The Game plan button sits in the recommendation callout; the plan itself opens at the foot of the card. */
+const planBtn = () => `<button id="plan-btn" title="A one-page plan for this matchup: bring and lead, plan B, their likely leads, the speed order, and how each of their Pokémon is handled">Game plan</button>`;
+const planButton = () => `<div id="game-plan"></div>`;
 const samePick = (a, b) => [...a.lead].sort().join() === [...b.lead].sort().join() && [...a.back].sort().join() === [...b.back].sort().join();
 function wirePlan(out, info) {
-  $('#plan-btn', out).addEventListener('click', () => showGamePlan($('#game-plan', out), info));
+  $('#plan-btn', out).addEventListener('click', async () => {
+    const box = $('#game-plan', out);
+    await showGamePlan(box, info);
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
 /**
@@ -1138,11 +1164,11 @@ async function analysePreview() {
   } catch { return; }
   const best = r.mine[0];
   const hist = historyForPreview();
-  const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.winChance}%</td><td class="num">${p.mix}%</td>${mine ? `<td><button class="small" data-lead="${i}">Start with this</button></td>` : ''}</tr>`;
+  const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.winChance}%</td><td class="num">${p.mix}%</td>${mine ? `<td class="act"><button class="small" data-lead="${i}">Start</button></td>` : ''}</tr>`;
   out.innerHTML = `
   <div class="card">
     <h2>Team preview</h2>
-    <p class="recommend">Bring <b>${[...best.lead, ...best.back].map(esc).join(', ')}</b> and lead <b>${best.lead.map(esc).join(' + ')}</b> <span class="muted">(simulated win chance ${best.winChance}%)</span></p>
+    ${previewCallout(best, `${best.winChance}%`)}
     ${hist.html}
     <div class="result-grid">
       <div>
@@ -1159,6 +1185,7 @@ async function analysePreview() {
     ${planButton()}
   </div>`;
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0])));
+  $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0]));
   wirePlan(out, { picks: r.mine, oppPicks: r.opponent, table: r.table, engine: 'Stockvish search', win: best.winChance });
 }
 
@@ -1895,20 +1922,20 @@ async function rustPreview() {
   out.innerHTML = `
   <div class="card">
     <h2>Team preview <span class="tag la">Rust engine</span></h2>
-    <p class="recommend">Bring <b>${[...best.lead, ...best.back].map(esc).join(', ')}</b> and lead <b>${best.lead.map(esc).join(' + ')}</b> <span class="muted">(win chance ${pct(r.value ?? r.p1_win)})</span></p>
+    ${previewCallout(best, pct(r.value ?? r.p1_win))}
     ${hist.html}
     <div class="result-grid">
       <div>
         <h3>Your options</h3>
         <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
-        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.mix}%</td><td><button class="small" data-lead="${i}">Start with this</button></td></tr>`).join('')}
+        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td><td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
         <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${(ms / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
       </div>
       <div>
         <h3>Opponent's likely picks</h3>
         ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
-        ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${p.lead.map(n => `${showdownSprite(n)}${esc(n)}`).join(' + ')}</td><td>${p.back.map(esc).join(', ')}</td><td class="num">${p.mix}%</td></tr>`).join('')}
+        ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td></tr>`).join('')}
         </table>
         <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available.</p>'}
       </div>
@@ -1917,6 +1944,7 @@ async function rustPreview() {
     ${planButton()}
   </div>`;
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
+  $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0]));
   wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: 'Rust engine', win: Math.round((r.value ?? r.p1_win) * 1000) / 10 });
 }
 
@@ -1958,9 +1986,14 @@ async function rustBestMove() {
   const pct = v => `${Math.round(v * 1000) / 10}%`;
   out.innerHTML = `<div class="card">
     <h2>Best move — turn ${S.board.turn} <span class="tag la">Rust engine</span></h2>
-    <p class="recommend">${top.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
-    ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
-    <p>Win chance: <b>${pct(r.value)}</b></p>
+    <div class="callout callout-move">
+      <div class="callout-main">
+        <div class="callout-label">Play</div>
+        <p class="recommend">${top.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
+        ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+      </div>
+      <div class="callout-stat"><div class="callout-label">Win chance</div><div class="big-num">${pct(r.value)}</div></div>
+    </div>
     ${replayCompare({ best: rows })}
     <div class="result-grid">
       <div>
@@ -2319,8 +2352,14 @@ async function bestMove() {
   const why = await whyLines(top.labels);
   out.innerHTML = `<div class="card">
     <h2>Best move — turn ${S.board.turn}</h2>
-    <p class="recommend">${top.labels.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
-    ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+    <div class="callout callout-move">
+      <div class="callout-main">
+        <div class="callout-label">Play</div>
+        <p class="recommend">${top.labels.map(l => `<b>${esc(l)}</b>`).join('<br>')}</p>
+        ${why.length ? `<ul class="why">${why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+      </div>
+      ${top.winChance != null ? `<div class="callout-stat"><div class="callout-label">Win chance</div><div class="big-num">${top.winChance}%</div></div>` : ''}
+    </div>
     ${top.worstReply && top.score - top.worst >= 3 ? `<p class="small risk">Watch out for: <b>${top.worstReply.map(esc).join(' / ')}</b>. Against that reply this play drops to ${top.worst} (from ${top.score} on average).</p>` : ''}
     ${r.notes.map(n => `<p class="muted small">ℹ ${esc(n)}</p>`).join('')}
     ${replayCompare(r)}
