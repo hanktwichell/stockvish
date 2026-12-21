@@ -1,0 +1,73 @@
+# Engine rating: chompz-r1-screen
+
+Engine simulator, `player=search:20` on both sides, closed sheets, 94 games per team over 47 lists (gauntlet + holdout + holdout-official + holdout-extra), seed 21.
+
+| Team | Win rate | ± | gauntlet | holdout | holdout-official | holdout-extra |
+|---|---|---|---|---|---|---|
+| a131-chomp-powerg-firebl | 70.2 | 4.7 | 63.3 | 79.2 | 68.2 | 72.2 |
+| a144-item-sneasl-focussas | 70.2 | 4.7 | 50 | 75 | 86.4 | 77.8 |
+| a146-item-rillab-assaultv | 70.2 | 4.7 | 50 | 95.8 | 63.6 | 77.8 |
+| a041-lucari-volcar | 68.1 | 4.8 | 56.7 | 75 | 63.6 | 83.3 |
+| a059-lucari-arcani | 68.1 | 4.8 | 60 | 91.7 | 45.5 | 77.8 |
+| a130-chomp-powerg-earthp | 68.1 | 4.8 | 60 | 75 | 68.2 | 72.2 |
+| a121-chomp-flamet-earthp | 67 | 4.8 | 70 | 58.3 | 72.7 | 66.7 |
+| a128-chomp-flamet-stompi | 66 | 4.9 | 53.3 | 66.7 | 68.2 | 83.3 |
+| a142-item-sneasl-whiteher | 64.9 | 4.9 | 56.7 | 66.7 | 68.2 | 72.2 |
+| a151-item-incine-charcoal | 64.9 | 4.9 | 66.7 | 54.2 | 72.7 | 66.7 |
+| a057-lucari-nineta | 63.8 | 5 | 83.3 | 50 | 68.2 | 44.4 |
+| a044-lucari-kingam | 62.8 | 5 | 53.3 | 79.2 | 45.5 | 77.8 |
+| a154-item-bascul-focussas | 62.8 | 5 | 70 | 58.3 | 54.5 | 66.7 |
+| a053-lucari-polito | 60.6 | 5 | 50 | 58.3 | 59.1 | 83.3 |
+| a122-chomp-flamet-firebl | 60.6 | 5 | 56.7 | 58.3 | 50 | 83.3 |
+| a124-chomp-flamet-helpin | 60.6 | 5 | 53.3 | 70.8 | 54.5 | 66.7 |
+| a042-lucari-archal | 59.6 | 5.1 | 60 | 62.5 | 54.5 | 61.1 |
+| a129-chomp-powerg-dragon | 59.6 | 5.1 | 56.7 | 54.2 | 59.1 | 72.2 |
+| a140-chomp-ev20-14SpA | 59.6 | 5.1 | 66.7 | 70.8 | 50 | 44.4 |
+| a2xx-lucitem-focus-sash | 59.6 | 5.1 | 50 | 66.7 | 50 | 77.8 |
+| a050-lucari-sylveo | 58.5 | 5.1 | 66.7 | 58.3 | 45.5 | 61.1 |
+| a111-chomp-dracom-dragon | 58.5 | 5.1 | 43.3 | 75 | 45.5 | 77.8 |
+| a126-chomp-flamet-sandst | 58.5 | 5.1 | 50 | 45.8 | 81.8 | 61.1 |
+| a133-chomp-powerg-helpin | 58.5 | 5.1 | 60 | 62.5 | 50 | 61.1 |
+| a134-chomp-powerg-dragon | 58.5 | 5.1 | 40 | 58.3 | 72.7 | 72.2 |
+| a147-item-rillab-occaberr | 58.5 | 5.1 | 40 | 62.5 | 72.7 | 66.7 |
+| a153-item-incine-assaultv | 58.5 | 5.1 | 53.3 | 58.3 | 59.1 | 66.7 |
+| a155-item-bascul-mysticwa | 58.5 | 5.1 | 70 | 50 | 54.5 | 55.6 |
+| a2xx-lucitem-expert-belt | 58.5 | 5.1 | 50 | 62.5 | 54.5 | 72.2 |
+| a000-base | 57.4 | 5.1 | 50 | 62.5 | 50 | 72.2 |
+| a127-chomp-flamet-rocksl | 57.4 | 5.1 | 53.3 | 62.5 | 63.6 | 50 |
+| a132-chomp-powerg-scorch | 57.4 | 5.1 | 50 | 62.5 | 63.6 | 55.6 |
+| a123-chomp-flamet-scorch | 56.4 | 5.1 | 50 | 54.2 | 50 | 77.8 |
+| a125-chomp-flamet-dragon | 56.4 | 5.1 | 56.7 | 41.7 | 54.5 | 77.8 |
+| a2xx-lucitem-shuca-berry | 56.4 | 5.1 | 46.7 | 54.2 | 45.5 | 88.9 |
+| a051-lucari-whimsi | 55.3 | 5.1 | 46.7 | 54.2 | 54.5 | 72.2 |
+| a139-chomp-ev32-2SpA | 55.3 | 5.1 | 46.7 | 66.7 | 63.6 | 44.4 |
+| a143-item-sneasl-psychics | 55.3 | 5.1 | 43.3 | 62.5 | 59.1 | 61.1 |
+| a150-item-incine-whiteher | 55.3 | 5.1 | 50 | 62.5 | 50 | 61.1 |
+| a058-lucari-talonf | 54.3 | 5.1 | 50 | 50 | 50 | 72.2 |
+| a152-item-incine-passhobe | 54.3 | 5.1 | 53.3 | 41.7 | 72.7 | 50 |
+| a043-lucari-archal | 53.2 | 5.1 | 43.3 | 54.2 | 63.6 | 55.6 |
+| a045-lucari-venusa | 53.2 | 5.1 | 43.3 | 66.7 | 54.5 | 50 |
+| a054-lucari-glimmo | 53.2 | 5.1 | 43.3 | 50 | 68.2 | 55.6 |
+| a145-item-sneasl-electric | 53.2 | 5.1 | 40 | 62.5 | 59.1 | 55.6 |
+| a056-lucari-regiel | 52.1 | 5.2 | 40 | 66.7 | 50 | 55.6 |
+| a120-chomp-flamet-dragon | 52.1 | 5.2 | 50 | 58.3 | 40.9 | 61.1 |
+| a135-chomp-powerg-sandst | 52.1 | 5.2 | 36.7 | 62.5 | 59.1 | 55.6 |
+| a047-lucari-grimms | 51.1 | 5.2 | 50 | 50 | 40.9 | 66.7 |
+| a048-lucari-grimms | 51.1 | 5.2 | 43.3 | 54.2 | 40.9 | 72.2 |
+| a049-lucari-torkoa | 51.1 | 5.2 | 50 | 66.7 | 31.8 | 55.6 |
+| a046-lucari-venusa | 50 | 5.2 | 36.7 | 66.7 | 54.5 | 44.4 |
+| a052-lucari-primar | 50 | 5.2 | 40 | 54.2 | 40.9 | 72.2 |
+| a055-lucari-heatra | 50 | 5.2 | 33.3 | 62.5 | 45.5 | 66.7 |
+| a137-chomp-powerg-stompi | 50 | 5.2 | 63.3 | 50 | 27.3 | 55.6 |
+| a138-chomp-timid | 50 | 5.2 | 53.3 | 50 | 45.5 | 50 |
+| a141-chomp-ev32-32SpA | 50 | 5.2 | 30 | 79.2 | 45.5 | 50 |
+| a136-chomp-powerg-rocksl | 48.9 | 5.2 | 40 | 50 | 63.6 | 44.4 |
+| a149-item-incine-choplebe | 48.9 | 5.2 | 33.3 | 66.7 | 63.6 | 33.3 |
+| a117-chomp-dracom-sandst | 47.9 | 5.2 | 43.3 | 45.8 | 50 | 55.6 |
+| a115-chomp-dracom-helpin | 46.8 | 5.1 | 33.3 | 70.8 | 27.3 | 61.1 |
+| a116-chomp-dracom-dragon | 45.7 | 5.1 | 40 | 50 | 40.9 | 55.6 |
+| a119-chomp-dracom-stompi | 45.7 | 5.1 | 40 | 54.2 | 50 | 38.9 |
+| a114-chomp-dracom-scorch | 44.7 | 5.1 | 33.3 | 58.3 | 27.3 | 66.7 |
+| a118-chomp-dracom-rocksl | 43.6 | 5.1 | 23.3 | 66.7 | 45.5 | 44.4 |
+| a112-chomp-dracom-earthp | 41.5 | 5.1 | 20 | 54.2 | 50 | 50 |
+| a113-chomp-dracom-firebl | 37.2 | 5 | 26.7 | 50 | 22.7 | 55.6 |
