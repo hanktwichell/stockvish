@@ -72,8 +72,9 @@ async function waitForServer() {
     await page.click('#analyse-preview');
     await page.waitForSelector('#preview-results .card', { timeout: 240000 });
     const previewEngine = /Rust engine/.test(await page.locator('#preview-results h2').innerText()) ? 'Rust' : 'TS';
-    const lead = await page.locator('#preview-results .recommend').innerText();
-    assert.match(lead, /Bring .+ and lead .+ \+ /, `preview recommends a bring and a lead: ${lead}`);
+    const lead = (await page.locator('#preview-results .callout-main').innerText()).replace(/\s+/g, ' ');
+    assert.match(lead, /Bring .+ \+ .+ lead .+ back/i, `preview recommends a bring and a lead: ${lead}`);
+    assert.equal(await page.locator('#preview-results .callout-pick .pk').count(), 4, 'the callout shows all four brought');
     assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
     console.log(`  preview [${previewEngine}]: ${lead}`);
     // Game plan: one row per opposing Pokémon, with the bring and the speed order.
@@ -274,7 +275,7 @@ async function waitForServer() {
       assert.ok(await page.locator('#move-results .replay-compare').count(), 'Rust card ranks the replay play');
       const oppRows = await page.locator('#move-results h3:has-text("Opponent") + table tr').count();
       assert.ok(oppRows > 1, "Rust card shows the opponent's likely plays (policy op)");
-      console.log(`  rust engine: ${rec.split('\n').join(' / ')} (${await page.locator('#move-results p:has-text("Win chance")').first().innerText()})`);
+      console.log(`  rust engine: ${rec.split('\n').join(' / ')} (${(await page.locator('#move-results .callout-stat').first().innerText()).replace(/\s+/g, ' ')})`);
       await page.selectOption('#engine', 'ts');
       await page.click('#best-move');
       await page.waitForSelector('#move-results h3:has-text("Opponent")', { timeout: 240000 });

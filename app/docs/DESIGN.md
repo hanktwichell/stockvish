@@ -46,6 +46,23 @@ Principles:
 
 To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
 
+## Layout and UI conventions
+
+These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 px). `scratch/ui-tour.cjs` takes the same screenshots again.
+
+- **Top bar.** The brand and the two tabs sit on the left; the settings (regulation, depth, engine, usage-stats source) are one group on the right.
+  - The group wraps as a whole on narrower windows, so the tabs never end up alone on a second row.
+  - The tagline hides below 1500 px. The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
+  - On a phone the tabs are a full-width segmented control under the brand.
+- **Lead with the answer.** A result card opens with a **callout**: the recommendation, its number, and the actions that follow from it.
+  - Team preview: the four to bring as sprite chips (lead, then back), the win chance, **Start with this** and **Game plan**. The plan opens at the foot of the card and scrolls into view.
+  - Best move: the play, the "why" lines, and the win chance as a large number.
+- **Picks in tables are chips.** Each Pokémon is a sprite + name that never splits across lines (`.pk`). The back two are muted, and on a phone their sprites hide and they stack.
+- **Nothing scrolls the page sideways.** Wide tables sit in a `.scroll-x` box. On a phone the matchup heat table keeps its row headers (sprites) pinned while it scrolls.
+- **The board's actions stay in reach.** Find best move, Play a turn, Next turn and the rest are a bar that sticks to the bottom of the screen while the board is in view (the board is several screens tall).
+- **Empty controls hide.** With no saved teams there is no "No saved teams" menu: just Save. "Compare with a saved team" appears only when this regulation has one.
+- **Missing sprites** (offline, or a forme Showdown has no sprite for) show a faint placeholder ball instead of a blank gap.
+
 ## Architecture choices
 
 | Decision | Why | Alternatives considered |

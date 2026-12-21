@@ -14,10 +14,15 @@
 <body>
   <header class="topbar">
     <div class="brand"><img src="img/dracovish.png" alt=""><span class="wordmark"><span class="a">Stock</span><span class="b">vish</span></span><span class="tagline">VGC Engine</span></div>
+    <nav class="tabs">
+      <button data-tab="finder" class="tab active">Team Finder</button>
+      <button data-tab="battle" class="tab">Battle Assistant</button>
+    </nav>
+    <div class="settings">
     <label class="field-inline">Regulation
       <select id="format"></select>
     </label>
-    <label class="field-inline">Search depth
+    <label class="field-inline" title="Search depth: more simulations take longer and are more accurate">Depth
       <select id="quality">
         <option value="fast">Fast</option>
         <option value="normal" selected>Normal</option>
@@ -30,11 +35,8 @@
         <option value="ts">Stockvish TS (full analysis)</option>
       </select>
     </label>
-    <span id="source" class="muted small"></span>
-    <nav class="tabs">
-      <button data-tab="finder" class="tab active">Team Finder</button>
-      <button data-tab="battle" class="tab">Battle Assistant</button>
-    </nav>
+    <span id="source" class="muted small source"></span>
+    </div>
   </header>
 
   <main>
@@ -92,17 +94,19 @@
         </div>
         <div class="two-col">
           <div>
-            <h3>Your team <span class="muted small">(Showdown export)</span></h3>
-            <div class="row saved-row">
-              <select id="my-saved" title="Teams saved in this browser"><option value="">Saved teams…</option></select>
-              <button id="my-save" class="small" title="Save this team in this browser">Save</button>
-              <button id="my-delete" class="small" title="Delete the selected saved team" disabled>Delete</button>
+            <div class="col-head">
+              <h3>Your team <span class="muted small">(Showdown export)</span></h3>
+              <div class="saved-row">
+                <select id="my-saved" class="small" title="Teams saved in this browser"><option value="">Saved teams…</option></select>
+                <button id="my-save" class="small" title="Save this team in this browser">Save</button>
+                <button id="my-delete" class="small" title="Delete the selected saved team" disabled>Delete</button>
+              </div>
             </div>
             <textarea id="my-paste" rows="14" placeholder="Paste your team in Showdown export format"></textarea>
             <div id="my-team" class="team-strip"></div>
           </div>
           <div>
-            <h3>Opponent's team</h3>
+            <div class="col-head"><h3>Opponent's team</h3></div>
             <div id="opp-open">
               <textarea id="opp-paste" rows="14" placeholder="Paste the opponent's open team sheet (moves, items, abilities). Stat spreads are filled in from usage data if missing."></textarea>
             </div>
@@ -143,7 +147,7 @@
         </div>
         <div id="board"></div>
         <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
-        <div class="row">
+        <div class="row board-actions">
           <button id="best-move" class="primary">Find best move</button>
           <button id="compare-engines" class="hidden" title="Run the Rust engine and Stockvish's own search on this board, side by side">Compare engines</button>
           <button id="play-turn" title="Pick your play and their reply, and the simulator plays the turn: the board moves on, and Back undoes it">Play a turn ▸</button>

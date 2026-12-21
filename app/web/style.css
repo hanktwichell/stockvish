@@ -33,9 +33,17 @@ a.brand { text-decoration: none; color: inherit; }
 .fx-grid label { display: flex; align-items: center; gap: 5px; }
 .fx-grid select { max-width: 120px; padding: 2px 4px; }
 .fx-badge { display: inline-block; font-size: 10px; padding: 0 6px; border-radius: 99px; background: #3a2a4a; color: #d9b8ff; margin-left: 4px; }
-.tabs { margin-left: auto; display: flex; gap: 4px; }
-.tab { background: transparent; border: 1px solid transparent; color: var(--muted); }
-.tab.active { color: var(--text); border-color: var(--line); background: var(--panel); }
+.tabs { display: flex; gap: 2px; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+.tab { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 5px 12px; border-radius: 7px; font-weight: 500; }
+.tab:hover { color: var(--text); border-color: transparent; background: var(--panel-2); }
+.tab.active { color: var(--text); background: var(--panel-2); border-color: var(--line); box-shadow: inset 0 -2px 0 var(--accent); }
+/* Settings sit on the right of the top bar and wrap as one group. */
+.settings { margin-left: auto; display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; justify-content: flex-end; }
+.settings select { padding: 4px 8px; }
+#format { max-width: 260px; }
+#engine { max-width: 190px; }
+.source { max-width: 125px; line-height: 1.25; font-size: 11px; }
+@media (max-width: 1500px) and (min-width: 641px) { .tagline { display: none; } }
 main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 60px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
 .row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
@@ -64,7 +72,34 @@ input.mini { width: 42px; padding: 2px 3px; text-align: center; }
 .error { color: var(--bad); }
 .team-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .mon-chip { display: flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px 3px 3px; font-size: 12px; }
-.sprite { width: 40px; height: 30px; object-fit: contain; image-rendering: pixelated; }
+.sprite { width: 40px; height: 30px; object-fit: contain; image-rendering: pixelated; flex: none; }
+/* A sprite that could not load: a faint ball instead of a blank gap. */
+span.sprite.missing { display: inline-block; vertical-align: middle; background: radial-gradient(circle at 50% 50%, var(--panel) 0 3px, var(--line) 3.5px 5px, transparent 5.5px), linear-gradient(transparent 46%, var(--line) 46% 54%, transparent 54%) center / 22px 22px no-repeat; border-radius: 50%; }
+/* Picks in tables: each Pokémon stays on one line with its sprite. */
+.pick, .back { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; }
+.pk { display: inline-flex; align-items: center; white-space: nowrap; }
+.back .pk { color: var(--muted); }
+.back .pk .sprite { width: 32px; height: 24px; }
+.pick .plus { color: var(--muted); margin: 0 2px; }
+td.act { text-align: right; width: 1%; }
+tr:has(.pick) td { vertical-align: middle; }
+/* The recommendation at the top of a result card. */
+.callout { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 12px 14px; margin: 4px 0 12px; border: 1px solid #2f4d6e; border-left: 3px solid var(--accent); border-radius: 8px; background: rgba(79, 156, 255, .07); }
+.callout-main { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
+.callout-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.callout-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 15px; font-weight: 600; }
+.callout-pick .back .pk { font-weight: 500; }
+.callout-sep { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 8px 0 2px; }
+.callout .win { color: var(--text); font-size: 14px; }
+.callout-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.scroll-x { overflow-x: auto; max-width: 100%; }
+.callout-move { align-items: flex-start; }
+.callout-move .recommend { margin: 2px 0 6px; font-size: 16px; line-height: 1.5; }
+.callout-move .why { margin: 0; }
+.callout-stat { text-align: right; min-width: 110px; }
+.callout-stat .big-num { font-variant-numeric: tabular-nums; }
+/* The board's actions stay in reach while you scroll the board. */
+.board-actions { position: sticky; bottom: 0; z-index: 4; margin: 10px -18px 0; padding: 10px 18px; background: rgba(23, 30, 38, .94); backdrop-filter: blur(6px); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
 .species-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .team-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
 .team-card .head { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
@@ -78,8 +113,13 @@ th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
 th { color: var(--muted); font-weight: 500; font-size: 12px; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tr.best td { background: rgba(79, 156, 255, .09); }
-.heat td { text-align: center; font-size: 12px; min-width: 70px; }
-.heat th { text-align: center; }
+.heat td { text-align: center; font-size: 12px; min-width: 70px; vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums; border-bottom: 2px solid var(--panel); }
+.heat td .sep { color: rgba(230, 237, 243, .55); margin: 0 3px; }
+.heat th { text-align: center; vertical-align: bottom; font-size: 11px; }
+.heat thead th, .heat tr:first-child th { line-height: 1.2; }
+.heat tr:first-child th .sprite { display: block; margin: 0 auto 2px; }
+.heat th.row-head { text-align: left; vertical-align: middle; white-space: nowrap; font-size: 12px; color: var(--text); }
+.heat th.row-head .pk { gap: 2px; }
 .board { display: grid; gap: 14px; }
 .side { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--panel-2); }
 .side.opp { border-color: #5a3a3a; }
@@ -188,8 +228,11 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 #player-box h3 { margin-top: 14px; }
 .calc-block { overflow-x: auto; }
 
-.saved-row { margin-bottom: 6px; gap: 6px; }
-.saved-row select { flex: 1; min-width: 0; }
+.col-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-height: 34px; margin: 6px 0 6px; }
+.col-head h3 { margin: 0; }
+.saved-row { display: flex; align-items: center; gap: 6px; }
+.saved-row select { max-width: 200px; min-width: 0; }
+select.small { padding: 3px 6px; font-size: 12px; }
 .crit-toggle { float: right; font-weight: 400; color: var(--muted); }
 
 .why { margin: -4px 0 10px; padding-left: 18px; color: var(--muted); font-size: 13px; }
@@ -200,7 +243,22 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .import .row { flex-wrap: wrap; }
 @media (max-width: 640px) {
   .topbar { position: static; gap: 8px 12px; padding: 8px 12px; }
-  .tabs { margin-left: 0; }
+  .settings { margin-left: 0; justify-content: flex-start; width: 100%; }
+  .tabs { width: 100%; }
+  .tabs .tab { flex: 1; }
+  #format { max-width: 100%; }
+  .source { max-width: none; }
+  .heat th.row-head { position: sticky; left: 0; z-index: 1; background: var(--panel); }
+  .heat th.row-head .pk span { display: none; }
+  .callout-actions { width: 100%; }
+  .board-actions { margin: 10px -12px 0; padding: 8px 12px; gap: 6px; }
+  .board-actions button { padding: 6px 8px; }
+  .callout-stat { text-align: left; }
+  .callout-actions button { flex: 1; }
+  .result-grid td, .result-grid th { padding: 6px 4px; }
+  .result-grid .pick .sprite { width: 30px; height: 24px; }
+  .result-grid .back .pk .sprite { display: none; }
+  .result-grid .back { flex-direction: column; align-items: flex-start; }
   main { padding: 10px 8px 40px; }
   .card { padding: 12px; }
   .row, .field-inline { flex-wrap: wrap; }
