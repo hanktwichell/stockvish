@@ -1,0 +1,243 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732467751",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T18:41:08.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732467751",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1517,
+  "ratingAfter": 1544,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Dragapult",
+   "Garchomp"
+  ],
+  "leads": [
+   "Dragapult",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Dragapult",
+    "moves": [
+     "Shadow Ball",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Earth Power",
+     "Dragon Pulse",
+     "Power Gem"
+    ],
+    "item": "Garchompite Z",
+    "ability": null,
+    "mega": "Garchomp-Mega-Z",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1652,
+  "preview": [
+   "Arcanine-Hisui",
+   "Milotic",
+   "Raichu",
+   "Staraptor",
+   "Gholdengo",
+   "Kingambit"
+  ],
+  "brought": [
+   "Arcanine-Hisui",
+   "Gholdengo",
+   "Kingambit",
+   "Staraptor"
+  ],
+  "leads": [
+   "Arcanine-Hisui",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.688",
+    "oppbring {\"mons\":[{\"name\":\"Arcanine-Hisui\",\"lead\":0.314,\"bring\":0.754},{\"name\":\"Milotic\",\"lead\":0.391,\"bring\":0.745},{\"name\":\"Raichu\",\"lead\":0.540,\"bring\":0.739},{\"name\":\"Staraptor\",\"lead\":0.223,\"bring\":0.411},{\"name\":\"Gholdengo\",\"lead\":0.253,\"bring\":0.629},{\"name\":\"Kingambit\",\"lead\":0.280,\"bring\":0.722}],\"leads\":[{\"lead\":[\"Milotic\",\"Raichu\"],\"p\":0.160},{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.137},{\"lead\":[\"Arcanine-Hisui\",\"Raichu\"],\"p\":0.103},{\"lead\":[\"Raichu\",\"Gholdengo\"],\"p\":0.094},{\"lead\":[\"Arcanine-Hisui\",\"Staraptor\"],\"p\":0.072}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1546",
+     "p": 0.566
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.423
+    },
+    {
+     "choice": "team 5614",
+     "p": 0.01
+    }
+   ],
+   "memory": 34
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 2 1 mega",
+   "engine": true,
+   "info": [
+    "sims 72982 rows 70 cols 54 dets 4 value 0.415 time 2062 human 0.791"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 1 mega",
+     "p": 0.694
+    },
+    {
+     "choice": "move 1 2, move 3 1 mega",
+     "p": 0.305
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.983",
+    "sims 77214 rows 79 cols 46 dets 4 value 0.576 time 2015 human 0.885"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 0.595
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.405
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.973",
+    "sims 92130 rows 62 cols 30 dets 4 value 0.883 time 2012 human 0.876"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 2 1",
+     "p": 0.637
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.362
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 131725 rows 34 cols 5 dets 4 value 1.000 time 2002 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.775
+    },
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.223
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

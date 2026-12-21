@@ -1,0 +1,170 @@
+|t:|1797878713
+|gametype|doubles
+|player|p1|Opponent|dancer|1423
+|player|p2|Stockvishy|266|1533
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sableye, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797878747
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sataint|Sableye, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1797878752
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Heatran|[spread] 
+|-activate|p1a: Heatran|move: Protect
+|-activate|p1b: Sataint|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797878765
+|switch|p1a: Renée Fleming|Primarina, L50, F, shiny|100/100
+|move|p1b: Sataint|Disable|p2a: Floette
+|-start|p2a: Floette|Disable|Dazzling Gleam
+|move|p2b: Sneasler|Close Combat|p1a: Renée Fleming
+|-resisted|p1a: Renée Fleming|1
+|-damage|p1a: Renée Fleming|61/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Floette|Disable|Dazzling Gleam
+|
+|-heal|p1a: Renée Fleming|67/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797878776
+|move|p1b: Sataint|Encore|p2b: Sneasler
+|-start|p2b: Sneasler|Encore
+|move|p2b: Sneasler|Close Combat|p1b: Sataint
+|-immune|p1b: Sataint
+|move|p2a: Floette|Moonblast|p1b: Sataint
+|-supereffective|p1b: Sataint|1
+|-damage|p1b: Sataint|0 fnt
+|faint|p1b: Sataint
+|move|p1a: Renée Fleming|Moonblast|p2a: Floette
+|-damage|p2a: Floette|89/173
+|
+|-heal|p1a: Renée Fleming|72/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797878788
+|switch|p1b: Golisopod|Golisopod, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1797878808
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Renée Fleming|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M, shiny
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Floette|Moonblast|p1a: Renée Fleming
+|-damage|p1a: Renée Fleming|5/100
+|move|p1a: Renée Fleming|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Floette|41/173
+|-damage|p2b: Incineroar|32/172
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-heal|p1a: Renée Fleming|11/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797878810
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|5
+|
+|t:|1797878830
+|move|p1a: Renée Fleming|Protect|p1a: Renée Fleming
+|-singleturn|p1a: Renée Fleming|Protect
+|move|p2b: Garchomp|Earth Power|p1a: Renée Fleming
+|-activate|p1a: Renée Fleming|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|63/100
+|move|p1b: Golisopod|Leech Life|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|2/173
+|-heal|p1b: Golisopod|74/100|[from] drain|[of] p2a: Floette
+|
+|-heal|p1a: Renée Fleming|17/100|[from] item: Leftovers
+|-end|p2a: Floette|Disable
+|upkeep
+|turn|6
+|
+|t:|1797878844
+|move|p1b: Golisopod|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Garchomp|Earth Power|p1a: Renée Fleming
+|-damage|p1a: Renée Fleming|0 fnt
+|faint|p1a: Renée Fleming
+|
+|upkeep
+|
+|t:|1797878847
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|7
+|
+|t:|1797878864
+|move|p2b: Garchomp|Earth Power|p1b: Golisopod
+|-damage|p1b: Golisopod|47/100
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Heatran
+|move|p1b: Golisopod|Leech Life|p2b: Garchomp
+|-damage|p2b: Garchomp|95/183
+|-heal|p1b: Golisopod|71/100|[from] drain|[of] p2b: Garchomp
+|-damage|p1b: Golisopod|59/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|
+|upkeep
+|turn|8
+|
+|t:|1797878878
+|move|p2b: Garchomp|Earth Power|p1b: Golisopod
+|-damage|p1b: Golisopod|31/100
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Golisopod
+|
+|win|Stockvishy
