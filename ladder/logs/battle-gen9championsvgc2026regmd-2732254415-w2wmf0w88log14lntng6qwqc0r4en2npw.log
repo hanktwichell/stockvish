@@ -1,0 +1,146 @@
+|t:|1797840119
+|gametype|doubles
+|player|p1|Opponent|dawn|1285
+|player|p2|Stockvishy|266|1463
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797840153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1b: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p2a: Basculegion
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797840162
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Wave Crash|p1a: Indeedee
+|-damage|p1a: Indeedee|25/100
+|-damage|p2a: Basculegion|171/205|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Basculegion|127/205|[from] Recoil
+|move|p1b: Gardevoir|Calm Mind|p1b: Gardevoir
+|-boost|p1b: Gardevoir|spa|1
+|-boost|p1b: Gardevoir|spd|1
+|
+|-heal|p2a: Basculegion|139/205|[from] Grassy Terrain
+|-heal|p1a: Indeedee|31/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797840178
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|68/100
+|move|p2a: Basculegion|Wave Crash|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|
+|-heal|p2a: Basculegion|151/205|[from] Grassy Terrain
+|-heal|p1a: Whimsicott|74/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797840194
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Rillaboom|63/204
+|faint|p2a: Basculegion
+|move|p2b: Rillaboom|Wood Hammer|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|-damage|p2b: Rillaboom|11/204|[from] Recoil
+|
+|-heal|p1a: Whimsicott|80/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|23/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797840202
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797840214
+|switch|p1a: Indeedee|Indeedee-F, L50, F|31/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Sneasler|57/100
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797840229
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|switch|p1a: Whimsicott|Whimsicott, L50, F|80/100
+|turn|5
+|
+|t:|1797840242
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|15/173
+|-status|p2a: Floette|psn
+|move|p1a: Whimsicott|Moonblast|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-damage|p2a: Floette|0 fnt|[from] psn
+|faint|p2a: Floette
+|upkeep
+|turn|6
+|
+|t:|1797840251
+|move|p1b: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|62/183
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|45/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

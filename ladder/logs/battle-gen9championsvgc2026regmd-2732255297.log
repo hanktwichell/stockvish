@@ -1,0 +1,150 @@
+|t:|1797840359
+|gametype|doubles
+|player|p1|Opponent|265|1463
+|player|p2|Stockvishy|266|1436
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797840362
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1797840376
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p1a: Charizard|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Floette|Dazzling Gleam|p1b: Grimmsnarl|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1a: Charizard|74/100
+|-damage|p1b: Grimmsnarl|3/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797840379
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1797840383
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Floette
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2a: Floette|spa|1
+|
+|t:|1797840390
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100|[from] Parting Shot
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|5/100
+|-damage|p2b: Basculegion|170/205|[from] Recoil
+|move|p1a: Charizard|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Floette|86/173
+|-damage|p2b: Basculegion|92/205
+|move|p2a: Floette|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|52/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|58/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797840396
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Basculegion|89/205|[from] Recoil
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1b: Archaludon|Dragon Pulse|p2a: Floette
+|-immune|p2a: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|64/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797840402
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|3/100
+|turn|4
+|
+|t:|1797840407
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p1a: Grimmsnarl|Light Screen|p1a: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Floette|Dazzling Gleam|p1b: Archaludon|[spread] p1a
+|-activate|p1b: Archaludon|move: Protect
+|-supereffective|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|0 fnt
+|faint|p1a: Grimmsnarl
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|71/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797840409
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|5
+|
+|t:|1797840416
+|move|p2b: Garchomp|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|34/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Floette|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Pelipper|Weather Ball|p2b: Garchomp
+|-damage|p2b: Garchomp|74/183
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797840418
+|move|p2b: Garchomp|Power Gem|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|61/100
+|move|p2a: Floette|Moonblast|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|win|Stockvishy
