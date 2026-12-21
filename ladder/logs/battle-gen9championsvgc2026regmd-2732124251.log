@@ -1,0 +1,122 @@
+|t:|1797813206
+|gametype|doubles
+|player|p1|Opponent|1|1268
+|player|p2|Stockvishy|101|1375
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797813224
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|1
+|
+|t:|1797813252
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Sneasler|Fake Out|p1b: Grimmsnarl
+|-crit|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|78/100
+|cant|p1b: Grimmsnarl|flinch
+|move|p1a: Charizard|Weather Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Heatran|Flash Cannon|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797813261
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|2
+|
+|t:|1797813269
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797813283
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Archaludon|Dragon Pulse|p2a: Raichu
+|-damage|p2a: Raichu|58/137
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|42/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797813286
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|4
+|
+|t:|1797813295
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|54/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797813300
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|move|p1b: Archaludon|Dragon Pulse|p2a: Primarina
+|-immune|p2a: Primarina
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|Stockvishy

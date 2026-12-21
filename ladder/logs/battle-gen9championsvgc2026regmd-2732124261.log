@@ -1,0 +1,110 @@
+|t:|1797813208
+|gametype|doubles
+|player|p1|Opponent|miku-ghost|1338
+|player|p2|Stockvishy|101|1371
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797813213
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797813216
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Froslass|Shadow Ball|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|14/100
+|move|p1a: Metagross|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|41/100
+|-damage|p2b: Rillaboom|177/207|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797813216
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|turn|2
+|
+|t:|1797813219
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Garchomp|Dragon Claw|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Garchomp|167/185|[from] item: Life Orb
+|move|p1a: Metagross|Psychic Fangs|p2a: Garchomp
+|-damage|p2a: Garchomp|5/185
+|-damage|p1a: Metagross|2/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797813219
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|3
+|
+|t:|1797813225
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Garchomp|Rock Slide|p1a: Metagross|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Indeedee|75/100
+|-damage|p2a: Garchomp|0 fnt|[from] item: Life Orb
+|faint|p2a: Garchomp
+|move|p1b: Indeedee|Psychic|p2b: Primarina
+|-damage|p2b: Primarina|129/187
+|move|p2b: Primarina|Hyper Voice|p1b: Indeedee|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Indeedee|38/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|140/187|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797813226
+|move|p1a: Metagross|Psychic Fangs|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Opponent
