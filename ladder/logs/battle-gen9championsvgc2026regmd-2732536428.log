@@ -1,0 +1,174 @@
+|t:|1797888150
+|gametype|doubles
+|player|p1|Opponent|170|1463
+|player|p2|Stockvishy|266|1563
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regice, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797888160
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797888186
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|139/172
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Incineroar|149/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797888216
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-damage|p1b: Basculegion|73/100
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|49/187
+|-damage|p1b: Basculegion|51/100|[from] Recoil
+|move|p2a: Incineroar|Throat Chop|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|60/187|[from] Grassy Terrain
+|-heal|p1b: Basculegion|57/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|159/172|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797888242
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Basculegion|31/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|71/187|[from] Grassy Terrain
+|-heal|p1b: Basculegion|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888245
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|4
+|
+|t:|1797888266
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Regice|Regice, L50|100/100
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|40/100
+|move|p1a: Froslass|Blizzard|p2a: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Garchomp|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Garchomp|39/183
+|-damage|p2b: Rillaboom|90/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|46/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|102/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797888292
+|move|p2b: Rillaboom|Fake Out|p1b: Regice
+|-damage|p1b: Regice|89/100
+|move|p2a: Garchomp|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|cant|p1b: Regice|flinch
+|
+|-weather|none
+|-heal|p2b: Rillaboom|114/204|[from] Grassy Terrain
+|-heal|p1b: Regice|95/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797888294
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1797888320
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Heatran|Heat Wave|p2a: Garchomp|[spread] p2b
+|-activate|p2a: Garchomp|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Regice|Blizzard|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|
+|t:|1797888320
+|switch|p2b: Sneasler|Sneasler, L50, M|71/187
+|turn|7
+|
+|t:|1797888336
+|move|p2a: Garchomp|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|41/100
+|move|p2b: Sneasler|Close Combat|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Regice
+|move|p1a: Heatran|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Garchomp
+|faint|p2b: Sneasler
+|
+|win|Opponent

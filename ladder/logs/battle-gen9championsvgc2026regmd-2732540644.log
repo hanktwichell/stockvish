@@ -1,0 +1,134 @@
+|t:|1797888777
+|gametype|doubles
+|player|p1|Opponent|1|1589
+|player|p2|Stockvishy|266|1514
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797888781
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797888784
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Glimmora|Power Gem|p2a: Dragapult
+|-damage|p2a: Dragapult|59/165
+|move|p2b: Garchomp|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|51/100
+|move|p2a: Dragapult|Shadow Ball|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Dragapult|43/165|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797888785
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|2
+|
+|t:|1797888787
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Glimmora|Sludge Bomb|p2b: Garchomp
+|-damage|p2b: Garchomp|84/183
+|move|p1a: Metagross|Psychic Fangs|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797888790
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1797888792
+|move|p2b: Rillaboom|Fake Out|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|95/100
+|cant|p1a: Metagross|flinch
+|move|p1b: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|40/204
+|move|p2a: Dragapult|Shadow Ball|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-crit|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|-damage|p2a: Dragapult|27/165|[from] item: Life Orb
+|
+|-heal|p2a: Dragapult|37/165|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|52/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888792
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1797888794
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Garchomp
+|-damage|p1a: Garchomp|62/100
+|-damage|p2b: Rillaboom|27/204|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p1b: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Garchomp|68/100|[from] Grassy Terrain
+|-heal|p2a: Dragapult|47/165|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797888795
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797888797
+|move|p2b: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|4/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|164/187|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p1b: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

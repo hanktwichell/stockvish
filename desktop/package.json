@@ -1,0 +1,34 @@
+{
+  "name": "stockvish-desktop",
+  "productName": "Stockvish",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stockvish, the Pok\u00e9mon VGC engine, as a desktop app",
+  "homepage": "https://hanktwichell.github.io/stockvish/",
+  "author": "Stockvish",
+  "type": "module",
+  "desktopName": "stockvish-desktop.desktop",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "scripts": {
+    "build:engine": "node scripts/build-engine.mjs",
+    "stage": "node scripts/stage.mjs",
+    "start": "node scripts/stage.mjs --link && electron .",
+    "test": "npm run test:unit && npm run stage && npm run test:app",
+    "test:unit": "node --test test/unit.test.js",
+    "dist": "npm run stage && electron-builder --config electron-builder.config.js --publish never",
+    "pretest:app": "node -e \"require('electron')\"",
+    "test:app": "node --test test/engine.test.js test/files.test.js"
+  }
+}

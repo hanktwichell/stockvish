@@ -1,0 +1,250 @@
+|t:|1797886752
+|gametype|doubles
+|player|p1|Opponent|1|1470
+|player|p2|Stockvishy|266|1480
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797886790
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797886807
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Incineroar|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|21/100
+|-damage|p2a: Incineroar|130/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797886824
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|move|p1b: Sneasler|Close Combat|p2a: Dragapult
+|-immune|p2a: Dragapult
+|move|p2b: Garchomp|Earth Power|p1a: Primarina
+|-damage|p1a: Primarina|79/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|85/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797886840
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Primarina|Moonblast|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|91/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|97/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797886857
+|switch|p2b: Incineroar|Incineroar, L50, M|130/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p2a: Dragapult|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|66/100
+|-unboost|p2a: Dragapult|spa|2
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Rillaboom|Wood Hammer|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|76/172
+|-damage|p1b: Rillaboom|57/100|[from] Recoil
+|move|p1a: Primarina|Moonblast|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|63/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|86/172|[from] Grassy Terrain
+|-heal|p1a: Primarina|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886860
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797886871
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Incineroar|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|87/100
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|16/100
+|cant|p1a: Primarina|flinch
+|
+|-weather|none
+|-heal|p2b: Incineroar|96/172|[from] Grassy Terrain
+|-heal|p1a: Primarina|22/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|28/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1797886882
+|move|p1b: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|161/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Incineroar|Flare Blitz|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Incineroar|79/172|[from] Recoil
+|
+|-heal|p2a: Sneasler|172/187|[from] Grassy Terrain
+|-heal|p2b: Incineroar|89/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886887
+|switch|p1a: Froslass|Froslass-Mega, L50, F|21/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|7
+|
+|t:|1797886895
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-resisted|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|73/100
+|move|p1b: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|183/187|[from] Grassy Terrain
+|-heal|p1b: Sneasler|78/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|28/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797886895
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|turn|8
+|
+|t:|1797886904
+|switch|p1a: Rillaboom|Rillaboom, L50, F|63/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|30/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Sneasler|84/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|36/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797886911
+|switch|p1b: Froslass|Froslass-Mega, L50, F|28/100
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|163/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Garchomp|Earth Power|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|174/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886912
+|switch|p1b: Sneasler|Sneasler, L50, M|84/100
+|turn|10
+|
+|t:|1797886921
+|move|p1b: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|145/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|1/100
+|move|p1a: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|27/187
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|38/187|[from] Grassy Terrain
+|-heal|p1b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|48/100|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1797886930
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|3/187
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Garchomp|Power Gem|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

@@ -27,7 +27,8 @@ const sprite = id => id ? `<img class="sprite" src="https://play.pokemonshowdown
 const spriteFor = name => sprite(toID(name).replace(/^(\w+?)(mega)(x|y|z)?$/, (m, a, b, c) => `${a}-mega${c ? '-' + c : ''}`));
 const showdownSprite = name => {
   // Showdown sprite ids: base-forme (e.g. charizard-megay, basculegion-f).
-  const parts = String(name).toLowerCase().split('-');
+  // A hyphen that is part of the name itself isn't a forme: Ho-Oh is hooh.
+  const parts = String(name).toLowerCase().replace(/^(ho-oh|porygon-z|nidoran-[fm]|jangmo-o|hakamo-o|kommo-o|ting-lu|chien-pao|wo-chien|chi-yu)(?![a-z])/, m => m.replace('-', '')).split('-');
   const base = parts.shift().replace(/[^a-z0-9]/g, '');
   const forme = parts.join('').replace(/[^a-z0-9]/g, '');
   return sprite(forme ? `${base}-${forme}` : base);
@@ -1871,6 +1872,10 @@ function killRust(slot = 0) {
   w?.reject?.(new Error('Stopped'));
 }
 
+/** What answered, for the line under a result: the desktop app's replies name the engine; the browser's don't. */
+const rustWhere = r => r.engine === 'native' ? `Rust, native on ${r.threads} thread${r.threads === 1 ? '' : 's'}`
+  : r.engine === 'wasm' ? 'Rust, as WebAssembly' : 'Rust, running in this tab as WebAssembly';
+
 const rustMs = () => ({ fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000);
 
 /**
@@ -1969,7 +1974,7 @@ async function rustPreview() {
         <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
         ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td><td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
-        <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${(ms / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
+        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
       </div>
       <div>
         <h3>Opponent's likely picks</h3>
@@ -2040,7 +2045,7 @@ async function rustBestMove() {
         <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
         </table>
-        <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
       </div>
       ${oppTop.length ? `<div>
         <h3>Opponent's likely plays</h3>

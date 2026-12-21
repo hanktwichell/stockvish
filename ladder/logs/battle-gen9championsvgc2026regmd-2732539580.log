@@ -1,0 +1,158 @@
+|t:|1797888622
+|gametype|doubles
+|player|p1|Opponent|102|1258
+|player|p2|Stockvishy|266|1505
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797888625
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797888629
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|159/187
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Rillaboom
+|-status|p1a: Rillaboom|brn
+|move|p1b: Milotic|Ice Beam|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|43/165
+|
+|-heal|p2a: Sneasler|170/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|53/165|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|93/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797888633
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|3/100 brn
+|move|p1a: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|38/187
+|move|p1b: Milotic|Scald|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p2b: Dragapult|63/165|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|9/100 brn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|3/100 brn|[from] brn
+|upkeep
+|
+|t:|1797888635
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|3
+|
+|t:|1797888639
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Dragapult|Draco Meteor|p1a: Incineroar
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Incineroar
+|-damage|p2b: Dragapult|47/165|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Dragapult|57/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888640
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|4
+|
+|t:|1797888644
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Dragapult|Draco Meteor|p1b: Milotic
+|-damage|p1b: Milotic|74/100
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|41/165|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|66/204
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|16/204|[from] Recoil
+|
+|-heal|p2a: Rillaboom|28/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888644
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|switch|p1b: Rillaboom|Rillaboom, L50, M|3/100 brn
+|turn|5
+|
+|t:|1797888647
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|13/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Garchomp|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p1b: Rillaboom|9/100 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|25/204|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|3/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797888649
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy

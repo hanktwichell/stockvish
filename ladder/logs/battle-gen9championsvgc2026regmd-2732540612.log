@@ -1,0 +1,127 @@
+|t:|1797888772
+|gametype|doubles
+|player|p1|Stockvishy|266|1514
+|player|p2|Opponent|cynthia-gen4|1427
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797888776
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797888780
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|188/204
+|move|p1b: Dragapult|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2a: Raichu
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Primarina|Moonblast|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-heal|p1a: Rillaboom|200/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888782
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1797888785
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Garchomp|Dragon Pulse|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|62/100
+|-damage|p1a: Rillaboom|175/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|187/204|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|68/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797888787
+|move|p2b: Rillaboom|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|154/183
+|cant|p1b: Garchomp|flinch
+|move|p2a: Regidrago|Dragon Energy|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Rillaboom|26/204
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|42/100
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Regidrago|48/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797888789
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|4
+|
+|t:|1797888791
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-heal|p2a: Regidrago|54/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797888793
+|move|p2a: Regidrago|Dragon Pulse|p1a: Incineroar
+|-damage|p1a: Incineroar|26/172
+|-damage|p2a: Regidrago|44/100|[from] item: Life Orb
+|move|p1a: Incineroar|Throat Chop|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Primarina|Hyper Voice|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Opponent
