@@ -1,0 +1,233 @@
+|t:|1797816196
+|gametype|doubles
+|player|p1|Opponent|1|1515
+|player|p2|Stockvishy|101|1426
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797816198
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797816201
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797816203
+|move|p1b: Whimsicott|Encore|p2a: Rillaboom
+|-start|p2a: Rillaboom|Encore
+|move|p2a: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2a: Rillaboom
+|move|p1a: Metagross|Psychic Fangs|p2b: Milotic
+|-damage|p2b: Milotic|90/202
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|140/202|[from] item: Sitrus Berry
+|move|p2b: Milotic|Ice Beam|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|12/100
+|
+|-heal|p1b: Whimsicott|18/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|152/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797816206
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Metagross|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|41/210
+|
+|-heal|p1b: Whimsicott|24/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|54/210|[from] Grassy Terrain
+|-heal|p2b: Milotic|164/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797816208
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1b: Whimsicott|Moonblast|p2a: Basculegion
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1a: Metagross|Psychic Fangs|p2b: Rillaboom
+|-damage|p2b: Rillaboom|68/207
+|
+|-heal|p1b: Whimsicott|29/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|80/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816211
+|switch|p2a: Milotic|Milotic, L50, F|164/202
+|turn|5
+|
+|t:|1797816213
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Rillaboom|U-turn|p1b: Regidrago
+|-damage|p1b: Regidrago|69/100
+|
+|t:|1797816214
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155|[from] U-turn
+|move|p2a: Milotic|Scald|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-heal|p1b: Regidrago|75/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|176/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797816216
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797816218
+|move|p2b: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Regidrago
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Metagross|Psychic Fangs|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Milotic|Scald|p1a: Metagross
+|-damage|p1a: Metagross|69/100
+|
+|upkeep
+|
+|t:|1797816219
+|switch|p2b: Rillaboom|Rillaboom, L50, M|80/207
+|switch|p1b: Whimsicott|Whimsicott, L50, F|29/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1797816221
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-crit|p1a: Metagross
+|-damage|p1a: Metagross|60/100
+|cant|p1a: Metagross|flinch
+|move|p2a: Milotic|Icy Wind|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|54/100
+|-unboost|p1a: Metagross|spe|1
+|
+|-heal|p1b: Whimsicott|35/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|92/207|[from] Grassy Terrain
+|-heal|p1a: Metagross|60/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|188/202|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797816223
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Rillaboom|Grassy Glide|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|1/100
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-damage|p2a: Milotic|76/202
+|move|p2a: Milotic|Scald|p1a: Metagross
+|-damage|p1a: Metagross|28/100
+|
+|-heal|p1b: Whimsicott|7/100|[from] Grassy Terrain
+|-heal|p1a: Metagross|34/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|104/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|88/202|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797816225
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Whimsicott|Encore|p2b: Rillaboom
+|-start|p2b: Rillaboom|Encore
+|move|p2b: Rillaboom|Grassy Glide|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p1a: Metagross|40/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|116/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|100/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816225
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Rillaboom|atk|1
+|turn|11
+|
+|t:|1797816228
+|move|p2b: Rillaboom|Grassy Glide|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|87/100
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p1b: Incineroar|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Incineroar|68/100|[from] Recoil
+|
+|win|Opponent
