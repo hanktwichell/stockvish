@@ -1,0 +1,143 @@
+|t:|1797846502
+|gametype|doubles
+|player|p1|Stockvishy|266|1532
+|player|p2|Opponent|266|1499
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797846507
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1797846518
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Basculegion|71/100|[from] Recoil
+|move|p2a: Froslass|Blizzard|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797846520
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1797846535
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Garchomp|Power Gem|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797846553
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|move|p1b: Garchomp|Draco Meteor|p2a: Froslass
+|-damage|p2a: Froslass|24/100
+|-unboost|p1b: Garchomp|spa|2
+|move|p2a: Froslass|Blizzard|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Sneasler|114/187
+|-damage|p1b: Garchomp|39/183
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|54/187
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797846569
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Froslass|Blizzard|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|159/205
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797846587
+|move|p1b: Basculegion|Aqua Jet|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|none
+|upkeep
+|
+|t:|1797846588
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, M|39/183
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|6
+|
+|t:|1797846597
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|88/100
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1797846599
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Opponent

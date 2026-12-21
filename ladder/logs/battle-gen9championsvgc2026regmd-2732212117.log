@@ -1,0 +1,147 @@
+|t:|1797829628
+|gametype|doubles
+|player|p1|Opponent|1|1674
+|player|p2|Stockvishy|266|1572
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797829630
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797829635
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|65/137
+|-damage|p2b: Kingambit|144/207
+|-unboost|p2a: Raichu|accuracy|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797829638
+|move|p1a: Golisopod|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Basculegion|Muddy Water|p2b: Kingambit
+|-damage|p2b: Kingambit|62/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|65/100
+|
+|upkeep
+|
+|t:|1797829640
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797829643
+|move|p2a: Glimmora|Power Gem|p1a: Golisopod
+|-damage|p1a: Golisopod|32/100
+|move|p1b: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|34/160
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Golisopod|Iron Head|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1797829646
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|4
+|
+|t:|1797829650
+|move|p1a: Golisopod|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|120/150
+|move|p2a: Ninetales|Blizzard|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Golisopod|17/100
+|-damage|p1b: Basculegion|79/100
+|move|p1b: Basculegion|Ice Beam|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|95/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797829653
+|move|p1a: Golisopod|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|68/150
+|move|p2a: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|11/100
+|move|p1b: Basculegion|Ice Beam|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|40/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797829655
+|move|p1a: Golisopod|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|8/150
+|move|p2a: Ninetales|Blizzard|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Golisopod|2/100
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797829655
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|7
+|
+|t:|1797829657
+|move|p1a: Golisopod|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

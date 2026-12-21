@@ -1,0 +1,151 @@
+|t:|1797860489
+|gametype|doubles
+|player|p1|Opponent|101|1444
+|player|p2|Stockvishy|266|1495
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797860509
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Politoed|Politoed, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Politoed|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1797860519
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Incineroar|Parting Shot|p1b: Politoed
+|-unboost|p1b: Politoed|atk|1
+|-unboost|p1b: Politoed|spa|1
+|
+|t:|1797860522
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183|[from] Parting Shot
+|move|p1b: Politoed|Weather Ball|p2b: Garchomp
+|-damage|p2b: Garchomp|104/183
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797860529
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|143/173
+|move|p1b: Politoed|Weather Ball|p2a: Floette
+|-damage|p2a: Floette|106/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Politoed|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|36/100
+|-damage|p1b: Politoed|35/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|60/100|[from] item: Sitrus Berry
+|move|p2b: Garchomp|Earth Power|p1a: Farigiraf
+|-damage|p1a: Farigiraf|29/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797860536
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Politoed|Weather Ball|p2a: Floette
+|-damage|p2a: Floette|72/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Farigiraf|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797860540
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1797860547
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Drill Run|p2b: Garchomp
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Golisopod|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p2a: Floette|Dazzling Gleam|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Archaludon|26/100
+|-damage|p1b: Golisopod|58/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797860549
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|5
+|
+|t:|1797860555
+|move|p2b: Incineroar|Fake Out|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|53/100
+|cant|p1b: Golisopod|flinch
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Incineroar
+|-damage|p2b: Incineroar|75/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|118/172|[from] item: Sitrus Berry
+|move|p2a: Floette|Dazzling Gleam|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Archaludon|0 fnt
+|-damage|p1b: Golisopod|24/100
+|faint|p1a: Archaludon
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797860558
+|switch|p1a: Farigiraf|Farigiraf, L50, F|29/100
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

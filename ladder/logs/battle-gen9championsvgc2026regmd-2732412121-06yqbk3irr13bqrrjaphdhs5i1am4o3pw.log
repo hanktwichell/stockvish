@@ -1,0 +1,151 @@
+|t:|1797870761
+|gametype|doubles
+|player|p1|Opponent|1|1497
+|player|p2|Stockvishy|266|1595
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Weavile, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Grimmsnarl, L50, M, shiny|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sinistcha, L50, shiny|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797870768
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Weavile|Weavile, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Weavile|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1797870772
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Weavile|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|153/172
+|cant|p2b: Incineroar|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Weavile|[spread] p1a,p1b
+|-supereffective|p1a: Weavile|1
+|-enditem|p1a: Weavile|Focus Sash
+|-damage|p1a: Weavile|1/100
+|-damage|p1b: Sylveon|65/100
+|move|p1b: Sylveon|Hyper Beam|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|-mustrecharge|p1b: Sylveon
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797870774
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|2
+|
+|t:|1797870779
+|move|p1a: Weavile|Psycho Cut|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|31/187
+|move|p2a: Sneasler|Dire Claw|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p2b: Incineroar|Flare Blitz|p1a: Weavile
+|-supereffective|p1a: Weavile|1
+|-damage|p1a: Weavile|0 fnt
+|faint|p1a: Weavile
+|-damage|p2b: Incineroar|152/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797870781
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50, shiny|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|3
+|
+|t:|1797870783
+|move|p1a: Incineroar|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|113/172
+|-damage|p1a: Incineroar|90/100|[from] item: Life Orb
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|8/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|cant|p2b: Incineroar|flinch
+|move|p1b: Sinistcha|Trick Room|p1b: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1b: Sinistcha
+|
+|upkeep
+|turn|4
+|
+|t:|1797870787
+|move|p1a: Incineroar|Flare Blitz|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|35/172
+|-damage|p1a: Incineroar|0 fnt|[from] Recoil
+|faint|p1a: Incineroar
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Incineroar|11/172
+|faint|p2a: Sneasler
+|move|p2b: Incineroar|Throat Chop|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|44/100
+|-start|p1b: Sinistcha|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1797870787
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797870789
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Rillaboom|176/204
+|-heal|p1b: Sinistcha|52/100|[from] drain|[of] p2a: Rillaboom
+|-damage|p2b: Incineroar|0 fnt
+|-heal|p1b: Sinistcha|56/100|[from] drain|[of] p2b: Incineroar
+|faint|p2b: Incineroar
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|12/100
+|-damage|p2a: Rillaboom|150/204|[from] Recoil
+|
+|-heal|p1b: Sinistcha|18/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|162/204|[from] Grassy Terrain
+|-end|p1b: Sinistcha|Throat Chop|[silent]
+|upkeep
+|turn|6
+|
+|t:|1797870794
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|
+|win|Stockvishy

@@ -1,0 +1,153 @@
+|t:|1797883916
+|gametype|doubles
+|player|p1|Opponent|169|1410
+|player|p2|Stockvishy|266|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797883945
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797883955
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Garchomp|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p2a: Dragapult|Draco Meteor|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|
+|t:|1797883956
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|2
+|
+|t:|1797883967
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Floette|[spread] p2a
+|-immune|p2b: Floette
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1797883969
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797883979
+|move|p2a: Rillaboom|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|82/100
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|150/204
+|cant|p1b: Regidrago|flinch
+|move|p2b: Floette|Dazzling Gleam|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Whimsicott|47/100
+|-damage|p1b: Regidrago|15/100
+|
+|-heal|p1a: Whimsicott|53/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|21/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|162/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797883990
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Floette|Dazzling Gleam|p1b: Regidrago|[spread] 
+|-activate|p1a: Whimsicott|move: Protect
+|-activate|p1b: Regidrago|move: Protect
+|
+|-heal|p1a: Whimsicott|59/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|27/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|174/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797884000
+|move|p2a: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|16/100
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|114/204
+|move|p1b: Regidrago|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|5/204
+|move|p2b: Floette|Dazzling Gleam|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Whimsicott
+|faint|p1b: Regidrago
+|
+|-heal|p2a: Rillaboom|17/204|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797884001
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1797884007
+|move|p1b: Basculegion|Aqua Jet|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Floette|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|38/100
+|-unboost|p1b: Basculegion|spa|1
+|
+|-heal|p1b: Basculegion|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797884007
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, M|183/183
+|turn|7
+|
+|t:|1797884010
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p2a: Garchomp|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

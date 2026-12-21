@@ -1,0 +1,214 @@
+|t:|1797832664
+|gametype|doubles
+|player|p1|Stockvishy|266|1478
+|player|p2|Opponent|169|1483
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|teampreview|4
+|
+|t:|1797832669
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797832672
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Rillaboom|Protect|p1b: Rillaboom
+|-singleturn|p1b: Rillaboom|Protect
+|move|p2a: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a
+|-activate|p1b: Rillaboom|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|152/202
+|move|p1a: Incineroar|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|6/100
+|-damage|p1a: Incineroar|106/202|[from] Recoil
+|move|p2b: Kingambit|Low Kick|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|42/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|12/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|54/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797832676
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|92/100
+|move|p1a: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|30/100
+|-damage|p1a: Incineroar|6/202|[from] Recoil
+|move|p2b: Kingambit|Low Kick|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|98/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832678
+|switch|p1a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|3
+|
+|t:|1797832680
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Politoed
+|-crit|p1a: Politoed
+|-damage|p1a: Politoed|53/197
+|-enditem|p1a: Politoed|Sitrus Berry|[eat]
+|-heal|p1a: Politoed|102/197|[from] item: Sitrus Berry
+|move|p1a: Politoed|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|-heal|p1a: Politoed|114/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832680
+|switch|p2b: Froslass|Froslass-Mega, L50, F|12/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|turn|4
+|
+|t:|1797832682
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p2a: Heatran|Heat Wave|p1b: Rillaboom|[spread] p1b
+|-miss|p2a: Heatran|p1a: Politoed
+|-supereffective|p1b: Rillaboom|1
+|-enditem|p1b: Rillaboom|Occa Berry|[eat]
+|-enditem|p1b: Rillaboom|Occa Berry|[weaken]
+|-damage|p1b: Rillaboom|85/207
+|-damage|p2a: Heatran|90/100|[from] item: Life Orb
+|move|p1a: Politoed|Hypnosis|p2a: Heatran
+|-status|p2a: Heatran|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|18/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|96/100 slp|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|97/207|[from] Grassy Terrain
+|-heal|p1a: Politoed|126/197|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797832684
+|switch|p1a: Swampert|Swampert, L50, M|177/177
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|cant|p2a: Heatran|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|24/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|100/100 slp|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|109/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797832688
+|switch|p1b: Politoed|Politoed, L50, F|126/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Ice Punch|p2b: Froslass
+|-resisted|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-curestatus|p2a: Heatran|slp|[msg]
+|move|p2a: Heatran|Earth Power|p1a: Swampert
+|-damage|p1a: Swampert|103/177
+|-damage|p2a: Heatran|90/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832688
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1797832692
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Swampert|Wave Crash|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p1b: Politoed|Hypnosis|p2b: Basculegion|[miss]
+|-miss|p1b: Politoed|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832693
+|switch|p1a: Rillaboom|Rillaboom, L50, M|109/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1797832696
+|move|p1a: Rillaboom|Protect|p1a: Rillaboom
+|-singleturn|p1a: Rillaboom|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|move|p2a: Heatran|Flash Cannon|p1a: Rillaboom
+|-activate|p1a: Rillaboom|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Heatran|96/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|121/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797832700
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

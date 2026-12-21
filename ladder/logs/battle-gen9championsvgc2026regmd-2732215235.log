@@ -1,0 +1,142 @@
+|t:|1797830319
+|gametype|doubles
+|player|p1|Opponent|1|1589
+|player|p2|Stockvishy|266|1681
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797830322
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797830325
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|50/100g
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|46/100
+|move|p1b: Indeedee|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797830329
+|move|p1b: Indeedee|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Basculegion|15/100|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797830331
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1797830333
+|move|p2b: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Archaludon|62/100
+|-damage|p1b: Indeedee|14/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Glimmora|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797830333
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|4
+|
+|t:|1797830336
+|move|p1a: Pelipper|Muddy Water|p2a: Glimmora|[spread] p2a
+|-miss|p1a: Pelipper|p2b: Ninetales
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1b: Indeedee|Psychic|p2b: Ninetales
+|-damage|p2b: Ninetales|77/150
+|-unboost|p2b: Ninetales|spd|1
+|move|p2b: Ninetales|Freeze-Dry|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-enditem|p1a: Pelipper|Focus Sash
+|-damage|p1a: Pelipper|1/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797830337
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797830339
+|move|p1b: Indeedee|Helping Hand|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797830341
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Iron Head|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|win|Stockvishy

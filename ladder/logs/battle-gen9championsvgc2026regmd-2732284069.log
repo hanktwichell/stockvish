@@ -1,0 +1,185 @@
+|t:|1797847437
+|gametype|doubles
+|player|p1|Stockvishy|266|1451
+|player|p2|Opponent|102|1551
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797847440
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797847446
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Gunk Shot|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|123/183
+|move|p2a: Salamence|Hyper Voice|p1b: Garchomp|[spread] p1a,p1b
+|-damage|p1a: Incineroar|91/172
+|-damage|p1b: Garchomp|39/183
+|move|p1a: Incineroar|Parting Shot|p2a: Salamence
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2a: Salamence|spa|1
+|
+|t:|1797847449
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|
+|-heal|p1b: Garchomp|50/183|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797847452
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|69/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|17/187
+|
+|-heal|p1a: Sneasler|28/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797847457
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Garchomp
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p1a: Sneasler|39/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797847459
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|turn|4
+|
+|t:|1797847465
+|switch|p1a: Incineroar|Incineroar, L50, M|91/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|39/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Salamence|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|40/172
+|-damage|p1b: Rillaboom|124/204
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|83/172|[from] item: Sitrus Berry
+|
+|-heal|p2b: Sneasler|45/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|93/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|136/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797847471
+|move|p1a: Incineroar|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|57/100
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Incineroar
+|cant|p2a: Salamence|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2a: Salamence
+|-resisted|p2a: Salamence|2
+|-damage|p2a: Salamence|39/100
+|-damage|p1b: Rillaboom|126/204|[from] Recoil
+|
+|-heal|p2b: Sneasler|50/100g|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|138/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797847471
+|switch|p1a: Sneasler|Sneasler, L50, F|39/187
+|turn|6
+|
+|t:|1797847475
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|48/204
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797847476
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1797847478
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|80/100
+|move|p2a: Salamence|Hyper Voice|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

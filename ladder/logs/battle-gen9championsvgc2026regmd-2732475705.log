@@ -1,0 +1,184 @@
+|t:|1797879598
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1495
+|player|p2|Stockvishy|266|1520
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797879602
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797879605
+|move|p1a: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|189/204
+|move|p2b: Dragapult|Draco Meteor|p1a: Raichu|[miss]
+|-miss|p2b: Dragapult|p1a: Raichu
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Primarina|Moonblast|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|-heal|p2a: Rillaboom|201/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797879607
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797879610
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Rillaboom|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797879611
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797879613
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|62/100
+|-damage|p2a: Rillaboom|179/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|68/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|191/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797879615
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|160/187
+|move|p2a: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|77/100
+|cant|p2b: Sneasler|flinch
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|82/204
+|-damage|p2b: Sneasler|7/187
+|-damage|p1b: Regidrago|67/100|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|18/187|[from] Grassy Terrain
+|-heal|p1b: Regidrago|73/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|74/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|94/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797879617
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|54/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Regidrago|63/100|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|29/187|[from] Grassy Terrain
+|-heal|p1b: Regidrago|70/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|60/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797879618
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|6
+|
+|t:|1797879620
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Rillaboom
+|move|p2a: Garchomp|Dragon Pulse|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|
+|t:|1797879621
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|turn|7
+|
+|t:|1797879623
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Garchomp|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|turn|8
+|
+|t:|1797879625
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Garchomp|Earth Power|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797879627
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Raichu
+|
+|win|Stockvishy

@@ -1,0 +1,129 @@
+|t:|1797859199
+|gametype|doubles
+|player|p1|Opponent|1|1648
+|player|p2|Stockvishy|266|1518
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797859202
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797859206
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Metagross
+|-damage|p1b: Metagross|50/100y
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Metagross|Psychic Fangs|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|upkeep
+|
+|t:|1797859209
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|turn|2
+|
+|t:|1797859212
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Glimmora|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|34/204
+|move|p2b: Floette|Dazzling Gleam|p1a: Whimsicott|[spread] p1a,p1b
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Whimsicott|11/100
+|-damage|p1b: Glimmora|65/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Glimmora|[miss]
+|-miss|p2a: Rillaboom|p1b: Glimmora
+|
+|-heal|p1a: Whimsicott|17/100|[from] Grassy Terrain
+|-heal|p1b: Glimmora|71/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|46/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797859214
+|move|p2a: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Glimmora|Sludge Bomb|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|35/173
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1b: Glimmora|77/100|[from] Grassy Terrain
+|-heal|p2b: Floette|45/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|58/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797859214
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1797859216
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p1b: Glimmora|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Glimmora|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797859218
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|5
+|
+|t:|1797859221
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Basculegion
+|-damage|p2a: Basculegion|99/205
+|move|p1b: Glimmora|Power Gem|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

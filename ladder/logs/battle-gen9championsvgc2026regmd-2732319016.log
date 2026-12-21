@@ -1,0 +1,127 @@
+|t:|1797855295
+|gametype|doubles
+|player|p1|Opponent|169|1677
+|player|p2|Stockvishy|266|1752
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797855307
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|1
+|
+|t:|1797855328
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Regidrago|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Basculegion
+|move|p1a: Sneasler|Gunk Shot|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797855330
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|2
+|
+|t:|1797855332
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|91/187
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Garchomp|Draco Meteor|p1b: Farigiraf|[miss]
+|-miss|p2b: Garchomp|p1b: Farigiraf
+|move|p2a: Sneasler|Dire Claw|p1b: Farigiraf
+|-damage|p1b: Farigiraf|55/100
+|-status|p1b: Farigiraf|par
+|
+|upkeep
+|turn|3
+|
+|t:|1797855336
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Sneasler
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797855339
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797855343
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p2b: Garchomp|Draco Meteor|p1a: Charizard
+|-damage|p1a: Charizard|39/100
+|-unboost|p2b: Garchomp|spa|2
+|move|p1b: Farigiraf|Psyshock|p2b: Garchomp
+|-damage|p2b: Garchomp|126/183
+|
+|upkeep
+|turn|5
+|
+|t:|1797855345
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|cant|p1b: Farigiraf|par
+|move|p2b: Garchomp|Power Gem|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797855347
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797855350
+|move|p1a: Regidrago|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Opponent

@@ -1,0 +1,162 @@
+|t:|1797829973
+|gametype|doubles
+|player|p1|Opponent|170|1671
+|player|p2|Stockvishy|266|1592
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797829979
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797829996
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|138/150
+|cant|p2a: Ninetales|flinch
+|move|p1a: Gholdengo|Shadow Ball|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797830016
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Raichu
+|-activate|p1b: Raichu|ability: Lightning Rod
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|82/100
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797830039
+|move|p2b: Raichu|Zap Cannon|p1b: Raichu
+|-activate|p1b: Raichu|ability: Lightning Rod
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|move|p2a: Ninetales|Blizzard|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|65/100
+|-damage|p1b: Raichu|47/100
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|53/137
+|move|p1a: Gholdengo|Make It Rain|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|2
+|-resisted|p2b: Raichu|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Ninetales
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797830041
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|4
+|
+|t:|1797830046
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Gholdengo|Make It Rain|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|153/207
+|-damage|p2b: Staraptor|42/189
+|-unboost|p1a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797830051
+|switch|p1a: Raichu|Raichu, L50, M|47/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Staraptor|Close Combat|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|81/100
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1797830051
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|6
+|
+|t:|1797830055
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/207
+|-damage|p1a: Incineroar|75/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|38/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|62/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1797830058
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

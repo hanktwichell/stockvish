@@ -1,0 +1,232 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732303615",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T11:19:42.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732303615",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1546,
+  "ratingAfter": 1556,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Wood Hammer",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1352,
+  "preview": [
+   "Glalie",
+   "Tatsugiri-Stretchy",
+   "Dondozo",
+   "Regieleki",
+   "Metagross",
+   "Lucario"
+  ],
+  "brought": [
+   "Glalie",
+   "Tatsugiri-Stretchy",
+   "Dondozo",
+   "Regieleki"
+  ],
+  "leads": [
+   "Glalie",
+   "Tatsugiri-Stretchy"
+  ],
+  "revealed": [
+   {
+    "species": "Glalie",
+    "moves": [],
+    "item": "Glalitite",
+    "ability": null,
+    "mega": "Glalie-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri-Stretchy",
+    "moves": [
+     "Endure"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Wave Crash"
+    ],
+    "item": "Weakness Policy",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regieleki",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3426",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.849",
+    "oppbring {\"mons\":[{\"name\":\"Glalie\",\"lead\":0.391,\"bring\":0.645},{\"name\":\"Tatsugiri-Stretchy\",\"lead\":0.394,\"bring\":0.763},{\"name\":\"Dondozo\",\"lead\":0.338,\"bring\":0.782},{\"name\":\"Regieleki\",\"lead\":0.363,\"bring\":0.809},{\"name\":\"Metagross\",\"lead\":0.211,\"bring\":0.417},{\"name\":\"Lucario\",\"lead\":0.302,\"bring\":0.584}],\"leads\":[{\"lead\":[\"Glalie\",\"Tatsugiri-Stretchy\"],\"p\":0.123},{\"lead\":[\"Glalie\",\"Regieleki\"],\"p\":0.103},{\"lead\":[\"Glalie\",\"Dondozo\"],\"p\":0.085},{\"lead\":[\"Tatsugiri-Stretchy\",\"Dondozo\"],\"p\":0.074},{\"lead\":[\"Tatsugiri-Stretchy\",\"Regieleki\"],\"p\":0.073}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3426",
+     "p": 0.883
+    },
+    {
+     "choice": "team 3456",
+     "p": 0.115
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 57077 rows 78 cols 54 dets 4 value 0.725 time 2013 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.542
+    },
+    {
+     "choice": "move 1 1, move 3",
+     "p": 0.202
+    },
+    {
+     "choice": "switch 3, move 2 2",
+     "p": 0.143
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.111
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 85910 rows 62 cols 6 dets 4 value 0.882 time 2004 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.930",
+    "sims 96787 rows 62 cols 6 dets 4 value 0.999 time 2003 human 0.837"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.930",
+    "sims 146868 rows 28 cols 6 dets 4 value 1.000 time 2001 human 0.837"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

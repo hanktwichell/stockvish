@@ -1,0 +1,154 @@
+|t:|1797886443
+|gametype|doubles
+|player|p1|Opponent|dancer|1404
+|player|p2|Stockvishy|266|1520
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sableye, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797886500
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sataint|Sableye, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Sataint|atk|1
+|turn|1
+|
+|t:|1797886505
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797886519
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sataint|Disable|p2b: Sneasler
+|-start|p2b: Sneasler|Disable|Close Combat
+|cant|p2b: Sneasler|Disable|Close Combat
+|move|p2a: Floette|Dazzling Gleam|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: Sataint|1
+|-damage|p1a: Heatran|89/100
+|-damage|p1b: Sataint|0 fnt
+|faint|p1b: Sataint
+|move|p1a: Heatran|Magma Storm|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|62/173
+|-activate|p2a: Floette|move: Magma Storm|[of] p1a: Heatran
+|
+|-damage|p2a: Floette|41/173|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|
+|t:|1797886524
+|switch|p1b: Golisopod|Golisopod, L50, M, shiny|100/100
+|turn|3
+|
+|t:|1797886552
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M, shiny
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Floette|Dazzling Gleam|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Heatran|79/100
+|-damage|p1b: Golisopod|80/100
+|move|p1a: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|36/172
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|-heal|p1b: Golisopod|90/100|[from] drain|[of] p2b: Incineroar
+|faint|p2b: Incineroar
+|
+|-damage|p2a: Floette|20/173|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|
+|t:|1797886554
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797886569
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|54/100
+|move|p1b: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|78/187
+|
+|-damage|p2a: Floette|0 fnt|[from] move: Magma Storm|[partiallytrapped]
+|faint|p2a: Floette
+|upkeep
+|
+|t:|1797886569
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797886593
+|switch|p1a: Renée Fleming|Primarina, L50, F, shiny|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|9/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Rillaboom|High Horsepower|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|-heal|p2b: Sneasler|89/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886602
+|switch|p1b: Heatran|Heatran, L50, F|79/100
+|turn|6
+|
+|t:|1797886607
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p2a: Rillaboom|Wood Hammer|p1a: Renée Fleming
+|-supereffective|p1a: Renée Fleming|1
+|-damage|p1a: Renée Fleming|0 fnt
+|faint|p1a: Renée Fleming
+|-damage|p2a: Rillaboom|148/204|[from] Recoil
+|
+|win|Stockvishy

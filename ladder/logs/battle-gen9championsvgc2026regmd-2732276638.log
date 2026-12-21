@@ -1,0 +1,138 @@
+|t:|1797845651
+|gametype|doubles
+|player|p1|Opponent|1|1685
+|player|p2|Stockvishy|266|1522
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797845654
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797845658
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797845662
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|75/205
+|move|p2b: Basculegion|Wave Crash|p1b: Golisopod
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|2/100
+|-damage|p2b: Basculegion|16/205|[from] Recoil
+|move|p1a: Pelipper|Hurricane|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797845665
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1797845669
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p2a: Incineroar|Fake Out|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797845669
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797845672
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Basculegion|71/100|[from] Recoil
+|move|p1a: Pelipper|Muddy Water|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797845672
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|5
+|
+|t:|1797845675
+|move|p1b: Basculegion|Wave Crash|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1b: Basculegion|42/100|[from] Recoil
+|move|p2a: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|56/100
+|-damage|p1b: Basculegion|16/100
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797845677
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|
+|win|Opponent

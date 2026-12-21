@@ -1,0 +1,245 @@
+|t:|1797865601
+|gametype|doubles
+|player|p1|Opponent|2|1613
+|player|p2|Stockvishy|266|1795
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797865667
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|1
+|
+|t:|1797865682
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797865698
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-status|p1a: Dondozo|brn
+|move|p1a: Dondozo|Order Up|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|55/165
+|-boost|p1a: Dondozo|spe|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|40/100 brn
+|-damage|p2b: Rillaboom|154/204|[from] Recoil
+|
+|-heal|p2a: Dragapult|65/165|[from] Grassy Terrain
+|-heal|p1a: Dondozo|47/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|53/100 brn|[from] item: Leftovers
+|-heal|p2b: Rillaboom|166/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|47/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797865713
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2a: Dragapult|75/165|[from] Grassy Terrain
+|-heal|p1a: Dondozo|53/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|59/100 brn|[from] item: Leftovers
+|-heal|p2b: Rillaboom|178/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|53/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797865728
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Grassy Glide|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|29/100 brn
+|move|p1a: Dondozo|Order Up|p2a: Sneasler
+|-damage|p2a: Sneasler|122/187
+|-boost|p1a: Dondozo|spe|1
+|
+|-heal|p2a: Sneasler|133/187|[from] Grassy Terrain
+|-heal|p1a: Dondozo|35/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|41/100 brn|[from] item: Leftovers
+|-heal|p2b: Rillaboom|190/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|35/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797865744
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2a: Sneasler|144/187|[from] Grassy Terrain
+|-heal|p1a: Dondozo|41/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|47/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|41/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797865759
+|switch|p2a: Rillaboom|Rillaboom, L50, F|190/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Dondozo|Earthquake|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|179/204
+|-damage|p2b: Floette|152/173
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1a: Dondozo|47/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|54/100 brn|[from] item: Leftovers
+|-heal|p2b: Floette|162/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|191/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|47/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797865774
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1a: Dondozo|54/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|60/100 brn|[from] item: Leftovers
+|-heal|p2b: Floette|172/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|203/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|54/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797865789
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1a: Dondozo|60/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|66/100 brn|[from] item: Leftovers
+|-heal|p2b: Floette|173/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|60/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797865805
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Dondozo|Wave Crash|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|5/100 brn
+|-damage|p2a: Rillaboom|158/204|[from] Recoil
+|
+|-heal|p1a: Dondozo|12/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|18/100 brn|[from] item: Leftovers
+|-heal|p2a: Rillaboom|170/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|12/100 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797865819
+|switch|p2a: Dragapult|Dragapult, L50, M|75/165
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Floette|Dazzling Gleam|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2a: Dragapult|85/165|[from] Grassy Terrain
+|-heal|p1a: Dondozo|18/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|24/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|18/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1797865833
+|move|p2a: Dragapult|Shadow Ball|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2a: Dragapult|69/165|[from] item: Life Orb
+|move|p2b: Floette|Dazzling Gleam|p1b: tatsugiristretchy
+|-supereffective|p1b: tatsugiristretchy|1
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|
+|upkeep
+|
+|t:|1797865846
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Flamigo|Flamigo, L50, F|100/100
+|-copyboost|p1a: Flamigo|p1b: Regidrago|[from] ability: Costar
+|turn|12
+|
+|t:|1797865858
+|move|p1b: Regidrago|Dragon Energy|p2a: Dragapult|[spread] p2a
+|-immune|p2b: Floette
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p1a: Flamigo|Brave Bird|p2b: Floette
+|-damage|p2b: Floette|67/173
+|-damage|p1a: Flamigo|77/100|[from] Recoil
+|move|p2b: Floette|Dazzling Gleam|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Flamigo|1
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Flamigo|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Flamigo
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

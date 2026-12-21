@@ -1,0 +1,217 @@
+|t:|1797830114
+|gametype|doubles
+|player|p1|Opponent|170|1687
+|player|p2|Stockvishy|266|1617
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797830119
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797830146
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|73/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797830165
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|155/207
+|-damage|p2b: Staraptor|118/189
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Pelipper|Hurricane|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|14/189
+|-start|p2b: Staraptor|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797830165
+|switch|p1b: Swampert|Swampert, L50, M|100/100
+|turn|3
+|
+|t:|1797830180
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|detailschange|p1b: Swampert|Swampert-Mega, L50, M
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Swampert
+|-damage|p1b: Swampert|47/100
+|move|p1b: Swampert|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|41/207
+|-damage|p1b: Swampert|27/100|[from] Recoil
+|move|p1a: Pelipper|Hurricane|p2b: Ninetales
+|-crit|p2b: Ninetales
+|-damage|p2b: Ninetales|38/150
+|-start|p2b: Ninetales|confusion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797830185
+|move|p1b: Swampert|Protect|p1b: Swampert
+|-singleturn|p1b: Swampert|Protect
+|-activate|p2b: Ninetales|confusion
+|-damage|p2b: Ninetales|23/150|[from] confusion
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Swampert
+|-activate|p1b: Swampert|move: Protect
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797830190
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|-activate|p2b: Ninetales|confusion
+|move|p2b: Ninetales|Freeze-Dry|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797830194
+|switch|p1a: Swampert|Swampert-Mega, L50, M|27/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Archaludon
+|-damage|p1b: Archaludon|69/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Flash Cannon|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797830196
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|7
+|
+|t:|1797830199
+|switch|p1a: Pelipper|Pelipper, L50, M|73/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Glimmora|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|27/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797830199
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|14/189
+|turn|8
+|
+|t:|1797830203
+|switch|p1a: Swampert|Swampert-Mega, L50, M|27/100
+|move|p2a: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Archaludon
+|move|p2b: Glimmora|Power Gem|p1a: Swampert
+|-resisted|p1a: Swampert|1
+|-damage|p1a: Swampert|8/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797830204
+|switch|p1b: Pelipper|Pelipper, L50, M|73/100
+|turn|9
+|
+|t:|1797830209
+|move|p1b: Pelipper|Protect|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Protect
+|move|p1a: Swampert|Ice Punch|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Glimmora|Power Gem|p1a: Swampert
+|-resisted|p1a: Swampert|1
+|-crit|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1797830212
+|move|p1b: Pelipper|Protect||[still]
+|-fail|p1b: Pelipper
+|move|p2b: Glimmora|Power Gem|p1b: Pelipper
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|win|Stockvishy

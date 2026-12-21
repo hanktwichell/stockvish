@@ -1,0 +1,244 @@
+|t:|1797831916
+|gametype|doubles
+|player|p1|Stockvishy|266|1581
+|player|p2|Opponent|1|1663
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1797831919
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1797831923
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1a: Swampert|[spread] p1a,p1b
+|-damage|p1a: Swampert|96/177
+|-damage|p1b: Rillaboom|87/207
+|move|p1a: Swampert|High Horsepower|p2b: Indeedee
+|-damage|p2b: Indeedee|40/100
+|
+|-heal|p1a: Swampert|107/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|99/207|[from] Grassy Terrain
+|-heal|p2b: Indeedee|46/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797831927
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|81/100
+|cant|p2a: Gardevoir|flinch
+|move|p1a: Swampert|High Horsepower|p2b: Basculegion
+|-damage|p2b: Basculegion|28/100
+|
+|-heal|p2b: Basculegion|34/100|[from] Grassy Terrain
+|-heal|p2a: Gardevoir|87/100|[from] Grassy Terrain
+|-heal|p1a: Swampert|118/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|111/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797831931
+|switch|p2a: Indeedee|Indeedee-F, L50, F|46/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797831935
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|111/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Basculegion|Wave Crash|p1a: Swampert
+|-damage|p1a: Swampert|40/177
+|-damage|p2b: Basculegion|21/100|[from] Recoil
+|move|p1a: Swampert|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|16/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-heal|p2b: Basculegion|27/100|[from] Grassy Terrain
+|-heal|p1a: Swampert|51/177|[from] Grassy Terrain
+|-heal|p2a: Archaludon|23/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|29/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|123/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797831938
+|switch|p2a: Indeedee|Indeedee-F, L50, F|46/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Basculegion|Wave Crash|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|-damage|p2b: Basculegion|18/100|[from] Recoil
+|move|p1b: Rillaboom|U-turn|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|6/100
+|
+|t:|1797831940
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202|[from] U-turn
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|
+|upkeep
+|
+|t:|1797831942
+|switch|p1a: Rillaboom|Rillaboom, L50, F|123/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1797831945
+|switch|p2b: Archaludon|Archaludon, L50, F|29/100
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Indeedee|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|48/207
+|move|p1a: Rillaboom|U-turn|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|7/100
+|
+|t:|1797831945
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202|[from] U-turn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|
+|-heal|p2b: Archaludon|35/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|41/100|[from] item: Leftovers
+|-heal|p2a: Indeedee|13/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797831949
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Archaludon|Snarl|p2b: Archaludon|[spread] p2a
+|-activate|p2b: Archaludon|move: Protect
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|move|p1a: Incineroar|Flare Blitz|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-heal|p2b: Archaludon|47/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|53/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797831949
+|switch|p2a: Gardevoir|Gardevoir-Mega, L50, F|87/100
+|turn|8
+|
+|t:|1797831952
+|move|p2a: Gardevoir|Hyper Voice|p1a: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Incineroar|102/202
+|-damage|p1b: Archaludon|113/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Incineroar
+|-damage|p1a: Incineroar|38/202
+|move|p1b: Archaludon|Snarl|p2b: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|75/100
+|-damage|p2b: Archaludon|40/100
+|-unboost|p2a: Gardevoir|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Incineroar|Flare Blitz|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1a: Incineroar|2/202|[from] Recoil
+|
+|-heal|p2b: Archaludon|46/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|52/100|[from] item: Leftovers
+|-heal|p1b: Archaludon|125/197|[from] Grassy Terrain
+|-heal|p1b: Archaludon|137/197|[from] item: Leftovers
+|-heal|p1a: Incineroar|14/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797831953
+|switch|p2a: Basculegion|Basculegion, L50, M|6/100
+|turn|9
+|
+|t:|1797831956
+|move|p2a: Basculegion|Last Respects|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2b: Archaludon|Aura Sphere|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|83/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Snarl|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Archaludon|40/100
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Basculegion
+|
+|-heal|p2b: Archaludon|46/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|52/100|[from] item: Leftovers
+|-heal|p1b: Archaludon|95/197|[from] Grassy Terrain
+|-heal|p1b: Archaludon|107/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797831958
+|switch|p1a: Rillaboom|Rillaboom, L50, F|48/207
+|turn|10
+|
+|t:|1797831960
+|move|p1a: Rillaboom|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|50/100g
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|cant|p2b: Archaludon|flinch
+|move|p1b: Archaludon|Draco Meteor|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|-unboost|p1b: Archaludon|spa|2
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

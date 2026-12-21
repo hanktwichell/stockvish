@@ -1,0 +1,146 @@
+|t:|1797880101
+|gametype|doubles
+|player|p1|Opponent|2|1681
+|player|p2|Stockvishy|266|1574
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797880169
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Flamigo|Flamigo, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-copyboost|p1b: Flamigo|p1a: Heatran|[from] ability: Costar
+|turn|1
+|
+|t:|1797880184
+|move|p2a: Rillaboom|Grassy Glide|p1b: Flamigo
+|-resisted|p1b: Flamigo|1
+|-damage|p1b: Flamigo|71/100
+|move|p2b: Dragapult|Draco Meteor|p1b: Flamigo
+|-damage|p1b: Flamigo|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1b: Flamigo
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2b
+|-miss|p1a: Heatran|p2a: Rillaboom
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|104/165
+|
+|-heal|p2b: Dragapult|114/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797880199
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1797880215
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|-activate|p1a: tatsugiristretchy|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Dragapult|Draco Meteor|p1b: Dondozo
+|-damage|p1b: Dondozo|61/100
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|98/165|[from] item: Life Orb
+|move|p1b: Dondozo|Order Up|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|-boost|p1b: Dondozo|spe|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|11/100
+|-damage|p2a: Rillaboom|162/204|[from] Recoil
+|
+|-heal|p1b: Dondozo|17/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|24/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|174/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797880217
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797880232
+|move|p2a: Rillaboom|Grassy Glide|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2b: Sneasler|Close Combat|p1a: tatsugiristretchy
+|-damage|p1a: tatsugiristretchy|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: tatsugiristretchy
+|
+|-heal|p2a: Rillaboom|186/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797880247
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1797880262
+|detailschange|p1b: Heatran|Heatran-Mega, L50, M
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Rillaboom|198/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797880278
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797880293
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|
+|win|Stockvishy

@@ -1,0 +1,130 @@
+|t:|1797833460
+|gametype|doubles
+|player|p1|Opponent|102|1357
+|player|p2|Stockvishy|266|1494
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F, shiny|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kommo-o, L50, M, shiny|
+|poke|p1|Rillaboom, L50, F, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797833463
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797833465
+|switch|p1a: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p2a: Swampert|High Horsepower|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|72/100
+|move|p2b: Politoed|Hypnosis|p1b: Kommo-o
+|-activate|p1b: Kommo-o|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|78/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797833468
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|move|p1b: Kommo-o|Clangorous Soul|p1b: Kommo-o
+|-boost|p1b: Kommo-o|atk|1
+|-boost|p1b: Kommo-o|def|1
+|-boost|p1b: Kommo-o|spa|1
+|-boost|p1b: Kommo-o|spd|1
+|-boost|p1b: Kommo-o|spe|1
+|-damage|p1b: Kommo-o|67/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|-damage|p1a: Rillaboom|46/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Kommo-o|73/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|79/100|[from] item: Leftovers
+|-heal|p1a: Rillaboom|52/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833470
+|switch|p2b: Gengar|Gengar, L50, M|137/137
+|turn|3
+|
+|t:|1797833472
+|switch|p1a: Gengar|Gengar, L50, F, shiny|100/100
+|move|p1b: Kommo-o|Aura Sphere|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Gengar|Sludge Bomb|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|85/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Kommo-o|85/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|91/100|[from] item: Leftovers
+|-heal|p1a: Gengar|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833473
+|switch|p2a: Swampert|Swampert-Mega, L50, M|177/177
+|turn|4
+|
+|t:|1797833477
+|switch|p1a: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Gengar|atk|1
+|move|p2a: Swampert|High Horsepower|p1b: Kommo-o
+|-damage|p1b: Kommo-o|62/100
+|move|p1b: Kommo-o|Clanging Scales|p2b: Gengar|[spread] p2a,p2b
+|-damage|p2a: Swampert|78/177
+|-damage|p2b: Gengar|0 fnt
+|-start|p1b: Kommo-o|Disable|Clanging Scales|[from] ability: Cursed Body|[of] p2b: Gengar
+|faint|p2b: Gengar
+|-unboost|p1b: Kommo-o|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|89/177|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|68/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|74/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797833481
+|move|p2a: Swampert|Wave Crash|p1b: Kommo-o
+|-resisted|p1b: Kommo-o|1
+|-damage|p1b: Kommo-o|38/100
+|-damage|p2a: Swampert|71/177|[from] Recoil
+|move|p1b: Kommo-o|Aura Sphere|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|
+|win|Opponent

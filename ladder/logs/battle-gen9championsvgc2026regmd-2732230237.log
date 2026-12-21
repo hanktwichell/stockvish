@@ -1,0 +1,191 @@
+|t:|1797833935
+|gametype|doubles
+|player|p1|Stockvishy|266|1489
+|player|p2|Opponent|265|1558
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797833941
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797833966
+|switch|p1b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1a: Gengar|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Staraptor|Brave Bird|p1b: Politoed
+|-damage|p1b: Politoed|113/197
+|-damage|p2a: Staraptor|85/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Politoed|125/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833967
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|2
+|
+|t:|1797833979
+|move|p1a: Gengar|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|22/100
+|move|p2a: Staraptor|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|37/197
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|86/197|[from] item: Sitrus Berry
+|move|p2b: Tyranitar|Rock Slide|p1a: Gengar|[spread] p1a,p1b
+|-damage|p1a: Gengar|77/137
+|-damage|p1b: Politoed|41/197
+|move|p1b: Politoed|Weather Ball|p2a: Staraptor
+|-damage|p2a: Staraptor|8/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Gengar|69/137|[from] Sandstorm
+|-damage|p2a: Staraptor|2/100|[from] Sandstorm
+|-damage|p1b: Politoed|29/197|[from] Sandstorm
+|-heal|p1a: Gengar|77/137|[from] Grassy Terrain
+|-heal|p1b: Politoed|41/197|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797833996
+|switch|p1b: Swampert|Swampert, L50, M|177/177
+|move|p1a: Gengar|Shadow Ball|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Gengar|69/137|[from] Sandstorm
+|-heal|p1a: Gengar|77/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833997
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|turn|4
+|
+|t:|1797834009
+|switch|p1a: Politoed|Politoed, L50, F|41/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2b: Tyranitar|Knock Off|p1b: Swampert
+|-damage|p1b: Swampert|87/177
+|move|p2a: Excadrill|High Horsepower|p1b: Swampert
+|-damage|p1b: Swampert|0 fnt
+|faint|p1b: Swampert
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Politoed|53/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797834013
+|switch|p1b: Gengar|Gengar-Mega, L50, F|77/137
+|turn|5
+|
+|t:|1797834027
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1a: Politoed|Protect|p1a: Politoed
+|-singleturn|p1a: Politoed|Protect
+|move|p2b: Tyranitar|Rock Slide|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Politoed|move: Protect
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|131/207
+|move|p2a: Excadrill|Iron Head|p1a: Politoed
+|-activate|p1a: Politoed|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|143/207|[from] Grassy Terrain
+|-heal|p1a: Politoed|65/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797834037
+|move|p1b: Rillaboom|Fake Out|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|92/100
+|move|p2b: Tyranitar|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Politoed|7/197
+|-damage|p1b: Rillaboom|89/207
+|cant|p2a: Excadrill|flinch
+|move|p1a: Politoed|Weather Ball|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797834043
+|move|p1b: Rillaboom|Protect|p1b: Rillaboom
+|-singleturn|p1b: Rillaboom|Protect
+|move|p1a: Politoed|Protect|p1a: Politoed
+|-singleturn|p1a: Politoed|Protect
+|move|p2b: Tyranitar|Rock Slide|p1b: Rillaboom|[spread] 
+|-activate|p1a: Politoed|move: Protect
+|-activate|p1b: Rillaboom|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797834049
+|move|p2b: Tyranitar|Rock Slide|p1a: Politoed|[spread] p1a,p1b
+|-damage|p1a: Politoed|0 fnt
+|-damage|p1b: Rillaboom|37/207
+|faint|p1a: Politoed
+|cant|p1b: Rillaboom|flinch
+|
+|-weather|none
+|upkeep
+|
+|t:|1797834049
+|switch|p1a: Gengar|Gengar-Mega, L50, F|77/137
+|turn|9
+|
+|t:|1797834054
+|move|p2b: Tyranitar|Rock Slide|p1a: Gengar|[spread] p1a,p1b
+|-damage|p1a: Gengar|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Gengar
+|faint|p1b: Rillaboom
+|
+|win|Opponent

@@ -1,0 +1,173 @@
+|t:|1797856119
+|gametype|doubles
+|player|p1|Opponent|170|1793
+|player|p2|Stockvishy|266|1649
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Meganium, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797856124
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Meganium|Meganium, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797856153
+|switch|p1a: Latias|Latias, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1b: Meganium|Meganium-Mega, L50, F
+|-mega|p1b: Meganium|Meganium|Meganiumite
+|move|p2b: Garchomp|Earth Power|p1a: Latias
+|-immune|p1a: Latias|[from] ability: Levitate
+|move|p1b: Meganium|Weather Ball|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|6/204
+|move|p2a: Rillaboom|High Horsepower|p1a: Latias
+|-immune|p1a: Latias|[from] ability: Levitate
+|
+|-heal|p2a: Rillaboom|18/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797856175
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Garchomp|Draco Meteor|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|move|p1b: Meganium|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|29/187
+|
+|-heal|p2a: Sneasler|40/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797856198
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Meganium
+|-activate|p1b: Meganium|move: Protect
+|move|p2b: Garchomp|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|27/100
+|-unboost|p2b: Garchomp|spa|2
+|
+|-heal|p2a: Sneasler|51/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|33/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797856209
+|switch|p1b: Latias|Latias, L50, F|100/100
+|move|p1a: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Garchomp|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1797856211
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1797856217
+|switch|p2b: Rillaboom|Rillaboom, L50, F|18/204
+|move|p1b: Latias|Protect|p1b: Latias
+|-singleturn|p1b: Latias|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Latias
+|-activate|p1b: Latias|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p2b: Rillaboom|30/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797856217
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, M|183/183
+|turn|6
+|
+|t:|1797856220
+|switch|p1b: Meganium|Meganium-Mega, L50, F|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Meganium
+|-damage|p1b: Meganium|86/100
+|move|p2a: Garchomp|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|58/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|turn|7
+|
+|t:|1797856222
+|move|p1a: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|96/183
+|move|p2a: Garchomp|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|12/100
+|-unboost|p1a: Kingambit|spd|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p1b: Meganium|Solar Beam||[still]
+|-prepare|p1b: Meganium|Solar Beam
+|-activate|p1b: Meganium|ability: Mega Sol
+|-anim|p1b: Meganium|Solar Beam|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|24/183
+|
+|upkeep
+|turn|8
+|
+|t:|1797856226
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Meganium|Solar Beam||[still]
+|-prepare|p1b: Meganium|Solar Beam
+|-activate|p1b: Meganium|ability: Mega Sol
+|-anim|p1b: Meganium|Solar Beam|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797856228
+|move|p1a: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Opponent

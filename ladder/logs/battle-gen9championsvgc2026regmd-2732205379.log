@@ -1,0 +1,132 @@
+|t:|1797828177
+|gametype|doubles
+|player|p1|Opponent|ethan|1403
+|player|p2|Stockvishy|266|1468
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F, shiny|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797828200
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Flamigo|Flamigo, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797828213
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Glimmora|Glimmora-Mega, L50, M
+|-mega|p1b: Glimmora|Glimmora|Glimmoranite
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Glimmora|[spread] p1a
+|-activate|p1b: Glimmora|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|84/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797828236
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|move|p1a: Incineroar|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|109/137
+|cant|p2b: Raichu|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Flamigo|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Flamigo|1
+|-damage|p1a: Incineroar|67/100
+|-enditem|p1b: Flamigo|Focus Sash
+|-damage|p1b: Flamigo|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797828246
+|move|p2b: Raichu|Zap Cannon|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2a: Ninetales|Blizzard|p1b: Flamigo
+|-supereffective|p1b: Flamigo|1
+|-damage|p1b: Flamigo|0 fnt
+|faint|p1b: Flamigo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828250
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p1a: Glimmora|Glimmora-Mega, L50, M|100/100
+|turn|4
+|
+|t:|1797828259
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|16/100
+|-status|p1a: Glimmora|par
+|move|p2a: Ninetales|Freeze-Dry|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828261
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|5
+|
+|t:|1797828276
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Milotic|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|86/100
+|move|p2b: Glimmora|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|50/100y
+|-status|p1b: Milotic|psn
+|move|p1b: Milotic|Scald|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|46/160
+|
+|-weather|none
+|-heal|p1b: Milotic|55/100 psn|[from] item: Leftovers
+|-damage|p1b: Milotic|43/100 psn|[from] psn
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

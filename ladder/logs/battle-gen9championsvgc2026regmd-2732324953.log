@@ -1,0 +1,123 @@
+|t:|1797856507
+|gametype|doubles
+|player|p1|Opponent|102|1712
+|player|p2|Stockvishy|266|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797856511
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797856515
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|174/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Basculegion|Flip Turn|p1b: Sneasler
+|-damage|p1b: Sneasler|54/100
+|
+|t:|1797856517
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|move|p1a: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Floette|119/173
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Sneasler|59/100|[from] Grassy Terrain
+|-heal|p2b: Floette|129/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797856519
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797856521
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Floette|78/173
+|move|p1b: Sneasler|Gunk Shot|p2b: Floette|[miss]
+|-miss|p1b: Sneasler|p2b: Floette
+|move|p2b: Floette|Dazzling Gleam|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Salamence
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Floette|88/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797856521
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1797856523
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|158/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Floette|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|39/100
+|move|p1b: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|20/187
+|
+|-heal|p2a: Sneasler|31/187|[from] Grassy Terrain
+|-heal|p2b: Floette|98/173|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|45/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797856526
+|move|p1a: Rillaboom|Grassy Glide|p2b: Floette
+|-damage|p2b: Floette|28/173
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p2b: Floette|Moonblast|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

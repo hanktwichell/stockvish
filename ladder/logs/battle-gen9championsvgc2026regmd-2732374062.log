@@ -1,0 +1,163 @@
+|t:|1797865137
+|gametype|doubles
+|player|p1|Opponent|2|1654
+|player|p2|Stockvishy|266|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sinistcha, L50|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Kingambit, L50, M, shiny|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797865140
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M, shiny|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797865144
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|171/187
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Incineroar|104/172|[from] Recoil
+|
+|-heal|p2b: Sneasler|182/187|[from] Grassy Terrain
+|-heal|p2a: Incineroar|114/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797865145
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1797865153
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|move|p1a: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|165/187
+|cant|p2b: Sneasler|flinch
+|
+|-heal|p2b: Sneasler|176/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797865156
+|switch|p2b: Incineroar|Incineroar, L50, F|114/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Delphox|atk|1
+|detailschange|p1b: Delphox|Delphox-Mega, L50, F
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Power Gem|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|49/100
+|move|p1b: Delphox|Psychic|p2b: Incineroar
+|-immune|p2b: Incineroar
+|move|p1a: Incineroar|Parting Shot|p2b: Incineroar
+|-unboost|p2b: Incineroar|atk|1
+|-unboost|p2b: Incineroar|spa|1
+|
+|t:|1797865159
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100|[from] Parting Shot
+|
+|-heal|p2b: Incineroar|124/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797865162
+|move|p1a: Sneasler|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|98/172
+|move|p2a: Garchomp|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|38/100
+|move|p1b: Delphox|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|78/183
+|cant|p2b: Incineroar|flinch
+|
+|-heal|p1a: Sneasler|43/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|108/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797865164
+|move|p2a: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Delphox|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p2b: Incineroar|Throat Chop|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|-heal|p2b: Incineroar|118/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797865167
+|switch|p2a: Sneasler|Sneasler, L50, M|176/187
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|6
+|
+|t:|1797865172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Incineroar|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|145/187
+|cant|p2a: Sneasler|flinch
+|
+|-heal|p2a: Sneasler|156/187|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797865174
+|move|p2b: Rillaboom|Grassy Glide|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|84/100
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

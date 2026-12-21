@@ -1,0 +1,213 @@
+|t:|1797837912
+|gametype|doubles
+|player|p1|Opponent|170|1753
+|player|p2|Stockvishy|266|1620
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797837931
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797837952
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|178/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Basculegion|Flip Turn|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|82/100
+|
+|t:|1797837954
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187|[from] Flip Turn
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Primarina|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|151/204
+|-damage|p2b: Sneasler|118/187
+|
+|-heal|p2b: Sneasler|129/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|87/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|163/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797837975
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|5/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|57/187
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|move|p2a: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p2b: Sneasler|68/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|175/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797837976
+|switch|p1b: Gengar|Gengar, L50, M|100/100
+|turn|3
+|
+|t:|1797837991
+|switch|p1a: Kommo-o|Kommo-o, L50, F|100/100
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p2a: Rillaboom|Grassy Glide|p1a: Kommo-o
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|82/100
+|move|p2b: Sneasler|Dire Claw|p1a: Kommo-o
+|-damage|p1a: Kommo-o|40/100
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-immune|p1a: Kommo-o|[from] ability: Soundproof
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Rillaboom|perish3|[silent]
+|-start|p2b: Sneasler|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-heal|p2b: Sneasler|79/187|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|46/100|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|53/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|187/204|[from] Grassy Terrain
+|-start|p2b: Sneasler|perish3
+|-start|p1b: Gengar|perish3
+|-start|p2a: Rillaboom|perish3
+|upkeep
+|turn|4
+|
+|t:|1797837998
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|-heal|p2b: Sneasler|90/187|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|59/100|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|65/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|199/204|[from] Grassy Terrain
+|-start|p2b: Sneasler|perish2
+|-start|p1b: Gengar|perish2
+|-start|p2a: Rillaboom|perish2
+|upkeep
+|turn|5
+|
+|t:|1797838002
+|move|p2b: Sneasler|Close Combat|p1a: Kommo-o
+|-damage|p1a: Kommo-o|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kommo-o
+|move|p1b: Gengar|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|31/204
+|-status|p2a: Rillaboom|psn
+|move|p2a: Rillaboom|High Horsepower|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|5/100
+|
+|-heal|p2b: Sneasler|101/187|[from] Grassy Terrain
+|-heal|p1b: Gengar|11/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|43/204 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|18/204 psn|[from] psn
+|-start|p2b: Sneasler|perish1
+|-start|p1b: Gengar|perish1
+|-start|p2a: Rillaboom|perish1
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797838002
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|6
+|
+|t:|1797838005
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-damage|p2a: Rillaboom|0 fnt|[from] psn
+|faint|p2a: Rillaboom
+|-start|p2b: Sneasler|perish0
+|-start|p1b: Gengar|perish0
+|faint|p2b: Sneasler
+|faint|p1b: Gengar
+|upkeep
+|
+|t:|1797838007
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|7
+|
+|t:|1797838009
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|2/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797838011
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Garchomp|Power Gem|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797838013
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy

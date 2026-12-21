@@ -1,0 +1,207 @@
+|t:|1797835405
+|gametype|doubles
+|player|p1|Opponent|102|1501
+|player|p2|Stockvishy|266|1420
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kommo-o, L50, M, shiny|
+|poke|p1|Rillaboom, L50, F, shiny|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797835408
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797835410
+|switch|p1a: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p2a: Swampert|High Horsepower|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|72/100
+|move|p2b: Politoed|Hypnosis|p1b: Kommo-o
+|-activate|p1b: Kommo-o|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|78/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797835412
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|move|p1b: Kommo-o|Clangorous Soul|p1b: Kommo-o
+|-boost|p1b: Kommo-o|atk|1
+|-boost|p1b: Kommo-o|def|1
+|-boost|p1b: Kommo-o|spa|1
+|-boost|p1b: Kommo-o|spd|1
+|-boost|p1b: Kommo-o|spe|1
+|-damage|p1b: Kommo-o|67/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|-damage|p1a: Rillaboom|47/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Kommo-o|73/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|79/100|[from] item: Leftovers
+|-heal|p1a: Rillaboom|53/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835415
+|switch|p2b: Gengar|Gengar, L50, F|137/137
+|turn|3
+|
+|t:|1797835417
+|switch|p1a: Gengar|Gengar, L50, F, shiny|100/100
+|move|p1b: Kommo-o|Aura Sphere|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Gengar|Shadow Ball|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Kommo-o|85/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|91/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835417
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Swampert|Swampert-Mega, L50, F|177/177
+|turn|4
+|
+|t:|1797835419
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Swampert
+|-damage|p2a: Swampert|163/177
+|cant|p2a: Swampert|flinch
+|move|p1b: Kommo-o|Clanging Scales|p2b: Gengar|[spread] p2a,p2b
+|-damage|p2a: Swampert|64/177
+|-damage|p2b: Gengar|11/137
+|-start|p1b: Kommo-o|Disable|Clanging Scales|[from] ability: Cursed Body|[of] p2b: Gengar
+|-unboost|p1b: Kommo-o|def|1
+|move|p2b: Gengar|Sludge Bomb|p1b: Kommo-o
+|-damage|p1b: Kommo-o|55/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|75/177|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|61/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|67/100|[from] item: Leftovers
+|-heal|p2b: Gengar|19/137|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797835421
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Swampert|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Kommo-o|Aura Sphere|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p2b: Gengar|Sludge Bomb|p1b: Kommo-o
+|-damage|p1b: Kommo-o|27/100
+|
+|-weather|none
+|-heal|p1b: Kommo-o|33/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|39/100|[from] item: Leftovers
+|-heal|p2b: Gengar|27/137|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797835424
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Gengar
+|-immune|p2b: Gengar
+|move|p2b: Gengar|Sludge Bomb|p1b: Kommo-o
+|-activate|p1b: Kommo-o|move: Protect
+|
+|-heal|p1b: Kommo-o|45/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797835426
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Gengar|Sludge Bomb|p1b: Kommo-o
+|-activate|p1b: Kommo-o|move: Protect
+|
+|-heal|p1b: Kommo-o|51/100|[from] item: Leftovers
+|-end|p1b: Kommo-o|Disable
+|upkeep
+|turn|8
+|
+|t:|1797835429
+|switch|p1a: Rillaboom|Rillaboom, L50, F, shiny|53/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Kommo-o|Aura Sphere|p2b: Gengar
+|-immune|p2b: Gengar
+|move|p2b: Gengar|Sludge Bomb|p1b: Kommo-o
+|-damage|p1b: Kommo-o|9/100
+|
+|-heal|p1b: Kommo-o|15/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|21/100|[from] item: Leftovers
+|-heal|p2b: Gengar|35/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|58/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797835431
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|100/100
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p2b: Gengar|Sludge Bomb|p1a: Raichu
+|-damage|p1a: Raichu|30/100
+|
+|-heal|p1b: Kommo-o|27/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|33/100|[from] item: Leftovers
+|-heal|p1a: Raichu|36/100|[from] Grassy Terrain
+|-heal|p2b: Gengar|43/137|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797835433
+|move|p1b: Kommo-o|Clangorous Soul|p1b: Kommo-o
+|-boost|p1b: Kommo-o|atk|1
+|-boost|p1b: Kommo-o|def|1
+|-boost|p1b: Kommo-o|spa|1
+|-boost|p1b: Kommo-o|spd|1
+|-boost|p1b: Kommo-o|spe|1
+|-damage|p1b: Kommo-o|1/100
+|move|p1a: Raichu|Zap Cannon|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|win|Opponent

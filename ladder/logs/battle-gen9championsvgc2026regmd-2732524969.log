@@ -1,0 +1,124 @@
+|t:|1797886521
+|gametype|doubles
+|player|p1|Opponent|265|1341
+|player|p2|Stockvishy|266|1467
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797886524
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Primarina|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797886528
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|185/204
+|move|p2a: Incineroar|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Incineroar|104/172|[from] Recoil
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Primarina|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Rillaboom|139/204
+|faint|p2a: Incineroar
+|
+|-heal|p2b: Rillaboom|151/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886531
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797886533
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a
+|-miss|p1a: Heatran|p2b: Rillaboom
+|-damage|p2a: Floette|121/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Primarina|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Floette|73/173
+|-damage|p2b: Rillaboom|105/204
+|
+|-heal|p2a: Floette|83/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|117/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886534
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1797886536
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Rillaboom|Grassy Glide|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|9/100
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|41/173
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1a: Froslass|[spread] p1a,p1b
+|-damage|p1a: Froslass|5/100
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|11/100|[from] Grassy Terrain
+|-heal|p2a: Floette|51/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886537
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797886539
+|move|p2b: Sneasler|Dire Claw|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|Stockvishy

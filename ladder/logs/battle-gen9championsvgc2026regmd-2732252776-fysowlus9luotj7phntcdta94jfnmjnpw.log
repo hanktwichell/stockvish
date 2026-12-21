@@ -1,0 +1,153 @@
+|t:|1797839693
+|gametype|doubles
+|player|p1|Opponent|170|1453
+|player|p2|Stockvishy|266|1419
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797839715
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Froslass|atk|1
+|turn|1
+|
+|t:|1797839725
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|61/100
+|-damage|p1b: Froslass|59/100
+|move|p1a: Garchomp|Poison Jab|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|101/173
+|-status|p2a: Floette|psn
+|move|p2b: Incineroar|Throat Chop|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Floette|80/173 psn|[from] psn
+|upkeep
+|
+|t:|1797839740
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1797839749
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Dondozo|74/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1b: Dondozo
+|-damage|p1b: Dondozo|48/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|55/100|[from] item: Leftovers
+|-damage|p2a: Floette|59/173 psn|[from] psn
+|upkeep
+|
+|t:|1797839752
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1797839760
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|61/100|[from] item: Leftovers
+|-damage|p2a: Floette|38/173 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797839767
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2a: Floette|Moonblast|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|1
+|-enditem|p1a: Tatsugiri|Focus Sash
+|-damage|p1a: Tatsugiri|1/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Floette|17/173 psn|[from] psn
+|upkeep
+|
+|t:|1797839771
+|switch|p1b: Garchomp|Garchomp, L50, F|61/100
+|turn|5
+|
+|t:|1797839778
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p1b: Garchomp|Rock Tomb|p2b: Basculegion
+|-damage|p2b: Basculegion|151/205
+|-unboost|p2b: Basculegion|spe|1
+|move|p2a: Floette|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|none
+|-damage|p2a: Floette|0 fnt|[from] psn
+|faint|p2a: Floette
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1797839779
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|6
+|
+|t:|1797839789
+|move|p2a: Garchomp|Power Gem|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|win|Stockvishy

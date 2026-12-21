@@ -1,0 +1,204 @@
+|t:|1797854518
+|gametype|doubles
+|player|p1|Opponent|1|1712
+|player|p2|Stockvishy|266|1632
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797854520
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797854525
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Incineroar|Parting Shot|p1b: Golisopod
+|-unboost|p1b: Golisopod|atk|1
+|-unboost|p1b: Golisopod|spa|1
+|
+|t:|1797854527
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Wood Hammer|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|85/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2b: Rillaboom|195/204|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|79/204
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|91/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|97/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|91/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797854530
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Archaludon
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|123/172
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Incineroar|133/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797854531
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797854534
+|switch|p2b: Rillaboom|Rillaboom, L50, F|91/204
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Pelipper|1
+|-damage|p1a: Basculegion|70/100
+|-damage|p1b: Pelipper|50/100y
+|cant|p1a: Basculegion|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|76/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|103/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797854537
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|93/100
+|move|p2a: Sneasler|Dire Claw|p1b: Pelipper
+|-damage|p1b: Pelipper|1/100
+|-status|p1b: Pelipper|slp
+|cant|p1b: Pelipper|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|115/204|[from] Grassy Terrain
+|-heal|p1a: Golisopod|99/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797854540
+|move|p2a: Sneasler|Rock Slide|p1b: Pelipper|[spread] p1a,p1b
+|-supereffective|p1b: Pelipper|1
+|-damage|p1a: Golisopod|86/100
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p2b: Rillaboom|Wood Hammer|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|74/100
+|-damage|p2b: Rillaboom|108/204|[from] Recoil
+|move|p1a: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797854543
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Basculegion|Basculegion, L50, M|76/100
+|turn|6
+|
+|t:|1797854545
+|move|p2a: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Golisopod|86/100
+|-damage|p1b: Basculegion|48/100
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|cant|p1a: Golisopod|flinch
+|
+|upkeep
+|
+|t:|1797854546
+|switch|p2a: Incineroar|Incineroar, L50, F|133/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|turn|7
+|
+|t:|1797854548
+|move|p2b: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|28/100
+|move|p2a: Incineroar|Throat Chop|p1a: Golisopod
+|-damage|p1a: Golisopod|1/100
+|-start|p1a: Golisopod|Throat Chop|[silent]
+|move|p1a: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|48/172
+|-heal|p1a: Golisopod|24/100|[from] drain|[of] p2a: Incineroar
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|91/172|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|8
+|
+|t:|1797854550
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-end|p1a: Golisopod|Throat Chop|[silent]
+|upkeep
+|turn|9
+|
+|t:|1797854552
+|move|p1a: Golisopod|Sucker Punch|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|67/172
+|move|p2b: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Stockvishy

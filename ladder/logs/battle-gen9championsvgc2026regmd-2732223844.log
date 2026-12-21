@@ -1,0 +1,153 @@
+|t:|1797832331
+|gametype|doubles
+|player|p1|Stockvishy|266|1463
+|player|p2|Opponent|265|1589
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Venusaur, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1797832359
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797832378
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Rillaboom|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|95/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Gengar|Shadow Ball|p2b: Archaludon
+|-damage|p2b: Archaludon|59/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Charizard|Weather Ball|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|cant|p2b: Archaludon|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|65/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832380
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|turn|2
+|
+|t:|1797832394
+|move|p1b: Rillaboom|Protect|p1b: Rillaboom
+|-singleturn|p1b: Rillaboom|Protect
+|move|p2a: Charizard|Heat Wave|p1b: Rillaboom|[spread] 
+|-activate|p1b: Rillaboom|move: Protect
+|-miss|p2a: Charizard|p1a: Swampert
+|move|p2b: Archaludon|Snarl|p1a: Swampert|[spread] p1a
+|-activate|p1b: Rillaboom|move: Protect
+|-damage|p1a: Swampert|154/177
+|-unboost|p1a: Swampert|spa|1
+|move|p1a: Swampert|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|27/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|34/100|[from] Grassy Terrain
+|-heal|p1a: Swampert|165/177|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797832411
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Charizard|Weather Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|61/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Swampert|Wave Crash|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|30/100
+|-damage|p1a: Swampert|127/177|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|40/100|[from] Grassy Terrain
+|-heal|p1a: Swampert|138/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832412
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|turn|4
+|
+|t:|1797832424
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p2b: Archaludon|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|125/207
+|move|p1a: Swampert|Ice Punch|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|46/100|[from] Grassy Terrain
+|-heal|p1a: Swampert|149/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|137/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797832439
+|move|p1b: Rillaboom|Protect|p1b: Rillaboom
+|-singleturn|p1b: Rillaboom|Protect
+|move|p2a: Charizard|Weather Ball|p1a: Swampert
+|-resisted|p1a: Swampert|1
+|-damage|p1a: Swampert|68/177
+|move|p2b: Archaludon|Dragon Pulse|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|-weather|none
+|-heal|p2b: Archaludon|52/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|149/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797832449
+|move|p2a: Charizard|Heat Wave|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-enditem|p1b: Rillaboom|Occa Berry|[eat]
+|-enditem|p1b: Rillaboom|Occa Berry|[weaken]
+|-damage|p1b: Rillaboom|19/207
+|move|p2b: Archaludon|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

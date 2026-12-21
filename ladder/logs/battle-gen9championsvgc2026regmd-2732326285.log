@@ -1,0 +1,145 @@
+|t:|1797856775
+|gametype|doubles
+|player|p1|Opponent|266|1537
+|player|p2|Stockvishy|266|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797856784
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797856805
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Incineroar|Flare Blitz|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|upkeep
+|
+|t:|1797856807
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1797856824
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Incineroar|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|52/100
+|-damage|p2a: Incineroar|144/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|58/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|154/172|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797856837
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|116/173
+|-damage|p2b: Sneasler|109/187
+|move|p1b: Staraptor|Close Combat|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|81/173
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|move|p2b: Sneasler|Rock Slide|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Froslass|32/100
+|-damage|p1b: Staraptor|48/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|38/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|120/187|[from] Grassy Terrain
+|-heal|p2a: Floette|91/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797856842
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|39/173
+|-damage|p2b: Sneasler|45/187
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Floette|Moonblast|p1a: Froslass
+|-crit|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|56/187|[from] Grassy Terrain
+|-heal|p2a: Floette|49/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797856843
+|switch|p1a: Staraptor|Staraptor, L50, F|48/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|5
+|
+|t:|1797856847
+|switch|p2b: Incineroar|Incineroar, L50, M|154/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|move|p1a: Staraptor|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|96/172
+|-damage|p1a: Staraptor|38/100|[from] Recoil
+|move|p2a: Floette|Moonblast|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

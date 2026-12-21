@@ -1,0 +1,179 @@
+|t:|1797838222
+|gametype|doubles
+|player|p1|Opponent|1|1692
+|player|p2|Stockvishy|266|1630
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797838226
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797838230
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Garchomp|Earth Power|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|49/183
+|move|p2a: Rillaboom|High Horsepower|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797838233
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Bullet Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|150/204
+|move|p2a: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|49/100
+|
+|-heal|p1b: Metagross|55/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|162/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797838235
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1797838238
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Basculegion|Last Respects|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|move|p1a: Whimsicott|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|127/205
+|
+|-heal|p2b: Basculegion|139/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797838239
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|turn|4
+|
+|t:|1797838241
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|
+|-heal|p2b: Basculegion|151/205|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797838244
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Glimmora
+|-damage|p1b: Glimmora|27/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p1b: Glimmora|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|37/187
+|
+|-heal|p2a: Sneasler|48/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|163/205|[from] Grassy Terrain
+|-heal|p1b: Glimmora|33/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797838247
+|switch|p2b: Rillaboom|Rillaboom, L50, F|162/204
+|-status|p2b: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|
+|-heal|p1b: Glimmora|40/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|174/204 psn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|96/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|149/204 psn|[from] psn
+|upkeep
+|
+|t:|1797838247
+|switch|p2a: Basculegion|Basculegion, L50, M|163/205
+|-status|p2a: Basculegion|psn
+|turn|7
+|
+|t:|1797838249
+|move|p2a: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|47/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|38/100|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|161/204 psn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|43/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|136/204 psn|[from] psn
+|upkeep
+|
+|t:|1797838249
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|8
+|
+|t:|1797838251
+|move|p1a: Kingambit|Sucker Punch|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Kingambit|34/100|[from] item: Life Orb
+|
+|win|Opponent

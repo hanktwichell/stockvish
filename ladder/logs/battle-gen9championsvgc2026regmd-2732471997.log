@@ -1,0 +1,186 @@
+|t:|1797879064
+|gametype|doubles
+|player|p1|Opponent|1|1634
+|player|p2|Stockvishy|266|1495
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797879110
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797879114
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Sneasler|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Sneasler|74/100
+|-damage|p1b: Froslass|55/100
+|move|p1b: Froslass|Blizzard|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|52/204
+|-damage|p2b: Sneasler|91/187
+|move|p2a: Rillaboom|Wood Hammer|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2a: Rillaboom|25/204|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|102/187|[from] Grassy Terrain
+|-heal|p1a: Sneasler|80/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|37/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797879114
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1797879117
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|73/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler|[miss]
+|-miss|p2a: Rillaboom|p1a: Sneasler
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|84/187|[from] Grassy Terrain
+|-heal|p1a: Sneasler|85/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|49/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797879120
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Sneasler|Close Combat|p2a: Dragapult
+|-immune|p2a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797879122
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|4
+|
+|t:|1797879125
+|move|p1b: Kingambit|Sucker Punch|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|37/172
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|13/100
+|-damage|p2b: Incineroar|0 fnt|[from] Recoil
+|faint|p2b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|97/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|18/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797879127
+|switch|p2a: Rillaboom|Rillaboom, L50, F|49/204
+|turn|5
+|
+|t:|1797879129
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|-weather|none
+|-heal|p2a: Rillaboom|61/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|24/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797879131
+|switch|p1a: Sneasler|Sneasler, L50, F|97/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797879133
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Rillaboom|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|55/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797879135
+|switch|p1a: Sneasler|Sneasler, L50, F|97/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797879137
+|move|p1a: Sneasler|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Rillaboom
+|
+|win|Opponent

@@ -1,0 +1,190 @@
+|t:|1797828722
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1491
+|player|p2|Stockvishy|266|1515
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797828726
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1797828728
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|179/189
+|move|p2a: Raichu|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|96/100
+|cant|p2b: Staraptor|flinch
+|cant|p1b: Heatran|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797828730
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Raichu|Focus Blast|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|6/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Heatran|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1797828732
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1797828735
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|5/189
+|-status|p2b: Staraptor|par
+|move|p2a: Glimmora|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|2/100
+|-unboost|p1a: Raichu|spd|1
+|move|p1b: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1797828736
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797828738
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-immune|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797828741
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|5/189 par
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|move|p2b: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Regidrago|19/100
+|-damage|p1b: Golisopod|78/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a
+|-immune|p2b: Ninetales
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Regidrago|10/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828742
+|switch|p2a: Glimmora|Glimmora, L50, F|1/160
+|turn|6
+|
+|t:|1797828744
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Golisopod|First Impression|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Ninetales|Blizzard|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|57/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797828747
+|move|p2b: Ninetales|Freeze-Dry|p1b: Golisopod
+|-supereffective|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p1a: Regidrago|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|88/150
+|-damage|p1a: Regidrago|1/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828748
+|switch|p1b: Heatran|Heatran, L50, M|6/100
+|turn|8
+|
+|t:|1797828750
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Heatran|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1797828752
+|move|p2b: Ninetales|Freeze-Dry|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

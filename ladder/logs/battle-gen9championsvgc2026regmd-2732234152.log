@@ -1,0 +1,156 @@
+|t:|1797834886
+|gametype|doubles
+|player|p1|Opponent|101|1356
+|player|p2|Stockvishy|266|1456
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Scrafty, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797834892
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797834898
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1a: Sneasler|Fake Out|p2b: Politoed
+|-damage|p2b: Politoed|174/197
+|move|p2a: Gengar|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Politoed|186/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797834903
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1797834909
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Charizard|atk|1
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Sneasler|Dire Claw|p2a: Gengar
+|-resisted|p2a: Gengar|2
+|-damage|p2a: Gengar|123/137
+|move|p2a: Gengar|Sludge Bomb|p1b: Charizard
+|-damage|p1b: Charizard|42/100
+|move|p1b: Charizard|Heat Wave|p2a: Gengar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Gengar|5/137
+|-damage|p2b: Incineroar|139/202
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Gengar|13/137|[from] Grassy Terrain
+|-heal|p2b: Incineroar|151/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797834917
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Gengar
+|-resisted|p2a: Gengar|2
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Incineroar|99/202|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Incineroar|111/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797834922
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Politoed|Politoed, L50, F|186/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|4
+|
+|t:|1797834928
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1b: Charizard|Weather Ball|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|move|p1a: Heatran|Earth Power|p2a: Politoed
+|-damage|p2a: Politoed|124/197
+|move|p2a: Politoed|Weather Ball|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Politoed|136/197|[from] Grassy Terrain
+|-heal|p2b: Incineroar|123/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797834934
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1a: Heatran|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|75/197
+|-unboost|p2b: Archaludon|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Politoed|Weather Ball|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|9/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Heatran|15/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|87/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|99/197|[from] item: Leftovers
+|-heal|p2a: Politoed|148/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797834938
+|move|p1a: Heatran|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p2a: Politoed|Weather Ball|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy

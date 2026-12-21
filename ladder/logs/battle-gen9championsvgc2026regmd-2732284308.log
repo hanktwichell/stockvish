@@ -1,0 +1,172 @@
+|t:|1797847496
+|gametype|doubles
+|player|p1|Opponent|cyrus|1427
+|player|p2|Stockvishy|266|1435
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Latias, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797847524
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797847565
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Primarina|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797847568
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1797847589
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797847598
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|turn|3
+|
+|t:|1797847611
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Primarina|Protect||[still]
+|-fail|p1b: Primarina
+|move|p2a: Rillaboom|Grassy Glide|p1a: Regieleki
+|-damage|p1a: Regieleki|20/100y
+|move|p1a: Regieleki|Volt Switch|p2b: Sneasler
+|-damage|p2b: Sneasler|106/187
+|
+|t:|1797847621
+|switch|p1a: Froslass|Froslass, L50, F|100/100|[from] Volt Switch
+|
+|-heal|p2b: Sneasler|117/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797847626
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|128/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797847633
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p2b: Sneasler|Rock Slide|p1a: Froslass|[spread] p1a
+|-miss|p2b: Sneasler|p1b: Primarina
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|61/100
+|move|p1a: Froslass|Blizzard|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|160/205
+|-damage|p2b: Sneasler|40/187
+|move|p1b: Primarina|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Basculegion|127/205
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|139/205|[from] Grassy Terrain
+|-heal|p1a: Froslass|67/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797847633
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1797847643
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|151/205|[from] Grassy Terrain
+|-heal|p1a: Froslass|73/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797847653
+|move|p2a: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2b: Rillaboom|Wood Hammer|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Rillaboom|145/204|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|163/205|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|157/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797847655
+|switch|p1a: Regieleki|Regieleki, L50|20/100y
+|turn|8
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

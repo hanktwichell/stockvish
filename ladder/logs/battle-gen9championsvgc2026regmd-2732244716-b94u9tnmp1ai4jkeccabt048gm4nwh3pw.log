@@ -1,0 +1,170 @@
+|t:|1797837584
+|gametype|doubles
+|player|p1|Opponent|170|1489
+|player|p2|Stockvishy|266|1594
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797837601
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797837611
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|52/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|-heal|p1a: Dondozo|58/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|64/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797837620
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Charizard|Heat Wave|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|133/205
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Basculegion|145/205|[from] Grassy Terrain
+|-heal|p1a: Dondozo|70/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|77/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797837639
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|59/100
+|move|p2a: Basculegion|Wave Crash|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|52/100
+|-damage|p2a: Basculegion|139/205|[from] Recoil
+|move|p1a: Dondozo|Order Up|p2b: Sneasler
+|-damage|p2b: Sneasler|63/187
+|-boost|p1a: Dondozo|atk|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Sneasler|74/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|151/205|[from] Grassy Terrain
+|-heal|p1a: Dondozo|58/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|64/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797837660
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dondozo|Order Up|p2a: Floette
+|-immune|p2a: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Sneasler|85/187|[from] Grassy Terrain
+|-heal|p1a: Dondozo|70/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|77/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797837669
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|61/100
+|-status|p1a: Dondozo|slp
+|cant|p1a: Dondozo|slp
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|11/100 slp
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Sneasler|96/187|[from] Grassy Terrain
+|-heal|p1a: Dondozo|17/100 slp|[from] Grassy Terrain
+|-heal|p1a: Dondozo|23/100 slp|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797837682
+|cant|p1a: Dondozo|slp
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Dondozo
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-weather|none
+|upkeep
+|
+|t:|1797837692
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|7
+|
+|t:|1797837699
+|move|p1b: Tatsugiri|Helping Hand|p1a: Charizard
+|-singleturn|p1a: Charizard|Helping Hand|[of] p1b: Tatsugiri
+|move|p2b: Sneasler|Rock Slide|p1a: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Tatsugiri|60/100
+|faint|p1a: Charizard
+|move|p2a: Floette|Dazzling Gleam|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

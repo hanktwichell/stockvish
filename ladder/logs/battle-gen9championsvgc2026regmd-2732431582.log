@@ -1,0 +1,144 @@
+|t:|1797873476
+|gametype|doubles
+|player|p1|Opponent|miku-ghost|1321
+|player|p2|Stockvishy|266|1510
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797873479
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797873483
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|31/100
+|-damage|p2a: Rillaboom|173/204|[from] Recoil
+|
+|-heal|p1b: Whimsicott|37/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|185/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797873485
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Metagross|Iron Head|p2b: Dragapult
+|-damage|p2b: Dragapult|6/165
+|move|p2b: Dragapult|Shadow Ball|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|10/100
+|-damage|p2b: Dragapult|0 fnt|[from] item: Life Orb
+|faint|p2b: Dragapult
+|move|p2a: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-damage|p2a: Rillaboom|168/204|[from] Recoil
+|
+|-heal|p1a: Metagross|16/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|180/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797873487
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1797873490
+|move|p1a: Metagross|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|4/187
+|move|p1b: Indeedee|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|114/204
+|cant|p2b: Sneasler|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|-damage|p2a: Rillaboom|105/204|[from] Recoil
+|
+|upkeep
+|
+|t:|1797873490
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797873492
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797873493
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|5
+|
+|t:|1797873495
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Garchomp|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Regidrago|80/100|[from] item: Life Orb
+|move|p1b: Indeedee|Psychic|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797873498
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Garchomp|Dragon Pulse|p1b: Indeedee
+|-damage|p1b: Indeedee|55/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|-damage|p1a: Regidrago|70/100|[from] item: Life Orb
+|
+|win|Opponent

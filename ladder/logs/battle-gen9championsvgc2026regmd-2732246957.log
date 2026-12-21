@@ -1,0 +1,143 @@
+|t:|1797838161
+|gametype|doubles
+|player|p1|Opponent|169|1821
+|player|p2|Stockvishy|266|1688
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797838170
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797838176
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|11/100
+|-enditem|p1a: Armarouge|Weakness Policy
+|-boost|p1a: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p2a: Basculegion|Flip Turn|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|83/100
+|
+|t:|1797838179
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|move|p1a: Armarouge|Expanding Force|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|10/173
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797838181
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1797838185
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Basculegion|Flip Turn|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|
+|t:|1797838185
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Salamence|Double-Edge|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Salamence|81/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797838187
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1797838191
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Rillaboom|Fake Out|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Psychic Terrain
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|149/205
+|-status|p2a: Basculegion|slp
+|cant|p2a: Basculegion|slp
+|
+|upkeep
+|turn|4
+|
+|t:|1797838194
+|-curestatus|p2a: Basculegion|slp|[msg]
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Psychic Terrain
+|move|p1a: Sneasler|Throat Chop|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|12/100
+|move|p1b: Indeedee|Psyshock|p2b: Rillaboom
+|-damage|p2b: Rillaboom|144/204
+|
+|upkeep
+|turn|5
+|
+|t:|1797838196
+|switch|p1b: Salamence|Salamence-Mega, L50, F|81/100
+|move|p1a: Sneasler|Throat Chop|p2b: Rillaboom
+|-damage|p2b: Rillaboom|94/204
+|-start|p2b: Rillaboom|Throat Chop|[silent]
+|move|p2b: Rillaboom|High Horsepower|p1b: Salamence
+|-immune|p1b: Salamence
+|
+|upkeep
+|turn|6
+|
+|t:|1797838198
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Salamence|Double-Edge|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Salamence|63/100|[from] Recoil
+|
+|win|Opponent

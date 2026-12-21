@@ -1,0 +1,136 @@
+|t:|1797854986
+|gametype|doubles
+|player|p1|Opponent|266|1567
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797854988
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797855005
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1b: Regidrago
+|move|p2a: Incineroar|Flare Blitz|p1a: Indeedee
+|-damage|p1a: Indeedee|40/100
+|-damage|p2a: Incineroar|144/172|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Incineroar|109/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797855006
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|2
+|
+|t:|1797855015
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|switch|p1a: Metagross|Metagross, L50|100/100
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1797855018
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|turn|3
+|
+|t:|1797855027
+|switch|p1a: Indeedee|Indeedee-F, L50, F|40/100
+|move|p1b: Sneasler|Rock Tomb|p2b: Basculegion
+|-damage|p2b: Basculegion|149/205
+|-unboost|p2b: Basculegion|spe|1
+|move|p2a: Garchomp|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|9/100
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|97/205|[from] Recoil
+|
+|upkeep
+|
+|t:|1797855028
+|switch|p1b: Metagross|Metagross, L50|100/100
+|turn|4
+|
+|t:|1797855036
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Garchomp|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p1b: Metagross|Psychic Fangs|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1797855036
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1797855041
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Garchomp|Earth Power|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797855045
+|move|p2a: Garchomp|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|31/100
+|move|p1b: Metagross|Psychic Fangs|p2b: Rillaboom
+|-damage|p2b: Rillaboom|89/204
+|move|p2b: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|win|Stockvishy

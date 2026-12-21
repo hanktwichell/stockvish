@@ -1,0 +1,210 @@
+|t:|1797876113
+|gametype|doubles
+|player|p1|Opponent|1|1492
+|player|p2|Stockvishy|266|1550
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797876117
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797876122
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|166/204
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Salamence|Hyper Voice|p2b: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|32/204
+|-damage|p2b: Dragapult|65/165
+|
+|-heal|p2b: Dragapult|75/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|44/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797876126
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Dragapult|move: Protect
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|25/187
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler|[miss]
+|-miss|p1b: Rillaboom|p2a: Sneasler
+|
+|-heal|p2a: Sneasler|36/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|85/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797876130
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Rillaboom
+|-status|p1b: Rillaboom|brn
+|move|p1a: Salamence|Hyper Voice|p2b: Dragapult|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p2a: Sneasler|47/187|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|93/100 brn|[from] brn
+|upkeep
+|
+|t:|1797876134
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1797876138
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Garchomp|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|41/100
+|move|p1a: Salamence|Draco Meteor|p2b: Garchomp|[miss]
+|-miss|p1a: Salamence|p2b: Garchomp
+|
+|-heal|p2a: Sneasler|58/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797876139
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797876143
+|move|p2a: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|9/100
+|move|p2b: Garchomp|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Basculegion|Liquidation|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797876144
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|44/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|6
+|
+|t:|1797876149
+|move|p2a: Rillaboom|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|90/100
+|cant|p1a: Incineroar|flinch
+|move|p2b: Garchomp|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|44/100
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Basculegion|50/100g|[from] Grassy Terrain
+|-heal|p1a: Incineroar|96/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797876152
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Incineroar|Parting Shot|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-heal|p1b: Basculegion|56/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|100/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797876156
+|move|p2b: Garchomp|Dragon Pulse|p1a: Incineroar
+|-damage|p1a: Incineroar|65/100
+|move|p1b: Basculegion|Liquidation|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|126/183
+|move|p1a: Incineroar|Flare Blitz|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|75/183
+|-status|p2b: Garchomp|brn
+|-damage|p1a: Incineroar|57/100|[from] Recoil
+|
+|-heal|p1b: Basculegion|62/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|63/100|[from] Grassy Terrain
+|-damage|p2b: Garchomp|64/183 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797876159
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-heal|p1b: Basculegion|68/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|69/100|[from] Grassy Terrain
+|-damage|p2b: Garchomp|53/183 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797876162
+|move|p2b: Garchomp|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|17/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|42/100|[from] item: Sitrus Berry
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Opponent

@@ -1,0 +1,155 @@
+|t:|1797835283
+|gametype|doubles
+|player|p1|Stockvishy|266|1400
+|player|p2|Opponent|102|1544
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, M, shiny|
+|poke|p2|Incineroar, L50, F, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797835287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|177/177
+|switch|p1b: Politoed|Politoed, L50, M|197/197
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1797835290
+|switch|p2a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1a: Swampert|Ice Punch|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|move|p1b: Politoed|Hypnosis|p2a: Rillaboom
+|-status|p2a: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797835293
+|cant|p2a: Rillaboom|slp
+|move|p1a: Swampert|Ice Punch|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|39/100 slp
+|move|p2b: Kommo-o|Aura Sphere|p1a: Swampert
+|-damage|p1a: Swampert|116/177
+|move|p1b: Politoed|Hypnosis|p2b: Kommo-o|[miss]
+|-miss|p1b: Politoed|p2b: Kommo-o
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|127/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|44/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797835295
+|-curestatus|p2a: Rillaboom|slp|[msg]
+|move|p2a: Rillaboom|Grassy Glide|p1b: Politoed
+|-supereffective|p1b: Politoed|1
+|-damage|p1b: Politoed|77/197
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|126/197|[from] item: Sitrus Berry
+|move|p1a: Swampert|Ice Punch|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Kommo-o|Clanging Scales|p1b: Politoed|[spread] p1a,p1b
+|-damage|p1a: Swampert|64/177
+|-damage|p1b: Politoed|54/197
+|-unboost|p2b: Kommo-o|def|1
+|move|p1b: Politoed|Hypnosis|p2b: Kommo-o
+|-status|p2b: Kommo-o|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|75/177|[from] Grassy Terrain
+|-heal|p1b: Politoed|66/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835296
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|turn|4
+|
+|t:|1797835298
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Swampert|High Horsepower|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|cant|p2b: Kommo-o|slp
+|move|p1b: Politoed|Hypnosis|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|86/177|[from] Grassy Terrain
+|-heal|p1b: Politoed|78/197|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797835300
+|switch|p1b: Archaludon|Archaludon, L50, F|197/197
+|move|p1a: Swampert|High Horsepower|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|cant|p2b: Kommo-o|slp
+|
+|-weather|none
+|-heal|p1a: Swampert|97/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797835301
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|turn|6
+|
+|t:|1797835303
+|-curestatus|p2b: Kommo-o|slp|[msg]
+|move|p2b: Kommo-o|Aura Sphere|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|65/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Gengar|Shadow Ball|p1a: Swampert
+|-damage|p1a: Swampert|37/177
+|move|p1a: Swampert|High Horsepower|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p1b: Archaludon|Draco Meteor|p2b: Kommo-o|[miss]
+|-miss|p1b: Archaludon|p2b: Kommo-o
+|
+|-heal|p1b: Archaludon|77/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797835306
+|switch|p1b: Politoed|Politoed, L50, M|78/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|move|p1a: Swampert|Ice Punch|p2b: Kommo-o
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|
+|win|Stockvishy

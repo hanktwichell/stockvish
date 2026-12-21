@@ -1,0 +1,158 @@
+|t:|1797867386
+|gametype|doubles
+|player|p1|Stockvishy|266|1685
+|player|p2|Opponent|265|1871
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1797867389
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797867391
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Sneasler|Fake Out|p1a: Floette
+|-damage|p1a: Floette|145/173
+|cant|p1a: Floette|flinch
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Incineroar|120/172|[from] Recoil
+|move|p2b: Sylveon|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Floette|72/173
+|-damage|p1b: Incineroar|5/172
+|
+|upkeep
+|
+|t:|1797867392
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|turn|2
+|
+|t:|1797867396
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Sylveon|Quick Attack|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2a: Delphox|Heat Wave|p1a: Floette
+|-damage|p1a: Floette|6/173
+|move|p1a: Floette|Dazzling Gleam|p2b: Sylveon|[spread] p2a,p2b
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|77/100
+|-damage|p2b: Sylveon|58/100
+|
+|upkeep
+|
+|t:|1797867398
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1797867401
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Rillaboom|Fake Out|p2a: Delphox
+|-damage|p2a: Delphox|59/100
+|move|p2b: Sylveon|Quick Attack|p1a: Sneasler
+|-damage|p1a: Sneasler|172/187
+|cant|p2a: Delphox|flinch
+|
+|-heal|p1a: Sneasler|183/187|[from] Grassy Terrain
+|-heal|p2b: Sylveon|64/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797867403
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p2b: Sylveon|Yawn|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p1a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2b: Sylveon|70/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797867406
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Delphox
+|-damage|p2a: Delphox|2/100
+|move|p2a: Delphox|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Rillaboom|Wood Hammer|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|-damage|p1b: Rillaboom|203/204|[from] Recoil
+|
+|-heal|p1b: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p2b: Sylveon|76/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797867406
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Floette|Floette-Mega, L50, F|6/173
+|-ability|p1a: Floette|Fairy Aura
+|turn|6
+|
+|t:|1797867408
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sylveon|Quick Attack|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|24/204
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Floette|16/173|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797867411
+|move|p2a: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Opponent

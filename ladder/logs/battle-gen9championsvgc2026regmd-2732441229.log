@@ -1,0 +1,203 @@
+|t:|1797874817
+|gametype|doubles
+|player|p1|Stockvishy|266|1547
+|player|p2|Opponent|1|1451
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1797874822
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|1
+|
+|t:|1797874827
+|switch|p1a: Garchomp|Garchomp, L50, F|183/183
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|159/183
+|-damage|p2b: Sneasler|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1b: Dragapult|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|18/100
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Salamence|Draco Meteor|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1797874830
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|turn|2
+|
+|t:|1797874834
+|detailschange|p1a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Garchomp|Dragon Pulse|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Garchomp|114/183
+|-damage|p1b: Sneasler|103/187
+|move|p1b: Sneasler|Rock Slide|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|69/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797874842
+|move|p1a: Garchomp|Dragon Pulse|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Salamence|Hyper Voice|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Garchomp|72/183
+|-damage|p1b: Sneasler|25/187
+|move|p1b: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|32/100
+|-status|p2a: Salamence|psn
+|
+|-damage|p2a: Salamence|20/100y psn|[from] psn
+|upkeep
+|
+|t:|1797874845
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797874850
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|-heal|p1b: Sneasler|36/187|[from] Grassy Terrain
+|-damage|p2a: Salamence|7/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797874854
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2b: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|153/204
+|-damage|p2b: Rillaboom|90/100|[from] item: Life Orb
+|move|p1a: Garchomp|Power Gem|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-heal|p2b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|165/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874855
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|6
+|
+|t:|1797874859
+|switch|p1b: Sneasler|Sneasler, L50, M|36/187
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Incineroar|94/100|[from] Recoil
+|
+|-heal|p2b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874860
+|switch|p1b: Rillaboom|Rillaboom, L50, F|165/204
+|turn|7
+|
+|t:|1797874864
+|move|p2b: Rillaboom|Grassy Glide|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|21/183
+|-damage|p2b: Rillaboom|90/100|[from] item: Life Orb
+|move|p1a: Garchomp|Power Gem|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|52/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-heal|p2b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|177/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797874866
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|32/100
+|-damage|p1b: Rillaboom|135/204|[from] Recoil
+|
+|-heal|p2b: Rillaboom|38/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|147/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797874868
+|move|p1a: Garchomp|Power Gem|p2b: Rillaboom
+|-damage|p2b: Rillaboom|3/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|-damage|p2b: Rillaboom|0 fnt|[from] item: Life Orb
+|faint|p2b: Rillaboom
+|
+|win|Stockvishy

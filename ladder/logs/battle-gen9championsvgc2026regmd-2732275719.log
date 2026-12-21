@@ -1,0 +1,206 @@
+|t:|1797845423
+|gametype|doubles
+|player|p1|Opponent|marlon|1307
+|player|p2|Stockvishy|266|1522
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797845446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797845453
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Kangaskhan|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|131/183
+|-damage|p1b: Kangaskhan|90/100|[from] item: Life Orb
+|cant|p2b: Garchomp|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1b: Kangaskhan
+|-damage|p1b: Kangaskhan|8/100
+|-damage|p2a: Rillaboom|147/204|[from] Recoil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1b: Kangaskhan|14/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|159/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797845481
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-fail|p1b: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1b: Kangaskhan
+|move|p1a: Farigiraf|Helping Hand|p1b: Kangaskhan
+|-singleturn|p1b: Kangaskhan|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kangaskhan|Double-Edge|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Kangaskhan|0 fnt|[from] Recoil
+|faint|p1b: Kangaskhan
+|move|p2b: Garchomp|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|37/100
+|-unboost|p2b: Garchomp|spa|2
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|61/100|[from] item: Sitrus Berry
+|
+|-heal|p1a: Farigiraf|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845495
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1797845517
+|switch|p2b: Rillaboom|Rillaboom, L50, F|159/204
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|159/205
+|move|p1b: Primarina|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|78/204
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|23/100
+|
+|-heal|p1a: Farigiraf|74/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|29/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|35/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|90/204|[from] Grassy Terrain
+|-heal|p2a: Basculegion|171/205|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797845530
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, M|131/183
+|move|p1a: Farigiraf|Helping Hand|p1b: Primarina
+|-singleturn|p1b: Primarina|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Primarina|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-heal|p1a: Farigiraf|80/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|183/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845541
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|90/204
+|turn|5
+|
+|t:|1797845551
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Farigiraf|Psychic Fangs|p2b: Rillaboom
+|-damage|p2b: Rillaboom|56/204
+|move|p2b: Rillaboom|High Horsepower|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Basculegion|Last Respects|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-heal|p1a: Farigiraf|86/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|68/204|[from] Grassy Terrain
+|-heal|p2a: Basculegion|195/205|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797845572
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Basculegion|Last Respects|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2b: Rillaboom|High Horsepower|p1a: Farigiraf
+|-damage|p1a: Farigiraf|58/100
+|move|p1a: Farigiraf|Psychic Fangs|p2b: Rillaboom
+|-damage|p2b: Rillaboom|37/204
+|
+|upkeep
+|turn|7
+|
+|t:|1797845586
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|5/100
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|move|p1a: Farigiraf|Hyper Voice|p2a: Basculegion
+|-immune|p2a: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1797845590
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|152/205
+|
+|upkeep
+|turn|9
+|
+|t:|1797845595
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|104/205
+|
+|upkeep
+|turn|10
+|
+|t:|1797845599
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|53/205
+|
+|upkeep
+|turn|11
+|
+|t:|1797845604
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|11/205
+|
+|upkeep
+|turn|12
+|
+|t:|1797845607
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

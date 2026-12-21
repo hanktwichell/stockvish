@@ -1,0 +1,129 @@
+|t:|1797868116
+|gametype|doubles
+|player|p1|Opponent|1|1497
+|player|p2|Stockvishy|266|1604
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Weavile, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Grimmsnarl, L50, M, shiny|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sinistcha, L50, shiny|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797868142
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Weavile|Weavile, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Weavile|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1797868147
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Weavile|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|153/172
+|cant|p2b: Incineroar|flinch
+|move|p2a: Floette|Dazzling Gleam|p1b: Sylveon|[spread] p1a,p1b
+|-supereffective|p1a: Weavile|1
+|-enditem|p1a: Weavile|Focus Sash
+|-damage|p1a: Weavile|1/100
+|-damage|p1b: Sylveon|62/100
+|move|p1b: Sylveon|Hyper Beam|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|-mustrecharge|p1b: Sylveon
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797868149
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|turn|2
+|
+|t:|1797868155
+|move|p1a: Weavile|Ice Shard|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|103/165
+|move|p2a: Dragapult|Shadow Ball|p1a: Weavile
+|-resisted|p1a: Weavile|1
+|-damage|p1a: Weavile|0 fnt
+|faint|p1a: Weavile
+|-damage|p2a: Dragapult|87/165|[from] item: Life Orb
+|move|p2b: Incineroar|Flare Blitz|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Incineroar|111/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797868158
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50, shiny|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Incineroar|atk|1
+|turn|3
+|
+|t:|1797868163
+|move|p1a: Incineroar|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|75/172
+|-damage|p1a: Incineroar|90/100|[from] item: Life Orb
+|move|p2a: Dragapult|Shadow Ball|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-enditem|p1b: Sinistcha|Kasib Berry|[eat]
+|-enditem|p1b: Sinistcha|Kasib Berry|[weaken]
+|-damage|p1b: Sinistcha|56/100
+|-damage|p2a: Dragapult|71/165|[from] item: Life Orb
+|cant|p2b: Incineroar|flinch
+|move|p1b: Sinistcha|Trick Room|p1b: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1b: Sinistcha
+|
+|upkeep
+|turn|4
+|
+|t:|1797868167
+|move|p1a: Incineroar|Flare Blitz|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Incineroar|77/100|[from] Recoil
+|-damage|p1a: Incineroar|67/100|[from] item: Life Orb
+|move|p1b: Sinistcha|Shadow Ball|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1797868170
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797868175
+|move|p1a: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Incineroar|34/100|[from] Recoil
+|-damage|p1a: Incineroar|24/100|[from] item: Life Orb
+|
+|win|Opponent

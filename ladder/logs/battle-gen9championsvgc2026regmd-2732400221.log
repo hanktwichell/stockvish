@@ -1,0 +1,251 @@
+|t:|1797869022
+|gametype|doubles
+|player|p1|Opponent|169|1752
+|player|p2|Stockvishy|266|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797869029
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-ability|p1b: Gardevoir|Clear Body|Trace|[from] ability: Trace|[of] p2b: Dragapult
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-fail|p1b: Gardevoir|unboost|[from] ability: Clear Body|[of] p1b: Gardevoir
+|turn|1
+|
+|t:|1797869035
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Psychic Terrain
+|move|p2b: Dragapult|Shadow Ball|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797869040
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Gardevoir|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|67/172
+|-damage|p2b: Rillaboom|122/204
+|move|p2a: Incineroar|Throat Chop|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|18/100
+|-start|p1a: Indeedee|Throat Chop|[silent]
+|-damage|p2a: Incineroar|39/172|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|
+|-heal|p2a: Incineroar|49/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|134/204|[from] Grassy Terrain
+|-heal|p1a: Indeedee|24/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797869045
+|move|p2b: Rillaboom|Fake Out|p1b: Gardevoir
+|-damage|p1b: Gardevoir|75/100
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Gardevoir|flinch
+|move|p2a: Incineroar|Parting Shot|p1a: Indeedee
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1a: Indeedee|spa|1
+|
+|t:|1797869047
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165|[from] Parting Shot
+|
+|-heal|p1b: Gardevoir|81/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|31/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|146/204|[from] Grassy Terrain
+|-end|p1a: Indeedee|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1797869054
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Dragapult|Draco Meteor|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Indeedee
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Gardevoir|Hyper Voice|p2a: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Rillaboom|29/204
+|faint|p2a: Dragapult
+|move|p2b: Rillaboom|High Horsepower|p1b: Gardevoir|[miss]
+|-miss|p2b: Rillaboom|p1b: Gardevoir
+|
+|-heal|p1b: Gardevoir|87/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|41/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797869076
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|turn|5
+|
+|t:|1797869081
+|switch|p2b: Incineroar|Incineroar, L50, M|49/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p1a: Talonflame|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Talonflame|89/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1b: Gardevoir|[spread] p1a
+|-activate|p1b: Gardevoir|move: Protect
+|-resisted|p1a: Talonflame|1
+|-damage|p1a: Talonflame|52/100
+|
+|-heal|p1b: Gardevoir|93/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797869081
+|switch|p2b: Rillaboom|Rillaboom, L50, M|41/204
+|turn|6
+|
+|t:|1797869084
+|move|p2b: Rillaboom|Fake Out|p1a: Talonflame
+|-damage|p1a: Talonflame|28/100
+|cant|p1a: Talonflame|flinch
+|move|p1b: Gardevoir|Calm Mind|p1b: Gardevoir
+|-boost|p1b: Gardevoir|spa|1
+|-boost|p1b: Gardevoir|spd|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p1b: Gardevoir|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|53/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797869086
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|turn|8
+|
+|t:|1797869089
+|move|p1a: Talonflame|Flare Blitz|p2a: Floette
+|-damage|p2a: Floette|119/173
+|-damage|p1a: Talonflame|16/100|[from] Recoil
+|move|p1b: Gardevoir|Expanding Force|p2a: Floette
+|-damage|p2a: Floette|52/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|9
+|
+|t:|1797869092
+|move|p1a: Talonflame|Protect|p1a: Talonflame
+|-singleturn|p1a: Talonflame|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Gardevoir|Expanding Force|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797869094
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Gardevoir|Expanding Force|p2a: Floette
+|-damage|p2a: Floette|6/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Basculegion|[spread] p1a,p1b
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p1b: Gardevoir|31/100
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1797869097
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797869099
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Gardevoir|[spread] 
+|-activate|p1a: Basculegion|move: Protect
+|-activate|p1b: Gardevoir|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1797869101
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Gardevoir|Hyper Voice|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1797869104
+|move|p1b: Gardevoir|Expanding Force|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent

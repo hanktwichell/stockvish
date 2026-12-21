@@ -1,0 +1,147 @@
+|t:|1797845872
+|gametype|doubles
+|player|p1|Opponent|102|1577
+|player|p2|Stockvishy|266|1513
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797845876
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1797845879
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|153/183
+|cant|p2b: Garchomp|flinch
+|move|p1a: Salamence|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-crit|p2b: Garchomp
+|-damage|p2a: Basculegion|106/205
+|-damage|p2b: Garchomp|26/183
+|
+|upkeep
+|turn|2
+|
+|t:|1797845881
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Basculegion|Flip Turn|p1b: Sneasler
+|-damage|p1b: Sneasler|37/100
+|
+|t:|1797845883
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187|[from] Flip Turn
+|move|p1b: Sneasler|Close Combat|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797845886
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|11/187
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|59/100
+|
+|upkeep
+|
+|t:|1797845888
+|switch|p2b: Basculegion|Basculegion, L50, M|106/205
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797845891
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Salamence|Hyper Voice|p2b: Incineroar
+|-damage|p2b: Incineroar|70/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|113/172|[from] item: Sitrus Berry
+|
+|-heal|p2b: Incineroar|123/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845891
+|switch|p2a: Basculegion|Basculegion, L50, M|106/205
+|turn|5
+|
+|t:|1797845894
+|move|p2b: Incineroar|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|86/100
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Basculegion|Last Respects|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p2a: Basculegion|118/205|[from] Grassy Terrain
+|-heal|p2b: Incineroar|133/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845894
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1797845896
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Incineroar|72/172|[from] Recoil
+|move|p1a: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

@@ -1,4 +1,5 @@
 /** Mistake classification for the player review: played labels vs the engine's best, Pokémon by Pokémon. */
+import { gradeOf, RUST_GRADE_LIMITS } from '../src/engine/review.ts';
 import assert from 'node:assert/strict';
 import { classifyMistake, parseLabel } from '../src/engine/profile.ts';
 
@@ -20,4 +21,7 @@ const cases: [string[], string[], string[]][] = [
   [['Kingambit: Swords Dance'], ['Kingambit: Swords Dance'], []],
 ];
 for (const [played, engine, want] of cases) assert.deepEqual(classifyMistake(played, engine), want, `${played.join(' / ')} vs ${engine.join(' / ')}`);
+// Rust reviews use the Engine project's cut-offs: 3, 7 and 15 win-chance points.
+assert.deepEqual([2.95, 3, 6.95, 7, 14.95, 15].map(x => gradeOf(x, 5, 0, RUST_GRADE_LIMITS)),
+  ['good', 'inaccuracy', 'inaccuracy', 'mistake', 'mistake', 'blunder']);
 console.log('Profile test passed.');

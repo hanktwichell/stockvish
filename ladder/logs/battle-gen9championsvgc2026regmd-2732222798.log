@@ -1,0 +1,173 @@
+|t:|1797832082
+|gametype|doubles
+|player|p1|Opponent|1|1494
+|player|p2|Stockvishy|266|1577
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797832092
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797832108
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Glimmora|Sludge Bomb|p2b: Politoed
+|-damage|p2b: Politoed|72/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|121/197|[from] item: Sitrus Berry
+|-damage|p1b: Glimmora|90/100|[from] item: Life Orb
+|move|p2a: Swampert|Ice Punch|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|20/100y
+|move|p2b: Politoed|Weather Ball|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832111
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Politoed|atk|1
+|turn|2
+|
+|t:|1797832132
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Charm|p1b: Staraptor
+|-boost|p1b: Staraptor|atk|2
+|move|p1b: Staraptor|Close Combat|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Politoed
+|move|p2a: Swampert|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|46/100
+|-damage|p2a: Swampert|145/177|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832134
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|turn|3
+|
+|t:|1797832145
+|move|p1a: Whimsicott|Charm|p2a: Swampert
+|-unboost|p2a: Swampert|atk|2
+|move|p1b: Staraptor|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Archaludon
+|move|p2a: Swampert|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|25/100
+|-damage|p2a: Swampert|132/177|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832145
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1797832198
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Rillaboom|Fake Out|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Psychic Terrain
+|move|p1a: Whimsicott|Charm|p2a: Swampert
+|-activate|p2a: Swampert|move: Psychic Terrain
+|move|p2a: Swampert|Wave Crash|p1b: Indeedee
+|-damage|p1b: Indeedee|11/100
+|-damage|p2a: Swampert|92/177|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797832209
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Indeedee|Expanding Force|p2a: Swampert|[spread] p2a,p2b
+|-damage|p2a: Swampert|2/177
+|-damage|p2b: Rillaboom|86/207
+|move|p2a: Swampert|Ice Punch|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2b: Rillaboom|U-turn|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|none
+|upkeep
+|
+|t:|1797832213
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|25/100
+|turn|6
+|
+|t:|1797832221
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Swampert|Ice Punch|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797832226
+|move|p1b: Staraptor|Close Combat|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Swampert
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|16/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797832229
+|move|p1b: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Staraptor|1/100|[from] Recoil
+|
+|win|Opponent

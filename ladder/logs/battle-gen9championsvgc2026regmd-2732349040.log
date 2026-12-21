@@ -1,0 +1,136 @@
+|t:|1797861026
+|gametype|doubles
+|player|p1|Opponent|102|1759
+|player|p2|Stockvishy|266|1591
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797861028
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797861032
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Incineroar|Flare Blitz|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797861036
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Rock Slide|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|56/100
+|-damage|p1b: Basculegion|73/100
+|move|p1b: Basculegion|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|136/204
+|-damage|p1b: Basculegion|62/100|[from] Recoil
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|68/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|62/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|148/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797861091
+|move|p2a: Rillaboom|Fake Out|p1a: Froslass
+|-immune|p1a: Froslass
+|move|p2b: Sneasler|Close Combat|p1a: Froslass
+|-immune|p1a: Froslass
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|43/187
+|-damage|p1b: Basculegion|44/100|[from] Recoil
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|50/100g|[from] Grassy Terrain
+|-heal|p1a: Froslass|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861094
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|4
+|
+|t:|1797861096
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Basculegion|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Basculegion|21/100|[from] Recoil
+|move|p1a: Froslass|Blizzard|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|27/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|74/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797861098
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Garchomp|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|54/100
+|move|p1a: Froslass|Blizzard|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Opponent

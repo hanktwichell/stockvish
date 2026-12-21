@@ -1,0 +1,210 @@
+|t:|1797846898
+|gametype|doubles
+|player|p1|Opponent|102|1548
+|player|p2|Stockvishy|266|1456
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797846901
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797846904
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Sneasler
+|-damage|p1b: Sneasler|56/100
+|
+|t:|1797846906
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183|[from] Flip Turn
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Garchomp|102/183
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797846908
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|17/187
+|-damage|p2b: Garchomp|14/183
+|move|p2a: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|71/100
+|-status|p1a: Salamence|slp
+|
+|upkeep
+|
+|t:|1797846909
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797846911
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|153/172
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|41/100
+|cant|p1a: Salamence|slp
+|
+|-heal|p2a: Sneasler|28/187|[from] Grassy Terrain
+|-heal|p2b: Incineroar|163/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797846913
+|move|p1b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|5/187
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|cant|p1a: Salamence|slp
+|move|p2b: Incineroar|Parting Shot|p1a: Salamence
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1a: Salamence|spa|1
+|
+|t:|1797846916
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205|[from] Parting Shot
+|
+|-heal|p2a: Sneasler|16/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797846916
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1797846918
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|53/100 slp
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|-curestatus|p1a: Salamence|slp|[msg]
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p2a: Sneasler|27/187|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797846920
+|switch|p2a: Incineroar|Incineroar, L50, M|163/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Heatran|atk|1
+|move|p1a: Salamence|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|115/172
+|-damage|p2b: Basculegion|147/205
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Basculegion|82/205|[from] Recoil
+|
+|-heal|p2b: Basculegion|94/205|[from] Grassy Terrain
+|-heal|p2a: Incineroar|125/172|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797846922
+|switch|p2b: Sneasler|Sneasler, L50, F|27/187
+|move|p2a: Incineroar|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|40/100
+|cant|p1a: Salamence|flinch
+|
+|-heal|p2b: Sneasler|38/187|[from] Grassy Terrain
+|-heal|p2a: Incineroar|135/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797846925
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|14/183
+|move|p1a: Salamence|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Incineroar|80/172
+|-damage|p2b: Garchomp|0 fnt
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|123/172|[from] item: Sitrus Berry
+|faint|p2b: Garchomp
+|move|p2a: Incineroar|Throat Chop|p1a: Salamence
+|-damage|p1a: Salamence|5/100
+|-start|p1a: Salamence|Throat Chop|[silent]
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797846927
+|switch|p2b: Basculegion|Basculegion, L50, M|94/205
+|turn|9
+|
+|t:|1797846929
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-end|p1a: Salamence|Throat Chop|[silent]
+|upkeep
+|turn|10
+|
+|t:|1797846931
+|switch|p2a: Sneasler|Sneasler, L50, F|38/187
+|move|p2b: Basculegion|Wave Crash|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-damage|p2b: Basculegion|91/205|[from] Recoil
+|
+|win|Stockvishy

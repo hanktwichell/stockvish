@@ -1,0 +1,231 @@
+|t:|1797836322
+|gametype|doubles
+|player|p1|Opponent|266|1447
+|player|p2|Stockvishy|266|1447
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797836325
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797836345
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Charizard|Weather Ball|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Archaludon|[spread] p2b
+|-activate|p2a: Archaludon|move: Protect
+|-damage|p2b: Incineroar|3/202
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Incineroar|Parting Shot|p1b: Regidrago
+|-unboost|p1b: Regidrago|atk|1
+|-unboost|p1b: Regidrago|spa|1
+|
+|t:|1797836348
+|switch|p2b: Politoed|Politoed, L50, M|197/197|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797836363
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Regidrago|Dragon Energy|p2b: Politoed|[spread] p2a,p2b
+|-damage|p2a: Archaludon|102/197
+|-damage|p2b: Politoed|92/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|141/197|[from] item: Sitrus Berry
+|-damage|p1b: Regidrago|80/100|[from] item: Life Orb
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Indeedee
+|-damage|p1a: Indeedee|42/100
+|move|p2b: Politoed|Hypnosis|p1b: Regidrago
+|-status|p1b: Regidrago|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|114/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797836383
+|switch|p2b: Swampert|Swampert, L50, M|177/177
+|cant|p1b: Regidrago|slp
+|move|p2a: Archaludon|Snarl|p1a: Indeedee|[spread] p1b
+|-miss|p2a: Archaludon|p1a: Indeedee
+|-damage|p1b: Regidrago|61/100 slp
+|-unboost|p1b: Regidrago|spa|1
+|move|p1a: Indeedee|Psychic|p2b: Swampert
+|-damage|p2b: Swampert|108/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|126/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797836400
+|switch|p2b: Politoed|Politoed, L50, M|141/197
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Regidrago|slp
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|138/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797836402
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|5
+|
+|t:|1797836417
+|switch|p2b: Incineroar|Incineroar, L50, F|3/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Archaludon|[spread] p2b
+|-activate|p2a: Archaludon|move: Protect
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-curestatus|p1b: Regidrago|slp|[msg]
+|move|p1b: Regidrago|Earth Power|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Archaludon|150/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797836419
+|switch|p2b: Politoed|Politoed, L50, M|141/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|6
+|
+|t:|1797836430
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Regidrago|Draco Meteor|p2a: Archaludon
+|-damage|p2a: Archaludon|63/197
+|-unboost|p1b: Regidrago|spa|2
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1b: Regidrago|51/100|[from] item: Life Orb
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Sneasler
+|-damage|p1a: Sneasler|15/100
+|move|p2b: Politoed|Hypnosis|p1b: Regidrago
+|-status|p1b: Regidrago|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|75/197|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1797836442
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Archaludon
+|cant|p1b: Regidrago|slp
+|move|p2b: Politoed|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797836443
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, M|108/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|8
+|
+|t:|1797836454
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|cant|p1b: Regidrago|slp
+|move|p2b: Politoed|Hypnosis|p1a: Charizard|[miss]
+|-miss|p2b: Politoed|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797836458
+|move|p1a: Charizard|Weather Ball|p2b: Politoed
+|-resisted|p2b: Politoed|1
+|-damage|p2b: Politoed|61/197
+|-curestatus|p1b: Regidrago|slp|[msg]
+|move|p1b: Regidrago|Draco Meteor|p2b: Politoed|[miss]
+|-miss|p1b: Regidrago|p2b: Politoed
+|move|p2b: Politoed|Hypnosis|p1a: Charizard
+|-status|p1a: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1797836467
+|cant|p1a: Charizard|slp
+|move|p1b: Regidrago|Draco Meteor|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Politoed
+|-damage|p1b: Regidrago|41/100|[from] item: Life Orb
+|
+|win|Opponent

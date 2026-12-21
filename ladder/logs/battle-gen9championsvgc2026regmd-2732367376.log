@@ -1,0 +1,157 @@
+|t:|1797864107
+|gametype|doubles
+|player|p1|Opponent|102|1632
+|player|p2|Stockvishy|266|1746
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797864111
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797864113
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|92/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|108/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|120/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|98/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797864115
+|move|p2a: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|54/100
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|37/187
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|48/187|[from] Grassy Terrain
+|-heal|p1a: Froslass|60/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797864118
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797864121
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|69/100
+|move|p1b: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|t:|1797864121
+|switch|p1b: Heatran|Heatran, L50, M|100/100|[from] Flip Turn
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797864122
+|switch|p1a: Basculegion|Basculegion, L50, M|69/100
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1797864126
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|10/100
+|move|p1a: Basculegion|Last Respects|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Garchomp
+|-damage|p2b: Garchomp|57/183
+|-damage|p1b: Heatran|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|16/100|[from] Grassy Terrain
+|-heal|p2a: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1b: Heatran|96/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797864129
+|move|p2b: Garchomp|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Dragapult|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|47/100
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Heatran|Flash Cannon|p2a: Dragapult
+|-damage|p2a: Dragapult|16/165
+|-damage|p1b: Heatran|38/100|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p2a: Dragapult|26/165|[from] Grassy Terrain
+|-heal|p1b: Heatran|44/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797864131
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Dragapult|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Dragapult|10/165|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,22 @@
+[package]
+name = "stockvish-sidecar"
+version = "0.1.0"
+edition = "2021"
+description = "The Stockvish engine as a native process for the desktop app"
+license = "MIT"
+
+[[bin]]
+name = "stockvish-engine"
+path = "src/main.rs"
+
+[dependencies]
+vgc = { path = "../../engine" }
+serde_json = "1"
+
+# The engine's own release settings (engine/Cargo.toml): a dependency's profile is the top crate's.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"

@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-21",
+  "text": "Correction from the ladder: earlier today we said the two-Mega Garchomp-Z team wins about 73% against the toughest Indeedee-F opponent. That was a simulator result, and in real ladder games the team is 1-5 against that exact six. The ladder also shows its worst matchup: 1-14 when the opponent leads Mega Gardevoir + Talonflame. Talonflame sets Tailwind first, then Gardevoir's Hyper Voice knocks out Dragapult and Garchomp together. If you play this team, don't lead those two into Gardevoir. Overall the team is 540-446 on the ladder against opponents rated about 1550, a little ahead of Floette Goodstuff (612-588 against 1560), but that gap is within noise."
+ },
+ {
+  "date": "2026-12-21",
+  "text": "New test set from the real ladder: the 25 opponent teams our ladder accounts meet most often, rebuilt from what they showed in 2,300 games. The Engine at full strength played all 12 of our teams against them. The field is tight, 40 to 55%. Kingambit / Salamence (55.0), Vasquez's Delphox / Floette (54.7), the two-Mega Garchomp-Z team (52.4), Sand (52.3), Quiroga (51.3) and Garchomp-Z Offense (51.0) form the top group. Floette Goodstuff scores 46.4, which agrees with the ladder, where the two-Mega team is ahead of it."
+ },
+ {
+  "date": "2026-12-21",
+  "text": "Checked the ladder's toughest repeat opponent: a Charizard-Y / Metagross / Life Orb Regidrago / Indeedee-F team that is 49-26 against our engines. With the engine at full strength, Floette Goodstuff wins about 40% against it, matching its 17-28 ladder record. The new Mega Floette + Mega Garchomp-Z (Dragapult) team wins about 73%. Testing the changes one by one shows Dragon Pulse is needed, together with Dragapult or Chople Berry. Our usual quicker rating player misses this matchup and has Floette winning 77%."
+ },
+ {
+  "date": "2026-12-21",
+  "text": "New team: Mega Floette + Mega Garchomp-Z (Dragapult), the strongest team we found with Mega Garchomp-Z and a second Mega. The Engine re-screened the real Garchomp-Z lists with their second Mega Stones kept, and our teams with a second Mega added. Our Floette Goodstuff team came out on top. Three rounds of single swaps then gave Garchomp-Z Dragon Pulse instead of Draco Meteor, gave Incineroar a Chople Berry instead of a Sitrus Berry, and replaced Basculegion with a Life Orb Dragapult. It wins 71.5% against all 47 lists over 2350 games, the best of our teams (Floette Goodstuff pools to about 65.5%), and 69.7% on the 19 fresh December lists. Floette Goodstuff stays as it is while the ladder campaign plays it."
+ },
+ {
+  "date": "2026-12-21",
   "text": "New team: Mega Garchomp-Z Offense, the strongest team we found with Mega Garchomp-Z as its only Mega. The Engine searched 45 real Garchomp-Z lists and six of our teams rebuilt around it, then tried about 140 single changes in three rounds. It kept William Brown's Baltimore list (Rillaboom, Incineroar, Sneasler, Lucario, Basculegion) with Earth Power on Garchomp-Z and a Choice Scarf Lucario. It wins 62% against all 47 lists, 5th of our teams, and 64.5% on 19 fresh December lists the search never saw. A Floette-based build scored 65% on the 47 but 53% on the fresh lists, so it was dropped. The 19 fresh lists are now a held-out set (meta/holdout-dec)."
  },
  {

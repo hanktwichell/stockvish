@@ -1,0 +1,158 @@
+|t:|1797848301
+|gametype|doubles
+|player|p1|Stockvishy|266|1570
+|player|p2|Opponent|170|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Meganium, L50, M|
+|teampreview|4
+|
+|t:|1797848306
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Meganium|Meganium, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797848327
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p2a: Latias|Latias, L50, F|100/100
+|detailschange|p2b: Meganium|Meganium-Mega, L50, M
+|-mega|p2b: Meganium|Meganium|Meganiumite
+|move|p1a: Rillaboom|Fake Out|p2b: Meganium
+|-damage|p2b: Meganium|86/100
+|cant|p2b: Meganium|flinch
+|
+|-heal|p2b: Meganium|92/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797848340
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Latias|atk|1
+|-unboost|p2b: Meganium|atk|1
+|move|p2b: Meganium|Protect|p2b: Meganium
+|-singleturn|p2b: Meganium|Protect
+|move|p2a: Latias|Mist Ball|p1b: Incineroar
+|-immune|p1b: Incineroar
+|move|p1a: Rillaboom|Wood Hammer|p2a: Latias
+|-resisted|p2a: Latias|1
+|-damage|p2a: Latias|52/100
+|-damage|p1a: Rillaboom|176/204|[from] Recoil
+|
+|-heal|p2b: Meganium|97/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|188/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797848352
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|move|p2a: Latias|Draco Meteor|p1b: Incineroar
+|-damage|p1b: Incineroar|64/172
+|-unboost|p2a: Latias|spa|2
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|107/172|[from] item: Sitrus Berry
+|move|p2b: Meganium|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p2b: Meganium|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797848354
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1797848362
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Latias|Protect|p2a: Latias
+|-singleturn|p2a: Latias|Protect
+|move|p1b: Garchomp|Draco Meteor|p2a: Latias
+|-activate|p2a: Latias|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Latias
+|-activate|p2a: Latias|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1797848368
+|switch|p1a: Rillaboom|Rillaboom, L50, M|188/204
+|move|p1b: Garchomp|Draco Meteor|p2a: Latias
+|-supereffective|p2a: Latias|1
+|-damage|p2a: Latias|0 fnt
+|-unboost|p1b: Garchomp|spa|2
+|faint|p2a: Latias
+|move|p2b: Basculegion|Last Respects|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-heal|p1a: Rillaboom|200/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797848369
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|6
+|
+|t:|1797848371
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|94/100
+|cant|p2a: Kingambit|flinch
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|73/100
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|22/204
+|
+|upkeep
+|turn|7
+|
+|t:|1797848374
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797848376
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|45/100
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Opponent

@@ -1,0 +1,193 @@
+|t:|1797875419
+|gametype|doubles
+|player|p1|Opponent|265|1605
+|player|p2|Stockvishy|266|1515
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797875423
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797875439
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Milotic|Ice Beam|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|65/165
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p2b: Dragapult|55/165|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|65/165|[from] Grassy Terrain
+|-heal|p1b: Milotic|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797875461
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Rock Slide|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Staraptor|73/100
+|-damage|p1b: Milotic|81/100
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Staraptor
+|-status|p1a: Staraptor|brn
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|84/187
+|-damage|p1a: Staraptor|55/100 brn|[from] Recoil
+|cant|p1b: Milotic|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|73/187|[from] Sandstorm
+|-damage|p2b: Dragapult|55/165|[from] Sandstorm
+|-damage|p1a: Staraptor|49/100 brn|[from] Sandstorm
+|-damage|p1b: Milotic|75/100|[from] Sandstorm
+|-heal|p2a: Sneasler|84/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|65/165|[from] Grassy Terrain
+|-heal|p1b: Milotic|81/100|[from] Grassy Terrain
+|-damage|p1a: Staraptor|43/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797875479
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|move|p2a: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|14/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|39/100|[from] item: Sitrus Berry
+|move|p2b: Dragapult|Draco Meteor|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|51/100
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|49/165|[from] item: Life Orb
+|move|p1b: Milotic|Scald|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragapult|39/165|[from] Sandstorm
+|-damage|p1b: Milotic|33/100|[from] Sandstorm
+|-heal|p1a: Excadrill|57/100|[from] Grassy Terrain
+|-heal|p2b: Dragapult|49/165|[from] Grassy Terrain
+|-heal|p1b: Milotic|39/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797875482
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|4
+|
+|t:|1797875498
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p1a: Excadrill|63/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797875498
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|turn|5
+|
+|t:|1797875515
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Rillaboom|Grassy Glide|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-crit|p1b: Tyranitar
+|-damage|p1b: Tyranitar|2/100
+|move|p1a: Excadrill|Iron Head|p2b: Garchomp
+|-damage|p2b: Garchomp|81/183
+|move|p2b: Garchomp|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Tyranitar|Knock Off|p2a: Rillaboom
+|-damage|p2a: Rillaboom|111/204
+|-enditem|p2a: Rillaboom|Assault Vest|[from] move: Knock Off|[of] p1b: Tyranitar
+|
+|-weather|none
+|-heal|p1b: Tyranitar|8/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|123/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797875516
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|43/100 brn
+|turn|6
+|
+|t:|1797875528
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Rillaboom|Grassy Glide|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797875533
+|switch|p2a: Dragapult|Dragapult, L50, M|49/165
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Garchomp|Power Gem|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797875537
+|switch|p2a: Rillaboom|Rillaboom, L50, F|123/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2b: Garchomp|Power Gem|p1b: Tyranitar
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|Stockvishy

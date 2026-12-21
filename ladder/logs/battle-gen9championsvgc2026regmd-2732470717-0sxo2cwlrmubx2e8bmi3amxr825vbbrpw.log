@@ -1,0 +1,144 @@
+|t:|1797878885
+|gametype|doubles
+|player|p1|Opponent|li|1452
+|player|p2|Stockvishy|266|1501
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797878896
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1797878903
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Incineroar|Fake Out|p1a: Floette
+|-damage|p1a: Floette|88/100
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|24/100
+|cant|p1a: Floette|flinch
+|
+|-heal|p1a: Floette|30/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797878922
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p2a: Incineroar|Flare Blitz|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|87/100
+|-damage|p2a: Incineroar|163/172|[from] Recoil
+|
+|-heal|p2a: Incineroar|172/172|[from] Grassy Terrain
+|-heal|p1b: Incineroar|93/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797878929
+|switch|p1a: Volcarona|Volcarona, L50, M|100/100
+|turn|3
+|
+|t:|1797878934
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2b: Sneasler|Rock Slide|p1a: Volcarona|[spread] p1a,p1b
+|-supereffective|p1a: Volcarona|2
+|-damage|p1a: Volcarona|54/100
+|-damage|p1b: Rillaboom|90/100
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|-heal|p1a: Volcarona|60/100|[from] Grassy Terrain
+|-heal|p1a: Volcarona|66/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797878939
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Volcarona|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Rillaboom|Fake Out|p2a: Garchomp
+|-damage|p2a: Garchomp|166/183
+|cant|p2a: Garchomp|flinch
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|-heal|p1a: Volcarona|72/100|[from] Grassy Terrain
+|-heal|p1a: Volcarona|79/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797878946
+|switch|p1b: Incineroar|Incineroar, L50, M|93/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|move|p2a: Garchomp|Power Gem|p1a: Volcarona
+|-supereffective|p1a: Volcarona|2
+|-damage|p1a: Volcarona|37/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|-damage|p2b: Incineroar|148/172|[from] Recoil
+|
+|-heal|p2b: Incineroar|158/172|[from] Grassy Terrain
+|-heal|p1b: Incineroar|99/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,157 @@
+|t:|1797829020
+|gametype|doubles
+|player|p1|Opponent|102|1459
+|player|p2|Stockvishy|266|1545
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kommo-o, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797829024
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797829026
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|87/100
+|cant|p1a: Raichu|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Kommo-o|[spread] p1a,p1b
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1a: Raichu|34/100
+|-damage|p1b: Kommo-o|15/100
+|move|p1b: Kommo-o|Clangorous Soul||[still]
+|-fail|p1b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kommo-o|21/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797829028
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797829029
+|switch|p1b: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1797829031
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Ninetales|Blizzard|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|33/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Ninetales
+|-damage|p2a: Ninetales|12/150
+|-damage|p1b: Rillaboom|11/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|21/150|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797829031
+|switch|p1a: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|4
+|
+|t:|1797829033
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|85/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Incineroar|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1a: Incineroar|81/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Incineroar|87/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797829036
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|5
+|
+|t:|1797829038
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|78/100
+|move|p2a: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|1/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|25/100|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Flare Blitz|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|122/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1a: Incineroar|19/100|[from] Recoil
+|
+|-weather|none
+|-heal|p2a: Glimmora|132/160|[from] Grassy Terrain
+|-heal|p1a: Incineroar|25/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797829040
+|move|p1a: Incineroar|Helping Hand|p1: Rillaboom|[notarget]
+|-fail|p1a: Incineroar
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

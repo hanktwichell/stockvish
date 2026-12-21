@@ -105,6 +105,8 @@ async function waitForServer() {
     assert.equal(await benchCard.locator('[data-k=boost]').count(), 0, 'bench cards leave out stat changes');
     await page.click('#best-move');
     await page.waitForSelector('#move-results .card', { timeout: 240000 });
+    // The jump to the answer lands below the sticky top bar, not under it.
+    await page.waitForFunction(() => { const y = document.querySelector('#move-results').getBoundingClientRect().top, bar = document.querySelector('.topbar').getBoundingClientRect().bottom; return y >= bar && y < bar + 60; }, null, { timeout: 5000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
     const mine = rec.find(l => l.startsWith(who.split('-')[0]));
     const engineName = async () => /Rust engine/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
@@ -155,6 +157,10 @@ async function waitForServer() {
     await page.click('#board-back');
     assert.equal(await page.evaluate(() => JSON.stringify(S.board)), boardBefore, 'Back after practice');
     await page.evaluate(() => { S.practice = false; S.coach = false; localStorage.removeItem('vgc.coach'); });
+
+    // Sprites: a hyphen inside a name isn't a forme.
+    assert.deepEqual(await page.evaluate(() => ['Kommo-o', 'Ho-Oh', 'Chien-Pao', 'Porygon-Z', 'Nidoran-F', 'Charizard-Mega-Y', 'Basculegion-F']
+      .map(n => showdownSprite(n).match(/gen5\/(.+?)\.png/)[1])), ['kommoo', 'hooh', 'chienpao', 'porygonz', 'nidoranf', 'charizard-megay', 'basculegion-f'], 'sprite ids');
 
     // Speed tiers: both teams and the metagame, re-sorted for Trick Room.
     await page.click('#speed-wrap > summary');

@@ -484,4 +484,37 @@ export const TEAMS = [
 			},
 		],
 	},
+	// ---------------------------------------------------------------------------------
+	{
+		id: 'garchomp-z-floette',
+		name: 'Mega Floette + Mega Garchomp-Z (Dragapult)',
+		summary: 'Our best team with Mega Garchomp-Z and a second Mega, built by Engine search on Dec 21. It is our Mega Floette Goodstuff team with three changes: Dragon Pulse over Draco Meteor on Garchomp-Z, Chople Berry over Sitrus Berry on Incineroar, and Life Orb Dragapult in place of Choice Scarf Basculegion. The game chooses which of Floette and Garchomp-Z mega-evolves.',
+		members: [
+			{
+				set: { species: 'Floette-Eternal', item: 'Floettite', ability: 'Flower Veil', nature: 'Modest',
+					sps: { hp: 24, def: 10, spa: 32 }, moves: ['Dazzling Gleam', 'Moonblast', 'Calm Mind', 'Protect'] },
+				notes: 'Why this team: Engine, all 47 lists at full search, pooled over three runs: 71.5% (2350 games), the highest of any of our teams; our unchanged Floette team pools to about 65.5% over its runs. On 19 fresh December lists held out of the search: 69.7% (950 games). Each change was confirmed on fresh seeds: Chople +2.7, Dragapult +2.0 on top of it. Search log: results/engine/chompz-summary.md.',
+			},
+			{
+				set: { species: 'Incineroar', item: 'Chople Berry', ability: 'Intimidate', nature: 'Adamant',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Fake Out', 'Flare Blitz', 'Parting Shot', 'Throat Chop'] },
+			},
+			{
+				set: { species: 'Rillaboom', item: 'Assault Vest', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 29, atk: 32, def: 5 }, moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
+			},
+			{
+				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Close Combat', 'Dire Claw', 'Rock Slide', 'Protect'] },
+			},
+			{
+				set: { species: 'Dragapult', item: 'Life Orb', ability: 'Clear Body', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Shadow Ball', 'Draco Meteor', 'Will-O-Wisp', 'Protect'] },
+			},
+			{
+				set: { species: 'Garchomp', item: 'Garchompite Z', ability: 'Rough Skin', nature: 'Timid',
+					sps: { def: 1, spa: 32, spd: 1, spe: 32 }, moves: ['Dragon Pulse', 'Earth Power', 'Power Gem', 'Protect'] },
+			},
+		],
+	},
 ];

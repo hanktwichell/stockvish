@@ -1,0 +1,165 @@
+|t:|1797829647
+|gametype|doubles
+|player|p1|Opponent|265|1526
+|player|p2|Stockvishy|266|1557
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Pawmot, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797829653
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797829663
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Sneasler|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797829672
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Froslass|Blizzard|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|84/160
+|-damage|p2b: Raichu|47/137
+|move|p2a: Glimmora|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|7/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797829673
+|switch|p1b: Regice|Regice, L50|100/100
+|turn|3
+|
+|t:|1797829683
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Glimmora|Power Gem|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Regice|Blizzard|p2a: Glimmora|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Glimmora|8/160
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797829692
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2b: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Regice|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|119/150
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797829694
+|switch|p2b: Glimmora|Glimmora, L50, F|8/160
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1797829701
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|45/100
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1b: Regice
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|48/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|85/150|[from] item: Sitrus Berry
+|move|p1b: Regice|Blizzard|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|54/150
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797829708
+|move|p2b: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|45/100
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|0 fnt
+|-heal|p2a: Ceruledge|97/150|[from] drain|[of] p1b: Regice
+|faint|p1b: Regice
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|9/150
+|
+|upkeep
+|turn|7
+|
+|t:|1797829711
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Glimmora|Power Gem|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797829714
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy

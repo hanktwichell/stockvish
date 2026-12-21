@@ -1,0 +1,195 @@
+|t:|1797832025
+|gametype|doubles
+|player|p1|Stockvishy|266|1508
+|player|p2|Opponent|170|1731
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797832037
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Politoed|Politoed, L50, F|197/197
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1797832051
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Rillaboom|Grassy Glide|p1a: Swampert
+|-supereffective|p1a: Swampert|2
+|-crit|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p2b: Raichu|Zap Cannon|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|149/197
+|-status|p1b: Archaludon|par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|161/197 par|[from] Grassy Terrain
+|-heal|p1b: Archaludon|173/197 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1797832053
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|turn|2
+|
+|t:|1797832064
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|115/197 par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|127/197 par|[from] Grassy Terrain
+|-heal|p1b: Archaludon|139/197 par|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797832080
+|move|p1a: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|50/100g
+|move|p2b: Raichu|Focus Blast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|117/207
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|59/207
+|-damage|p2a: Rillaboom|90/100|[from] Recoil
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Raichu
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|5/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Raichu|11/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|71/207|[from] Grassy Terrain
+|-heal|p1b: Archaludon|151/197 par|[from] Grassy Terrain
+|-heal|p1b: Archaludon|163/197 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797832085
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Rillaboom|Grassy Glide|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|93/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|21/207
+|-damage|p2a: Rillaboom|88/100|[from] Recoil
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|58/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|64/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|99/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|33/207|[from] Grassy Terrain
+|-heal|p1b: Archaludon|175/197 par|[from] Grassy Terrain
+|-heal|p1b: Archaludon|187/197 par|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797832090
+|move|p1a: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|48/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|141/197 par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|35/197 par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|cant|p1b: Archaludon|par
+|
+|-weather|none
+|-heal|p2a: Rillaboom|54/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|45/207|[from] Grassy Terrain
+|-heal|p1b: Archaludon|47/197 par|[from] Grassy Terrain
+|-heal|p1b: Archaludon|59/197 par|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797832094
+|switch|p1a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2a: Rillaboom|Wood Hammer|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|-damage|p2a: Rillaboom|23/100|[from] Recoil
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832096
+|switch|p1a: Rillaboom|Rillaboom, L50, M|45/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1797832098
+|move|p1a: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|12/100
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Heatran|Heat Wave|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-enditem|p1a: Rillaboom|Occa Berry|[eat]
+|-enditem|p1a: Rillaboom|Occa Berry|[weaken]
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

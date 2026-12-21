@@ -1,0 +1,185 @@
+|t:|1797832566
+|gametype|doubles
+|player|p1|Opponent|170|1375
+|player|p2|Stockvishy|266|1453
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797832635
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1797832647
+|move|p1a: Whimsicott|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|134/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Regidrago|Dragon Energy|p2a: Politoed|[spread] p2a,p2b
+|-damage|p2a: Politoed|37/197
+|-damage|p2b: Archaludon|0 fnt
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|86/197|[from] item: Sitrus Berry
+|faint|p2b: Archaludon
+|move|p2a: Politoed|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832649
+|switch|p2b: Gengar|Gengar, L50, F|137/137
+|turn|2
+|
+|t:|1797832661
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|cant|p1a: Whimsicott|slp
+|move|p2b: Gengar|Sludge Bomb|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Politoed|Weather Ball|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797832673
+|cant|p1a: Whimsicott|slp
+|move|p2b: Gengar|Sludge Bomb|p1b: Regidrago
+|-damage|p1b: Regidrago|31/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Gengar|[spread] p2a,p2b
+|-damage|p2a: Politoed|35/197
+|-damage|p2b: Gengar|86/137
+|move|p2a: Politoed|Weather Ball|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|60/100 slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797832685
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Gengar|Shadow Ball|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797832699
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|move|p1b: Regidrago|Dragon Pulse|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|move|p2a: Swampert|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|none
+|upkeep
+|
+|t:|1797832704
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1797832713
+|switch|p2a: Politoed|Politoed, L50, M|35/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1a: Whimsicott|Encore|p2b: Gengar
+|-start|p2b: Gengar|Encore
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Whimsicott|65/100|[from] Grassy Terrain
+|-heal|p2b: Gengar|94/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832713
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|turn|7
+|
+|t:|1797832726
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p1a: Whimsicott|Moonblast|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Whimsicott|71/100|[from] Grassy Terrain
+|-heal|p2b: Gengar|102/137|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797832735
+|move|p2b: Gengar|Protect||[still]
+|-fail|p2b: Gengar
+|move|p1a: Whimsicott|Moonblast|p2b: Gengar
+|-resisted|p2b: Gengar|1
+|-damage|p2b: Gengar|66/137
+|-unboost|p2b: Gengar|spa|1
+|move|p1b: Rillaboom|High Horsepower|p2b: Gengar|[miss]
+|-miss|p1b: Rillaboom|p2b: Gengar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Gengar|74/137|[from] Grassy Terrain
+|-heal|p1a: Whimsicott|77/100|[from] Grassy Terrain
+|-end|p2b: Gengar|Encore
+|upkeep
+|turn|9
+|
+|t:|1797832753
+|move|p2b: Gengar|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Rillaboom|High Horsepower|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|win|Opponent

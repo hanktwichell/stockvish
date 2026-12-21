@@ -1,0 +1,137 @@
+|t:|1797848879
+|gametype|doubles
+|player|p1|Opponent|cyrus|1396
+|player|p2|Stockvishy|266|1617
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797848893
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797848904
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797848917
+|move|p2a: Sneasler|Rock Slide|p1b: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Sneasler|83/100
+|-damage|p1b: Froslass|56/100
+|move|p2b: Basculegion|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Basculegion|162/205|[from] Recoil
+|cant|p1b: Froslass|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|174/205|[from] Grassy Terrain
+|-heal|p1b: Froslass|62/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797848925
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|turn|3
+|
+|t:|1797848930
+|move|p2a: Sneasler|Rock Slide|p1a: Regieleki|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Regieleki|60/100
+|-damage|p1b: Froslass|25/100
+|move|p1a: Regieleki|Electroweb|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Basculegion|1
+|-damage|p2a: Sneasler|133/187
+|-damage|p2b: Basculegion|60/205
+|-unboost|p2a: Sneasler|spe|1
+|-unboost|p2b: Basculegion|spe|1
+|move|p1b: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regieleki|66/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|144/187|[from] Grassy Terrain
+|-heal|p1b: Froslass|31/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797848932
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797848943
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Regieleki|Electroweb|p2b: Floette|[spread] p2a,p2b
+|-damage|p2a: Sneasler|95/187
+|-damage|p2b: Floette|140/173
+|-unboost|p2a: Sneasler|spe|1
+|-unboost|p2b: Floette|spe|1
+|move|p1b: Froslass|Blizzard|p2b: Floette|[spread] p2a,p2b
+|-damage|p2a: Sneasler|11/187
+|-damage|p2b: Floette|86/173
+|move|p2a: Sneasler|Close Combat|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Regieleki
+|move|p2b: Floette|Dazzling Gleam|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|22/187|[from] Grassy Terrain
+|-heal|p2b: Floette|96/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797848953
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1797848956
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy

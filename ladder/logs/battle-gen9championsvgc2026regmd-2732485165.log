@@ -1,0 +1,141 @@
+|t:|1797880917
+|gametype|doubles
+|player|p1|Opponent|169|1545
+|player|p2|Stockvishy|266|1601
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Pawmot, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797880922
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|switch|p1b: Pawmot|Pawmot, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|turn|1
+|
+|t:|1797880925
+|move|p1b: Pawmot|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|153/187
+|move|p2b: Dragapult|Shadow Ball|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|cant|p2a: Sneasler|flinch
+|
+|upkeep
+|
+|t:|1797880925
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1797880927
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-status|p1a: Dondozo|brn
+|move|p1b: Pawmot|Double Shock|p2a: Garchomp
+|-immune|p2a: Garchomp
+|move|p1a: Dondozo|Order Up|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|94/165
+|
+|-damage|p1a: Dondozo|93/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797880930
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|69/100 brn
+|move|p2b: Dragapult|Shadow Ball|p1a: Dondozo
+|-damage|p1a: Dondozo|45/100 brn
+|-damage|p2b: Dragapult|78/165|[from] item: Life Orb
+|move|p1a: Dondozo|Order Up|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|-boost|p1a: Dondozo|atk|1
+|
+|-heal|p1a: Dondozo|51/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|45/100 brn|[from] brn
+|upkeep
+|
+|t:|1797880932
+|switch|p2b: Sneasler|Sneasler, L50, M|153/187
+|turn|4
+|
+|t:|1797880934
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Garchomp|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|20/100y brn
+|move|p1a: Dondozo|Wave Crash|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1a: Dondozo|26/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|20/100y brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797880936
+|move|p2a: Garchomp|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2b: Sneasler|Close Combat|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1797880936
+|switch|p1a: Pawmot|Pawmot, L50, F|100/100
+|turn|6
+|
+|t:|1797880938
+|move|p1a: Pawmot|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|96/187
+|move|p2a: Garchomp|Earth Power|p1a: Pawmot
+|-supereffective|p1a: Pawmot|1
+|-enditem|p1a: Pawmot|Focus Sash
+|-damage|p1a: Pawmot|1/100
+|cant|p2b: Sneasler|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1797880941
+|move|p2a: Garchomp|Earth Power|p1a: Pawmot
+|-supereffective|p1a: Pawmot|1
+|-damage|p1a: Pawmot|0 fnt
+|faint|p1a: Pawmot
+|
+|win|Stockvishy

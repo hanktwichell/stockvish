@@ -1,0 +1,231 @@
+|t:|1797872614
+|gametype|doubles
+|player|p1|Stockvishy|266|1503
+|player|p2|Opponent|101|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797872619
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797872647
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|186/204
+|move|p2a: Gengar|Perish Song|p2a: Gengar
+|-start|p1a: Incineroar|perish3|[silent]
+|-start|p1b: Rillaboom|perish3|[silent]
+|-start|p2a: Gengar|perish3|[silent]
+|-start|p2b: Rillaboom|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p1b: Rillaboom|198/204|[from] Grassy Terrain
+|-start|p2a: Gengar|perish3
+|-start|p2b: Rillaboom|perish3
+|-start|p1a: Incineroar|perish3
+|-start|p1b: Rillaboom|perish3
+|upkeep
+|turn|2
+|
+|t:|1797872671
+|switch|p2a: Kommo-o|Kommo-o, L50, M|100/100
+|move|p2b: Rillaboom|U-turn|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|134/204
+|
+|t:|1797872672
+|switch|p2b: Gengar|Gengar-Mega, L50, F|100/100|[from] U-turn
+|move|p1a: Incineroar|Throat Chop|p2a: Kommo-o
+|-resisted|p2a: Kommo-o|1
+|-damage|p2a: Kommo-o|81/100
+|-start|p2a: Kommo-o|Throat Chop|[silent]
+|move|p1b: Rillaboom|High Horsepower|p2b: Gengar|[miss]
+|-miss|p1b: Rillaboom|p2b: Gengar
+|
+|-heal|p2a: Kommo-o|87/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|93/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|146/204|[from] Grassy Terrain
+|-start|p1a: Incineroar|perish2
+|-start|p1b: Rillaboom|perish2
+|upkeep
+|turn|3
+|
+|t:|1797872700
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Kommo-o|Aura Sphere|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|96/172
+|move|p1a: Incineroar|Throat Chop|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Kommo-o
+|-resisted|p2a: Kommo-o|1
+|-damage|p2a: Kommo-o|52/100
+|-damage|p1b: Rillaboom|124/204|[from] Recoil
+|
+|-heal|p2a: Kommo-o|58/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|65/100|[from] item: Leftovers
+|-heal|p1a: Incineroar|106/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|136/204|[from] Grassy Terrain
+|-end|p2a: Kommo-o|Throat Chop|[silent]
+|-start|p1a: Incineroar|perish1
+|-start|p1b: Rillaboom|perish1
+|upkeep
+|turn|4
+|
+|t:|1797872706
+|move|p2b: Gengar|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Kommo-o|Aura Sphere|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-heal|p2a: Kommo-o|71/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|77/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797872708
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797872715
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Sneasler|Dire Claw|p2b: Gengar
+|-resisted|p2b: Gengar|2
+|-damage|p2b: Gengar|85/100
+|move|p2b: Gengar|Perish Song|p2b: Gengar
+|-start|p1a: Sneasler|perish3|[silent]
+|-start|p1b: Floette|perish3|[silent]
+|-immune|p2a: Kommo-o|[from] ability: Soundproof
+|-start|p2b: Gengar|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2a: Kommo-o|Clangorous Soul|p2a: Kommo-o
+|-boost|p2a: Kommo-o|atk|1
+|-boost|p2a: Kommo-o|def|1
+|-boost|p2a: Kommo-o|spa|1
+|-boost|p2a: Kommo-o|spd|1
+|-boost|p2a: Kommo-o|spe|1
+|-damage|p2a: Kommo-o|45/100
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|
+|-heal|p2a: Kommo-o|51/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|57/100|[from] item: Leftovers
+|-heal|p2b: Gengar|91/100|[from] Grassy Terrain
+|-start|p1a: Sneasler|perish3
+|-start|p2b: Gengar|perish3
+|-start|p1b: Floette|perish3
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797872728
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Kommo-o|Protect|p2a: Kommo-o
+|-singleturn|p2a: Kommo-o|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|12/100
+|move|p1b: Floette|Dazzling Gleam|p2a: Kommo-o|[spread] p2b
+|-activate|p2a: Kommo-o|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Kommo-o|63/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|70/100|[from] item: Leftovers
+|-start|p1a: Sneasler|perish2
+|-start|p1b: Floette|perish2
+|upkeep
+|
+|t:|1797872729
+|switch|p2b: Gengar|Gengar-Mega, L50, F|91/100
+|turn|7
+|
+|t:|1797872732
+|move|p1a: Sneasler|Close Combat|p2a: Kommo-o
+|-crit|p2a: Kommo-o
+|-damage|p2a: Kommo-o|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kommo-o
+|move|p2b: Gengar|Sludge Bomb|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|83/173
+|move|p1b: Floette|Moonblast|p2b: Gengar
+|-resisted|p2b: Gengar|1
+|-damage|p2b: Gengar|35/100
+|
+|-heal|p2b: Gengar|41/100|[from] Grassy Terrain
+|-heal|p1b: Floette|93/173|[from] Grassy Terrain
+|-start|p1a: Sneasler|perish1
+|-start|p1b: Floette|perish1
+|upkeep
+|
+|t:|1797872734
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|turn|8
+|
+|t:|1797872736
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Gengar|[spread] 
+|-activate|p2a: Primarina|move: Protect
+|-activate|p2b: Gengar|move: Protect
+|
+|-heal|p2b: Gengar|47/100|[from] Grassy Terrain
+|-heal|p1b: Floette|103/173|[from] Grassy Terrain
+|-start|p1a: Sneasler|perish0
+|-start|p1b: Floette|perish0
+|faint|p1a: Sneasler
+|faint|p1b: Floette
+|
+|win|Opponent

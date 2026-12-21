@@ -1,0 +1,315 @@
+|t:|1797848054
+|gametype|doubles
+|player|p1|Opponent|1|1555
+|player|p2|Stockvishy|266|1532
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797848057
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1797848060
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|82/100
+|cant|p1a: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797848065
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Pelipper|Weather Ball|p2b: Garchomp
+|-damage|p2b: Garchomp|47/183
+|move|p1b: Golisopod|Iron Head|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|152/205
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797848068
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Garchomp|Draco Meteor|p1a: Pelipper
+|-damage|p1a: Pelipper|3/100
+|-unboost|p2b: Garchomp|spa|2
+|move|p1a: Pelipper|Hurricane|p2a: Incineroar
+|-damage|p2a: Incineroar|79/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|122/172|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797848071
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|move|p2b: Garchomp|Power Gem|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p2a: Incineroar|Parting Shot|p1b: Basculegion
+|-unboost|p1b: Basculegion|atk|1
+|-unboost|p1b: Basculegion|spa|1
+|
+|t:|1797848073
+|switch|p2a: Basculegion|Basculegion, L50, M|152/205|[from] Parting Shot
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797848074
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1797848078
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Basculegion|Ice Beam|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797848080
+|switch|p2a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2a: Floette|Fairy Aura
+|turn|6
+|
+|t:|1797848083
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Basculegion|Ice Beam|p2b: Garchomp
+|-supereffective|p2b: Garchomp|2
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1a: Golisopod|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797848083
+|switch|p2b: Incineroar|Incineroar, L50, M|122/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|7
+|
+|t:|1797848088
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Basculegion|Muddy Water|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Floette|128/173
+|-damage|p2b: Incineroar|6/172
+|-unboost|p2a: Floette|accuracy|1
+|move|p2a: Floette|Moonblast|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797848090
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Basculegion|Muddy Water|p2b: Incineroar|[spread] 
+|-activate|p2a: Floette|move: Protect
+|-miss|p1b: Basculegion|p2b: Incineroar
+|move|p2b: Incineroar|Parting Shot|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1a: Golisopod|spa|1
+|move|p1a: Golisopod|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1797848094
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Basculegion|Muddy Water|p2a: Floette|[spread] p2a
+|-miss|p1b: Basculegion|p2b: Incineroar
+|-damage|p2a: Floette|101/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Incineroar|Flare Blitz|p1a: Archaludon
+|-damage|p1a: Archaludon|52/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2b: Incineroar|0 fnt|[from] Recoil
+|faint|p2b: Incineroar
+|
+|upkeep
+|turn|10
+|
+|t:|1797848097
+|move|p1b: Basculegion|Shadow Ball|p2a: Floette
+|-damage|p2a: Floette|79/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|
+|upkeep
+|turn|11
+|
+|t:|1797848100
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Basculegion|Shadow Ball|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Archaludon|Electro Shot|p2a: Floette|[from] lockedmove
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797848103
+|move|p1b: Basculegion|Shadow Ball|p2a: Floette
+|-damage|p2a: Floette|61/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Archaludon|Aura Sphere|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|52/173
+|
+|upkeep
+|turn|13
+|
+|t:|1797848105
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Floette
+|-damage|p2a: Floette|36/173
+|-unboost|p2a: Floette|accuracy|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|14
+|
+|t:|1797848108
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Basculegion|[spread] 
+|-activate|p1b: Basculegion|move: Protect
+|-miss|p2a: Floette|p1a: Archaludon
+|move|p1a: Archaludon|Aura Sphere|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|29/173
+|
+|upkeep
+|turn|15
+|
+|t:|1797848113
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Floette
+|-damage|p2a: Floette|17/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Basculegion|[spread] 
+|-activate|p1a: Archaludon|move: Protect
+|-miss|p2a: Floette|p1b: Basculegion
+|
+|upkeep
+|turn|16
+|
+|t:|1797848115
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Archaludon|Dragon Pulse|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1797848118
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|18
+|
+|t:|1797848120
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Floette|Moonblast|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Archaludon|Aura Sphere|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|11/173
+|
+|upkeep
+|turn|19
+|
+|t:|1797848122
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent

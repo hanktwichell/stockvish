@@ -1,0 +1,209 @@
+|t:|1797836019
+|gametype|doubles
+|player|p1|Opponent|169|1405
+|player|p2|Stockvishy|266|1395
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797836045
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797836056
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Swampert|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Politoed|Weather Ball|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797836066
+|move|p2a: Swampert|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Politoed|Weather Ball|p1b: Sylveon
+|-damage|p1b: Sylveon|61/100
+|move|p1b: Sylveon|Hyper Beam|p2a: Swampert
+|-damage|p2a: Swampert|14/177
+|-mustrecharge|p1b: Sylveon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797836067
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1797836077
+|move|p1a: Kingambit|Sucker Punch|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p2b: Politoed|Weather Ball|p1b: Sylveon
+|-damage|p1b: Sylveon|26/100
+|cant|p1b: Sylveon|recharge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797836080
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|turn|4
+|
+|t:|1797836090
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Kingambit
+|-damage|p1a: Kingambit|52/100
+|move|p2b: Politoed|Weather Ball|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Politoed
+|-damage|p2b: Politoed|131/197
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797836091
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1797836102
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Politoed|Weather Ball|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Politoed
+|-damage|p2b: Politoed|62/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|111/197|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797836112
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|3/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Draco Meteor|p1b: Sneasler|[miss]
+|-miss|p2a: Archaludon|p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|143/207
+|
+|-heal|p2a: Archaludon|15/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|27/197|[from] item: Leftovers
+|-heal|p2b: Rillaboom|155/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|58/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797836123
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|-heal|p2b: Rillaboom|167/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797836123
+|switch|p2a: Politoed|Politoed, L50, F|111/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|8
+|
+|t:|1797836133
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|60/100
+|move|p2a: Politoed|Weather Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|107/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|119/207|[from] Grassy Terrain
+|-heal|p2a: Politoed|123/197|[from] Grassy Terrain
+|-heal|p1a: Kingambit|70/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797836139
+|move|p2b: Rillaboom|U-turn|p1a: Kingambit
+|-damage|p1a: Kingambit|55/100
+|move|p2a: Politoed|Weather Ball|p1a: Kingambit
+|-damage|p1a: Kingambit|9/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|52/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|64/207|[from] Grassy Terrain
+|-heal|p2a: Politoed|135/197|[from] Grassy Terrain
+|-heal|p1a: Kingambit|14/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797836142
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|4/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Politoed
+|-damage|p2a: Politoed|71/197
+|move|p2a: Politoed|Weather Ball|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

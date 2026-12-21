@@ -1,0 +1,212 @@
+|t:|1797850866
+|gametype|doubles
+|player|p1|Opponent|265|1437
+|player|p2|Stockvishy|266|1545
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797850877
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Venusaur|Venusaur, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797850895
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p1b: Venusaur|Protect|p1b: Venusaur
+|-singleturn|p1b: Venusaur|Protect
+|move|p2b: Basculegion|Flip Turn|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|77/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|t:|1797850897
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183|[from] Flip Turn
+|move|p2a: Rillaboom|Wood Hammer|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|67/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2a: Rillaboom|197/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|73/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797850916
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|26/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Venusaur|Sludge Bomb|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|124/187
+|move|p1a: Archaludon|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|45/183
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Sneasler|135/187|[from] Grassy Terrain
+|-heal|p1a: Archaludon|32/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797850934
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|move|p2a: Sneasler|Dire Claw|p1b: Venusaur
+|-damage|p1b: Venusaur|34/100
+|move|p2b: Garchomp|Draco Meteor|p1a: Pelipper
+|-damage|p1a: Pelipper|18/100
+|-unboost|p2b: Garchomp|spa|2
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|42/100|[from] item: Sitrus Berry
+|move|p1b: Venusaur|Sludge Bomb|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Sneasler|146/187|[from] Grassy Terrain
+|-heal|p1b: Venusaur|40/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850936
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797850953
+|move|p1b: Venusaur|Protect|p1b: Venusaur
+|-singleturn|p1b: Venusaur|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-crit|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Pelipper
+|move|p2b: Basculegion|Wave Crash|p1b: Venusaur
+|-activate|p1b: Venusaur|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Sneasler|157/187|[from] Grassy Terrain
+|-heal|p1b: Venusaur|45/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850955
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|turn|5
+|
+|t:|1797850980
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Venusaur|Protect||[still]
+|-fail|p1b: Venusaur
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Venusaur
+|-resisted|p1b: Venusaur|1
+|-damage|p1b: Venusaur|0 fnt
+|faint|p1b: Venusaur
+|-damage|p2b: Basculegion|181/205|[from] Recoil
+|
+|-weather|none
+|-heal|p2a: Sneasler|168/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|193/205|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797850980
+|switch|p1b: Archaludon|Archaludon, L50, M|32/100
+|turn|6
+|
+|t:|1797850994
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Archaludon
+|move|p2b: Basculegion|Wave Crash|p1a: Swampert
+|-damage|p1a: Swampert|29/100
+|-damage|p2b: Basculegion|152/205|[from] Recoil
+|move|p1a: Swampert|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1797850995
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1797851000
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|-heal|p2b: Basculegion|164/205|[from] Grassy Terrain
+|-heal|p1a: Swampert|36/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797851005
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|-heal|p2b: Basculegion|176/205|[from] Grassy Terrain
+|-heal|p1a: Swampert|42/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797851011
+|move|p1a: Swampert|Protect||[still]
+|-fail|p1a: Swampert
+|move|p2b: Basculegion|Wave Crash|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|-damage|p2b: Basculegion|151/205|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,144 @@
+|t:|1797839514
+|gametype|doubles
+|player|p1|Opponent|265|1557
+|player|p2|Stockvishy|266|1456
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797839518
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Swampert|Swampert, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797839542
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Rillaboom|Grassy Glide|p1b: Archaludon
+|-resisted|p1b: Archaludon|2
+|-damage|p1b: Archaludon|92/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|5/100
+|-damage|p2b: Basculegion|154/205|[from] Recoil
+|move|p1a: Charizard|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Rillaboom|10/204
+|-damage|p2b: Basculegion|87/205
+|-status|p2a: Rillaboom|brn
+|-status|p2b: Basculegion|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Basculegion|99/205 brn|[from] Grassy Terrain
+|-heal|p1b: Archaludon|98/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|22/204 brn|[from] Grassy Terrain
+|-damage|p2b: Basculegion|87/205 brn|[from] brn
+|-damage|p2a: Rillaboom|10/204 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797839563
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Rillaboom|Grassy Glide|p1a: Charizard
+|-resisted|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Archaludon|Snarl|p2b: Sneasler|[spread] p2a
+|-miss|p1b: Archaludon|p2b: Sneasler
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839567
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|3
+|
+|t:|1797839585
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|29/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Floette|Dazzling Gleam|p1a: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Pelipper|36/100
+|-damage|p1b: Archaludon|0 fnt
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|60/100|[from] item: Sitrus Berry
+|faint|p1b: Archaludon
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797839585
+|switch|p1b: Swampert|Swampert, L50, M|100/100
+|turn|4
+|
+|t:|1797839598
+|move|p2b: Sneasler|Close Combat|p1b: Swampert
+|-damage|p1b: Swampert|27/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Pelipper|Hurricane|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Swampert|Wave Crash|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Swampert|0 fnt|[from] Recoil
+|faint|p1b: Swampert
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797839600
+|switch|p2a: Basculegion|Basculegion, L50, M|87/205 brn
+|turn|5
+|
+|t:|1797839604
+|move|p1a: Pelipper|Hurricane|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

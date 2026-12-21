@@ -1,0 +1,228 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732519403-4s5yyop6t3ve7inyemgf8nddtd9xf02pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T20:42:07.000Z",
+ "version": "1.3",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1544,
+  "ratingAfter": 1553,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Sneasler",
+   "Garchomp"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam",
+     "Calm Mind"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1336,
+  "preview": [
+   "Venusaur",
+   "Pelipper",
+   "Archaludon",
+   "Grimmsnarl",
+   "Meganium",
+   "Garchomp"
+  ],
+  "brought": [
+   "Garchomp",
+   "Meganium",
+   "Archaludon"
+  ],
+  "leads": [
+   "Garchomp",
+   "Meganium"
+  ],
+  "revealed": [
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Stomping Tantrum"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Meganium",
+    "moves": [
+     "Solar Beam",
+     "Protect"
+    ],
+    "item": "Meganiumite",
+    "ability": null,
+    "mega": "Meganium-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Archaludon",
+    "moves": [
+     "Snarl"
+    ],
+    "item": null,
+    "ability": "Stamina",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=cautious:te=5",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1456",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.858",
+    "oppbring {\"mons\":[{\"name\":\"Venusaur\",\"lead\":0.124,\"bring\":0.317},{\"name\":\"Pelipper\",\"lead\":0.448,\"bring\":0.948},{\"name\":\"Archaludon\",\"lead\":0.306,\"bring\":0.695},{\"name\":\"Grimmsnarl\",\"lead\":0.545,\"bring\":0.674},{\"name\":\"Meganium\",\"lead\":0.260,\"bring\":0.744},{\"name\":\"Garchomp\",\"lead\":0.316,\"bring\":0.622}],\"leads\":[{\"lead\":[\"Grimmsnarl\",\"Meganium\"],\"p\":0.159},{\"lead\":[\"Pelipper\",\"Archaludon\"],\"p\":0.150},{\"lead\":[\"Grimmsnarl\",\"Garchomp\"],\"p\":0.150},{\"lead\":[\"Archaludon\",\"Grimmsnarl\"],\"p\":0.115},{\"lead\":[\"Pelipper\",\"Garchomp\"],\"p\":0.100}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1456",
+     "p": 0.393
+    },
+    {
+     "choice": "team 4615",
+     "p": 0.317
+    },
+    {
+     "choice": "team 3416",
+     "p": 0.29
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 53648 rows 54 cols 98 dets 4 value 0.817 time 2015 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 143178 rows 2 cols 2 dets 4 value 0.254 time 2010 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 121921 rows 41 cols 41 dets 4 value 0.401 time 2013 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 2 1",
+     "p": 0.974
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 119047 rows 41 cols 35 dets 4 value 0.943 time 2007 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.937
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.047
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

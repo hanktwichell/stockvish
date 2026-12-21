@@ -1,0 +1,317 @@
+|t:|1797832844
+|gametype|doubles
+|player|p1|Opponent|265|1473
+|player|p2|Stockvishy|266|1478
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797832887
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797832908
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2b: Rillaboom|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|86/100
+|cant|p1a: Charizard|flinch
+|move|p2a: Swampert|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Swampert|130/177|[from] Recoil
+|
+|-heal|p2a: Swampert|141/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832909
+|switch|p1a: Venusaur|Venusaur, L50, F|100/100
+|turn|2
+|
+|t:|1797832923
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p1a: Venusaur|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Swampert|High Horsepower|p1a: Venusaur
+|-damage|p1a: Venusaur|49/100
+|
+|-heal|p1a: Venusaur|54/100|[from] Grassy Terrain
+|-heal|p2a: Swampert|152/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832926
+|switch|p2b: Gengar|Gengar, L50, M|137/137
+|turn|3
+|
+|t:|1797832943
+|move|p1a: Venusaur|Protect|p1a: Venusaur
+|-singleturn|p1a: Venusaur|Protect
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Gengar
+|-unboost|p2b: Gengar|atk|1
+|-unboost|p2b: Gengar|spa|1
+|
+|t:|1797832944
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100|[from] Parting Shot
+|move|p2b: Gengar|Sludge Bomb|p1a: Venusaur
+|-activate|p1a: Venusaur|move: Protect
+|move|p2a: Swampert|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|45/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p1a: Venusaur|60/100|[from] Grassy Terrain
+|-heal|p2a: Swampert|163/177|[from] Grassy Terrain
+|-heal|p1b: Archaludon|51/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797832961
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1a: Venusaur|Sleep Powder|p2a: Swampert
+|-status|p2a: Swampert|slp|[from] move: Sleep Powder
+|cant|p2a: Swampert|slp
+|move|p1b: Archaludon|Snarl|p2b: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Swampert|143/177 slp
+|-damage|p2b: Archaludon|177/197
+|-unboost|p2a: Swampert|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p1a: Venusaur|66/100|[from] Grassy Terrain
+|-heal|p2a: Swampert|154/177 slp|[from] Grassy Terrain
+|-heal|p1b: Archaludon|57/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|189/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797832978
+|move|p1a: Venusaur|Sleep Powder|p2b: Archaludon|[miss]
+|-miss|p1a: Venusaur|p2b: Archaludon
+|cant|p2a: Swampert|slp
+|move|p1b: Archaludon|Snarl|p2a: Swampert|[spread] p2a,p2b
+|-damage|p2a: Swampert|135/177 slp
+|-damage|p2b: Archaludon|178/197
+|-unboost|p2a: Swampert|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1a: Venusaur|[spread] p1b
+|-miss|p2b: Archaludon|p1a: Venusaur
+|-damage|p1b: Archaludon|53/100
+|-unboost|p1b: Archaludon|spa|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p1a: Venusaur|71/100|[from] Grassy Terrain
+|-heal|p2a: Swampert|146/177 slp|[from] Grassy Terrain
+|-heal|p1b: Archaludon|59/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|190/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797832993
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|move|p1a: Venusaur|Sleep Powder|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Sleep Powder
+|-curestatus|p2a: Swampert|slp|[msg]
+|move|p2a: Swampert|High Horsepower|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|65/100
+|cant|p2b: Archaludon|slp
+|
+|upkeep
+|turn|7
+|
+|t:|1797833004
+|switch|p2b: Gengar|Gengar, L50, M|137/137
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p1a: Venusaur|Sleep Powder|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797833020
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Gengar
+|-unboost|p2b: Gengar|atk|1
+|-unboost|p2b: Gengar|spa|1
+|
+|t:|1797833021
+|switch|p1b: Archaludon|Archaludon, L50, M|59/100|[from] Parting Shot
+|move|p2b: Gengar|Sludge Bomb|p1b: Archaludon
+|-immune|p1b: Archaludon
+|move|p1a: Venusaur|Sleep Powder|p2a: Swampert
+|-status|p2a: Swampert|slp|[from] move: Sleep Powder
+|cant|p2a: Swampert|slp
+|
+|upkeep
+|turn|9
+|
+|t:|1797833037
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197 slp
+|cant|p2a: Swampert|slp
+|move|p1a: Venusaur|Sleep Powder|p2b: Archaludon|[miss]
+|-miss|p1a: Venusaur|p2b: Archaludon
+|move|p1b: Archaludon|Snarl|p2b: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Swampert|126/177 slp
+|-damage|p2b: Archaludon|177/197 slp
+|-unboost|p2a: Swampert|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p2b: Archaludon|189/197 slp|[from] item: Leftovers
+|-sideend|p1: Opponent|Reflect
+|upkeep
+|turn|10
+|
+|t:|1797833053
+|cant|p2b: Archaludon|slp
+|move|p1a: Venusaur|Sleep Powder|p2b: Archaludon
+|-fail|p2b: Archaludon|slp
+|-curestatus|p2a: Swampert|slp|[msg]
+|move|p2a: Swampert|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-heal|p2b: Archaludon|197/197 slp|[from] item: Leftovers
+|upkeep
+|
+|t:|1797833053
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|65/100
+|turn|11
+|
+|t:|1797833069
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p1a: Venusaur|Sleep Powder|p2a: Swampert
+|-status|p2a: Swampert|slp|[from] move: Sleep Powder
+|cant|p2a: Swampert|slp
+|-curestatus|p2b: Archaludon|slp|[msg]
+|move|p2b: Archaludon|Snarl|p1a: Venusaur|[spread] p1a,p1b
+|-resisted|p1b: Grimmsnarl|2
+|-damage|p1a: Venusaur|66/100
+|-damage|p1b: Grimmsnarl|64/100
+|-unboost|p1a: Venusaur|spa|1
+|-unboost|p1b: Grimmsnarl|spa|1
+|
+|upkeep
+|turn|12
+|
+|t:|1797833085
+|move|p1a: Venusaur|Sleep Powder|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Sleep Powder
+|-curestatus|p2a: Swampert|slp|[msg]
+|move|p2a: Swampert|Wave Crash|p1a: Venusaur
+|-resisted|p1a: Venusaur|1
+|-damage|p1a: Venusaur|35/100
+|-damage|p2a: Swampert|110/177|[from] Recoil
+|cant|p2b: Archaludon|slp
+|move|p1b: Grimmsnarl|Spirit Break|p2a: Swampert
+|-damage|p2a: Swampert|56/177
+|-unboost|p2a: Swampert|spa|1
+|
+|upkeep
+|turn|13
+|
+|t:|1797833100
+|move|p1a: Venusaur|Sleep Powder|p2a: Swampert
+|-status|p2a: Swampert|slp|[from] move: Sleep Powder
+|cant|p2a: Swampert|slp
+|-curestatus|p2b: Archaludon|slp|[msg]
+|move|p2b: Archaludon|Draco Meteor|p1a: Venusaur
+|-damage|p1a: Venusaur|8/100
+|-unboost|p2b: Archaludon|spa|2
+|move|p1b: Grimmsnarl|Spirit Break|p2b: Archaludon
+|-damage|p2b: Archaludon|170/197
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p2b: Archaludon|182/197|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1797833115
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|move|p1a: Venusaur|Sleep Powder|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Sleep Powder
+|cant|p2b: Archaludon|slp
+|move|p1b: Grimmsnarl|Spirit Break|p2a: Gengar
+|-resisted|p2a: Gengar|1
+|-damage|p2a: Gengar|96/137
+|-unboost|p2a: Gengar|spa|1
+|
+|-heal|p2b: Archaludon|194/197 slp|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|15
+|
+|t:|1797833126
+|move|p2a: Gengar|Sludge Bomb|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p1a: Venusaur|Sleep Powder|p2a: Gengar|[miss]
+|-miss|p1a: Venusaur|p2a: Gengar
+|cant|p2b: Archaludon|slp
+|
+|-heal|p2b: Archaludon|197/197 slp|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1797833131
+|switch|p2b: Swampert|Swampert-Mega, L50, M|56/177 slp
+|move|p1a: Venusaur|Protect|p1a: Venusaur
+|-singleturn|p1a: Venusaur|Protect
+|move|p2a: Gengar|Sludge Bomb|p1a: Venusaur
+|-activate|p1a: Venusaur|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1797833137
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197 slp
+|move|p1a: Venusaur|Protect||[still]
+|-fail|p1a: Venusaur
+|move|p2a: Gengar|Sludge Bomb|p1a: Venusaur
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|
+|win|Stockvishy

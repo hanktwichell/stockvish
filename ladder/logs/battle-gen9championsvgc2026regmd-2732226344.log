@@ -1,0 +1,291 @@
+|t:|1797832942
+|gametype|doubles
+|player|p1|Opponent|265|1440
+|player|p2|Stockvishy|266|1484
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797832945
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797832962
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2a: Gengar|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|4/100
+|move|p1b: Gholdengo|Shadow Ball|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p2b: Rillaboom|U-turn|p1a: Sinistcha
+|-damage|p1a: Sinistcha|85/100
+|-damage|p2b: Rillaboom|173/207|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|
+|t:|1797832964
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197|[from] U-turn
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Archaludon
+|-resisted|p2b: Archaludon|2
+|-damage|p2b: Archaludon|179/197
+|-heal|p1a: Sinistcha|90/100|[from] drain|[of] p2b: Archaludon
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p2b: Archaludon|191/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|-heal|p1a: Sinistcha|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832966
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|2
+|
+|t:|1797832983
+|switch|p2a: Rillaboom|Rillaboom, L50, F|173/207
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|161/207|[from] Sandstorm
+|-heal|p2a: Rillaboom|173/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797832999
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2b: Archaludon|Electro Shot|p1b: Tyranitar|[from] lockedmove
+|-damage|p1b: Tyranitar|70/100
+|move|p2a: Rillaboom|U-turn|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|161/207|[from] Sandstorm
+|-heal|p1b: Tyranitar|76/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|173/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797833012
+|move|p2a: Rillaboom|Grassy Glide|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|36/100
+|move|p1a: Excadrill|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|89/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Tyranitar|Knock Off|p2a: Rillaboom
+|-damage|p2a: Rillaboom|14/207
+|-enditem|p2a: Rillaboom|Occa Berry|[from] move: Knock Off|[of] p1b: Tyranitar
+|move|p2b: Archaludon|Draco Meteor|p1b: Tyranitar
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|2/207|[from] Sandstorm
+|-heal|p2b: Archaludon|101/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|113/197|[from] item: Leftovers
+|-heal|p2a: Rillaboom|14/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833013
+|switch|p1b: Sinistcha|Sinistcha, L50|96/100
+|turn|5
+|
+|t:|1797833026
+|move|p2a: Rillaboom|Grassy Glide|p1a: Excadrill
+|-damage|p1a: Excadrill|58/100
+|move|p1a: Excadrill|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|29/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1a: Excadrill|[spread] 
+|-miss|p2b: Archaludon|p1a: Excadrill
+|-miss|p2b: Archaludon|p1b: Sinistcha
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-resisted|p2b: Archaludon|2
+|-crit|p2b: Archaludon
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Sinistcha|100/100|[from] drain|[of] p2a: Rillaboom
+|-damage|p2b: Archaludon|8/197
+|-status|p2b: Archaludon|brn
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sinistcha|94/100|[from] Sandstorm
+|-heal|p1a: Excadrill|64/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|20/197 brn|[from] Grassy Terrain
+|-heal|p2b: Archaludon|32/197 brn|[from] item: Leftovers
+|-heal|p1b: Sinistcha|100/100|[from] Grassy Terrain
+|-damage|p2b: Archaludon|20/197 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797833026
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|6
+|
+|t:|1797833038
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Politoed|[spread] p2a
+|-activate|p2b: Archaludon|move: Protect
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|117/197
+|move|p2a: Politoed|Weather Ball|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|32/197 brn|[from] item: Leftovers
+|-damage|p2b: Archaludon|20/197 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797833045
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p2b: Archaludon|Snarl|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|76/100
+|-unboost|p1b: Sinistcha|spa|1
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Politoed|[spread] p2b
+|-activate|p2a: Politoed|move: Protect
+|-resisted|p2b: Archaludon|2
+|-damage|p2b: Archaludon|14/197 brn
+|-heal|p1b: Sinistcha|77/100|[from] drain|[of] p2b: Archaludon
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|26/197 brn|[from] item: Leftovers
+|-damage|p2b: Archaludon|14/197 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797833052
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|58/100
+|move|p2a: Politoed|Hypnosis|p1b: Sinistcha|[miss]
+|-miss|p2a: Politoed|p1b: Sinistcha
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Politoed|[spread] p2a,p2b
+|-supereffective|p2a: Politoed|1
+|-resisted|p2b: Archaludon|2
+|-damage|p2a: Politoed|57/197
+|-heal|p1b: Sinistcha|76/100|[from] drain|[of] p2a: Politoed
+|-damage|p2b: Archaludon|8/197 brn
+|-heal|p1b: Sinistcha|77/100|[from] drain|[of] p2b: Archaludon
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|106/197|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|20/197 brn|[from] item: Leftovers
+|-damage|p2b: Archaludon|8/197 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797833059
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|48/100
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Archaludon|[spread] p2b
+|-activate|p2a: Politoed|move: Protect
+|-resisted|p2b: Archaludon|2
+|-damage|p2b: Archaludon|1/197 brn
+|-heal|p1b: Sinistcha|50/100g|[from] drain|[of] p2b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|13/197 brn|[from] item: Leftovers
+|-damage|p2b: Archaludon|1/197 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797833065
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2b: Archaludon|Draco Meteor|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|move|p2a: Politoed|Perish Song|p2a: Politoed
+|-start|p1b: Sinistcha|perish3|[silent]
+|-start|p2a: Politoed|perish3|[silent]
+|-start|p2b: Archaludon|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-weather|none
+|-heal|p2b: Archaludon|13/197 brn|[from] item: Leftovers
+|-damage|p2b: Archaludon|1/197 brn|[from] brn
+|-start|p2b: Archaludon|perish3
+|-start|p2a: Politoed|perish3
+|-start|p1b: Sinistcha|perish3
+|upkeep
+|turn|11
+|
+|t:|1797833080
+|move|p2b: Archaludon|Draco Meteor|p1b: Sinistcha
+|-damage|p1b: Sinistcha|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1b: Sinistcha
+|
+|win|Stockvishy

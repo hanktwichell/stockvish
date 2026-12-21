@@ -1,0 +1,197 @@
+|t:|1797846243
+|gametype|doubles
+|player|p1|Stockvishy|266|1525
+|player|p2|Opponent|102|1543
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797846248
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797846256
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Flip Turn|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|88/100
+|
+|t:|1797846258
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183|[from] Flip Turn
+|move|p2a: Salamence|Hyper Voice|p1b: Garchomp|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Garchomp|107/183
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797846261
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Garchomp|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-damage|p1a: Basculegion|106/205
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797846266
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Garchomp|Power Gem|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Basculegion|54/205|[from] Recoil
+|
+|upkeep
+|
+|t:|1797846266
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1797846271
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|5
+|
+|t:|1797846274
+|switch|p1b: Basculegion|Basculegion, L50, M|54/205
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1797846276
+|switch|p1b: Garchomp|Garchomp-Mega-Z, L50, M|107/183
+|turn|6
+|
+|t:|1797846280
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2a: Salamence|Hyper Voice|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|70/204
+|-damage|p1b: Garchomp|31/183
+|move|p1b: Garchomp|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1b: Garchomp|spa|2
+|faint|p2a: Salamence
+|move|p2b: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Rillaboom|88/100|[from] Recoil
+|
+|-heal|p2b: Rillaboom|94/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797846281
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|turn|7
+|
+|t:|1797846284
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Garchomp|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|68/100
+|-unboost|p1b: Garchomp|spa|2
+|move|p2b: Rillaboom|Wood Hammer|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-damage|p2b: Rillaboom|63/100|[from] Recoil
+|move|p2a: Heatran|Heat Wave|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p2b: Rillaboom|69/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797846286
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|45/187
+|
+|-heal|p1a: Sneasler|56/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797846288
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797846290
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|
+|win|Stockvishy

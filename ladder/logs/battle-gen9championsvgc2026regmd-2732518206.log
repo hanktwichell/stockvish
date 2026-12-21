@@ -1,0 +1,157 @@
+|t:|1797885560
+|gametype|doubles
+|player|p1|Opponent|266|1658
+|player|p2|Stockvishy|266|1566
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Scovillain, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797885603
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|1
+|
+|t:|1797885607
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Garchomp|Dragon Claw|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797885609
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797885614
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|75/100
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|33/100
+|move|p1b: Garchomp|Dragon Claw|p2b: Rillaboom
+|-damage|p2b: Rillaboom|113/204
+|cant|p1a: Sneasler|flinch
+|
+|-heal|p1a: Sneasler|38/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|125/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797885618
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Garchomp|Dragon Claw|p2b: Rillaboom
+|-damage|p2b: Rillaboom|44/204
+|
+|-heal|p1a: Sneasler|44/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797885622
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|11/100
+|move|p2a: Sneasler|Rock Slide|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Garchomp|88/100
+|faint|p1a: Sneasler
+|move|p1b: Garchomp|Dragon Claw|p2a: Sneasler
+|-damage|p2a: Sneasler|102/187
+|
+|-heal|p2a: Sneasler|113/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|94/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|68/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797885626
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|5
+|
+|t:|1797885631
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Froslass|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|84/100
+|move|p1b: Garchomp|Dragon Claw|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|124/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|90/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797885635
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Garchomp|Dragon Claw|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|135/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797885639
+|move|p2a: Sneasler|Rock Slide|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Froslass|56/100
+|-damage|p1b: Garchomp|85/100
+|move|p1b: Garchomp|Dragon Claw|p2a: Sneasler
+|-damage|p2a: Sneasler|57/187
+|move|p1a: Froslass|Blizzard|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

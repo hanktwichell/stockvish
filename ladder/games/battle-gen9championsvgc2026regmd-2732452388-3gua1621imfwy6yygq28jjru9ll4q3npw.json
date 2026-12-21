@@ -1,0 +1,519 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732452388-3gua1621imfwy6yygq28jjru9ll4q3npw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T18:05:28.000Z",
+ "version": "1.3",
+ "arm": "minimax",
+ "result": "loss",
+ "turns": 9,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1467,
+  "ratingAfter": 1442,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Calm Mind",
+     "Moonblast",
+     "Protect"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Throat Chop",
+     "Parting Shot",
+     "Fake Out",
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide",
+     "Protect"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1383,
+  "preview": [
+   "Incineroar",
+   "Rillaboom",
+   "Floette-Eternal",
+   "Raichu",
+   "Basculegion",
+   "Volcarona"
+  ],
+  "brought": [
+   "Volcarona",
+   "Incineroar",
+   "Basculegion",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Volcarona",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Volcarona",
+    "moves": [
+     "Quiver Dance",
+     "Heat Wave",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=minimax:te=5",
+  "decisions": 13,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1234",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.685",
+    "oppbring {\"mons\":[{\"name\":\"Incineroar\",\"lead\":0.381,\"bring\":0.671},{\"name\":\"Rillaboom\",\"lead\":0.311,\"bring\":0.618},{\"name\":\"Floette-Eternal\",\"lead\":0.311,\"bring\":0.618},{\"name\":\"Raichu\",\"lead\":0.504,\"bring\":0.807},{\"name\":\"Basculegion\",\"lead\":0.234,\"bring\":0.764},{\"name\":\"Volcarona\",\"lead\":0.260,\"bring\":0.522}],\"leads\":[{\"lead\":[\"Incineroar\",\"Raichu\"],\"p\":0.159},{\"lead\":[\"Rillaboom\",\"Raichu\"],\"p\":0.105},{\"lead\":[\"Floette-Eternal\",\"Raichu\"],\"p\":0.105},{\"lead\":[\"Raichu\",\"Volcarona\"],\"p\":0.078},{\"lead\":[\"Incineroar\",\"Floette-Eternal\"],\"p\":0.059}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1324",
+     "p": 0.302
+    },
+    {
+     "choice": "team 1234",
+     "p": 0.215
+    },
+    {
+     "choice": "team 3426",
+     "p": 0.18
+    },
+    {
+     "choice": "team 2413",
+     "p": 0.151
+    },
+    {
+     "choice": "team 3624",
+     "p": 0.065
+    },
+    {
+     "choice": "team 5634",
+     "p": 0.06
+    },
+    {
+     "choice": "team 3524",
+     "p": 0.02
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 4 2",
+   "engine": true,
+   "info": [
+    "sims 63343 rows 75 cols 64 dets 4 value 0.499 time 2022 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 4 2",
+     "p": 0.343
+    },
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.189
+    },
+    {
+     "choice": "move 3 mega, move 1 1",
+     "p": 0.175
+    },
+    {
+     "choice": "move 3 mega, move 3 2",
+     "p": 0.106
+    },
+    {
+     "choice": "move 3 mega, move 1 2",
+     "p": 0.098
+    },
+    {
+     "choice": "switch 4, move 3 2",
+     "p": 0.07
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 63513 rows 61 cols 34 dets 4 value 0.713 time 2026 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.424
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.293
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.118
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.107
+    },
+    {
+     "choice": "move 3, switch 4",
+     "p": 0.056
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 81287 rows 2 cols 1 dets 4 value 0.850 time 2015 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 92222 rows 47 cols 44 dets 4 value 0.875 time 2005 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 3",
+     "p": 0.753
+    },
+    {
+     "choice": "move 1, move 3",
+     "p": 0.246
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 146604 rows 2 cols 1 dets 4 value 0.248 time 2009 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 112435 rows 35 cols 44 dets 4 value 0.143 time 2005 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4",
+     "p": 0.727
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.14
+    },
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.061
+    },
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.044
+    },
+    {
+     "choice": "move 2 1, move 3",
+     "p": 0.021
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 2, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 109947 rows 24 cols 35 dets 4 value 0.104 time 2012 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.616
+    },
+    {
+     "choice": "move 2 2, move 3",
+     "p": 0.172
+    },
+    {
+     "choice": "switch 4, move 2 1",
+     "p": 0.145
+    },
+    {
+     "choice": "switch 4, move 3",
+     "p": 0.067
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 121420 rows 53 cols 44 dets 4 value 0.053 time 2017 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.85
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.143
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "move 4, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 112479 rows 35 cols 44 dets 4 value 0.020 time 2003 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4 1",
+     "p": 0.333
+    },
+    {
+     "choice": "move 3, move 3 2",
+     "p": 0.314
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.291
+    },
+    {
+     "choice": "move 4, move 4 2",
+     "p": 0.03
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.029
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 8,
+   "preview": false,
+   "choice": "move 3, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 128020 rows 28 cols 35 dets 4 value 0.003 time 2002 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 2 1",
+     "p": 0.467
+    },
+    {
+     "choice": "move 3, move 3 1",
+     "p": 0.374
+    },
+    {
+     "choice": "move 2 1, move 4 1",
+     "p": 0.09
+    },
+    {
+     "choice": "move 3, move 4 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.014
+    },
+    {
+     "choice": "move 3, move 4 2",
+     "p": 0.011
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 9,
+   "preview": false,
+   "choice": "pass, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 323200 rows 6 cols 16 dets 4 value 0.000 time 2000 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1",
+     "p": 0.394
+    },
+    {
+     "choice": "move 2 1",
+     "p": 0.167
+    },
+    {
+     "choice": "move 3 1",
+     "p": 0.157
+    },
+    {
+     "choice": "move 4 2",
+     "p": 0.146
+    },
+    {
+     "choice": "move 2 2",
+     "p": 0.135
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

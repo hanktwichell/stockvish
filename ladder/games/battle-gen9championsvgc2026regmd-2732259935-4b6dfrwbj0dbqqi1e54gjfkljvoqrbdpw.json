@@ -1,0 +1,268 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732259935-4b6dfrwbj0dbqqi1e54gjfkljvoqrbdpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T08:24:53.000Z",
+ "version": "1.3",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1574,
+  "ratingAfter": 1580,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [
+   "Basculegion",
+   "Garchomp",
+   "Rillaboom",
+   "Floette-Eternal"
+  ],
+  "leads": [
+   "Basculegion",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Draco Meteor"
+    ],
+    "item": "Garchompite Z",
+    "ability": null,
+    "mega": "Garchomp-Mega-Z",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Floette-Eternal",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1265,
+  "preview": [
+   "Greninja",
+   "Flamigo",
+   "Indeedee-F",
+   "Armarouge",
+   "Gardevoir",
+   "Regidrago"
+  ],
+  "brought": [
+   "Gardevoir",
+   "Regidrago",
+   "Armarouge",
+   "Indeedee-F"
+  ],
+  "leads": [
+   "Gardevoir",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Gardevoir",
+    "moves": [],
+    "item": "Gardevoirite",
+    "ability": "Adaptability",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Armarouge",
+    "moves": [
+     "Expanding Force",
+     "Heat Wave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=lookahead:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.882",
+    "oppbring {\"mons\":[{\"name\":\"Greninja\",\"lead\":0.313,\"bring\":0.647},{\"name\":\"Flamigo\",\"lead\":0.399,\"bring\":0.772},{\"name\":\"Indeedee-F\",\"lead\":0.383,\"bring\":0.750},{\"name\":\"Armarouge\",\"lead\":0.282,\"bring\":0.588},{\"name\":\"Gardevoir\",\"lead\":0.189,\"bring\":0.453},{\"name\":\"Regidrago\",\"lead\":0.433,\"bring\":0.790}],\"leads\":[{\"lead\":[\"Indeedee-F\",\"Regidrago\"],\"p\":0.101},{\"lead\":[\"Flamigo\",\"Regidrago\"],\"p\":0.096},{\"lead\":[\"Greninja\",\"Flamigo\"],\"p\":0.094},{\"lead\":[\"Flamigo\",\"Indeedee-F\"],\"p\":0.092},{\"lead\":[\"Armarouge\",\"Regidrago\"],\"p\":0.092}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 0.478
+    },
+    {
+     "choice": "team 1435",
+     "p": 0.244
+    },
+    {
+     "choice": "team 1523",
+     "p": 0.19
+    },
+    {
+     "choice": "team 1536",
+     "p": 0.087
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 67890 rows 78 cols 54 dets 4 value 0.800 time 2017 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 88939 rows 34 cols 30 dets 4 value 0.991 time 2005 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.980",
+    "sims 107960 rows 38 cols 30 dets 4 value 1.000 time 2003 human 0.882"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.992
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 227895 rows 2 cols 1 dets 4 value 1.000 time 2000 human 0.882"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.980",
+    "sims 241885 rows 9 cols 6 dets 4 value 1.000 time 2000 human 0.882"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1",
+     "p": 0.899
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.099
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

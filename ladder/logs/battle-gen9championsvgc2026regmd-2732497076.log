@@ -1,0 +1,171 @@
+|t:|1797882572
+|gametype|doubles
+|player|p1|Opponent|1|1613
+|player|p2|Stockvishy|266|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797882575
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797882579
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|185/204
+|-status|p2b: Rillaboom|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|133/204 psn
+|-unboost|p2b: Rillaboom|spd|1
+|
+|-heal|p2b: Rillaboom|145/204 psn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|120/204 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797882583
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Sneasler
+|-status|p1b: Sneasler|brn
+|move|p1b: Sneasler|Poison Jab|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|71/204 psn
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|32/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|57/100|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|21/204 psn|[from] Recoil
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Farigiraf|63/100|[from] Grassy Terrain
+|-damage|p1b: Sneasler|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797882585
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1797882588
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Dragapult|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|1/100 brn
+|-unboost|p2a: Dragapult|spa|2
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Sneasler|Poison Jab|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|121/173
+|-status|p2b: Floette|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p2b: Floette|Moonblast|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1b: Sneasler|7/100 brn|[from] Grassy Terrain
+|-heal|p2b: Floette|131/173 psn|[from] Grassy Terrain
+|-damage|p2b: Floette|110/173 psn|[from] psn
+|-damage|p1b: Sneasler|1/100 brn|[from] brn
+|upkeep
+|
+|t:|1797882589
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1797882591
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-status|p1a: Kingambit|brn
+|move|p1b: Sneasler|Poison Jab|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|56/173 psn
+|move|p2b: Floette|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|18/100 brn
+|
+|-heal|p2a: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1b: Sneasler|7/100 brn|[from] Grassy Terrain
+|-heal|p2b: Floette|66/173 psn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|24/100 brn|[from] Grassy Terrain
+|-damage|p2b: Floette|45/173 psn|[from] psn
+|-damage|p1b: Sneasler|1/100 brn|[from] brn
+|-damage|p1a: Kingambit|18/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797882593
+|move|p2a: Dragapult|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p2b: Floette|Dazzling Gleam|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p2b: Floette|55/173 psn|[from] Grassy Terrain
+|-damage|p2b: Floette|34/173 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797882593
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Floette|atk|1
+|turn|6
+|
+|t:|1797882595
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Floette|Dazzling Gleam|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-damage|p2b: Floette|13/173 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797882598
+|move|p2a: Incineroar|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|87/100
+|cant|p1a: Staraptor|flinch
+|move|p2b: Floette|Moonblast|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

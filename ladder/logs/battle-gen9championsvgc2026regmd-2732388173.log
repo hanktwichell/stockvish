@@ -1,0 +1,139 @@
+|t:|1797867275
+|gametype|doubles
+|player|p1|Opponent|2|1662
+|player|p2|Stockvishy|266|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797867341
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797867356
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Dragapult|Draco Meteor|p1a: Dondozo
+|-damage|p1a: Dondozo|66/100
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Dondozo|Order Up|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|-boost|p1a: Dondozo|spe|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|16/100
+|-damage|p2a: Rillaboom|162/204|[from] Recoil
+|
+|-heal|p1a: Dondozo|22/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|29/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|174/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797867358
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797867374
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|35/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|41/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797867389
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Dondozo
+|move|p2a: Garchomp|Dragon Pulse|p1b: tatsugiristretchy
+|-supereffective|p1b: tatsugiristretchy|1
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|
+|upkeep
+|
+|t:|1797867404
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|-copyboost|p1b: Flamigo|p1a: Regidrago|[from] ability: Costar
+|turn|4
+|
+|t:|1797867419
+|switch|p2b: Rillaboom|Rillaboom, L50, M|174/204
+|move|p2a: Garchomp|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Flamigo|Tailwind|p1b: Flamigo
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p2b: Rillaboom|186/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797867435
+|move|p1b: Flamigo|Protect|p1b: Flamigo
+|-singleturn|p1b: Flamigo|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Flamigo
+|-activate|p1b: Flamigo|move: Protect
+|move|p2a: Garchomp|Dragon Pulse|p1b: Flamigo
+|-activate|p1b: Flamigo|move: Protect
+|
+|-heal|p2b: Rillaboom|198/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797867450
+|move|p1b: Flamigo|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Flamigo|59/100|[from] Recoil
+|move|p2a: Garchomp|Dragon Pulse|p1b: Flamigo
+|-damage|p1b: Flamigo|0 fnt
+|faint|p1b: Flamigo
+|
+|win|Stockvishy

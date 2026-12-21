@@ -1,0 +1,191 @@
+|t:|1797834260
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1471
+|player|p2|Stockvishy|266|1439
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797834264
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797834267
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Raichu|Fake Out|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Politoed|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Politoed|44/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|93/197|[from] item: Sitrus Berry
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Politoed|Hypnosis|p1a: Raichu
+|-status|p1a: Raichu|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797834270
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|cant|p1a: Raichu|slp
+|move|p2a: Swampert|Ice Punch|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|18/100
+|move|p1b: Regidrago|Dragon Pulse|p2b: Archaludon
+|-damage|p2b: Archaludon|76/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Regidrago|8/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|88/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797834273
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Swampert|Ice Punch|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Archaludon|Snarl|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Rillaboom|90/100
+|-unboost|p1a: Rillaboom|spa|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Regidrago|14/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|100/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|112/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797834275
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p1b: Regidrago|Earth Power|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Regidrago|20/100y|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|124/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|136/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797834278
+|switch|p2a: Gengar|Gengar, L50, F|137/137
+|move|p1b: Regidrago|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|27/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Regidrago|10/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2a: Gengar
+|-resisted|p2a: Gengar|1
+|-damage|p2a: Gengar|13/137
+|-start|p1a: Rillaboom|Disable|Wood Hammer|[from] ability: Cursed Body|[of] p2a: Gengar
+|-damage|p1a: Rillaboom|79/100|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|none
+|-heal|p2a: Gengar|21/137|[from] Grassy Terrain
+|-heal|p2b: Archaludon|39/197|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|51/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797834279
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1797834282
+|move|p1a: Rillaboom|Grassy Glide|p2a: Gengar
+|-resisted|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p2b: Archaludon|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|26/100
+|-unboost|p2b: Archaludon|spa|2
+|move|p1b: Heatran|Heat Wave|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-heal|p1a: Rillaboom|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797834284
+|switch|p2a: Politoed|Politoed, L50, M|93/197
+|switch|p2b: Swampert|Swampert-Mega, L50, M|177/177
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|7
+|
+|t:|1797834286
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Swampert
+|-supereffective|p2b: Swampert|2
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|38/100|[from] Grassy Terrain
+|-heal|p2a: Politoed|105/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797834288
+|move|p1a: Rillaboom|Grassy Glide|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|9/197
+|move|p1b: Heatran|Earth Power|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|win|Opponent

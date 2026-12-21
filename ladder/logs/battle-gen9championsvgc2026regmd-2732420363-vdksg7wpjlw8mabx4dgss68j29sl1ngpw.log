@@ -1,0 +1,156 @@
+|t:|1797871921
+|gametype|doubles
+|player|p1|Opponent|265|1442
+|player|p2|Stockvishy|266|1514
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Droopy, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Scovillain, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797871935
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1797871976
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|162/183
+|move|p2a: Incineroar|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|91/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|cant|p2b: Garchomp|flinch
+|cant|p1b: Glimmora|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797872002
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Garchomp|Earth Power|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|move|p1a: Sneasler|Poison Jab|p2b: Garchomp
+|-damage|p2b: Garchomp|102/183
+|-status|p2b: Garchomp|psn
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-damage|p2a: Incineroar|121/172|[from] Recoil
+|
+|-damage|p2b: Garchomp|80/183 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797872034
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|move|p2b: Garchomp|Earth Power|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p2a: Incineroar|Throat Chop|p1a: Dondozo
+|-damage|p1a: Dondozo|71/100
+|-start|p1a: Dondozo|Throat Chop|[silent]
+|
+|-damage|p2b: Garchomp|58/183 psn|[from] psn
+|upkeep
+|
+|t:|1797872044
+|switch|p1b: Sneasler|Sneasler, L50, F|1/100
+|turn|4
+|
+|t:|1797872088
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|31/183 psn
+|cant|p2b: Garchomp|flinch
+|move|p2a: Incineroar|Throat Chop|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-damage|p2b: Garchomp|9/183 psn|[from] psn
+|-end|p1a: Dondozo|Throat Chop|[silent]
+|upkeep
+|
+|t:|1797872093
+|switch|p1b: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|5
+|
+|t:|1797872104
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-sideend|p2: Stockvishy|move: Toxic Spikes|[of] p2b: Sneasler
+|move|p1a: Dondozo|Ice Fang|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|69/172
+|-damage|p1a: Dondozo|61/100|[from] item: Life Orb
+|move|p2a: Incineroar|Throat Chop|p1a: Dondozo
+|-damage|p1a: Dondozo|47/100
+|-start|p1a: Dondozo|Throat Chop|[silent]
+|
+|upkeep
+|turn|6
+|
+|t:|1797872124
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|53/100|[from] Grassy Terrain
+|-end|p1a: Dondozo|Throat Chop|[silent]
+|upkeep
+|turn|7
+|
+|t:|1797872131
+|move|p2a: Rillaboom|Grassy Glide|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2b: Sneasler|Dire Claw|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|21/100
+|
+|-heal|p1b: Tatsugiri|27/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

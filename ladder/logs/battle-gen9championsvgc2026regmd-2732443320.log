@@ -1,0 +1,228 @@
+|t:|1797875098
+|gametype|doubles
+|player|p1|Stockvishy|266|1506
+|player|p2|Opponent|2|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797875101
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1797875103
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Kingambit
+|-status|p2b: Kingambit|brn
+|move|p2a: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|43/173
+|-damage|p2a: Basculegion|77/100|[from] Recoil
+|move|p1a: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Basculegion|22/100
+|-damage|p2b: Kingambit|49/100 brn
+|
+|-damage|p2b: Kingambit|43/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797875106
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|80/165
+|move|p1b: Dragapult|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Dragapult|64/165|[from] item: Life Orb
+|
+|-heal|p1b: Dragapult|74/165|[from] Grassy Terrain
+|-heal|p2b: Kingambit|49/100 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|43/100 brn|[from] brn
+|upkeep
+|
+|t:|1797875107
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797875110
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|120/187
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-heal|p1a: Sneasler|131/187|[from] Grassy Terrain
+|-heal|p1b: Dragapult|84/165|[from] Grassy Terrain
+|-heal|p2b: Kingambit|49/100 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|43/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797875113
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Dragapult|Will-O-Wisp|p2a: Sneasler
+|-status|p2a: Sneasler|brn
+|move|p2a: Sneasler|Dire Claw|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|59/165
+|
+|-heal|p1a: Sneasler|142/187|[from] Grassy Terrain
+|-heal|p1b: Dragapult|69/165|[from] Grassy Terrain
+|-damage|p2a: Sneasler|94/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797875116
+|switch|p2a: Kingambit|Kingambit, L50, F|43/100 brn
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p1b: Dragapult|Shadow Ball|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|153/187|[from] Grassy Terrain
+|-heal|p1b: Dragapult|79/165|[from] Grassy Terrain
+|-heal|p2a: Kingambit|49/100 brn|[from] Grassy Terrain
+|-damage|p2a: Kingambit|43/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797875119
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Froslass|Blizzard|p1a: Sneasler|[spread] p1a
+|-activate|p1b: Dragapult|move: Protect
+|-damage|p1a: Sneasler|6/187
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|17/187|[from] Grassy Terrain
+|-heal|p1b: Dragapult|89/165|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797875120
+|switch|p2a: Sneasler|Sneasler, L50, F|94/100 brn
+|turn|7
+|
+|t:|1797875125
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Sneasler|88/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797875129
+|switch|p1a: Floette|Floette-Mega, L50, F|43/173
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Dragapult|Shadow Ball|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Dragapult|73/165|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|45/165
+|-status|p1b: Dragapult|slp
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Sneasler|82/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797875133
+|cant|p1b: Dragapult|slp
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|none
+|-damage|p2a: Sneasler|77/100 brn|[from] brn
+|upkeep
+|
+|t:|1797875137
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|10
+|
+|t:|1797875142
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|52/100 brn
+|cant|p1b: Dragapult|slp
+|cant|p2a: Sneasler|flinch
+|
+|-heal|p1b: Dragapult|55/165 slp|[from] Grassy Terrain
+|-heal|p2a: Sneasler|58/100 brn|[from] Grassy Terrain
+|-damage|p2a: Sneasler|52/100 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1797875145
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|1/100 brn
+|-curestatus|p1b: Dragapult|slp|[msg]
+|move|p1b: Dragapult|Draco Meteor|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2a: Sneasler
+|-damage|p1b: Dragapult|39/165|[from] item: Life Orb
+|
+|win|Stockvishy

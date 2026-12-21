@@ -1,0 +1,150 @@
+|t:|1797846729
+|gametype|doubles
+|player|p1|Opponent|volkner|1385
+|player|p2|Stockvishy|266|1516
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sceptile, L50, M, shiny|
+|poke|p1|Jolteon, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797846745
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sceptile|Sceptile, L50, M, shiny|100/100
+|switch|p1b: Jolteon|Jolteon, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|1
+|
+|t:|1797846750
+|detailschange|p1a: Sceptile|Sceptile-Mega, L50, M, shiny
+|-mega|p1a: Sceptile|Sceptile|Sceptilite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sceptile|Detect|p1a: Sceptile
+|-singleturn|p1a: Sceptile|Protect
+|move|p1b: Jolteon|Detect|p1b: Jolteon
+|-singleturn|p1b: Jolteon|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Jolteon
+|-activate|p1b: Jolteon|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Jolteon|[spread] 
+|-activate|p1a: Sceptile|move: Protect
+|-activate|p1b: Jolteon|move: Protect
+|
+|-status|p1b: Jolteon|brn|[from] item: Flame Orb
+|upkeep
+|turn|2
+|
+|t:|1797846757
+|move|p1b: Jolteon|Discharge|p2a: Floette|[spread] p2a,p2b
+|-ability|p1a: Sceptile|Lightning Rod|boost
+|-boost|p1a: Sceptile|spa|1
+|-supereffective|p2b: Basculegion|1
+|-damage|p2a: Floette|134/173
+|-damage|p2b: Basculegion|89/205
+|move|p1a: Sceptile|Leaf Storm|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|-unboost|p1a: Sceptile|spa|2
+|faint|p2a: Floette
+|move|p2b: Basculegion|Wave Crash|p1b: Jolteon
+|-damage|p1b: Jolteon|0 fnt
+|faint|p1b: Jolteon
+|-damage|p2b: Basculegion|42/205|[from] Recoil
+|
+|upkeep
+|
+|t:|1797846767
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1797846771
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sceptile|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sceptile|Dragon Pulse|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797846778
+|switch|p2a: Basculegion|Basculegion, L50, M|42/205
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sceptile|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Incineroar|Throat Chop|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|20/100y
+|-start|p1b: Indeedee|Throat Chop|[silent]
+|-damage|p2b: Incineroar|144/172|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|upkeep
+|
+|t:|1797846778
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|5
+|
+|t:|1797846782
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sceptile|Dragon Pulse|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1b: Indeedee
+|-unboost|p1b: Indeedee|atk|1
+|-unboost|p1b: Indeedee|spa|1
+|
+|-end|p1b: Indeedee|Throat Chop|[silent]
+|upkeep
+|turn|6
+|
+|t:|1797846787
+|move|p1b: Indeedee|Helping Hand|p1a: Sceptile
+|-singleturn|p1a: Sceptile|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Sceptile|Dragon Pulse|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p2b: Incineroar|Flare Blitz|p1a: Sceptile
+|-damage|p1a: Sceptile|4/100
+|-damage|p2b: Incineroar|98/172|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1797846797
+|move|p1b: Indeedee|Helping Hand|p1a: Sceptile
+|-singleturn|p1a: Sceptile|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Sceptile|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

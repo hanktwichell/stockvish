@@ -1,0 +1,110 @@
+|t:|1797865085
+|gametype|doubles
+|player|p1|Opponent|102|1588
+|player|p2|Stockvishy|266|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Conkeldurr, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797865120
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-ability|p1b: Gardevoir|Flower Veil|Trace|[from] ability: Trace|[of] p2a: Floette
+|turn|1
+|
+|t:|1797865142
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Talonflame|Protect|p1a: Talonflame
+|-singleturn|p1a: Talonflame|Protect
+|move|p2a: Floette|Moonblast|p1b: Gardevoir
+|-damage|p1b: Gardevoir|32/100
+|move|p1b: Gardevoir|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|88/173
+|-damage|p2b: Incineroar|28/172
+|
+|upkeep
+|turn|2
+|
+|t:|1797865168
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Psychic Terrain
+|move|p2a: Floette|Dazzling Gleam|p1b: Gardevoir|[spread] p1a
+|-activate|p1b: Gardevoir|move: Protect
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|20/100y
+|
+|upkeep
+|turn|3
+|
+|t:|1797865197
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Gardevoir
+|
+|-heal|p2a: Floette|98/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797865200
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|turn|4
+|
+|t:|1797865203
+|switch|p2a: Incineroar|Incineroar, L50, F|28/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1a: Talonflame|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|45/204
+|-damage|p1a: Talonflame|66/100|[from] Recoil
+|-damage|p1a: Talonflame|56/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-heal|p2a: Incineroar|38/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

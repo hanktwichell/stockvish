@@ -1,0 +1,197 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732253276",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T07:57:00.000Z",
+ "version": "1.3",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732253276",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1445,
+  "ratingAfter": 1474,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam",
+     "Moonblast"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "High Horsepower",
+     "Wood Hammer"
+    ],
+    "item": "Assault Vest",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1624,
+  "preview": [
+   "Dondozo",
+   "Tatsugiri",
+   "Flamigo",
+   "Incineroar",
+   "Garchomp",
+   "Gourgeist-Small"
+  ],
+  "brought": [
+   "Gourgeist-Small",
+   "Tatsugiri",
+   "Dondozo"
+  ],
+  "leads": [
+   "Gourgeist-Small",
+   "Tatsugiri"
+  ],
+  "revealed": [
+   {
+    "species": "Gourgeist-Small",
+    "moves": [
+     "Explosion"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [
+     "Endure"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Order Up"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:pick=max:style=greedy:te=5",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1345",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.888",
+    "oppbring {\"mons\":[{\"name\":\"Dondozo\",\"lead\":0.298,\"bring\":0.669},{\"name\":\"Tatsugiri\",\"lead\":0.261,\"bring\":0.571},{\"name\":\"Flamigo\",\"lead\":0.281,\"bring\":0.645},{\"name\":\"Incineroar\",\"lead\":0.359,\"bring\":0.665},{\"name\":\"Garchomp\",\"lead\":0.227,\"bring\":0.695},{\"name\":\"Gourgeist-Small\",\"lead\":0.574,\"bring\":0.755}],\"leads\":[{\"lead\":[\"Incineroar\",\"Gourgeist-Small\"],\"p\":0.175},{\"lead\":[\"Dondozo\",\"Gourgeist-Small\"],\"p\":0.117},{\"lead\":[\"Flamigo\",\"Gourgeist-Small\"],\"p\":0.107},{\"lead\":[\"Tatsugiri\",\"Gourgeist-Small\"],\"p\":0.099},{\"lead\":[\"Garchomp\",\"Gourgeist-Small\"],\"p\":0.077}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1425",
+     "p": 0.54
+    },
+    {
+     "choice": "team 1345",
+     "p": 0.433
+    },
+    {
+     "choice": "team 1423",
+     "p": 0.027
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 4 1",
+   "engine": true,
+   "info": [
+    "sims 60149 rows 61 cols 76 dets 4 value 0.895 time 2054 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 78446 rows 54 cols 5 dets 4 value 0.937 time 2012 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 168653 rows 2 cols 1 dets 4 value 0.999 time 2000 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

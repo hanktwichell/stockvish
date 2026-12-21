@@ -1,0 +1,151 @@
+|t:|1797843782
+|gametype|doubles
+|player|p1|Stockvishy|266|1539
+|player|p2|Opponent|170|1801
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797843797
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797843808
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|160/187
+|cant|p1b: Sneasler|flinch
+|move|p1a: Floette|Dazzling Gleam|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|60/100
+|-damage|p2b: Basculegion|54/100
+|move|p2b: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Basculegion|27/100|[from] Recoil
+|
+|-heal|p1b: Sneasler|171/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797843810
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|turn|2
+|
+|t:|1797843820
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|166/204
+|move|p1a: Rillaboom|Grassy Glide|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|91/100
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Sneasler|182/187|[from] Grassy Terrain
+|-heal|p2b: Heatran|97/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|178/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797843821
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797843829
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|44/204
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|-heal|p1b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2a: Regidrago|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797843830
+|switch|p2b: Basculegion|Basculegion, L50, M|32/100
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797843832
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|117/187
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|35/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|126/205
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Regidrago|25/100|[from] item: Life Orb
+|
+|-heal|p1a: Basculegion|138/205|[from] Grassy Terrain
+|-heal|p2a: Regidrago|31/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797843834
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-heal|p1a: Basculegion|150/205|[from] Grassy Terrain
+|-heal|p2a: Regidrago|37/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797843836
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|move|p1a: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Stockvishy

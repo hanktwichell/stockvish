@@ -1,0 +1,217 @@
+|t:|1797834649
+|gametype|doubles
+|player|p1|Opponent|265|1316
+|player|p2|Stockvishy|266|1436
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797834653
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|turn|1
+|
+|t:|1797834660
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Gengar|Sludge Bomb|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|28/100
+|move|p1a: Charizard|Heat Wave|p2a: Gengar|[spread] p2a
+|-miss|p1a: Charizard|p2b: Archaludon
+|-damage|p2a: Gengar|10/137
+|move|p2b: Archaludon|Snarl|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Grimmsnarl|2
+|-damage|p1a: Charizard|92/100
+|-damage|p1b: Grimmsnarl|26/100
+|-unboost|p1a: Charizard|spa|1
+|-unboost|p1b: Grimmsnarl|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797834666
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p1a: Charizard|Heat Wave|p2b: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Politoed|1
+|-damage|p2a: Politoed|186/197
+|-damage|p2b: Archaludon|175/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|20/100y
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|187/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797834675
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Archaludon
+|-unboost|p2b: Archaludon|atk|1
+|-unboost|p2b: Archaludon|spa|1
+|
+|t:|1797834682
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|20/100y|[from] Parting Shot
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p2a: Politoed|Hypnosis|p1a: Archaludon|[miss]
+|-miss|p2a: Politoed|p1a: Archaludon
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797834691
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2a: Gengar|Gengar-Mega, L50, M|10/137
+|move|p2b: Archaludon|Electro Shot|p1b: Pelipper|[from] lockedmove
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797834693
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|20/100y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|5
+|
+|t:|1797834701
+|switch|p2a: Politoed|Politoed, L50, M|186/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1b: Charizard|Weather Ball|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|149/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Archaludon
+|-damage|p2b: Archaludon|52/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|64/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797834702
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|26/100
+|turn|6
+|
+|t:|1797834711
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Politoed
+|-unboost|p2a: Politoed|atk|1
+|-unboost|p2a: Politoed|spa|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Archaludon
+|-crit|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p2a: Politoed|Weather Ball|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|8/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797834712
+|switch|p2b: Swampert|Swampert, L50, M|177/177
+|turn|7
+|
+|t:|1797834719
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Swampert
+|-unboost|p2b: Swampert|atk|1
+|-unboost|p2b: Swampert|spa|1
+|move|p2b: Swampert|Ice Punch|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797834721
+|move|p2b: Swampert|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|69/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Swampert
+|-damage|p2b: Swampert|38/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|75/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|9
+|
+|t:|1797834723
+|move|p2b: Swampert|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|52/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Swampert
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|
+|win|Opponent

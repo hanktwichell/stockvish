@@ -229,8 +229,9 @@ function results(games) {
     });
   }
   for (const pv of VERSIONS.filter(v => v.kind === 'pilots' || v.pilots)) { const pg = games.filter(g => g.version === pv.version);
-    if (pg.length) {
-      const styles = Object.keys(pv.arms), teams = [...new Set(pg.map(g => g.us.team))].sort();
+    if (pg.length || pv.circuit) {
+      const played = [...new Set(pg.map(g => g.us.team))].sort();
+      const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played;
       const cap = pv.target.unviableLosses, wl = (gs, goal) => { const l = gs.filter(g => g.result === 'loss').length;
         return `${gs.filter(g => g.result === 'win').length}-${l}${goal && cap && l >= cap && gs.length < goal ? ' (unviable)' : ''}`; };
       out.push(`## ${pv.kind === 'pilots' ? 'Pilot campaign' : 'Version ' + pv.version + ': play styles'}`, '', `${pv.kind === 'pilots' ? 'The teambuilder\'s six play styles' : 'The engine-backed play styles'} on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +

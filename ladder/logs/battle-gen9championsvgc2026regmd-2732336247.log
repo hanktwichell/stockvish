@@ -1,0 +1,141 @@
+|t:|1797858698
+|gametype|doubles
+|player|p1|Opponent|2|1505
+|player|p2|Stockvishy|266|1584
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797858768
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-copyboost|p1b: Flamigo|p1a: Heatran|[from] ability: Costar
+|turn|1
+|
+|t:|1797858784
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p2b: Garchomp|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|9/100
+|move|p1b: Flamigo|Tailwind|p1b: Flamigo
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|21/173
+|move|p2a: Floette|Moonblast|p1b: Flamigo
+|-supereffective|p1b: Flamigo|1
+|-enditem|p1b: Flamigo|Focus Sash
+|-damage|p1b: Flamigo|1/100
+|-unboost|p1b: Flamigo|spa|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797858799
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Flamigo|Brave Bird|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-resisted|p2b: Garchomp|1
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|102/183
+|move|p2b: Garchomp|Power Gem|p1b: Flamigo
+|-damage|p1b: Flamigo|0 fnt
+|faint|p1b: Flamigo
+|
+|upkeep
+|
+|t:|1797858814
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797858829
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-damage|p2a: Basculegion|28/205
+|move|p1a: Heatran|Flash Cannon|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1797858832
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797858847
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Heatran|Flash Cannon|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-heal|p1a: Heatran|15/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797858848
+|switch|p2b: Floette|Floette-Mega, L50, F|21/173
+|-ability|p2b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1797858863
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|10/100
+|move|p1a: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p2b: Floette|31/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|15/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|21/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797858878
+|move|p1b: Rillaboom|Grassy Glide|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|win|Opponent

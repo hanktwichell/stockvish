@@ -1,0 +1,152 @@
+|t:|1797848552
+|gametype|doubles
+|player|p1|Opponent|1|1390
+|player|p2|Stockvishy|266|1523
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Pawmot, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797848567
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Pawmot|Pawmot, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797848570
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Pawmot|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|158/183
+|-damage|p1b: Pawmot|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|cant|p2b: Garchomp|flinch
+|move|p1a: Gengar|Perish Song|p1a: Gengar
+|-start|p1a: Gengar|perish3|[silent]
+|-start|p1b: Pawmot|perish3|[silent]
+|-start|p2a: Floette|perish3|[silent]
+|-start|p2b: Garchomp|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2a: Floette|Dazzling Gleam|p1b: Pawmot|[spread] p1a,p1b
+|-resisted|p1a: Gengar|1
+|-supereffective|p1b: Pawmot|1
+|-damage|p1a: Gengar|74/100
+|-damage|p1b: Pawmot|0 fnt
+|faint|p1b: Pawmot
+|
+|-start|p2b: Garchomp|perish3
+|-start|p1a: Gengar|perish3
+|-start|p2a: Floette|perish3
+|upkeep
+|
+|t:|1797848570
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1797848572
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Wave Crash|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Dondozo|74/100|[from] Recoil
+|move|p2b: Garchomp|Earth Power|p1b: Dondozo
+|-damage|p1b: Dondozo|58/100
+|-unboost|p1b: Dondozo|spd|1
+|
+|-heal|p1b: Dondozo|65/100|[from] item: Leftovers
+|-start|p2b: Garchomp|perish2
+|upkeep
+|
+|t:|1797848574
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1797848576
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|42/100
+|move|p1b: Dondozo|Order Up|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-boost|p1b: Dondozo|atk|1
+|
+|-heal|p1b: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797848577
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|4
+|
+|t:|1797848580
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797848582
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|20/100y
+|move|p1b: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Basculegion|67/205
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797848585
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1797848585
+|switch|p1b: Gengar|Gengar-Mega, L50, M|74/100
+|turn|7
+|
+|t:|1797848587
+|move|p2a: Basculegion|Last Respects|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|move|p1a: Tatsugiri|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

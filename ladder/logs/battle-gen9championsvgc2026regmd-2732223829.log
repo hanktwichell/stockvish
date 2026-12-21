@@ -1,0 +1,250 @@
+|t:|1797832327
+|gametype|doubles
+|player|p1|Stockvishy|266|1447
+|player|p2|Opponent|169|1478
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|teampreview|4
+|
+|t:|1797832332
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|177/177
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797832387
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Swampert|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|80/100
+|-damage|p1a: Swampert|163/177|[from] Recoil
+|move|p1b: Incineroar|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Incineroar|147/202|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Swampert|174/177|[from] Grassy Terrain
+|-heal|p1b: Incineroar|159/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832387
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797832390
+|switch|p1b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Swampert|High Horsepower|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Politoed|[spread] p1b
+|-miss|p2a: Froslass|p1a: Swampert
+|-resisted|p1b: Politoed|1
+|-damage|p1b: Politoed|154/197
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|177/177|[from] Grassy Terrain
+|-heal|p1b: Politoed|166/197|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797832393
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Heatran|Protect||[still]
+|-fail|p2b: Heatran
+|move|p1a: Swampert|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1b: Politoed|Weather Ball|p2a: Kingambit
+|-damage|p2a: Kingambit|70/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Politoed|178/197|[from] Grassy Terrain
+|-heal|p2a: Kingambit|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832393
+|switch|p2b: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|turn|4
+|
+|t:|1797832396
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|move|p2b: Froslass|Blizzard|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1b: Politoed|1
+|-damage|p1a: Archaludon|118/197
+|-damage|p1b: Politoed|134/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Politoed|Hypnosis|p2a: Kingambit|[miss]
+|-miss|p1b: Politoed|p2a: Kingambit
+|move|p2a: Kingambit|Low Kick|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|62/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|74/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|86/197|[from] item: Leftovers
+|-heal|p1b: Politoed|146/197|[from] Grassy Terrain
+|-heal|p2a: Kingambit|81/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797832399
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p2b: Froslass|Blizzard|p1a: Archaludon|[spread] 
+|-activate|p1a: Archaludon|move: Protect
+|-activate|p1b: Politoed|move: Protect
+|move|p2a: Kingambit|Low Kick|p1b: Politoed
+|-activate|p1b: Politoed|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|98/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|110/197|[from] item: Leftovers
+|-heal|p1b: Politoed|158/197|[from] Grassy Terrain
+|-heal|p2a: Kingambit|87/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797832402
+|move|p2b: Froslass|Blizzard|p1b: Politoed|[spread] p1a,p1b
+|-resisted|p1b: Politoed|1
+|-damage|p1a: Archaludon|22/197
+|-damage|p1b: Politoed|114/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Draco Meteor|p2b: Froslass
+|-crit|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2b: Froslass
+|move|p1b: Politoed|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|cant|p2a: Kingambit|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|34/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797832405
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|move|p1b: Politoed|Weather Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|77/100 slp
+|cant|p2a: Kingambit|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|46/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797832408
+|move|p1a: Archaludon|Electro Shot|p2a: Kingambit|[from] lockedmove
+|-damage|p2a: Kingambit|51/100 slp
+|move|p1b: Politoed|Weather Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|40/100 slp
+|-curestatus|p2a: Kingambit|slp|[msg]
+|move|p2a: Kingambit|Low Kick|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|6/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|none
+|-heal|p1a: Archaludon|18/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797832410
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Politoed|Weather Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|35/100
+|move|p2a: Kingambit|Low Kick|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-heal|p1a: Archaludon|30/197|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797832413
+|move|p1a: Archaludon|Draco Meteor|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|18/100
+|-unboost|p1a: Archaludon|spa|2
+|move|p1b: Politoed|Weather Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|13/100
+|move|p2a: Kingambit|Low Kick|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|upkeep
+|
+|t:|1797832415
+|switch|p1a: Swampert|Swampert-Mega, L50, M|177/177
+|turn|11
+|
+|t:|1797832417
+|move|p2a: Kingambit|Sucker Punch|p1a: Swampert
+|-damage|p1a: Swampert|107/177
+|move|p1a: Swampert|Ice Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/100
+|move|p1b: Politoed|Weather Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

@@ -1,0 +1,237 @@
+|t:|1797849502
+|gametype|doubles
+|player|p1|Opponent|1|1521
+|player|p2|Stockvishy|266|1535
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797849505
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797849508
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Sneasler|Dire Claw|p1a: Pelipper
+|-damage|p1a: Pelipper|38/100
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797849512
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Pelipper|Hurricane|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797849515
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Pelipper|Hurricane|p2a: Incineroar
+|-damage|p2a: Incineroar|73/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|116/172|[from] item: Sitrus Berry
+|move|p2b: Basculegion|Flip Turn|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|79/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|t:|1797849517
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797849520
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Incineroar|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|18/100
+|cant|p1a: Pelipper|flinch
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Floette
+|-damage|p2b: Floette|108/173
+|move|p2b: Floette|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|4/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|29/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797849524
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p2b: Floette|Dazzling Gleam|p1a: Pelipper|[spread] 
+|-activate|p1a: Pelipper|move: Wide Guard
+|-activate|p1b: Archaludon|move: Wide Guard
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Floette
+|-damage|p2b: Floette|8/173
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797849526
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p1a: Pelipper|Hurricane|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797849529
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|7
+|
+|t:|1797849533
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p2b: Basculegion|Flip Turn|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|t:|1797849533
+|switch|p2b: Incineroar|Incineroar, L50, M|116/172|[from] Flip Turn
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Golisopod|atk|1
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|58/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797849533
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|8
+|
+|t:|1797849536
+|move|p2b: Incineroar|Fake Out|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|53/100
+|move|p1a: Basculegion|Muddy Water|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Sneasler|39/187
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|71/100
+|cant|p1b: Golisopod|flinch
+|
+|-weather|none
+|upkeep
+|
+|t:|1797849536
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|9
+|
+|t:|1797849538
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Golisopod|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|79/205
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|12/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|
+|upkeep
+|turn|10
+|
+|t:|1797849540
+|move|p1b: Golisopod|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|41/100
+|-damage|p1b: Golisopod|1/100
+|cant|p1a: Basculegion|flinch
+|
+|upkeep
+|turn|11
+|
+|t:|1797849543
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|
+|upkeep
+|turn|12
+|
+|t:|1797849545
+|move|p1b: Golisopod|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

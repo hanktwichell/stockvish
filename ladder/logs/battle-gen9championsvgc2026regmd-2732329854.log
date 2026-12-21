@@ -1,0 +1,147 @@
+|t:|1797857471
+|gametype|doubles
+|player|p1|Stockvishy|266|1557
+|player|p2|Opponent|266|1574
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1797857474
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797857494
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Garchomp|Draco Meteor|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Metagross|Psychic Fangs|p1b: Garchomp
+|-damage|p1b: Garchomp|57/183
+|move|p1a: Incineroar|Flare Blitz|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|3/100
+|-damage|p1a: Incineroar|122/172|[from] Recoil
+|
+|upkeep
+|turn|2
+|
+|t:|1797857507
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Garchomp|Draco Meteor|p2b: Indeedee
+|-damage|p2b: Indeedee|37/100
+|-unboost|p1b: Garchomp|spa|2
+|move|p2a: Metagross|Psychic Fangs|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-heal|p2a: Metagross|8/100|[from] Grassy Terrain
+|-heal|p2b: Indeedee|43/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797857509
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797857521
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Regidrago
+|-damage|p2b: Regidrago|49/100
+|-status|p2b: Regidrago|slp
+|
+|-heal|p2a: Metagross|14/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|55/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797857531
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Metagross
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|move|p1b: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|45/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-heal|p2b: Sneasler|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797857533
+|switch|p2a: Indeedee|Indeedee-F, L50, F|43/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1797857541
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|16/204
+|move|p1b: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|156/187|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797857542
+|switch|p2b: Regidrago|Regidrago, L50|55/100 slp
+|turn|6
+|
+|t:|1797857546
+|switch|p1a: Incineroar|Incineroar, L50, F|122/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Regidrago|atk|1
+|move|p1b: Sneasler|Close Combat|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Regidrago
+|
+|win|Stockvishy

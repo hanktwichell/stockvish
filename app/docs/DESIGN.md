@@ -33,18 +33,30 @@ Principles:
 ## Brand
 
 - **Name:** Stockvish.
-- **Website header: logo A.**
-  - The Dracovish HOME render sits next to the wordmark.
-  - The wordmark is "Stock" in white and "vish" in a `#7cc4ec → #e0505a` gradient (Dracovish's blue → red).
-  - Under it is a small spaced "VGC ENGINE" tagline. CSS: `.brand`, `.wordmark`, `.tagline` in `web/style.css`.
+- **Website header.**
+  - The Dracovish HOME render sits next to the wordmark on a board-green bar.
+  - The wordmark is "Stockvish" in Besley, one colour. CSS: `.brand` and `.wordmark` in `web/style.css`, `.site-head` in `web/brand.css` for the other pages.
 - **App icon, favicon and PWA: icon B.**
   - A rounded square with a faint chessboard.
   - Dracovish sits on a radial glow, with a red/white "eval bar" on the side as a nod to chess engines.
   - Rendered by `scripts/render-icons.cjs` to `web/img/icon-*.png`.
   - Sizes of 48 px and below use the pixel sprite, which stays legible.
-- **Theme:** dark UI, accent blue `#7cc4ec`, accent red `#e0505a`.
+- **Theme:** a chess book and the green and buff roll-up tournament board, in Dracovish's colours. Light or dark follows the system. Tokens and fonts are in `web/brand.css`, which every page shares.
+  - Green is for actions, blue is you (player 1), red is the opponent or a loss, buff marks the engine's answer. Use the tokens, not new hex values.
+  - Headings are Besley, everything else Source Sans 3. Both are self-hosted in `web/fonts/` (SIL Open Font License), so the app still works offline.
+  - Headings, buttons, labels and placeholders take no full stop.
 
 To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
+
+## What the desktop app relies on
+
+`desktop/` loads this app's server and UI unchanged, and drives them through the names below. Tell its owner before changing one (its tests check them; the list is from `desktop/HANDOFF.md`).
+
+- **Elements:** `#format`, `#my-paste`, `#my-saved`, `#opp-paste`, `#opp-team details pre`, `input[name=sheets]`, `[data-tab=battle]`, `#import-card`, `#replay-source`, `#replay-load`, `#turn`, `#board-card`, `#share-position`, `#share-status`.
+- **localStorage:** `vgc.savedTeams`, `vgc.oppNotes`, `vgc.format`. **Links:** `#pos=`, `#game=`.
+- **Engine replies** may carry `engine` (`native` or `wasm`), `threads` and `ms`; the line under a result names what answered. The browser's replies have none of them.
+- **`VGC_THREADS`** (1 to 64) sets the worker threads of Stockvish's own search. The default is one fewer than the cores, at most 16.
+- **Offline:** Smogon's file lists are refreshed daily. With no network the saved ones are used however old, months never saved are skipped, and the network isn't tried again for a minute.
 
 ## Layout and UI conventions
 
@@ -52,8 +64,9 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
 
 - **Top bar.** The brand and the two tabs sit on the left; the settings (regulation, depth, engine, usage-stats source) are one group on the right.
   - The group wraps as a whole on narrower windows, so the tabs never end up alone on a second row.
-  - The tagline hides below 1500 px. The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
+  - The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
   - On a phone the tabs are a full-width segmented control under the brand.
+  - It is sticky except on a phone, so `app.js` keeps its height in `--bar` and `scroll-padding-top` uses it: a jump to a card lands below the bar, whatever height it has wrapped to.
 - **Lead with the answer.** A result card opens with a **callout**: the recommendation, its number, and the actions that follow from it.
   - Team preview: the four to bring as sprite chips (lead, then back), the win chance, **Start with this** and **Game plan**. The plan opens at the foot of the card and scrolls into view.
   - Best move: the play, the "why" lines, and the win chance as a large number.
@@ -297,6 +310,8 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   Two adjustments:
   - **Mixed plays.** A play the engine's own equilibrium mixes in at least 10% of the time is never graded below Good, because doubles turns are mixed strategies.
   - **Decided positions.** When both plays score at least 75 or at most 25, regret counts half, as chess engines treat slips in won positions.
+- **Rust engine reviews use the Engine project's cut-offs** (`RUST_GRADE_LIMITS`), because its losses are win-chance points, not position points: Excellent up to 0.75, Good under 3, Inaccuracy from 3, Mistake from 7, Blunder from 15. The practice-mode coach uses the same ones.
+  - For part of Dec 21 the app used a laxer scale (Blunder above 30) and gave Protects and switches 10 points back. Both came from an Engine study that was withdrawn the same day. Its redo against final results (983 games, reported by the Engine agent) found that losses from 3 points up do cost games, at about 56% of their size [43%, 70%], with no clear difference between Protects, switches and attacks. So a cost is real, but likely smaller than the number shown.
 - **Accuracy.** 100 × average credit: Best/Excellent 1, Good 0.85, Inaccuracy 0.55, Mistake 0.25, Blunder 0.
 - **Eval graph.** The engine's best-play score at the start of each turn, from the reviewed player's side, drawn as a line around the dashed 50 "even" line and ending at 100 or 0 for the result.
   - Turns that can't be graded (a Pokémon never got to act) still get a score, so the line has no gaps.

@@ -1,0 +1,132 @@
+|t:|1797851104
+|gametype|doubles
+|player|p1|Opponent|169|1322
+|player|p2|Stockvishy|266|1453
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797851130
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Gengar|Gengar, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797851141
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Rillaboom|Fake Out|p2a: Floette
+|-damage|p2a: Floette|150/173
+|move|p2b: Basculegion|Wave Crash|p1b: Gengar
+|-damage|p1b: Gengar|5/100
+|-damage|p2b: Basculegion|154/205|[from] Recoil
+|move|p1b: Gengar|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|cant|p2a: Floette|flinch
+|
+|-heal|p1b: Gengar|11/100|[from] Grassy Terrain
+|-heal|p2a: Floette|160/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797851143
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797851154
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|1/100
+|move|p1b: Gengar|Sludge Bomb|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|26/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Gengar|[spread] p1a,p1b
+|-crit|p1a: Rillaboom
+|-resisted|p1b: Gengar|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Gengar|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Gengar
+|
+|-heal|p2a: Floette|36/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797851154
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797851165
+|move|p2b: Sneasler|Dire Claw|p1a: Regidrago
+|-damage|p1a: Regidrago|45/100
+|-status|p1a: Regidrago|slp
+|cant|p1a: Regidrago|slp
+|move|p2a: Floette|Dazzling Gleam|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Dondozo|52/100
+|faint|p1a: Regidrago
+|move|p1b: Dondozo|Liquidation|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p1b: Dondozo|58/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|64/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797851165
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|4
+|
+|t:|1797851176
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|70/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|77/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797851186
+|move|p2b: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|45/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|-damage|p2a: Rillaboom|165/204|[from] Recoil
+|
+|win|Stockvishy

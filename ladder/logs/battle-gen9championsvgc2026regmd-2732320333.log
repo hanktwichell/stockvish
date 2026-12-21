@@ -1,0 +1,132 @@
+|t:|1797855565
+|gametype|doubles
+|player|p1|Stockvishy|266|1716
+|player|p2|Opponent|266|1559
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1797855568
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797855589
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Garchomp|Draco Meteor|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1b: Garchomp|spa|2
+|faint|p2b: Regidrago
+|move|p2a: Metagross|Stomping Tantrum|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|34/172
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|77/172|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Throat Chop|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|29/100
+|-start|p2a: Metagross|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1797855589
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1797855592
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Garchomp|Earth Power|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1797855593
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797855613
+|switch|p1b: Incineroar|Incineroar, L50, M|77/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p1a: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Basculegion|153/205|[from] Recoil
+|move|p2a: Indeedee|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|71/205
+|
+|upkeep
+|
+|t:|1797855615
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1797855636
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Protect
+|
+|-heal|p1a: Basculegion|83/205|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797855638
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Basculegion|Wave Crash|p2a: Indeedee
+|-damage|p2a: Indeedee|28/100
+|-damage|p1a: Basculegion|49/205|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1a: Basculegion|7/205|[from] Recoil
+|move|p1b: Rillaboom|Wood Hammer|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1b: Rillaboom|153/204|[from] Recoil
+|
+|win|Stockvishy

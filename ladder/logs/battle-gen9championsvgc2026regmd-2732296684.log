@@ -1,0 +1,207 @@
+|t:|1797850439
+|gametype|doubles
+|player|p1|Opponent|265|1397
+|player|p2|Stockvishy|266|1611
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797850442
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Venusaur|Venusaur, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797850471
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Rillaboom|Fake Out|p1b: Venusaur
+|-damage|p1b: Venusaur|79/100
+|cant|p1b: Venusaur|flinch
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|10/100
+|-damage|p2b: Basculegion|156/205|[from] Recoil
+|move|p1a: Charizard|Heat Wave|p2a: Rillaboom|[spread] p2a
+|-miss|p1a: Charizard|p2b: Basculegion
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|18/204
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Venusaur|85/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|168/205|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|30/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797850497
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|92/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Venusaur|Leaf Storm|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|109/187
+|-unboost|p1b: Venusaur|spa|2
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Sneasler|120/187|[from] Grassy Terrain
+|-heal|p1b: Venusaur|91/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|98/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|42/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797850515
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2b: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|37/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|12/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|18/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|54/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850517
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797850541
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Dazzling Gleam|p1b: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Archaludon|0 fnt
+|-damage|p1b: Pelipper|34/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|59/100|[from] item: Sitrus Berry
+|faint|p1a: Archaludon
+|move|p2a: Rillaboom|Wood Hammer|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|-damage|p2a: Rillaboom|21/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|33/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850543
+|switch|p1a: Venusaur|Venusaur, L50, F|91/100
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|10/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|5
+|
+|t:|1797850554
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Venusaur|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Venusaur|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797850556
+|switch|p2a: Basculegion|Basculegion, L50, M|168/205
+|turn|6
+|
+|t:|1797850566
+|move|p1a: Venusaur|Leaf Storm|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1a: Venusaur|spa|2
+|faint|p2a: Basculegion
+|move|p1b: Charizard|Weather Ball|p2b: Floette
+|-damage|p2b: Floette|107/173
+|move|p2b: Floette|Dazzling Gleam|p1a: Venusaur|[spread] p1a,p1b
+|-resisted|p1a: Venusaur|1
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Venusaur|50/100g
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797850570
+|move|p1a: Venusaur|Sleep Powder|p2b: Floette
+|-status|p2b: Floette|slp|[from] move: Sleep Powder
+|cant|p2b: Floette|slp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797850574
+|move|p1a: Venusaur|Sleep Powder|p2b: Floette|[miss]
+|-miss|p1a: Venusaur|p2b: Floette
+|cant|p2b: Floette|slp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797850579
+|move|p1a: Venusaur|Sludge Bomb|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|69/173 slp
+|-curestatus|p2b: Floette|slp|[msg]
+|move|p2b: Floette|Moonblast|p1a: Venusaur
+|-resisted|p1a: Venusaur|1
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|
+|win|Stockvishy

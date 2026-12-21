@@ -1,0 +1,162 @@
+|t:|1797848227
+|gametype|doubles
+|player|p1|Stockvishy|266|1576
+|player|p2|Opponent|266|1699
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797848232
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1797848234
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Pelipper|Hurricane|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Golisopod|Leech Life|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797848236
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|2
+|
+|t:|1797848238
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Incineroar|Fake Out|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p1b: Garchomp|Draco Meteor|p2a: Basculegion
+|-damage|p2a: Basculegion|14/100
+|-unboost|p1b: Garchomp|spa|2
+|move|p2b: Golisopod|Leech Life|p1b: Garchomp
+|-damage|p1b: Garchomp|93/183
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797848240
+|move|p2a: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Basculegion|0 fnt|[from] Recoil
+|faint|p2a: Basculegion
+|move|p1b: Garchomp|Power Gem|p2b: Golisopod
+|-damage|p2b: Golisopod|86/100
+|move|p2b: Golisopod|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|5/183
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797848241
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797848243
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Golisopod|Iron Head|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797848246
+|move|p1b: Garchomp|Draco Meteor|p2a: Archaludon
+|-damage|p2a: Archaludon|72/100
+|-unboost|p1b: Garchomp|spa|2
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Floette
+|-damage|p1a: Floette|102/173
+|move|p2b: Golisopod|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|none
+|-heal|p2a: Archaludon|78/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797848248
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Archaludon|Dragon Pulse|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|58/100
+|move|p2b: Golisopod|Leech Life|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-heal|p2a: Archaludon|84/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797848250
+|move|p1b: Garchomp|Draco Meteor|p2a: Archaludon
+|-damage|p2a: Archaludon|63/100
+|-unboost|p1b: Garchomp|spa|2
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|30/100
+|move|p2b: Golisopod|Leech Life|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-heal|p2b: Golisopod|32/100|[from] drain|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|
+|win|Opponent

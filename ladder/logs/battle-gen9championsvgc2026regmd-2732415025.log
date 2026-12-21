@@ -1,0 +1,147 @@
+|t:|1797871175
+|gametype|doubles
+|player|p1|Opponent|emmet|1476
+|player|p2|Stockvishy|266|1603
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797871223
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797871233
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|188/204
+|move|p2b: Dragapult|Draco Meteor|p1b: Farigiraf|[miss]
+|-miss|p2b: Dragapult|p1b: Farigiraf
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Farigiraf|Psychic|p2b: Dragapult
+|-damage|p2b: Dragapult|87/165
+|
+|-heal|p2b: Dragapult|97/165|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|200/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797871240
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Dragapult|Draco Meteor|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|23/165
+|-status|p2b: Dragapult|par
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-heal|p2b: Dragapult|33/165 par|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797871248
+|move|p1a: Raichu|Zap Cannon|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Rillaboom|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1797871251
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797871270
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|150/204
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|114/204
+|-damage|p2b: Floette|128/173
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|35/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|59/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|65/204|[from] Recoil
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1b: Farigiraf|66/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|77/204|[from] Grassy Terrain
+|-heal|p2b: Floette|138/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797871279
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|23/204
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Floette|[spread] p2a
+|-miss|p1a: Sinistcha|p2b: Floette
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Floette|Dazzling Gleam|p1a: Sinistcha|[spread] p1a,p1b
+|-damage|p1a: Sinistcha|22/100
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-heal|p1a: Sinistcha|28/100|[from] Grassy Terrain
+|-heal|p2b: Floette|148/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797871281
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|6
+|
+|t:|1797871291
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Floette|Dazzling Gleam|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1a: Sinistcha
+|faint|p1b: Garchomp
+|
+|win|Stockvishy

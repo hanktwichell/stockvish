@@ -1,0 +1,145 @@
+|t:|1797845258
+|gametype|doubles
+|player|p1|Stockvishy|266|1403
+|player|p2|Opponent|265|1597
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797845265
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797845284
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|89/100
+|move|p1b: Garchomp|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|38/100
+|cant|p2a: Staraptor|flinch
+|move|p2b: Gholdengo|Make It Rain|p1b: Garchomp|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|114/204
+|-damage|p1b: Garchomp|73/183
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|29/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|34/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|126/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797845304
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|move|p1b: Garchomp|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|17/100
+|-unboost|p1b: Garchomp|spa|2
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Garchomp
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Rillaboom|115/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|127/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845306
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|turn|3
+|
+|t:|1797845324
+|move|p1b: Basculegion|Flip Turn|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|
+|t:|1797845325
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187|[from] Flip Turn
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Excadrill|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Milotic|Icy Wind|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|87/204
+|-unboost|p1a: Rillaboom|spe|1
+|move|p1a: Rillaboom|Wood Hammer|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|1/100
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|25/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|21/204|[from] Recoil
+|
+|-heal|p2a: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|31/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|33/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845325
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797845338
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-heal|p2a: Excadrill|12/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|45/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845339
+|switch|p2b: Gholdengo|Gholdengo, L50|34/100
+|turn|5
+|
+|t:|1797845351
+|move|p1a: Rillaboom|Grassy Glide|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p1b: Basculegion|Last Respects|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|Stockvishy

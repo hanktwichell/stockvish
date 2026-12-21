@@ -1,0 +1,92 @@
+|t:|1797839820
+|gametype|doubles
+|player|p1|Opponent|skierf|1624
+|player|p2|Stockvishy|266|1483
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gourgeist-Small, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797839846
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gourgeist|Gourgeist-Small, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-item|p2a: Floette|Floettite|[from] ability: Frisk|[of] p1a: Gourgeist
+|-item|p2b: Rillaboom|Assault Vest|[from] ability: Frisk|[of] p1a: Gourgeist
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797839864
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Tatsugiri|Endure|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|move: Endure
+|move|p1a: Gourgeist|Explosion|p2a: Floette|[spread] p1b,p2a,p2b
+|-damage|p1b: Tatsugiri|5/100
+|-damage|p2a: Floette|87/173
+|-damage|p2b: Rillaboom|111/204
+|faint|p1a: Gourgeist
+|move|p2a: Floette|Dazzling Gleam|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-activate|p1b: Tatsugiri|move: Endure
+|-damage|p1b: Tatsugiri|1/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Endure
+|-damage|p1b: Tatsugiri|1/100
+|
+|-heal|p1b: Tatsugiri|6/100|[from] Grassy Terrain
+|-heal|p2a: Floette|97/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|123/204|[from] Grassy Terrain
+|-status|p1b: Tatsugiri|tox|[from] item: Toxic Orb
+|upkeep
+|
+|t:|1797839885
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|2
+|
+|t:|1797839914
+|move|p1a: Dondozo|Order Up|p2b: Rillaboom
+|-damage|p2b: Rillaboom|34/204
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|53/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Tatsugiri|11/100 tox|[from] Grassy Terrain
+|-heal|p2a: Floette|107/173|[from] Grassy Terrain
+|-damage|p1b: Tatsugiri|6/100 tox|[from] psn
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

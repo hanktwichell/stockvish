@@ -1,0 +1,208 @@
+|t:|1797832970
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1560
+|player|p2|Stockvishy|266|1519
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797832972
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797832975
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Raichu|Fake Out|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Politoed|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Politoed|16/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|65/197|[from] item: Sitrus Berry
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Politoed|Hypnosis|p1a: Raichu
+|-status|p1a: Raichu|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797832977
+|cant|p1a: Raichu|slp
+|move|p2a: Swampert|Ice Punch|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|25/100
+|move|p1b: Regidrago|Earth Power|p2b: Politoed
+|-damage|p2b: Politoed|9/197
+|-damage|p1b: Regidrago|15/100|[from] item: Life Orb
+|move|p2b: Politoed|Weather Ball|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832978
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1797832980
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|move|p1b: Rillaboom|Fake Out|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|186/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|cant|p1a: Raichu|slp
+|move|p2b: Politoed|Weather Ball|p1a: Raichu
+|-damage|p1a: Raichu|27/100 slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Raichu|33/100 slp|[from] Grassy Terrain
+|-heal|p2a: Archaludon|197/197|[from] Grassy Terrain
+|-heal|p2b: Politoed|21/197|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797832983
+|switch|p2b: Gengar|Gengar, L50, F|137/137
+|-curestatus|p1a: Raichu|slp|[msg]
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-crit|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Raichu|39/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832986
+|switch|p2b: Swampert|Swampert-Mega, L50, F|177/177
+|turn|5
+|
+|t:|1797832989
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Swampert|Protect|p2b: Swampert
+|-singleturn|p2b: Swampert|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Swampert
+|-activate|p2b: Swampert|move: Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Heatran
+|-damage|p1a: Heatran|38/100
+|
+|-weather|none
+|-heal|p1a: Heatran|44/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797832991
+|switch|p2b: Politoed|Politoed, L50, M|21/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Heatran|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832991
+|switch|p2b: Swampert|Swampert-Mega, L50, F|177/177
+|turn|7
+|
+|t:|1797832993
+|move|p2b: Swampert|Protect|p2b: Swampert
+|-singleturn|p2b: Swampert|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Swampert
+|-activate|p2b: Swampert|move: Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797832994
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|39/100
+|turn|8
+|
+|t:|1797832996
+|move|p1a: Raichu|Fake Out|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|193/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Swampert|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|cant|p2a: Archaludon|flinch
+|move|p1b: Rillaboom|Grassy Glide|p2b: Swampert
+|-supereffective|p2b: Swampert|2
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797832998
+|move|p2a: Archaludon|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy

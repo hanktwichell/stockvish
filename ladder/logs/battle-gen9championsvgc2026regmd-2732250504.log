@@ -1,0 +1,178 @@
+|t:|1797839101
+|gametype|doubles
+|player|p1|Opponent|101|1641
+|player|p2|Stockvishy|266|1456
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797839103
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797839106
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Dire Claw|p1a: Pelipper
+|-damage|p1a: Pelipper|36/100
+|-status|p1a: Pelipper|slp
+|cant|p1a: Pelipper|slp
+|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2a: Rillaboom|187/204|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797839108
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|2
+|
+|t:|1797839111
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Flip Turn|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|10/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|53/172|[from] item: Sitrus Berry
+|
+|t:|1797839111
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100|[from] Flip Turn
+|move|p2a: Incineroar|Throat Chop|p1a: Archaludon
+|-damage|p1a: Archaludon|68/100
+|-start|p1a: Archaludon|Throat Chop|[silent]
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|74/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|80/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797839111
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|3
+|
+|t:|1797839114
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Rock Slide|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|75/100
+|-damage|p1b: Golisopod|87/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Garchomp|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|20/100y
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|64/187
+|move|p1b: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|26/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|32/100|[from] item: Leftovers
+|-heal|p1b: Golisopod|93/100|[from] Grassy Terrain
+|-end|p1a: Archaludon|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1797839117
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|38/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|44/100|[from] item: Leftovers
+|-heal|p1b: Golisopod|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797839119
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Garchomp|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797839119
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|6
+|
+|t:|1797839121
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p1a: Golisopod|Leech Life|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797839124
+|move|p2a: Garchomp|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|17/100
+|-unboost|p2a: Garchomp|spa|2
+|move|p1b: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Opponent

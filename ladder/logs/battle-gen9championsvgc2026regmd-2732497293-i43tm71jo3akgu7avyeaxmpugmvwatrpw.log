@@ -1,0 +1,103 @@
+|t:|1797882603
+|gametype|doubles
+|player|p1|Opponent|101|1490
+|player|p2|Stockvishy|266|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797882653
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|1
+|
+|t:|1797882673
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Incineroar|Fake Out|p2a: Floette
+|-damage|p2a: Floette|158/173
+|cant|p2a: Floette|flinch
+|
+|-heal|p2a: Floette|168/173|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797882685
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-damage|p1b: Incineroar|59/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p2a: Floette|173/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797882704
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|3
+|
+|t:|1797882718
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Whimsicott|Moonblast|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|88/173
+|move|p1a: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|18/173
+|-damage|p1a: Staraptor|88/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-crit|p1b: Whimsicott
+|-damage|p1a: Staraptor|0 fnt
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|faint|p1a: Staraptor
+|
+|-heal|p1b: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2a: Floette|28/173|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

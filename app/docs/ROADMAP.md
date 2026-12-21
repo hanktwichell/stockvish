@@ -59,9 +59,10 @@ This is a living plan. Move items between sections as they land or get repriorit
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
    - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
-5. **Player review follow-ups.**
+5. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
+6. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
-6. **UI follow-ups.**
+7. **UI follow-ups.**
    - Win-chance bars in the options tables, so the gaps between plays are visible at a glance.
    - The active cards could fold the rarely used checkboxes (Item used up, Out 1+ turns) into the Effects drawer.
 

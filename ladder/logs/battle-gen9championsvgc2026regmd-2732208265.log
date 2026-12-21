@@ -1,0 +1,184 @@
+|t:|1797828788
+|gametype|doubles
+|player|p1|Stockvishy|266|1566
+|player|p2|Opponent|1|1623
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Pawmot, L50, M|
+|teampreview|4
+|
+|t:|1797828790
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2b: Pawmot|Pawmot, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797828793
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|move|p2b: Pawmot|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|130/150
+|cant|p1a: Ninetales|flinch
+|move|p1b: Glimmora|Earth Power|p2b: Pawmot
+|-supereffective|p2b: Pawmot|1
+|-crit|p2b: Pawmot
+|-enditem|p2b: Pawmot|Focus Sash
+|-damage|p2b: Pawmot|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797828798
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|67/100
+|move|p2a: Dondozo|Wave Crash|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|-damage|p2a: Dondozo|48/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797828800
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Dondozo|atk|1
+|-unboost|p2b: Tatsugiri|atk|1
+|turn|3
+|
+|t:|1797828802
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|32/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Dondozo|Earthquake|p1a: Staraptor|[spread] p1b
+|-immune|p1a: Staraptor
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Glimmora|Earth Power|p2a: Dondozo
+|-damage|p2a: Dondozo|15/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|22/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797828804
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Glimmora|Power Gem|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828804
+|switch|p2a: Pawmot|Pawmot, L50, M|1/100
+|-status|p2a: Pawmot|psn
+|turn|5
+|
+|t:|1797828807
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2a: Pawmot|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|173/189
+|cant|p1a: Staraptor|flinch
+|move|p1b: Glimmora|Sludge Bomb|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|49/100
+|move|p2b: Tatsugiri|Dragon Pulse|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|none
+|-damage|p2a: Pawmot|0 fnt|[from] psn
+|faint|p2a: Pawmot
+|upkeep
+|
+|t:|1797828808
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-status|p2a: Incineroar|psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Glimmora|atk|1
+|turn|6
+|
+|t:|1797828811
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2a: Incineroar|87/100 psn|[from] Spiky Shield|[of] p1b: Glimmora
+|move|p2b: Tatsugiri|Muddy Water|p1b: Glimmora|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Glimmora|move: Protect
+|
+|-damage|p2a: Incineroar|75/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797828813
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|move|p1b: Glimmora|Power Gem|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|-damage|p2a: Incineroar|62/100 psn|[from] psn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797828815
+|move|p1b: Glimmora|Power Gem|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Stockvishy

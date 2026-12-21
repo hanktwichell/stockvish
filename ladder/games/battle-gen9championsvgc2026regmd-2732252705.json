@@ -1,0 +1,244 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732252705",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T07:54:34.000Z",
+ "version": "1.3",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732252705",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1470,
+  "ratingAfter": 1483,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Rillaboom",
+   "Basculegion"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Calm Mind",
+     "Moonblast",
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1350,
+  "preview": [
+   "Froslass",
+   "Regice",
+   "Rillaboom",
+   "Annihilape",
+   "Heatran",
+   "Rotom-Wash"
+  ],
+  "brought": [
+   "Froslass",
+   "Heatran",
+   "Annihilape"
+  ],
+  "leads": [
+   "Froslass",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Aurora Veil",
+     "Blizzard",
+     "Icicle Spear"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Protect",
+     "Heat Wave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Annihilape",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:pick=max:style=greedy:te=5",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1345",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.829",
+    "oppbring {\"mons\":[{\"name\":\"Froslass\",\"lead\":0.473,\"bring\":0.799},{\"name\":\"Regice\",\"lead\":0.297,\"bring\":0.642},{\"name\":\"Rillaboom\",\"lead\":0.297,\"bring\":0.642},{\"name\":\"Annihilape\",\"lead\":0.372,\"bring\":0.659},{\"name\":\"Heatran\",\"lead\":0.304,\"bring\":0.650},{\"name\":\"Rotom-Wash\",\"lead\":0.258,\"bring\":0.607}],\"leads\":[{\"lead\":[\"Froslass\",\"Annihilape\"],\"p\":0.128},{\"lead\":[\"Annihilape\",\"Heatran\"],\"p\":0.097},{\"lead\":[\"Froslass\",\"Regice\"],\"p\":0.092},{\"lead\":[\"Froslass\",\"Rillaboom\"],\"p\":0.092},{\"lead\":[\"Froslass\",\"Rotom-Wash\"],\"p\":0.081}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1345",
+     "p": 0.349
+    },
+    {
+     "choice": "team 1435",
+     "p": 0.296
+    },
+    {
+     "choice": "team 1245",
+     "p": 0.202
+    },
+    {
+     "choice": "team 1524",
+     "p": 0.151
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 61907 rows 61 cols 52 dets 4 value 0.721 time 2084 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 1 2",
+     "p": 0.53
+    },
+    {
+     "choice": "move 2 1 mega, move 4 1",
+     "p": 0.348
+    },
+    {
+     "choice": "move 2 1 mega, move 2 1",
+     "p": 0.12
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 60689 rows 54 cols 46 dets 4 value 0.781 time 2038 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, switch 4",
+     "p": 0.541
+    },
+    {
+     "choice": "move 3, move 3 1",
+     "p": 0.455
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.507",
+    "sims 56263 rows 68 cols 52 dets 4 value 0.844 time 2029 human 0.456"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.316
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.283
+    },
+    {
+     "choice": "move 3, move 2 1",
+     "p": 0.225
+    },
+    {
+     "choice": "move 3, move 2 2",
+     "p": 0.159
+    },
+    {
+     "choice": "move 3, move 4 1",
+     "p": 0.011
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

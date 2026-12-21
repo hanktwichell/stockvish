@@ -1,0 +1,214 @@
+|t:|1797873940
+|gametype|doubles
+|player|p1|Stockvishy|266|1561
+|player|p2|Opponent|265|1507
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797873950
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797873965
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Dragapult
+|-activate|p1a: Dragapult|move: Protect
+|move|p2b: Milotic|Ice Beam|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|138/204
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|155/165|[from] Sandstorm
+|-damage|p1b: Rillaboom|126/204|[from] Sandstorm
+|-damage|p2b: Milotic|94/100|[from] Sandstorm
+|-heal|p1a: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|138/204|[from] Grassy Terrain
+|-heal|p2b: Milotic|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797873981
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Tyranitar
+|-status|p2a: Tyranitar|brn
+|move|p2a: Tyranitar|Knock Off|p1b: Rillaboom
+|-damage|p1b: Rillaboom|90/204
+|-enditem|p1b: Rillaboom|Assault Vest|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1b: Rillaboom|Wood Hammer|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1b: Rillaboom|23/204|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|155/165|[from] Sandstorm
+|-damage|p1b: Rillaboom|11/204|[from] Sandstorm
+|-heal|p1a: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|23/204|[from] Grassy Terrain
+|-damage|p2a: Tyranitar|93/100 brn|[from] brn
+|upkeep
+|
+|t:|1797873982
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|3
+|
+|t:|1797873995
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Rock Slide|p1a: Dragapult|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Dragapult|133/165
+|-damage|p1b: Incineroar|116/172
+|move|p1a: Dragapult|Shadow Ball|p2b: Excadrill
+|-damage|p2b: Excadrill|34/100
+|-damage|p1a: Dragapult|117/165|[from] item: Life Orb
+|move|p2a: Tyranitar|Knock Off|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|36/165
+|-enditem|p1a: Dragapult|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|26/165|[from] Sandstorm
+|-damage|p1b: Incineroar|106/172|[from] Sandstorm
+|-heal|p2b: Excadrill|40/100|[from] Grassy Terrain
+|-heal|p1a: Dragapult|36/165|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|100/100 brn|[from] Grassy Terrain
+|-heal|p1b: Incineroar|116/172|[from] Grassy Terrain
+|-damage|p2a: Tyranitar|93/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797874008
+|switch|p1a: Garchomp|Garchomp, L50, F|183/183
+|move|p1b: Incineroar|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|31/100
+|cant|p2b: Excadrill|flinch
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Incineroar|106/172|[from] Sandstorm
+|-heal|p2b: Excadrill|36/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|100/100 brn|[from] Grassy Terrain
+|-heal|p1b: Incineroar|116/172|[from] Grassy Terrain
+|-damage|p2a: Tyranitar|93/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797874020
+|switch|p1b: Rillaboom|Rillaboom, L50, M|23/204
+|detailschange|p1a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Excadrill|High Horsepower|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Garchomp|Earth Power|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|58/100 brn
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|none
+|-heal|p2b: Excadrill|42/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|64/100 brn|[from] Grassy Terrain
+|-damage|p2a: Tyranitar|58/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797874022
+|switch|p1b: Incineroar|Incineroar, L50, M|116/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|6
+|
+|t:|1797874033
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|53/100 brn
+|cant|p2a: Tyranitar|flinch
+|move|p1a: Garchomp|Earth Power|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|3/100 brn
+|
+|-damage|p2a: Tyranitar|0 fnt|[from] brn
+|faint|p2a: Tyranitar
+|upkeep
+|
+|t:|1797874034
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|7
+|
+|t:|1797874046
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Garchomp|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1b: Incineroar|Throat Chop|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797874053
+|switch|p1a: Dragapult|Dragapult, L50, F|36/165
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797874059
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|move|p2a: Gholdengo|Make It Rain|p1a: Garchomp|[spread] p1a
+|-miss|p2a: Gholdengo|p1b: Incineroar
+|-damage|p1a: Garchomp|69/183
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|move|p1b: Incineroar|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Incineroar|60/172|[from] Recoil
+|
+|win|Stockvishy

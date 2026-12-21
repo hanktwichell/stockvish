@@ -1,0 +1,265 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732454431-tjwd4sv57xgj5kuyxqniy82gnc71dhrpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T18:10:20.000Z",
+ "version": "1.3",
+ "arm": "minimax",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1410,
+  "ratingAfter": 1425,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide",
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1318,
+  "preview": [
+   "Incineroar",
+   "Rillaboom",
+   "Salamence",
+   "Kingambit",
+   "Azumarill",
+   "Raichu"
+  ],
+  "brought": [
+   "Raichu",
+   "Incineroar"
+  ],
+  "leads": [
+   "Raichu",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=minimax:te=5",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3412",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.760",
+    "oppbring {\"mons\":[{\"name\":\"Incineroar\",\"lead\":0.425,\"bring\":0.688},{\"name\":\"Rillaboom\",\"lead\":0.265,\"bring\":0.584},{\"name\":\"Salamence\",\"lead\":0.265,\"bring\":0.584},{\"name\":\"Kingambit\",\"lead\":0.200,\"bring\":0.672},{\"name\":\"Azumarill\",\"lead\":0.249,\"bring\":0.635},{\"name\":\"Raichu\",\"lead\":0.595,\"bring\":0.837}],\"leads\":[{\"lead\":[\"Incineroar\",\"Raichu\"],\"p\":0.191},{\"lead\":[\"Salamence\",\"Raichu\"],\"p\":0.106},{\"lead\":[\"Rillaboom\",\"Raichu\"],\"p\":0.106},{\"lead\":[\"Kingambit\",\"Raichu\"],\"p\":0.104},{\"lead\":[\"Azumarill\",\"Raichu\"],\"p\":0.089}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2314",
+     "p": 0.263
+    },
+    {
+     "choice": "team 3614",
+     "p": 0.234
+    },
+    {
+     "choice": "team 3412",
+     "p": 0.095
+    },
+    {
+     "choice": "team 1324",
+     "p": 0.068
+    },
+    {
+     "choice": "team 1234",
+     "p": 0.061
+    },
+    {
+     "choice": "team 4612",
+     "p": 0.06
+    },
+    {
+     "choice": "team 3624",
+     "p": 0.052
+    },
+    {
+     "choice": "team 1236",
+     "p": 0.05
+    },
+    {
+     "choice": "team 4613",
+     "p": 0.031
+    },
+    {
+     "choice": "team 3612",
+     "p": 0.023
+    },
+    {
+     "choice": "team 1425",
+     "p": 0.023
+    },
+    {
+     "choice": "team 2436",
+     "p": 0.018
+    },
+    {
+     "choice": "team 1326",
+     "p": 0.011
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 3",
+   "engine": true,
+   "info": [
+    "sims 74035 rows 78 cols 97 dets 4 value 0.456 time 2044 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3",
+     "p": 0.213
+    },
+    {
+     "choice": "move 4 1, switch 3",
+     "p": 0.172
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.161
+    },
+    {
+     "choice": "switch 4, move 4",
+     "p": 0.126
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.083
+    },
+    {
+     "choice": "move 1 1, switch 3",
+     "p": 0.079
+    },
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.061
+    },
+    {
+     "choice": "switch 4, move 3",
+     "p": 0.056
+    },
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 0.021
+    },
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.018
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 62200 rows 62 cols 61 dets 4 value 0.846 time 2022 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.552
+    },
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.186
+    },
+    {
+     "choice": "switch 4, move 1 1",
+     "p": 0.092
+    },
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 0.08
+    },
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 0.036
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.03
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.016
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

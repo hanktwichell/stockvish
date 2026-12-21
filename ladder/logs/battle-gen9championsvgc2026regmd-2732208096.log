@@ -1,0 +1,145 @@
+|t:|1797828754
+|gametype|doubles
+|player|p1|Stockvishy|266|1513
+|player|p2|Opponent|1|1686
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797828759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797828763
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1b: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|14/100
+|move|p2a: Kingambit|Iron Head|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|74/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797828766
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|1/100
+|cant|p2b: Raichu|flinch
+|move|p1b: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|41/100
+|-unboost|p2a: Kingambit|spd|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2a: Kingambit|Iron Head|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797828769
+|move|p2a: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|2/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828771
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|-status|p2a: Farigiraf|tox
+|turn|4
+|
+|t:|1797828773
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p1b: Ninetales|Blizzard|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828773
+|switch|p2a: Camerupt|Camerupt, L50, F|100/100
+|-status|p2a: Camerupt|tox
+|turn|5
+|
+|t:|1797828777
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Ninetales|Blizzard|p2a: Camerupt
+|-damage|p2a: Camerupt|30/100 tox
+|move|p2a: Camerupt|Heat Wave|p1b: Ninetales|[spread] p1a,p1b
+|-supereffective|p1b: Ninetales|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Ninetales|22/150
+|faint|p1a: Raichu
+|
+|-weather|none
+|-damage|p2a: Camerupt|24/100 tox|[from] psn
+|upkeep
+|
+|t:|1797828778
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|6
+|
+|t:|1797828782
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Ninetales|Freeze-Dry|p2a: Camerupt
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|
+|win|Stockvishy

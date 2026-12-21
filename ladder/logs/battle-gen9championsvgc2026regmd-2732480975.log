@@ -1,0 +1,160 @@
+|t:|1797880350
+|gametype|doubles
+|player|p1|Opponent|265|1395
+|player|p2|Stockvishy|266|1577
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797880353
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797880370
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Dragon Pulse|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|66/100
+|move|p2a: Dragapult|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Dragapult|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Dragapult|122/165
+|-damage|p2b: Garchomp|157/183
+|
+|upkeep
+|
+|t:|1797880371
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1797880384
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Excadrill
+|-status|p1b: Excadrill|brn
+|move|p1b: Excadrill|High Horsepower|p2a: Dragapult
+|-damage|p2a: Dragapult|56/165
+|
+|-damage|p1b: Excadrill|94/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797880398
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|move|p2b: Garchomp|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|31/100
+|move|p2a: Dragapult|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Staraptor
+|-damage|p2a: Dragapult|40/165|[from] item: Life Orb
+|move|p1b: Excadrill|High Horsepower|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-damage|p1b: Excadrill|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1797880400
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Excadrill|100/100 brn|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|4
+|
+|t:|1797880413
+|move|p2b: Garchomp|Dragon Pulse|p1a: Sinistcha
+|-damage|p1a: Sinistcha|53/100
+|move|p2a: Sneasler|Rock Slide|p1a: Sinistcha|[spread] p1a,p1b
+|-resisted|p1b: Excadrill|2
+|-damage|p1a: Sinistcha|36/100
+|-damage|p1b: Excadrill|92/100 brn
+|move|p1b: Excadrill|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|27/187
+|move|p1a: Sinistcha|Strength Sap|p2b: Garchomp
+|-unboost|p2b: Garchomp|atk|1
+|-heal|p1a: Sinistcha|87/100
+|
+|-damage|p1b: Excadrill|86/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797880426
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Sinistcha
+|-damage|p1a: Sinistcha|41/100
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Garchomp|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|131/183
+|-heal|p1a: Sinistcha|48/100|[from] drain|[of] p2b: Garchomp
+|
+|-damage|p1b: Excadrill|80/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797880440
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Excadrill
+|
+|upkeep
+|turn|7
+|
+|t:|1797880445
+|move|p1a: Sinistcha|Protect||[still]
+|-fail|p1a: Sinistcha
+|move|p2b: Garchomp|Earth Power|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|33/100
+|move|p2a: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p2a: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p1a: Sinistcha
+|faint|p2a: Sneasler
+|
+|win|Stockvishy

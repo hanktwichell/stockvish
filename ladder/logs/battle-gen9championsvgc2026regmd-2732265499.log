@@ -1,0 +1,209 @@
+|t:|1797842869
+|gametype|doubles
+|player|p1|Opponent|1|1540
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797842872
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797842877
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1b: Staraptor
+|-immune|p1b: Staraptor
+|move|p2a: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|39/100
+|-damage|p2a: Basculegion|167/205|[from] Recoil
+|move|p1a: Milotic|Hypnosis|p2a: Basculegion|[miss]
+|-miss|p1a: Milotic|p2a: Basculegion
+|
+|upkeep
+|turn|2
+|
+|t:|1797842881
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Basculegion|142/205|[from] Recoil
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1797842882
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1797842885
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|move|p2b: Garchomp|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|35/100
+|move|p1a: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|upkeep
+|turn|4
+|
+|t:|1797842889
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1a: Milotic|Muddy Water|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|180/204
+|
+|-heal|p2a: Rillaboom|192/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|41/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797842892
+|switch|p2b: Basculegion|Basculegion, L50, M|142/205
+|turn|5
+|
+|t:|1797842895
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Milotic
+|-damage|p1a: Milotic|90/100
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|cant|p1a: Milotic|flinch
+|
+|-heal|p2b: Basculegion|154/205|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1a: Milotic|96/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|46/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797842897
+|move|p1b: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|17/204
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Basculegion|122/205|[from] Recoil
+|move|p1a: Milotic|Ice Beam|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Basculegion|134/205|[from] Grassy Terrain
+|-heal|p1a: Milotic|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797842898
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187 slp
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|7
+|
+|t:|1797842901
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|cant|p2a: Sneasler|slp
+|move|p2b: Basculegion|Wave Crash|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Basculegion|146/205 slp|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797842903
+|-curestatus|p2a: Sneasler|slp|[msg]
+|move|p2a: Sneasler|Rock Slide|p1b: Gholdengo|[spread] p1a
+|-miss|p2a: Sneasler|p1b: Gholdengo
+|-damage|p1a: Milotic|86/100
+|cant|p2b: Basculegion|slp
+|move|p1b: Gholdengo|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p1a: Milotic|Muddy Water|p2a: Sneasler
+|-damage|p2a: Sneasler|120/187
+|
+|-heal|p2a: Sneasler|131/187|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|92/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797842905
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p1a: Milotic|Hypnosis|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797842907
+|move|p2a: Sneasler|Rock Slide|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Milotic|78/100
+|-damage|p1b: Gholdengo|83/100
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p1a: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|11
+|
+|t:|1797842909
+|cant|p2a: Sneasler|slp
+|move|p1b: Gholdengo|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Gholdengo|73/100|[from] item: Life Orb
+|
+|win|Opponent

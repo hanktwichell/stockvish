@@ -1,0 +1,152 @@
+|t:|1797866150
+|gametype|doubles
+|player|p1|Opponent|265|1894
+|player|p2|Stockvishy|266|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797866155
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797866158
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797866162
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|67/100
+|-start|p1a: Sneasler|Throat Chop|[silent]
+|move|p1b: Sylveon|Hyper Voice|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Incineroar|81/172
+|
+|-heal|p1a: Sneasler|73/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|91/172|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797866165
+|move|p2b: Sneasler|Dire Claw|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|13/100
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Incineroar
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Sylveon|Yawn|p2b: Sneasler
+|-start|p2b: Sneasler|move: Yawn|[of] p1b: Sylveon
+|
+|-heal|p1a: Sneasler|78/100|[from] Grassy Terrain
+|-heal|p1b: Sylveon|19/100|[from] Grassy Terrain
+|-end|p1a: Sneasler|Throat Chop|[silent]
+|upkeep
+|
+|t:|1797866167
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|turn|4
+|
+|t:|1797866170
+|move|p1a: Sneasler|Gunk Shot|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|90/165
+|-status|p2a: Dragapult|psn
+|move|p2b: Sneasler|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|59/100
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Sneasler|[miss]
+|-miss|p2a: Dragapult|p1a: Sneasler
+|
+|-heal|p1a: Sneasler|64/100|[from] Grassy Terrain
+|-heal|p2a: Dragapult|100/165 psn|[from] Grassy Terrain
+|-damage|p2a: Dragapult|80/165 psn|[from] psn
+|-end|p2b: Sneasler|move: Yawn|[silent]
+|-status|p2b: Sneasler|slp
+|upkeep
+|
+|t:|1797866171
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|turn|5
+|
+|t:|1797866173
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p1a: Sneasler|Gunk Shot|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|1/165 psn
+|cant|p2b: Sneasler|slp
+|move|p2a: Dragapult|Shadow Ball|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|11/100
+|-damage|p2a: Dragapult|0 fnt|[from] item: Life Orb
+|faint|p2a: Dragapult
+|move|p1b: Delphox|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Sneasler|70/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797866175
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797866178
+|move|p1a: Sneasler|Gunk Shot|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

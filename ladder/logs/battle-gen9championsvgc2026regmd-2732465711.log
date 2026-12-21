@@ -1,0 +1,161 @@
+|t:|1797878186
+|gametype|doubles
+|player|p1|Opponent|101|1510
+|player|p2|Stockvishy|266|1520
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797878205
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797878222
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|move|p2b: Dragapult|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|3/100
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|16/204
+|move|p2a: Rillaboom|Wood Hammer|p1b: Volcarona
+|-resisted|p1b: Volcarona|2
+|-damage|p1b: Volcarona|76/100
+|-damage|p2a: Rillaboom|0 fnt|[from] item: Rocky Helmet|[of] p1b: Volcarona
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Sneasler|8/100|[from] Grassy Terrain
+|-heal|p1b: Volcarona|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797878224
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797878231
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Sneasler|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Volcarona|move: Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p2b: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1a: Sneasler|14/100|[from] Grassy Terrain
+|-heal|p1b: Volcarona|88/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797878238
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2a: Sneasler|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Floette|64/100
+|-damage|p1b: Rillaboom|78/100
+|move|p2b: Dragapult|Shadow Ball|p1a: Floette
+|-damage|p1a: Floette|41/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|
+|-heal|p2b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Floette|47/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797878245
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Sneasler|Close Combat|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|5/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Dragapult|Shadow Ball|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Dragapult|143/165|[from] item: Life Orb
+|move|p1b: Rillaboom|High Horsepower|p2b: Dragapult
+|-damage|p2b: Dragapult|69/165
+|
+|-heal|p2b: Dragapult|79/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|89/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797878247
+|switch|p1a: Volcarona|Volcarona, L50, M|88/100
+|turn|5
+|
+|t:|1797878251
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Volcarona|[spread] p1b
+|-activate|p1a: Volcarona|move: Protect
+|-damage|p1b: Rillaboom|68/100
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Rillaboom
+|-status|p1b: Rillaboom|brn
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|94/187
+|
+|-heal|p2a: Sneasler|105/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|89/165|[from] Grassy Terrain
+|-heal|p1a: Volcarona|95/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|73/100 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|68/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797878256
+|move|p2a: Sneasler|Rock Slide|p1b: Rillaboom|[spread] p1a
+|-miss|p2a: Sneasler|p1b: Rillaboom
+|-supereffective|p1a: Volcarona|2
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|move|p2b: Dragapult|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|39/100 brn
+|-damage|p2b: Dragapult|73/165|[from] item: Life Orb
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|12/187
+|
+|-damage|p1b: Rillaboom|33/100 brn|[from] brn
+|upkeep
+|
+|t:|1797878260
+|switch|p1a: Sneasler|Sneasler, L50, F|14/100
+|turn|7
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

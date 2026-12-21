@@ -1,0 +1,196 @@
+|t:|1797886634
+|gametype|doubles
+|player|p1|Opponent|266|1427
+|player|p2|Stockvishy|266|1481
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Droopy, L50, M|
+|poke|p1|Kingambit, L50, M, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797886658
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797886669
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p2b: Garchomp|Earth Power|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797886686
+|move|p2a: Rillaboom|Grassy Glide|p1b: Ninetales
+|-damage|p1b: Ninetales|59/100
+|move|p2b: Garchomp|Power Gem|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Glimmora|Mortal Spin|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|186/204
+|-damage|p2b: Garchomp|174/183
+|-status|p2a: Rillaboom|psn
+|-status|p2b: Garchomp|psn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|198/204 psn|[from] Grassy Terrain
+|-damage|p2b: Garchomp|152/183 psn|[from] psn
+|-damage|p2a: Rillaboom|173/204 psn|[from] psn
+|upkeep
+|
+|t:|1797886692
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1797886701
+|switch|p1a: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Garchomp|Earth Power|p1b: Dondozo
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|59/100
+|move|p1b: Dondozo|Order Up|p2a: Rillaboom
+|-damage|p2a: Rillaboom|104/204 psn
+|-boost|p1b: Dondozo|def|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|25/100
+|-damage|p2a: Rillaboom|78/204 psn|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|31/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|37/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|90/204 psn|[from] Grassy Terrain
+|-damage|p2b: Garchomp|130/183 psn|[from] psn
+|-damage|p2a: Rillaboom|65/204 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797886713
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|43/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|50/100y|[from] item: Leftovers
+|-damage|p2b: Garchomp|108/183 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797886720
+|move|p2b: Garchomp|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|30/100
+|move|p1b: Dondozo|Substitute|p1b: Dondozo
+|-start|p1b: Dondozo|Substitute
+|-damage|p1b: Dondozo|5/100
+|move|p2a: Floette|Moonblast|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Substitute|[damage]
+|
+|-weather|none
+|-heal|p1b: Dondozo|11/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|17/100|[from] item: Leftovers
+|-damage|p2b: Garchomp|86/183 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797886724
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p1b: Dondozo|23/100|[from] item: Leftovers
+|-damage|p2b: Garchomp|64/183 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797886734
+|move|p2b: Garchomp|Earth Power|p1b: Dondozo
+|-end|p1b: Dondozo|Substitute
+|move|p1b: Dondozo|Order Up|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-boost|p1b: Dondozo|def|1
+|move|p2a: Floette|Moonblast|p1b: Dondozo
+|-damage|p1b: Dondozo|1/100
+|
+|-heal|p1b: Dondozo|6/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797886737
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|8
+|
+|t:|1797886739
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p1b: Dondozo|12/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797886750
+|move|p2b: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|1/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Dondozo|Body Press|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|80/187
+|move|p2a: Floette|Moonblast|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,143 @@
+|t:|1797855740
+|gametype|doubles
+|player|p1|Opponent|170|1695
+|player|p2|Stockvishy|266|1749
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797855755
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797855774
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|181/204
+|move|p2b: Basculegion|Flip Turn|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|81/100
+|
+|t:|1797855776
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187|[from] Flip Turn
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Floette|Dazzling Gleam|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|103/204
+|-damage|p2b: Sneasler|94/187
+|cant|p2a: Rillaboom|flinch
+|
+|-heal|p2b: Sneasler|105/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|87/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|115/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797855799
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Rillaboom|Wood Hammer|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Rillaboom|66/204|[from] Recoil
+|
+|-heal|p2b: Sneasler|116/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|78/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797855799
+|switch|p1a: Floette|Floette-Mega, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|-ability|p1a: Floette|Fairy Aura
+|turn|3
+|
+|t:|1797855806
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|6/100
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Floette|Moonblast|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|127/187|[from] Grassy Terrain
+|-heal|p1b: Basculegion|12/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797855809
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797855811
+|move|p2a: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|3/100
+|move|p1a: Floette|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Floette|10/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797855811
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|turn|5
+|
+|t:|1797855813
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p1a: Floette|16/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797855816
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|move|p2a: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Stockvishy

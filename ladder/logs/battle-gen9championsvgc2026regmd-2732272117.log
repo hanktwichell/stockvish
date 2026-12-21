@@ -1,0 +1,202 @@
+|t:|1797844525
+|gametype|doubles
+|player|p1|Stockvishy|266|1520
+|player|p2|Opponent|170|1696
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797844531
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797844552
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sinistcha
+|-immune|p2b: Sinistcha
+|move|p1a: Incineroar|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797844579
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1a: Incineroar|Parting Shot|p2b: Sinistcha
+|-unboost|p2b: Sinistcha|atk|1
+|-unboost|p2b: Sinistcha|spa|1
+|
+|t:|1797844583
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173|[from] Parting Shot
+|move|p1b: Rillaboom|High Horsepower|p2a: Staraptor
+|-immune|p2a: Staraptor
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Floette|143/173
+|-damage|p1b: Rillaboom|188/204
+|
+|-heal|p1a: Floette|153/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|200/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797844610
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Sinistcha|atk|1
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Dazzling Gleam|p2b: Sinistcha|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|69/100
+|-damage|p2b: Sinistcha|46/100
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Floette|[spread] p1a
+|-miss|p2b: Sinistcha|p1b: Incineroar
+|-damage|p1a: Floette|126/173
+|-heal|p2b: Sinistcha|53/100|[from] drain|[of] p1a: Floette
+|
+|-heal|p2a: Gholdengo|75/100|[from] Grassy Terrain
+|-heal|p1a: Floette|136/173|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|60/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797844619
+|move|p2a: Gholdengo|Make It Rain|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Floette|1
+|-resisted|p1b: Incineroar|1
+|-crit|p1b: Incineroar
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Incineroar|99/172
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Floette
+|-damage|p2a: Gholdengo|66/100|[from] item: Life Orb
+|move|p1b: Incineroar|Flare Blitz|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1b: Incineroar|71/172|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|114/172|[from] item: Sitrus Berry
+|faint|p2b: Sinistcha
+|-damage|p1b: Incineroar|79/172|[from] Recoil
+|
+|-heal|p2a: Gholdengo|72/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|89/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797844621
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|5
+|
+|t:|1797844625
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Basculegion|Flip Turn|p2b: Staraptor
+|-damage|p2b: Staraptor|76/100
+|
+|t:|1797844625
+|switch|p1a: Rillaboom|Rillaboom, L50, M|200/204|[from] Flip Turn
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Incineroar
+|
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797844626
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|6
+|
+|t:|1797844628
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|66/100
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|2/100
+|cant|p2b: Staraptor|flinch
+|move|p2a: Archaludon|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|78/205
+|-unboost|p2a: Archaludon|spa|2
+|
+|upkeep
+|turn|7
+|
+|t:|1797844630
+|move|p1b: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|43/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|6/204
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p2a: Archaludon|Snarl|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Basculegion|52/205
+|-unboost|p1b: Basculegion|spa|1
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1797844631
+|switch|p2b: Gholdengo|Gholdengo, L50|72/100
+|turn|8
+|
+|t:|1797844633
+|move|p1b: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Gholdengo|62/100|[from] item: Life Orb
+|
+|win|Opponent

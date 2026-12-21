@@ -1,0 +1,164 @@
+|t:|1797846998
+|gametype|doubles
+|player|p1|Stockvishy|266|1470
+|player|p2|Opponent|102|1536
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797847001
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797847004
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Incineroar|100/172
+|move|p1b: Incineroar|Parting Shot|p2b: Sneasler
+|-unboost|p2b: Sneasler|atk|1
+|-unboost|p2b: Sneasler|spa|1
+|
+|t:|1797847006
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205|[from] Parting Shot
+|
+|upkeep
+|turn|2
+|
+|t:|1797847008
+|move|p2b: Sneasler|Gunk Shot|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Basculegion|153/205|[from] Recoil
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion
+|-damage|p1b: Basculegion|42/205
+|
+|upkeep
+|
+|t:|1797847011
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1a: Incineroar|Incineroar, L50, F|100/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1797847013
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|move|p1a: Incineroar|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|88/100
+|move|p2b: Rillaboom|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|81/172
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|124/172|[from] item: Sitrus Berry
+|cant|p2a: Salamence|flinch
+|
+|-heal|p1a: Incineroar|134/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797847016
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|76/100
+|cant|p2a: Salamence|flinch
+|move|p1a: Incineroar|Flare Blitz|p2b: Heatran
+|-start|p2b: Heatran|ability: Flash Fire
+|
+|-heal|p1a: Incineroar|144/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797847018
+|move|p1b: Rillaboom|Grassy Glide|p2a: Salamence
+|-resisted|p2a: Salamence|2
+|-damage|p2a: Salamence|67/100
+|move|p2a: Salamence|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|72/172
+|-damage|p1b: Rillaboom|70/204
+|move|p1a: Incineroar|Throat Chop|p2a: Salamence
+|-damage|p2a: Salamence|32/100
+|-start|p2a: Salamence|Throat Chop|[silent]
+|move|p2b: Heatran|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|12/172
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Incineroar|22/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797847019
+|switch|p1b: Basculegion|Basculegion, L50, M|42/205
+|turn|6
+|
+|t:|1797847021
+|move|p1b: Basculegion|Last Respects|p2b: Heatran
+|-damage|p2b: Heatran|14/100
+|move|p2a: Salamence|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Basculegion
+|move|p1a: Incineroar|Throat Chop|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Incineroar|32/172|[from] Grassy Terrain
+|-end|p2a: Salamence|Throat Chop|[silent]
+|upkeep
+|
+|t:|1797847021
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|7
+|
+|t:|1797847024
+|move|p2a: Salamence|Hyper Voice|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Opponent

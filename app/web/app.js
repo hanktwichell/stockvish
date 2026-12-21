@@ -6,6 +6,14 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
+// The top bar covers whatever scrolls under it (it wraps on narrow windows, and is not sticky on a phone).
+{
+  const bar = $('.topbar');
+  const measure = () => document.documentElement.style.setProperty('--bar', getComputedStyle(bar).position === 'sticky' ? `${bar.offsetHeight}px` : '0px');
+  new ResizeObserver(measure).observe(bar);
+  addEventListener('resize', measure);
+}
+
 const S = {
   formats: [],
   format: null,
@@ -27,7 +35,8 @@ const sprite = id => id ? `<img class="sprite" src="https://play.pokemonshowdown
 const spriteFor = name => sprite(toID(name).replace(/^(\w+?)(mega)(x|y|z)?$/, (m, a, b, c) => `${a}-mega${c ? '-' + c : ''}`));
 const showdownSprite = name => {
   // Showdown sprite ids: base-forme (e.g. charizard-megay, basculegion-f).
-  const parts = String(name).toLowerCase().split('-');
+  // A hyphen that is part of the name itself isn't a forme: Ho-Oh is hooh.
+  const parts = String(name).toLowerCase().replace(/^(ho-oh|porygon-z|nidoran-[fm]|jangmo-o|hakamo-o|kommo-o|ting-lu|chien-pao|wo-chien|chi-yu)(?![a-z])/, m => m.replace('-', '')).split('-');
   const base = parts.shift().replace(/[^a-z0-9]/g, '');
   const forme = parts.join('').replace(/[^a-z0-9]/g, '');
   return sprite(forme ? `${base}-${forme}` : base);
@@ -323,7 +332,7 @@ function renderSpeedTiers() {
       <td>${tag[r.who]}</td>
       <td class="num muted">${r.usage != null ? r.usage + '%' : ''}</td></tr>`).join('')}
     </table>
-    <p class="muted small">Level 50 Speed with each set: your and their sheets, the most common spread for the rest. Megas show their Mega Speed, which counts from the turn they Mega Evolve. ${mode === 'tr' ? 'Trick Room: slowest moves first.' : mode === 'tw-mine' ? 'Tailwind doubles your side.' : mode === 'tw-opp' ? "Tailwind doubles their side (and the metagame's)." : ''} Ties are random.</p>` : '<p class="muted small">Paste a team to see speed tiers.</p>';
+    <p class="muted small">Level 50 Speed with each set: your and their sheets, the most common spread for the rest. Megas show their Mega Speed, which counts from the turn they Mega Evolve. ${mode === 'tr' ? 'Trick Room: slowest moves first.' : mode === 'tw-mine' ? 'Tailwind doubles your side.' : mode === 'tw-opp' ? "Tailwind doubles their side (and the metagame's)." : ''} Ties are random.</p>` : '<p class="muted small">Paste a team to see speed tiers</p>';
 }
 
 /* ---------------- opponent notes ---------------- */
@@ -535,7 +544,7 @@ async function reviewPlayer() {
     ${historyLine}
     ${mistakes ? `<h3>What to work on</h3>
     <table><tr><th>Pattern</th><th class="num">Times</th><th class="num">Cost</th><th>Examples</th></tr>${mistakes}</table>
-    <p class="muted small">From the Inaccuracies, Mistakes and Blunders, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No inaccuracies or worse in these games.</p>'}
+    <p class="muted small">From the Inaccuracies, Mistakes and Blunders, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No inaccuracies or worse in these games</p>'}
     ${worst ? `<h3>Costliest turns</h3>
     <table><tr><th>Game</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th></th></tr>${worst}</table>` : ''}
     <h3>Games</h3>
@@ -603,7 +612,7 @@ function renderReplay() {
       <button id="replay-note" title="Log this game's leads and brought Pokémon in your notes on ${esc(r.players[1 - me] || 'the opponent')}'s team">Save to notes on ${esc(r.players[1 - me] || 'opponent')}'s team</button>
     </div>
     <div class="two-col small">
-      <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out.</span>'}</div>
+      <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out</span>'}</div>
       <div><details><summary><b>What was played on turn ${k}</b> <span class="muted">(spoiler: compare with the engine)</span></summary>
         <p><b>${name(me)}</b><br>${played(t.actions[me])}</p><p><b>${name(1 - me)}</b><br>${played(t.actions[1 - me])}</p></details></div>
     </div>`;
@@ -645,7 +654,7 @@ function evalGraph(r) {
     `<circle class="eg-dot g-dot-${p.t.grade}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/><text class="eg-sym" x="${X(p.x)}" y="${Y(p.y) - 9}" text-anchor="middle">${GRADES[p.t.grade].sym}</text>`).join('');
   const endMark = end ? `<circle class="eg-end" cx="${X(end.x)}" cy="${Y(end.y)}" r="4"/><text class="eg-axis" x="${X(end.x) + 7}" y="${Y(end.y) + 4}">${r.won ? 'won' : 'lost'}</text>` : '';
   return `<div class="eval-graph" data-maxx="${maxX}">
-    <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Position score by turn for ${esc(r.player)}; the table below lists every value.">
+    <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Position score by turn for ${esc(r.player)}; the table below lists every value">
       ${grid}
       <line class="eg-even" x1="${L}" x2="${W - R}" y1="${Y(50)}" y2="${Y(50)}"/><text class="eg-axis eg-even-label" x="${W - R + 6}" y="${Y(50) + 4}">even</text>
       <path class="eg-area" d="${area}"/><path class="eg-line" d="${line}"/>
@@ -727,7 +736,7 @@ async function reviewReplay() {
     ${evalGraph(r)}
     <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
     <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. ${r.engine === 'rust'
-      ? "Cost = win-chance points the Rust engine's search thinks the play gave up against its best. A play its search didn't explore isn't graded."
+      ? "Cost = win-chance points the Rust engine's search thinks the play gave up against its best. A play its search didn't explore isn't graded. An Inaccuracy costs 3 points or more, a Mistake 7, a Blunder 15."
       : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
   </div>`;
   const pick = turn => {
@@ -1070,7 +1079,7 @@ const previewCallout = (best, win) => `<div class="callout">
 
 /** The one-on-one matchup heat table (both engines' preview cards). */
 function matchupDetails(t) {
-  const heat = v => { const g = Math.round(120 * (v + 1) / 2); return `background: hsla(${g}, 60%, 38%, ${0.25 + Math.abs(v) * 0.5})`; };
+  const heat = v => `background: color-mix(in srgb, var(${v >= 0 ? '--good' : '--bad'}) ${Math.round(6 + Math.min(1, Math.abs(v)) * 44)}%, var(--panel))`;
   return `<details open><summary>One-on-one matchups (your damage → their HP / their damage → your HP)</summary>
       <div class="scroll-x"><table class="heat"><tr><th class="corner"></th>${t.theirs.map(n => `<th>${showdownSprite(n)}<span>${esc(n)}</span></th>`).join('')}</tr>
       ${t.mine.map((n, i) => `<tr><th class="row-head" title="${esc(n)}"><span class="pk">${showdownSprite(n)}<span>${esc(n)}</span></span></th>${t.theirs.map((_, j) => `<td style="${heat(t.m[i][j])}" title="${esc(t.myBest[i][j])} / ${esc(t.theirBest[j][i])}">${t.myDmg[i][j]}%<span class="sep">/</span>${t.theirDmg[j][i]}%</td>`).join('')}</tr>`).join('')}
@@ -1227,7 +1236,7 @@ function startBoard(pick, oppPick) {
 const fmt = () => S.formats.find(f => f.id === S.format) || {};
 
 /** HP slider colour, as in the games: green above half, yellow above a fifth, red below. */
-const hpColor = hp => hp > 50 ? '#2fb67c' : hp > 20 ? '#d6a22a' : '#e5534b';
+const hpColor = hp => hp > 50 ? 'var(--good)' : hp > 20 ? 'var(--warn)' : 'var(--bad)';
 
 function monCard(side, m, i) {
   const summ = (side === 'mine' ? S.my.summaries : S.opp.summaries)[m.idx] || {};
@@ -1434,7 +1443,7 @@ async function openPlayPanel() {
   S.play = { opts, seed: 1, switches: [], oppPick: null, grading: null };
   box.innerHTML = `<div class="play-grid">
       <label>Your play ${select('play-mine', opts.mine, pickIdx(opts.mine, last?.mine))}</label>
-      <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp)).replace('>', `><option value="engine" ${S.practice ? 'selected' : ''}>🎲 Engine picks (hidden until played)</option>`)}</label>
+      <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp)).replace('>', `><option value="engine" ${S.practice ? 'selected' : ''}>Engine picks (hidden until played)</option>`)}</label>
     </div>
     <div class="row"><button class="primary" id="play-go">Play this turn</button>
       <label class="checkbox" title="The engine ranks this board as you play and grades your play, like the game review"><input type="checkbox" id="play-coach" ${S.coach ? 'checked' : ''}> Grade my play</label>
@@ -1533,8 +1542,9 @@ async function runPlay() {
   $('#play-next').addEventListener('click', openPlayPanel);
 }
 
-/* Coach grades: the same regret limits as the game review (src/engine/review.ts), in the engine's points. */
+/* Coach grades: the same limits as the game review (src/engine/review.ts), in each engine's points. */
 const COACH_LIMITS = [['excellent', 0.75], ['good', 2], ['inaccuracy', 4.5], ['mistake', 9], ['blunder', Infinity]];
+const COACH_LIMITS_RUST = [['excellent', 0.75], ['good', 2.99], ['inaccuracy', 6.99], ['mistake', 14.99], ['blunder', Infinity]];
 const COACH_CREDIT = { best: 1, excellent: 1, good: 0.85, inaccuracy: 0.55, mistake: 0.25, blunder: 0 };
 /** Grade the play just made against the engine's ranking of the board before it, and keep a running accuracy. */
 function coachGrade(ranking, mine) {
@@ -1543,7 +1553,8 @@ function coachGrade(ranking, mine) {
   const rank = rows.findIndex(x => x.labels.join(' / ') === optLabel(mine));
   if (rank < 0) return `<p class="muted small">No grade: the ${esc(ranking.engine)} didn't rank this play. Its pick: ${esc(rows[0].labels.join(' / '))}.</p>`;
   const regret = Math.max(0, Math.round((rows[0].value - rows[rank].value) * 10) / 10);
-  const grade = rank === 0 || regret <= 0.05 ? 'best' : COACH_LIMITS.find(([, lim]) => regret <= lim)[0];
+  const rust = ranking.engine === 'Rust engine';
+  const grade = rank === 0 || regret <= 0.05 ? 'best' : (rust ? COACH_LIMITS_RUST : COACH_LIMITS).find(([, lim]) => regret <= lim)[0];
   (S.coachTally ||= []).push(COACH_CREDIT[grade]);
   const acc = Math.round(S.coachTally.reduce((a, b) => a + b, 0) / S.coachTally.length * 100);
   const g = GRADES[grade];
@@ -1724,7 +1735,7 @@ function renderReport(r) {
     </div>
     <div><h3>Damage <span class="muted small">(after current boosts, field and effects; ${S.reportCrit ? 'every hit a critical hit' : 'no crits'})</span>
       <label class="small crit-toggle"><input type="checkbox" id="report-crit"${S.reportCrit ? ' checked' : ''}> Crits</label></h3>
-      <div class="calc-blocks">${blocks.join('') || '<p class="muted">No damaging moves on the field.</p>'}</div>
+      <div class="calc-blocks">${blocks.join('') || '<p class="muted">No damaging moves on the field</p>'}</div>
       ${switches ? `<h3>Switch-ins <span class="muted small">(the strongest hit each benched Pokémon would take from each attacker on the field)</span></h3><div class="calc-blocks">${switches}</div>` : ''}
     </div>
   </div>`;
@@ -1866,6 +1877,10 @@ function killRust(slot = 0) {
   w?.reject?.(new Error('Stopped'));
 }
 
+/** What answered, for the line under a result: the desktop app's replies name the engine; the browser's don't. */
+const rustWhere = r => r.engine === 'native' ? `Rust, native on ${r.threads} thread${r.threads === 1 ? '' : 's'}`
+  : r.engine === 'wasm' ? 'Rust, as WebAssembly' : 'Rust, running in this tab as WebAssembly';
+
 const rustMs = () => ({ fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000);
 
 /**
@@ -1964,14 +1979,14 @@ async function rustPreview() {
         <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
         ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td><td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
-        <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${(ms / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
+        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
       </div>
       <div>
         <h3>Opponent's likely picks</h3>
         ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
         ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td></tr>`).join('')}
         </table>
-        <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available.</p>'}
+        <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
       </div>
     </div>
     ${matchupDetails(pos.table)}
@@ -2035,7 +2050,7 @@ async function rustBestMove() {
         <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
         </table>
-        <p class="muted small">From the Engine project's simulator (Rust, running in this tab as WebAssembly): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
       </div>
       ${oppTop.length ? `<div>
         <h3>Opponent's likely plays</h3>

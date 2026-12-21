@@ -1,0 +1,163 @@
+|t:|1797891183
+|gametype|doubles
+|player|p1|Opponent|1|1333
+|player|p2|Stockvishy|266|1488
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pawmot, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797891203
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797891211
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2a: Incineroar|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|88/100
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|35/100
+|-status|p1a: Ninetales|slp
+|cant|p1a: Ninetales|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|41/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797891222
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Salamence|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Incineroar|91/172
+|-damage|p2b: Sneasler|11/187
+|move|p2a: Incineroar|Parting Shot|p1b: Salamence
+|-unboost|p1b: Salamence|atk|1
+|-unboost|p1b: Salamence|spa|1
+|
+|t:|1797891225
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|22/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797891229
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1797891236
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Dragapult|Draco Meteor|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p1a: Gholdengo|Shadow Ball|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|33/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797891238
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1797891243
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|45/100
+|move|p2a: Garchomp|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|13/100
+|move|p1a: Gholdengo|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|19/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797891244
+|switch|p2b: Incineroar|Incineroar, L50, M|91/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1797891252
+|move|p1b: Rillaboom|Fake Out|p2a: Garchomp
+|-damage|p2a: Garchomp|164/183
+|cant|p2a: Garchomp|flinch
+|move|p1a: Gholdengo|Shadow Ball|p2a: Garchomp
+|-damage|p2a: Garchomp|65/183
+|move|p2b: Incineroar|Flare Blitz|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|-damage|p2b: Incineroar|37/172|[from] Recoil
+|
+|-weather|none
+|-heal|p2b: Incineroar|47/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|25/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797891255
+|switch|p1a: Salamence|Salamence-Mega, L50, F|88/100
+|turn|6
+|
+|t:|1797891261
+|move|p2a: Garchomp|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Incineroar|30/172|[from] Recoil
+|
+|win|Stockvishy

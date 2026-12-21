@@ -1,0 +1,111 @@
+|t:|1797853779
+|gametype|doubles
+|player|p1|Opponent|266|1643
+|player|p2|Stockvishy|266|1626
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Terrakion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797853822
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Terrakion|Terrakion, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797853847
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1a: Froslass
+|-damage|p1a: Froslass|55/100
+|move|p2a: Basculegion|Wave Crash|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Basculegion|178/205|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|190/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797853864
+|switch|p1a: Terrakion|Terrakion, L50|100/100
+|turn|2
+|
+|t:|1797853876
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|2/205
+|move|p2b: Garchomp|Earth Power|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-damage|p1a: Terrakion|27/100
+|move|p2a: Basculegion|Wave Crash|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-damage|p1a: Terrakion|0 fnt
+|faint|p1a: Terrakion
+|-damage|p2a: Basculegion|0 fnt|[from] Recoil
+|faint|p2a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797853879
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797853906
+|move|p1a: Sneasler|Gunk Shot|p2b: Garchomp
+|-damage|p2b: Garchomp|92/183
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|26/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Incineroar|104/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|32/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|114/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797853910
+|move|p1a: Sneasler|Gunk Shot|p2b: Garchomp|[miss]
+|-miss|p1a: Sneasler|p2b: Garchomp
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

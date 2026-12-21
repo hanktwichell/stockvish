@@ -20,6 +20,11 @@ import { rustBoardRanking, type RustEngine } from './rust-search.ts';
 
 export type Grade = 'best' | 'excellent' | 'good' | 'inaccuracy' | 'mistake' | 'blunder';
 export const GRADE_LIMITS: [Grade, number][] = [['excellent', 0.75], ['good', 2], ['inaccuracy', 4.5], ['mistake', 9], ['blunder', Infinity]];
+/**
+ * The Rust engine's losses are win-chance points, so they get the Engine project's own cut-offs (engine/src/review.rs):
+ * an Inaccuracy from 3 points, a Mistake from 7, a Blunder from 15. The coach in web/app.js uses the same ones.
+ */
+export const RUST_GRADE_LIMITS: [Grade, number][] = [['excellent', 0.75], ['good', 2.99], ['inaccuracy', 6.99], ['mistake', 14.99], ['blunder', Infinity]];
 
 export interface ReviewTurn {
   turn: number;
@@ -51,10 +56,10 @@ export interface ReviewResult {
   engine?: 'ts' | 'rust';
 }
 
-export function gradeOf(regret: number, rank: number, mix: number): Grade {
+export function gradeOf(regret: number, rank: number, mix: number, limits: [Grade, number][] = GRADE_LIMITS): Grade {
   if (rank === 0 || regret <= 0.05) return 'best';
-  if (mix >= 10) return regret <= GRADE_LIMITS[0][1] ? 'excellent' : 'good';
-  return GRADE_LIMITS.find(([, lim]) => regret <= lim)![0];
+  if (mix >= 10) return regret <= limits[0][1] ? 'excellent' : 'good';
+  return limits.find(([, lim]) => regret <= lim)![0];
 }
 const CREDIT: Record<Grade, number> = { best: 1, excellent: 1, good: 0.85, inaccuracy: 0.55, mistake: 0.25, blunder: 0 };
 
@@ -99,7 +104,7 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
       entry.regret = Math.max(0, Math.round((best.score - mine.score) * 10) / 10);
       // In a decided position (both plays clearly winning or clearly losing) a slip matters less.
       const decided = (best.score >= 75 && mine.score >= 75) || (best.score <= 25 && mine.score <= 25);
-      entry.grade = gradeOf(decided ? entry.regret / 2 : entry.regret, mine.rank, mine.mix);
+      entry.grade = gradeOf(decided ? entry.regret / 2 : entry.regret, mine.rank, mine.mix, rust ? RUST_GRADE_LIMITS : GRADE_LIMITS);
       counts[entry.grade]++;
     } catch (e: any) {
       entry.skipped = `Search failed: ${e.message}`;

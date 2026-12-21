@@ -1,0 +1,74 @@
+|t:|1797871093
+|gametype|doubles
+|player|p1|Opponent|1|1441
+|player|p2|Stockvishy|266|1553
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Weavile, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Grimmsnarl, L50, M, shiny|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sinistcha, L50, shiny|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797871097
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Weavile|Weavile, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Weavile|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1797871100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Weavile|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|153/172
+|cant|p2b: Incineroar|flinch
+|move|p2a: Floette|Dazzling Gleam|p1b: Sylveon|[spread] p1a,p1b
+|-supereffective|p1a: Weavile|1
+|-enditem|p1a: Weavile|Focus Sash
+|-damage|p1a: Weavile|1/100
+|-damage|p1b: Sylveon|62/100
+|move|p1b: Sylveon|Hyper Beam|p2a: Floette|[miss]
+|-miss|p1b: Sylveon|p2a: Floette
+|
+|upkeep
+|turn|2
+|
+|t:|1797871109
+|move|p1a: Weavile|Knock Off|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|121/172
+|-enditem|p2b: Incineroar|Chople Berry|[from] move: Knock Off|[of] p1a: Weavile
+|move|p2a: Floette|Dazzling Gleam|p1a: Weavile|[spread] p1a,p1b
+|-supereffective|p1a: Weavile|1
+|-damage|p1a: Weavile|0 fnt
+|-damage|p1b: Sylveon|26/100
+|faint|p1a: Weavile
+|move|p2b: Incineroar|Flare Blitz|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Incineroar|103/172|[from] Recoil
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

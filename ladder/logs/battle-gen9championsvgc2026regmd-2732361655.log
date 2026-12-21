@@ -1,0 +1,183 @@
+|t:|1797863175
+|gametype|doubles
+|player|p1|Opponent|169|1558
+|player|p2|Stockvishy|266|1594
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sinistcha, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797863180
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797863184
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Milotic
+|-damage|p1b: Milotic|78/100
+|
+|-heal|p1b: Milotic|84/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797863188
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Staraptor
+|-status|p1a: Staraptor|brn
+|move|p1a: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|93/204
+|-damage|p1a: Staraptor|80/100 brn|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|37/204|[from] Recoil
+|
+|-heal|p2a: Rillaboom|49/204|[from] Grassy Terrain
+|-damage|p1a: Staraptor|74/100 brn|[from] brn
+|upkeep
+|
+|t:|1797863189
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1797863191
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-damage|p1a: Staraptor|68/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797863194
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Excadrill|2
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Excadrill|92/100
+|-damage|p1b: Gholdengo|87/100
+|cant|p1b: Gholdengo|flinch
+|
+|-heal|p1a: Excadrill|98/100|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|93/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797863196
+|switch|p2b: Rillaboom|Rillaboom, L50, M|49/204
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Gholdengo|83/100|[from] item: Life Orb
+|
+|-heal|p1a: Excadrill|100/100|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|89/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797863199
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|6
+|
+|t:|1797863201
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Gholdengo|Make It Rain|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797863202
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|turn|7
+|
+|t:|1797863205
+|move|p2b: Garchomp|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|5/100
+|move|p2a: Dragapult|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Excadrill|Iron Head|p2b: Garchomp
+|-damage|p2b: Garchomp|87/183
+|
+|upkeep
+|
+|t:|1797863205
+|switch|p1b: Staraptor|Staraptor-Mega, L50, M|68/100 brn
+|turn|8
+|
+|t:|1797863208
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Garchomp|Power Gem|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2a: Dragapult|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1b: Staraptor
+|-damage|p2a: Dragapult|133/165|[from] item: Life Orb
+|
+|upkeep
+|turn|9
+|
+|t:|1797863211
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p2b: Garchomp|Power Gem|p1a: Excadrill
+|-resisted|p1a: Excadrill|2
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|win|Stockvishy

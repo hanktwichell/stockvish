@@ -1,0 +1,134 @@
+|t:|1797831276
+|gametype|doubles
+|player|p1|Opponent|102|1452
+|player|p2|Stockvishy|266|1584
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kommo-o, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797831278
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797831280
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|88/100
+|cant|p1a: Raichu|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Kommo-o|[spread] p1a,p1b
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1a: Raichu|33/100
+|-damage|p1b: Kommo-o|19/100
+|move|p1b: Kommo-o|Clangorous Soul||[still]
+|-fail|p1b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kommo-o|25/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797831283
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Kommo-o|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kommo-o|31/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797831286
+|switch|p1a: Gengar|Gengar, L50, M, shiny|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Gengar
+|-damage|p1a: Gengar|10/100
+|-status|p1a: Gengar|par
+|-start|p2b: Raichu|Disable|Zap Cannon|[from] ability: Cursed Body|[of] p1a: Gengar
+|move|p2a: Ninetales|Blizzard|p1b: Kommo-o|[spread] p1a,p1b
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1a: Gengar|0 fnt
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1a: Gengar
+|faint|p1b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797831286
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p1a: Raichu|Raichu, L50, M|33/100
+|turn|4
+|
+|t:|1797831289
+|move|p1a: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|137/150
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|cant|p2a: Ninetales|flinch
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|71/150
+|-damage|p2b: Raichu|62/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797831291
+|move|p2b: Raichu|Focus Blast|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|79/100
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|23/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|13/150
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1797831293
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1797831295
+|move|p2a: Ninetales|Blizzard|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|1/100
+|move|p2b: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

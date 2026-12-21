@@ -1,0 +1,178 @@
+|t:|1797876371
+|gametype|doubles
+|player|p1|Opponent|1|1517
+|player|p2|Stockvishy|266|1502
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797876375
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797876379
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|170/204
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|32/204
+|-damage|p2b: Dragapult|80/165
+|
+|-heal|p2b: Dragapult|90/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|44/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797876384
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Dragapult|[spread] p2a
+|-activate|p2b: Dragapult|move: Protect
+|-damage|p2a: Incineroar|88/172
+|move|p1b: Rillaboom|Wood Hammer|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Rillaboom|81/100|[from] Recoil
+|-damage|p1b: Rillaboom|72/100|[from] item: Life Orb
+|
+|-heal|p2b: Dragapult|100/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|78/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797876386
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|3
+|
+|t:|1797876390
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Dragapult|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Salamence
+|-damage|p2b: Dragapult|84/165|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|70/100
+|-status|p1b: Basculegion|slp
+|
+|-heal|p2b: Dragapult|94/165|[from] Grassy Terrain
+|-heal|p1b: Basculegion|76/100 slp|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797876391
+|switch|p1a: Rillaboom|Rillaboom, L50, F|78/100
+|turn|4
+|
+|t:|1797876401
+|switch|p2a: Rillaboom|Rillaboom, L50, F|44/204
+|move|p1a: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|9/204
+|-damage|p1a: Rillaboom|68/100|[from] item: Life Orb
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Rillaboom
+|-status|p1a: Rillaboom|brn
+|cant|p1b: Basculegion|slp
+|
+|-heal|p2b: Dragapult|104/165|[from] Grassy Terrain
+|-heal|p1b: Basculegion|83/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|74/100 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|21/204|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|68/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797876405
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|153/187
+|-damage|p1a: Rillaboom|59/100 brn|[from] item: Life Orb
+|move|p2b: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|23/100 slp
+|-damage|p2b: Dragapult|88/165|[from] item: Life Orb
+|cant|p1b: Basculegion|slp
+|
+|-heal|p2b: Dragapult|98/165|[from] Grassy Terrain
+|-heal|p2a: Sneasler|164/187|[from] Grassy Terrain
+|-heal|p1b: Basculegion|29/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|65/100 brn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|59/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797876412
+|move|p2b: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Dragapult|82/165|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1797876416
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|7
+|
+|t:|1797876418
+|move|p2b: Dragapult|Draco Meteor|p1a: Incineroar
+|-damage|p1a: Incineroar|69/100
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|66/165|[from] item: Life Orb
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

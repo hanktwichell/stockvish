@@ -1,0 +1,183 @@
+|t:|1797875586
+|gametype|doubles
+|player|p1|Stockvishy|266|1490
+|player|p2|Opponent|169|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797875595
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797875600
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797875602
+|switch|p1a: Garchomp|Garchomp, L50, M|183/183
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-enditem|p1b: Incineroar|Chople Berry|[eat]
+|-enditem|p1b: Incineroar|Chople Berry|[weaken]
+|-damage|p1b: Incineroar|37/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Charizard|Heat Wave|p1a: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Garchomp|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Garchomp|120/183
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Garchomp|131/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797875604
+|switch|p1b: Floette|Floette-Mega, L50, F|173/173
+|-ability|p1b: Floette|Fairy Aura
+|turn|3
+|
+|t:|1797875607
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Garchomp|Earth Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Charizard|Heat Wave|p1b: Floette|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|74/183
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Garchomp|85/183|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797875610
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2b: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2a: Charizard|Weather Ball|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Sneasler|93/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797875613
+|switch|p1a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p1a: Floette|Fairy Aura
+|turn|5
+|
+|t:|1797875615
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Gunk Shot|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Charizard|Heat Wave|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Sneasler|99/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797875617
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Charizard|Weather Ball|p1a: Floette
+|-damage|p1a: Floette|61/173
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797875619
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Charizard|Heat Wave|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797875621
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Charizard|Heat Wave|p1a: Floette
+|-damage|p1a: Floette|16/173
+|move|p1a: Floette|Moonblast|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797875623
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|move|p1a: Floette|Moonblast|p2b: Farigiraf
+|-damage|p2b: Farigiraf|3/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|28/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psyshock|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Opponent

@@ -1,0 +1,186 @@
+|t:|1797846412
+|gametype|doubles
+|player|p1|Opponent|1|1451
+|player|p2|Stockvishy|266|1483
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797846417
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797846419
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Gunk Shot|p2b: Incineroar
+|-damage|p2b: Incineroar|55/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|98/172|[from] item: Sitrus Berry
+|move|p2a: Floette|Dazzling Gleam|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|71/100
+|-damage|p1b: Sneasler|35/100
+|move|p2b: Incineroar|Parting Shot|p1b: Sneasler
+|-unboost|p1b: Sneasler|atk|1
+|-unboost|p1b: Sneasler|spa|1
+|
+|t:|1797846422
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205|[from] Parting Shot
+|
+|upkeep
+|turn|2
+|
+|t:|1797846424
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797846426
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|move|p1b: Sneasler|Close Combat|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|139/173
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Basculegion|Wave Crash|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-crit|p1a: Dragapult
+|-damage|p1a: Dragapult|60/100
+|-damage|p2b: Basculegion|183/205|[from] Recoil
+|move|p2a: Floette|Moonblast|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797846426
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797846430
+|switch|p2b: Incineroar|Incineroar, L50, M|98/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Gunk Shot|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|25/173
+|move|p1a: Basculegion|Flip Turn|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|50/172
+|
+|t:|1797846430
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|71/100|[from] Flip Turn
+|move|p2a: Floette|Dazzling Gleam|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|47/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797846430
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797846432
+|move|p2b: Incineroar|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|33/100
+|move|p1b: Basculegion|Last Respects|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|cant|p1a: Charizard|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|10/100
+|-damage|p1b: Basculegion|44/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797846435
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|6
+|
+|t:|1797846437
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Floette|[spread] 
+|-activate|p2a: Floette|move: Protect
+|-activate|p2b: Garchomp|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797846439
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1a: Charizard|Heat Wave|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797846441
+|switch|p2a: Basculegion|Basculegion, L50, M|183/205
+|turn|8
+|
+|t:|1797846443
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

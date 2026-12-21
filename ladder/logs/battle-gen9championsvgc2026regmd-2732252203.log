@@ -1,0 +1,170 @@
+|t:|1797839539
+|gametype|doubles
+|player|p1|Stockvishy|266|1436
+|player|p2|Opponent|1|1446
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|teampreview|4
+|
+|t:|1797839544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1797839546
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p1b: Garchomp|Earth Power|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797839548
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Metagross|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|66/183
+|move|p1b: Garchomp|Earth Power|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|39/100
+|move|p1a: Incineroar|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-status|p2b: Whimsicott|brn
+|-damage|p1a: Incineroar|127/172|[from] Recoil
+|
+|-damage|p2b: Whimsicott|0 fnt|[from] brn
+|faint|p2b: Whimsicott
+|upkeep
+|
+|t:|1797839549
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797839551
+|move|p2b: Sneasler|Dire Claw|p1a: Incineroar
+|-damage|p1a: Incineroar|48/172
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|91/172|[from] item: Sitrus Berry
+|move|p2a: Metagross|Psychic Fangs|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|1/100
+|-damage|p1a: Incineroar|36/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797839553
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797839555
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Metagross|Psychic Fangs|p1b: Basculegion
+|-damage|p1b: Basculegion|30/205
+|move|p1a: Incineroar|Throat Chop|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|upkeep
+|
+|t:|1797839555
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797839558
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|move|p2b: Basculegion|Last Respects|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797839558
+|switch|p1a: Basculegion|Basculegion, L50, M|30/205
+|turn|6
+|
+|t:|1797839560
+|move|p2b: Basculegion|Aqua Jet|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|50/100g
+|
+|upkeep
+|turn|7
+|
+|t:|1797839563
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Floette|Moonblast|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797839565
+|move|p2b: Basculegion|Last Respects|p2: Metagross|[notarget]
+|-fail|p2b: Basculegion
+|move|p1b: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|1/100
+|
+|upkeep
+|turn|9
+|
+|t:|1797839568
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797839571
+|move|p2b: Basculegion|Last Respects|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|Opponent

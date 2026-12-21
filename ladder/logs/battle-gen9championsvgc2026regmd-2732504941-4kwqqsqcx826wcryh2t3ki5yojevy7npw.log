@@ -1,0 +1,173 @@
+|t:|1797883689
+|gametype|doubles
+|player|p1|Opponent|101|1493
+|player|p2|Stockvishy|266|1685
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797883768
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1797883786
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Raichu|Fake Out|p2a: Floette
+|-damage|p2a: Floette|164/173
+|move|p2b: Incineroar|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|82/100
+|cant|p2a: Floette|flinch
+|cant|p1a: Primarina|flinch
+|
+|-heal|p1a: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797883814
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Floette|Moonblast|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1a: Primarina
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1a: Primarina|spa|1
+|
+|t:|1797883816
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Primarina|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Floette|131/173
+|-damage|p2b: Rillaboom|184/204
+|
+|-heal|p2a: Floette|141/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|196/204|[from] Grassy Terrain
+|-heal|p1a: Primarina|95/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797883841
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Floette|Moonblast|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p2a: Floette|151/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797883857
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|4
+|
+|t:|1797883882
+|move|p2b: Rillaboom|Grassy Glide|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Arcanine|Head Smash|p2b: Rillaboom
+|-damage|p2b: Rillaboom|77/204
+|move|p2a: Floette|Dazzling Gleam|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|58/100
+|
+|-heal|p1b: Arcanine|64/100|[from] Grassy Terrain
+|-heal|p2a: Floette|161/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|89/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797883890
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|turn|5
+|
+|t:|1797883904
+|detailschange|p1a: Raichu|Raichu-Mega-X, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1a: Raichu
+|move|p1a: Raichu|Fake Out|p2a: Floette
+|-damage|p2a: Floette|142/173
+|move|p1b: Arcanine|Head Smash|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|cant|p2a: Floette|flinch
+|
+|upkeep
+|
+|t:|1797883906
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|turn|6
+|
+|t:|1797883911
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Floette|Moonblast|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797883920
+|move|p1b: Arcanine|Protect||[still]
+|-fail|p1b: Arcanine
+|move|p1a: Raichu|Rising Voltage|p2b: Sneasler
+|-hint|Rising Voltage's BP doubled on grounded target.
+|-damage|p2b: Sneasler|21/187
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Arcanine
+|move|p2a: Floette|Dazzling Gleam|p1a: Raichu
+|-damage|p1a: Raichu|19/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797883931
+|move|p1a: Raichu|Rising Voltage|p2a: Floette
+|-hint|Rising Voltage's BP doubled on grounded target.
+|-damage|p2a: Floette|33/173
+|move|p2b: Sneasler|Dire Claw|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|win|Stockvishy

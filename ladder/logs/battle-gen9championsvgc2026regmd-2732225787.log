@@ -1,0 +1,179 @@
+|t:|1797832806
+|gametype|doubles
+|player|p1|Stockvishy|266|1453
+|player|p2|Opponent|265|1468
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797832848
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797832864
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|92/100
+|move|p1a: Gengar|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|cant|p2a: Staraptor|flinch
+|
+|upkeep
+|
+|t:|1797832865
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|2
+|
+|t:|1797832877
+|move|p1b: Rillaboom|Grassy Glide|p2b: Excadrill
+|-damage|p2b: Excadrill|70/100
+|move|p1a: Gengar|Shadow Ball|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|129/207
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-heal|p1b: Rillaboom|141/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832877
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|turn|3
+|
+|t:|1797832893
+|switch|p1b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|move|p1a: Gengar|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|49/100
+|-status|p2a: Staraptor|psn
+|move|p2a: Staraptor|Brave Bird|p1a: Gengar
+|-damage|p1a: Gengar|28/137
+|-damage|p2a: Staraptor|30/100 psn|[from] Recoil
+|move|p2b: Milotic|Scald|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Staraptor|17/100 psn|[from] psn
+|upkeep
+|
+|t:|1797832897
+|switch|p1a: Rillaboom|Rillaboom, L50, M|141/207
+|turn|4
+|
+|t:|1797832910
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Politoed|Weather Ball|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|153/207|[from] Grassy Terrain
+|-damage|p2a: Staraptor|5/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797832921
+|move|p1a: Rillaboom|Grassy Glide|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|45/100
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|70/100|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|78/207
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Ice Beam|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Politoed|Weather Ball|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|53/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Milotic|59/100|[from] Grassy Terrain
+|-damage|p2a: Staraptor|0 fnt|[from] psn
+|faint|p2a: Staraptor
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797832922
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|turn|6
+|
+|t:|1797832928
+|move|p1a: Swampert|Wave Crash|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|17/100
+|-damage|p1a: Swampert|149/177|[from] Recoil
+|move|p2b: Milotic|Scald|p1a: Swampert
+|-damage|p1a: Swampert|59/177
+|move|p1b: Politoed|Weather Ball|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|1/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797832934
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Swampert|Wave Crash|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Politoed|Weather Ball|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797832939
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p1a: Swampert|Ice Punch|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Stockvishy

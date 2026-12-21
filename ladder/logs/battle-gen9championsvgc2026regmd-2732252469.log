@@ -1,0 +1,129 @@
+|t:|1797839609
+|gametype|doubles
+|player|p1|Opponent|101|1383
+|player|p2|Stockvishy|266|1376
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797839627
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797839632
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|80/204
+|-damage|p2b: Sneasler|21/187
+|-unboost|p1a: Gholdengo|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|21/100
+|
+|-heal|p2b: Sneasler|32/187|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|28/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|92/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797839638
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|-status|p1b: Whimsicott|psn
+|move|p1a: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|26/204
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-damage|p2a: Rillaboom|25/204|[from] Recoil
+|
+|-heal|p1a: Gholdengo|34/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|37/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839654
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|3
+|
+|t:|1797839657
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Gholdengo|Make It Rain|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|178/205
+|-damage|p2b: Garchomp|132/183
+|-unboost|p1a: Gholdengo|spa|2
+|move|p1b: Charizard|Heat Wave|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Basculegion|101/205
+|-damage|p2b: Garchomp|73/183
+|move|p2b: Garchomp|Power Gem|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Gholdengo|40/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|113/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797839659
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797839664
+|move|p1a: Gholdengo|Make It Rain|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|92/205
+|-damage|p2b: Garchomp|34/183
+|move|p2b: Garchomp|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

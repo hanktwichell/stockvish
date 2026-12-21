@@ -1,0 +1,116 @@
+|t:|1797827767
+|gametype|doubles
+|player|p1|Opponent|169|1113
+|player|p2|Stockvishy|266|1142
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Lucario, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797827857
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797827908
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|90/100
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|upkeep
+|
+|t:|1797827925
+|switch|p1b: Lucario|Lucario, L50, M|100/100
+|turn|2
+|
+|t:|1797827945
+|detailschange|p1b: Lucario|Lucario-Mega-Z, L50, M
+|-mega|p1b: Lucario|Lucario|Lucarionite Z
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Lucario|Aura Sphere|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Lucario
+|-supereffective|p1b: Lucario|1
+|-damage|p1b: Lucario|15/100
+|
+|-heal|p1b: Lucario|21/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797827964
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Lucario|Aura Sphere|p2a: Raichu
+|-damage|p2a: Raichu|37/137
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|22/100
+|-status|p1a: Primarina|par
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-heal|p1b: Lucario|27/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|28/100 par|[from] Grassy Terrain
+|-heal|p1a: Primarina|34/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1797827966
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797827992
+|move|p1b: Lucario|Dark Pulse|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|58/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|95/150|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Ceruledge|Bitter Blade|p1b: Lucario
+|-supereffective|p1b: Lucario|1
+|-damage|p1b: Lucario|0 fnt
+|-heal|p2b: Ceruledge|116/150|[from] drain|[of] p1b: Lucario
+|faint|p1b: Lucario
+|
+|-heal|p2b: Ceruledge|125/150|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

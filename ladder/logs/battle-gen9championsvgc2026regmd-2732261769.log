@@ -1,0 +1,198 @@
+|t:|1797841933
+|gametype|doubles
+|player|p1|Opponent|170|1739
+|player|p2|Stockvishy|266|1646
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797841938
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Gengar|Gengar, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Gengar|atk|1
+|turn|1
+|
+|t:|1797841965
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1a: Rillaboom|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|153/172
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-start|p1a: Rillaboom|perish3|[silent]
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Sneasler|perish3|[silent]
+|-start|p2b: Incineroar|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|cant|p2b: Incineroar|flinch
+|
+|-heal|p2b: Incineroar|163/172|[from] Grassy Terrain
+|-start|p2a: Sneasler|perish3
+|-start|p1b: Gengar|perish3
+|-start|p1a: Rillaboom|perish3
+|-start|p2b: Incineroar|perish3
+|upkeep
+|turn|2
+|
+|t:|1797841987
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|13/100
+|-status|p1a: Rillaboom|psn
+|move|p1b: Gengar|Sludge Bomb|p2b: Incineroar
+|-damage|p2b: Incineroar|57/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|100/172|[from] item: Sitrus Berry
+|move|p1a: Rillaboom|U-turn|p2b: Incineroar
+|-damage|p2b: Incineroar|70/172
+|
+|t:|1797841987
+|switch|p1a: Primarina|Primarina, L50, M|100/100|[from] U-turn
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|move|p2b: Incineroar|Throat Chop|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|-heal|p2b: Incineroar|80/172|[from] Grassy Terrain
+|-start|p2a: Sneasler|perish2
+|-start|p2b: Incineroar|perish2
+|upkeep
+|
+|t:|1797841989
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|3
+|
+|t:|1797842004
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|155/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Incineroar|Parting Shot|p1a: Primarina
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1a: Primarina|spa|1
+|
+|t:|1797842006
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204|[from] Parting Shot
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p2a: Sneasler|166/187|[from] Grassy Terrain
+|-start|p2a: Sneasler|perish1
+|upkeep
+|turn|4
+|
+|t:|1797842011
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|13/100 psn
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1b: Rillaboom|18/100 psn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|6/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797842015
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|166/204
+|move|p2a: Floette|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|52/100
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1b: Rillaboom|12/100 psn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|178/204|[from] Grassy Terrain
+|-heal|p1a: Primarina|58/100|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|1/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797842018
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Floette|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|
+|t:|1797842019
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|7
+|
+|t:|1797842022
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|162/204
+|move|p2a: Floette|Moonblast|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Primarina|Moonblast|p2a: Floette
+|-damage|p2a: Floette|61/173
+|
+|upkeep
+|turn|8
+|
+|t:|1797842024
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797842027
+|switch|p2a: Sneasler|Sneasler, L50, F|166/187
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Rillaboom|128/204|[from] Recoil
+|
+|win|Stockvishy
