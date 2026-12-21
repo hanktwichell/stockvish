@@ -1,0 +1,57 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 150,
+ "seed": 9101,
+ "against": [
+  "../../../../../teambuilder/meta/ladder-gardevoir"
+ ],
+ "candidates": [
+  "forge-best",
+  "garchomp-z-floette",
+  "seed-floette-goodstuff"
+ ],
+ "seconds": 549,
+ "engineStdout": [
+  "0.627 ±0.077  forge-best  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Kingambit",
+  "0.487 ±0.080  seed-floette-goodstuff  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Garchomp",
+  "0.060 ±0.038  garchomp-z-floette  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp"
+ ],
+ "rows": [
+  {
+   "id": "forge-best",
+   "wr": 62.7,
+   "sd": 3.9,
+   "games": 150,
+   "bySet": {
+    "../../../../../teambuilder/meta/ladder-gardevoir": 62.7
+   },
+   "per": {
+    "k01-gardevoir-talonflame-pikachu": "94/150"
+   }
+  },
+  {
+   "id": "seed-floette-goodstuff",
+   "wr": 48.7,
+   "sd": 4.1,
+   "games": 150,
+   "bySet": {
+    "../../../../../teambuilder/meta/ladder-gardevoir": 48.7
+   },
+   "per": {
+    "k01-gardevoir-talonflame-pikachu": "73/150"
+   }
+  },
+  {
+   "id": "garchomp-z-floette",
+   "wr": 6,
+   "sd": 1.9,
+   "games": 150,
+   "bySet": {
+    "../../../../../teambuilder/meta/ladder-gardevoir": 6
+   },
+   "per": {
+    "k01-gardevoir-talonflame-pikachu": "9/150"
+   }
+  }
+ ]
+}
