@@ -1,0 +1,212 @@
+|t:|1797889858
+|gametype|doubles
+|player|p1|Opponent|265|1560
+|player|p2|Stockvishy|266|1589
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797889902
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1797889927
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Garchomp|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|50/100g
+|move|p2a: Dragapult|Draco Meteor|p1a: Staraptor|[miss]
+|-miss|p2a: Dragapult|p1a: Staraptor
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797889930
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1797889946
+|move|p2a: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|37/100
+|cant|p1a: Staraptor|flinch
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Garchomp|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-heal|p1b: Gholdengo|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797889947
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|3
+|
+|t:|1797889963
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|48/204
+|-unboost|p2a: Rillaboom|spd|1
+|-damage|p1b: Gholdengo|86/100|[from] item: Life Orb
+|move|p2b: Garchomp|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|29/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Garchomp|172/183|[from] Sandstorm
+|-damage|p2a: Rillaboom|36/204|[from] Sandstorm
+|-heal|p2a: Rillaboom|48/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797889964
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|turn|4
+|
+|t:|1797889976
+|move|p2a: Rillaboom|Grassy Glide|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|25/100
+|move|p1a: Tyranitar|Rock Slide|p2b: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Garchomp|118/183
+|faint|p2a: Rillaboom
+|move|p2b: Garchomp|Earth Power|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|move|p1b: Milotic|Icy Wind|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|64/183
+|-unboost|p2b: Garchomp|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|-damage|p2b: Garchomp|53/183|[from] Sandstorm
+|-heal|p1b: Milotic|100/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797889977
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797889986
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p2b: Garchomp|42/183|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Milotic|100/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797889994
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-damage|p1b: Milotic|56/100
+|move|p2b: Garchomp|Dragon Pulse|p1b: Milotic
+|-damage|p1b: Milotic|28/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|53/100|[from] item: Sitrus Berry
+|move|p1b: Milotic|Icy Wind|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Sneasler|164/187
+|-damage|p2b: Garchomp|2/183
+|-unboost|p2a: Sneasler|spe|1
+|-unboost|p2b: Garchomp|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|153/187|[from] Sandstorm
+|-damage|p2b: Garchomp|0 fnt|[from] Sandstorm
+|-damage|p1b: Milotic|47/100|[from] Sandstorm
+|faint|p2b: Garchomp
+|-heal|p2a: Sneasler|164/187|[from] Grassy Terrain
+|-heal|p1b: Milotic|53/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797889998
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797890002
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-damage|p1b: Milotic|11/100
+|
+|upkeep
+|turn|9
+|
+|t:|1797890006
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797890010
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Stockvishy
