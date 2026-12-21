@@ -13,13 +13,18 @@
 //! With --score, only the current model's log loss on the choices, and its top-1 accuracy: per Pokémon (the
 //! option it gave the most probability) and per side's turn (the likeliest legal joint choice, when both slots'
 //! acts matched).
+//! In --score mode also the model's calibration on stalling moves (Protect and kin): the probability it gave them
+//! against how often they were chosen, in bins of that probability.
+//! With LOGACTS_SIDES=FILE (lines "BATTLE_ID SIDE", SIDE 0 for p1), only those sides' choices: e.g. the ladder
+//! opponents' in our own games.
 //! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
 //! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
 //! probability of each, summed, then `human::PN` pair features) and OUT_PREFIX.pg (decision number, chosen).
 use std::io::{BufRead, Write};
+use vgc::dex::dex;
 use vgc::logmatch::match_act;
 use vgc::position::from_json;
-use vgc::search::human::{model, option_features, pair_features, N, PN};
+use vgc::search::human::{model, threatened, option_features, pair_features, N, PN};
 use vgc::sim::choice::SlotChoice;
 use vgc::state::Pos;
 
@@ -45,6 +50,27 @@ fn main() {
         let mut it = x.split(':').map(|y| y.parse::<i64>().unwrap());
         (it.next().unwrap(), it.next().unwrap_or(i64::MAX))
     });
+    let sides_only: Option<std::collections::HashSet<(String, usize)>> = std::env::var("LOGACTS_SIDES").ok().map(|f| {
+        std::fs::read_to_string(f)
+            .unwrap()
+            .lines()
+            .filter_map(|l| {
+                let mut it = l.split_whitespace();
+                Some((it.next()?.to_string(), it.next()?.parse().ok()?))
+            })
+            .collect()
+    });
+    // stall calibration: per bin of the predicted probability, (sum predicted, sum chosen, count)
+    let mut cal = [(0f64, 0f64, 0u64); 10];
+    // targeting: for single-target damaging moves at a foe, (sum P(stall) of the target, of the other foe, target
+    // stalled, other stalled, count)
+    let mut tgt = (0f64, 0f64, 0f64, 0f64, 0u64);
+    // stall calibration by the threat gap (this Pokémon's threat minus its partner's), bins of 0.25 from -1 to 1
+    let mut gapc = [(0f64, 0f64, 0u64); 8];
+    // the attacked foe's stalling by how much it is threatened (bins of 0.25) and by its HP (bins of 0.25)
+    let mut tthr = [(0f64, 0f64, 0u64); 4];
+    let mut thp = [(0f64, 0f64, 0u64); 4];
+    let mut athr = [(0f64, 0f64, 0u64); 4];
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
     let mut ox = std::io::BufWriter::new(std::fs::File::create(format!("{}.x", a[2])).unwrap());
     let mut og = std::io::BufWriter::new(std::fs::File::create(format!("{}.g", a[2])).unwrap());
@@ -92,6 +118,11 @@ fn main() {
             continue;
         }
         for s in 0..2usize {
+            if let Some(so) = &sides_only {
+                if !so.contains(&(g.to_string(), s)) {
+                    continue;
+                }
+            }
             if let Some((lo, hi)) = side_rating {
                 let r = v["rating"].get(s).and_then(|x| x.as_i64()).unwrap_or(0);
                 if r < lo || r >= hi {
@@ -126,6 +157,69 @@ fn main() {
                     ll_n += 1;
                     let am = (0..q.len()).max_by(|&x, &y| q[x].partial_cmp(&q[y]).unwrap()).unwrap();
                     top1 += (am == c) as u64;
+                    let stall = |o: &SlotChoice| match *o {
+                        SlotChoice::Move { slot, .. } if slot < 4 => dex().mv(m.moves[slot as usize]).stalling,
+                        _ => false,
+                    };
+                    if let SlotChoice::Move { slot, target, .. } = opts[c] {
+                        let mvd = if slot < 4 { Some(dex().mv(m.moves[slot as usize])) } else { None };
+                        if target > 0 && mvd.is_some_and(|d| d.category != vgc::dex::Category::Status) {
+                            let o = 1 - s;
+                            let foe = [Pos::new(o, (target - 1) as usize), Pos::new(o, (2 - target) as usize)];
+                            let info: Vec<Option<(f64, f64)>> = foe
+                                .iter()
+                                .map(|&fp| {
+                                    if !b.is_active_alive(fp) {
+                                        return None;
+                                    }
+                                    let fo = b.slot_options(o, fp.slot as usize, false);
+                                    if fo.len() < 2 {
+                                        return None;
+                                    }
+                                    let fm = b.m(fp);
+                                    let st = |x: &SlotChoice| match *x {
+                                        SlotChoice::Move { slot, .. } if slot < 4 => dex().mv(fm.moves[slot as usize]).stalling,
+                                        _ => false,
+                                    };
+                                    let fq = hm.unwrap().probs(b, fp, &fo);
+                                    let ps: f64 = fo.iter().zip(&fq).filter(|(x, _)| st(x)).map(|(_, &x)| x as f64).sum();
+                                    let act = &v["acts"][o][fp.slot as usize];
+                                    let did = match_act(b, o, fp.slot as usize, &fo, act).ok().map(|i| st(&fo[i]))?;
+                                    Some((ps, did as u64 as f64))
+                                })
+                                .collect();
+                            if let Some(a) = info[0] {
+                                let tb = ((threatened(b, foe[0]) * 4.0) as usize).min(3);
+                                tthr[tb] = (tthr[tb].0 + a.0, tthr[tb].1 + a.1, tthr[tb].2 + 1);
+                                let hb = ((b.m(foe[0]).hp_fraction() * 4.0) as usize).min(3);
+                                thp[hb] = (thp[hb].0 + a.0, thp[hb].1 + a.1, thp[hb].2 + 1);
+                            }
+                            if let (Some(a), Some(bb)) = (info[0], info[1]) {
+                                tgt.0 += a.0;
+                                tgt.1 += bb.0;
+                                tgt.2 += a.1;
+                                tgt.3 += bb.1;
+                                tgt.4 += 1;
+                            }
+                        }
+                    }
+                    if opts.iter().any(|o| stall(o)) {
+                        let ps: f64 = opts.iter().zip(&q).filter(|(o, _)| stall(o)).map(|(_, &x)| x as f64).sum();
+                        let bin = ((ps * 10.0) as usize).min(9);
+                        cal[bin].0 += ps;
+                        cal[bin].1 += stall(&opts[c]) as u64 as f64;
+                        cal[bin].2 += 1;
+                        let ab = ((threatened(b, p) * 4.0) as usize).min(3);
+                        athr[ab] = (athr[ab].0 + ps, athr[ab].1 + stall(&opts[c]) as u64 as f64, athr[ab].2 + 1);
+                        let partner = Pos::new(s, 1 - k);
+                        if b.is_active_alive(partner) {
+                            let gap = threatened(b, p) - threatened(b, partner);
+                            let gb = (((gap + 1.0) * 4.0) as usize).min(7);
+                            gapc[gb].0 += ps;
+                            gapc[gb].1 += stall(&opts[c]) as u64 as f64;
+                            gapc[gb].2 += 1;
+                        }
+                    }
                     matched.push((k, opts, c));
                     continue;
                 }
@@ -207,6 +301,60 @@ fn main() {
             100.0 * joint_top1 as f64 / joint_n.max(1) as f64,
             joint_opts as f64 / joint_n.max(1) as f64
         );
+    }
+    if score {
+        let (tp, ta, tn) = cal.iter().fold((0f64, 0f64, 0u64), |a, c| (a.0 + c.0, a.1 + c.1, a.2 + c.2));
+        eprintln!(
+            "stalling moves, where one was legal: predicted {:.1}%, chosen {:.1}% over {tn} choices",
+            100.0 * tp / tn.max(1) as f64,
+            100.0 * ta / tn.max(1) as f64
+        );
+        let tn = tgt.4.max(1) as f64;
+        eprintln!(
+            "single-target attacks at a foe ({} with both foes choosing): the target's P(stall) {:.1}%, the other foe's {:.1}%; the target stalled {:.1}%, the other {:.1}%",
+            tgt.4,
+            100.0 * tgt.0 / tn,
+            100.0 * tgt.1 / tn,
+            100.0 * tgt.2 / tn,
+            100.0 * tgt.3 / tn
+        );
+        for (i, (p, a, n)) in athr.iter().enumerate() {
+            if *n > 0 {
+                eprintln!("  every choice, threat {:.2}..{:.2}: {n:>5}, predicted {:5.1}%, stalled {:5.1}%",
+                    i as f64 * 0.25, i as f64 * 0.25 + 0.25, 100.0 * p / *n as f64, 100.0 * a / *n as f64);
+            }
+        }
+        for (name, t) in [("threat", &tthr), ("hp", &thp)] {
+            for (i, (p, a, n)) in t.iter().enumerate() {
+                if *n > 0 {
+                    eprintln!("  attacked foe, {name} {:.2}..{:.2}: {n:>5}, predicted {:5.1}%, stalled {:5.1}%",
+                        i as f64 * 0.25, i as f64 * 0.25 + 0.25, 100.0 * p / *n as f64, 100.0 * a / *n as f64);
+                }
+            }
+        }
+        eprintln!("stalling by threat gap (own threat minus partner's):");
+        for (i, (p, a, n)) in gapc.iter().enumerate() {
+            if *n > 0 {
+                eprintln!(
+                    "  gap {:+.2}..{:+.2}: {n:>6} choices, predicted {:5.1}%, chosen {:5.1}%",
+                    i as f64 * 0.25 - 1.0,
+                    i as f64 * 0.25 - 0.75,
+                    100.0 * p / *n as f64,
+                    100.0 * a / *n as f64
+                );
+            }
+        }
+        for (i, (p, a, n)) in cal.iter().enumerate() {
+            if *n > 0 {
+                eprintln!(
+                    "  predicted {:>3}-{:<3}%: {n:>6} choices, mean predicted {:5.1}%, chosen {:5.1}%",
+                    i * 10,
+                    i * 10 + 10,
+                    100.0 * p / *n as f64,
+                    100.0 * a / *n as f64
+                );
+            }
+        }
     }
     if pairs {
         eprintln!("{}: {pair_decisions} pair decisions ({PN} pair features)", a[1]);

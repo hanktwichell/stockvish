@@ -697,3 +697,29 @@ See the log at the end of this file.
     isn't why the engine misjudges 1400+ players on the ladder, so there is no rating-split refit.
   - The newest replay fetch (19,829 games, 16,544 with both ratings) overlaps the training set almost entirely
     (14,347 of 14,997 games): no refit from it.
+- Dec 21: Protect on the ladder, and scoring the engine against people's real replies.
+  - 659 ladder games filled (our sheet known, the opponent's sets inferred: `tools/logs/fill_closed.js`) and
+    ingested (4,239 turns); `logacts --score` with `LOGACTS_SIDES` scores one side.
+  - The human model is calibrated on the ladder opponents' Protects: predicted 20.8%, chosen 21.5% against the
+    engine, and by threat (under a 75% threat 11-15% predicted, 8-10% chosen; above it 24.2% and 27.0%).
+  - The engine protects at 8.3% of slots where the model says people would at 21%; the pilots at 12.3%.
+  - Selection: the foes the engine attacks had a predicted Protect chance of 18% and protected 33% of the time
+    (all foes under that threat: 24% and 27%). Low HP: 24% predicted, 43% protected.
+  - `offeval` (new): each setting searches each of our 3,007 ladder positions and its choice is valued (8
+    simulations of the turn, then the evaluation) against the opponent's real choice. Against people's real
+    replies, per turn, against `hp=0.9` at 40 ms:
+    | Setting | Value | Difference (95%) | Attacks into a Protect | Our Protects |
+    |---|---|---|---|---|
+    | `hp=0.9` | 0.5703 | | 18.4% | 6.8% |
+    | Protect shrink `sh=1` | 0.5712 | +0.0008 [-0.0007, +0.0023] | 18.6% | 6.6% |
+    | Protect bonus `sb=0.02` | 0.5701 | -0.0003 [-0.0016, +0.0011] | 17.6% | 19.1% |
+    | `hp=0.5` | 0.5736 | +0.0033 [-0.0001, +0.0066] | 18.4% | 9.9% |
+    | `hp=0` (minimax) | 0.5608 | -0.0096 [-0.0140, -0.0051] | 19.6% | 15.9% |
+  - So the Protect findings don't point to a fix: shrinking the model's Protect odds toward the base rate doesn't
+    change whom the engine attacks, and protecting as often as people do is worth the same. The equilibrium with
+    no human prior is clearly worse against real people (as the minimax style's ladder record says); a lighter
+    prior than 0.9 may be better. The arena's protect bonus is also neutral (+7, -9, +23 Elo at 0.01, 0.02, 0.04).
+  - The prior-weight sweep (same positions, a second run): against `hp=0.9`, `hp=0.8` +0.0002, `hp=0.7` +0.0004,
+    `hp=0.5` -0.0010, `hp=0.3` -0.0039 [-0.0079, +0.0001], `hp=0.5:sh=1` -0.0014. The first run's +0.0033 for
+    `hp=0.5` was noise (time-based search differs run to run). Flat from 0.5 to 0.9, worse below: v1.2's 0.9
+    stays, and nothing here makes a v1.3.

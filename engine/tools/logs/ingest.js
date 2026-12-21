@@ -24,7 +24,10 @@ const known = {
   items: new Set(dexData.items.map(s => toID(s.name))),
   abilities: new Set(dexData.abilities.map(s => toID(s.name))),
 };
-const baseOf = new Map(dexData.species.map(s => [toID(s.name), toID(s.baseSpecies || s.name)]));
+// A battle-only forme (a Mega, Primal, ...) to its out-of-battle species; every other forme is itself (Ninetales-Alola
+// stays Ninetales-Alola: the line's baseSpecies would make it a Fire type), as harness/state.js's baseSpeciesOf.
+const baseOf = new Map(dexData.species.map(s => [toID(s.name),
+  toID(s.battleOnly ? (Array.isArray(s.battleOnly) ? s.battleOnly[0] : s.battleOnly) : s.name)]));
 // cosmetic formes Showdown names but the dex folds into the base species
 function speciesId(name) {
   let id = toID(name);

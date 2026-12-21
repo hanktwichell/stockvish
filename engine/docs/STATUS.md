@@ -46,7 +46,15 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Engine v1.2 (ready, Dec 20; commit f732bc5)
+## Engine v1.3 (in development, from Dec 21)
+
+The owner, Dec 21: work from here on is **v1.3**. v1.2 stays as frozen at f732bc5 and is the version playing on
+the ladder. Since then: `offeval` (engine settings scored against ladder players' real replies), `logacts --score`'s
+Protect calibration, the Protect shrink (`sh=X`) and bonus (`sb=X`) knobs (both off by default, neither better
+against real replies: docs/ENGINE.md, Dec 21), and a sim check against the ladder logs. Nothing yet changes v1.2's
+decisions; what does goes into v1.3 and through the A/B before it plays.
+
+## Engine v1.2 (frozen Dec 20; commit f732bc5)
 
 **Versions (the owner, Dec 20).** The engine playing on Showdown now is **v1.1**: the A|C A/B on Stockvishy
 since 17:10 UTC, built from main at 1f312c4. Any change to that engine or its weights makes **v1.2**; nothing
