@@ -136,11 +136,13 @@ function pilotTable() {
     const pg = games.filter(g => g.version === pv.version && (!state.bot || g.bot === state.bot));
     if (!pg.length) return '';
     const styles = Object.keys(pv.arms), teams = [...new Set(pg.map(g => g.team))].sort(), goal = pv.target ? pv.target.perCell : 0;
+    const cap = pv.target && pv.target.unviableLosses;
     const cell = (gs, g2) => { const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
-      return `${w}-${l}<div class="small">${pct(w, w + l)}${g2 ? ` · ${gs.length}/${g2}` : ''}</div>`; };
+      const dead = g2 && cap && l >= cap && gs.length < g2;
+      return `${w}-${l}<div class="small">${pct(w, w + l)}${g2 ? ` · ${gs.length}/${g2}` : ''}${dead ? ' · <b>unviable</b>' : ''}</div>`; };
     const eng = pv.kind !== 'pilots';
     return `<div class="card"><h2>${eng ? 'v' + esc(pv.version) + ', engine-backed styles' : 'Pilot campaign, teambuilder styles'}: team × play style</h2>
-      <p class="note" style="margin-top:0">${eng ? 'The six play styles backed by the engine search' : 'The teambuilder\'s six play styles'} playing each of our teams on the ladder: ${pg.length} games so far${pv.target ? `, aiming for about ${pv.target.perCell} per pair (${pv.target.perTeam} per team)` : ''}. Each cell: wins-losses, win rate, games played of the goal.</p>
+      <p class="note" style="margin-top:0">${eng ? 'The six play styles backed by the engine search' : 'The teambuilder\'s six play styles'} playing each of our teams on the ladder: ${pg.length} games so far${pv.target ? `, aiming for about ${pv.target.perCell} per pair (${pv.target.perTeam} per team)` : ''}. Each cell: wins-losses, win rate, games played of the goal.${pv.target && pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before its goal is marked unviable and stops being played.` : ''}</p>
       <div style="overflow-x:auto"><table><thead><tr><th>Team</th>${styles.map(x => `<th class="num">${esc(x)}</th>`).join('')}<th class="num">All</th></tr></thead><tbody>` +
       teams.map(t => { const tg = pg.filter(g => g.team === t);
         return `<tr><td>${esc(t)}</td>${styles.map(x => `<td class="num">${cell(tg.filter(g => g.arm === x), goal)}</td>`).join('')}<td class="num">${cell(tg)}</td></tr>`; }).join('') +

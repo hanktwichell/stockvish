@@ -1,0 +1,165 @@
+|t:|1797824198
+|gametype|doubles
+|player|p1|Opponent|170|1704
+|player|p2|Stockvishy|266|1577
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797824204
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1797824230
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|69/100
+|move|p1a: Basculegion|Flip Turn|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|t:|1797824231
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|27/160
+|-status|p2a: Glimmora|par
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-heal|p2a: Glimmora|37/160 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797824234
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|2
+|
+|t:|1797824250
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|166/189
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|109/207
+|-status|p2b: Kingambit|brn
+|-damage|p1b: Incineroar|84/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|57/100
+|
+|-heal|p1a: Rillaboom|63/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|90/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|121/207 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|109/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797824257
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|45/207 brn
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-heal|p1a: Rillaboom|69/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|57/207 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|45/207 brn|[from] brn
+|upkeep
+|
+|t:|1797824258
+|switch|p1b: Incineroar|Incineroar, L50, M|90/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1797824263
+|move|p1b: Incineroar|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|147/189
+|move|p2b: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|19/100
+|cant|p2a: Staraptor|flinch
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Rillaboom|25/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797824266
+|switch|p2b: Glimmora|Glimmora, L50, M|37/160 par
+|turn|5
+|
+|t:|1797824268
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Incineroar
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|115/189
+|-damage|p1a: Rillaboom|20/100y|[from] Recoil
+|
+|-heal|p1a: Rillaboom|26/100|[from] Grassy Terrain
+|-heal|p2b: Glimmora|47/160 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797824270
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|98/189|[from] Recoil
+|
+|win|Stockvishy

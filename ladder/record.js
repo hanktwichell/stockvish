@@ -231,11 +231,13 @@ function results(games) {
   for (const pv of VERSIONS.filter(v => v.kind === 'pilots' || v.pilots)) { const pg = games.filter(g => g.version === pv.version);
     if (pg.length) {
       const styles = Object.keys(pv.arms), teams = [...new Set(pg.map(g => g.us.team))].sort();
-      const wl = gs => `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`;
+      const cap = pv.target.unviableLosses, wl = (gs, goal) => { const l = gs.filter(g => g.result === 'loss').length;
+        return `${gs.filter(g => g.result === 'win').length}-${l}${goal && cap && l >= cap && gs.length < goal ? ' (unviable)' : ''}`; };
       out.push(`## ${pv.kind === 'pilots' ? 'Pilot campaign' : 'Version ' + pv.version + ': play styles'}`, '', `${pv.kind === 'pilots' ? 'The teambuilder\'s six play styles' : 'The engine-backed play styles'} on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +
-        `${pv.target.perCell} per team × style pair (${pv.target.perTeam} per team). Each cell is wins-losses.`, '');
+        `${pv.target.perCell} per team × style pair (${pv.target.perTeam} per team). Each cell is wins-losses.` +
+        (pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before ${pv.target.perCell} is marked unviable and stops being played.` : ''), '');
       out.push(`| Team | ${styles.join(' | ')} | All |`, `|---|${styles.map(() => '---|').join('')}---|`);
-      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => wl(tg.filter(g => g.arm === s))).join(' | ')} | ${wl(tg)} |`); }
+      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => wl(tg.filter(g => g.arm === s), pv.target.perCell)).join(' | ')} | ${wl(tg)} |`); }
       out.push(`| **All** | ${styles.map(s => wl(pg.filter(g => g.arm === s))).join(' | ')} | **${wl(pg)}** |`, ''); } }
   out.push(`## Our teams`, '', 'The engine\'s games with each team (the pilot campaign has its own table above).', '');
   { const by = new Map();

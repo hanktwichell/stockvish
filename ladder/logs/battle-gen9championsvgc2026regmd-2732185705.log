@@ -1,0 +1,162 @@
+|t:|1797824257
+|gametype|doubles
+|player|p1|Stockvishy|266|1582
+|player|p2|Opponent|170|1729
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797824262
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797824286
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Glimmora|Earth Power|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Gholdengo|Make It Rain|p1a: Ninetales|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797824303
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p1a: Ninetales|Blizzard|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|75/100
+|-damage|p2b: Raichu|55/100
+|move|p2a: Gholdengo|Make It Rain|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Ninetales
+|-damage|p2a: Gholdengo|65/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797824305
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|3
+|
+|t:|1797824319
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2a: Heatran
+|-start|p2a: Heatran|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797824319
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1797824322
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|13/100
+|move|p2a: Heatran|Earth Power|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|18/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797824325
+|move|p1a: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|15/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|none
+|-heal|p2a: Heatran|21/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797824325
+|switch|p2b: Gholdengo|Gholdengo, L50|65/100
+|turn|6
+|
+|t:|1797824328
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|42/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|79/150|[from] item: Sitrus Berry
+|
+|-heal|p1b: Ceruledge|88/150|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|71/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|28/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797824330
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent
