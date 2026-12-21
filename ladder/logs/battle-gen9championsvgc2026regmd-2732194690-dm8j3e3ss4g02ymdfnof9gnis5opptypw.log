@@ -1,0 +1,109 @@
+|t:|1797825988
+|gametype|doubles
+|player|p1|Opponent|170|1362
+|player|p2|Stockvishy|266|1216
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Altaria, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Starmie, L50|
+|poke|p1|Typhlosion-Hisui, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797826018
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Typhlosion|Typhlosion-Hisui, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-item|p2a: Staraptor|Staraptite|[from] ability: Frisk|[of] p1a: Typhlosion
+|-item|p2b: Kingambit|Black Glasses|[from] ability: Frisk|[of] p1a: Typhlosion
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Typhlosion|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1797826024
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Farigiraf|Helping Hand|p1a: Typhlosion
+|-singleturn|p1a: Typhlosion|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Typhlosion|Eruption|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Staraptor|18/189
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Staraptor|Brave Bird|p1a: Typhlosion
+|-damage|p1a: Typhlosion|20/100r
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1797826024
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1797826035
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Typhlosion|Eruption|p2b: Ceruledge|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|148/160
+|move|p2a: Glimmora|Sludge Bomb|p1a: Typhlosion
+|-resisted|p1a: Typhlosion|1
+|-damage|p1a: Typhlosion|0 fnt
+|faint|p1a: Typhlosion
+|move|p2b: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1797826041
+|switch|p1a: Starmie|Starmie, L50|100/100
+|turn|3
+|
+|t:|1797826050
+|detailschange|p1a: Starmie|Starmie-Mega, L50
+|-mega|p1a: Starmie|Starmie|Starminite
+|move|p1a: Starmie|Liquidation|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Glimmora|Sludge Bomb|p1a: Starmie
+|-damage|p1a: Starmie|47/100
+|-status|p1a: Starmie|psn
+|move|p1b: Farigiraf|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|16/160
+|-unboost|p2a: Glimmora|spd|1
+|
+|-damage|p1a: Starmie|35/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797826059
+|move|p1a: Starmie|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|win|Opponent

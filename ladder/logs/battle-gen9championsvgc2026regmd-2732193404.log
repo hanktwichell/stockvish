@@ -1,0 +1,202 @@
+|t:|1797825724
+|gametype|doubles
+|player|p1|Opponent|265|1244
+|player|p2|Stockvishy|266|1159
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Regice, L50, shiny|
+|poke|p1|Regirock, L50, shiny|
+|poke|p1|Froslass, L50, F, shiny|
+|poke|p1|Cofagrigus, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797825770
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regice|Regice, L50, shiny|100/100
+|switch|p1b: Froslass|Froslass, L50, F, shiny|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regice|atk|1
+|-unboost|p1b: Froslass|atk|1
+|turn|1
+|
+|t:|1797825785
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F, shiny
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Staraptor|Brave Bird|p1b: Froslass
+|-damage|p1b: Froslass|67/100
+|-damage|p2a: Staraptor|170/189|[from] Recoil
+|move|p2b: Glimmora|Power Gem|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|8/100
+|move|p1a: Regice|Blizzard|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|54/189
+|-damage|p2b: Glimmora|99/160
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797825802
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Regice
+|-supereffective|p1a: Regice|1
+|-damage|p1a: Regice|60/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Glimmora|Earth Power|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p1a: Regice|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Glimmora|42/160
+|-status|p2b: Glimmora|frz
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|66/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797825802
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797825827
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|cant|p2b: Glimmora|frz
+|move|p2a: Kingambit|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|70/100
+|move|p1a: Regice|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|177/207
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|72/100|[from] ability: Ice Body
+|-heal|p1b: Rillaboom|76/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|189/207|[from] Grassy Terrain
+|-heal|p1a: Regice|78/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797825827
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797825848
+|switch|p1a: Regirock|Regirock, L50, shiny|100/100
+|-enditem|p1a: Regirock|Grassy Seed
+|-boost|p1a: Regirock|def|1|[from] item: Grassy Seed
+|move|p1b: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|176/207
+|-damage|p1b: Rillaboom|66/100|[from] item: Life Orb
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|4/100
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|10/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|188/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797825903
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Regirock|Iron Defense|p1a: Regirock
+|-boost|p1a: Regirock|def|2
+|
+|-weather|none
+|-heal|p2b: Kingambit|200/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1797825913
+|switch|p1b: Froslass|Froslass-Mega, L50, F, shiny|8/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|6
+|
+|t:|1797825918
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Ceruledge|Bitter Blade|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Regirock|Iron Defense|p1a: Regirock
+|-boost|p1a: Regirock|def|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797825928
+|switch|p1b: Regice|Regice, L50, shiny|78/100
+|turn|7
+|
+|t:|1797825933
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|40/100
+|move|p1b: Regice|Ancient Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|108/150
+|move|p2b: Kingambit|Iron Head|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|5/100
+|move|p1a: Regirock|Body Press|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|11/100|[from] ability: Ice Body
+|-heal|p2a: Ceruledge|117/150|[from] Grassy Terrain
+|-heal|p1b: Regice|17/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797825953
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|0 fnt
+|-heal|p2a: Ceruledge|133/150|[from] drain|[of] p1b: Regice
+|faint|p1b: Regice
+|move|p1a: Regirock|Rock Slide|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

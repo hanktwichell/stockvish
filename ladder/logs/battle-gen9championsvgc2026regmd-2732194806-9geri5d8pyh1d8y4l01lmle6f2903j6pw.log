@@ -1,0 +1,77 @@
+|t:|1797826012
+|gametype|doubles
+|player|p1|Opponent|169|1130
+|player|p2|Stockvishy|266|1128
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Lucario, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797826066
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Lucario|Lucario, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Lucario|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1797826114
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Lucario|Protect|p1a: Lucario
+|-singleturn|p1a: Lucario|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Lucario
+|-activate|p1a: Lucario|move: Protect
+|move|p2a: Staraptor|Close Combat|p1a: Lucario
+|-activate|p1a: Lucario|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797826168
+|detailschange|p1a: Lucario|Lucario-Mega-Z, L50, M
+|-mega|p1a: Lucario|Lucario|Lucarionite Z
+|move|p1a: Lucario|Aura Sphere|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|140/189
+|move|p2a: Staraptor|Close Combat|p1a: Lucario
+|-supereffective|p1a: Lucario|1
+|-damage|p1a: Lucario|40/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Raichu|Focus Blast|p1a: Lucario
+|-supereffective|p1a: Lucario|1
+|-damage|p1a: Lucario|0 fnt
+|faint|p1a: Lucario
+|move|p1b: Garchomp|Dragon Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|78/189
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

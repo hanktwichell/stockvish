@@ -1,0 +1,220 @@
+|t:|1797826140
+|gametype|doubles
+|player|p1|Opponent|266|1204
+|player|p2|Stockvishy|266|1121
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797826142
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1797826145
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|12/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Froslass|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|67/189
+|-damage|p2b: Ceruledge|114/150
+|move|p1b: Heatran|Heat Wave|p2a: Staraptor|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-damage|p2a: Staraptor|24/189
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|18/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797826147
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Ceruledge|81/150
+|-status|p2b: Ceruledge|frz
+|faint|p2a: Staraptor
+|-curestatus|p2b: Ceruledge|frz|[msg]
+|move|p2b: Ceruledge|Bitter Blade|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Froslass
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|24/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797826148
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1797826149
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|196/207
+|move|p1b: Heatran|Heat Wave|p2a: Kingambit|[spread] p2a
+|-immune|p2b: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|46/207
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|30/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|36/100|[from] item: Leftovers
+|-heal|p2a: Kingambit|58/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797826149
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797826151
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|42/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797826152
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|5
+|
+|t:|1797826153
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|31/100
+|move|p2a: Ninetales|Blizzard|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|20/100r
+|-status|p1b: Heatran|frz
+|cant|p1b: Heatran|frz
+|
+|-weather|none
+|-heal|p1b: Heatran|26/100 frz|[from] Grassy Terrain
+|-heal|p1b: Heatran|32/100 frz|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797826153
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|12/100 frz
+|move|p2a: Ninetales|Blizzard|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|1/100 frz
+|cant|p1b: Heatran|frz
+|
+|-heal|p1b: Heatran|6/100 frz|[from] Grassy Terrain
+|-heal|p1b: Heatran|12/100 frz|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797826154
+|-curestatus|p1b: Heatran|frz|[msg]
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p1b: Heatran|18/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|25/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797826154
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|6/100
+|move|p2a: Ninetales|Blizzard|p1b: Heatran|[miss]
+|-miss|p2a: Ninetales|p1b: Heatran
+|move|p1b: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-immune|p2b: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|18/150
+|
+|-heal|p1b: Heatran|12/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797826155
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p1b: Heatran|18/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797826156
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

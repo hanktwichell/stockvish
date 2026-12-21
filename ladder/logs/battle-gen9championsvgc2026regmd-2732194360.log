@@ -1,0 +1,168 @@
+|t:|1797825922
+|gametype|doubles
+|player|p1|Opponent|102|1241
+|player|p2|Stockvishy|266|1216
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797825925
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|1
+|
+|t:|1797825929
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|41/100
+|
+|-heal|p1a: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797825937
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|196/207
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|158/189|[from] Recoil
+|cant|p2b: Kingambit|flinch
+|move|p1b: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|40/207
+|
+|-heal|p2b: Kingambit|52/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797825944
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|3
+|
+|t:|1797825949
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|10/207
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Kingambit|22/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797825950
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|4
+|
+|t:|1797825953
+|move|p2b: Kingambit|Sucker Punch|p1b: Milotic
+|-damage|p1b: Milotic|16/100
+|move|p2a: Glimmora|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|
+|-heal|p2a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p2b: Kingambit|34/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|22/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|28/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797825954
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1797825957
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Gholdengo|Make It Rain|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Glimmora
+|faint|p2b: Kingambit
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|34/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|40/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797825957
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|6
+|
+|t:|1797825958
+|move|p1a: Gholdengo|Make It Rain|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|119/150
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|86/100|[from] item: Life Orb
+|move|p2a: Ceruledge|Bitter Blade|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1a: Gholdengo
+|faint|p1a: Gholdengo
+|move|p1b: Milotic|Scald|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

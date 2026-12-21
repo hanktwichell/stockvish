@@ -1,0 +1,81 @@
+|t:|1797826098
+|gametype|doubles
+|player|p1|Opponent|2|1154
+|player|p2|Stockvishy|266|1154
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Greninja, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Drampa, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797826110
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Greninja|Greninja, L50, F|100/100
+|switch|p1b: Armarouge|Armarouge, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Greninja|atk|1
+|-unboost|p1b: Armarouge|atk|1
+|turn|1
+|
+|t:|1797826135
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Sucker Punch|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|move|p1a: Greninja|Flip Turn|p1: Armarouge|[notarget]
+|-fail|p1a: Greninja
+|move|p2a: Staraptor|Close Combat|p1a: Greninja
+|-supereffective|p1a: Greninja|1
+|-damage|p1a: Greninja|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Greninja
+|
+|upkeep
+|
+|t:|1797826150
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|turn|2
+|
+|t:|1797826169
+|detailschange|p1b: Heatran|Heatran-Mega, L50, F
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Heatran
+|move|p1a: Indeedee|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|121/189
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|win|Stockvishy
