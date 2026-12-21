@@ -13,11 +13,11 @@ Living plan for the app in `desktop/`. The reasoning is in [DESIGN.md](DESIGN.md
 - Watching a folder for downloaded replays.
 - Import from Clipboard, and Keep on Top.
 - Linux installers built and tested here. Tests that start the real app.
-- Auto-update and a CI workflow for all three systems, written but not yet run.
+- Auto-update, not yet tried on a real release, and a CI workflow for all three systems, on `main` since ca6dea1.
 
 ## Next
 
-1. **First run on macOS and Windows,** when the workflow is in `.github/workflows/`. Nothing has been tried on either yet.
+1. **First run on macOS and Windows,** from the workflow, which is now in `.github/workflows/`. Nothing has been tried on either yet.
 2. **First release,** then check that an installed copy updates itself.
 3. **Signing,** when Hank has the certificates (README.md, "Signing").
 4. **Progress for longer think times.** With a longer time in Settings, the page's bar waits at 97% until the engine answers. It needs a hook in the page.
@@ -32,3 +32,5 @@ Living plan for the app in `desktop/`. The reasoning is in [DESIGN.md](DESIGN.md
 ## Engine work
 
 Benchmarks, weaknesses and proposed engine patches are in `desktop/bench/` and `desktop/BENCHMARKS.md`, worked on in their own thread and branch.
+
+When the website redesign (HANDOFF item 8) lands in `app/web/`, move the settings, name and loading windows, the notices and the window background to its colours.

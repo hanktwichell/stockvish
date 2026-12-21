@@ -9,7 +9,8 @@ import { clean, Settings } from '../src/main/settings.js';
 import { watchReplays } from '../src/main/watcher.js';
 
 const APP = path.resolve(import.meta.dirname, '..', '..', 'app');
-const fixture = f => readFileSync(path.join(APP, 'test', 'fixtures', f), 'utf8');
+// Git may check the fixtures out with Windows line endings.
+const fixture = f => readFileSync(path.join(APP, 'test', 'fixtures', f), 'utf8').replace(/\r\n/g, '\n');
 const temp = () => mkdtempSync(path.join(os.tmpdir(), 'stockvish-unit-'));
 const until = async (fn, ms = 5000) => { for (const t0 = Date.now(); Date.now() - t0 < ms;) { const v = fn(); if (v) return v; await new Promise(r => setTimeout(r, 25)); } throw new Error(`timed out: ${fn}`); };
 const M = 'gen9championsvgc2026regmd';
@@ -19,7 +20,8 @@ const store = (lib, list) => lib.pageStored('vgc.savedTeams', JSON.stringify(lis
 test('tells teams, replays and positions apart', () => {
   const log = fixture('regmc-sample.log');
   assert.equal(classify(fixture('team-mine.txt')).kind, 'teams');
-  assert.equal(classify(log).source, log.replace(/\r\n?/g, '\n').trim());
+  assert.equal(classify(log).source, log.trim());
+  assert.equal(classify(log.replace(/\n/g, '\r\n')).source, log.trim());
   assert.equal(classify(`<!DOCTYPE html>\n<div>x</div><script type="text/plain" class="battle-log-data">${log.replace(/<\//g, '<\\/')}</script>`).source, log.trim());
   assert.equal(classify(JSON.stringify({ id: 'x', log })).kind, 'replay');
   assert.deepEqual(classify(' https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731834640?p2 '), { kind: 'replay', source: 'https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2731834640' });
