@@ -1,0 +1,167 @@
+|t:|1797835522
+|gametype|doubles
+|player|p1|Stockvishy|266|1342
+|player|p2|Opponent|102|1490
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797835560
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|137/137
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1797835577
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Rillaboom|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|189/202
+|cant|p1b: Incineroar|flinch
+|move|p1a: Gengar|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|15/100
+|move|p2a: Heatran|Earth Power|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|15/137
+|
+|-heal|p1a: Gengar|23/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|21/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|201/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797835589
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2a: Heatran|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|69/202
+|move|p1b: Incineroar|Parting Shot|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|-unboost|p2b: Rillaboom|spa|1
+|
+|t:|1797835592
+|switch|p1b: Politoed|Politoed, L50, F|197/197|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|31/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|27/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797835601
+|move|p2b: Rillaboom|Grassy Glide|p1b: Politoed
+|-supereffective|p1b: Politoed|1
+|-damage|p1b: Politoed|131/197
+|move|p1a: Gengar|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Heat Wave|p1a: Gengar|[spread] p1b
+|-miss|p2a: Heatran|p1a: Gengar
+|-resisted|p1b: Politoed|1
+|-damage|p1b: Politoed|114/197
+|move|p1b: Politoed|Hypnosis|p2a: Heatran
+|-status|p2a: Heatran|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|39/137|[from] Grassy Terrain
+|-heal|p1b: Politoed|126/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835605
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797835613
+|move|p1a: Gengar|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|23/100
+|move|p2b: Sneasler|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|26/197
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|75/197|[from] item: Sitrus Berry
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|cant|p2a: Heatran|slp
+|move|p1b: Politoed|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|47/137|[from] Grassy Terrain
+|-heal|p1b: Politoed|87/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835616
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Politoed|atk|1
+|turn|5
+|
+|t:|1797835623
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Gengar|Sludge Bomb|p2b: Staraptor
+|-damage|p2b: Staraptor|29/100
+|-status|p2b: Staraptor|psn
+|move|p2b: Staraptor|Brave Bird|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|-damage|p2b: Staraptor|12/100 psn|[from] Recoil
+|cant|p2a: Heatran|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|55/137|[from] Grassy Terrain
+|-damage|p2b: Staraptor|1/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797835626
+|switch|p1b: Swampert|Swampert, L50, M|177/177
+|turn|6
+|
+|t:|1797835632
+|move|p1a: Gengar|Sludge Bomb|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-curestatus|p2a: Heatran|slp|[msg]
+|move|p2a: Heatran|Earth Power|p1b: Swampert
+|-damage|p1b: Swampert|106/177
+|move|p1b: Swampert|Wave Crash|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1b: Swampert|51/177|[from] Recoil
+|
+|win|Stockvishy

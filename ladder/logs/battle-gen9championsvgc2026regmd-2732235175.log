@@ -1,0 +1,238 @@
+|t:|1797835134
+|gametype|doubles
+|player|p1|Stockvishy|266|1393
+|player|p2|Opponent|scientist-gen4dp|1520
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1797835138
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, F|197/197
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|1
+|
+|t:|1797835150
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2b: Dragapult|Dragon Darts|p1a: Politoed
+|-damage|p1a: Politoed|130/197
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Incineroar
+|-damage|p1b: Incineroar|150/202
+|move|p1a: Politoed|Weather Ball|p2a: Tyranitar
+|-damage|p2a: Tyranitar|86/100
+|move|p1b: Incineroar|Parting Shot|p2a: Tyranitar
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2a: Tyranitar|spa|1
+|
+|t:|1797835152
+|switch|p1b: Swampert|Swampert, L50, F|177/177|[from] Parting Shot
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragapult|93/100|[from] Sandstorm
+|-damage|p1a: Politoed|118/197|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797835164
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Swampert|atk|1
+|switch|p1a: Incineroar|Incineroar, L50, F|150/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|detailschange|p1b: Swampert|Swampert-Mega, L50, F
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p2b: Dragapult|Dragon Darts|p1a: Incineroar
+|-damage|p1a: Incineroar|96/202
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Swampert
+|-damage|p1b: Swampert|113/177
+|move|p1b: Swampert|Ice Punch|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|30/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragapult|24/100|[from] Sandstorm
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|-damage|p1a: Incineroar|84/202|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797835175
+|switch|p1a: Politoed|Politoed, L50, F|118/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Swampert|High Horsepower|p2b: Dragapult
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797835176
+|switch|p2b: Tyranitar|Tyranitar, L50, F|86/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|4
+|
+|t:|1797835187
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|switch|p1a: Incineroar|Incineroar, L50, F|84/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Tyranitar|atk|1
+|move|p2a: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|45/197
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|88/100|[from] Sandstorm
+|-damage|p1a: Incineroar|72/202|[from] Sandstorm
+|-heal|p1b: Archaludon|57/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797835199
+|switch|p1a: Politoed|Politoed, L50, F|118/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2b: Tyranitar|Rock Slide|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Politoed|75/197
+|-damage|p1b: Archaludon|45/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1a: Politoed|Sitrus Berry|[eat]
+|-heal|p1a: Politoed|124/197|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1a: Politoed
+|-damage|p1a: Politoed|28/197
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|29/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|57/197|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797835211
+|switch|p1a: Incineroar|Incineroar, L50, F|72/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Tyranitar|atk|1
+|move|p2b: Tyranitar|Rock Slide|p1a: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Incineroar|18/202
+|-damage|p1b: Archaludon|51/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Incineroar
+|cant|p1b: Archaludon|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|63/197|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797835213
+|switch|p1a: Swampert|Swampert-Mega, L50, F|113/177
+|turn|7
+|
+|t:|1797835225
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Swampert|Wave Crash|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Archaludon|Draco Meteor|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|46/100
+|-unboost|p1b: Archaludon|spa|2
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|75/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797835236
+|switch|p2b: Tyranitar|Tyranitar, L50, F|86/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p2a: Staraptor|Close Combat|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Swampert
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|23/100|[from] Sandstorm
+|-heal|p1b: Archaludon|87/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835237
+|switch|p1a: Politoed|Politoed, L50, F|28/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|9
+|
+|t:|1797835248
+|move|p2a: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Archaludon
+|move|p2b: Tyranitar|Rock Slide|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|
+|win|Opponent

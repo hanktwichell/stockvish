@@ -1,0 +1,142 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732235980",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T06:42:10.000Z",
+ "version": "1.2",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 1,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732235980",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+  "ratingBefore": 1428,
+  "ratingAfter": 1444,
+  "preview": [
+   "Gengar",
+   "Swampert",
+   "Politoed",
+   "Archaludon",
+   "Incineroar",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Gengar",
+   "Incineroar"
+  ],
+  "leads": [
+   "Gengar",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Gengar",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1356,
+  "preview": [
+   "Dragonite",
+   "Staraptor",
+   "Charizard",
+   "Liepard",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Kingambit",
+   "Liepard"
+  ],
+  "leads": [
+   "Kingambit",
+   "Liepard"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Liepard",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:pick=max:style=greedy",
+  "decisions": 2,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1534",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.530",
+    "oppbring {\"mons\":[{\"name\":\"Dragonite\",\"lead\":0.181,\"bring\":0.448},{\"name\":\"Staraptor\",\"lead\":0.380,\"bring\":0.585},{\"name\":\"Charizard\",\"lead\":0.193,\"bring\":0.461},{\"name\":\"Liepard\",\"lead\":0.701,\"bring\":0.856},{\"name\":\"Kingambit\",\"lead\":0.269,\"bring\":0.924},{\"name\":\"Rillaboom\",\"lead\":0.277,\"bring\":0.727}],\"leads\":[{\"lead\":[\"Staraptor\",\"Liepard\"],\"p\":0.281},{\"lead\":[\"Liepard\",\"Kingambit\"],\"p\":0.133},{\"lead\":[\"Liepard\",\"Rillaboom\"],\"p\":0.116},{\"lead\":[\"Charizard\",\"Liepard\"],\"p\":0.086},{\"lead\":[\"Dragonite\",\"Liepard\"],\"p\":0.085}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1534",
+     "p": 0.817
+    },
+    {
+     "choice": "team 4523",
+     "p": 0.178
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2 mega, switch 4",
+   "engine": true,
+   "info": [
+    "sims 69665 rows 68 cols 61 dets 4 value 0.478 time 2062 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2 mega, switch 4",
+     "p": 0.552
+    },
+    {
+     "choice": "move 2 2 mega, move 3 1",
+     "p": 0.448
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

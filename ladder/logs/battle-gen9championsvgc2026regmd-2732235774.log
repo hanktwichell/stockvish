@@ -1,0 +1,273 @@
+|t:|1797835281
+|gametype|doubles
+|player|p1|Opponent|265|1398
+|player|p2|Stockvishy|266|1400
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Mawile, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sableye, L50, M|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797835285
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|switch|p1b: Sableye|Sableye, L50, M|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797835303
+|move|p1b: Sableye|Fake Out|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|192/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|cant|p2a: Archaludon|flinch
+|move|p2b: Rillaboom|U-turn|p1a: Sinistcha
+|-damage|p1a: Sinistcha|83/100
+|
+|t:|1797835306
+|switch|p2b: Gengar|Gengar, L50, M|137/137|[from] U-turn
+|move|p1a: Sinistcha|Trick Room|p1a: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1a: Sinistcha
+|
+|-heal|p1a: Sinistcha|89/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|197/197|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797835312
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Sableye|atk|1
+|move|p1b: Sableye|Light Screen|p1b: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p1a: Sinistcha|Shadow Ball|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|170/202
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|
+|-heal|p2b: Incineroar|182/202|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|96/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797835321
+|move|p1b: Sableye|Foul Play|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|69/100
+|-enditem|p1a: Sinistcha|Weakness Policy
+|-boost|p1a: Sinistcha|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Sinistcha|spa|2|[from] item: Weakness Policy
+|move|p2b: Incineroar|Parting Shot|p1a: Sinistcha
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1a: Sinistcha|spa|1
+|
+|t:|1797835323
+|switch|p2b: Gengar|Gengar, L50, M|137/137|[from] Parting Shot
+|move|p1a: Sinistcha|Shadow Ball|p2a: Archaludon
+|-damage|p2a: Archaludon|119/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot|p1b: Sableye|[from] lockedmove
+|-damage|p1b: Sableye|56/100
+|-enditem|p1b: Sableye|Eject Button
+|
+|t:|1797835330
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|
+|-heal|p1a: Sinistcha|75/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|131/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|143/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797835337
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Gengar|[spread] p2a
+|-activate|p2b: Gengar|move: Protect
+|-damage|p2a: Archaludon|10/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Sinistcha|Shadow Ball|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|-heal|p1a: Sinistcha|81/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835339
+|switch|p2a: Incineroar|Incineroar, L50, M|182/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|5
+|
+|t:|1797835359
+|move|p2a: Incineroar|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|91/100
+|cant|p1b: Regidrago|flinch
+|move|p1a: Sinistcha|Shadow Ball|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|-heal|p1b: Regidrago|97/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|194/202|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|87/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797835359
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1797835374
+|switch|p1b: Sableye|Sableye, L50, M|56/100
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Sableye
+|-immune|p1b: Sableye
+|move|p2a: Incineroar|Parting Shot|p1b: Sableye
+|-unboost|p1b: Sableye|atk|1
+|-unboost|p1b: Sableye|spa|1
+|
+|-heal|p1a: Sinistcha|93/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|202/202|[from] Grassy Terrain
+|-heal|p1b: Sableye|61/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|7
+|
+|t:|1797835387
+|move|p1b: Sableye|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|194/202
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|81/100
+|cant|p2a: Incineroar|flinch
+|move|p1a: Sinistcha|Trick Room|p1a: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1a: Sinistcha
+|
+|-heal|p1b: Sableye|67/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|202/202|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|87/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797835399
+|move|p1b: Sableye|Foul Play|p2b: Rillaboom
+|-damage|p2b: Rillaboom|156/207
+|move|p2a: Incineroar|Parting Shot|p1a: Sinistcha
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1a: Sinistcha|spa|1
+|move|p1a: Sinistcha|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|71/207
+|move|p2b: Rillaboom|U-turn|p1b: Sableye
+|-damage|p1b: Sableye|41/100
+|
+|-heal|p1b: Sableye|47/100|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|93/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|83/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797835409
+|move|p1b: Sableye|Encore|p2a: Incineroar
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2a: Incineroar
+|move|p2a: Incineroar|Flare Blitz|p1b: Sableye
+|-damage|p1b: Sableye|0 fnt
+|faint|p1b: Sableye
+|-damage|p2a: Incineroar|178/202|[from] Recoil
+|move|p1a: Sinistcha|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|8/207
+|-unboost|p2b: Rillaboom|spd|1
+|move|p2b: Rillaboom|U-turn|p1a: Sinistcha
+|-damage|p1a: Sinistcha|76/100
+|
+|-heal|p2a: Incineroar|190/202|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|82/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|20/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835416
+|switch|p1b: Regidrago|Regidrago, L50|97/100
+|turn|10
+|
+|t:|1797835421
+|switch|p1a: Mawile|Mawile, L50, M|100/100
+|-ability|p1a: Mawile|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Protect|p2b: Rillaboom
+|-singleturn|p2b: Rillaboom|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a
+|-activate|p2b: Rillaboom|move: Protect
+|-damage|p2a: Incineroar|40/202
+|move|p2a: Incineroar|Parting Shot|p1b: Regidrago
+|-unboost|p1b: Regidrago|atk|1
+|-unboost|p1b: Regidrago|spa|1
+|
+|-heal|p1b: Regidrago|100/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|52/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|32/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1797835426
+|detailschange|p1a: Mawile|Mawile-Mega, L50, M
+|-mega|p1a: Mawile|Mawile|Mawilite
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2b
+|-activate|p2a: Incineroar|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Mawile|Rock Slide|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|12
+|
+|t:|1797835434
+|move|p2a: Incineroar|Parting Shot|p1a: Mawile
+|-unboost|p1a: Mawile|atk|1
+|-unboost|p1a: Mawile|spa|1
+|move|p1a: Mawile|Brick Break|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|3/202
+|move|p1b: Regidrago|Dragon Energy|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

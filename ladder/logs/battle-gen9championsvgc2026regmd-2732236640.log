@@ -1,0 +1,179 @@
+|t:|1797835501
+|gametype|doubles
+|player|p1|Opponent|266|1367
+|player|p2|Stockvishy|266|1342
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Liepard, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797835516
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1797835531
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|move|p1a: Dragonite|Extreme Speed|p2a: Politoed
+|-damage|p2a: Politoed|123/197
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Politoed|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Politoed|135/197|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797835547
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Kingambit
+|-damage|p1b: Kingambit|43/100 slp
+|cant|p1b: Kingambit|slp
+|move|p2a: Politoed|Hypnosis|p1a: Rillaboom
+|-status|p1a: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Kingambit|49/100 slp|[from] Grassy Terrain
+|-heal|p2a: Politoed|147/197|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797835555
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|cant|p1a: Rillaboom|slp
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|73/100 slp
+|cant|p1b: Kingambit|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|79/100 slp|[from] Grassy Terrain
+|-heal|p1b: Kingambit|55/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797835563
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|cant|p1a: Rillaboom|slp
+|-curestatus|p1b: Kingambit|slp|[msg]
+|move|p1b: Kingambit|Sucker Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|115/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Kingambit|45/100|[from] item: Life Orb
+|move|p2a: Swampert|Ice Punch|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|18/100 slp
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|23/100 slp|[from] Grassy Terrain
+|-heal|p2b: Archaludon|127/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|139/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835569
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|turn|5
+|
+|t:|1797835573
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|-curestatus|p1a: Rillaboom|slp|[msg]
+|move|p1a: Rillaboom|Grassy Glide|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p1b: Staraptor|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|31/197
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|none
+|-heal|p1a: Rillaboom|29/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|43/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|55/197|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797835576
+|switch|p1b: Dragonite|Dragonite, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797835583
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Dragonite|Low Kick|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|183/207
+|move|p2a: Rillaboom|U-turn|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|t:|1797835585
+|switch|p2a: Politoed|Politoed, L50, F|147/197|[from] U-turn
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|67/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|79/197|[from] item: Leftovers
+|-heal|p2a: Politoed|159/197|[from] Grassy Terrain
+|upkeep
+|turn|7
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
