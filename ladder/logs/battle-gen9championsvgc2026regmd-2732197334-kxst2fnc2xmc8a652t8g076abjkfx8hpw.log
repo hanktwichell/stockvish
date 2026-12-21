@@ -1,0 +1,157 @@
+|t:|1797826518
+|gametype|doubles
+|player|p1|Opponent|102|1050
+|player|p2|Stockvishy|266|1096
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Starmie, L50|
+|poke|p1|Trevenant, L50, F|
+|poke|p1|Jolteon, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797826586
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p1b: Trevenant|Trevenant, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Grimmsnarl|atk|1
+|-unboost|p1b: Trevenant|atk|1
+|turn|1
+|
+|t:|1797826601
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Grimmsnarl|Reflect|p1a: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Staraptor|Brave Bird|p1b: Trevenant
+|-supereffective|p1b: Trevenant|1
+|-damage|p1b: Trevenant|11/100
+|-enditem|p1b: Trevenant|Sitrus Berry|[eat]
+|-heal|p1b: Trevenant|36/100|[from] item: Sitrus Berry
+|-damage|p2a: Staraptor|133/189|[from] Recoil
+|move|p2b: Kingambit|Iron Head|p1a: Grimmsnarl
+|-supereffective|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|18/100
+|move|p1b: Trevenant|Trick Room|p1b: Trevenant
+|-fieldstart|move: Trick Room|[of] p1b: Trevenant
+|
+|-item|p1b: Trevenant|Sitrus Berry|[from] ability: Harvest
+|upkeep
+|-enditem|p1b: Trevenant|Sitrus Berry|[eat]
+|-heal|p1b: Trevenant|60/100|[from] item: Sitrus Berry
+|turn|2
+|
+|t:|1797826637
+|move|p1b: Trevenant|Poltergeist|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Poltergeist|Staraptite
+|-damage|p2a: Staraptor|63/189
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Trevenant
+|-supereffective|p1b: Trevenant|1
+|-damage|p1b: Trevenant|0 fnt
+|faint|p1b: Trevenant
+|move|p1a: Grimmsnarl|Spirit Break|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1797826646
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797826669
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Grimmsnarl|Parting Shot|p2b: Kingambit
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2b: Kingambit
+|move|p2b: Kingambit|Iron Head|p1a: Grimmsnarl
+|-supereffective|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|0 fnt
+|faint|p1a: Grimmsnarl
+|move|p1b: Heatran|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|
+|t:|1797826675
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|4
+|
+|t:|1797826684
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|50/100g
+|move|p1b: Heatran|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|63/207
+|move|p2a: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|42/100
+|move|p1a: Tatsugiri|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797826685
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|5
+|
+|t:|1797826713
+|move|p1b: Heatran|Heat Wave|p2b: Ninetales|[spread] p2a
+|-miss|p1b: Heatran|p2b: Ninetales
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1a: Tatsugiri|Muddy Water|p2b: Ninetales
+|-damage|p2b: Ninetales|17/150
+|-unboost|p2b: Ninetales|accuracy|1
+|move|p2b: Ninetales|Freeze-Dry|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|2
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797826724
+|move|p2b: Ninetales|Blizzard|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|32/100
+|move|p1b: Heatran|Flash Cannon|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent

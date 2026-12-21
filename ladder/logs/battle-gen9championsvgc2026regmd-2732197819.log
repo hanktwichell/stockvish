@@ -1,0 +1,141 @@
+|t:|1797826629
+|gametype|doubles
+|player|p1|Opponent|1|1147
+|player|p2|Stockvishy|266|1137
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797826629
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1797826630
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Raichu|Focus Blast|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|20/100y
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Arcanine|Head Smash|p2a: Staraptor
+|-damage|p2a: Staraptor|101/189
+|
+|upkeep
+|turn|2
+|
+|t:|1797826633
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Raichu|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Raichu|92/137
+|faint|p2a: Staraptor
+|move|p2b: Raichu|Zap Cannon|p1a: Salamence
+|-damage|p1a: Salamence|40/100
+|-status|p1a: Salamence|par
+|move|p1b: Arcanine|Head Smash|p2b: Raichu|[miss]
+|-miss|p1b: Arcanine|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797826634
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797826634
+|move|p2b: Raichu|Focus Blast|p1b: Arcanine|[miss]
+|-miss|p2b: Raichu|p1b: Arcanine
+|move|p1b: Arcanine|Flare Blitz|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Sludge Bomb|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1797826635
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797826691
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1b: Arcanine|Head Smash|p2b: Glimmora
+|-damage|p2b: Glimmora|78/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|4/100
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797826691
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Arcanine|Head Smash|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|upkeep
+|
+|t:|1797826692
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-status|p1a: Rillaboom|tox
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1797826692
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

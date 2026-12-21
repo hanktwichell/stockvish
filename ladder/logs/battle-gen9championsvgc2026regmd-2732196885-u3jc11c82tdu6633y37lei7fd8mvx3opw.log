@@ -1,0 +1,146 @@
+|t:|1797826430
+|gametype|doubles
+|player|p1|Opponent|lance|1059
+|player|p2|Stockvishy|266|1130
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Chandelure, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Corviknight, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797826443
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797826459
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|175/189
+|cant|p2a: Staraptor|flinch
+|move|p2b: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|58/100
+|-damage|p1b: Farigiraf|70/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Farigiraf|77/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|64/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797826478
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|43/189
+|move|p1a: Rillaboom|Knock Off|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|136/150
+|-enditem|p2b: Ninetales|Never-Melt Ice|[from] move: Knock Off|[of] p1a: Rillaboom
+|move|p2b: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|29/100
+|-damage|p1b: Farigiraf|51/100
+|-status|p1a: Rillaboom|frz
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|23/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Farigiraf|58/100|[from] Grassy Terrain
+|-heal|p2b: Ninetales|145/150|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797826492
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797826504
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Ninetales
+|-damage|p2b: Ninetales|82/150
+|move|p2b: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-damage|p1b: Farigiraf|31/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|56/100|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|8/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Farigiraf|14/100|[from] Grassy Terrain
+|-heal|p2b: Ninetales|91/150|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797826520
+|move|p1b: Farigiraf|Psychic|p2b: Ninetales
+|-damage|p2b: Ninetales|36/150
+|move|p1a: Regidrago|Dragon Energy|p2b: Ninetales|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|40/100
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regidrago|46/100|[from] Grassy Terrain
+|-heal|p2b: Ninetales|45/150|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797826529
+|switch|p1b: Chandelure|Chandelure, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1797826533
+|detailschange|p1b: Chandelure|Chandelure-Mega, L50, F
+|-mega|p1b: Chandelure|Chandelure|Chandelurite
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Chandelure
+|-supereffective|p1b: Chandelure|1
+|-damage|p1b: Chandelure|0 fnt
+|faint|p1b: Chandelure
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|91/207
+|move|p2b: Ninetales|Blizzard|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

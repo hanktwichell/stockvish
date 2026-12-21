@@ -1,0 +1,93 @@
+|t:|1797826549
+|gametype|doubles
+|player|p1|Opponent|iris|1057
+|player|p2|Stockvishy|266|1127
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, F, shiny|
+|poke|p1|Archaludon, L50, M, shiny|
+|poke|p1|Pelipper, L50, M, shiny|
+|poke|p1|Indeedee-F, L50, F, shiny|
+|poke|p1|Armarouge, L50, M, shiny|
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797826569
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Absol|Absol, L50, F, shiny|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F, shiny|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Absol|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797826590
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Absol|Absol-Mega-Z, L50, F, shiny
+|-mega|p1a: Absol|Absol|Absolite Z
+|move|p1a: Absol|Shadow Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|110/189
+|move|p2b: Raichu|Focus Blast|p1a: Absol
+|-immune|p1a: Absol
+|move|p2a: Staraptor|Brave Bird|p1a: Absol
+|-damage|p1a: Absol|2/100
+|-damage|p2a: Staraptor|64/189|[from] Recoil
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797826608
+|switch|p1a: Archaludon|Archaludon, L50, M, shiny|100/100
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Indeedee|Terrain Pulse|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Archaludon|[miss]
+|-miss|p2b: Raichu|p1a: Archaludon
+|
+|upkeep
+|turn|3
+|
+|t:|1797826618
+|switch|p1b: Pelipper|Pelipper, L50, M, shiny|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Archaludon|Electro Shot||[still]
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Raichu
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2b: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797826629
+|switch|p1a: Indeedee|Indeedee-F, L50, F, shiny|100/100
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

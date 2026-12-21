@@ -1,0 +1,153 @@
+|t:|1797826535
+|gametype|doubles
+|player|p1|Stockvishy|266|1102
+|player|p2|Opponent|1|1167
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797826536
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Arcanine|atk|1
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1797826538
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Staraptor|33/189
+|-damage|p1b: Raichu|97/137
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Raichu|Focus Blast|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|25/100
+|move|p2b: Arcanine|Head Smash|p1a: Staraptor|[miss]
+|-miss|p2b: Arcanine|p1a: Staraptor
+|
+|upkeep
+|turn|2
+|
+|t:|1797826541
+|move|p2b: Arcanine|Extreme Speed|p1a: Staraptor
+|-damage|p1a: Staraptor|4/189
+|move|p1a: Staraptor|Brave Bird|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|2/100
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Raichu|Focus Blast|p2b: Arcanine|[miss]
+|-miss|p1b: Raichu|p2b: Arcanine
+|move|p2a: Salamence|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1797826543
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|3
+|
+|t:|1797826545
+|move|p1a: Glimmora|Power Gem|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|1/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Arcanine
+|-resisted|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|
+|t:|1797826545
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797826548
+|move|p2a: Salamence|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|141/160
+|-damage|p1b: Ceruledge|120/150
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|24/160
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Ceruledge|Bitter Blade|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-heal|p1b: Ceruledge|121/150|[from] drain|[of] p2a: Salamence
+|faint|p2a: Salamence
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797826548
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-status|p2b: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1797826549
+|move|p2b: Rillaboom|High Horsepower|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|32/100 psn
+|
+|-heal|p2b: Rillaboom|38/100 psn|[from] Grassy Terrain
+|-heal|p1a: Glimmora|34/160|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|26/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797826552
+|move|p2b: Rillaboom|Grassy Glide|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|win|Opponent
