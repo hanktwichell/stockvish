@@ -62,7 +62,7 @@ index e56a872..54058af 100644
 
 ### 8. App, Engine, Teams and Integrator: website redesign
 
-Hank asked for a redesign of the whole site. It is four patches, one per owner, in `site-redesign/`. Its README has the reasoning, the order and what to run after each. App goes first. Please wait for Hank's go-ahead before applying them.
+Hank asked for a redesign of the whole site. It is four patches, one per owner, in `site-redesign/`. Its README has the reasoning, the order and what to run after each. App goes first. Hank approved it on 2026-12-21, so please apply your patch.
 
 ### Patch for 2, 3 and 4
 
