@@ -21,6 +21,29 @@ simulator sweep: `--sim DIR`).
 | Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
 | Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
 
+Update, Dec 21, 15:00 UTC (3,188 games; v1.3's Floette slate complete): **measure a combo by its wins over the Elo
+expectation, not by its rating.** Every combo plays on the one account, so the rating a combo settles at is partly the
+rating the combo before it left (Floette's six went 1,501, 1,522, 1,569, 1,644, 1,597, 1,583 in the order they
+played). Wins over expectation (the sum over games of win minus 1/(1+10^((theirs-ours)/400)), with ±2 standard
+deviations) take the opponent's rating into account game by game:
+
+| Version | Team | Style | Games | Wins | Expected | Over | ±2 sd |
+|---|---|---|---|---|---|---|---|
+| 1.2 | Team S | lookahead | 214 | 120 | 109.1 | +10.9 | 14.0 |
+| 1.2 | Team S | greedy | 250 | 130 | 124.1 | +5.9 | 15.0 |
+| 1.2 | Gengar Perish | greedy | 249 | 123 | 127.2 | -4.2 | 15.2 |
+| 1.3 | Floette | greedy | 200 | 102 | 101.0 | +1.0 | 13.5 |
+| 1.3 | Floette | lookahead | 200 | 97 | 99.0 | -2.0 | 13.4 |
+| 1.3 | Floette | minimax | 200 | 104 | 102.4 | +1.6 | 13.4 |
+| 1.3 | Floette | aggressive | 200 | 109 | 105.5 | +3.5 | 13.5 |
+| 1.3 | Floette | cautious | 200 | 98 | 100.3 | -2.3 | 13.6 |
+| 1.3 | Floette | erratic | 200 | 102 | 100.9 | +1.1 | 13.5 |
+| 1.3 | Floette + Garchomp-Z | greedy | 75 | 44 | 40.7 | +3.3 | 8.2 |
+
+Every combo is inside its interval. On Floette the six styles span 5.8 wins in 200, under half of one interval: on
+this team, the styles play at the same strength, and the account's level (about 1,600 to 1,700) is the engine's
+and the team's, not a style's. Separating two styles by 2 points of win rate would need about 2,500 games each.
+
 Update, Dec 21, 14:40 UTC (v1.3's Floette slate done but erratic): aggressive 109-91, minimax 104-96, greedy
 102-98, lookahead 97-103, cautious 95-96 at 191. The spread is about one standard deviation of a 200-game record
 (±7 wins), so the order isn't yet a finding. The offline test (`offeval st=`, 2,000 of our positions judged against

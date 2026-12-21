@@ -15,6 +15,9 @@
 //! acts matched).
 //! In --score mode also the model's calibration on stalling moves (Protect and kin): the probability it gave them
 //! against how often they were chosen, in bins of that probability.
+//! With LOGACTS_CALIB=MOVE,MOVE,... (move ids, e.g. followme,ragepowder,trickroom), in --score mode also each of
+//! those moves' calibration where it was legal: the probability the model gave it against how often it was chosen,
+//! in all and by the Pokémon's species.
 //! With LOGACTS_SIDES=FILE (lines "BATTLE_ID SIDE", SIDE 0 for p1), only those sides' choices: e.g. the ladder
 //! opponents' in our own games.
 //! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
@@ -62,6 +65,12 @@ fn main() {
     });
     // stall calibration: per bin of the predicted probability, (sum predicted, sum chosen, count)
     let mut cal = [(0f64, 0f64, 0u64); 10];
+    // per-move calibration (LOGACTS_CALIB): (move, species) -> (sum predicted, sum chosen, count); species "" = all
+    let calib_moves: Vec<vgc::dex::MoveId> = std::env::var("LOGACTS_CALIB")
+        .ok()
+        .map(|v| v.split(',').filter_map(|x| dex().move_id(x.trim())).collect())
+        .unwrap_or_default();
+    let mut mcal: std::collections::BTreeMap<(String, String), (f64, f64, u64)> = Default::default();
     // targeting: for single-target damaging moves at a foe, (sum P(stall) of the target, of the other foe, target
     // stalled, other stalled, count)
     let mut tgt = (0f64, 0f64, 0f64, 0f64, 0u64);
@@ -203,6 +212,20 @@ fn main() {
                             }
                         }
                     }
+                    for &cm in &calib_moves {
+                        let is = |o: &SlotChoice| matches!(*o, SlotChoice::Move { slot, .. } if slot < 4 && m.moves[slot as usize] == cm);
+                        if opts.iter().any(|o| is(o)) {
+                            let ps: f64 = opts.iter().zip(&q).filter(|(o, _)| is(o)).map(|(_, &x)| x as f64).sum();
+                            let ch = is(&opts[c]) as u64 as f64;
+                            let mname = dex().mv(cm).id.clone();
+                            for sp in [String::new(), dex().sp(m.species).name.clone()] {
+                                let e = mcal.entry((mname.clone(), sp)).or_default();
+                                e.0 += ps;
+                                e.1 += ch;
+                                e.2 += 1;
+                            }
+                        }
+                    }
                     if opts.iter().any(|o| stall(o)) {
                         let ps: f64 = opts.iter().zip(&q).filter(|(o, _)| stall(o)).map(|(_, &x)| x as f64).sum();
                         let bin = ((ps * 10.0) as usize).min(9);
@@ -301,6 +324,14 @@ fn main() {
             100.0 * joint_top1 as f64 / joint_n.max(1) as f64,
             joint_opts as f64 / joint_n.max(1) as f64
         );
+    }
+    if score && !mcal.is_empty() {
+        eprintln!("per-move calibration, where the move was legal (LOGACTS_CALIB):");
+        for ((mv, sp), (p, c, n)) in &mcal {
+            if sp.is_empty() || *n >= 20 {
+                eprintln!("  {mv:>14} {:>16}: {n:>5}, predicted {:5.1}%, chosen {:5.1}%", if sp.is_empty() { "all" } else { sp }, 100.0 * p / *n as f64, 100.0 * c / *n as f64);
+            }
+        }
     }
     if score {
         let (tp, ta, tn) = cal.iter().fold((0f64, 0f64, 0u64), |a, c| (a.0 + c.0, a.1 + c.1, a.2 + c.2));

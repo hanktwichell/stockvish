@@ -849,3 +849,18 @@ See the log at the end of this file.
     a stronger aggressive against: the offline test is blind to what styles change (they pick among near-ties of the
     search's own values), and the ladder needs far more games per style to separate them. No v1.3.x. Styles stay a
     per-team choice from the ladder's settled ratings (`STYLES.md`).
+  - The Indeedee-F hole is a matchup, not a misplay (Dec 21, 3,188 ladder games). Against opponents who brought
+    Indeedee-F, our engine versions won 20 games fewer than their ratings predicted in 168 (z about -3, after our
+    +3 a hundred everywhere while climbing), on every team and version. 75 of those games are one repeat opponent
+    (Mega Charizard Y, Mega Metagross, Regidrago, Sneasler, Indeedee-F, Whimsicott), 26-49 against us: Indeedee's
+    Psychic Terrain stops Fake Out, Follow Me draws the single-target hits, and a full-HP Life Orb Regidrago's
+    Dragon Energy takes both our leads. The sim does Follow Me and Psychic Terrain as Showdown does. The human model
+    under-predicts Indeedee's Follow Me (35% against 45% on all our opponents' choices, 36% against 43% held out,
+    `logacts` with `LOGACTS_CALIB`), but a better human model didn't play better (the retrain above). With that
+    team rebuilt from its logs, the engine on both sides (200 ms, `teameval` games=120): Raichu-Y + Staraptor
+    Tailwind 0.82, Tyranitar Sand 0.68, Gardevoir Trick Room 0.67, Froslass Veil 0.66, Salamence/Kingambit 0.46,
+    Raichu-Y/Salamence 0.43, **Floette Goodstuff 0.36, Team S 0.35**, Team A 0.28, Team B 0.17, Team A-Volcarona 0.11.
+    Floette's 0.36 is its ladder record against that player: the engine plays the matchup as the engine would. With
+    the human model playing their side instead, Floette wins 0.85: that player plays like the engine, not like the
+    average ladder player the human prior describes. The fix is in the teams (and the bring-four at preview), not
+    in the search.
