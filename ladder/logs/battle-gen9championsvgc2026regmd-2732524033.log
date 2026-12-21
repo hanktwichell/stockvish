@@ -1,0 +1,159 @@
+|t:|1797886389
+|gametype|doubles
+|player|p1|Opponent|170|1470
+|player|p2|Stockvishy|266|1467
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Pawmot, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797886395
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regice|Regice, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797886424
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|158/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Regice|Blizzard|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|48/204
+|-damage|p2b: Sneasler|61/187
+|
+|-heal|p2b: Sneasler|72/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|60/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886426
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|2
+|
+|t:|1797886439
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|62/100
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Regice|Blizzard|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|83/187|[from] Grassy Terrain
+|-heal|p1a: Froslass|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886442
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Regice|atk|1
+|turn|3
+|
+|t:|1797886459
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|52/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Incineroar|Flare Blitz|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|5/100
+|-damage|p2a: Incineroar|143/172|[from] Recoil
+|move|p1b: Regice|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|98/172
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|11/100|[from] ability: Ice Body
+|-heal|p2a: Incineroar|108/172|[from] Grassy Terrain
+|-heal|p1b: Regice|17/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886459
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|4
+|
+|t:|1797886473
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Power Gem|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|0 fnt
+|faint|p1b: Regice
+|move|p1a: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1a: Basculegion|81/100|[from] Recoil
+|-damage|p1a: Basculegion|72/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|78/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886475
+|switch|p1b: Froslass|Froslass-Mega, L50, F|68/100
+|turn|5
+|
+|t:|1797886480
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Froslass|Blizzard|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|75/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|84/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797886486
+|move|p2b: Garchomp|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|45/100
+|move|p1b: Froslass|Blizzard|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Opponent

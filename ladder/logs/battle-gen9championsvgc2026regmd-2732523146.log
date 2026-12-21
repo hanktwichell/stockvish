@@ -1,0 +1,207 @@
+|t:|1797886265
+|gametype|doubles
+|player|p1|Opponent|265|1419
+|player|p2|Stockvishy|266|1498
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797886268
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797886311
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|87/100
+|cant|p1b: Grimmsnarl|flinch
+|move|p2b: Garchomp|Power Gem|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Grimmsnarl|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797886332
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Garchomp|Power Gem|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|30/100
+|move|p1a: Charizard|Weather Ball|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Grimmsnarl|99/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886334
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1797886357
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Garchomp|Power Gem|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|93/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1b: Grimmsnarl|Spirit Break|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|63/183
+|-unboost|p2b: Garchomp|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|99/100|[from] Grassy Terrain
+|-heal|p1b: Grimmsnarl|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797886380
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Floette
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2a: Floette|spa|1
+|
+|t:|1797886381
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|72/187
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|83/187|[from] Grassy Terrain
+|-heal|p1a: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797886401
+|move|p2b: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|38/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Floette
+|-damage|p2a: Floette|120/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1b: Pelipper|Hurricane|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|44/100|[from] Grassy Terrain
+|-heal|p2a: Floette|130/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797886401
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|63/183
+|turn|6
+|
+|t:|1797886425
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Archaludon|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|50/173
+|move|p2a: Floette|Moonblast|p1a: Archaludon
+|-damage|p1a: Archaludon|1/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Pelipper|Hurricane|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797886445
+|move|p2b: Garchomp|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2a: Floette|Moonblast|p1b: Pelipper
+|-damage|p1b: Pelipper|17/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|42/100|[from] item: Sitrus Berry
+|move|p1b: Pelipper|Hurricane|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797886446
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|30/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|8
+|
+|t:|1797886453
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Charizard|Weather Ball|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797886460
+|move|p1a: Charizard|Weather Ball|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent
