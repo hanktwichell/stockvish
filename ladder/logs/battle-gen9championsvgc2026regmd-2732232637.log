@@ -1,0 +1,149 @@
+|t:|1797834515
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1522
+|player|p2|Stockvishy|266|1416
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797834544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Politoed|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1797834555
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|91/100
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|cant|p1a: Staraptor|flinch
+|move|p2a: Politoed|Hypnosis|p1a: Staraptor
+|-status|p1a: Staraptor|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797834567
+|move|p1b: Dragapult|Phantom Force|p2b: Rillaboom|[from] lockedmove
+|-damage|p2b: Rillaboom|107/207
+|cant|p1a: Staraptor|slp
+|move|p2b: Rillaboom|U-turn|p1a: Staraptor
+|-resisted|p1a: Staraptor|2
+|-damage|p1a: Staraptor|88/100 slp
+|
+|t:|1797834569
+|switch|p2b: Swampert|Swampert, L50, F|177/177|[from] U-turn
+|move|p2a: Politoed|Hypnosis|p1b: Dragapult
+|-status|p1b: Dragapult|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797834581
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2b: Swampert|Swampert-Mega, L50, F
+|-mega|p2b: Swampert|Swampert|Swampertite
+|cant|p1a: Staraptor|slp
+|move|p2b: Swampert|Ice Punch|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|25/100 slp
+|move|p2a: Politoed|Weather Ball|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Politoed|185/197|[from] Sandstorm
+|-heal|p2a: Politoed|197/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797834581
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100 slp
+|turn|4
+|
+|t:|1797834593
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|cant|p1a: Dragapult|slp
+|move|p2b: Swampert|Ice Punch|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|11/100 slp
+|move|p2a: Politoed|Hypnosis|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|5/100 slp|[from] Sandstorm
+|-damage|p2a: Politoed|185/197|[from] Sandstorm
+|-heal|p1a: Dragapult|11/100 slp|[from] Grassy Terrain
+|-heal|p2a: Politoed|197/197|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797834605
+|cant|p1a: Dragapult|slp
+|move|p1b: Tyranitar|Knock Off|p2a: Politoed
+|-damage|p2a: Politoed|119/197
+|-enditem|p2a: Politoed|Sitrus Berry|[from] move: Knock Off|[of] p1b: Tyranitar
+|move|p2b: Swampert|High Horsepower|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|move|p2a: Politoed|Weather Ball|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Politoed|107/197|[from] Sandstorm
+|-heal|p2a: Politoed|119/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797834605
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|turn|6
+|
+|t:|1797834617
+|move|p1a: Excadrill|High Horsepower|p2a: Politoed
+|-damage|p2a: Politoed|35/197
+|move|p2b: Swampert|Wave Crash|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100
+|-damage|p2b: Swampert|116/177|[from] Recoil
+|move|p2a: Politoed|Weather Ball|p1a: Excadrill
+|-resisted|p1a: Excadrill|2
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|win|Stockvishy

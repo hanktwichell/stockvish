@@ -1,0 +1,238 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732234020",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T06:34:14.000Z",
+ "version": "1.2",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732234020",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+  "ratingBefore": 1469,
+  "ratingAfter": 1484,
+  "preview": [
+   "Gengar",
+   "Swampert",
+   "Politoed",
+   "Archaludon",
+   "Incineroar",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Incineroar",
+   "Rillaboom",
+   "Archaludon"
+  ],
+  "leads": [
+   "Incineroar",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Flare Blitz",
+     "Parting Shot"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "U-turn"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Archaludon",
+    "moves": [
+     "Electro Shot"
+    ],
+    "item": null,
+    "ability": "Stamina",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1378,
+  "preview": [
+   "Swampert",
+   "Pelipper",
+   "Virizion",
+   "Dragapult",
+   "Archaludon",
+   "Golisopod"
+  ],
+  "brought": [
+   "Virizion",
+   "Dragapult",
+   "Pelipper",
+   "Golisopod"
+  ],
+  "leads": [
+   "Virizion",
+   "Dragapult"
+  ],
+  "revealed": [
+   {
+    "species": "Virizion",
+    "moves": [
+     "Sacred Sword"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragapult",
+    "moves": [
+     "Will-O-Wisp",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Pelipper",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Golisopod",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:pick=max:style=greedy",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5624",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.666",
+    "oppbring {\"mons\":[{\"name\":\"Swampert\",\"lead\":0.442,\"bring\":0.881},{\"name\":\"Pelipper\",\"lead\":0.524,\"bring\":0.673},{\"name\":\"Virizion\",\"lead\":0.250,\"bring\":0.569},{\"name\":\"Dragapult\",\"lead\":0.332,\"bring\":0.573},{\"name\":\"Archaludon\",\"lead\":0.183,\"bring\":0.768},{\"name\":\"Golisopod\",\"lead\":0.269,\"bring\":0.536}],\"leads\":[{\"lead\":[\"Swampert\",\"Pelipper\"],\"p\":0.269},{\"lead\":[\"Dragapult\",\"Golisopod\"],\"p\":0.093},{\"lead\":[\"Pelipper\",\"Archaludon\"],\"p\":0.077},{\"lead\":[\"Pelipper\",\"Dragapult\"],\"p\":0.076},{\"lead\":[\"Virizion\",\"Dragapult\"],\"p\":0.069}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5624",
+     "p": 0.83
+    },
+    {
+     "choice": "team 4516",
+     "p": 0.169
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 57886 rows 70 cols 79 dets 4 value 0.474 time 2073 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 0.471
+    },
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.273
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.252
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 106820 rows 2 cols 1 dets 4 value 0.474 time 2041 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 80942 rows 62 cols 62 dets 4 value 0.851 time 2035 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.667",
+    "sims 71754 rows 62 cols 56 dets 4 value 0.997 time 2026 human 0.601"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3",
+     "p": 0.992
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
