@@ -1,0 +1,198 @@
+|t:|1797870412
+|gametype|doubles
+|player|p1|Opponent|169|1738
+|player|p2|Stockvishy|266|1623
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797870420
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p1b: Gardevoir|Rough Skin|Trace|[from] ability: Trace|[of] p2b: Garchomp
+|turn|1
+|
+|t:|1797870428
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2a: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Dragapult
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797870430
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1797870432
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Rillaboom|Fake Out|p1a: Talonflame
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1a: Talonflame|76/100
+|cant|p1a: Talonflame|flinch
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797870434
+|move|p1a: Talonflame|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|53/173
+|-damage|p1a: Talonflame|50/100g|[from] Recoil
+|move|p1b: Indeedee|Psychic|p2a: Floette
+|-damage|p2a: Floette|13/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Indeedee|[miss]
+|-miss|p2b: Rillaboom|p1b: Indeedee
+|
+|upkeep
+|turn|4
+|
+|t:|1797870437
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Talonflame|Flare Blitz|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1a: Talonflame|47/100|[from] Recoil
+|move|p2b: Rillaboom|Grassy Glide|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797870439
+|switch|p1b: Gardevoir|Gardevoir-Mega, L50, F|100/100
+|move|p1a: Talonflame|Protect|p1a: Talonflame
+|-singleturn|p1a: Talonflame|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Talonflame
+|-activate|p1a: Talonflame|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797870442
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1797870445
+|switch|p1b: Gardevoir|Gardevoir-Mega, L50, F|100/100
+|switch|p1a: Talonflame|Talonflame, L50, M|47/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Gardevoir
+|-damage|p1b: Gardevoir|35/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797870447
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Calm Mind|p1b: Gardevoir
+|-boost|p1b: Gardevoir|spa|1
+|-boost|p1b: Gardevoir|spd|1
+|move|p2b: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|72/100
+|-damage|p2b: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|
+|upkeep
+|turn|9
+|
+|t:|1797870450
+|switch|p1b: Talonflame|Talonflame, L50, M|47/100
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Talonflame
+|-resisted|p1b: Talonflame|2
+|-damage|p1b: Talonflame|36/100
+|
+|upkeep
+|turn|10
+|
+|t:|1797870453
+|move|p1a: Indeedee|Protect||[still]
+|-fail|p1a: Indeedee
+|move|p1b: Talonflame|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|8/204
+|-damage|p1b: Talonflame|2/100|[from] Recoil
+|move|p2b: Rillaboom|Grassy Glide|p1b: Talonflame
+|-resisted|p1b: Talonflame|2
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|
+|upkeep
+|
+|t:|1797870464
+|switch|p1b: Gardevoir|Gardevoir-Mega, L50, F|35/100
+|turn|11
+|
+|t:|1797870471
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797870475
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Gardevoir|Calm Mind|p1b: Gardevoir
+|-boost|p1b: Gardevoir|spa|1
+|-boost|p1b: Gardevoir|spd|1
+|move|p2b: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|44/100
+|-damage|p2b: Rillaboom|0 fnt|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p2b: Rillaboom
+|
+|win|Opponent

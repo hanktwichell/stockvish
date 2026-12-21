@@ -1,0 +1,105 @@
+|t:|1797870640
+|gametype|doubles
+|player|p1|Opponent|1|1537
+|player|p2|Stockvishy|266|1642
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Weavile, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Grimmsnarl, L50, M, shiny|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sinistcha, L50, shiny|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797870649
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Weavile|Weavile, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797870653
+|move|p1a: Weavile|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|178/204
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Weavile|[miss]
+|-miss|p2b: Dragapult|p1a: Weavile
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Sylveon|Hyper Voice|p2b: Dragapult|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Rillaboom|87/204
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|-heal|p2a: Rillaboom|99/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797870655
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1797870662
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Weavile|Ice Shard|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|25/204
+|move|p2b: Floette|Dazzling Gleam|p1a: Weavile|[spread] p1a,p1b
+|-supereffective|p1a: Weavile|1
+|-enditem|p1a: Weavile|Focus Sash
+|-damage|p1a: Weavile|1/100
+|-damage|p1b: Sylveon|62/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Weavile|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797870664
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Floette|atk|1
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797870673
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|15/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Weavile|Psycho Cut|p2b: Floette
+|-damage|p2b: Floette|132/173
+|move|p2b: Floette|Dazzling Gleam|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Weavile|1
+|-damage|p1a: Weavile|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Weavile
+|faint|p1b: Incineroar
+|
+|-heal|p2b: Floette|142/173|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
