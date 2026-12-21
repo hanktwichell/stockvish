@@ -1,0 +1,111 @@
+|t:|1797822996
+|gametype|doubles
+|player|p1|Stockvishy|266|1619
+|player|p2|Opponent|102|1677
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797822999
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797823007
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Heatran|94/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797823062
+|move|p2b: Whimsicott|Moonblast|p1b: Staraptor
+|-damage|p1b: Staraptor|102/189
+|move|p2a: Heatran|Heat Wave|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Ninetales
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797823064
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|3
+|
+|t:|1797823069
+|move|p2b: Whimsicott|Moonblast|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|121/160
+|move|p2a: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|move|p1b: Ceruledge|Bitter Blade|p2a: Heatran
+|-start|p2a: Heatran|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797823071
+|move|p2b: Whimsicott|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p2a: Heatran|Power Gem|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1b: Ceruledge|Bitter Blade|p2a: Heatran
+|-immune|p2a: Heatran|[from] ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797823072
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1797823074
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|win|Opponent
