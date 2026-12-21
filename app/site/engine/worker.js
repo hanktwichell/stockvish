@@ -350,7 +350,7 @@ var module = {exports: {}};
         }
         get hpPercent() {
           if (this.fainted) return 0;
-          return this.exact ? Math.max(1, Math.floor(100 * this.hp / this.maxhp)) : this.hp;
+          return this.exact || this.maxhp !== 100 ? Math.max(1, Math.floor(100 * this.hp / this.maxhp)) : this.hp;
         }
       };
       var Tracker = class {
@@ -1300,7 +1300,10 @@ var module = {exports: {}};
         items: new Set(dexData.items.map((s) => toID(s.name))),
         abilities: new Set(dexData.abilities.map((s) => toID(s.name)))
       };
-      var baseOf = new Map(dexData.species.map((s) => [toID(s.name), toID(s.baseSpecies || s.name)]));
+      var baseOf = new Map(dexData.species.map((s) => [
+        toID(s.name),
+        toID(s.battleOnly ? Array.isArray(s.battleOnly) ? s.battleOnly[0] : s.battleOnly : s.name)
+      ]));
       function speciesId(name) {
         let id = toID(name);
         if (known.species.has(id)) return id;

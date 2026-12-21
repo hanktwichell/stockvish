@@ -36,7 +36,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Beat their team:** teams built to beat a given opponent's team.
 - **Compare two versions** of a team against the same metagame.
 - **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
-- **Analysis board:** play a turn with any two plays and the board moves to the result (switch choices included), with Back and a reroll for other luck. **Practice mode:** the engine picks their replies in secret, so you can play a game out against it.
+- **Analysis board:** play a turn with any two plays and the board moves to the result (switch choices included), with Back and a reroll for other luck. **Practice mode:** the engine picks their replies in secret, so you can play a game out against it, with **grades** for each of your plays and a running accuracy.
 - **Game plan:** a printable one-page plan for a matchup after team preview: the bring and lead, plan B, their likely leads, the speed order, and how to handle each of their Pokémon.
 - **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player, plus a **daily puzzle** with a streak.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
