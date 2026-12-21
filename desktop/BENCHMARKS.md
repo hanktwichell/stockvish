@@ -1,6 +1,6 @@
 # Engine benchmarks
 
-The native engine measured from outside, through its text protocol, on positions from its own ladder games. Measured on 21 December 2026 with v1.3's code (`main` at 8ac03b6) and the default models unless noted, on a 4-core 2.1 GHz Xeon in the cloud. Fixes that came out of this are in [`bench/HANDOFF.md`](bench/HANDOFF.md).
+The native engine measured from outside, through its text protocol, on positions from its own ladder games. Measured on 21 December 2026 with v1.3's code (`main` at 8ac03b6) and the default models unless noted, on a 4-core 2.1 GHz Xeon in the cloud. Fixes that came out of this are in [`HANDOFF.md`](HANDOFF.md) under "Engine".
 
 ## What we learned
 
@@ -62,7 +62,7 @@ Showdown's simulator, closed sheets, v1.3's models, 0.15 s a move, four games at
 | 3 | 199 | 201 | 49.8% (44.9 to 54.6) |
 | All | 583 | 517 | 53.0% (50.0 to 55.9), about +21 Elo |
 
-**Read this as a small gain, not yet proven.** The third run was even, and it was the only clean one: during the first two I was also running builds and tests on the machine, and some decisions on both sides (at least 6 per side in run 1, about 60 in run 2) timed out and fell back to the harness's simple player. The bug itself is not in doubt, since a test reproduces it.
+**Read this as a small gain, not yet proven.** The third run was even, and it was the only clean one: during the first two I was also running builds and tests on the machine, and some decisions on both sides (17 per side in run 1, about 60 in run 2) timed out and fell back to the harness's simple player. The bug itself is not in doubt, since a test reproduces it.
 
 ## Is the win chance right?
 
