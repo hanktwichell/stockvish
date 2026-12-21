@@ -1,0 +1,191 @@
+|t:|1797876544
+|gametype|doubles
+|player|p1|Stockvishy|266|1413
+|player|p2|Opponent|102|1346
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797876548
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797876556
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Rillaboom|Fake Out|p2a: Charizard
+|-damage|p2a: Charizard|78/100
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1b: Sneasler|Rock Slide|p2a: Charizard|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Grimmsnarl|86/100
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Grimmsnarl|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797876564
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|2
+|
+|t:|1797876572
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1b: Sneasler|Dire Claw|p2a: Pelipper
+|-damage|p2a: Pelipper|74/100
+|-status|p2a: Pelipper|psn
+|move|p1a: Rillaboom|Wood Hammer|p2a: Pelipper
+|-damage|p2a: Pelipper|27/100 psn
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|52/100 psn|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|178/204|[from] Recoil
+|move|p2a: Pelipper|Hurricane|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|35/187
+|-start|p1b: Sneasler|confusion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|46/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|190/204|[from] Grassy Terrain
+|-heal|p2b: Grimmsnarl|98/100|[from] Grassy Terrain
+|-damage|p2a: Pelipper|40/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797876580
+|move|p2b: Grimmsnarl|Parting Shot|p1a: Rillaboom
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1a: Rillaboom|spa|1
+|
+|t:|1797876581
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100|[from] Parting Shot
+|-activate|p1b: Sneasler|confusion
+|move|p1b: Sneasler|Dire Claw|p2b: Archaludon
+|-immune|p2b: Archaludon
+|move|p1a: Rillaboom|Wood Hammer|p2a: Pelipper
+|-damage|p2a: Pelipper|12/100 psn
+|-damage|p1a: Rillaboom|175/204|[from] Recoil
+|move|p2a: Pelipper|Weather Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|187/204|[from] Grassy Terrain
+|-damage|p2a: Pelipper|1/100 psn|[from] psn
+|upkeep
+|
+|t:|1797876583
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|turn|4
+|
+|t:|1797876590
+|switch|p2a: Grimmsnarl|Grimmsnarl, L50, M|98/100
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Grimmsnarl
+|-damage|p2a: Grimmsnarl|56/100
+|-damage|p1a: Rillaboom|159/204|[from] Recoil
+|move|p2b: Archaludon|Dragon Pulse|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|171/204|[from] Grassy Terrain
+|-heal|p2a: Grimmsnarl|62/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797876598
+|move|p1b: Dragapult|Draco Meteor|p2b: Archaludon
+|-crit|p2b: Archaludon
+|-damage|p2b: Archaludon|8/100
+|-unboost|p1b: Dragapult|spa|2
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p2b: Archaludon|Dragon Pulse|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p1a: Rillaboom|Wood Hammer|p2a: Grimmsnarl
+|-damage|p2a: Grimmsnarl|21/100
+|-damage|p1a: Rillaboom|144/204|[from] Recoil
+|move|p2a: Grimmsnarl|Spirit Break|p1a: Rillaboom
+|-damage|p1a: Rillaboom|87/204
+|-unboost|p1a: Rillaboom|spa|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|99/204|[from] Grassy Terrain
+|-heal|p2b: Archaludon|14/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|20/100y|[from] item: Leftovers
+|-heal|p2a: Grimmsnarl|27/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797876598
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|turn|6
+|
+|t:|1797876603
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Grimmsnarl|Parting Shot|p1a: Rillaboom
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1a: Rillaboom|spa|1
+|
+|t:|1797876604
+|switch|p2a: Pelipper|Pelipper, L50, M|1/100 psn|[from] Parting Shot
+|move|p1b: Garchomp|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p1a: Rillaboom|Wood Hammer|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1a: Rillaboom|98/204|[from] Recoil
+|
+|-weather|none
+|upkeep
+|
+|t:|1797876606
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|27/100
+|turn|7
+|
+|t:|1797876608
+|move|p1b: Garchomp|Power Gem|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|11/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|-damage|p1a: Rillaboom|90/204|[from] Recoil
+|
+|win|Stockvishy

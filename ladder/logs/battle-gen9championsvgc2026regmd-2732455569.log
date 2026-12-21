@@ -1,0 +1,202 @@
+|t:|1797876773
+|gametype|doubles
+|player|p1|Opponent|169|1386
+|player|p2|Stockvishy|266|1468
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797876799
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797876810
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Garchomp|Power Gem|p1a: Volcarona
+|-supereffective|p1a: Volcarona|2
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|move|p2a: Dragapult|Shadow Ball|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|upkeep
+|
+|t:|1797876810
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|turn|2
+|
+|t:|1797876821
+|move|p1a: Incineroar|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|162/183
+|cant|p2b: Garchomp|flinch
+|move|p2a: Dragapult|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|24/100
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Gholdengo|Make It Rain|p2b: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Dragapult|15/165
+|-damage|p2b: Garchomp|44/183
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|15/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1797876832
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|move|p2b: Garchomp|Dragon Pulse|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Incineroar|Darkest Lariat|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797876835
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1797876846
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|164/187
+|move|p2a: Incineroar|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|77/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Incineroar|Flare Blitz|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|143/172
+|-damage|p1a: Incineroar|95/100|[from] Recoil
+|
+|upkeep
+|turn|5
+|
+|t:|1797876856
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|29/187
+|-status|p2b: Sneasler|par
+|move|p2a: Incineroar|Flare Blitz|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2a: Incineroar|100/172|[from] Recoil
+|move|p1a: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Incineroar|90/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797876856
+|switch|p2b: Dragapult|Dragapult, L50, F|15/165
+|turn|6
+|
+|t:|1797876867
+|move|p2b: Dragapult|Draco Meteor|p1a: Incineroar|[miss]
+|-miss|p2b: Dragapult|p1a: Incineroar
+|move|p2a: Incineroar|Throat Chop|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|73/100
+|-start|p1a: Incineroar|Throat Chop|[silent]
+|move|p1a: Incineroar|Darkest Lariat|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|upkeep
+|turn|7
+|
+|t:|1797876877
+|move|p2a: Incineroar|Throat Chop|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|48/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|73/100|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Darkest Lariat|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|80/172
+|
+|-end|p1a: Incineroar|Throat Chop|[silent]
+|upkeep
+|turn|8
+|
+|t:|1797876887
+|move|p2a: Incineroar|Throat Chop|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|57/100
+|-start|p1a: Incineroar|Throat Chop|[silent]
+|move|p1a: Incineroar|Darkest Lariat|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|60/172
+|
+|upkeep
+|turn|9
+|
+|t:|1797876897
+|move|p2a: Incineroar|Throat Chop|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|40/100
+|move|p1a: Incineroar|Darkest Lariat|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|36/172
+|
+|-end|p1a: Incineroar|Throat Chop|[silent]
+|upkeep
+|turn|10
+|
+|t:|1797876908
+|move|p2a: Incineroar|Throat Chop|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|24/100
+|-start|p1a: Incineroar|Throat Chop|[silent]
+|move|p1a: Incineroar|Darkest Lariat|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|15/172
+|
+|upkeep
+|turn|11
+|
+|t:|1797876918
+|move|p2a: Incineroar|Flare Blitz|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|
+|win|Stockvishy
