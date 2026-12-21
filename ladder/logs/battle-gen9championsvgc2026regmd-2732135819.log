@@ -1,0 +1,179 @@
+|t:|1797815246
+|gametype|doubles
+|player|p1|Opponent|1|1350
+|player|p2|Stockvishy|101|1380
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797815250
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797815254
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Salamence|Hyper Voice|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|104/177
+|-damage|p2b: Farigiraf|154/224
+|move|p2b: Farigiraf|Psychic|p1b: Incineroar
+|-immune|p1b: Incineroar
+|
+|upkeep
+|turn|2
+|
+|t:|1797815259
+|move|p2a: Indeedee|Helping Hand|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Salamence|Hyper Voice|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|29/177
+|-damage|p2b: Farigiraf|90/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|146/224|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Flare Blitz|p2b: Farigiraf
+|-damage|p2b: Farigiraf|46/224
+|-damage|p1b: Incineroar|83/100|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1797815263
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|57/207
+|-damage|p1b: Incineroar|58/100|[from] Recoil
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Farigiraf|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|14/207
+|
+|upkeep
+|turn|4
+|
+|t:|1797815267
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Kingambit|Low Kick|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Salamence|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1797815268
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Indeedee|Indeedee-F, L50, F|29/177
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1797815272
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Indeedee|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Rillaboom|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|154/168
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|cant|p2a: Dragonite|flinch
+|move|p1a: Salamence|Draco Meteor|p2a: Dragonite|[miss]
+|-miss|p1a: Salamence|p2a: Dragonite
+|
+|-heal|p2b: Indeedee|40/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797815276
+|move|p2b: Indeedee|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Rillaboom|79/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1b: Rillaboom|70/100|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-heal|p1b: Rillaboom|76/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1797815277
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Salamence|Draco Meteor|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-heal|p1b: Rillaboom|82/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797815279
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Salamence|Draco Meteor|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-heal|p1b: Rillaboom|88/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797815280
+|move|p1a: Salamence|Draco Meteor|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Dragonite
+|
+|win|Opponent
