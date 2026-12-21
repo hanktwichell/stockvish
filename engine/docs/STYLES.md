@@ -21,6 +21,14 @@ simulator sweep: `--sim DIR`).
 | Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
 | Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
 
+Update, Dec 21, 17:40 UTC (3,591 games): the two-Mega team (Mega Floette + Mega Garchomp-Z, Dragapult) on v1.3,
+by wins over expectation: greedy 113-87 (+1.6 ±13.3, the account's high of 1,844), lookahead 103-97 (-1.4 ±13.3),
+minimax 42-36 so far (-0.3 ±8.3). Again every style is at its expectation. As a team, against the account's
+opponents of the time: Floette Goodstuff 612-588 against an average of 1,561 (a performance rating about 1,570), the
+two-Mega team 258-220 against 1,606 (about 1,635). The account's rating drifts between the two, so that gap is
+suggestive, not proven; it agrees with the matchup work on the Indeedee-F opponent (`ENGINE.md`), where the
+two-Mega team wins about 70% to Floette's 40%.
+
 Update, Dec 21, 15:00 UTC (3,188 games; v1.3's Floette slate complete): **measure a combo by its wins over the Elo
 expectation, not by its rating.** Every combo plays on the one account, so the rating a combo settles at is partly the
 rating the combo before it left (Floette's six went 1,501, 1,522, 1,569, 1,644, 1,597, 1,583 in the order they
