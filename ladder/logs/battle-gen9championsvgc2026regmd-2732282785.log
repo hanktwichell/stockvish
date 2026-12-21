@@ -1,0 +1,209 @@
+|t:|1797847132
+|gametype|doubles
+|player|p1|Opponent|266|1537
+|player|p2|Stockvishy|266|1396
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797847175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797847200
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Floette|[spread] 
+|-activate|p2b: Garchomp|move: Protect
+|-immune|p2a: Floette
+|
+|upkeep
+|turn|2
+|
+|t:|1797847226
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797847235
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|76/100
+|move|p1b: Salamence|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|137/173
+|-damage|p2b: Rillaboom|72/204
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p1a: Sneasler|82/100|[from] Grassy Terrain
+|-heal|p2a: Floette|147/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|84/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797847242
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|45/100
+|move|p1b: Salamence|Hyper Voice|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Sneasler|Gunk Shot|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p1a: Sneasler|51/100|[from] Grassy Terrain
+|-heal|p2a: Floette|157/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797847244
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797847256
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|move|p1b: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Garchomp|95/183
+|-damage|p2b: Sneasler|7/187
+|move|p1a: Sneasler|Gunk Shot|p2a: Garchomp|[miss]
+|-miss|p1a: Sneasler|p2a: Garchomp
+|move|p2b: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|59/100
+|
+|-heal|p1a: Sneasler|57/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|18/187|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797847263
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Garchomp|Power Gem|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|upkeep
+|
+|t:|1797847278
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|turn|7
+|
+|t:|1797847290
+|switch|p2b: Floette|Floette-Eternal, L50, F|157/173
+|move|p1b: Regieleki|Electroweb|p2b: Floette|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-crit|p2a: Garchomp
+|-damage|p2a: Garchomp|40/183
+|-damage|p2b: Floette|102/173
+|-unboost|p2a: Garchomp|spe|1
+|-unboost|p2b: Floette|spe|1
+|move|p1a: Regidrago|Dragon Energy|p2a: Garchomp|[spread] p2a
+|-immune|p2b: Floette
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|upkeep
+|
+|t:|1797847291
+|switch|p2a: Sneasler|Sneasler, L50, F|18/187
+|turn|8
+|
+|t:|1797847297
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Regieleki|Electroweb|p2b: Floette|[spread] p2a
+|-activate|p2b: Floette|move: Protect
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Regidrago|Dragon Energy|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797847301
+|switch|p1a: Sneasler|Sneasler, L50, M|57/100
+|move|p1b: Regieleki|Electroweb|p2b: Floette
+|-damage|p2b: Floette|20/173
+|-unboost|p2b: Floette|spe|1
+|move|p2b: Floette|Moonblast|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|
+|upkeep
+|
+|t:|1797847302
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|10
+|
+|t:|1797847306
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Regidrago|Earth Power|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797847310
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|win|Opponent

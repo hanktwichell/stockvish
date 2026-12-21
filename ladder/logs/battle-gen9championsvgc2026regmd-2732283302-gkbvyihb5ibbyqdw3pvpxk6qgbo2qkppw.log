@@ -1,0 +1,163 @@
+|t:|1797847256
+|gametype|doubles
+|player|p1|Opponent|1|1274
+|player|p2|Stockvishy|266|1439
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Quaquaval, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Metagross, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797847322
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Quaquaval|Quaquaval, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Quaquaval|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|turn|1
+|
+|t:|1797847337
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Quaquaval
+|-damage|p1a: Quaquaval|81/100
+|move|p2b: Basculegion|Flip Turn|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|cant|p1a: Quaquaval|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797847364
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|move|p2b: Basculegion|Flip Turn|p1b: Metagross
+|-damage|p1b: Metagross|68/100
+|
+|t:|1797847368
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|move|p1b: Metagross|Stomping Tantrum|p2a: Garchomp
+|-damage|p2a: Garchomp|119/183
+|-damage|p1b: Metagross|56/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p1a: Quaquaval|Coaching|p1b: Metagross
+|-boost|p1b: Metagross|atk|1
+|-boost|p1b: Metagross|def|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797847376
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Quaquaval|atk|1
+|-unboost|p1b: Metagross|atk|1
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Garchomp|Draco Meteor|p1a: Quaquaval
+|-damage|p1a: Quaquaval|0 fnt
+|-unboost|p2a: Garchomp|spa|2
+|faint|p1a: Quaquaval
+|
+|upkeep
+|
+|t:|1797847385
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797847402
+|move|p2b: Incineroar|Fake Out|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|52/100
+|move|p2a: Garchomp|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|15/100
+|cant|p1b: Metagross|flinch
+|move|p1a: Rillaboom|U-turn|p2b: Incineroar
+|-damage|p2b: Incineroar|128/172
+|
+|t:|1797847408
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100|[from] U-turn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|
+|upkeep
+|turn|5
+|
+|t:|1797847427
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Garchomp|Draco Meteor|p1a: Indeedee
+|-damage|p1a: Indeedee|66/100
+|-unboost|p2a: Garchomp|spa|2
+|move|p1b: Metagross|Stomping Tantrum|p2b: Basculegion
+|-damage|p2b: Basculegion|29/205
+|
+|upkeep
+|turn|6
+|
+|t:|1797847447
+|switch|p2a: Incineroar|Incineroar, L50, M|128/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Metagross|atk|1
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Basculegion|Wave Crash|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Basculegion|0 fnt|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|faint|p2b: Basculegion
+|move|p1b: Metagross|Stomping Tantrum|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|36/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|79/172|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797847450
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|119/183
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1797847461
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|87/100
+|move|p2b: Garchomp|Earth Power|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|cant|p1a: Rillaboom|flinch
+|
+|-heal|p1b: Metagross|21/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|93/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|89/172|[from] Grassy Terrain
+|upkeep
+|turn|8
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
