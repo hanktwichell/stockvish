@@ -1,0 +1,104 @@
+|t:|1797829536
+|gametype|doubles
+|player|p1|Opponent|2|1633
+|player|p2|Stockvishy|266|1561
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rhyperior, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797829551
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797829553
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Camerupt|move: Protect
+|-damage|p1b: Farigiraf|70/100
+|move|p2b: Glimmora|Earth Power|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797829557
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Camerupt|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Camerupt|Eruption|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p2a: Staraptor|6/189
+|move|p1b: Farigiraf|Psychic|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797829561
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Camerupt|Eruption|p2b: Glimmora|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Glimmora|93/160
+|faint|p2a: Staraptor
+|move|p1b: Farigiraf|Psychic|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797829563
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797829567
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1a: Camerupt|Eruption|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Ninetales
+|
+|win|Opponent
