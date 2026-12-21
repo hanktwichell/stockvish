@@ -1,0 +1,138 @@
+|t:|1797842470
+|gametype|doubles
+|player|p1|Opponent|102|1574
+|player|p2|Stockvishy|266|1530
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797842474
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797842479
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|173/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Basculegion|Flip Turn|p1b: Sneasler
+|-damage|p1b: Sneasler|59/100
+|
+|t:|1797842481
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183|[from] Flip Turn
+|move|p1a: Salamence|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|51/204
+|-damage|p2b: Garchomp|108/183
+|
+|-heal|p1b: Sneasler|64/100|[from] Grassy Terrain
+|-heal|p2b: Garchomp|119/183|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|63/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797842484
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1a: Salamence
+|move|p1b: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Garchomp
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Rillaboom|75/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797842486
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797842489
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|159/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|71/100
+|-damage|p2a: Rillaboom|56/204|[from] Recoil
+|move|p1b: Heatran|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|81/187
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Sneasler|92/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|77/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797842490
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797842493
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|
+|-heal|p2b: Sneasler|103/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|83/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797842495
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

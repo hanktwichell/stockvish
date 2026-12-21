@@ -1,0 +1,181 @@
+|t:|1797842498
+|gametype|doubles
+|player|p1|Opponent|265|1541
+|player|p2|Stockvishy|266|1530
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797842543
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797842561
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p1a: Venusaur|Venusaur, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Venusaur
+|-resisted|p1a: Venusaur|2
+|-damage|p1a: Venusaur|87/100
+|move|p2a: Incineroar|Parting Shot|p1b: Archaludon
+|-unboost|p1b: Archaludon|atk|1
+|-unboost|p1b: Archaludon|spa|1
+|
+|t:|1797842564
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797842579
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Venusaur|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|move|p2a: Sneasler|Dire Claw|p1a: Venusaur
+|-damage|p1a: Venusaur|33/100
+|move|p1a: Venusaur|Sludge Bomb|p2b: Incineroar
+|-damage|p2b: Incineroar|94/172
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|39/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|104/172|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797842596
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Incineroar|Fake Out|p1b: Pelipper
+|-damage|p1b: Pelipper|84/100
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Archaludon
+|cant|p1b: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Incineroar|114/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797842597
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|turn|4
+|
+|t:|1797842620
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Sneasler|Close Combat|p1a: Swampert
+|-damage|p1a: Swampert|42/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Swampert|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|149/204
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|48/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|161/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797842635
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p1b: Pelipper|Hurricane|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|45/204
+|
+|-weather|none
+|-heal|p1a: Swampert|54/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797842655
+|switch|p1b: Venusaur|Venusaur, L50, M|39/100
+|switch|p2b: Incineroar|Incineroar, L50, F|114/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Venusaur|atk|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Swampert|High Horsepower|p2a: Floette
+|-damage|p2a: Floette|101/173
+|move|p2a: Floette|Moonblast|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|upkeep
+|
+|t:|1797842655
+|switch|p1a: Pelipper|Pelipper, L50, F|84/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|7
+|
+|t:|1797842668
+|move|p2b: Incineroar|Fake Out|p1b: Venusaur
+|-damage|p1b: Venusaur|21/100
+|cant|p1b: Venusaur|flinch
+|move|p1a: Pelipper|Weather Ball|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Floette|Moonblast|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797842670
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|8
+|
+|t:|1797842676
+|move|p2b: Sneasler|Dire Claw|p1b: Venusaur
+|-damage|p1b: Venusaur|0 fnt
+|faint|p1b: Venusaur
+|
+|win|Stockvishy
