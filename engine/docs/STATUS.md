@@ -54,6 +54,18 @@ Protect calibration, the Protect shrink (`sh=X`) and bonus (`sb=X`) knobs (both 
 against real replies: docs/ENGINE.md, Dec 21), and a sim check against the ladder logs. Nothing yet changes v1.2's
 decisions; what does goes into v1.3 and through the A/B before it plays.
 
+v1.3 so far (docs/ENGINE.md, Dec 21):
+- **Data fixes** found by `logcheck`: formes read as their base in the training records, a player's own HP read
+  as percentages, an opponent's Mega keeping its pre-Mega ability (live in v1.2; fixed in `position.rs`).
+- **Retrained on the fixed data**: the human model (`data/candidates/human_policy_v13.json`) and the value net
+  (`vnet_v13.json`), both a little better on held-out M-D positions. The value net is in a 1,000-game arena A/B
+  against v1.2's.
+- **Looking further ahead** (the owner: "the lookahead should go to the end of the battle"). The persistent
+  lookahead tree (`t=99`) is on trial. Engine against engine it is level with the two-turn lookahead (457-443 at
+  300 ms, 102-98 at 1 s). Two variants are being tested: the human model as the tree's prior (`tp=X`, so deep
+  lines aren't played at random) and judgement against people's real replies with games played to the end
+  (`offeval --judge play:`).
+
 ## Engine v1.2 (frozen Dec 20; commit f732bc5)
 
 **Versions (the owner, Dec 20).** The engine playing on Showdown now is **v1.1**: the A|C A/B on Stockvishy

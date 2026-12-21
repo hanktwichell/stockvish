@@ -740,3 +740,26 @@ See the log at the end of this file.
   - Next for v1.3: the human model and the value net retrained on the re-ingested data; the search looking to
     the end of the battle (the persistent SM-MCTS tree, `t=99`, the value net only where the tree stops), as a
     chess engine does, instead of two turns.
+  - Why the lookahead tree was never on (the owner asked). The persistent SM-MCTS tree below the root's pairs
+    (`t=N`) was built on Dec 17 and measured engine against engine only: `t=3` went 56-44 at 150 ms, 45-55 at
+    600 ms and 489-511 at 40 ms, and 160 ms against 40 ms of the same search went 504-496. So v1.0 to v1.2 kept
+    the two-turn lookahead (one turn simulated, a matrix game over the next) and spent the effort on the value
+    net and the human model. Engine-against-engine near equilibrium is the arena's blind spot. It can't show
+    what depth is worth against people who misplay over several turns (snow stalls, Trick Room and Tailwind
+    turns, Kingambit endgames).
+  - Retrained on the forme-fixed records (`data/candidates/human_policy_v13.json`, `vnet_v13.json`). The human
+    model: held-out M-D log loss 1.6748 against v1.2's 1.6772, the ladder opponents' choices 1.6354 against
+    1.6374, top-1 38.6% against 38.2%. The value net, from scratch on the same data as `w12_scratch`: held-out M-D
+    log loss 0.4475 against 0.4496 (accuracy 77.8% against 77.5%). Both are small, consistent gains.
+  - How deep the tree reaches (`VGC_TREE_DEBUG`). Each pair the root's equilibrium plays gets about 4-10 visits
+    at 300 ms, so the trees reach 2-3 turns past the root. At 2 s they reach 4-5 turns. From about turn 6 on at
+    2 s, the trees do reach the battle's end. On turn 1 at 300 ms there is no lookahead at all: the first pass
+    over every pair (10,752 on one turn 1) uses the whole budget. A deeper node starts from uniform play (regret
+    matching with no regrets yet), so with a few visits a deep line is played nearly at random. `tp=X` (new)
+    starts each node from the human model's policy for both sides instead, with a weight of X visits.
+  - Arena, 300 ms, held-out ladder teams, against the same search without the tree: `t=99` 148-152, `t=99` with
+    80% of the time looking ahead 150-150, `t=8` 159-141 (+21, CI -18 to +60). Together, 457-443: no
+    difference engine against engine, as on Dec 17.
+  - `offeval --judge play:SPEC` (new) judges each choice against the opponent's real one by playing the game to
+    its end with two engine players. The one-turn judge favours one-turn search by construction, so it can't
+    judge depth.

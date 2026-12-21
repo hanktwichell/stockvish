@@ -1,4 +1,4 @@
-# Best play style per team, per version (Dec 20)
+# Best play style per team, per version (Dec 20, updated Dec 21)
 
 The ladder deck plays every team with twelve styles: the Teams agent's six heuristic pilots (`pilots`) and the
 engine v1.2's six styles (`src/search/style.rs`). Before them, v1.1 played two arms, A and B. This page asks which style
@@ -7,19 +7,28 @@ simulator sweep: `--sim DIR`).
 
 ## Answer
 
-| Team | v1.1 arm (ladder) | v1.2 style (simulator) | v1.2 style (ladder, 89 games) | Pilot (Teams sim) | Pilot (ladder, 212 games) | Use |
+| Team | v1.1 arm (ladder) | v1.2 style (simulator) | v1.2 style (ladder, 373 games) | Pilot (Teams sim) | Pilot (ladder, 401 games) | Use |
 |---|---|---|---|---|---|---|
-| Team S (Snow) | B (50-37 vs 43-38) | lookahead | aggressive | n/a | greedy | v1.2 lookahead |
-| Team A | B | minimax (+4.9, n.s.) | aggressive | n/a | greedy | v1.2 lookahead or minimax |
-| Team A-Volcarona | B | lookahead | minimax | n/a | greedy | v1.2 lookahead |
-| Salamence/Kingambit/Arcanine | A | cautious | minimax | minimax | lookahead | v1.2 any but minimax |
-| Floette Goodstuff | A | aggressive | aggressive | minimax | erratic | v1.2 aggressive |
-| Raichu/Salamence | B | erratic | lookahead | lookahead | erratic | v1.2 any but minimax |
-| Tyranitar Sand | B | lookahead | aggressive | minimax | greedy | v1.2 lookahead (never minimax: −13) |
-| Pereira Raichu/Staraptor | n/a | greedy | lookahead | lookahead | lookahead | v1.2 greedy or lookahead |
-| Gardevoir TR | B | greedy | minimax | lookahead | erratic | v1.2 greedy |
-| Froslass Veil | B | cautious | aggressive | minimax | lookahead | v1.2 any but minimax |
-| Team B | A | erratic | aggressive | n/a | erratic | v1.2 any; the team is the weakest |
+| Team S (Snow) | B (50-37 vs 43-38) | lookahead | aggressive | n/a | greedy | v1.2 aggressive |
+| Team A | B | minimax (+4.9, n.s.) | aggressive | n/a | lookahead | v1.2 aggressive |
+| Team A-Volcarona | B | lookahead | minimax | n/a | lookahead | v1.2 aggressive |
+| Salamence/Kingambit/Arcanine | A | cautious | minimax | minimax | lookahead | v1.2 aggressive |
+| Floette Goodstuff | A | aggressive | aggressive | minimax | lookahead | v1.2 aggressive |
+| Raichu/Salamence | B | erratic | aggressive | lookahead | lookahead | v1.2 aggressive |
+| Tyranitar Sand | B | lookahead | minimax | minimax | lookahead | v1.2 aggressive |
+| Pereira Raichu/Staraptor | n/a | greedy | aggressive | lookahead | lookahead | v1.2 aggressive |
+| Gardevoir TR | B | greedy | aggressive | lookahead | lookahead | v1.2 aggressive |
+| Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
+| Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
+
+Update, Dec 21 (774 games of v1.2 and pilots; `--version pilots+1.2`): against an equal-rated opponent, v1.2
+aggressive 70%, minimax 70%, lookahead 66%, greedy 64%, cautious 61%, erratic 53%; pilots lookahead 42%, erratic
+39%, greedy 38%, minimax 36%, aggressive 34%, cautious 30%. Every team's best is still open (P(best) 28-52%;
+Team S, with 212 games, 52% for aggressive). The fit is close to additive, so a team's ladder "best" mostly repeats
+the overall order. **Aggressive** is the robust choice: level first on the ladder, and within 0.6 points of the
+best in the simulator. Minimax ties it on the ladder but is the simulator's worst by about 4 points, so the
+earlier advice to drop it doesn't hold against people. The bullets below are the Dec 20 reading (89 v1.2 games),
+kept for the record.
 
 What the numbers say, plainly:
 
@@ -46,9 +55,8 @@ What the numbers say, plainly:
 
 A 5-point gap at one team needs about 300 games per style on the ladder (±5.6 at 95%). With twelve styles over
 eleven teams that is about 40,000 games. The simulator can settle it but does not transfer to people (see the pilots).
-If the goal is rating rather than measurement, play v1.2 lookahead (or greedy) on every team and drop minimax,
-cautious and erratic from the engine part of the deck: the simulator finds no style better than those two, and the
-ladder's overall line favours them.
+If the goal is rating rather than measurement, play v1.2 aggressive on every team (Dec 21: first on the ladder's
+overall line and level with the best in the simulator), and drop erratic and cautious, which are last on the ladder.
 
 ## How it was measured
 

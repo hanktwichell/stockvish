@@ -27,11 +27,15 @@ pub struct MctsParams {
     pub gamma: f32,
     /// Full candidate lists below the root too (otherwise the reduced ones: top attacks, status moves, a switch).
     pub full_below: bool,
+    /// Weight, in visits, of the human model's policy (`human::model()`, both sides) in a node's strategy: the
+    /// node plays `c / (c + n)` of the prior and the rest regret matching after `n` visits. 0: no prior (uniform
+    /// until regrets build up, so nodes deep in the tree are played nearly at random).
+    pub prior: f32,
 }
 
 impl Default for MctsParams {
     fn default() -> Self {
-        MctsParams { depth: 3, gamma: 0.15, full_below: false }
+        MctsParams { depth: 3, gamma: 0.15, full_below: false, prior: 0.0 }
     }
 }
 
@@ -43,12 +47,23 @@ pub struct SideStats {
     /// Mean value this side has received at the node (the baseline of the regret estimate).
     mean: f32,
     n: u32,
+    /// The prior strategy and its weight in visits (empty: none).
+    prior: Vec<f32>,
+    prior_w: f32,
 }
 
 impl SideStats {
     pub fn new(choices: Vec<Choice>) -> Self {
         let k = choices.len();
-        SideStats { choices, regret: vec![0.0; k], strat_sum: vec![0.0; k], mean: 0.5, n: 0 }
+        SideStats { choices, regret: vec![0.0; k], strat_sum: vec![0.0; k], mean: 0.5, n: 0, prior: vec![], prior_w: 0.0 }
+    }
+
+    pub fn with_prior(mut self, prior: Vec<f32>, w: f32) -> Self {
+        if prior.len() == self.choices.len() && w > 0.0 {
+            self.prior = prior;
+            self.prior_w = w;
+        }
+        self
     }
 
     fn strategy(&self, out: &mut Vec<f32>) {
@@ -57,8 +72,17 @@ impl SideStats {
         let k = self.regret.len() as f32;
         if pos > 0.0 {
             out.extend(self.regret.iter().map(|r| r.max(0.0) / pos));
+        } else if !self.prior.is_empty() {
+            out.extend_from_slice(&self.prior);
+            return;
         } else {
             out.extend(std::iter::repeat(1.0 / k).take(self.regret.len()));
+        }
+        if !self.prior.is_empty() {
+            let w = self.prior_w / (self.prior_w + self.n as f32);
+            for (x, q) in out.iter_mut().zip(&self.prior) {
+                *x = w * q + (1.0 - w) * *x;
+            }
         }
     }
 
@@ -125,6 +149,9 @@ pub struct Tree {
     buf: Vec<f32>,
     /// Turn simulations spent.
     pub sims: u64,
+    /// The deepest node created, in turns below the tree's root, and how many nodes each depth has (to 15).
+    pub max_depth: u8,
+    pub per_depth: [u32; 16],
 }
 
 /// FNV-1a over the two full choice lists: what can be chosen, independent of HP (the reduced lists are a subset
@@ -158,7 +185,7 @@ fn child_key(parent: u64, a: usize, b: usize, shape: u64) -> u64 {
 
 impl Tree {
     pub fn new(params: MctsParams) -> Self {
-        Tree { nodes: vec![], children: HashMap::new(), params, buf: vec![], sims: 0 }
+        Tree { nodes: vec![], children: HashMap::new(), params, buf: vec![], sims: 0, max_depth: 0, per_depth: [0; 16] }
     }
 
     fn options(&self, b: &Battle, side: usize, top: bool) -> Vec<Choice> {
@@ -183,7 +210,17 @@ impl Tree {
             None => {
                 let (c0, c1) = if self.params.full_below { (f0, f1) } else { (self.options(b, 0, false), self.options(b, 1, false)) };
                 let v = eval::evaluate(b);
-                self.nodes.push(Node { sides: [SideStats::new(c0), SideStats::new(c1)], visits: 1, value_sum: v as f64 });
+                let sides = match super::human::model() {
+                    Some(hm) if self.params.prior > 0.0 => {
+                        let (q0, q1) = (hm.joint_probs(b, 0, &c0), hm.joint_probs(b, 1, &c1));
+                        [SideStats::new(c0).with_prior(q0, self.params.prior), SideStats::new(c1).with_prior(q1, self.params.prior)]
+                    }
+                    _ => [SideStats::new(c0), SideStats::new(c1)],
+                };
+                self.nodes.push(Node { sides, visits: 1, value_sum: v as f64 });
+                let d = self.params.depth.saturating_sub(depth);
+                self.max_depth = self.max_depth.max(d);
+                self.per_depth[(d as usize).min(15)] += 1;
                 self.children.insert(k, (self.nodes.len() - 1) as u32);
                 return v;
             }
