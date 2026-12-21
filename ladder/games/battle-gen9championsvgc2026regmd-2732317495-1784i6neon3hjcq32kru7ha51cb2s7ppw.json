@@ -1,0 +1,251 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732317495-1784i6neon3hjcq32kru7ha51cb2s7ppw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T12:09:36.000Z",
+ "version": "1.3",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1779,
+  "ratingAfter": 1782,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Wood Hammer",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Protect",
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1346,
+  "preview": [
+   "Sylveon",
+   "Raichu",
+   "Torkoal",
+   "Regieleki",
+   "Sneasler",
+   "Farigiraf"
+  ],
+  "brought": [
+   "Regieleki",
+   "Farigiraf",
+   "Sylveon",
+   "Sneasler"
+  ],
+  "leads": [
+   "Regieleki",
+   "Farigiraf"
+  ],
+  "revealed": [
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Volt Switch",
+     "Electro Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sylveon",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=cautious:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3415",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.712",
+    "oppbring {\"mons\":[{\"name\":\"Sylveon\",\"lead\":0.127,\"bring\":0.590},{\"name\":\"Raichu\",\"lead\":0.625,\"bring\":0.871},{\"name\":\"Torkoal\",\"lead\":0.110,\"bring\":0.556},{\"name\":\"Regieleki\",\"lead\":0.267,\"bring\":0.622},{\"name\":\"Sneasler\",\"lead\":0.327,\"bring\":0.533},{\"name\":\"Farigiraf\",\"lead\":0.544,\"bring\":0.827}],\"leads\":[{\"lead\":[\"Raichu\",\"Farigiraf\"],\"p\":0.259},{\"lead\":[\"Sneasler\",\"Farigiraf\"],\"p\":0.140},{\"lead\":[\"Raichu\",\"Regieleki\"],\"p\":0.124},{\"lead\":[\"Raichu\",\"Sneasler\"],\"p\":0.120},{\"lead\":[\"Regieleki\",\"Farigiraf\"],\"p\":0.077}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1326",
+     "p": 0.6
+    },
+    {
+     "choice": "team 3415",
+     "p": 0.226
+    },
+    {
+     "choice": "team 3615",
+     "p": 0.173
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 59843 rows 78 cols 54 dets 4 value 0.654 time 2015 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 2 2",
+     "p": 0.778
+    },
+    {
+     "choice": "move 4 1, move 1 2",
+     "p": 0.129
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.092
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.923",
+    "sims 80582 rows 62 cols 55 dets 4 value 0.839 time 2022 human 0.831"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.988",
+    "sims 45214 rows 62 cols 30 dets 4 value 0.887 time 2009 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.988",
+    "sims 71042 rows 54 cols 30 dets 4 value 0.999 time 2004 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.991
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 94739 rows 28 cols 5 dets 4 value 1.000 time 2002 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
