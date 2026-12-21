@@ -1,0 +1,146 @@
+|t:|1797813794
+|gametype|doubles
+|player|p1|Stockvishy|101|1374
+|player|p2|Opponent|gentleman|1479
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, M, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F, shiny|
+|poke|p2|Basculegion, L50, M, shiny|
+|poke|p2|Volcarona, L50, M, shiny|
+|poke|p2|Sneasler, L50, M, shiny|
+|teampreview|4
+|
+|t:|1797813797
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|183/183
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Kingambit|Kingambit, L50, F, shiny|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797813799
+|detailschange|p1a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|156/183
+|cant|p1a: Garchomp|flinch
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-heal|p2b: Sneasler|6/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797813802
+|switch|p2b: Salamence|Salamence, L50, M, shiny|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Grassy Glide|p2b: Salamence
+|-resisted|p2b: Salamence|2
+|-damage|p2b: Salamence|91/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797813803
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Salamence|atk|1
+|turn|3
+|
+|t:|1797813804
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M, shiny
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|100/172
+|-damage|p1b: Rillaboom|84/204
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|5/100
+|-damage|p1a: Incineroar|38/172|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|81/172|[from] item: Sitrus Berry
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1a: Incineroar|91/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797813805
+|switch|p2a: Basculegion|Basculegion, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1797813805
+|move|p2a: Basculegion|Aqua Jet|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2b: Salamence|Hyper Voice|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1797813806
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|5
+|
+|t:|1797813807
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion
+|-damage|p1a: Basculegion|96/205
+|
+|-heal|p1a: Basculegion|108/205|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797813809
+|switch|p2a: Sneasler|Sneasler, L50, M, shiny|6/100
+|turn|6
+|
+|t:|1797813809
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Salamence|Double-Edge|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Salamence|70/100|[from] Recoil
+|
+|win|Opponent
