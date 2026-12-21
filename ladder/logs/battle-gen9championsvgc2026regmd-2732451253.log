@@ -1,0 +1,117 @@
+|t:|1797876167
+|gametype|doubles
+|player|p1|Stockvishy|266|1492
+|player|p2|Opponent|169|1546
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797876175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Pelipper|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797876178
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Pelipper|Weather Ball|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2a: Golisopod|Leech Life|p1b: Sneasler
+|-resisted|p1b: Sneasler|2
+|-damage|p1b: Sneasler|168/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|179/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797876180
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1797876183
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Pelipper|Hurricane|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797876183
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|3
+|
+|t:|1797876185
+|switch|p2b: Golisopod|Golisopod-Mega, L50, F|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|5/100
+|move|p2a: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Basculegion|0 fnt|[from] Recoil
+|faint|p2a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797876186
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1797876189
+|move|p1b: Rillaboom|Grassy Glide|p2b: Golisopod
+|-resisted|p2b: Golisopod|2
+|-damage|p2b: Golisopod|93/100
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|162/204
+|move|p2b: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|
+|win|Opponent

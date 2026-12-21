@@ -1,0 +1,219 @@
+|t:|1797876189
+|gametype|doubles
+|player|p1|Stockvishy|266|1476
+|player|p2|Opponent|1|1513
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1797876192
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-block|p1b: Rillaboom|ability: Flower Veil|[of] p1a: Floette
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797876197
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|85/100
+|move|p1a: Floette|Dazzling Gleam|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Rillaboom|25/100
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|31/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797876203
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|13/187
+|
+|-heal|p1b: Sneasler|24/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|37/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797876208
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|157/204
+|-damage|p2b: Rillaboom|27/100|[from] item: Life Orb
+|move|p1b: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|63/100
+|-status|p2a: Salamence|psn
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Rillaboom|19/204
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Rillaboom|33/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|31/204|[from] Grassy Terrain
+|-damage|p2a: Salamence|51/100 psn|[from] psn
+|upkeep
+|
+|t:|1797876210
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|turn|4
+|
+|t:|1797876215
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|17/100
+|move|p1b: Garchomp|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|23/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|43/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797876216
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797876221
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Rillaboom|14/100|[from] item: Life Orb
+|move|p1b: Garchomp|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|58/100
+|move|p2a: Basculegion|Liquidation|p1b: Garchomp
+|-damage|p1b: Garchomp|67/183
+|-damage|p2a: Basculegion|46/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|
+|-heal|p1b: Garchomp|78/183|[from] Grassy Terrain
+|-heal|p2a: Basculegion|52/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|20/100y|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797876221
+|switch|p1a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p1a: Floette|Fairy Aura
+|turn|6
+|
+|t:|1797876226
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797876230
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|move|p1b: Garchomp|Earth Power|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|1/100
+|move|p1a: Floette|Dazzling Gleam|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Incineroar|62/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1797876232
+|switch|p2b: Basculegion|Basculegion, L50, M|52/100
+|turn|8
+|
+|t:|1797876238
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797876242
+|move|p1b: Garchomp|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|10/100
+|move|p2b: Basculegion|Last Respects|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Floette|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|5/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|30/100|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Flare Blitz|p1a: Floette
+|-damage|p1a: Floette|80/173
+|-damage|p2a: Incineroar|14/100|[from] Recoil
+|
+|upkeep
+|turn|10
+|
+|t:|1797876244
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797876247
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Opponent
