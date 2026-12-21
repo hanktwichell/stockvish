@@ -38,3 +38,15 @@ Dragon Pulse is needed: no version without it gets past 44%. Dragapult without D
 ## The weak player misses this
 
 At search:20 on both sides (our usual rating player), Floette Goodstuff beats g14 with the ladder Sneasler 77% of the time (`indeedee-ours`), and at search:200 without the v13 nets 81% (`indeedee-s200`). The two-Mega team scores 69% and 73% in those runs. Only the stronger engine with the v13 nets reproduces the ladder result. The likely difference, from the Engine session: the opponent's Regidrago Protects on turn 1 while Indeedee comes in, then double-KOs both leads on turn 2. So a search:20 rating can miss a matchup that depends on a two-turn plan. A team the ladder will play should also be checked at the stronger setting.
+
+## Follow-up: which slot Dragapult takes (seed 4, 120 games each)
+
+The Engine session's reading of the ladder logs was that Dragapult alone hurts because it takes Basculegion's slot. Basculegion's Last Respects made 21 of Floette's 68 KOs in its 17 wins against this player. So the test keeps Basculegion and gives Dragapult another slot, each version with Dragon Pulse on Garchomp-Z:
+
+| Dragapult replaces | Win rate |
+|---|---|
+| Sneasler | 75.0 ±4.0 |
+| Basculegion | 70.0 ±4.2 (60.0 on seed 3) |
+| Rillaboom | 56.7 ±4.5 |
+
+Keeping Basculegion over Sneasler scores 5 points more, which is within noise: the Basculegion version itself moved 10 points between seeds. Dropping Rillaboom costs points. So this weakly supports the Last Respects reading and doesn't prove it. A Sneasler-for-Dragapult build would also need the full check on the 47 lists and holdout-dec before it could count as a team. Both Floette teams are frozen for the campaign, so nothing changes now.

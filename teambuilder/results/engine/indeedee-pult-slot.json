@@ -1,0 +1,57 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 120,
+ "seed": 4,
+ "against": [
+  "ladder-indeedee-rep"
+ ],
+ "candidates": [
+  "q0-dp-pult-for-basc",
+  "q1-dp-pult-for-rilla",
+  "q2-dp-pult-for-sneasler"
+ ],
+ "seconds": 564,
+ "engineStdout": [
+  "0.750 ±0.077  q2-dp-pult-for-sneasler  Floette-Eternal / Incineroar / Rillaboom / Dragapult / Basculegion / Garchomp",
+  "0.700 ±0.082  q0-dp-pult-for-basc  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.567 ±0.089  q1-dp-pult-for-rilla  Floette-Eternal / Incineroar / Dragapult / Sneasler / Basculegion / Garchomp"
+ ],
+ "rows": [
+  {
+   "id": "q2-dp-pult-for-sneasler",
+   "wr": 75,
+   "sd": 4,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 75
+   },
+   "per": {
+    "i03-engine-rebuild": "90/120"
+   }
+  },
+  {
+   "id": "q0-dp-pult-for-basc",
+   "wr": 70,
+   "sd": 4.2,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 70
+   },
+   "per": {
+    "i03-engine-rebuild": "84/120"
+   }
+  },
+  {
+   "id": "q1-dp-pult-for-rilla",
+   "wr": 56.7,
+   "sd": 4.5,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 56.7
+   },
+   "per": {
+    "i03-engine-rebuild": "68/120"
+   }
+  }
+ ]
+}
