@@ -1,0 +1,136 @@
+|t:|1797821153
+|gametype|doubles
+|player|p1|Stockvishy|266|1623
+|player|p2|Opponent|gentleman|1618
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, M, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F, shiny|
+|poke|p2|Basculegion, L50, M, shiny|
+|poke|p2|Volcarona, L50, F, shiny|
+|poke|p2|Sneasler, L50, M, shiny|
+|teampreview|4
+|
+|t:|1797821157
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Volcarona|Volcarona, L50, F, shiny|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797821159
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Glimmora
+|-damage|p1b: Glimmora|34/160
+|-status|p1b: Glimmora|par
+|move|p1a: Ninetales|Blizzard|p2b: Volcarona|[spread] p2a,p2b
+|-resisted|p2b: Volcarona|1
+|-damage|p2a: Raichu|47/100
+|-damage|p2b: Volcarona|84/100
+|move|p2b: Volcarona|Fiery Dance|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Glimmora|Sludge Bomb|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821161
+|switch|p2a: Basculegion|Basculegion, L50, M, shiny|100/100
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Volcarona|atk|1
+|turn|2
+|
+|t:|1797821163
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Brave Bird|p2b: Volcarona
+|-supereffective|p2b: Volcarona|1
+|-damage|p2b: Volcarona|0 fnt
+|-status|p1a: Staraptor|brn|[from] ability: Flame Body|[of] p2b: Volcarona
+|faint|p2b: Volcarona
+|-damage|p1a: Staraptor|137/189 brn|[from] Recoil
+|move|p2a: Basculegion|Flip Turn|p1a: Staraptor
+|-damage|p1a: Staraptor|83/189 brn
+|
+|t:|1797821164
+|switch|p2a: Sneasler|Sneasler, L50, M, shiny|100/100|[from] Flip Turn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Staraptor|72/189 brn|[from] brn
+|upkeep
+|
+|t:|1797821166
+|switch|p2b: Basculegion|Basculegion, L50, M, shiny|100/100
+|turn|3
+|
+|t:|1797821169
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|18/189 brn
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821170
+|switch|p1a: Glimmora|Glimmora, L50, F|34/160 par
+|turn|4
+|
+|t:|1797821172
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Sneasler|Close Combat|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Sneasler|0 fnt|[from] Spiky Shield|[of] p1a: Glimmora
+|faint|p2a: Sneasler
+|move|p2b: Basculegion|Wave Crash|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2b: Basculegion|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797821174
+|move|p2b: Basculegion|Aqua Jet|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|win|Opponent

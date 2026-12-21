@@ -1,0 +1,284 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732166204",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T02:38:20.000Z",
+ "version": "1.2",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732166204",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1723,
+  "ratingAfter": 1694,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Freeze-Dry"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Sludge Bomb"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Shadow Sneak"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat",
+     "Protect"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1550,
+  "preview": [
+   "Tatsugiri",
+   "Dondozo",
+   "Heatran",
+   "Regieleki",
+   "Rillaboom",
+   "Primarina"
+  ],
+  "brought": [
+   "Dondozo",
+   "Tatsugiri",
+   "Regieleki"
+  ],
+  "leads": [
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "revealed": [
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Earthquake"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [
+     "Muddy Water",
+     "Draco Meteor"
+    ],
+    "item": "Tatsugirinite",
+    "ability": "Special Order",
+    "mega": "Tatsugiri-Curly-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Thunderbolt"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:pick=max:style=greedy",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1256",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.740",
+    "oppbring {\"mons\":[{\"name\":\"Tatsugiri\",\"lead\":0.379,\"bring\":0.704},{\"name\":\"Dondozo\",\"lead\":0.319,\"bring\":0.619},{\"name\":\"Heatran\",\"lead\":0.359,\"bring\":0.624},{\"name\":\"Regieleki\",\"lead\":0.354,\"bring\":0.647},{\"name\":\"Rillaboom\",\"lead\":0.379,\"bring\":0.704},{\"name\":\"Primarina\",\"lead\":0.210,\"bring\":0.701}],\"leads\":[{\"lead\":[\"Tatsugiri\",\"Rillaboom\"],\"p\":0.095},{\"lead\":[\"Regieleki\",\"Rillaboom\"],\"p\":0.087},{\"lead\":[\"Tatsugiri\",\"Regieleki\"],\"p\":0.087},{\"lead\":[\"Heatran\",\"Rillaboom\"],\"p\":0.082},{\"lead\":[\"Tatsugiri\",\"Heatran\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1246",
+     "p": 0.524
+    },
+    {
+     "choice": "team 1256",
+     "p": 0.475
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 76906 rows 61 cols 5 dets 4 value 0.546 time 2005 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.614
+    },
+    {
+     "choice": "switch 4, move 2 1",
+     "p": 0.386
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.596",
+    "sims 69976 rows 61 cols 5 dets 4 value 0.609 time 2030 human 0.536"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, switch 4",
+   "engine": true,
+   "info": [
+    "sims 124712 rows 2 cols 1 dets 4 value 0.367 time 2000 human 0.536"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "belief 0.596",
+    "sims 95503 rows 36 cols 6 dets 4 value 0.363 time 2011 human 0.536"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 1 mega",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.596",
+    "sims 113383 rows 36 cols 41 dets 4 value 0.693 time 2008 human 0.536"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 4",
+     "p": 0.387
+    },
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.326
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.287
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.932",
+    "sims 152638 rows 5 cols 24 dets 4 value 0.028 time 2001 human 0.839"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2",
+     "p": 0.97
+    },
+    {
+     "choice": "move 1 1",
+     "p": 0.03
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
