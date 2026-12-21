@@ -1,0 +1,135 @@
+|t:|1797884009
+|gametype|doubles
+|player|p1|Opponent|169|1751
+|player|p2|Stockvishy|266|1731
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797884020
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|1
+|
+|t:|1797884026
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Sneasler|43/187
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p1b: Sneasler|Gunk Shot|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1797884029
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1797884032
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|82/100
+|move|p2b: Garchomp|Dragon Pulse|p1a: Incineroar
+|-damage|p1a: Incineroar|56/100
+|cant|p1b: Sneasler|flinch
+|
+|-heal|p1b: Sneasler|88/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|62/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797884035
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|152/183
+|cant|p2b: Garchomp|flinch
+|move|p2a: Rillaboom|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-heal|p1b: Sneasler|94/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|68/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797884037
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|70/100
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Incineroar|35/100|[from] Recoil
+|
+|-heal|p1a: Incineroar|41/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797884040
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1797884044
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Garchomp|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|66/100
+|move|p1a: Incineroar|Parting Shot|p2b: Garchomp
+|-unboost|p2b: Garchomp|atk|1
+|-unboost|p2b: Garchomp|spa|1
+|
+|t:|1797884045
+|switch|p1a: Regidrago|Regidrago, L50|100/100|[from] Parting Shot
+|
+|-heal|p1b: Farigiraf|72/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797884049
+|switch|p1b: Incineroar|Incineroar, L50, M|41/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2b: Garchomp|atk|1
+|move|p2b: Garchomp|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|27/100
+|move|p1a: Regidrago|Draco Meteor|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Garchomp
+|
+|win|Opponent
