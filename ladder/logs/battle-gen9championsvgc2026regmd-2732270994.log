@@ -1,0 +1,148 @@
+|t:|1797844242
+|gametype|doubles
+|player|p1|Opponent|170|1700
+|player|p2|Stockvishy|266|1611
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797844248
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797844273
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1b: Salamence|Hyper Voice|p2a: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Garchomp|102/183
+|-damage|p2b: Basculegion|121/205
+|
+|-heal|p2b: Basculegion|133/205|[from] Grassy Terrain
+|-heal|p2a: Garchomp|113/183|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797844298
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Garchomp|Draco Meteor|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|63/100
+|-damage|p2b: Basculegion|112/205|[from] Recoil
+|
+|-heal|p2b: Basculegion|124/205|[from] Grassy Terrain
+|-heal|p1a: Primarina|69/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|75/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797844311
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Garchomp|Draco Meteor|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|63/100
+|-unboost|p2a: Garchomp|spa|2
+|move|p1a: Primarina|Moonblast|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-heal|p1a: Primarina|81/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|88/100|[from] item: Leftovers
+|-heal|p1b: Kingambit|69/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797844313
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797844321
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Salamence|Salamence-Mega, L50, F|100/100
+|move|p2a: Sneasler|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|70/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797844322
+|switch|p1a: Primarina|Primarina, L50, F|88/100
+|turn|5
+|
+|t:|1797844325
+|switch|p1a: Kingambit|Kingambit, L50, F|69/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|55/100
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Rillaboom|84/204
+|faint|p2a: Sneasler
+|
+|-heal|p2b: Rillaboom|96/204|[from] Grassy Terrain
+|-heal|p1a: Kingambit|60/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797844325
+|switch|p2a: Basculegion|Basculegion, L50, M|124/205
+|turn|6
+|
+|t:|1797844328
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|51/100|[from] item: Life Orb
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent
