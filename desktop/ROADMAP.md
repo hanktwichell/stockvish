@@ -1,33 +1,34 @@
 # Stockvish desktop roadmap
 
-Living plan for the installable app in `desktop/`. The reasoning behind the choices is in [DESIGN.md](DESIGN.md); what we need from other owners is in [HANDOFF.md](HANDOFF.md).
+Living plan for the app in `desktop/`. The reasoning is in [DESIGN.md](DESIGN.md); requests to other owners are in [HANDOFF.md](HANDOFF.md).
 
-## Plan
+## Done
 
-Each step leaves something that runs.
+- Electron app that runs `app/`'s own server and page, with no copied UI.
+- Native engine for Best move, team preview and reviews, with WebAssembly as the fallback.
+- Works offline from the first start.
+- Saved teams, opponent notes and replays as files that sync both ways with the page.
+- Open, Open Recent, Save Position, Save Team, Save Replay, and `.stockvish` files.
+- Settings: threads, think time, folders, updates.
+- Watching a folder for downloaded replays.
+- Import from Clipboard, and Keep on Top.
+- Linux installers built and tested here. Tests that start the real app.
+- Auto-update and a CI workflow for all three systems, written but not yet run.
 
-1. **Shell.** Electron window that starts the existing server from `app/` and loads its UI. No copied UI, no terminal.
-2. **Native engine.** Best move, team preview and reviews run on the native build of `engine/` with all threads. The WebAssembly build answers when there is no binary, or if it crashes.
-3. **Offline.** Usage stats ship with the app; sprites are kept after they are first seen.
-4. **Files.** Teams, replays, notes and positions as real files, with Open, Save, Recent files and double-click to open.
-5. **Settings window.** Engine threads, think time per depth, folders, updates.
-6. **Watch a folder** for replays downloaded from Showdown and offer to import them.
-7. **Installers.** Icon, auto-update, build scripts and CI for macOS, Windows and Linux. Signing stubbed, with instructions.
-8. **Tests.** A headless launch that loads the UI and runs Best move on both engines, plus screenshots checked by eye.
+## Next
+
+1. **First run on macOS and Windows,** when the workflow is in `.github/workflows/`. Nothing has been tried on either yet.
+2. **First release,** then check that an installed copy updates itself.
+3. **Signing,** when Hank has the certificates (README.md, "Signing").
+4. **Progress for longer think times.** With a longer time in Settings, the page's bar waits at 97% until the engine answers. It needs a hook in the page.
 
 ## Ideas for players
 
-To build where they clearly help:
+- **Review a folder of replays** in one go and sum up the mistakes that repeat. `app/` already does this for a player's public games.
+- **Keep thinking:** let the engine search a position until stopped, showing its best play as it changes. The engine would have to report during a search.
+- **All sprites for offline use,** as one download in Settings.
+- **Small window:** only the board, the recommendation and the opponent's likely plays, to go with Keep on Top.
 
-- **Import from clipboard:** one shortcut that recognises a replay link, a battle log or a team and puts it in the right place.
-- **Keep on top:** pin the window over a Showdown game.
-- **Replay archive:** every imported game is saved as a file, so it can be reviewed offline later.
+## Engine work
 
-Later:
-
-- Review a whole folder of replays overnight and sum up the mistakes.
-- Longer analysis: let the engine keep thinking on a position until stopped.
-
-## Engine work (separate thread)
-
-Benchmarks, weaknesses and proposed engine patches live in `desktop/bench/` and `desktop/BENCHMARKS.md`, and are worked on in their own thread and branch.
+Benchmarks, weaknesses and proposed engine patches are in `desktop/bench/` and `desktop/BENCHMARKS.md`, worked on in their own thread and branch.

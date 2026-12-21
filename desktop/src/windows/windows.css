@@ -1,0 +1,32 @@
+/* The settings and name windows, in app/web/style.css's colours. */
+:root { color-scheme: dark; --bg: #0f1419; --card: #1e2731; --line: #2b3643; --text: #e6edf3; --muted: #9aa7b5; --accent: #4f9cff; --accent-2: #2f7be0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif; }
+main { padding: 8px 24px 24px; }
+section { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+section:last-child { border: 0; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+p { margin: 0 0 12px; }
+.hint { color: var(--muted); font-size: 13px; }
+.check { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.check + .hint { margin-left: 24px; }
+.field { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; align-items: center; margin: 12px 0; }
+.field[hidden] { display: none; }
+.folder { display: flex; gap: 8px; align-items: center; }
+output { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+legend { padding: 0; margin-bottom: 6px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.three label { color: var(--muted); font-size: 13px; }
+input[type=number], input[type=text], select { width: 100%; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+button { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent-2); border-color: var(--accent-2); color: #fff; font-weight: 600; }
+button.link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; }
+:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.prompt { background: #171e26; }
+.prompt form { padding: 22px; display: grid; gap: 12px; }
+.prompt input { background: var(--bg); }
+.buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }

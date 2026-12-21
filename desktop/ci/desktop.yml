@@ -1,0 +1,78 @@
+# Builds, tests and publishes the desktop app. GitHub only runs it from .github/workflows/, which the integrator owns:
+# copy it there (desktop/HANDOFF.md).
+#
+#   by hand (Actions > Desktop app > Run workflow)    builds and tests; the installers are the run's artifacts
+#   a tag desktop-v1.2.3                               also publishes them, and installed apps update themselves
+name: Desktop app
+on:
+  workflow_dispatch:
+  push:
+    tags: ['desktop-v*']
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, archs: x64 arm64, targets: 'x86_64-apple-darwin,aarch64-apple-darwin', flags: --mac --x64 --arm64 }
+          - { os: windows-latest, archs: x64, targets: x86_64-pc-windows-msvc, flags: --win --x64 }
+          # The oldest Ubuntu runner: a program built here also runs on newer systems, not the other way round.
+          - { os: ubuntu-22.04, archs: x64, targets: x86_64-unknown-linux-gnu, flags: --linux --x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run: { shell: bash, working-directory: desktop }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.targets }}
+      - run: npm ci
+        working-directory: app
+      - run: npm ci
+      - name: Version from the tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: npm version --no-git-tag-version --allow-same-version "${GITHUB_REF_NAME#desktop-v}"
+      - run: node scripts/build-engine.mjs ${{ matrix.archs }}
+      - run: npm run test:unit
+      - run: npm run stage
+      - name: Test the app
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a npm run test:app; else npm run test:app; fi
+      - name: Installers
+        run: npx electron-builder --config electron-builder.config.js ${{ matrix.flags }} --publish never
+        env:
+          # Empty until the secrets exist: then the installers are unsigned (desktop/README.md, "Signing").
+          CSC_LINK: ${{ runner.os == 'macOS' && secrets.MAC_CERTIFICATE || runner.os == 'Windows' && secrets.WIN_CERTIFICATE || '' }}
+          CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.MAC_CERTIFICATE_PASSWORD || runner.os == 'Windows' && secrets.WIN_CERTIFICATE_PASSWORD || '' }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: installers-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            desktop/release/Stockvish-*
+            desktop/release/latest*.yml
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { path: out, merge-multiple: true }
+      - name: Update the release that installed apps read
+        run: |
+          gh release view desktop-latest >/dev/null 2>&1 || gh release create desktop-latest --target "$GITHUB_SHA" --latest=false --title "Stockvish for desktop" --notes "The newest desktop app. Installed copies update from here."
+          old=$(gh release view desktop-latest --json assets --jq '.assets[].name')
+          # The installers first, then the files that announce them; old installers go last.
+          gh release upload desktop-latest --clobber out/Stockvish-*
+          gh release upload desktop-latest --clobber out/latest*.yml
+          for f in $old; do [ -e "out/$f" ] || gh release delete-asset desktop-latest "$f" --yes; done
