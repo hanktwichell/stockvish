@@ -1,0 +1,119 @@
+|t:|1797822457
+|gametype|doubles
+|player|p1|Stockvishy|266|1631
+|player|p2|Opponent|102|1453
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Gengar, L50, M, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797822462
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797822467
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|87/100
+|cant|p2a: Raichu|flinch
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2a: Raichu|30/100
+|-damage|p2b: Kommo-o|7/100
+|move|p2b: Kommo-o|Clangorous Soul||[still]
+|-fail|p2b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kommo-o|13/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797822469
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Kommo-o|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797822469
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1797822472
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Rillaboom|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|129/150
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|cant|p1a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|138/150|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797822472
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797822475
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|28/137
+|move|p1b: Raichu|Zap Cannon|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p1a: Ninetales|Blizzard|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|21/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Raichu|36/137|[from] Grassy Terrain
+|-heal|p1a: Ninetales|147/150|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|27/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797822477
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Ninetales|Freeze-Dry|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Stockvishy
