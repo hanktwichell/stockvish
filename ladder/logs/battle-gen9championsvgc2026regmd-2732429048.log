@@ -1,0 +1,256 @@
+|t:|1797873125
+|gametype|doubles
+|player|p1|Opponent|265|1477
+|player|p2|Stockvishy|266|1572
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797873135
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Grimmsnarl|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797873150
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Incineroar|Fake Out|p1b: Grimmsnarl
+|-crit|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|81/100
+|move|p2b: Rillaboom|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|83/100
+|cant|p1b: Grimmsnarl|flinch
+|cant|p1a: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Grimmsnarl|87/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797873166
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p1a: Charizard|Weather Ball|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|97/183
+|move|p2a: Incineroar|Flare Blitz|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|44/100
+|-damage|p2a: Incineroar|151/172|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Garchomp|108/183|[from] Grassy Terrain
+|-heal|p2a: Incineroar|161/172|[from] Grassy Terrain
+|-heal|p1b: Grimmsnarl|93/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797873185
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Incineroar|Parting Shot|p1a: Archaludon
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1a: Archaludon|spa|1
+|
+|t:|1797873188
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Grimmsnarl|99/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797873207
+|switch|p2b: Incineroar|Incineroar, L50, F|161/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Grimmsnarl|atk|1
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Sneasler
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2a: Sneasler|spa|1
+|
+|t:|1797873208
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100|[from] Parting Shot
+|move|p2a: Sneasler|Dire Claw|p1b: Archaludon
+|-immune|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Incineroar|171/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797873227
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|move|p2b: Incineroar|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|90/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|159/204
+|cant|p1a: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Incineroar|172/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|171/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797873244
+|move|p2a: Rillaboom|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|81/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Incineroar
+|-damage|p2b: Incineroar|38/172
+|move|p2b: Incineroar|Parting Shot|p1b: Archaludon
+|-unboost|p1b: Archaludon|atk|1
+|-unboost|p1b: Archaludon|spa|1
+|
+|t:|1797873246
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|cant|p1a: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797873266
+|move|p2b: Sneasler|Dire Claw|p1a: Pelipper
+|-damage|p1a: Pelipper|52/100
+|-status|p1a: Pelipper|par
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|31/187
+|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|9/100 par
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|34/100 par|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|148/204|[from] Recoil
+|move|p1a: Pelipper|Hurricane|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797873268
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, M|108/183
+|turn|8
+|
+|t:|1797873285
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Archaludon|Dragon Pulse|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2a: Rillaboom|129/204|[from] Recoil
+|
+|-weather|none
+|upkeep
+|
+|t:|1797873286
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|99/100
+|turn|9
+|
+|t:|1797873302
+|switch|p2b: Incineroar|Incineroar, L50, F|38/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Grimmsnarl|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|move|p1b: Archaludon|Dragon Pulse|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Rillaboom|Grassy Glide|p1b: Archaludon
+|-resisted|p1b: Archaludon|2
+|-damage|p1b: Archaludon|96/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Grimmsnarl|Spirit Break|p2a: Rillaboom
+|-damage|p2a: Rillaboom|93/204
+|-unboost|p2a: Rillaboom|spa|1
+|
+|-sideend|p1: Opponent|Reflect
+|upkeep
+|
+|t:|1797873358
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, M|108/183
+|turn|10
+|
+|t:|1797873373
+|move|p2b: Garchomp|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|68/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Rillaboom|Grassy Glide|p1a: Grimmsnarl
+|-damage|p1a: Grimmsnarl|67/100
+|move|p1a: Grimmsnarl|Spirit Break|p2a: Rillaboom
+|-damage|p2a: Rillaboom|57/204
+|-unboost|p2a: Rillaboom|spa|1
+|
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|11
+|
+|t:|1797873380
+|move|p1a: Grimmsnarl|Parting Shot|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2a: Rillaboom|spa|1
+|
+|t:|1797873381
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|44/100|[from] Parting Shot
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Archaludon|Flash Cannon|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent
