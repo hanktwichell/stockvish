@@ -864,3 +864,44 @@ See the log at the end of this file.
     the human model playing their side instead, Floette wins 0.85: that player plays like the engine, not like the
     average ladder player the human prior describes. The fix is in the teams (and the bring-four at preview), not
     in the search.
+- Dec 21, the review against real results (v1.3's ladder games, `review ms=600 threads=2 --json`, both sides of
+  every turn). Two samples: the 547 games against opponents rated 1,650 or more (3,817 turns; we won 42.7%), and 436
+  against opponents under 1,450 (2,983 turns; we won 68.8%). The engine's win chance at each turn (the review's value
+  of the position for our side) against the game's result:
+
+  | Predicted | Won, opponents 1,650+ | Won, opponents under 1,450 |
+  |---|---|---|
+  | 0.3-0.4 | 0.24 (296 turns) | 0.46 (162) |
+  | 0.4-0.5 | 0.39 (345) | 0.55 (224) |
+  | 0.5-0.6 | 0.46 (343) | 0.59 (244) |
+  | 0.6-0.7 | 0.52 (363) | 0.71 (294) |
+  | 0.7-0.8 | 0.63 (252) | 0.80 (325) |
+  | turn 1, mean | 0.494 predicted, 0.427 won | 0.610 predicted, 0.684 won |
+
+  The value is pinned to an average opponent: about 10 points too high against strong players in the middle bins,
+  5 to 10 too low against weak ones. The value net learned from self-play and the average human game; it has no
+  input for who the opponent is.
+  - **The opponent's Protects and switches aren't the mistakes the review calls them.** The review prices each
+    choice against the other side's strategy (the equilibrium mixed with the human prior); a choice's loss should
+    show up, on average, in the next turn's value. Per choice, the review's predicted move in our chance against the
+    move that followed (the next turn's value, or the result, less the other side's own predicted loss):
+
+    | The opponent chose | 1,650+: review says | followed | under 1,450: review says | followed |
+    |---|---|---|---|---|
+    | an attack | +0.050 | +0.025 | +0.053 | +0.062 |
+    | Protect | +0.112 | -0.034 | +0.119 | -0.004 |
+    | a switch | +0.092 | -0.021 | +0.101 | -0.011 |
+
+    The review prices the opponent's attacks right, against weak players exactly; it calls an average Protect or
+    switch an 11-12 point mistake, and none of it shows up, against strong or weak players. A third of their
+    Protects get a loss of 15 points or more (533 of 1,601), as do the screens and a quarter of the switches. Our own
+    choices don't split this way (our Protects and switches fall short of the review by about as much as our attacks
+    do, 2-5 points). So the engine misjudges the other side's defensive choices, and in play that is exactly the
+    opponent model: people protect the Pokémon the engine attacks (33% against the model's 18%, the v1.2 note above),
+    because they read an engine that, unlike the average player the prior describes, attacks the obvious target.
+  - **The review's losses under 15 points are mostly noise.** By the size of the review's loss (both samples, after
+    the drift above): our choices with a loss of 7-15 points were followed by 0-2 points less than our other turns,
+    15-30 points by 5-7, 30 or more by 28-39 (as called). The opponent's of 7-30 points by nothing, 30 or more by 6
+    (against 40 called). The search's best value is the largest of ~50 noisy ones, so the best minus the played is
+    biased up. For the review tool: a "mistake" (7) or "inaccuracy" (3) is not evidence on its own; 30 or more on our
+    side is.

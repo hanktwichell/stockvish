@@ -1,0 +1,143 @@
+|t:|1797885010
+|gametype|doubles
+|player|p1|Opponent|drayden|1604
+|player|p2|Stockvishy|266|1687
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Absol, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797885019
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-ability|p1a: Gardevoir|Clear Body|Trace|[from] ability: Trace|[of] p2b: Dragapult
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Gardevoir|unboost|[from] ability: Clear Body|[of] p1a: Gardevoir
+|-unboost|p1b: Armarouge|atk|1
+|turn|1
+|
+|t:|1797885028
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Hyper Voice|p2b: Floette|[spread] p2a,p2b
+|-damage|p2a: Incineroar|70/172
+|-damage|p2b: Floette|95/173
+|move|p2a: Incineroar|Flare Blitz|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2a: Incineroar|16/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797885048
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|turn|2
+|
+|t:|1797885057
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Indeedee|Helping Hand|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Floette|Dazzling Gleam|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|68/100
+|-damage|p1b: Indeedee|47/100
+|-enditem|p1b: Indeedee|Sitrus Berry|[eat]
+|-heal|p1b: Indeedee|72/100|[from] item: Sitrus Berry
+|move|p1a: Armarouge|Heat Wave|p2b: Floette|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Floette|17/173
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1797885059
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797885080
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2b: Floette|Dazzling Gleam|p1a: Armarouge|[spread] p1b
+|-activate|p1a: Armarouge|move: Protect
+|-damage|p1b: Sneasler|29/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|
+|-heal|p1b: Sneasler|35/100|[from] Grassy Terrain
+|-heal|p2b: Floette|27/173|[from] Grassy Terrain
+|-heal|p1a: Armarouge|74/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797885084
+|switch|p1b: Indeedee|Indeedee-F, L50, F|72/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|move|p1a: Armarouge|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Dragapult|1
+|-damage|p2a: Rillaboom|88/204
+|-damage|p2b: Dragapult|122/165
+|move|p2a: Rillaboom|High Horsepower|p1b: Indeedee
+|-damage|p1b: Indeedee|39/100
+|
+|upkeep
+|turn|5
+|
+|t:|1797885100
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Dragapult|Shadow Ball|p1b: Indeedee
+|-immune|p1b: Indeedee
+|move|p1a: Armarouge|Expanding Force|p2b: Dragapult|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Dragapult
+|
+|upkeep
+|
+|t:|1797885101
+|switch|p2a: Floette|Floette-Mega, L50, F|27/173
+|-ability|p2a: Floette|Fairy Aura
+|turn|6
+|
+|t:|1797885110
+|move|p1b: Indeedee|Helping Hand|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Armarouge|Expanding Force|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent

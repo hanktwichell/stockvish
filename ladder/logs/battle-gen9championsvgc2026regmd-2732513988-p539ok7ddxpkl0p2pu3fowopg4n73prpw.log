@@ -1,0 +1,209 @@
+|t:|1797884962
+|gametype|doubles
+|player|p1|Opponent|dancer|1393
+|player|p2|Stockvishy|266|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sableye, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797885001
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sataint|Sableye, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Sataint|atk|1
+|turn|1
+|
+|t:|1797885006
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797885017
+|move|p1b: Sataint|Disable|p2b: Sneasler
+|-start|p2b: Sneasler|Disable|Close Combat
+|cant|p2b: Sneasler|Disable|Close Combat
+|move|p2a: Incineroar|Flare Blitz|p1a: Heatran
+|-start|p1a: Heatran|ability: Flash Fire
+|move|p1a: Heatran|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|35/187
+|
+|upkeep
+|turn|3
+|
+|t:|1797885025
+|move|p1b: Sataint|Encore|p2b: Sneasler
+|-start|p2b: Sneasler|Encore
+|cant|p2b: Sneasler|Disable|Close Combat
+|move|p2a: Incineroar|Throat Chop|p1a: Heatran
+|-damage|p1a: Heatran|64/100
+|-start|p1a: Heatran|Throat Chop|[silent]
+|move|p1a: Heatran|Magma Storm|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|95/172
+|-activate|p2a: Incineroar|move: Magma Storm|[of] p1a: Heatran
+|
+|-damage|p2a: Incineroar|74/172|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|4
+|
+|t:|1797885050
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Incineroar|Throat Chop|p1a: Heatran
+|-damage|p1a: Heatran|29/100
+|move|p1a: Heatran|Magma Storm|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Sataint|Foul Play|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|28/172
+|
+|-heal|p2a: Incineroar|38/172|[from] Grassy Terrain
+|-heal|p1a: Heatran|35/100|[from] Grassy Terrain
+|-damage|p2a: Incineroar|17/172|[from] move: Magma Storm|[partiallytrapped]
+|-end|p1a: Heatran|Throat Chop|[silent]
+|upkeep
+|
+|t:|1797885053
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|5
+|
+|t:|1797885070
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Incineroar|Parting Shot|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2a: Incineroar|27/172|[from] Grassy Terrain
+|-heal|p1a: Heatran|41/100|[from] Grassy Terrain
+|-damage|p2a: Incineroar|6/172|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|6
+|
+|t:|1797885081
+|move|p1b: Sataint|Disable|p2b: Dragapult
+|-start|p2b: Dragapult|Disable|Shadow Ball
+|cant|p2b: Dragapult|Disable|Shadow Ball
+|move|p2a: Incineroar|Throat Chop|p1a: Heatran
+|-damage|p1a: Heatran|7/100
+|-start|p1a: Heatran|Throat Chop|[silent]
+|move|p1a: Heatran|Magma Storm|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|70/165
+|-activate|p2b: Dragapult|move: Magma Storm|[of] p1a: Heatran
+|
+|-heal|p2b: Dragapult|80/165|[from] Grassy Terrain
+|-heal|p2a: Incineroar|16/172|[from] Grassy Terrain
+|-heal|p1a: Heatran|13/100|[from] Grassy Terrain
+|-damage|p2b: Dragapult|60/165|[from] move: Magma Storm|[partiallytrapped]
+|-damage|p2a: Incineroar|0 fnt|[from] move: Magma Storm|[partiallytrapped]
+|faint|p2a: Incineroar
+|upkeep
+|
+|t:|1797885081
+|switch|p2a: Sneasler|Sneasler, L50, F|35/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|7
+|
+|t:|1797885102
+|move|p1b: Sataint|Encore|p2b: Dragapult
+|-start|p2b: Dragapult|Encore
+|move|p2a: Sneasler|Rock Slide|p1a: Heatran|[spread] p1a,p1b
+|-damage|p1a: Heatran|0 fnt
+|-damage|p1b: Sataint|75/100
+|faint|p1a: Heatran
+|cant|p2b: Dragapult|Disable|Shadow Ball
+|
+|-heal|p2a: Sneasler|46/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|70/165|[from] Grassy Terrain
+|-heal|p1b: Sataint|81/100|[from] Grassy Terrain
+|-end|p2b: Dragapult|Magma Storm|[partiallytrapped]|[silent]
+|upkeep
+|
+|t:|1797885112
+|switch|p1a: Golisopod|Golisopod, L50, M, shiny|100/100
+|turn|8
+|
+|t:|1797885119
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M, shiny
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sataint|Encore|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|-activate|p2b: Dragapult|move: Struggle
+|move|p2b: Dragapult|Struggle|p1b: Sataint
+|-damage|p1b: Sataint|64/100
+|-damage|p2b: Dragapult|29/165|[from] recoil
+|-damage|p2b: Dragapult|13/165|[from] item: Life Orb
+|
+|-heal|p2a: Sneasler|57/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|23/165|[from] Grassy Terrain
+|-heal|p1b: Sataint|70/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797885125
+|move|p1b: Sataint|Encore|p2a: Sneasler
+|-start|p2a: Sneasler|Encore
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Golisopod|Sucker Punch|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|upkeep
+|turn|10
+|
+|t:|1797885135
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1b: Sataint|Disable|p2a: Sneasler
+|-start|p2a: Sneasler|Disable|Protect
+|move|p1a: Golisopod|Iron Head|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
