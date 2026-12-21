@@ -1,0 +1,117 @@
+|t:|1797820114
+|gametype|doubles
+|player|p1|Opponent|102|1420
+|player|p2|Stockvishy|266|1435
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kommo-o, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797820117
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797820119
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|153/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1a: Raichu|43/100
+|-damage|p1b: Kommo-o|20/100y
+|move|p1b: Kommo-o|Clangorous Soul||[still]
+|-fail|p1b: Kommo-o
+|cant|p2b: Glimmora|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kommo-o|26/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797820121
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2a: Ninetales|Blizzard|p1b: Kommo-o|[spread] p1a
+|-activate|p1b: Kommo-o|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kommo-o|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797820121
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-status|p1a: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1797820123
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|92/100 psn
+|cant|p1a: Rillaboom|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Kommo-o|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1a: Rillaboom|40/100 psn
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|45/100 psn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|33/100 psn|[from] psn
+|upkeep
+|
+|t:|1797820123
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|-status|p1b: Primarina|psn
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797820126
+|move|p1a: Rillaboom|Grassy Glide|p2a: Ninetales
+|-damage|p2a: Ninetales|95/150
+|move|p2b: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Ninetales|Freeze-Dry|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

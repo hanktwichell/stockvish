@@ -1,0 +1,155 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732164854",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T02:34:14.000Z",
+ "version": "pilots",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732164854",
+ "us": {
+  "name": "Stockvish 1.0",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1104,
+  "ratingAfter": 1128,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Staraptor",
+   "Ninetales-Alola",
+   "Glimmora",
+   "Kingambit"
+  ],
+  "leads": [
+   "Staraptor",
+   "Ninetales-Alola"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1089,
+  "preview": [
+   "Dondozo",
+   "Tatsugiri",
+   "Armarouge",
+   "Latios",
+   "Indeedee-F",
+   "Zangoose"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Latios",
+   "Armarouge",
+   "Zangoose"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Latios"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Latios",
+    "moves": [
+     "Flip Turn",
+     "Psych Up"
+    ],
+    "item": "Latiosite",
+    "ability": null,
+    "mega": "Latios-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Armarouge",
+    "moves": [
+     "Expanding Force",
+     "Armor Cannon"
+    ],
+    "item": "Weakness Policy",
+    "ability": "Weak Armor",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Zangoose",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:greedy",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": null
+}

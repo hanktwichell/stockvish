@@ -1,0 +1,168 @@
+|t:|1797820213
+|gametype|doubles
+|player|p1|Opponent|morty|1244
+|player|p2|Stockvish 1.0|265|1192
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M, shiny|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Metagross, L50, shiny|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797820237
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M, shiny|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|turn|1
+|
+|t:|1797820246
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvish 1.0|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|91/100
+|move|p1a: Dondozo|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|95/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797820261
+|move|p2a: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|71/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|51/100
+|move|p1a: Dondozo|Order Up|p2a: Staraptor
+|-damage|p2a: Staraptor|129/189
+|-boost|p1a: Dondozo|atk|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797820266
+|move|p2a: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|33/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|12/100
+|move|p1a: Dondozo|Order Up|p2a: Staraptor
+|-damage|p2a: Staraptor|40/189
+|-boost|p1a: Dondozo|atk|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797820269
+|move|p2a: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Dondozo
+|move|p2b: Kingambit|Iron Head|p1b: Tatsugiri
+|-resisted|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|53/100
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvish 1.0|move: Tailwind
+|upkeep
+|
+|t:|1797820272
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|5
+|
+|t:|1797820280
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|88/207
+|cant|p2b: Kingambit|flinch
+|move|p2a: Staraptor|Close Combat|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Tatsugiri
+|
+|-weather|none
+|upkeep
+|
+|t:|1797820291
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|6
+|
+|t:|1797820296
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-enditem|p1a: Raichu|Focus Sash
+|-damage|p1a: Raichu|1/100
+|move|p2a: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Raichu
+|move|p1b: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|14/189
+|-damage|p2b: Kingambit|62/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797820302
+|move|p2a: Staraptor|Close Combat|p1b: Ninetales
+|-damage|p1b: Ninetales|50/100y
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Ninetales|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|38/207
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Stockvish 1.0

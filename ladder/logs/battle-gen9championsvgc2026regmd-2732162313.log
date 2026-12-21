@@ -1,0 +1,139 @@
+|t:|1797819993
+|gametype|doubles
+|player|p1|Stockvish 1.0|265|1331
+|player|p2|Opponent|266|1408
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797820036
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797820046
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Gunk Shot|p1b: Ninetales|[miss]
+|-miss|p2b: Sneasler|p1b: Ninetales
+|move|p2a: Regidrago|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|9/189
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Ninetales|Blizzard|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797820070
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|turn|2
+|
+|t:|1797820083
+|move|p1a: Raichu|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|96/100
+|move|p2a: Regieleki|Ancient Power|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|40/150
+|move|p1b: Ninetales|Blizzard|p2a: Regieleki|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Regieleki|21/100
+|-damage|p2b: Heatran|87/100
+|-status|p2b: Heatran|frz
+|-curestatus|p2b: Heatran|frz|[msg]
+|cant|p2b: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797820111
+|move|p2a: Regieleki|Ancient Power|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Raichu|Focus Blast|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|26/100
+|move|p2b: Heatran|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797820111
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797820118
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Regieleki|Ancient Power|p1a: Glimmora
+|-damage|p1a: Glimmora|102/160
+|move|p1a: Glimmora|Earth Power|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797820122
+|move|p2a: Regieleki|Ancient Power|p1a: Glimmora
+|-damage|p1a: Glimmora|45/160
+|move|p1a: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797820122
+|move|p2a: Regieleki|Ancient Power|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

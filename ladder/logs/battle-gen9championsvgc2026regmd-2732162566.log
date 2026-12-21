@@ -1,0 +1,178 @@
+|t:|1797820038
+|gametype|doubles
+|player|p1|Opponent|265|1509
+|player|p2|Stockvishy|266|1464
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Latias, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797820043
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1797820054
+|switch|p1a: Latias|Latias, L50, F|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Raichu|Zap Cannon|p1a: Latias
+|-resisted|p1a: Latias|1
+|-damage|p1a: Latias|73/100
+|-status|p1a: Latias|par
+|move|p1b: Floette|Dazzling Gleam|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|114/160
+|-damage|p2b: Raichu|37/137
+|move|p2a: Glimmora|Sludge Bomb|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|33/100
+|-status|p1b: Floette|psn
+|
+|-damage|p1b: Floette|21/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797820063
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2b: Raichu|Zap Cannon|p1b: Floette
+|-crit|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Latias|Mist Ball|p2a: Ceruledge
+|-damage|p2a: Ceruledge|98/150
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|
+|t:|1797820065
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1797820074
+|move|p2b: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|70/100
+|-status|p1b: Rillaboom|par
+|move|p2a: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p2b: Raichu|45/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797820075
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1797820084
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|move|p1b: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797820087
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797820095
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|79/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Heatran|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|5/207
+|move|p1a: Latias|Tailwind||[still]
+|-fail|p1a: Latias
+|
+|-heal|p1b: Heatran|85/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|17/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797820102
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-enditem|p1a: Latias|Kasib Berry|[eat]
+|-enditem|p1a: Latias|Kasib Berry|[weaken]
+|-damage|p1a: Latias|48/100 par
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|42/100
+|move|p1b: Heatran|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|cant|p1a: Latias|par
+|
+|-heal|p1b: Heatran|48/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797820102
+|switch|p2b: Glimmora|Glimmora, L50, M|114/160
+|turn|7
+|
+|t:|1797820107
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|0 fnt
+|faint|p1a: Latias
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2b: Glimmora|124/160|[from] Grassy Terrain
+|-heal|p1b: Heatran|54/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797820111
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|32/100
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

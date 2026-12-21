@@ -1,0 +1,126 @@
+|t:|1797820208
+|gametype|doubles
+|player|p1|Opponent|gentleman-gen4dp|1261
+|player|p2|Stockvish 1.0|265|1192
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Hatterene, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Drampa, L50, F|
+|poke|p1|Chesnaught, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797820216
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Hatterene|Hatterene, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Hatterene|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797820223
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Staraptor|Brave Bird|p1a: Indeedee
+|-damage|p1a: Indeedee|46/100
+|-damage|p2a: Staraptor|158/189|[from] Recoil
+|move|p2b: Kingambit|Iron Head|p1a: Indeedee
+|-damage|p1a: Indeedee|4/100
+|move|p1b: Hatterene|Trick Room|p1b: Hatterene
+|-fieldstart|move: Trick Room|[of] p1b: Hatterene
+|
+|upkeep
+|turn|2
+|
+|t:|1797820238
+|move|p1a: Indeedee|Helping Hand|p1b: Hatterene
+|-singleturn|p1b: Hatterene|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Hatterene|Dazzling Gleam|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|77/207
+|faint|p2a: Staraptor
+|-damage|p1b: Hatterene|90/100|[from] item: Life Orb
+|move|p2b: Kingambit|Iron Head|p1b: Hatterene
+|-supereffective|p1b: Hatterene|1
+|-crit|p1b: Hatterene
+|-damage|p1b: Hatterene|0 fnt
+|faint|p1b: Hatterene
+|
+|upkeep
+|
+|t:|1797820243
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|3
+|
+|t:|1797820251
+|move|p1a: Indeedee|Helping Hand|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Torkoal|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797820253
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797820262
+|move|p1b: Torkoal|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Indeedee|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|move|p2a: Glimmora|Power Gem|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797820274
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1797820278
+|move|p1b: Heatran|Flash Cannon|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent

@@ -1,0 +1,121 @@
+|t:|1797820050
+|gametype|doubles
+|player|p1|Opponent|veteran|1343
+|player|p2|Stockvish 1.0|265|1300
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Golurk, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797820091
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797820099
+|switch|p1b: Golurk|Golurk, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Golurk
+|-immune|p1b: Golurk
+|move|p2b: Raichu|Focus Blast|p1b: Golurk
+|-immune|p1b: Golurk
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1797820120
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Farigiraf|Helping Hand|p1b: Golurk
+|-singleturn|p1b: Golurk|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Golurk|Poltergeist|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Poltergeist|Staraptite
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Golurk|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797820120
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797820136
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Golurk|Headlong Rush|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Golurk|def|1
+|-unboost|p1b: Golurk|spd|1
+|faint|p2b: Kingambit
+|-damage|p1b: Golurk|80/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Farigiraf|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|
+|t:|1797820136
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|4
+|
+|t:|1797820143
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Golurk|Headlong Rush|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-unboost|p1b: Golurk|def|1
+|-unboost|p1b: Golurk|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Golurk|70/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic Fangs|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|upkeep
+|turn|5
+|
+|t:|1797820147
+|move|p1b: Golurk|Headlong Rush|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1b: Golurk|def|1
+|-unboost|p1b: Golurk|spd|1
+|faint|p2b: Raichu
+|-damage|p1b: Golurk|61/100|[from] item: Life Orb
+|
+|win|Opponent

@@ -1,0 +1,116 @@
+|t:|1797820454
+|gametype|doubles
+|player|p1|Opponent|artist|1089
+|player|p2|Stockvish 1.0|265|1148
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Zangoose, L50, F, shiny|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797820465
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Latios|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797820471
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|detailschange|p1b: Latios|Latios-Mega, L50, M
+|-mega|p1b: Latios|Latios|Latiosite
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Latios|Flip Turn|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|77/100
+|-ability|p1a: Armarouge|Weak Armor|boost
+|-unboost|p1a: Armarouge|def|1
+|-boost|p1a: Armarouge|spe|2
+|-enditem|p1a: Armarouge|Weakness Policy
+|-boost|p1a: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Armarouge|spa|2|[from] item: Weakness Policy
+|
+|t:|1797820479
+|switch|p1b: Zangoose|Zangoose, L50, F, shiny|100/100|[from] Flip Turn
+|move|p2a: Staraptor|Brave Bird|p1b: Zangoose
+|-damage|p1b: Zangoose|0 fnt
+|faint|p1b: Zangoose
+|-damage|p2a: Staraptor|139/189|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|45/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797820485
+|switch|p1b: Latios|Latios-Mega, L50, M|100/100
+|turn|2
+|
+|t:|1797820493
+|move|p1a: Armarouge|Expanding Force|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Ninetales
+|move|p1b: Latios|Psych Up|p1a: Armarouge
+|-copyboost|p1b: Latios|p1a: Armarouge|[from] move: Psych Up
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797820493
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797820513
+|move|p2b: Kingambit|Sucker Punch|p1b: Latios
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|move|p1a: Armarouge|Armor Cannon|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Earth Power|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797820523
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvish 1.0

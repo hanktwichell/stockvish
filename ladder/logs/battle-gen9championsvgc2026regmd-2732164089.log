@@ -1,0 +1,157 @@
+|t:|1797820314
+|gametype|doubles
+|player|p1|Opponent|265|1551
+|player|p2|Stockvishy|266|1434
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797820356
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797820370
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|Rock Slide|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|120/160
+|-damage|p2b: Raichu|77/137
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Raichu|Zap Cannon|p1a: Tyranitar
+|-damage|p1a: Tyranitar|62/100
+|-status|p1a: Tyranitar|par
+|cant|p2a: Glimmora|flinch
+|move|p1a: Tyranitar|Rock Slide|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Glimmora|63/160
+|-damage|p2b: Raichu|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Raichu
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797820372
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1797820385
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|move|p1b: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|87/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Excadrill
+|-damage|p1b: Excadrill|6/100
+|move|p1a: Tyranitar|Knock Off|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|58/207
+|-enditem|p2b: Kingambit|Black Glasses|[from] move: Knock Off|[of] p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|178/189|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797820402
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|-status|p1b: Milotic|tox
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|167/189|[from] Sandstorm
+|-damage|p1b: Milotic|94/100 tox|[from] Sandstorm
+|-damage|p1b: Milotic|88/100 tox|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797820418
+|switch|p2a: Glimmora|Glimmora, L50, M|63/160
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p1b: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|82/100 tox|[from] Sandstorm
+|-damage|p1b: Milotic|70/100 tox|[from] psn
+|upkeep
+|
+|t:|1797820419
+|switch|p2b: Staraptor|Staraptor, L50, M|167/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|5
+|
+|t:|1797820434
+|move|p2b: Staraptor|Brave Bird|p1b: Milotic
+|-damage|p1b: Milotic|25/100 tox
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|50/100g tox|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|137/189|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Tyranitar
+|-damage|p1a: Tyranitar|40/100 par
+|move|p1b: Milotic|Scald|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|cant|p1a: Tyranitar|par
+|
+|-weather|none
+|-damage|p1b: Milotic|32/100 tox|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797820440
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|move|p2a: Glimmora|Power Gem|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent
