@@ -1,0 +1,103 @@
+|t:|1797884726
+|gametype|doubles
+|player|p1|Opponent|266|1500
+|player|p2|Stockvishy|266|1653
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Terrakion, L50|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Tsareena, L50, F|
+|poke|p1|Zoroark-Hisui, L50, F, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797884755
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797884770
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Regidrago
+|-damage|p1b: Regidrago|3/100
+|replace|p1b: Zoroark|Zoroark-Hisui, L50, F, shiny
+|-end|p1b: Zoroark|Illusion
+|move|p2a: Dragapult|Shadow Ball|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p1b: Zoroark|Bitter Malice|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1797884772
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1797884811
+|move|p2b: Garchomp|Dragon Pulse|p1b: Zoroark
+|-damage|p1b: Zoroark|0 fnt
+|faint|p1b: Zoroark
+|move|p1a: Gengar|Icy Wind|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Rillaboom|150/204
+|-damage|p2b: Garchomp|111/183
+|-unboost|p2a: Rillaboom|spe|1
+|-unboost|p2b: Garchomp|spe|1
+|move|p2a: Rillaboom|High Horsepower|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|-heal|p2a: Rillaboom|162/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797884814
+|switch|p1a: Terrakion|Terrakion, L50|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797884819
+|move|p1a: Terrakion|Upper Hand|p2a: Rillaboom
+|-damage|p2a: Rillaboom|95/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Garchomp|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|1/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Rillaboom|94/204
+|-damage|p2b: Garchomp|110/183
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|
+|-heal|p2a: Rillaboom|106/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

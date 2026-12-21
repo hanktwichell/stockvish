@@ -1,0 +1,120 @@
+|t:|1797884694
+|gametype|doubles
+|player|p1|Opponent|169|1800
+|player|p2|Stockvishy|266|1653
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797884706
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797884712
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Sneasler
+|-status|p1b: Sneasler|brn
+|move|p1b: Sneasler|Gunk Shot|p2a: Dragapult|[miss]
+|-miss|p1b: Sneasler|p2a: Dragapult
+|
+|-damage|p1b: Sneasler|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797884715
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|2
+|
+|t:|1797884719
+|move|p2b: Garchomp|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|63/100
+|move|p2a: Dragapult|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1b: Sneasler
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Farigiraf|Psyshock|p2b: Garchomp
+|-damage|p2b: Garchomp|120/183
+|
+|upkeep
+|
+|t:|1797884721
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|turn|3
+|
+|t:|1797884726
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p2b: Garchomp|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|37/100
+|move|p1b: Incineroar|Parting Shot|p2a: Incineroar
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2a: Incineroar|spa|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1797884728
+|move|p1b: Incineroar|Flare Blitz|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|81/183
+|-damage|p1b: Incineroar|31/100|[from] Recoil
+|move|p1a: Farigiraf|Psyshock|p2b: Garchomp
+|-damage|p2b: Garchomp|21/183
+|move|p2a: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|7/100
+|-start|p1a: Farigiraf|Throat Chop|[silent]
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|32/100|[from] item: Sitrus Berry
+|move|p2b: Garchomp|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|turn|5
+|
+|t:|1797884730
+|switch|p2b: Dragapult|Dragapult, L50, F|149/165
+|move|p2a: Incineroar|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Incineroar|148/172|[from] Recoil
+|
+|win|Stockvishy
