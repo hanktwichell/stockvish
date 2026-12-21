@@ -277,3 +277,6 @@ button.link { background: none; border: none; color: #8fb3cc; padding: 0 4px; cu
 .play-log { margin: 8px 0; padding-left: 22px; font-size: 13px; }
 .play-log li.sub { list-style: none; margin-left: 14px; color: var(--muted); }
 @media (max-width: 700px) { .play-grid { grid-template-columns: 1fr; } }
+
+.coach { margin: 6px 0; }
+.coach .grade { font-weight: 600; margin-right: 6px; }

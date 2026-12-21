@@ -138,6 +138,7 @@ async function init() {
   }).catch(() => {});
   sel.addEventListener('change', renderEngineField);
 
+  S.coach = !!localStorage.getItem('vgc.coach');
   renderSheetsMode();
   await loadSpecies();
   // A shared position (#pos=...) replaces the teams and board; otherwise pick up where we left off.
@@ -1182,6 +1183,7 @@ function startBoard(pick, oppPick) {
     opp: { mons: opp, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 } };
   S.board.leads = { mine: actives(mine), opp: actives(opp) };
   S.boardHistory = [];
+  S.coachTally = [];
   $('#board-back')?.classList.add('hidden');
   $('#play-panel')?.classList.add('hidden');
   $('#board-card').classList.remove('hidden');
@@ -1368,16 +1370,18 @@ async function openPlayPanel() {
   const last = S.lastPlays && S.lastPlays.key === boardKey() ? S.lastPlays : null;
   const pickIdx = (list, labels) => (labels ? Math.max(0, list.findIndex(o => optLabel(o) === labels.join(' / '))) : 0);
   const select = (id, list, sel) => `<select id="${id}" class="play-select">${list.map((o, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(optLabel(o))}</option>`).join('')}</select>`;
-  S.play = { opts, seed: 1, switches: [], oppPick: null };
+  S.play = { opts, seed: 1, switches: [], oppPick: null, grading: null };
   box.innerHTML = `<div class="play-grid">
       <label>Your play ${select('play-mine', opts.mine, pickIdx(opts.mine, last?.mine))}</label>
       <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp)).replace('>', `><option value="engine" ${S.practice ? 'selected' : ''}>🎲 Engine picks (hidden until played)</option>`)}</label>
     </div>
     <div class="row"><button class="primary" id="play-go">Play this turn</button>
+      <label class="checkbox" title="The engine ranks this board as you play and grades your play, like the game review"><input type="checkbox" id="play-coach" ${S.coach ? 'checked' : ''}> Grade my play</label>
       <span class="muted small">${last ? 'Preselected: the engine’s pick and its likeliest reply. ' : 'Run “Find best move” first to preselect the engine’s pick. '}${S.sheets === 'closed' ? 'Their sets are the likeliest from usage stats.' : ''}</span></div>
     <div id="play-out"></div>`;
   $('#play-opp').addEventListener('change', e => { S.practice = e.target.value === 'engine'; });
-  $('#play-go').addEventListener('click', () => { S.play.seed = 1; S.play.switches = []; S.play.oppPick = null; runPlay(); });
+  $('#play-coach').addEventListener('change', e => { S.coach = e.target.checked; localStorage.setItem('vgc.coach', S.coach ? '1' : ''); });
+  $('#play-go').addEventListener('click', () => { S.play.seed = 1; S.play.switches = []; S.play.oppPick = null; S.play.grading = null; runPlay(); });
 }
 
 /**
@@ -1415,6 +1419,8 @@ async function runPlay() {
   const P = S.play;
   const hidden = $('#play-opp').value === 'engine';
   const out = $('#play-out');
+  // Coach: rank this board (before the turn) while the turn is played; the grade comes after.
+  if ($('#play-coach')?.checked && !P.grading) P.grading = rankBoard($('#play-go')).catch(() => null);
   if (hidden && !P.oppPick) {
     out.innerHTML = '<p class="muted small">The engine is choosing its reply…</p>';
     try { P.oppPick = await engineReply(P); } catch (e) { out.innerHTML = `<p class="error small">${esc(e.message)}</p>`; return; }
@@ -1443,11 +1449,12 @@ async function runPlay() {
     return;
   }
   // The turn is complete: the board moves on (the old one is kept for Back).
+  const grade = P.grading ? coachGrade(await P.grading, mine) : null;
   (S.boardHistory ||= []).push(JSON.stringify(S.board));
   applyEngineBoard(r.board);
   const result = r.winner ? `<p class="recommend">${r.winner === 'mine' ? 'You win.' : r.winner === 'opp' ? 'They win.' : 'Draw.'}</p>` : '';
   const reveal = hidden ? `<p class="muted small">The engine played ${esc(optLabel(opp))}${P.oppPick.p != null ? ` (${P.oppPick.p}% likely)` : ''}, drawn from ${P.oppPick.source}.</p>` : '';
-  $('#play-panel').innerHTML = `<h3>Turn ${r.board.turn - 1}: ${esc(optLabel(mine))} <span class="muted">vs</span> ${esc(optLabel(opp))}${hidden ? ' <span class="tag la">engine</span>' : ''}</h3>${reveal}${result}${events}
+  $('#play-panel').innerHTML = `<h3>Turn ${r.board.turn - 1}: ${esc(optLabel(mine))} <span class="muted">vs</span> ${esc(optLabel(opp))}${hidden ? ' <span class="tag la">engine</span>' : ''}</h3>${grade || ''}${reveal}${result}${events}
     <div class="row"><button class="small" id="play-reroll" title="Undo this turn and play it again with other random rolls (damage, accuracy, speed ties, crits)">Same plays, other luck</button>
       <button class="small" id="play-next">Play the next turn</button>
       <span class="muted small">The board above is now after turn ${r.board.turn - 1}. Back undoes it.</span></div>`;
@@ -1459,9 +1466,29 @@ async function runPlay() {
     $('#play-opp').value = hidden ? 'engine' : String(P.opts.opp.indexOf(opp));
     S.play.seed = seed;
     if (hidden) S.play.oppPick = P.oppPick;
+    S.play.grading = P.grading;
     runPlay();
   });
   $('#play-next').addEventListener('click', openPlayPanel);
+}
+
+/* Coach grades: the same regret limits as the game review (src/engine/review.ts), in the engine's points. */
+const COACH_LIMITS = [['excellent', 0.75], ['good', 2], ['inaccuracy', 4.5], ['mistake', 9], ['blunder', Infinity]];
+const COACH_CREDIT = { best: 1, excellent: 1, good: 0.85, inaccuracy: 0.55, mistake: 0.25, blunder: 0 };
+/** Grade the play just made against the engine's ranking of the board before it, and keep a running accuracy. */
+function coachGrade(ranking, mine) {
+  if (!ranking?.rows?.length) return '<p class="muted small">No grade: the engine couldn\'t rank this board.</p>';
+  const rows = ranking.rows;
+  const rank = rows.findIndex(x => x.labels.join(' / ') === optLabel(mine));
+  if (rank < 0) return `<p class="muted small">No grade: the ${esc(ranking.engine)} didn't rank this play. Its pick: ${esc(rows[0].labels.join(' / '))}.</p>`;
+  const regret = Math.max(0, Math.round((rows[0].value - rows[rank].value) * 10) / 10);
+  const grade = rank === 0 || regret <= 0.05 ? 'best' : COACH_LIMITS.find(([, lim]) => regret <= lim)[0];
+  (S.coachTally ||= []).push(COACH_CREDIT[grade]);
+  const acc = Math.round(S.coachTally.reduce((a, b) => a + b, 0) / S.coachTally.length * 100);
+  const g = GRADES[grade];
+  return `<p class="coach"><span class="grade g-${grade}">${g.sym} ${g.label}</span>
+    ${rank === 0 ? 'The engine’s pick.' : `−${regret} ${esc(ranking.unit)} against the engine’s pick, <b>${esc(rows[0].labels.join(' / '))}</b> (#${rank + 1} of ${rows.length}).`}
+    <span class="muted small">Accuracy so far: ${acc}% over ${S.coachTally.length} turn${S.coachTally.length > 1 ? 's' : ''} (${esc(ranking.engine)}).</span></p>`;
 }
 
 /** Put a board from the engine (play-turn) onto the page. */
@@ -1503,6 +1530,7 @@ function applyEngineBoard(e) {
 function boardBack() {
   const prev = S.boardHistory?.pop();
   if (!prev) return;
+  S.coachTally?.pop();
   S.board = JSON.parse(prev);
   renderBoard();
   $('#board-back').classList.toggle('hidden', !S.boardHistory.length);
