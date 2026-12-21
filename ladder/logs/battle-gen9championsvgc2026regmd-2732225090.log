@@ -1,0 +1,155 @@
+|t:|1797832631
+|gametype|doubles
+|player|p1|Opponent|266|1439
+|player|p2|Stockvishy|266|1495
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797832657
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797832672
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Swampert|Wave Crash|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Swampert|155/177|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|166/177|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797832703
+|move|p1b: Whimsicott|Moonblast|p2b: Politoed
+|-damage|p2b: Politoed|130/197
+|move|p1a: Glimmora|Sludge Bomb|p2b: Politoed
+|-damage|p2b: Politoed|33/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|82/197|[from] item: Sitrus Berry
+|move|p2a: Swampert|Ice Punch|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|43/100
+|move|p2b: Politoed|Weather Ball|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Whimsicott|49/100|[from] Grassy Terrain
+|-heal|p1a: Glimmora|6/100|[from] Grassy Terrain
+|-heal|p2a: Swampert|177/177|[from] Grassy Terrain
+|-heal|p2b: Politoed|94/197|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797832758
+|move|p1b: Whimsicott|Moonblast|p2b: Politoed
+|-damage|p2b: Politoed|33/197
+|move|p1a: Glimmora|Sludge Bomb|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|move|p2a: Swampert|Ice Punch|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Glimmora|11/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832764
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|turn|4
+|
+|t:|1797832769
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p1a: Glimmora|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|79/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Swampert|Wave Crash|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1a: Glimmora
+|-damage|p2a: Swampert|171/177|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|177/177|[from] Grassy Terrain
+|-heal|p2b: Archaludon|91/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|103/197|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797832771
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|5
+|
+|t:|1797832774
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-status|p2a: Rillaboom|psn
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Archaludon|move: Protect
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|193/207 psn
+|
+|-weather|none
+|-heal|p2b: Archaludon|115/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|127/197|[from] item: Leftovers
+|-heal|p2a: Rillaboom|205/207 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|180/207 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

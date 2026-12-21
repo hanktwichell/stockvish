@@ -1,0 +1,180 @@
+|t:|1797832978
+|gametype|doubles
+|player|p1|Opponent|1|1505
+|player|p2|Stockvishy|266|1519
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797832981
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797832984
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p1a: Regieleki|Volt Switch|p2b: Politoed
+|-activate|p2b: Politoed|move: Protect
+|move|p2a: Swampert|Ice Punch|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797832987
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1a: Regieleki|Electroweb|p2b: Archaludon|[spread] p2b
+|-immune|p2a: Swampert
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|178/197
+|-unboost|p2b: Archaludon|spe|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Swampert|Ice Punch|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|31/100
+|-status|p1b: Regidrago|frz
+|cant|p1b: Regidrago|frz
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|190/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797832989
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|cant|p1b: Regidrago|frz
+|move|p2a: Swampert|Ice Punch|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797832989
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1797832992
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Regieleki|Volt Switch|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|164/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|t:|1797832992
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100|[from] Volt Switch
+|move|p2a: Swampert|Wave Crash|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Golisopod
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|176/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797832993
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|turn|5
+|
+|t:|1797832995
+|move|p1a: Regieleki|Electroweb|p2a: Swampert|[spread] p2b
+|-immune|p2a: Swampert
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|155/197
+|-unboost|p2b: Archaludon|spe|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Swampert|Wave Crash|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Swampert|112/177|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Regieleki
+|-resisted|p1a: Regieleki|1
+|-damage|p1a: Regieleki|11/100
+|
+|-weather|none
+|-heal|p2b: Archaludon|167/197|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797832997
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2a: Swampert|Wave Crash|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|move|p2b: Archaludon|Draco Meteor|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|
+|-heal|p2b: Archaludon|179/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797833001
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1a: Regieleki|Electroweb|p2a: Politoed|[spread] p2a,p2b
+|-supereffective|p2a: Politoed|1
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Politoed|119/197
+|-damage|p2b: Archaludon|158/197
+|-unboost|p2a: Politoed|spe|1
+|-unboost|p2b: Archaludon|spe|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Regieleki
+|-resisted|p1a: Regieleki|1
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|
+|win|Stockvishy

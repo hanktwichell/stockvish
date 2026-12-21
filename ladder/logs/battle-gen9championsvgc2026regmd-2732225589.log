@@ -1,0 +1,190 @@
+|t:|1797832755
+|gametype|doubles
+|player|p1|Stockvishy|266|1456
+|player|p2|Opponent|102|1448
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kommo-o, L50, M, shiny|
+|poke|p2|Rillaboom, L50, M, shiny|
+|poke|p2|Incineroar, L50, F, shiny|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1797832757
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Politoed|Politoed, L50, M|197/197
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1797832761
+|switch|p2a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1a: Swampert|High Horsepower|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|73/100
+|move|p1b: Politoed|Hypnosis|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|79/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797832764
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Rillaboom|Grassy Glide|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|182/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|67/100
+|move|p1b: Politoed|Hypnosis|p2a: Rillaboom
+|-status|p2a: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Kommo-o|73/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|79/100|[from] item: Leftovers
+|-heal|p1a: Archaludon|194/197|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|85/100 slp|[from] Grassy Terrain
+|-heal|p1a: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797832767
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1a: Archaludon|Draco Meteor|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|cant|p2a: Rillaboom|slp
+|move|p1b: Politoed|Weather Ball|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Kommo-o|85/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|91/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|91/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797832770
+|-curestatus|p2a: Rillaboom|slp|[msg]
+|move|p2a: Rillaboom|Grassy Glide|p1b: Politoed
+|-supereffective|p1b: Politoed|1
+|-damage|p1b: Politoed|65/197
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|114/197|[from] item: Sitrus Berry
+|move|p2b: Kommo-o|Aura Sphere|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|9/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Draco Meteor|p2b: Kommo-o|[miss]
+|-miss|p1a: Archaludon|p2b: Kommo-o
+|move|p1b: Politoed|Weather Ball|p2b: Kommo-o
+|-resisted|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|74/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Kommo-o|80/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|86/100|[from] item: Leftovers
+|-heal|p1a: Archaludon|21/197|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|97/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|33/197|[from] item: Leftovers
+|-heal|p1b: Politoed|126/197|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797832772
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Politoed
+|-activate|p1b: Politoed|move: Protect
+|move|p2b: Kommo-o|Aura Sphere|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|none
+|-heal|p2b: Kommo-o|92/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|98/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p1b: Politoed|138/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797832774
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|turn|6
+|
+|t:|1797832777
+|move|p2b: Kommo-o|Clanging Scales|p1a: Gengar|[spread] p1a,p1b
+|-damage|p1a: Gengar|11/137
+|-damage|p1b: Politoed|38/197
+|-unboost|p2b: Kommo-o|def|1
+|move|p1a: Gengar|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|24/100
+|move|p2a: Rillaboom|U-turn|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|
+|t:|1797832778
+|switch|p2a: Raichu|Raichu, L50, M|100/100|[from] U-turn
+|
+|-heal|p2b: Kommo-o|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797832779
+|switch|p1b: Swampert|Swampert-Mega, L50, F|177/177
+|turn|7
+|
+|t:|1797832781
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kommo-o|Clanging Scales|p1a: Gengar|[spread] p1a,p1b
+|-damage|p1a: Gengar|0 fnt
+|-damage|p1b: Swampert|74/177
+|faint|p1a: Gengar
+|-unboost|p2b: Kommo-o|def|1
+|move|p2a: Raichu|Zap Cannon|p1b: Swampert
+|-immune|p1b: Swampert
+|move|p1b: Swampert|High Horsepower|p2b: Kommo-o
+|-damage|p2b: Kommo-o|4/100
+|
+|-heal|p2b: Kommo-o|10/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797832783
+|move|p2b: Kommo-o|Aura Sphere|p1b: Swampert
+|-damage|p1b: Swampert|0 fnt
+|faint|p1b: Swampert
+|
+|win|Opponent

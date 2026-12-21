@@ -1,0 +1,219 @@
+|t:|1797832708
+|gametype|doubles
+|player|p1|Stockvishy|266|1482
+|player|p2|Opponent|1|1521
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797832724
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Politoed|Politoed, L50, M|197/197
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Glimmora|Glimmora, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1797832733
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Glimmora|Sludge Bomb|p1a: Swampert
+|-resisted|p1a: Swampert|1
+|-damage|p1a: Swampert|125/177
+|-status|p1a: Swampert|psn
+|-damage|p2b: Glimmora|90/100|[from] item: Life Orb
+|move|p1a: Swampert|Ice Punch|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|25/100
+|move|p1b: Politoed|Weather Ball|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Swampert|103/177 psn|[from] psn
+|upkeep
+|
+|t:|1797832738
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Politoed|atk|1
+|turn|2
+|
+|t:|1797832744
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Charm|p2b: Staraptor
+|-boost|p2b: Staraptor|atk|2
+|move|p2b: Staraptor|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|16/197
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|65/197|[from] item: Sitrus Berry
+|move|p1a: Swampert|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|53/100
+|-damage|p1a: Swampert|75/177 psn|[from] Recoil
+|move|p1b: Politoed|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|19/100
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Swampert|53/177 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797832770
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Swampert
+|-damage|p1a: Swampert|5/177 psn
+|move|p1a: Swampert|Wave Crash|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Politoed|Hypnosis|p2a: Whimsicott|[miss]
+|-miss|p1b: Politoed|p2a: Whimsicott
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Swampert|0 fnt|[from] psn
+|faint|p1a: Swampert
+|upkeep
+|
+|t:|1797832773
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|turn|4
+|
+|t:|1797832787
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Whimsicott|Encore|p1b: Politoed
+|-start|p1b: Politoed|Encore
+|move|p2b: Staraptor|Close Combat|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p1b: Politoed|Hypnosis|p2b: Staraptor|[miss]
+|-miss|p1b: Politoed|p2b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797832803
+|move|p2a: Whimsicott|Encore|p1a: Archaludon
+|-start|p1a: Archaludon|Encore
+|move|p1a: Archaludon|Protect||[still]
+|-fail|p1a: Archaludon
+|move|p2b: Staraptor|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Politoed
+|
+|-weather|none
+|upkeep
+|
+|t:|1797832804
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1797832810
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Whimsicott|Charm|p1b: Rillaboom
+|-unboost|p1b: Rillaboom|atk|2
+|move|p1b: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|16/100
+|
+|-heal|p2a: Whimsicott|22/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797832817
+|move|p1a: Archaludon|Protect||[still]
+|-fail|p1a: Archaludon
+|move|p2a: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|16/100
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|66/100
+|-singleturn|p2b: Staraptor|move: Roost
+|
+|-heal|p2b: Staraptor|72/100|[from] Grassy Terrain
+|-heal|p2a: Whimsicott|28/100|[from] Grassy Terrain
+|-end|p1a: Archaludon|Encore
+|upkeep
+|turn|8
+|
+|t:|1797832825
+|move|p2a: Whimsicott|Encore|p1a: Archaludon
+|-start|p1a: Archaludon|Encore
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|19/100
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|38/207
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p2a: Whimsicott|25/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|50/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797832833
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Whimsicott|Charm|p2b: Staraptor
+|-boost|p2b: Staraptor|atk|2
+|move|p1b: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|15/100
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Whimsicott|21/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797832836
+|move|p1a: Archaludon|Protect||[still]
+|-fail|p1a: Archaludon
+|move|p2b: Staraptor|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Archaludon
+|
+|win|Opponent
