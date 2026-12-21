@@ -1,0 +1,72 @@
+diff --git a/engine/src/search/mod.rs b/engine/src/search/mod.rs
+index 4ff9b5c..64abce9 100644
+--- a/engine/src/search/mod.rs
++++ b/engine/src/search/mod.rs
+@@ -597,27 +597,35 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra:
+                 (idx, v)
+             }).collect();
+         }
+-        let chunk = work.len().div_ceil(threads);
++        // threads take small blocks as they finish: lookahead samples differ widely in cost, and with fixed shares
++        // every round waited for the slowest
++        let block = if deep { 1 } else { 16 };
++        let next = std::sync::atomic::AtomicUsize::new(0);
+         std::thread::scope(|s| {
+-            let hs: Vec<_> = work
+-                .chunks(chunk)
+-                .enumerate()
+-                .map(|(ti, w)| {
+-                    let pair = &pair;
+-                    let cost = &cost;
+-                    let crn_rng = &crn_rng;
++            let hs: Vec<_> = (0..threads)
++                .map(|_| {
++                    let (pair, cost, crn_rng, next) = (&pair, &cost, &crn_rng, &next);
+                     s.spawn(move || {
+-                        let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40));
+-                        w.iter().map(|&(idx, k)| {
+-                            let (d, a, c) = pair(idx);
+-                            let (v, n) = if crn {
+-                                sample_pair_r(d, a, c, &mut crn_rng(k, deep), deep, p.rollout)
+-                            } else {
+-                                sample_pair_r(d, a, c, &mut rng, deep, p.rollout)
+-                            };
+-                            cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
+-                            (idx, v)
+-                        }).collect::<Vec<_>>()
++                        let mut out = vec![];
++                        loop {
++                            let at = next.fetch_add(block, std::sync::atomic::Ordering::Relaxed);
++                            if at >= work.len() {
++                                return out;
++                            }
++                            // the stream follows the block, not the thread: a seed gives the same samples however
++                            // the threads share them out
++                            let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((at as u64 + 1) << 32));
++                            for &(idx, k) in &work[at..(at + block).min(work.len())] {
++                                let (d, a, c) = pair(idx);
++                                let (v, n) = if crn {
++                                    sample_pair_r(d, a, c, &mut crn_rng(k, deep), deep, p.rollout)
++                                } else {
++                                    sample_pair_r(d, a, c, &mut rng, deep, p.rollout)
++                                };
++                                cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
++                                out.push((idx, v));
++                            }
++                        }
+                     })
+                 })
+                 .collect();
+@@ -737,8 +745,11 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra:
+                 (threads * 64).min(n)
+             } else if p.rollout > 0 {
+                 (threads * 48).min(n)
++            } else if threads > 1 {
++                // several each, so that no thread waits long for the others before the next solve
++                (threads * 4).min(n)
+             } else {
+-                (threads * 2).min(n)
++                2.min(n)
+             };
+             pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
+             let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
