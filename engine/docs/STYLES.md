@@ -21,6 +21,14 @@ simulator sweep: `--sim DIR`).
 | Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
 | Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
 
+Update, Dec 21 later (1,273 games of v1.2 and pilots, 1,655 on the ladder in all; most new games are the combo
+campaign's Team S with v1.2 greedy, 130-120, and lookahead, 113-92): against an equal-rated opponent, v1.2
+aggressive 70%, minimax 70%, lookahead 65%, greedy 62%, cautious 61%, erratic 53%; pilots lookahead 42%, greedy
+40%, erratic 39%, minimax 36%, aggressive 34%, cautious 30%. The order hasn't moved. Every team's best is still open:
+Team S, at 711 games, puts aggressive first at P(best) 59% (5-0 so far), minimax second at 30% (3-3). Greedy and
+lookahead, the two styles with hundreds of Team S games, read 53% and 56% there. The campaign's 250 games per combo
+will settle Team S's aggressive and minimax cells, which now have five and six games.
+
 Update, Dec 21 (774 games of v1.2 and pilots; `--version pilots+1.2`): against an equal-rated opponent, v1.2
 aggressive 70%, minimax 70%, lookahead 66%, greedy 64%, cautious 61%, erratic 53%; pilots lookahead 42%, erratic
 39%, greedy 38%, minimax 36%, aggressive 34%, cautious 30%. Every team's best is still open (P(best) 28-52%;

@@ -459,6 +459,24 @@ thread_local! {
     pub static STALL_BONUS: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
     /// A player's own tree prior weight (arena spec `tp=X`, `mcts::MctsParams::prior`), over $VGC_TREE_PRIOR.
     pub static TREE_PRIOR: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
+    /// A player's own endgame threshold (arena spec `te=N`), over $VGC_TREE_END.
+    pub static TREE_END: std::cell::Cell<Option<u8>> = const { std::cell::Cell::new(None) };
+}
+
+/// Endgames only: the lookahead tree to the battle's end when this many Pokémon or fewer are left, both sides
+/// together (arena spec `te=N`, over $VGC_TREE_END; 0, the default, never). Against people's real replies the tree
+/// gains nothing over the whole game but does in endgames (docs/ENGINE.md, Dec 21).
+pub fn tree_end() -> u8 {
+    if let Some(x) = TREE_END.with(|c| c.get()) {
+        return x;
+    }
+    static B: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
+    *B.get_or_init(|| std::env::var("VGC_TREE_END").ok().and_then(|x| x.parse().ok()).unwrap_or(0))
+}
+
+/// Pokémon left in the battle, both sides together.
+pub fn mons_left(b: &Battle) -> u8 {
+    b.sides.iter().map(|s| s.mons[..s.n as usize].iter().filter(|m| !m.fainted).count() as u8).sum()
 }
 
 fn tree_prior() -> f32 {
@@ -500,6 +518,13 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
 pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: &[Choice]) -> SearchResult {
     let t0 = Instant::now();
     let b = &dets[0];
+    let endgame;
+    let p = if p.tree_depth == 0 && tree_end() > 0 && mons_left(b) <= tree_end() {
+        endgame = SearchParams { tree_depth: 99, ..p.clone() };
+        &endgame
+    } else {
+        p
+    };
     let mut mine = candidates(b, side);
     for c in extra {
         if !mine.contains(c) {

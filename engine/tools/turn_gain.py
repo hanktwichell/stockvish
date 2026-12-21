@@ -23,6 +23,7 @@ def main():
     ap.add_argument('--weights', default=os.path.join(ROOT, 'data/candidates/vnet_v13.json'))
     ap.add_argument('--by', default='version', choices=['version', 'style', 'team'])
     ap.add_argument('--only', help='only games of this version (e.g. 1.2)')
+    ap.add_argument('--worst', type=int, default=0, help='also list the N turns that lost us the most value')
     a = ap.parse_args()
     meta = {}
     for f in glob.glob(os.path.join(a.games, '*.json')):
@@ -71,6 +72,18 @@ def main():
             nxt = l[i + 1][1] if i + 1 < len(l) else (1.0 if won else 0.0)
             k = 'last' if i + 1 == len(l) else (str(t) if t <= 4 else '5+')
             agg[k0][k].append(nxt - x)
+    if a.worst:
+        drops = []
+        for g, l in games.items():
+            for i, (t, x, won) in enumerate(l):
+                nxt = l[i + 1][1] if i + 1 < len(l) else (1.0 if won else 0.0)
+                drops.append((nxt - x, g, t, x, nxt, meta[g]['style'], meta[g]['team']))
+        drops.sort()
+        print('| game | turn | before | after | change | style | team |')
+        print('|---|---|---|---|---|---|---|')
+        for dv, g, t, x, nxt, st, tm in drops[:a.worst]:
+            print(f'| {g} | {t} | {x:.3f} | {nxt:.3f} | {dv:+.3f} | {st} | {tm} |')
+        print()
     cols = ['1', '2', '3', '4', '5+', 'last']
     print(f"| {a.by} | games | turn 1 value | won | play | " + ' | '.join(f'turn {c}' for c in cols) + ' |')
     print('|---' * (5 + len(cols)) + '|')

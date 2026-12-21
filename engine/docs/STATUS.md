@@ -54,9 +54,14 @@ Protect calibration, the Protect shrink (`sh=X`) and bonus (`sb=X`) knobs (both 
 against real replies: docs/ENGINE.md, Dec 21), and a sim check against the ladder logs. Nothing yet changes v1.2's
 decisions; what does goes into v1.3 and through the A/B before it plays.
 
-v1.3, proposed for freezing (Dec 21; docs/ENGINE.md has the measurements):
+v1.3, first frozen at cd05504 (Dec 21; merged to main as 5f80d4c; docs/ENGINE.md has the measurements). It goes on
+the ladder once v1.2 finishes its battle slate (the owner's call: the combo campaign, 40 team and style combos at 250
+games each, a combo dropped at 126 losses). Until then v1.3 keeps being refined (the owner, Dec 21: a change too
+small to measure on its own on the ladder joins v1.3 rather than making a v1.4; v1.4 is for the next real change,
+such as models retrained on v1.2's campaign). The endgame tree (`te=5`) is the first such addition, to be re-frozen
+once its Showdown-sim check is clean.
 - **Spec**: v1.2's with the v1.3 models:
-  `eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=FILE:pick=max:style=X`.
+  `eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=FILE:pick=max:style=X:te=5`.
 - **Models**: the value net retrained on the forme-fixed records (`vnet_v13.json`: held-out M-D log loss 0.4475
   against 0.4496; +17 Elo engine against engine, 1,000 games, CI -5 to +38). The human model refit on the
   fixed records plus our ladder opponents' choices (`human_policy_v13f.json`, all 1,132 filled ladder games;
@@ -64,8 +69,11 @@ v1.3, proposed for freezing (Dec 21; docs/ENGINE.md has the measurements):
   39.4% against 37.9%; against real replies +0.002 a turn, not yet significant).
 - **Fixes in the engine and player**: an opponent's Mega keeps its Mega's ability (`position.rs`; live in v1.2),
   in-battle formes restored; a switch rejected for a hidden trap goes back to the engine (`engine_player.js`).
-- **Checked, not changed**: the lookahead tree to the battle's end (`t=99`, `tp=X`) is no better than the
-  two-turn lookahead, engine against engine or against real replies judged to the game's end. It stays off.
+- **Endgame search** (`te=5`): the lookahead tree to the battle's end once 5 or fewer Pokémon are left in all.
+  Over whole games the tree is no better than the two-turn lookahead (engine against engine, or against real
+  replies judged to the game's end), but in endgames it is: +0.0058 a position [+0.0006, +0.0110] on 1,950 ladder
+  endgame positions, about +1 point of win rate. Engine against engine level (296-304). The ladder binary had the
+  tree hard off before (0df576a).
 - **Gate**: the v1.3 models against v1.2's in Showdown's sim, closed sheets, our 11 teams, 1 s a move: 99-101
   (engine against engine, as expected; the gains are in reading people). 0 fallbacks, errors or timeouts in
   3,558 decisions. The ladder decides.

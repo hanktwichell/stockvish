@@ -362,6 +362,8 @@ pub struct SearchPlayer {
     pub stall: Option<f32>,
     /// Weight of the human policy as a prior in the lookahead tree's nodes (spec `tp=X`, `search::TREE_PRIOR`).
     pub tree_prior: Option<f32>,
+    /// The tree to the battle's end in endgames of this many Pokémon or fewer (spec `te=N`, `search::TREE_END`).
+    pub tree_end: Option<u8>,
     /// Its own human model (spec `hm=PATH`, `human::MODEL_OVERRIDE`).
     pub human_model: Option<&'static super::human::HumanModel>,
 }
@@ -399,11 +401,13 @@ impl Player for SearchPlayer {
         super::eval::MODEL.with(|m| m.set(self.model));
         super::STALL_BONUS.with(|c| c.set(self.stall));
         super::TREE_PRIOR.with(|c| c.set(self.tree_prior));
+        super::TREE_END.with(|c| c.set(self.tree_end));
         super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
         let r = search(b, side, &self.params);
         super::human::MODEL_OVERRIDE.with(|c| c.set(None));
         super::STALL_BONUS.with(|c| c.set(None));
         super::TREE_PRIOR.with(|c| c.set(None));
+        super::TREE_END.with(|c| c.set(None));
         super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
         super::eval::MODEL.with(|m| m.set(None));
         let ch = match self.style {
@@ -621,6 +625,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 style: parts.iter().find_map(|p| p.strip_prefix("st=")).and_then(super::style::Style::parse),
                 stall: parts.iter().find_map(|p| p.strip_prefix("sb=").and_then(|x| x.parse().ok())),
                 tree_prior: parts.iter().find_map(|p| p.strip_prefix("tp=").and_then(|x| x.parse().ok())),
+                tree_end: parts.iter().find_map(|p| p.strip_prefix("te=").and_then(|x| x.parse().ok())),
                 human_model: parts.iter().find_map(|p| p.strip_prefix("hm=")).map(|p| super::human::load_model(p).expect("human model file")),
             })
         }
