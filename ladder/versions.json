@@ -37,7 +37,7 @@
   {
    "version": "1.2",
    "start": "2026-12-20T21:31:32Z",
-   "end": null,
+   "end": "2026-12-21T07:12:00Z",
    "accounts": [
     "Stockvishy",
     "Stockvish 1.0"
@@ -63,7 +63,7 @@
    "team": "rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck",
    "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious",
    "evidence": "Engine agent: each style against the teambuilder's version of the same style in Showdown's simulator (closed sheets, 40 games): cautious 34-6, erratic 34-6, lookahead 31-9, aggressive 30-10, greedy 29-11, minimax 25-15. greedy (v1.2) against 1.1's candidate on four repeat opponents: 148-52 against 136-64. Local check: 5-1 against the harness heuristic, 0 fallbacks",
-   "notes": "Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped.",
+   "notes": "Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped. Stopped at 07:12 UTC Dec 21 (the owner: go to v1.3 now; v1.2 may come back later). Its slate got to Team S greedy (250, 130-120), Team S lookahead (214 of 250) and the added Mega Gengar / Incineroar Perish trap greedy (unviable, 123-126).",
    "target": {
     "perTeam": 1500,
     "perCell": 250,
@@ -72,9 +72,11 @@
   },
   {
    "version": "1.3",
-   "start": null,
+   "start": "2026-12-21T07:12:04Z",
    "end": null,
-   "accounts": [],
+   "accounts": [
+    "Stockvishy"
+   ],
    "engine": "b91ef07",
    "player": "v1.2's six engine-backed play styles with the v1.3 models and an endgame search: the value net vnet_v13, a human model refit with our ladder opponents' choices (human_policy_v13f), and once 5 or fewer Pokémon are left in total, a lookahead to the battle's end (te=5). Memory of opponents carries over from v1.2 (kept local)",
    "arms": {
@@ -93,14 +95,14 @@
     "cautious": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=MEM:style=cautious:te=5",
     "erratic": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=MEM:style=erratic:te=5"
    },
-   "team": "the teams and styles v1.2's slate played: the added Mega Gengar / Incineroar Perish trap, then the 11-team rotation's combos in order",
+   "team": "every team: Mega Floette Goodstuff first, then Mega Floette + Mega Garchomp-Z (Dragapult), then the rest of the 11-team rotation in order, then the Mega Gengar / Incineroar Perish trap (teamfiles order in the ladder notes)",
    "settings": "Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious",
    "evidence": "Engine agent: value net held-out M-D log loss 0.4475 against 0.4496, +17 Elo engine against engine (1,000 games, CI -5 to +38). Human model on held-out ladder games: log loss 1.601 against 1.623, top-1 39.4% against 37.9%. v1.3 models against v1.2's in Showdown's sim: 99-101 (200 games). Endgame search against real ladder replies judged by playouts: +0.0058 a position [+0.0006, +0.0110] on 1,950 endgame positions (about +1 point of win rate against people); te=5 against v1.3 in Showdown's sim 97-103, 0 fallbacks or errors. Local check: 2-0 against the harness heuristic, 14 of 14 decisions from the engine",
-   "notes": "Frozen at b91ef07 (the ladder client carries v1.2's search watchdog and --team-block patches). The owner: v1.3 starts when v1.2's slate is done and plays every combo v1.2's slate played, all six styles, 250 games each, unviable at 126 losses.",
+   "notes": "Frozen at b91ef07 (the ladder client carries v1.2's search watchdog and --team-block patches). The owner, 07:11 UTC Dec 21: v1.2 stops, v1.3 starts now; 200 games of every team × style combo, starting with Mega Floette Goodstuff; the two-Mega Garchomp-Z Floette team joins the circuit. A combo that loses 101 games before 200 is marked unviable and dropped.",
    "target": {
-    "perTeam": 1500,
-    "perCell": 250,
-    "unviableLosses": 126
+    "perTeam": 1200,
+    "perCell": 200,
+    "unviableLosses": 101
    }
   },
   {
