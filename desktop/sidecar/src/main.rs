@@ -11,6 +11,11 @@ use serde_json::{json, Value};
 use std::io::{BufRead, Write};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
+// The search allocates in every simulated turn, from all threads at once, where Windows' own allocator is slow.
+#[cfg(windows)]
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 /// How far the search leans on the human-habits model: what `engine/src/wasm.rs` uses.
 const HUMAN: f32 = 0.9;
 
