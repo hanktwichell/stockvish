@@ -900,8 +900,8 @@ See the log at the end of this file.
     opponent model: people protect the Pokémon the engine attacks (33% against the model's 18%, the v1.2 note above),
     because they read an engine that, unlike the average player the prior describes, attacks the obvious target.
   - **The review's losses under 15 points are mostly noise.** By the size of the review's loss (both samples, after
-    the drift above): our choices with a loss of 7-15 points were followed by 1-2 points less than our other turns,
-    15-30 points by 3-5, 30 or more by 28-39 (as called). The opponent's of 7-30 points by nothing, 30 or more by 6
+    the drift above): our choices with a loss of 7-15 points were followed by 0-2 points less than our other turns,
+    15-30 points by 5-7, 30 or more by 28-39 (as called). The opponent's of 7-30 points by nothing, 30 or more by 6
     (against 40 called). The search's best value is the largest of ~50 noisy ones, so the best minus the played is
     biased up. For the review tool: a "mistake" (7) or "inaccuracy" (3) is not evidence on its own; 30 or more on our
     side is.
