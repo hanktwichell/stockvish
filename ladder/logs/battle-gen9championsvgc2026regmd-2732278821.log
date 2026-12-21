@@ -1,0 +1,162 @@
+|t:|1797846186
+|gametype|doubles
+|player|p1|Opponent|102|1796
+|player|p2|Stockvishy|266|1584
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797846217
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1797846230
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797846245
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|81/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Sneasler|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|57/183
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|upkeep
+|turn|3
+|
+|t:|1797846259
+|switch|p2b: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Sneasler|Dire Claw|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|15/173
+|-status|p2b: Floette|par
+|
+|upkeep
+|turn|4
+|
+|t:|1797846273
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|75/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|upkeep
+|
+|t:|1797846275
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|5
+|
+|t:|1797846287
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|64/100
+|move|p1a: Sneasler|Dire Claw|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Kingambit|54/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797846290
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797846296
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|22/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p1a: Sneasler|flinch
+|
+|-heal|p1a: Sneasler|28/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|60/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797846304
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|94/204
+|-damage|p1b: Kingambit|50/100g|[from] item: Life Orb
+|
+|-heal|p2a: Rillaboom|106/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797846306
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|turn|8
+|
+|t:|1797846308
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

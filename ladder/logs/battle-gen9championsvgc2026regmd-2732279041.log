@@ -1,0 +1,218 @@
+|t:|1797846240
+|gametype|doubles
+|player|p1|Stockvishy|266|1525
+|player|p2|Opponent|scientist-gen4dp|1464
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1797846269
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797846281
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1b: Garchomp|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Garchomp|172/183|[from] Sandstorm
+|-damage|p1a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797846292
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|move|p1b: Garchomp|Earth Power|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|63/100
+|-damage|p1a: Rillaboom|184/204|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Garchomp|161/183|[from] Sandstorm
+|-damage|p2a: Dragapult|57/100|[from] Sandstorm
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|172/204|[from] Sandstorm
+|-heal|p2a: Dragapult|63/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|184/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797846304
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Garchomp|Draco Meteor|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|-unboost|p1b: Garchomp|spa|2
+|faint|p2a: Dragapult
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|65/100
+|-damage|p1a: Rillaboom|166/204|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|59/100|[from] Sandstorm
+|-damage|p1b: Garchomp|150/183|[from] Sandstorm
+|-damage|p1a: Rillaboom|154/204|[from] Sandstorm
+|-heal|p1a: Rillaboom|166/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797846305
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|turn|4
+|
+|t:|1797846316
+|move|p1a: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|44/100
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|15/100|[from] Recoil
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1b: Garchomp|Power Gem|p2b: Staraptor
+|-damage|p2b: Staraptor|1/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p1b: Garchomp|139/183|[from] Sandstorm
+|faint|p2b: Staraptor
+|upkeep
+|
+|t:|1797846318
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797846330
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797846342
+|move|p2a: Tyranitar|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-crit|p1b: Garchomp
+|-damage|p1a: Sneasler|149/187
+|-damage|p1b: Garchomp|6/183
+|move|p2b: Excadrill|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Garchomp|Power Gem|p2b: Excadrill
+|-resisted|p2b: Excadrill|2
+|-damage|p2b: Excadrill|95/100
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797846342
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|7
+|
+|t:|1797846354
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Garchomp|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797846366
+|move|p1b: Garchomp|Earth Power|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|69/100
+|move|p1a: Basculegion|Wave Crash|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Basculegion|160/205|[from] Recoil
+|move|p2b: Excadrill|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|33/205
+|
+|upkeep
+|turn|9
+|
+|t:|1797846378
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Garchomp|Power Gem|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797846390
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1a: Basculegion|0 fnt|[from] Recoil
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

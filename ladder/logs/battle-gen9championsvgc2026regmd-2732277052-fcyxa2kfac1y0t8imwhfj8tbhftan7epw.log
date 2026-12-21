@@ -1,0 +1,180 @@
+|t:|1797845754
+|gametype|doubles
+|player|p1|Stockvishy|266|1475
+|player|p2|Opponent|acetrainerf|1371
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797845815
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Armarouge|Armarouge, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1797845842
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Armarouge|Expanding Force|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Basculegion|76/205
+|
+|upkeep
+|turn|2
+|
+|t:|1797845869
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Basculegion|Flip Turn|p2b: Indeedee
+|-damage|p2b: Indeedee|66/100
+|
+|t:|1797845871
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Armarouge|Expanding Force|p1a: Floette
+|-crit|p1a: Floette
+|-damage|p1a: Floette|94/173
+|
+|-heal|p1a: Floette|104/173|[from] Grassy Terrain
+|-heal|p2b: Indeedee|72/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797845889
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|88/100
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Armarouge|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|83/173
+|-damage|p1b: Rillaboom|90/204
+|
+|-heal|p1a: Floette|93/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|102/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797845917
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Double-Edge|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Salamence|73/100|[from] Recoil
+|move|p2a: Armarouge|Heat Wave|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1797845919
+|switch|p1a: Basculegion|Basculegion, L50, M|76/205
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797845935
+|move|p2a: Armarouge|Protect|p2a: Armarouge
+|-singleturn|p2a: Armarouge|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|41/100
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-heal|p1a: Basculegion|88/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797845950
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|6
+|
+|t:|1797845959
+|move|p2b: Primarina|Aqua Jet|p2a: Armarouge
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|83/100
+|-ability|p2a: Armarouge|Weak Armor|boost
+|-unboost|p2a: Armarouge|def|1
+|-boost|p2a: Armarouge|spe|2
+|-enditem|p2a: Armarouge|Weakness Policy
+|-boost|p2a: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p2a: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p1b: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|13/100
+|move|p2a: Armarouge|Stored Power|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2a: Armarouge|88/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|19/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797845970
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Armarouge|Stored Power|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Primarina|Moonblast|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797845974
+|move|p1b: Sneasler|Rock Slide|p2a: Armarouge|[spread] p2a,p2b
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|33/100
+|-damage|p2b: Primarina|0 fnt
+|-ability|p2a: Armarouge|Weak Armor|boost
+|-unboost|p2a: Armarouge|def|1
+|-boost|p2a: Armarouge|spe|2
+|faint|p2b: Primarina
+|move|p2a: Armarouge|Stored Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Opponent
