@@ -156,6 +156,10 @@ async function waitForServer() {
     assert.equal(await page.evaluate(() => JSON.stringify(S.board)), boardBefore, 'Back after practice');
     await page.evaluate(() => { S.practice = false; S.coach = false; localStorage.removeItem('vgc.coach'); });
 
+    // Sprites: a hyphen inside a name isn't a forme.
+    assert.deepEqual(await page.evaluate(() => ['Kommo-o', 'Ho-Oh', 'Chien-Pao', 'Porygon-Z', 'Nidoran-F', 'Charizard-Mega-Y', 'Basculegion-F']
+      .map(n => showdownSprite(n).match(/gen5\/(.+?)\.png/)[1])), ['kommoo', 'hooh', 'chienpao', 'porygonz', 'nidoranf', 'charizard-megay', 'basculegion-f'], 'sprite ids');
+
     // Speed tiers: both teams and the metagame, re-sorted for Trick Room.
     await page.click('#speed-wrap > summary');
     await page.waitForSelector('#speed-tiers .speed-table');

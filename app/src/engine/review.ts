@@ -21,20 +21,10 @@ import { rustBoardRanking, type RustEngine } from './rust-search.ts';
 export type Grade = 'best' | 'excellent' | 'good' | 'inaccuracy' | 'mistake' | 'blunder';
 export const GRADE_LIMITS: [Grade, number][] = [['excellent', 0.75], ['good', 2], ['inaccuracy', 4.5], ['mistake', 9], ['blunder', Infinity]];
 /**
- * The Rust engine's review is in win-chance points, and the Engine project measured how much of its losses show up in
- * the games that followed (engine/docs/ENGINE.md, Dec 21): under 15 points mostly noise (its best is the max of ~50
- * noisy values, so best minus played is biased up), 15-30 a few points, 30 or more about as called. So under 15 is at
- * worst an Inaccuracy, and only 30+ is a Blunder.
+ * The Rust engine's losses are win-chance points, so they get the Engine project's own cut-offs (engine/src/review.rs):
+ * an Inaccuracy from 3 points, a Mistake from 7, a Blunder from 15. The coach in web/app.js uses the same ones.
  */
-export const RUST_GRADE_LIMITS: [Grade, number][] = [['excellent', 3], ['good', 7], ['inaccuracy', 15], ['mistake', 30], ['blunder', Infinity]];
-/**
- * The same study: the engine prices a human's Protect or switch as an 11-12 point loss on average, and none of it
- * shows up in the games. A play with a Protect-type move or a switch gets this many points back before grading.
- */
-export const RUST_DEFENSIVE_ALLOWANCE = 10;
-const DEFENSIVE = /: (?:Protect|Detect|Spiky Shield|King's Shield|Baneful Bunker|Silk Trap|Burning Bulwark|Obstruct)\b|: switch to /;
-/** Does this play (one label per Pokémon) protect or switch? */
-export const isDefensive = (labels: string[]) => labels.some(l => DEFENSIVE.test(l));
+export const RUST_GRADE_LIMITS: [Grade, number][] = [['excellent', 0.75], ['good', 2.99], ['inaccuracy', 6.99], ['mistake', 14.99], ['blunder', Infinity]];
 
 export interface ReviewTurn {
   turn: number;
@@ -45,8 +35,6 @@ export interface ReviewTurn {
   engineScore?: number;
   playedScore?: number;
   regret?: number;
-  /** Points given back before grading (Rust engine: a Protect or switch, see RUST_DEFENSIVE_ALLOWANCE). */
-  allowance?: number;
   rank?: number;
   grade?: Grade;
   /** Why this turn wasn't graded. */
@@ -116,12 +104,7 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
       entry.regret = Math.max(0, Math.round((best.score - mine.score) * 10) / 10);
       // In a decided position (both plays clearly winning or clearly losing) a slip matters less.
       const decided = (best.score >= 75 && mine.score >= 75) || (best.score <= 25 && mine.score <= 25);
-      let graded = entry.regret;
-      if (rust && isDefensive(mine.labels) && graded > 0) {
-        entry.allowance = Math.min(graded, RUST_DEFENSIVE_ALLOWANCE);
-        graded -= entry.allowance;
-      }
-      entry.grade = gradeOf(decided ? graded / 2 : graded, mine.rank, mine.mix, rust ? RUST_GRADE_LIMITS : GRADE_LIMITS);
+      entry.grade = gradeOf(decided ? entry.regret / 2 : entry.regret, mine.rank, mine.mix, rust ? RUST_GRADE_LIMITS : GRADE_LIMITS);
       counts[entry.grade]++;
     } catch (e: any) {
       entry.skipped = `Search failed: ${e.message}`;

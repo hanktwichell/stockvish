@@ -65,13 +65,31 @@ function recentMonths(): string[] {
   return out;
 }
 
-/** File names and sizes in a month's chaos directory (cached for a day). */
+/** After a listing can't be fetched, don't try the network for the next ones (each try takes seconds). */
+let offlineUntil = 0;
+let offlineError: Error | null = null;
+
+/**
+ * File names and sizes in a month's chaos directory (cached for a day). With no network, an old
+ * saved listing is used, and a month that was never saved is skipped.
+ */
 async function monthListing(month: string): Promise<Map<string, number> | null> {
   const p = cachePath('listings-v2', `${month}.json`);
   if (existsSync(p) && Date.now() - statSync(p).mtimeMs < 24 * 3600e3) {
     return new Map(JSON.parse(readFileSync(p, 'utf8')));
   }
-  const html = await fetchText(`${STATS_URL}${month}/chaos/`);
+  const saved = () => existsSync(p) ? new Map<string, number>(JSON.parse(readFileSync(p, 'utf8'))) : null;
+  if (Date.now() < offlineUntil) return saved();
+  let html: string | null;
+  try {
+    html = await fetchText(`${STATS_URL}${month}/chaos/`);
+    offlineError = null;
+  } catch (e) {
+    offlineUntil = Date.now() + 60_000;
+    offlineError = e as Error;
+    console.warn(`${offlineError.message}. Using the usage stats saved on this computer.`);
+    return saved();
+  }
   if (html === null) return null;
   const files = [...html.matchAll(/href="([^"]+\.json)">[^<]*<\/a>\s+\S+\s+\S+\s+(\d+)/g)].map(m => [m[1], Number(m[2])] as [string, number]);
   writeFileSync(p, JSON.stringify(files));
@@ -158,6 +176,8 @@ async function loadUsageUncached(formatId: string): Promise<UsageData | null> {
     const data = await loadStatsFor(format.id, sib.statsIds);
     if (data) return { ...data, borrowedFrom: sib.name };
   }
+  // Nothing saved and no network: say so, rather than "no stats for this regulation".
+  if (offlineError) throw offlineError;
   return null;
 }
 
