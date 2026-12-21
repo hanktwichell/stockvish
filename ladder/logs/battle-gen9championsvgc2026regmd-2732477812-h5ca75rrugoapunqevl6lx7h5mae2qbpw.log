@@ -1,0 +1,218 @@
+|t:|1797879901
+|gametype|doubles
+|player|p1|Opponent|101|1395
+|player|p2|Stockvishy|266|1518
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Droopy, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Scovillain, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797879995
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|1
+|
+|t:|1797880050
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|75/100
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-status|p1a: Dondozo|brn
+|move|p1a: Dondozo|Wave Crash|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|79/165
+|-damage|p1a: Dondozo|62/100 brn|[from] Recoil
+|-damage|p1a: Dondozo|53/100 brn|[from] item: Life Orb
+|
+|-damage|p1a: Dondozo|47/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797880105
+|move|p2b: Garchomp|Earth Power|p1a: Dondozo
+|-damage|p1a: Dondozo|31/100 brn
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-fail|p1a: Dondozo|brn
+|move|p1a: Dondozo|Wave Crash|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|110/183
+|-damage|p1a: Dondozo|21/100 brn|[from] Recoil
+|-damage|p1a: Dondozo|11/100 brn|[from] item: Life Orb
+|
+|-damage|p1a: Dondozo|5/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797880160
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Dragapult|Shadow Ball|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2a: Dragapult|63/165|[from] item: Life Orb
+|
+|-heal|p2a: Dragapult|73/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797880215
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797880254
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Tatsugiri|Tatsugiri-Droopy-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Dragapult|Draco Meteor|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|
+|-heal|p2a: Dragapult|83/165|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797880282
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Dragapult|Draco Meteor|p1b: Tatsugiri|[miss]
+|-miss|p2a: Dragapult|p1b: Tatsugiri
+|move|p1b: Tatsugiri|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Tatsugiri|spa|2
+|faint|p2b: Sneasler
+|
+|-heal|p2a: Dragapult|93/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797880284
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, M|110/183
+|turn|6
+|
+|t:|1797880295
+|move|p2b: Garchomp|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|37/100
+|move|p2a: Dragapult|Draco Meteor|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1b: Tatsugiri
+|-damage|p2a: Dragapult|77/165|[from] item: Life Orb
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p2a: Dragapult|87/165|[from] Grassy Terrain
+|-heal|p1a: Kingambit|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797880298
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|7
+|
+|t:|1797880312
+|move|p1a: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Sneasler
+|-status|p1b: Sneasler|brn
+|move|p1b: Sneasler|Poison Jab|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|65/165
+|-status|p2a: Dragapult|psn
+|
+|-heal|p2a: Dragapult|75/165 psn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|48/100|[from] Grassy Terrain
+|-damage|p2a: Dragapult|55/165 psn|[from] psn
+|-damage|p1b: Sneasler|94/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797880312
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1797880326
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|67/100 brn
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|cant|p1b: Sneasler|flinch
+|
+|-heal|p2a: Dragapult|65/165 psn|[from] Grassy Terrain
+|-heal|p1b: Sneasler|73/100 brn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|54/100|[from] Grassy Terrain
+|-damage|p2a: Dragapult|45/165 psn|[from] psn
+|-damage|p1b: Sneasler|67/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797880335
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-status|p1a: Kingambit|brn
+|move|p1b: Sneasler|Poison Jab|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|122/204
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2a: Dragapult|55/165 psn|[from] Grassy Terrain
+|-heal|p1b: Sneasler|73/100 brn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|134/204|[from] Grassy Terrain
+|-damage|p2a: Dragapult|35/165 psn|[from] psn
+|-damage|p1b: Sneasler|67/100 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797880340
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|34/100 brn
+|move|p2a: Dragapult|Draco Meteor|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1b: Sneasler
+|-damage|p2a: Dragapult|19/165 psn|[from] item: Life Orb
+|
+|win|Stockvishy
