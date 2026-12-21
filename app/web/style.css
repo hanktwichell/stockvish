@@ -268,3 +268,12 @@ button.link { background: none; border: none; color: #8fb3cc; padding: 0 4px; cu
   body.print-plan .plan-actions { display: none; }
   body.print-plan .game-plan td, body.print-plan .game-plan th { border-color: #999; }
 }
+
+/* Analysis board: play a turn */
+.play-panel { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0; }
+.play-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.play-grid label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+.play-select { width: 100%; }
+.play-log { margin: 8px 0; padding-left: 22px; font-size: 13px; }
+.play-log li.sub { list-style: none; margin-left: 14px; color: var(--muted); }
+@media (max-width: 700px) { .play-grid { grid-template-columns: 1fr; } }

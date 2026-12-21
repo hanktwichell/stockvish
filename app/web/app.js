@@ -116,6 +116,8 @@ async function init() {
   $('#player-name').addEventListener('keydown', e => { if (e.key === 'Enter') reviewPlayer(); });
   $('#player-name').value = localStorage.getItem('vgc.player') || '';
   $('#next-turn').addEventListener('click', nextTurn);
+  $('#play-turn').addEventListener('click', openPlayPanel);
+  $('#board-back').addEventListener('click', boardBack);
   $('#share-position').addEventListener('click', sharePosition);
   $$('[data-record]').forEach(b => b.addEventListener('click', () => recordBoardGame(b.dataset.record)));
   $('#compare-engines').addEventListener('click', compareEngines);
@@ -781,6 +783,9 @@ async function applyReplayTurn() {
     };
   };
   S.board = { turn: snap.turn, leadTurn: false, field: snap.field, mine: sideBoard(snap.sides[me], S.my.team, true), opp: sideBoard(snap.sides[opp], S.opp.team, false) };
+  S.boardHistory = [];
+  $('#board-back').classList.add('hidden');
+  $('#play-panel').classList.add('hidden');
   S.board.fromReplay = { turn: snap.turn, actions: snap.actions[me], player: r.players[me] };
   const lead = side => r.turns[0].sides[side].mons.filter(m => m.slot !== null).sort((a, b) => a.slot - b.slot).map(m => m.species);
   S.board.leads = { mine: lead(me), opp: lead(opp) };
@@ -1176,6 +1181,9 @@ function startBoard(pick, oppPick) {
     mine: { mons: mine, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 },
     opp: { mons: opp, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 } };
   S.board.leads = { mine: actives(mine), opp: actives(opp) };
+  S.boardHistory = [];
+  $('#board-back')?.classList.add('hidden');
+  $('#play-panel')?.classList.add('hidden');
   $('#board-card').classList.remove('hidden');
   renderBoard();
   $('#board-card').scrollIntoView({ behavior: 'smooth' });
@@ -1335,6 +1343,7 @@ function setPosition(side, i, pos) {
     m.notFirstTurn = false;
   } else if (pos === 'B') {
     m.slot = null;
+    delete m.lockedMove;
     m.brought = side === 'mine' ? true : undefined;
   } else {
     m.slot = null;
@@ -1342,6 +1351,115 @@ function setPosition(side, i, pos) {
   }
   if (S.board.turn === 1) S.board.leads = { mine: actives(S.board.mine.mons), opp: actives(S.board.opp.mons) };
   renderBoard();
+}
+
+/* ---------------- analysis board: play a turn ---------------- */
+
+const boardKey = () => JSON.stringify(engineBoard());
+const optLabel = o => o.labels.join(' / ');
+
+/** Open the play-a-turn panel: both sides' legal plays, with the engine's pick and predicted reply first. */
+async function openPlayPanel() {
+  const box = $('#play-panel');
+  box.classList.remove('hidden');
+  box.innerHTML = '<p class="muted small">Listing the plays…</p>';
+  let opts;
+  try { opts = await api('/api/turn-options', { board: engineBoard() }); } catch (e) { box.innerHTML = `<p class="error small">${esc(e.message)}</p>`; return; }
+  const last = S.lastPlays && S.lastPlays.key === boardKey() ? S.lastPlays : null;
+  const pickIdx = (list, labels) => (labels ? Math.max(0, list.findIndex(o => optLabel(o) === labels.join(' / '))) : 0);
+  const select = (id, list, sel) => `<select id="${id}" class="play-select">${list.map((o, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(optLabel(o))}</option>`).join('')}</select>`;
+  S.play = { opts, seed: 1, switches: [] };
+  box.innerHTML = `<div class="play-grid">
+      <label>Your play ${select('play-mine', opts.mine, pickIdx(opts.mine, last?.mine))}</label>
+      <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp))}</label>
+    </div>
+    <div class="row"><button class="primary" id="play-go">Play this turn</button>
+      <span class="muted small">${last ? 'Preselected: the engine’s pick and its likeliest reply. ' : 'Run “Find best move” first to preselect the engine’s pick. '}${S.sheets === 'closed' ? 'Their sets are the likeliest from usage stats.' : ''}</span></div>
+    <div id="play-out"></div>`;
+  $('#play-go').addEventListener('click', () => { S.play.seed = 1; S.play.switches = []; runPlay(); });
+}
+
+async function runPlay() {
+  const P = S.play;
+  const mine = P.opts.mine[Number($('#play-mine').value)], opp = P.opts.opp[Number($('#play-opp').value)];
+  const out = $('#play-out');
+  out.innerHTML = '<p class="muted small">Playing…</p>';
+  let r;
+  try { r = await api('/api/play-turn', { board: engineBoard(), mine: mine.choice, opp: opp.choice, seed: P.seed, switches: P.switches }); } catch (e) { out.innerHTML = `<p class="error small">${esc(e.message)}</p>`; return; }
+  const events = `<ul class="play-log">${r.events.map(e => `<li class="${/^\s/.test(e) ? 'sub' : ''}">${esc(e.trim())}</li>`).join('')}</ul>`;
+  if (r.pending) {
+    const pk = (side, list) => list ? `<label>${side === 'mine' ? 'You send in' : 'They send in'} <select data-switch="${side}">${list.map(o => `<option value="${esc(o.choice)}">${esc(o.labels.join(', ') || 'nothing')}</option>`).join('')}</select></label>` : '';
+    out.innerHTML = `${events}<div class="notice small"><b>${r.pending.endOfTurn ? 'Replace the fainted Pokémon' : 'Switch in the middle of the turn'}:</b>
+      ${pk('mine', r.pending.mine)} ${pk('opp', r.pending.opp)} <button class="small primary" id="play-switch">Continue</button></div>`;
+    $('#play-switch').addEventListener('click', () => {
+      P.switches = [...P.switches.slice(0, r.pending.stage), { mine: $('[data-switch=mine]', out)?.value, opp: $('[data-switch=opp]', out)?.value }];
+      runPlay();
+    });
+    return;
+  }
+  // The turn is complete: the board moves on (the old one is kept for Back).
+  (S.boardHistory ||= []).push(JSON.stringify(S.board));
+  applyEngineBoard(r.board);
+  const result = r.winner ? `<p class="recommend">${r.winner === 'mine' ? 'You win.' : r.winner === 'opp' ? 'They win.' : 'Draw.'}</p>` : '';
+  $('#play-panel').innerHTML = `<h3>Turn ${r.board.turn - 1}: ${esc(optLabel(mine))} <span class="muted">vs</span> ${esc(optLabel(opp))}</h3>${result}${events}
+    <div class="row"><button class="small" id="play-reroll" title="Undo this turn and play it again with other random rolls (damage, accuracy, speed ties, crits)">Same plays, other luck</button>
+      <button class="small" id="play-next">Play the next turn</button>
+      <span class="muted small">The board above is now after turn ${r.board.turn - 1}. Back undoes it.</span></div>`;
+  $('#play-reroll').addEventListener('click', async () => {
+    boardBack();
+    const seed = P.seed + 1;
+    await openPlayPanel();
+    $('#play-mine').value = String(P.opts.mine.indexOf(mine));
+    $('#play-opp').value = String(P.opts.opp.indexOf(opp));
+    S.play.seed = seed;
+    runPlay();
+  });
+  $('#play-next').addEventListener('click', openPlayPanel);
+}
+
+/** Put a board from the engine (play-turn) onto the page. */
+function applyEngineBoard(e) {
+  const b = S.board;
+  const side = key => {
+    const s = b[key], es = e[key];
+    for (const k of ['tailwind', 'reflect', 'lightScreen', 'auroraVeil']) s[k] = es[k] || 0;
+    s.mons = s.mons.map((old, i) => {
+      const x = es.mons[i];
+      const fx = { ...FX_DEFAULTS };
+      if (x.encore) { fx.encoreMove = x.encore.move; fx.encoreTurns = x.encore.turns; }
+      if (x.substituteHp) fx.subHp = x.substituteHp;
+      if (x.perishCount) fx.perish = x.perishCount;
+      if (x.taunted) fx.taunt = typeof x.taunted === 'number' ? x.taunted : 3;
+      if (x.disabled) { fx.disabledMove = x.disabled.move; fx.disabledTurns = x.disabled.turns; }
+      if (x.charging) { fx.chargingMove = x.charging.move; fx.chargingTarget = x.charging.target || 1; }
+      for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) fx[k] = !!x[k];
+      const m = {
+        ...old, hp: x.hp, status: x.status || '', boosts: x.boosts || {}, fainted: !!x.fainted, slot: x.slot ?? null, brought: x.brought,
+        itemConsumed: !!x.itemConsumed, mega: !!x.mega, tera: !!x.tera, protectedLastTurn: !!x.protectedLastTurn, notFirstTurn: !!x.notFirstTurn,
+        fx, showFx: fxCount(fx) > 0,
+        known: x.known ? { moves: x.known.moves || [], item: x.known.item || '', ability: x.known.ability || '' } : old.known,
+      };
+      if (x.lockedMove) m.lockedMove = x.lockedMove; else delete m.lockedMove;
+      return m;
+    });
+  };
+  side('mine');
+  side('opp');
+  b.field = { ...b.field, ...e.field };
+  b.turn = e.turn;
+  b.leadTurn = false;
+  delete b.fromReplay;
+  renderBoard();
+  $('#board-back').classList.remove('hidden');
+}
+
+function boardBack() {
+  const prev = S.boardHistory?.pop();
+  if (!prev) return;
+  S.board = JSON.parse(prev);
+  renderBoard();
+  $('#board-back').classList.toggle('hidden', !S.boardHistory.length);
+  $('#play-panel').classList.add('hidden');
 }
 
 function nextTurn() {
@@ -1391,6 +1509,7 @@ function engineBoard() {
       if (fx.disabledMove) out.disabled = { move: fx.disabledMove, turns: fx.disabledTurns || 4 };
       if (fx.chargingMove) out.charging = { move: fx.chargingMove, target: fx.chargingTarget || 1 };
       for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) if (fx[k]) out[k] = true;
+      if (m.lockedMove) out.lockedMove = m.lockedMove;
       if (key === 'mine' || S.sheets === 'open') out.set = team[m.idx];
       else out.known = { item: m.known.item || undefined, ability: m.known.ability || undefined, moves: m.known.moves };
       return out;
@@ -1759,6 +1878,7 @@ async function rustBestMove() {
   const rows = (r.values || []).map(([c, v]) => ({ c, labels: labelsOf(c), win: Math.round(v * 1000) / 10, mix: Math.round((mix.get(canonicalChoice(c)) || 0) * 1000) / 10 }))
     .sort((a, b) => (canonicalChoice(b.c) === chosen) - (canonicalChoice(a.c) === chosen) || b.win - a.win);
   const top = labelsOf(r.choice);
+  S.lastPlays = { key: boardKey(), mine: top, opp: oppTop[0]?.labels };
   const why = await whyLines(top);
   const pct = v => `${Math.round(v * 1000) / 10}%`;
   out.innerHTML = `<div class="card">
@@ -2029,6 +2149,9 @@ async function openSharedPosition(packed) {
   await parseMine();
   await parseOpp();
   S.board = pos.board;
+  S.boardHistory = [];
+  $('#board-back').classList.add('hidden');
+  $('#play-panel').classList.add('hidden');
   $('#board-card').classList.remove('hidden');
   showTab('battle');
   renderBoard();
@@ -2116,6 +2239,7 @@ async function bestMove() {
     r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value, policy: await humanPolicy() }, $('#move-progress'), $('#best-move'));
   } catch { return; }
   const top = r.best[0];
+  S.lastPlays = { key: boardKey(), mine: top.labels, opp: r.opponent?.[0]?.labels };
   const bar = v => `<span class="score-bar" style="width:${Math.max(2, v * 0.6)}px"></span>`;
   const why = await whyLines(top.labels);
   out.innerHTML = `<div class="card">

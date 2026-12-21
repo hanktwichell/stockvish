@@ -102,6 +102,28 @@ async function waitForServer() {
     console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
 
+    // Analysis board: play the engine's pick against its predicted reply, then step back.
+    const turnBefore = await page.locator('#turn').inputValue();
+    const boardBefore = await page.evaluate(() => JSON.stringify(S.board));
+    await page.click('#play-turn');
+    await page.waitForSelector('#play-go');
+    assert.match(await page.locator('#play-panel').innerText(), /Preselected: the engine/, 'play panel preselects the engine pick');
+    await page.click('#play-go');
+    for (let k = 0; k < 4; k++) {
+      await page.waitForSelector('#play-switch, #play-next, #play-out .error', { timeout: 60000 });
+      if (await page.locator('#play-out .error').count()) throw new Error(await page.locator('#play-out .error').innerText());
+      if (!(await page.locator('#play-switch').count())) break;
+      await page.click('#play-switch');
+      await page.waitForTimeout(300);
+    }
+    await page.waitForSelector('#play-next');
+    assert.equal(await page.locator('#turn').inputValue(), String(Number(turnBefore) + 1), 'board moved to the next turn');
+    const played = await page.locator('#play-panel .play-log li').count();
+    assert.ok(played >= 2, 'the turn has events');
+    console.log(`  play a turn: ${(await page.locator("#play-panel h3").innerText()).replace(/\s+/g, " ")} — ${played} events, e.g. ${(await page.locator('#play-panel .play-log li').first().innerText())}`);
+    await page.click('#board-back');
+    assert.equal(await page.evaluate(() => JSON.stringify(S.board)), boardBefore, 'Back restores the board exactly');
+
     // Speed tiers: both teams and the metagame, re-sorted for Trick Room.
     await page.click('#speed-wrap > summary');
     await page.waitForSelector('#speed-tiers .speed-table');
