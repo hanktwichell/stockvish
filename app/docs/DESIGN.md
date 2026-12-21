@@ -58,6 +58,7 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
   - Team preview: the four to bring as sprite chips (lead, then back), the win chance, **Start with this** and **Game plan**. The plan opens at the foot of the card and scrolls into view.
   - Best move: the play, the "why" lines, and the win chance as a large number.
 - **Picks in tables are chips.** Each Pokémon is a sprite + name that never splits across lines (`.pk`). The back two are muted, and on a phone their sprites hide and they stack.
+- **Opposing teams are sprite strips.** In the Team Finder cards ("Best into" and "Struggles into") and Test my team's "Every matchup", a team is its six sprites (names on hover), its win rate and its event label ("sampled from usage" when it has none). Six names in a pill were unreadable at a glance. The finder returns the structured `bestVs` / `worstVs` for this; the old `bestMatchups` strings stay for other callers.
 - **Nothing scrolls the page sideways.** Wide tables sit in a `.scroll-x` box. On a phone the matchup heat table keeps its row headers (sprites) pinned while it scrolls.
 - **Bench cards are compact.** Off the field a Pokémon has no stat changes, no Protect counter and no "first turn", so bench cards show only HP, status, Fainted, Item used and Mega. Moving a Pokémon to the bench clears those (as switching out does). This roughly halves the board's height.
 - **HP sliders are coloured** as in the games: green above half, yellow above a fifth, red below.

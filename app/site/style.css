@@ -82,7 +82,8 @@ span.sprite.missing { display: inline-block; vertical-align: middle; background:
 .back .pk .sprite { width: 32px; height: 24px; }
 .pick .plus { color: var(--muted); margin: 0 2px; }
 td.act { text-align: right; width: 1%; }
-tr:has(.pick) td { vertical-align: middle; }
+tr:has(.pick) td, tr:has(.pk) td, tr:has(.vs-mons) td { vertical-align: middle; }
+.pk b { font-weight: 600; }
 /* The recommendation at the top of a result card. */
 .callout { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 12px 14px; margin: 4px 0 12px; border: 1px solid #2f4d6e; border-left: 3px solid var(--accent); border-radius: 8px; background: rgba(79, 156, 255, .07); }
 .callout-main { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
@@ -93,6 +94,19 @@ tr:has(.pick) td { vertical-align: middle; }
 .callout .win { color: var(--text); font-size: 14px; }
 .callout-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .scroll-x { overflow-x: auto; max-width: 100%; }
+/* Finder cards: best and worst matchups as sprite strips. */
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 10px; }
+.vs-head { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.vs { display: flex; align-items: center; gap: 8px; padding: 2px 8px 2px 0; border-left: 3px solid var(--line); padding-left: 8px; margin: 3px 0; min-width: 0; }
+.vs.good { border-left-color: var(--good); }
+.vs.bad { border-left-color: var(--bad); }
+.vs-win { font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; font-size: 13px; }
+.vs.good .vs-win { color: #7fd69a; }
+.vs.bad .vs-win { color: #f08a8a; }
+.vs-mons { display: inline-flex; flex: none; }
+.vs-mons .sprite { width: 30px; height: 24px; }
+.vs-label { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-width: 900px) { .vs-grid { grid-template-columns: minmax(0, 1fr); } }
 .callout-move { align-items: flex-start; }
 .callout-move .recommend { margin: 2px 0 6px; font-size: 16px; line-height: 1.5; }
 .callout-move .why { margin: 0; }
@@ -258,6 +272,8 @@ select.small { padding: 3px 6px; font-size: 12px; }
   .board-actions { margin: 10px -12px 0; padding: 8px 12px; gap: 6px; }
   .board-actions button { padding: 6px 8px; }
   .callout-stat { text-align: left; }
+  .vs { flex-wrap: wrap; row-gap: 0; }
+  .vs-mons .sprite { width: 26px; height: 21px; }
   .callout-actions button { flex: 1; }
   .result-grid td, .result-grid th { padding: 6px 4px; }
   .result-grid .pick .sprite { width: 30px; height: 24px; }
