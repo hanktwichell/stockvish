@@ -224,7 +224,14 @@ const MEGA_STONE = (() => {
 	for (const sp of Dex.allSpecies()) if (sp.isMega && sp.requiredItem) out[toID(sp.name)] = sp.requiredItem;
 	return out;
 })();
-const baseOf = name => { const sp = Dex.species(name); return sp?.isMega ? sp.baseSpecies : sp?.name ?? name; };
+// A Mega's base form is the Pokémon its stone belongs to: Mega Floette comes from Floette-Eternal, which
+// differs from its listed baseSpecies (Floette, not in this format).
+export const baseOf = name => {
+	const sp = Dex.species(name);
+	if (!sp?.isMega) return sp?.name ?? name;
+	const user = Object.keys(Dex.item(sp.requiredItem)?.megaStone ?? {}).find(u => Dex.species(u));
+	return user ?? sp.baseSpecies;
+};
 
 /** A guessed set for an opponent's Pokémon: ladder usage, overridden by what the battle revealed. */
 export function guessSet(species, seen = {}) {

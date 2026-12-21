@@ -85,12 +85,12 @@ function synthRequest(lines, i, me, sets, brought, kind) {
 	return { active: active2, side, rqid: i };
 }
 
-export function* ladderCases(limit) {
+export function* ladderCases(limit, { rooms } = {}) {
 	const teams = ladderTeams();
 	const gamesDir = path.join(REPO, 'ladder/games');
 	if (!fs.existsSync(gamesDir)) return;
 	let n = 0;
-	const files = fs.readdirSync(gamesDir).filter(f => f.endsWith('.json')).sort();
+	const files = fs.readdirSync(gamesDir).filter(f => f.endsWith('.json') && (!rooms || rooms.some(r => f.includes(r)))).sort();
 	// spread across teams: every k-th game
 	const step = Math.max(1, Math.floor(files.length / limit));
 	for (let fi = 0; fi < files.length && n < limit; fi += step) {

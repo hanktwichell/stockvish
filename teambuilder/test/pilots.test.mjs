@@ -65,6 +65,28 @@ test('pilots play through opponent formes this simulator does not know', { timeo
 	}
 });
 
+// Opponents' Megas: every Mega's base form must be a Pokémon this simulator knows, or the opponent's
+// set cannot be built (Mega Floette's listed base is Floette, not in the format; its stone's user is
+// Floette-Eternal). Then the two ladder games where this broke cautious and minimax.
+test('every Mega resolves to a known base Pokémon', async () => {
+	const { baseOf, guessSet } = await import('../showdown/bridge.mjs');
+	const { Dex } = await import('../src/dex.mjs');
+	const bad = Dex.allSpecies().filter(sp => sp.isMega).map(sp => sp.name).filter(n => !Dex.species(guessSet(baseOf(n)).species));
+	assert.deepEqual(bad, []);
+});
+test('pilots play the ladder games with an opponent Mega Floette without falling back', { timeout: 300_000 }, async () => {
+	const cases = [...ladderCases(10, { rooms: ['2732105913', '2732114745'] })];
+	if (!cases.length) return; // those games are not in this checkout
+	for (const style of STYLES) {
+		const pilot = makePilot(style);
+		for (const c of cases) {
+			const choice = await pilot.choose(c.request, { team: c.team, log: () => c.lines, memo: {}, side: c.request.side.id });
+			if (!c.request.teamPreview) assert.ok(C.jointChoices(c.request).includes(choice), `${style}: "${choice}" is not legal`);
+		}
+		assert.equal(pilot.stats.fallbacks, 0, `${style}: ${pilot.stats.fallbacks} fallbacks, e.g. ${pilot.stats.errors[0]}`);
+	}
+});
+
 // Live Showdown battles, when Showdown is built.
 let sd = null;
 try { sd = require('../../engine/harness/lib/sd.js'); } catch { sd = null; }
