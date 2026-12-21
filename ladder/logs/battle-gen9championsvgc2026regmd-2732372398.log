@@ -1,0 +1,106 @@
+|t:|1797864880
+|gametype|doubles
+|player|p1|Opponent|2|1679
+|player|p2|Stockvishy|266|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797864946
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797864961
+|detailschange|p1a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p1a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1a: tatsugiristretchy|Special Order|boost
+|-boost|p1a: tatsugiristretchy|spa|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: tatsugiristretchy|Icy Wind|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|147/173
+|-damage|p2b: Rillaboom|138/204
+|-unboost|p2a: Floette|spe|1
+|-unboost|p2b: Rillaboom|spe|1
+|move|p2a: Floette|Moonblast|p1a: tatsugiristretchy
+|-supereffective|p1a: tatsugiristretchy|1
+|-damage|p1a: tatsugiristretchy|0 fnt
+|faint|p1a: tatsugiristretchy
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Floette|157/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|150/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797864977
+|switch|p1a: Flamigo|Flamigo, L50, F|100/100
+|-copyboost|p1a: Flamigo|p1b: Heatran|[from] ability: Costar
+|turn|2
+|
+|t:|1797864992
+|move|p1a: Flamigo|Tailwind|p1a: Flamigo
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|102/173
+|-damage|p2b: Rillaboom|18/204
+|move|p2a: Floette|Dazzling Gleam|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Flamigo|1
+|-resisted|p1b: Heatran|2
+|-enditem|p1a: Flamigo|Focus Sash
+|-damage|p1a: Flamigo|1/100
+|-damage|p1b: Heatran|89/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p2a: Floette|112/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|30/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797864992
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797865008
+|move|p2b: Rillaboom|Grassy Glide|p1a: Flamigo
+|-resisted|p1a: Flamigo|1
+|-damage|p1a: Flamigo|0 fnt
+|faint|p1a: Flamigo
+|move|p1b: Regidrago|Earth Power|p2a: Floette
+|-damage|p2a: Floette|77/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

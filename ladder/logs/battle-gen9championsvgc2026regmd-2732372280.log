@@ -1,0 +1,294 @@
+|t:|1797864865
+|gametype|doubles
+|player|p1|Opponent|1|1698
+|player|p2|Stockvishy|266|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797864869
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797864873
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|84/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Sneasler|Dire Claw|p1a: Indeedee
+|-damage|p1a: Indeedee|55/100
+|-status|p1a: Indeedee|slp
+|-damage|p2b: Sneasler|156/187|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p2a: Incineroar|Parting Shot|p1a: Indeedee
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1a: Indeedee|spa|1
+|
+|t:|1797864876
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|cant|p1a: Indeedee|slp
+|
+|-heal|p2b: Sneasler|167/187|[from] Grassy Terrain
+|-heal|p1a: Indeedee|61/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797864880
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|62/100
+|-damage|p2a: Rillaboom|180/204|[from] Recoil
+|
+|-heal|p2a: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797864884
+|switch|p1b: Indeedee|Indeedee-F, L50, F|61/100 slp
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|switch|p2a: Incineroar|Incineroar, L50, F|84/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Armarouge|Expanding Force|p2b: Floette|[spread] p2b
+|-immune|p2a: Incineroar
+|-damage|p2b: Floette|88/173
+|move|p2b: Floette|Dazzling Gleam|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|65/100
+|-damage|p1b: Indeedee|11/100 slp
+|
+|upkeep
+|turn|4
+|
+|t:|1797864887
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p2a: Incineroar|Parting Shot|p1b: Indeedee
+|-unboost|p1b: Indeedee|atk|1
+|-unboost|p1b: Indeedee|spa|1
+|
+|t:|1797864891
+|switch|p2a: Rillaboom|Rillaboom, L50, M|192/204|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|cant|p1b: Indeedee|slp
+|
+|-heal|p1a: Armarouge|71/100|[from] Grassy Terrain
+|-heal|p2b: Floette|98/173|[from] Grassy Terrain
+|-heal|p1b: Indeedee|18/100 slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797864895
+|switch|p2a: Incineroar|Incineroar, L50, F|84/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p1a: Armarouge|Protect||[still]
+|-fail|p1a: Armarouge
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|-curestatus|p1b: Indeedee|slp|[msg]
+|move|p1b: Indeedee|Psyshock|p2b: Floette
+|-damage|p2b: Floette|68/173
+|
+|-heal|p1a: Armarouge|77/100|[from] Grassy Terrain
+|-heal|p2b: Floette|78/173|[from] Grassy Terrain
+|-heal|p2a: Incineroar|94/172|[from] Grassy Terrain
+|-heal|p1b: Indeedee|24/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797864899
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Armarouge|Expanding Force|p2b: Floette
+|-damage|p2b: Floette|47/173
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p2a: Incineroar|Parting Shot|p1b: Indeedee
+|-unboost|p1b: Indeedee|atk|1
+|-unboost|p1b: Indeedee|spa|1
+|
+|t:|1797864901
+|switch|p2a: Sneasler|Sneasler, L50, M|167/187|[from] Parting Shot
+|
+|-heal|p2a: Sneasler|178/187|[from] Grassy Terrain
+|-heal|p1a: Armarouge|83/100|[from] Grassy Terrain
+|-heal|p2b: Floette|57/173|[from] Grassy Terrain
+|-heal|p1b: Indeedee|30/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797864905
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|147/187|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p2b: Floette|Dazzling Gleam|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|
+|-heal|p2a: Sneasler|158/187|[from] Grassy Terrain
+|-heal|p1a: Armarouge|90/100|[from] Grassy Terrain
+|-heal|p2b: Floette|67/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797864907
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|8
+|
+|t:|1797864911
+|switch|p2a: Incineroar|Incineroar, L50, F|94/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|34/172
+|move|p1a: Armarouge|Expanding Force|p2a: Incineroar
+|-immune|p2a: Incineroar
+|move|p2b: Floette|Dazzling Gleam|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|3/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p1a: Armarouge|9/100|[from] Grassy Terrain
+|-heal|p2b: Floette|77/173|[from] Grassy Terrain
+|-heal|p2a: Incineroar|44/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797864911
+|switch|p1b: Staraptor|Staraptor, L50, F|62/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Floette|atk|1
+|turn|9
+|
+|t:|1797864914
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Armarouge|Wide Guard|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Wide Guard
+|move|p2a: Incineroar|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|53/100
+|cant|p1b: Staraptor|flinch
+|move|p2b: Floette|Dazzling Gleam|p1a: Armarouge|[spread] 
+|-activate|p1a: Armarouge|move: Wide Guard
+|-activate|p1b: Staraptor|move: Wide Guard
+|
+|upkeep
+|turn|10
+|
+|t:|1797864917
+|move|p1b: Staraptor|Brave Bird|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1b: Staraptor|40/100|[from] Recoil
+|move|p1a: Armarouge|Armor Cannon|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1797864920
+|switch|p2b: Sneasler|Sneasler, L50, M|158/187
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|11
+|
+|t:|1797864924
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|25/100
+|move|p2b: Sneasler|Close Combat|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|cant|p1b: Staraptor|flinch
+|
+|-heal|p2b: Sneasler|169/187|[from] Grassy Terrain
+|-heal|p1a: Armarouge|16/100|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1797864926
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2b: Sneasler|180/187|[from] Grassy Terrain
+|upkeep
+|turn|13
+|
+|t:|1797864930
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Rillaboom|188/204|[from] Recoil
+|
+|win|Stockvishy
