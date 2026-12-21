@@ -1,0 +1,171 @@
+|t:|1797820476
+|gametype|doubles
+|player|p1|Opponent|170|1051
+|player|p2|Stockvish 1.0|265|1100
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Rotom-Wash, L50|
+|poke|p1|Aurorus, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797820510
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rotom|Rotom-Wash, L50|100/100
+|switch|p1b: Aurorus|Aurorus, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rotom|atk|1
+|-unboost|p1b: Aurorus|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Aurorus
+|turn|1
+|
+|t:|1797820527
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Raichu|Focus Blast|p1b: Aurorus|[miss]
+|-miss|p2b: Raichu|p1b: Aurorus
+|move|p2a: Staraptor|Close Combat|p1b: Aurorus
+|-supereffective|p1b: Aurorus|2
+|-enditem|p1b: Aurorus|Chople Berry|[eat]
+|-enditem|p1b: Aurorus|Chople Berry|[weaken]
+|-damage|p1b: Aurorus|29/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Rotom|Thunderbolt|p2b: Raichu
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p1b: Aurorus|Aurora Veil|p1b: Aurorus
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797820550
+|move|p1b: Aurorus|Protect|p1b: Aurorus
+|-singleturn|p1b: Aurorus|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Rotom|[miss]
+|-miss|p2b: Raichu|p1a: Rotom
+|move|p2a: Staraptor|Close Combat|p1b: Aurorus
+|-activate|p1b: Aurorus|move: Protect
+|move|p1a: Rotom|Hydro Pump|p2a: Staraptor
+|-damage|p2a: Staraptor|123/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797820566
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Rotom
+|-damage|p1a: Rotom|40/100
+|move|p2a: Staraptor|Close Combat|p1b: Froslass
+|-immune|p1b: Froslass
+|move|p1a: Rotom|Will-O-Wisp|p2a: Staraptor
+|-status|p2a: Staraptor|brn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rotom|45/100|[from] item: Leftovers
+|-damage|p2a: Staraptor|112/189 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797820587
+|switch|p1a: Aurorus|Aurorus, L50, F|29/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|move|p2a: Staraptor|Close Combat|p1a: Aurorus
+|-supereffective|p1a: Aurorus|2
+|-crit|p1a: Aurorus
+|-damage|p1a: Aurorus|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Aurorus
+|move|p2b: Raichu|Zap Cannon|p1b: Froslass|[miss]
+|-miss|p2b: Raichu|p1b: Froslass
+|move|p1b: Froslass|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|44/189 brn
+|-damage|p2b: Raichu|55/137
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Staraptor|33/189 brn|[from] brn
+|upkeep
+|
+|t:|1797820603
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|turn|5
+|
+|t:|1797820612
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|47/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Froslass|Blizzard|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1797820612
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1797820635
+|move|p1b: Froslass|Shadow Ball|p2b: Glimmora
+|-crit|p2b: Glimmora
+|-damage|p2b: Glimmora|49/160
+|move|p2b: Glimmora|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen1|[silent]
+|move|p2a: Kingambit|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|upkeep
+|
+|t:|1797820646
+|switch|p1b: Rotom|Rotom-Wash, L50|45/100
+|turn|7
+|
+|t:|1797820656
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Rotom|Hydro Pump|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rotom
+|-damage|p1b: Rotom|0 fnt
+|faint|p1b: Rotom
+|
+|win|Stockvish 1.0
