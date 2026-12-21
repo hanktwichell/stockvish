@@ -1,0 +1,68 @@
+|t:|1797882751
+|gametype|doubles
+|player|p1|Opponent|101|1526
+|player|p2|Stockvishy|266|1673
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Meowscarada, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797882774
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Meowscarada|Meowscarada, L50, F|100/100
+|switch|p1b: Swampert|Swampert, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797882790
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|83/100
+|move|p2b: Sneasler|Dire Claw|p1a: Pelipper
+|-damage|p1a: Pelipper|28/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797882813
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Archaludon
+|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2a: Rillaboom|189/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|201/204|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

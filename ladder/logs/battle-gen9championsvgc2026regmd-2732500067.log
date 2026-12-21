@@ -1,0 +1,122 @@
+|t:|1797882990
+|gametype|doubles
+|player|p1|Opponent|169|1472
+|player|p2|Stockvishy|266|1663
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797882993
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797882996
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|153/183
+|cant|p2b: Garchomp|flinch
+|move|p2a: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Incineroar|114/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797882996
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1797882998
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|73/187
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|24/187
+|
+|-heal|p2b: Sneasler|35/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797883000
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|88/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797883002
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|153/183
+|turn|4
+|
+|t:|1797883004
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|53/183
+|move|p2b: Garchomp|Power Gem|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|44/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Kingambit|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797883004
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797883007
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Garchomp|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

@@ -1,0 +1,83 @@
+|t:|1797882483
+|gametype|doubles
+|player|p1|Opponent|101|1446
+|player|p2|Stockvishy|266|1625
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797882530
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1797882546
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Moonblast|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-damage|p1a: Golisopod|52/100
+|-damage|p2b: Incineroar|143/172|[from] Recoil
+|move|p1a: Golisopod|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|97/173
+|
+|upkeep
+|
+|t:|1797882564
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|2
+|
+|t:|1797882571
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Floette|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|21/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p1b: Archaludon|Snarl|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2a: Floette|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|89/173
+|-damage|p2b: Incineroar|130/172
+|-unboost|p2a: Floette|spa|1
+|-unboost|p2b: Incineroar|spa|1
+|
+|-heal|p1b: Archaludon|27/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
