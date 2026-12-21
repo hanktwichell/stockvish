@@ -791,3 +791,22 @@ See the log at the end of this file.
   - The value net fine-tuned the same way (`vnet_v13` plus the ladder positions ×10, 2 epochs) is no better on the
     held-out ladder positions (0.4374 against 0.4406 for `vnet_v13` and 0.4379 for v1.2's, ±0.01 on 1,553) and
     worse on the M-D test (0.4524 against 0.4475). Not kept.
+  - Deeper search against people's real replies, judged by playouts to the end (`offeval --judge
+    play:search:20:hp=0.9:max`, 1,500 ladder positions, 300 ms, 8 playouts per choice), against the two-turn
+    lookahead:
+    | Setting | Value | Difference (95%) | Our Protects |
+    |---|---|---|---|
+    | two-turn lookahead (v1.2) | 0.5273 | | 6.3% |
+    | tree to the end, `t=99` | 0.5271 | -0.0003 [-0.0090, +0.0085] | 10.7% |
+    | `t=99`, 80% of the time looking ahead | 0.5273 | +0.0000 [-0.0081, +0.0081] | 10.6% |
+    | no lookahead (one turn, `d=0`) | 0.5230 | -0.0043 [-0.0119, +0.0032] | 7.8% |
+    The tree to the battle's end plays as well as two turns, against people too. It protects more (closer to
+    people's 21%), at no gain. The human model as the tree's prior is no better engine against engine either:
+    `tp=10` 148-152, `tp=30` 143-157 (300 ms, 300 games each).
+  - So, to the owner's question: the lookahead was not what held v1.1 and v1.2 back. At ladder budgets the tree
+    reaches 2-5 turns, and the end only in endgames. Every test so far finds that depth adds nothing: engine
+    against engine (4 arenas, 1,100 games), and against real replies judged to the game's end. The value net
+    already answers "who wins from here" about as well as a few more turns of search do. The gains are in what
+    the search is fed: the human model (ladder opponents: log loss 1.601 against 1.623), the turn-1 opening, and
+    the teams (`turn_gain.py`). The tree stays available (`t=N`, `tp=X`) and costs nothing when off. With 10x
+    the compute (a native multi-threaded ladder player), depth should be tested again.
