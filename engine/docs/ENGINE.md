@@ -810,3 +810,15 @@ See the log at the end of this file.
     the search is fed: the human model (ladder opponents: log loss 1.601 against 1.623), the turn-1 opening, and
     the teams (`turn_gain.py`). The tree stays available (`t=N`, `tp=X`) and costs nothing when off. With 10x
     the compute (a native multi-threaded ladder player), depth should be tested again.
+  - Endgames are where depth pays (v1.4 material). The same playout judge on ladder positions with five or fewer
+    Pokémon left in all (`end_rec`: 2,968 positions, 1,950 of them ours), against the two-turn lookahead:
+    | Run | Positions | Two-turn lookahead | Tree to the end, `t=99` | Difference (95%) |
+    |---|---|---|---|---|
+    | 8 playouts per choice | 1,500 | 0.5136 | 0.5222 | +0.0086 [+0.0010, +0.0161] |
+    | 16 playouts per choice | 1,950 | 0.4926 | 0.4985 | +0.0058 [+0.0006, +0.0110] |
+    Over whole games the tree's choices were no better; in endgames, where it reaches the battle's end at 300 ms,
+    they are, against people's real replies. It protects twice as often there (14% of slots against 7%). The
+    ladder binary had the tree hard off (`engine.rs`); `te=N` (search, arena and harness spec; `$VGC_TREE_END`)
+    now turns it on once N or fewer Pokémon are left. Engine against engine it is level, as depth always was:
+    `te=5` 296-304 (600 games, 300 ms). At about two endgame decisions a game and +0.006 each, it is worth
+    roughly one point of win rate against people: small, and the first measured gain from search since v1.2.
