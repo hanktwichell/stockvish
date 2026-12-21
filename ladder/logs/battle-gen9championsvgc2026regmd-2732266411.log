@@ -1,0 +1,121 @@
+|t:|1797843098
+|gametype|doubles
+|player|p1|Opponent|265|1489
+|player|p2|Stockvishy|266|1634
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797843104
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797843122
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Garchomp|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|42/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2b: Garchomp
+|-damage|p2b: Garchomp|86/183
+|-damage|p1b: Gholdengo|33/100|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|39/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797843135
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Staraptor|67/100|[from] Recoil
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-heal|p1b: Gholdengo|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797843137
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|86/183
+|turn|3
+|
+|t:|1797843149
+|move|p1a: Staraptor|Brave Bird|p2a: Garchomp
+|-crit|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|-damage|p1a: Staraptor|52/100|[from] Recoil
+|move|p1b: Gholdengo|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Gholdengo|35/100|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|41/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797843204
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|4
+|
+|t:|1797843211
+|move|p2a: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|38/100
+|cant|p1a: Staraptor|flinch
+|move|p1b: Gholdengo|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|36/204
+|-damage|p1b: Gholdengo|31/100|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|37/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|48/204|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797843218
+|move|p2a: Rillaboom|Grassy Glide|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|19/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Gholdengo|28/100|[from] item: Life Orb
+|
+|win|Opponent

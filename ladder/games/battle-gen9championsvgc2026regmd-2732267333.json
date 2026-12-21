@@ -1,0 +1,281 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732267333",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T08:55:26.000Z",
+ "version": "1.3",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732267333",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1459,
+  "ratingAfter": 1472,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Sneasler",
+   "Incineroar"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam",
+     "Protect",
+     "Moonblast"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect",
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1326,
+  "preview": [
+   "Annihilape",
+   "Krookodile",
+   "Cofagrigus",
+   "Floette-Eternal",
+   "Rillaboom",
+   "Golisopod"
+  ],
+  "brought": [
+   "Annihilape",
+   "Krookodile",
+   "Golisopod",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Annihilape",
+   "Krookodile"
+  ],
+  "revealed": [
+   {
+    "species": "Annihilape",
+    "moves": [
+     "U-turn"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Krookodile",
+    "moves": [
+     "Protect",
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Iron Head",
+     "Leech Life",
+     "Wide Guard",
+     "Sucker Punch"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=lookahead:te=5",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1425",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.777",
+    "oppbring {\"mons\":[{\"name\":\"Annihilape\",\"lead\":0.181,\"bring\":0.533},{\"name\":\"Krookodile\",\"lead\":0.478,\"bring\":0.757},{\"name\":\"Cofagrigus\",\"lead\":0.430,\"bring\":0.640},{\"name\":\"Floette-Eternal\",\"lead\":0.304,\"bring\":0.690},{\"name\":\"Rillaboom\",\"lead\":0.304,\"bring\":0.690},{\"name\":\"Golisopod\",\"lead\":0.304,\"bring\":0.690}],\"leads\":[{\"lead\":[\"Krookodile\",\"Cofagrigus\"],\"p\":0.145},{\"lead\":[\"Krookodile\",\"Floette-Eternal\"],\"p\":0.083},{\"lead\":[\"Krookodile\",\"Golisopod\"],\"p\":0.083},{\"lead\":[\"Krookodile\",\"Rillaboom\"],\"p\":0.083},{\"lead\":[\"Cofagrigus\",\"Floette-Eternal\"],\"p\":0.083}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1425",
+     "p": 0.624
+    },
+    {
+     "choice": "team 1325",
+     "p": 0.373
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 4",
+   "engine": true,
+   "info": [
+    "sims 56991 rows 47 cols 62 dets 4 value 0.813 time 2046 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, switch 4",
+     "p": 0.514
+    },
+    {
+     "choice": "move 1 mega, move 4",
+     "p": 0.421
+    },
+    {
+     "choice": "move 1 mega, move 2 1",
+     "p": 0.065
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 71964 rows 47 cols 47 dets 4 value 0.874 time 2040 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.988",
+    "sims 64148 rows 75 cols 56 dets 4 value 0.941 time 2020 human 0.889"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 164273 rows 2 cols 1 dets 4 value 0.807 time 2000 human 0.889"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.988",
+    "sims 108538 rows 35 cols 42 dets 4 value 0.961 time 2005 human 0.889"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.988",
+    "sims 174680 rows 15 cols 5 dets 4 value 0.999 time 2001 human 0.889"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
