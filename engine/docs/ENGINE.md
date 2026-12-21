@@ -906,8 +906,10 @@ See the log at the end of this file.
     position called Protect ready the turn after one, where a simulated position doesn't. The value net was trained
     on both kinds (human games one way, self-play the other).
   - For the same reason the search called **Encore** useless at the root, for both sides (`slot_useless` drops it
-    when the target has no last move): v1.3 never sees an Encore coming this turn, nor plays one unless the target
-    was already read as having moved.
+    when the target has no last move): v1.3 never sees an Encore coming this turn, nor plays one. In the ladder
+    logs v1.0 and v1.2 made 903 Ninetales moves with Team S, whose Ninetales carries Encore, and none was Encore. (No
+    sign it cost games against Encore teams: opponents with Whimsicott and no Indeedee-F are at expectation, 107-126,
+    +0.7 ±14.5; v1.3's two teams carry no Encore.)
   - A **Choice item** the tracker doesn't know of yet (guessed, or from an open sheet) didn't lock its user: of
     2,010 turns after a Choice user moved, 10 had the lock. The engine took a locked Choice Scarf Basculegion for one
     free to use any move.

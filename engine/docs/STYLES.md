@@ -21,6 +21,11 @@ simulator sweep: `--sim DIR`).
 | Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
 | Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
 
+Update, Dec 21, 21:50 UTC (4,169 games): the two-Mega team's aggressive finished 115-85 (+4.8 ±13.3) and cautious
+115-85 (-3.0 ±13.1: the same record, from a lower rating); erratic is under way, 31-25. Pooled over both teams:
+aggressive +8.3 ±19.0, greedy +2.6, erratic +2.0, minimax -1.8, lookahead -3.4, cautious -5.3. Still no style apart
+from another.
+
 Update, Dec 21, 19:40 UTC (3,908 games): the two-Mega team's minimax went 100-100 (-3.5 ±13.5) and aggressive
 111-84 (+4.5 ±13.2). Aggressive is the best of the four on both teams so far, but pooled over both it is 220-175,
 +7.9 ±18.9 wins over expectation: z about 0.8, as likely luck as not, and the offline test of styles against real
