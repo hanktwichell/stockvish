@@ -810,7 +810,7 @@ See the log at the end of this file.
     the search is fed: the human model (ladder opponents: log loss 1.601 against 1.623), the turn-1 opening, and
     the teams (`turn_gain.py`). The tree stays available (`t=N`, `tp=X`) and costs nothing when off. With 10x
     the compute (a native multi-threaded ladder player), depth should be tested again.
-  - Endgames are where depth pays (v1.4 material). The same playout judge on ladder positions with five or fewer
+  - Endgames are where depth pays (in v1.3, the owner's call). The same playout judge on ladder positions with five or fewer
     Pokémon left in all (`end_rec`: 2,968 positions, 1,950 of them ours), against the two-turn lookahead:
     | Run | Positions | Two-turn lookahead | Tree to the end, `t=99` | Difference (95%) |
     |---|---|---|---|---|
