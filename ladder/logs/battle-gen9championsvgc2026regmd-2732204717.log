@@ -1,0 +1,171 @@
+|t:|1797828037
+|gametype|doubles
+|player|p1|Stockvishy|266|1416
+|player|p2|Opponent|1|1267
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1797828040
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797828044
+|move|p2a: Rillaboom|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|123/150
+|-damage|p2a: Rillaboom|90/100|[from] item: Life Orb
+|cant|p1a: Ninetales|flinch
+|move|p2b: Basculegion|Liquidation|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Glimmora|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|132/150|[from] Grassy Terrain
+|-heal|p1b: Glimmora|11/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797828045
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-status|p2a: Incineroar|psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|2
+|
+|t:|1797828049
+|move|p2b: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Ninetales|Freeze-Dry|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|28/100
+|move|p2a: Incineroar|Flare Blitz|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|-damage|p2a: Incineroar|78/100 psn|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|34/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|84/100 psn|[from] Grassy Terrain
+|-damage|p2a: Incineroar|71/100 psn|[from] psn
+|upkeep
+|
+|t:|1797828051
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797828056
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Incineroar
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|40/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797828060
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|-status|p2a: Floette|tox
+|turn|4
+|
+|t:|1797828064
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Staraptor|163/189|[from] Recoil
+|move|p2a: Floette|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|71/100 tox
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Floette|77/100 tox|[from] Grassy Terrain
+|-damage|p2a: Floette|71/100 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797828066
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Kingambit|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|none
+|-heal|p2a: Floette|77/100 tox|[from] Grassy Terrain
+|-damage|p2a: Floette|65/100 tox|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797828071
+|move|p2a: Floette|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|47/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|33/100 tox
+|
+|-damage|p2a: Floette|15/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797828073
+|move|p1a: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Stockvishy

@@ -1,0 +1,132 @@
+|t:|1797827969
+|gametype|doubles
+|player|p1|Stockvishy|266|1368
+|player|p2|Opponent|101|1368
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Scrafty, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797827990
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Heatran|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797828004
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|163/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|46/100
+|move|p2b: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|
+|upkeep
+|turn|2
+|
+|t:|1797828009
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Glimmora
+|-resisted|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|111/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1797828014
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|-status|p2a: Basculegion|psn
+|turn|3
+|
+|t:|1797828019
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Heatran
+|
+|-damage|p2a: Basculegion|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1797828023
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1797828029
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Charizard|Weather Ball|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797828030
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|5
+|
+|t:|1797828034
+|move|p1b: Staraptor|Brave Bird|p2b: Charizard
+|-damage|p2b: Charizard|33/100
+|-damage|p1b: Staraptor|73/189|[from] Recoil
+|move|p1a: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|Stockvishy

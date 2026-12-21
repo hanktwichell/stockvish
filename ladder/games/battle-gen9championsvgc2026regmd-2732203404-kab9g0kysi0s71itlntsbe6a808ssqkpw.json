@@ -1,0 +1,293 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732203404-kab9g0kysi0s71itlntsbe6a808ssqkpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T04:36:07.000Z",
+ "version": "1.2",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1391,
+  "ratingAfter": 1398,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Ceruledge",
+   "Glimmora"
+  ],
+  "leads": [
+   "Raichu",
+   "Ceruledge"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out",
+     "Protect",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade",
+     "Protect"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1113,
+  "preview": [
+   "Lucario",
+   "Primarina",
+   "Rillaboom",
+   "Incineroar",
+   "Froslass",
+   "Regieleki"
+  ],
+  "brought": [
+   "Primarina",
+   "Rillaboom",
+   "Lucario"
+  ],
+  "leads": [
+   "Primarina",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Primarina",
+    "moves": [
+     "Calm Mind",
+     "Protect",
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Lucario",
+    "moves": [
+     "Aura Sphere",
+     "Dark Pulse"
+    ],
+    "item": "Lucarionite Z",
+    "ability": null,
+    "mega": "Lucario-Mega-Z",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=lookahead",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3524",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.809",
+    "oppbring {\"mons\":[{\"name\":\"Lucario\",\"lead\":0.275,\"bring\":0.534},{\"name\":\"Primarina\",\"lead\":0.216,\"bring\":0.736},{\"name\":\"Rillaboom\",\"lead\":0.301,\"bring\":0.610},{\"name\":\"Incineroar\",\"lead\":0.297,\"bring\":0.595},{\"name\":\"Froslass\",\"lead\":0.587,\"bring\":0.875},{\"name\":\"Regieleki\",\"lead\":0.324,\"bring\":0.649}],\"leads\":[{\"lead\":[\"Incineroar\",\"Froslass\"],\"p\":0.142},{\"lead\":[\"Froslass\",\"Regieleki\"],\"p\":0.140},{\"lead\":[\"Rillaboom\",\"Froslass\"],\"p\":0.121},{\"lead\":[\"Lucario\",\"Froslass\"],\"p\":0.112},{\"lead\":[\"Primarina\",\"Froslass\"],\"p\":0.071}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2536",
+     "p": 0.481
+    },
+    {
+     "choice": "team 2546",
+     "p": 0.28
+    },
+    {
+     "choice": "team 3524",
+     "p": 0.239
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2 mega, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 69176 rows 70 cols 61 dets 4 value 0.801 time 2039 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2 mega, move 2 2",
+     "p": 0.518
+    },
+    {
+     "choice": "move 1 1 mega, move 2 2",
+     "p": 0.293
+    },
+    {
+     "choice": "move 3 1 mega, move 2 2",
+     "p": 0.189
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.762",
+    "sims 87343 rows 54 cols 35 dets 4 value 0.842 time 2033 human 0.686"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.326
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.225
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.141
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.133
+    },
+    {
+     "choice": "move 1 2, move 1",
+     "p": 0.075
+    },
+    {
+     "choice": "move 1 2, switch 4",
+     "p": 0.041
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.036
+    },
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 0.02
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.313",
+    "sims 79507 rows 46 cols 29 dets 4 value 0.942 time 2028 human 0.281"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.769
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.089
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.074
+    },
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 0.067
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 146920 rows 2 cols 1 dets 4 value 0.916 time 2017 human 0.281"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.313",
+    "sims 113411 rows 41 cols 35 dets 4 value 0.971 time 2003 human 0.281"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

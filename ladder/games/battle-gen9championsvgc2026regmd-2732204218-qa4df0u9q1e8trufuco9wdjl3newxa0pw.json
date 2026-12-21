@@ -1,0 +1,172 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732204218-qa4df0u9q1e8trufuco9wdjl3newxa0pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T04:38:55.000Z",
+ "version": "1.2",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1382,
+  "ratingAfter": 1391,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Glimmora"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Power Gem",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1195,
+  "preview": [
+   "Tatsugiri",
+   "Indeedee-F",
+   "Dondozo",
+   "Armarouge",
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "brought": [
+   "Armarouge",
+   "Indeedee-F",
+   "Sneasler"
+  ],
+  "leads": [
+   "Armarouge",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Armarouge",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=lookahead",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1235",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.897",
+    "oppbring {\"mons\":[{\"name\":\"Tatsugiri\",\"lead\":0.293,\"bring\":0.584},{\"name\":\"Indeedee-F\",\"lead\":0.334,\"bring\":0.713},{\"name\":\"Dondozo\",\"lead\":0.276,\"bring\":0.632},{\"name\":\"Armarouge\",\"lead\":0.284,\"bring\":0.658},{\"name\":\"Floette-Eternal\",\"lead\":0.334,\"bring\":0.713},{\"name\":\"Sneasler\",\"lead\":0.478,\"bring\":0.700}],\"leads\":[{\"lead\":[\"Armarouge\",\"Sneasler\"],\"p\":0.137},{\"lead\":[\"Floette-Eternal\",\"Sneasler\"],\"p\":0.095},{\"lead\":[\"Indeedee-F\",\"Sneasler\"],\"p\":0.095},{\"lead\":[\"Dondozo\",\"Sneasler\"],\"p\":0.077},{\"lead\":[\"Tatsugiri\",\"Sneasler\"],\"p\":0.075}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1235",
+     "p": 0.621
+    },
+    {
+     "choice": "team 1234",
+     "p": 0.379
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 73005 rows 61 cols 54 dets 4 value 0.524 time 2035 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 100094 rows 61 cols 47 dets 4 value 0.944 time 2020 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

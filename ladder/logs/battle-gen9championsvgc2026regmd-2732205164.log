@@ -1,0 +1,204 @@
+|t:|1797828133
+|gametype|doubles
+|player|p1|Stockvishy|266|1471
+|player|p2|Opponent|265|1496
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Venusaur, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1797828138
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Swampert|Swampert, L50, F|100/100
+|switch|p2b: Venusaur|Venusaur, L50, M|100/100
+|turn|1
+|
+|t:|1797828160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Venusaur|atk|1
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2b: Venusaur|Sleep Powder|p1b: Staraptor
+|-status|p1b: Staraptor|slp|[from] move: Sleep Powder
+|move|p1a: Glimmora|Earth Power|p2a: Swampert
+|-damage|p2a: Swampert|70/100
+|move|p2a: Swampert|High Horsepower|p1b: Staraptor
+|-immune|p1b: Staraptor
+|
+|upkeep
+|turn|2
+|
+|t:|1797828175
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Venusaur|Sludge Bomb|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p1a: Glimmora|Power Gem|p2b: Venusaur
+|-damage|p2b: Venusaur|54/100
+|move|p2a: Swampert|High Horsepower|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|3
+|
+|t:|1797828194
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189 slp
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Pelipper|atk|1
+|move|p2a: Swampert|Ice Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797828197
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|4
+|
+|t:|1797828211
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|move|p1a: Ninetales|Freeze-Dry|p2b: Pelipper
+|-supereffective|p2b: Pelipper|2
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828211
+|switch|p2b: Swampert|Swampert-Mega, L50, F|70/100
+|-status|p2b: Swampert|tox
+|turn|5
+|
+|t:|1797828225
+|move|p1a: Ninetales|Freeze-Dry|p2b: Swampert
+|-supereffective|p2b: Swampert|2
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|move|p2a: Archaludon|Flash Cannon|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|54/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797828226
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189 slp
+|switch|p2b: Venusaur|Venusaur, L50, M|54/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Venusaur|atk|1
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2b: Venusaur
+|turn|6
+|
+|t:|1797828240
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|cant|p1a: Staraptor|slp
+|move|p2b: Venusaur|Sleep Powder|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Sleep Powder
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|cant|p1b: Kingambit|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797828243
+|move|p2b: Venusaur|Protect|p2b: Venusaur
+|-singleturn|p2b: Venusaur|Protect
+|-curestatus|p1a: Staraptor|slp|[msg]
+|move|p1a: Staraptor|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|1/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot|p1a: Staraptor|[from] lockedmove
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|35/189
+|cant|p1b: Kingambit|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797828298
+|move|p2b: Venusaur|Protect||[still]
+|-fail|p2b: Venusaur
+|-curestatus|p1b: Kingambit|slp|[msg]
+|move|p1b: Kingambit|Sucker Punch|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1a: Staraptor|Close Combat|p2b: Venusaur
+|-resisted|p2b: Venusaur|1
+|-damage|p2b: Venusaur|15/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1797828304
+|move|p2b: Venusaur|Protect|p2b: Venusaur
+|-singleturn|p2b: Venusaur|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Venusaur
+|-activate|p2b: Venusaur|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Venusaur
+|-activate|p2b: Venusaur|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797828311
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2b: Venusaur
+|-resisted|p2b: Venusaur|1
+|-damage|p2b: Venusaur|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Venusaur
+|
+|win|Stockvishy
