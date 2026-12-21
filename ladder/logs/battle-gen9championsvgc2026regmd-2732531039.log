@@ -1,0 +1,113 @@
+|t:|1797887372
+|gametype|doubles
+|player|p1|Stockvishy|266|1427
+|player|p2|Opponent|265|1298
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1797887377
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Primarina|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797887467
+|move|p1a: Incineroar|Fake Out|p2b: Primarina
+|-damage|p2b: Primarina|81/100
+|move|p2a: Rillaboom|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|151/172
+|move|p1b: Rillaboom|Fake Out|p2b: Primarina
+|-damage|p2b: Primarina|64/100
+|cant|p2b: Primarina|flinch
+|
+|-heal|p1a: Incineroar|161/172|[from] Grassy Terrain
+|-heal|p2b: Primarina|70/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797887470
+|move|p1a: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Incineroar|93/172|[from] Recoil
+|move|p1b: Rillaboom|Wood Hammer|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|-damage|p1b: Rillaboom|161/204|[from] Recoil
+|
+|-heal|p1a: Incineroar|103/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|173/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797887471
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1797887473
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Rillaboom|Grassy Glide|p2b: Froslass
+|-damage|p2b: Froslass|53/100
+|move|p2a: Regieleki|Thunderbolt|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Regieleki|90/100|[from] item: Life Orb
+|move|p2b: Froslass|Blizzard|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regieleki|96/100|[from] Grassy Terrain
+|-heal|p2b: Froslass|59/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797887475
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797887479
+|move|p1a: Sneasler|Close Combat|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Regieleki
+|move|p1b: Dragapult|Shadow Ball|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|
+|win|Stockvishy
