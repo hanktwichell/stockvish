@@ -1,0 +1,156 @@
+|t:|1797861683
+|gametype|doubles
+|player|p1|Stockvishy|266|1641
+|player|p2|Opponent|170|1809
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797861702
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Gengar|Gengar, L50, M|100/100
+|turn|1
+|
+|t:|1797861716
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Basculegion|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|61/100
+|-damage|p1b: Basculegion|179/205|[from] Recoil
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p1b: Basculegion|191/205|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|67/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797861734
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|move|p2b: Rillaboom|Fake Out|p1a: Floette
+|-damage|p1a: Floette|147/173
+|cant|p1a: Floette|flinch
+|move|p2a: Primarina|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|60/204
+|
+|-heal|p1a: Floette|157/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|72/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|72/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797861748
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|91/173
+|move|p1a: Floette|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Rillaboom|Wood Hammer|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-heal|p1a: Floette|101/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|84/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861749
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1797861754
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|68/204
+|move|p1a: Floette|Dazzling Gleam|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|55/100
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Primarina|Moonblast|p1a: Floette
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-heal|p1b: Rillaboom|80/204|[from] Grassy Terrain
+|-heal|p2a: Primarina|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797861756
+|switch|p2b: Gengar|Gengar, L50, M|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|191/205
+|turn|5
+|
+|t:|1797861758
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|-heal|p1a: Basculegion|203/205|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|92/204|[from] Grassy Terrain
+|-heal|p2a: Primarina|68/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797861762
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|-damage|p1b: Rillaboom|52/204|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1797861765
+|move|p2b: Gengar|Protect||[still]
+|-fail|p2b: Gengar
+|move|p1a: Basculegion|Wave Crash|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|-start|p1a: Basculegion|Disable|Wave Crash|[from] ability: Cursed Body|[of] p2b: Gengar
+|faint|p2b: Gengar
+|-damage|p1a: Basculegion|148/205|[from] Recoil
+|
+|win|Stockvishy
