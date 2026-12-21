@@ -1,0 +1,298 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732475927",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T19:00:33.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732475927",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1505,
+  "ratingAfter": 1527,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Dragapult",
+   "Garchomp",
+   "Floette-Eternal"
+  ],
+  "leads": [
+   "Dragapult",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Dragapult",
+    "moves": [
+     "Shadow Ball",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Dragon Pulse"
+    ],
+    "item": "Garchompite Z",
+    "ability": null,
+    "mega": "Garchomp-Mega-Z",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Moonblast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1536,
+  "preview": [
+   "Dragapult",
+   "Arcanine-Hisui",
+   "Altaria",
+   "Metagross",
+   "Indeedee-F",
+   "Milotic"
+  ],
+  "brought": [
+   "Dragapult",
+   "Metagross",
+   "Indeedee-F",
+   "Altaria"
+  ],
+  "leads": [
+   "Dragapult",
+   "Metagross"
+  ],
+  "revealed": [
+   {
+    "species": "Dragapult",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Metagross",
+    "moves": [
+     "Psychic Fangs",
+     "Protect"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Altaria",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": null,
+    "ability": "Cloud Nine",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.739",
+    "oppbring {\"mons\":[{\"name\":\"Dragapult\",\"lead\":0.478,\"bring\":0.824},{\"name\":\"Arcanine-Hisui\",\"lead\":0.246,\"bring\":0.626},{\"name\":\"Altaria\",\"lead\":0.192,\"bring\":0.441},{\"name\":\"Metagross\",\"lead\":0.346,\"bring\":0.660},{\"name\":\"Indeedee-F\",\"lead\":0.359,\"bring\":0.743},{\"name\":\"Milotic\",\"lead\":0.378,\"bring\":0.706}],\"leads\":[{\"lead\":[\"Dragapult\",\"Metagross\"],\"p\":0.115},{\"lead\":[\"Dragapult\",\"Indeedee-F\"],\"p\":0.113},{\"lead\":[\"Dragapult\",\"Milotic\"],\"p\":0.110},{\"lead\":[\"Metagross\",\"Milotic\"],\"p\":0.104},{\"lead\":[\"Indeedee-F\",\"Milotic\"],\"p\":0.086}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 0.395
+    },
+    {
+     "choice": "team 1546",
+     "p": 0.247
+    },
+    {
+     "choice": "team 1536",
+     "p": 0.197
+    },
+    {
+     "choice": "team 1523",
+     "p": 0.16
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 60368 rows 88 cols 79 dets 4 value 0.739 time 2870 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 1 mega",
+     "p": 0.595
+    },
+    {
+     "choice": "move 1 2, move 1 1 mega",
+     "p": 0.404
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.537",
+    "sims 81278 rows 79 cols 61 dets 4 value 0.678 time 2036 human 0.484"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.435
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.368
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.177
+    },
+    {
+     "choice": "move 3 2, switch 4",
+     "p": 0.02
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.932",
+    "sims 80912 rows 78 cols 41 dets 4 value 0.968 time 2049 human 0.839"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, switch 3",
+     "p": 0.986
+    },
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.01
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.224",
+    "sims 85663 rows 68 cols 23 dets 4 value 0.912 time 2006 human 0.202"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1",
+     "p": 0.512
+    },
+    {
+     "choice": "move 1 1, move 3",
+     "p": 0.222
+    },
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.104
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.067
+    },
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.061
+    },
+    {
+     "choice": "move 3 1, move 3",
+     "p": 0.034
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 4, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.402",
+    "sims 105073 rows 68 cols 12 dets 4 value 1.000 time 2002 human 0.362"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.995
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
