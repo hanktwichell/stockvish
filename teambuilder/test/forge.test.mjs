@@ -157,3 +157,45 @@ test('successive halving keeps the best third, at least min', () => {
 	assert.deepEqual(F.survivors(scores, { keep: 0.1, min: 3 }), ['d', 'b', 'f']);
 	assert.deepEqual(F.survivors(scores, { keep: 1 }).length, 6);
 });
+
+test('members from real lists close to the team', () => {
+	const t = team();
+	const ms = F.listMembers(t, pool.filter(s => s.source !== 'sets-extra.txt'), 8);
+	assert.ok(ms.length > 0);
+	const have = new Set(t.map(F.baseName));
+	for (const c of ms) {
+		assert.ok(have.has(c.who));
+		assert.ok(!have.has(F.baseName(c.set)), `${c.label} is new`);
+		assert.ok(c.prior > 0 && c.prior <= 1);
+		assert.ok(F.applyChanges(t, [c]), c.label);
+	}
+	assert.equal(new Set(ms.map(c => c.sig)).size, ms.length);
+});
+
+test('trimming keeps every kind and the likeliest of each', () => {
+	const cs = [...Array(20)].map((_, i) => ({ kind: i % 2 ? 'move' : 'member', sig: `s${i}`, prior: i % 2 ? 1 - i / 100 : i / 1000 }));
+	const k = F.trimByPrior(cs, 10);
+	assert.equal(k.length, 10);
+	assert.equal(k.filter(c => c.kind === 'move').length, 5);
+	assert.ok(k.some(c => c.sig === 's1') && k.some(c => c.sig === 's18') && !k.some(c => c.sig === 's0'));
+	assert.equal(F.trimByPrior(cs, 50).length, 20);
+});
+
+test('the race starts with as many candidates as every rung can afford', () => {
+	assert.equal(F.entrantsFor(1e9, [72, 144], 1 / 3, 60), 60);
+	const n = F.entrantsFor(5000, [72, 144], 1 / 3, 60);
+	const cost = m => (m + 1) * 72 + (Math.ceil(m / 3) + 1) * 144;
+	assert.ok(cost(n) <= 5000 && cost(n + 1) > 5000);
+});
+
+test('slack keeps near misses, up to the cap', () => {
+	const sc = [10, 9, 8, 7.9, 7.5, 2, 1, 0, 0, 0, 0, 0].map((d, i) => ({ id: `t${i}`, diff: d, se: 1 }));
+	assert.equal(F.survivors(sc, { keep: 0.25 }).length, 3);
+	assert.deepEqual(F.survivors(sc, { keep: 0.25, slack: 0.5 }), ['t0', 't1', 't2', 't3', 't4']);
+	assert.equal(F.survivors(sc, { keep: 0.25, slack: 20 }).length, 6);
+});
+
+test('mean of two paired differences', () => {
+	const m = F.meanDiff([{ diff: 0.06, se: 0.03 }, { diff: 0.02, se: 0.04 }]);
+	assert.ok(Math.abs(m.diff - 0.04) < 1e-12 && Math.abs(m.se - 0.025) < 1e-12);
+});

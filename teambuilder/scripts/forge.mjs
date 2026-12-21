@@ -30,24 +30,29 @@ const NAME = args.name ?? path.basename(args.seed ?? 'archetype', '.txt');
 const OUT = path.resolve(ROOT, args.out ?? `results/forge/${NAME}`);
 const C = {
 	budget: +(args.budget ?? 20000), // search-stage games (fast player), finals not included
-	fit: (args.fit ?? 'gauntlet,holdout,holdout-official,holdout-extra').split(','),
-	holdout: (args.holdout ?? 'holdout-dec,ladder-repeat').split(',').filter(Boolean),
-	holdoutStrong: (args['holdout-strong'] ?? 'ladder-indeedee-rep').split(',').filter(Boolean),
+	fit: (args.fit ?? 'gauntlet,holdout,holdout-official,holdout-extra,ladder-fit').split(','),
+	// lists the strong player also plays in every confirm: the fast player misses some matchups altogether
+	guard: (args.guard ?? 'ladder-fit').split(',').filter(x => x && x !== '0'),
+	guardGames: +(args['guard-games'] ?? 200),
+	holdout: (args.holdout ?? 'holdout-dec,ladder-hold').split(',').filter(Boolean),
+	holdoutStrong: (args['holdout-strong'] ?? 'ladder-hold,ladder-gardevoir').split(',').filter(Boolean),
 	fast: args.player ?? 'search:20',
 	strong: args.strong ?? 'search:200:hp=0.9:max:p=480:te=5',
 	strongEnv: { VGC_EVAL_WEIGHTS: 'data/candidates/vnet_v13.json', VGC_HUMAN: 'data/candidates/human_policy_v13f.json' },
-	rungs: (args.rungs ?? '47,94,188').split(',').map(Number), // games per survivor per rung, singles race
-	comboRungs: (args['combo-rungs'] ?? '94,235').split(',').map(Number),
+	rungs: (args.rungs ?? '72,144,216').split(',').map(Number), // games per survivor per rung, singles race
+	comboRungs: (args['combo-rungs'] ?? '144,288').split(',').map(Number),
 	keep: +(args.keep ?? 1 / 3),
-	confirm: +(args['confirm-games'] ?? 705),
+	slack: +(args.slack ?? 0.5), // a candidate this many of its own sd below the cut still goes on (at most half do)
+	listMembers: +(args['list-members'] ?? 8),
+	confirm: +(args['confirm-games'] ?? 720),
 	finalists: +(args.finalists ?? 3),
 	comboTop: +(args['combo-top'] ?? 6),
-	minZ: +(args['min-z'] ?? 1),
+	minZ: +(args['min-z'] ?? 1.5),
 	rounds: +(args.rounds ?? 4),
 	finalGames: +(args['final-games'] ?? 940),
 	finalStrong: +(args['final-strong'] ?? 188),
 	holdoutGames: +(args['holdout-games'] ?? 380),
-	holdoutStrongGames: +(args['holdout-strong-games'] ?? 120),
+	holdoutStrongGames: +(args['holdout-strong-games'] ?? 240),
 	threads: +(args.threads ?? os.cpus().length),
 	seedBase: +(args['seed-base'] ?? 500),
 	compare: (args.compare ?? '').split(',').filter(Boolean),
@@ -64,14 +69,16 @@ const metaDir = s => (fs.existsSync(path.join(ROOT, 'meta', s)) ? path.join(ROOT
 const listFiles = s => { const d = metaDir(s); if (!fs.existsSync(d)) return []; return fs.readdirSync(d).filter(f => f.endsWith('.txt')).sort().map(f => path.join(d, f)); };
 const bundle = (entries, dest) => fs.writeFileSync(dest, entries.map(([name, text]) => `=== [${FORMAT}] ${name} ===\n\n${text.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()}\n`).join('\n'));
 const setLists = {};
-for (const s of [...C.fit, ...C.holdout, ...C.holdoutStrong]) {
+for (const s of new Set([...C.fit, ...C.guard, ...C.holdout, ...C.holdoutStrong])) {
 	setLists[s] = listFiles(s);
 	if (!setLists[s].length) { say(`list set ${s}: not found, skipped`); }
 }
+C.guard = C.guard.filter(s => setLists[s].length);
 C.holdout = C.holdout.filter(s => setLists[s].length);
 C.holdoutStrong = C.holdoutStrong.filter(s => setLists[s].length);
 
 // ---------- the Engine, memoized ----------
+const STRONG_COST = 4; // a strong game takes about four times as long, and counts as four in the budget
 let gamesUsed = 0, finalGamesUsed = 0, batchNo = 0;
 const teamsById = new Map();
 function remember(team, label) {
@@ -90,7 +97,7 @@ function play(label, ids, sets, games, player, { final = false } = {}) {
 	const lists = sets.flatMap(s => setLists[s]);
 	const key = crypto.createHash('sha1').update(JSON.stringify([ids, lists.map(f => path.basename(f)), games, player, seed])).digest('hex').slice(0, 10);
 	const file = path.join(OUT, 'cache', `${String(batchNo).padStart(3, '0')}-${label}-${key}.tsv`);
-	if (final) finalGamesUsed += ids.length * games; else gamesUsed += ids.length * games;
+	if (final) finalGamesUsed += ids.length * games; else gamesUsed += ids.length * games * (player === C.strong ? STRONG_COST : 1);
 	if (!fs.existsSync(file)) {
 		const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-'));
 		bundle(ids.map(id => [id, F.exportTeam(teamsById.get(id).team)]), path.join(tmp, 'teams.txt'));
@@ -152,7 +159,7 @@ function race(stage, round, entrants, control, rungs, budgetLeft, labels = {}) {
 		const scores = alive.map(id => ({ id, ...F.pairedDiff(tally[id], tally[control]) }));
 		for (const s of scores) est[s.id] = { ...s, rung: k + 1 };
 		say(`${stage} round ${round} rung ${k + 1}: ${alive.length} candidates x ${games} games; top: ${[...scores].sort((a, b) => b.diff - a.diff).slice(0, 4).map(s => `${lab(s.id)} ${s.diff >= 0 ? '+' : ''}${pct(s.diff)}±${pct(s.se)}`).join('; ')}`);
-		if (k < rungs.length - 1) alive = F.survivors(scores, { keep: C.keep, min: Math.min(C.finalists, alive.length) });
+		if (k < rungs.length - 1) alive = F.survivors(scores, { keep: C.keep, min: Math.min(C.finalists, alive.length), slack: C.slack });
 		else alive = F.survivors(scores, { keep: 1, min: alive.length });
 	}
 	return { final: alive.map(id => est[id]), est, spent };
@@ -206,17 +213,22 @@ const save = () => fs.writeFileSync(path.join(OUT, 'state.json'), JSON.stringify
 
 for (let round = 1; round <= C.rounds; round++) {
 	const incTeam = teamsById.get(inc).team;
-	const left = C.budget - gamesUsed - (C.finalists + 1) * C.confirm;
+	const left = C.budget - gamesUsed - (C.finalists + 1) * (C.confirm + (C.guard.length ? STRONG_COST * C.guardGames : 0));
 	if (left < 20 * C.rungs[0]) { say(`round ${round}: budget left (${C.budget - gamesUsed}) too small, stopping`); break; }
-	const singles = F.neighborhood(incTeam, usage, pool, { extraSpreads: spreadoptProposals(incTeam) })
-		.filter(ch => (tried.get(ch.sig) ?? 0) < 3); // a change that was cut before the last rungs in an earlier round is not raced again
+	// a change cut on the first rung of an earlier round is not raced again; near misses are, on the new team
+	const all = F.neighborhood(incTeam, usage, pool, { extraSpreads: spreadoptProposals(incTeam), listMembers: C.listMembers })
+		.filter(ch => { const r = tried.get(ch.sig) ?? 0; return r === 0 || (r >= 2 && r < 99); });
+	const singlesBudget = Math.floor(left * 0.6);
+	// fewer candidates rather than fewer games: drop the least likely ones until every rung fits (slack keeps some extra)
+	const singles = F.trimByPrior(all, F.entrantsFor(singlesBudget, C.rungs, Math.min(0.5, C.keep * (C.slack ? 1.25 : 1)), all.length));
+	if (singles.length < all.length) say(`round ${round}: ${all.length} changes trimmed to ${singles.length} by prior`);
 	const entrants = singles.map(ch => { const t = F.applyChanges(incTeam, [ch]); return { ch, id: remember(t, ch.label) }; });
 	const uniq = [...new Map(entrants.map(e => [e.id, e])).values()].filter(e => e.id !== inc);
 	say(`round ${round}: ${uniq.length} single changes from ${teamsById.get(inc).label}`);
 	const rRound = { round, incumbent: inc, singles: uniq.length };
-	// 1. race the singles (budget: two thirds of what is left before the confirm)
+	// 1. race the singles (budget: 60% of what is left before the confirm)
 	const labels = Object.fromEntries(uniq.map(e => [e.id, e.ch.label]));
-	const r1 = race('singles', round, uniq.map(e => e.id), inc, C.rungs, Math.floor(left * 0.55), labels);
+	const r1 = race('singles', round, uniq.map(e => e.id), inc, C.rungs, singlesBudget, labels);
 	for (const e of uniq) tried.set(e.ch.sig, Math.max(tried.get(e.ch.sig) ?? 0, r1.est[e.id]?.rung ?? 0));
 	// 2. the best singles (by their last estimate, rung reached first) and their combinations
 	const ranked = uniq.filter(e => r1.est[e.id]).sort((a, b) => r1.est[b.id].rung - r1.est[a.id].rung || r1.est[b.id].diff - r1.est[a.id].diff);
@@ -232,10 +244,20 @@ for (let round = 1; round <= C.rounds; round++) {
 	if (!fin.length) { say(`round ${round}: no finalists`); state.rounds.push(rRound); save(); break; }
 	const cres = play(`confirm-r${round}`, [inc, ...fin], C.fit, C.confirm, C.fast);
 	const ct = record('confirm', round, cres, C.fit, C.fast, inc, labels);
-	const conf = fin.map(id => ({ id, label: labels[id] ?? teamsById.get(id).label, ...F.pairedDiff(ct[id], ct[inc]), ...F.rate(ct[id]) }));
+	// the strong player on the guard lists counts as much as the fast one on the fit lists
+	let gt = null;
+	if (C.guard.length) {
+		const gres = play(`guard-r${round}`, [inc, ...fin], C.guard, C.guardGames, C.strong);
+		gt = record('guard', round, gres, C.guard, C.strong, inc);
+	}
+	const conf = fin.map(id => {
+		const fast = F.pairedDiff(ct[id], ct[inc]), guard = gt && F.pairedDiff(gt[id], gt[inc]);
+		return { id, label: labels[id] ?? teamsById.get(id).label, ...F.rate(ct[id]), ...(guard ? F.meanDiff([fast, guard]) : fast), fast, ...(guard ? { guard, guardRate: F.rate(gt[id]).p } : {}) };
+	});
 	conf.sort((a, b) => b.diff - a.diff);
 	rRound.confirm = { incumbent: { id: inc, ...F.rate(ct[inc]) }, finalists: conf };
-	say(`round ${round} confirm (${C.confirm} games, seed ${cres.seed}): incumbent ${pct(F.rate(ct[inc]).p)}; ${conf.map(c => `${c.label} ${pct(c.p)} (${c.diff >= 0 ? '+' : ''}${pct(c.diff)}±${pct(c.se)})`).join('; ')}`);
+	const sg = d => `${d.diff >= 0 ? '+' : ''}${pct(d.diff)}±${pct(d.se)}`;
+	say(`round ${round} confirm (${C.confirm} games, seed ${cres.seed}): incumbent ${pct(F.rate(ct[inc]).p)}${gt ? `, guard ${pct(F.rate(gt[inc]).p)}` : ''}; ${conf.map(c => `${c.label} ${pct(c.p)} (${sg(c.fast)}${c.guard ? `; guard ${pct(c.guardRate)} ${sg(c.guard)}; mean ${sg(c)}` : ''})`).join('; ')}`);
 	const win = conf.find(c => c.diff > 0 && c.diff / c.se >= C.minZ);
 	state.rounds.push(rRound);
 	if (!win) { say(`round ${round}: nothing confirmed, stopping`); save(); break; }

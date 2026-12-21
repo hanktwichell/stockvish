@@ -198,9 +198,10 @@ const mk = (kind, who, from, to, label) => ({ kind, who, from, to, sig: `${kind}
 // Every single change worth testing on `team`, from usage data and the pool, each with a prior (usage share of
 // what it brings in). Options:
 //   moves: new moves per member (4), items: per member (3), spreads: per member (2), members: new species (8), each tried in two slots,
-//   minShare: the least usage share an option needs (0.02), extraSpreads: { species: [spreadKey...] } (spreadopt).
+//   minShare: the least usage share an option needs (0.02), extraSpreads: { species: [spreadKey...] } (spreadopt),
+//   listMembers: members taken from real lists that share 3 or more species with the team (0 = off).
 export function neighborhood(team, usage, pool, opt = {}) {
-	const { moves: nMoves = 4, items: nItems = 3, spreads: nSpreads = 2, members: nMembers = 8, minShare = 0.02, extraSpreads = {} } = opt;
+	const { moves: nMoves = 4, items: nItems = 3, spreads: nSpreads = 2, members: nMembers = 8, minShare = 0.02, extraSpreads = {}, listMembers: nList = 0 } = opt;
 	const out = [];
 	const teamItems = new Set(team.map(s => s.item).filter(Boolean));
 	for (const s of team) {
@@ -272,9 +273,78 @@ export function neighborhood(team, usage, pool, opt = {}) {
 		}
 		if (any) added++;
 	}
+	if (nList) out.push(...listMembers(team, pool, nList));
 	// keep the legal ones, once each
 	const seen = new Set();
 	return out.filter(ch => { if (seen.has(ch.sig)) return false; seen.add(ch.sig); return !!applyChanges(team, [ch]); });
+}
+
+// Members from real lists close to this team: every pool list that shares 3 or more species with it offers its other
+// members, with that list's own set. Each option is scored by how close its lists are (the sum over lists of shared
+// species - 2) and replaces a member that the closest such list does not run: first the one with the most types in
+// common, then the one its close lists run least. The top `n` species are kept.
+export function listMembers(team, pool, n) {
+	const have = new Set(team.map(baseName)), nums = new Set(team.map(x => Dex.species(x.species).num));
+	const lists = new Map();
+	for (const s of pool) { const l = lists.get(s.source) ?? []; l.push(s); lists.set(s.source, l); }
+	const close = [...lists].map(([source, sets]) => ({ source, sets, shared: new Set(sets.map(baseName).filter(x => have.has(x))) })).filter(l => l.sets.length <= 6 && l.shared.size >= 3 && l.shared.size < 6);
+	const opts = new Map(), runs = new Map();
+	for (const l of close) {
+		for (const who of l.shared) runs.set(who, (runs.get(who) ?? 0) + l.shared.size - 2);
+		for (const s of l.sets) {
+			if (nums.has(Dex.species(s.species).num)) continue;
+			const name = megaName(s) ?? baseName(s);
+			const o = opts.get(name) ?? { name, score: 0, best: null, shared: 0 };
+			o.score += l.shared.size - 2;
+			if (l.shared.size > o.shared) { o.shared = l.shared.size; o.best = { set: s, list: l }; }
+			opts.set(name, o);
+		}
+	}
+	const out = [];
+	const formTypes = s => Dex.species(megaName(s) ?? baseName(s))?.types ?? [];
+	const total = close.reduce((a, l) => a + l.shared.size - 2, 0);
+	for (const o of [...opts.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, n)) {
+		const types = Dex.species(o.name).types;
+		const free = team.filter(s => !o.best.list.shared.has(baseName(s)));
+		const byType = [...free].sort((a, b) => formTypes(b).filter(t => types.includes(t)).length - formTypes(a).filter(t => types.includes(t)).length);
+		const byRuns = [...free].sort((a, b) => (runs.get(baseName(a)) ?? 0) - (runs.get(baseName(b)) ?? 0));
+		for (const s of new Set([byType[0], byRuns[0]])) {
+			const who = baseName(s);
+			const set = clone(o.best.set);
+			delete set.source; delete set.usage; delete set.role; delete set.name;
+			if (legal([...team.filter(x => x !== s), set]).length) continue;
+			// the set's item is part of the signature: usage teammates may offer the same species with another set
+			out.push({ kind: 'member', who, from: who, to: o.name, set, sig: `member:${who}>${o.name}@${set.item}`, label: `${who} → ${isStone(set.item) ? o.name : baseName(set)} @ ${set.item} (${o.best.list.source.replace(/\.txt$/, '')})`, prior: o.score / total });
+		}
+	}
+	return out;
+}
+
+// The `n` most promising changes by prior, keeping each kind's share of the list (priors are not comparable between
+// kinds: a common move has a share near 1, a common teammate near 0.3).
+export function trimByPrior(changes, n) {
+	if (changes.length <= n) return changes;
+	const kinds = new Map();
+	for (const c of changes) { const l = kinds.get(c.kind) ?? []; l.push(c); kinds.set(c.kind, l); }
+	const rank = new Map();
+	for (const l of kinds.values()) [...l].sort((a, b) => b.prior - a.prior || a.sig.localeCompare(b.sig)).forEach((c, i) => rank.set(c, (i + 0.5) / l.length));
+	const kept = new Set([...changes].sort((a, b) => rank.get(a) - rank.get(b) || a.sig.localeCompare(b.sig)).slice(0, n));
+	return changes.filter(c => kept.has(c));
+}
+
+// How many candidates a race can start with so that every rung fits in `budget` games (the control plays too).
+export function entrantsFor(budget, rungs, keep, most) {
+	for (let n = most; n > 1; n--) {
+		let cost = 0, m = n;
+		for (const g of rungs) { cost += (m + 1) * g; m = Math.ceil(m * keep); }
+		if (cost <= budget) return n;
+	}
+	return 1;
+}
+
+// The mean of independent paired differences (the fast and the strong confirm), each weighted the same.
+export function meanDiff(ds) {
+	return { diff: ds.reduce((a, d) => a + d.diff, 0) / ds.length, se: Math.sqrt(ds.reduce((a, d) => a + d.se ** 2, 0)) / ds.length };
 }
 
 // Compatible combinations of the given changes: every pair, and every larger set up to `maxSize` drawn from the
@@ -339,10 +409,14 @@ export function pairedDiff(ta, tb) {
 }
 
 // Successive halving bookkeeping: which candidates go on after a rung. `scores` is [{id, diff, se}]; keeps
-// ceil(len * keep), at least `min`, best by diff (ties: smaller se, then id).
-export function survivors(scores, { keep = 1 / 3, min = 1 } = {}) {
+// ceil(len * keep), at least `min`, best by diff (ties: smaller se, then id). With `slack`, a candidate below the cut
+// also stays if it is within `slack` of its own se of the last one in, up to ceil(len * cap) in all: a hard cut on a
+// noisy rung drops real gains by a fraction of a point.
+export function survivors(scores, { keep = 1 / 3, min = 1, slack = 0, cap = 1 / 2 } = {}) {
 	const k = Math.max(min, Math.ceil(scores.length * keep));
-	return [...scores].sort((a, b) => b.diff - a.diff || a.se - b.se || String(a.id).localeCompare(String(b.id))).slice(0, k).map(s => s.id);
+	const sorted = [...scores].sort((a, b) => b.diff - a.diff || a.se - b.se || String(a.id).localeCompare(String(b.id)));
+	const line = sorted[Math.min(k, sorted.length) - 1]?.diff ?? 0, most = Math.max(k, Math.ceil(scores.length * cap));
+	return sorted.filter((s, i) => i < k || (slack > 0 && i < most && s.diff >= line - slack * s.se)).map(s => s.id);
 }
 
 export { exportTeam, parseTeam };
