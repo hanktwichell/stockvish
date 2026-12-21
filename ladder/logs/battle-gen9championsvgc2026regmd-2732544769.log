@@ -1,0 +1,102 @@
+|t:|1797889381
+|gametype|doubles
+|player|p1|Opponent|265|1508
+|player|p2|Stockvishy|266|1514
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797889425
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797889442
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Rillaboom|Fake Out|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|86/100
+|cant|p1b: Grimmsnarl|flinch
+|move|p2b: Sneasler|Dire Claw|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797889443
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|turn|2
+|
+|t:|1797889463
+|move|p2b: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Archaludon
+|move|p2a: Rillaboom|Wood Hammer|p1b: Pelipper
+|-damage|p1b: Pelipper|10/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|35/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|155/204|[from] Recoil
+|move|p1b: Pelipper|Hurricane|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|33/204
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|45/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797889464
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|turn|3
+|
+|t:|1797889485
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|57/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797889491
+|move|p2a: Rillaboom|Grassy Glide|p1a: Swampert
+|-supereffective|p1a: Swampert|2
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|win|Stockvishy

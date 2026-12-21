@@ -1,0 +1,135 @@
+|t:|1797889401
+|gametype|doubles
+|player|p1|Stockvishy|266|1498
+|player|p2|Opponent|101|1628
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Talonflame, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797889404
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Talonflame|Talonflame, L50, F|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p2b: Gardevoir|Grassy Surge|Trace|[from] ability: Trace|[of] p1a: Rillaboom
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Gardevoir
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797889409
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Indeedee|[spread] p2a
+|-activate|p2b: Gardevoir|move: Protect
+|-damage|p2a: Indeedee|78/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797889412
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Rock Slide|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|57/100
+|-damage|p2b: Gardevoir|64/100
+|move|p2b: Gardevoir|Expanding Force|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|2
+|-damage|p1a: Rillaboom|72/204
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Rillaboom|Wood Hammer|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Rillaboom|38/204|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1a: Rillaboom|4/204|[from] Recoil
+|
+|upkeep
+|
+|t:|1797889426
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Talonflame|Talonflame, L50, F|100/100
+|turn|3
+|
+|t:|1797889430
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|move|p2a: Talonflame|Tailwind|p2a: Talonflame
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Gardevoir|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Dragapult|1
+|-damage|p1a: Floette|94/173
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1797889431
+|switch|p1b: Rillaboom|Rillaboom, L50, M|4/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1797889433
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2a: Talonflame
+|-damage|p2a: Talonflame|77/100
+|cant|p2a: Talonflame|flinch
+|move|p2b: Gardevoir|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Floette|6/173
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Floette|Moonblast|p2a: Talonflame
+|-resisted|p2a: Talonflame|1
+|-damage|p2a: Talonflame|17/100
+|
+|-heal|p2b: Gardevoir|70/100|[from] Grassy Terrain
+|-heal|p1a: Floette|16/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797889436
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Talonflame|Flare Blitz|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p2b: Gardevoir|76/100|[from] Grassy Terrain
+|-heal|p1a: Floette|26/173|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797889438
+|move|p2a: Talonflame|Flare Blitz|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Talonflame|11/100|[from] Recoil
+|
+|win|Opponent
