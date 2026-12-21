@@ -1,0 +1,156 @@
+|t:|1797814539
+|gametype|doubles
+|player|p1|Opponent|265|1511
+|player|p2|Stockvishy|101|1406
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797814572
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Venusaur|Venusaur, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Venusaur|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797814592
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Venusaur|Protect|p1b: Venusaur
+|-singleturn|p1b: Venusaur|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Venusaur
+|-activate|p1b: Venusaur|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Venusaur
+|-activate|p1b: Venusaur|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Staraptor|47/162
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797814593
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|2
+|
+|t:|1797814609
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|move|p1b: Venusaur|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Arcanine|Head Smash|p1a: Swampert
+|-resisted|p1a: Swampert|1
+|-damage|p1a: Swampert|63/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Swampert|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797814609
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|turn|3
+|
+|t:|1797814622
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Arcanine|Flare Blitz|p1a: Swampert
+|-resisted|p1a: Swampert|1
+|-damage|p1a: Swampert|21/100
+|move|p2a: Gholdengo|Shadow Ball|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Gholdengo|158/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797814622
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|turn|4
+|
+|t:|1797814638
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Arcanine|Head Smash|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Archaludon|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|78/100
+|-unboost|p2a: Gholdengo|spa|2
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Gholdengo|142/164|[from] item: Life Orb
+|move|p1b: Archaludon|Flash Cannon|p2b: Arcanine
+|-damage|p2b: Arcanine|105/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Arcanine|115/172|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|152/164|[from] Grassy Terrain
+|-heal|p1b: Archaludon|84/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797814652
+|move|p1a: Charizard|Heat Wave|p2a: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Gholdengo|1
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Gholdengo|0 fnt
+|-damage|p2b: Arcanine|83/172
+|faint|p2a: Gholdengo
+|move|p2b: Arcanine|Head Smash|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|
+|-weather|none
+|-heal|p2b: Arcanine|93/172|[from] Grassy Terrain
+|-heal|p1b: Archaludon|90/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797814653
+|switch|p1a: Venusaur|Venusaur, L50, F|100/100
+|turn|6
+|
+|t:|1797814654
+|move|p1a: Venusaur|Protect|p1a: Venusaur
+|-singleturn|p1a: Venusaur|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Venusaur
+|-activate|p1a: Venusaur|move: Protect
+|move|p1b: Archaludon|Electro Shot|p2b: Arcanine|[from] lockedmove
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

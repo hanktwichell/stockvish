@@ -1,0 +1,252 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732133391-vawyu6bpet9wc1ep65u0xbj4bsnlv4gpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T01:00:02.000Z",
+ "version": "1.2",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+  "ratingBefore": 1329,
+  "ratingAfter": 1347,
+  "preview": [
+   "Raichu",
+   "Staraptor",
+   "Arcanine-Hisui",
+   "Gholdengo",
+   "Milotic",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Arcanine-Hisui",
+   "Rillaboom",
+   "Staraptor"
+  ],
+  "leads": [
+   "Arcanine-Hisui",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Flare Blitz",
+     "Extreme Speed"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1293,
+  "preview": [
+   "Garchomp",
+   "Sneasler",
+   "Registeel",
+   "Rillaboom",
+   "Floette-Eternal",
+   "Heatran"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Heatran",
+   "Sneasler",
+   "Registeel"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Magma Storm",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Registeel",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=cautious",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3625",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.770",
+    "oppbring {\"mons\":[{\"name\":\"Garchomp\",\"lead\":0.273,\"bring\":0.707},{\"name\":\"Sneasler\",\"lead\":0.353,\"bring\":0.623},{\"name\":\"Registeel\",\"lead\":0.336,\"bring\":0.675},{\"name\":\"Rillaboom\",\"lead\":0.389,\"bring\":0.739},{\"name\":\"Floette-Eternal\",\"lead\":0.389,\"bring\":0.739},{\"name\":\"Heatran\",\"lead\":0.259,\"bring\":0.518}],\"leads\":[{\"lead\":[\"Rillaboom\",\"Floette-Eternal\"],\"p\":0.096},{\"lead\":[\"Sneasler\",\"Rillaboom\"],\"p\":0.090},{\"lead\":[\"Sneasler\",\"Floette-Eternal\"],\"p\":0.090},{\"lead\":[\"Registeel\",\"Floette-Eternal\"],\"p\":0.080},{\"lead\":[\"Registeel\",\"Rillaboom\"],\"p\":0.080}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3625",
+     "p": 0.852
+    },
+    {
+     "choice": "team 3624",
+     "p": 0.148
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 4 1",
+   "engine": true,
+   "info": [
+    "sims 70204 rows 88 cols 54 dets 4 value 0.762 time 2020 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.291
+    },
+    {
+     "choice": "move 2 1, move 4 2",
+     "p": 0.279
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.25
+    },
+    {
+     "choice": "move 1 1, move 4 1",
+     "p": 0.117
+    },
+    {
+     "choice": "move 2 1, move 4 1",
+     "p": 0.049
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.013
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 155324 rows 2 cols 2 dets 4 value 0.892 time 2021 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 2 1 mega",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 114913 rows 55 cols 35 dets 4 value 0.879 time 2024 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 1 mega",
+     "p": 0.575
+    },
+    {
+     "choice": "move 2 1, move 1 2 mega",
+     "p": 0.425
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.789",
+    "sims 126992 rows 55 cols 30 dets 4 value 0.996 time 2007 human 0.710"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
