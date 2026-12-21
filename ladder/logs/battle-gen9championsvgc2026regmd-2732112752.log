@@ -1,0 +1,150 @@
+|t:|1797811218
+|gametype|doubles
+|player|p1|Opponent|101|1407
+|player|p2|Stockvishy|101|1428
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797811220
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797811222
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|176/207
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Froslass|52/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|2
+|-crit|p2a: Salamence
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|44/207
+|faint|p2a: Salamence
+|cant|p2b: Rillaboom|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|58/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811223
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797811224
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|12/100
+|move|p1a: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|88/187
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler|[miss]
+|-miss|p1b: Rillaboom|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|99/187|[from] Grassy Terrain
+|-heal|p1a: Froslass|64/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|18/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811225
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|turn|3
+|
+|t:|1797811226
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p2b: Gholdengo|Make It Rain|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|110/187|[from] Grassy Terrain
+|-heal|p1a: Froslass|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811227
+|switch|p1b: Rillaboom|Rillaboom, L50, M|18/100
+|turn|4
+|
+|t:|1797811228
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|71/187
+|cant|p2a: Sneasler|flinch
+|move|p1a: Froslass|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|7/183
+|-unboost|p2b: Gholdengo|spd|1
+|move|p2b: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a
+|-miss|p2b: Gholdengo|p1b: Rillaboom
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|82/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|24/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|18/183|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797811229
+|move|p1b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|31/187
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy

@@ -1,0 +1,169 @@
+|t:|1797811167
+|gametype|doubles
+|player|p1|Stockvishy|101|1386
+|player|p2|Opponent|miku-ghost|1420
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797811170
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1797811172
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2a: Pelipper|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Pelipper
+|move|p1b: Sneasler|Dire Claw|p2a: Pelipper
+|-damage|p2a: Pelipper|58/100
+|move|p2b: Basculegion|Muddy Water|p1a: Tyranitar|[spread] 
+|-miss|p2b: Basculegion|p1a: Tyranitar
+|-miss|p2b: Basculegion|p1b: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|176/187|[from] Sandstorm
+|-damage|p2b: Basculegion|93/100|[from] Sandstorm
+|-damage|p2a: Pelipper|52/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797811175
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Pelipper|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Pelipper
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|62/100
+|-status|p2b: Basculegion|slp
+|move|p1a: Tyranitar|Rock Slide|p2a: Pelipper|[spread] p2a
+|-miss|p1a: Tyranitar|p2b: Basculegion
+|-supereffective|p2a: Pelipper|1
+|-crit|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|cant|p2b: Basculegion|slp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|165/187|[from] Sandstorm
+|-damage|p2b: Basculegion|55/100 slp|[from] Sandstorm
+|upkeep
+|
+|t:|1797811175
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1797811177
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|58/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|cant|p2b: Basculegion|slp
+|move|p2a: Golisopod|Leech Life|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|2
+|-damage|p1a: Gholdengo|154/183
+|-heal|p2a: Golisopod|67/100|[from] drain|[of] p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|154/187|[from] Sandstorm
+|-damage|p2b: Basculegion|49/100 slp|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797811180
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Golisopod|Sucker Punch|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|26/183
+|move|p1b: Sneasler|Close Combat|p2a: Golisopod
+|-crit|p2a: Golisopod
+|-damage|p2a: Golisopod|5/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Gholdengo|Shadow Ball|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|143/187|[from] Sandstorm
+|-damage|p2b: Basculegion|43/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1797811183
+|move|p1b: Sneasler|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Golisopod
+|move|p2b: Basculegion|Muddy Water|p1a: Gholdengo|[spread] p1b
+|-miss|p2b: Basculegion|p1a: Gholdengo
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Gholdengo|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|none
+|upkeep
+|
+|t:|1797811185
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|turn|6
+|
+|t:|1797811187
+|switch|p1a: Tyranitar|Tyranitar-Mega, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p1b: Excadrill|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|16/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p2a: Archaludon|22/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797811190
+|switch|p1b: Gholdengo|Gholdengo, L50|26/183
+|move|p1a: Tyranitar|Knock Off|p2a: Archaludon
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|-enditem|p2a: Archaludon|Leftovers|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Archaludon
+|
+|win|Stockvishy
