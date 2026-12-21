@@ -28,6 +28,7 @@
     "test": "npm run test:unit && npm run stage && npm run test:app",
     "test:unit": "node --test test/unit.test.js",
     "dist": "npm run stage && electron-builder --config electron-builder.config.js --publish never",
+    "pretest:app": "node -e \"require('electron')\"",
     "test:app": "node --test test/engine.test.js test/files.test.js"
   }
 }
