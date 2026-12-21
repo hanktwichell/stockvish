@@ -1,0 +1,98 @@
+|t:|1797881636
+|gametype|doubles
+|player|p1|Opponent|101|1496
+|player|p2|Stockvishy|266|1649
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Clefable, L50, M|
+|poke|p1|Azumarill, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Snorlax, L50, M|
+|poke|p1|Kommo-o, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797881651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Clefable|Clefable, L50, M|100/100
+|switch|p1b: Azumarill|Azumarill, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797881706
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Rillaboom|Fake Out|p1b: Azumarill
+|-damage|p1b: Azumarill|83/100
+|move|p1a: Clefable|Follow Me|p1a: Clefable
+|-singleturn|p1a: Clefable|move: Follow Me
+|move|p2a: Floette|Dazzling Gleam|p1a: Clefable|[spread] p1a,p1b
+|-damage|p1a: Clefable|50/100g
+|-damage|p1b: Azumarill|34/100
+|-enditem|p1b: Azumarill|Sitrus Berry|[eat]
+|-heal|p1b: Azumarill|59/100|[from] item: Sitrus Berry
+|cant|p1b: Azumarill|flinch
+|
+|-heal|p1a: Clefable|56/100|[from] Grassy Terrain
+|-heal|p1a: Clefable|62/100|[from] item: Leftovers
+|-heal|p1b: Azumarill|65/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797881761
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Clefable|Follow Me|p1a: Clefable
+|-singleturn|p1a: Clefable|move: Follow Me
+|move|p2a: Floette|Moonblast|p1a: Clefable
+|-damage|p1a: Clefable|0 fnt
+|faint|p1a: Clefable
+|move|p1b: Azumarill|Belly Drum|p1b: Azumarill
+|-damage|p1b: Azumarill|15/100
+|-setboost|p1b: Azumarill|atk|6|[from] move: Belly Drum
+|
+|-heal|p1b: Azumarill|21/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797881816
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797881855
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p1b: Azumarill|Protect|p1b: Azumarill
+|-singleturn|p1b: Azumarill|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|52/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Floette|Dazzling Gleam|p1b: Azumarill|[spread] p1a
+|-activate|p1b: Azumarill|move: Protect
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|20/100y
+|
+|upkeep
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

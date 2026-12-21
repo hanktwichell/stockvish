@@ -1,0 +1,256 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732490421",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T19:33:56.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732490421",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1629,
+  "ratingAfter": 1642,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam",
+     "Moonblast"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1496,
+  "preview": [
+   "Clefable",
+   "Azumarill",
+   "Indeedee-F",
+   "Charizard",
+   "Snorlax",
+   "Kommo-o"
+  ],
+  "brought": [
+   "Clefable",
+   "Azumarill",
+   "Indeedee-F",
+   "Charizard"
+  ],
+  "leads": [
+   "Clefable",
+   "Azumarill"
+  ],
+  "revealed": [
+   {
+    "species": "Clefable",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Azumarill",
+    "moves": [
+     "Belly Drum",
+     "Protect"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Charizard",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1324",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.907",
+    "oppbring {\"mons\":[{\"name\":\"Clefable\",\"lead\":0.585,\"bring\":0.848},{\"name\":\"Azumarill\",\"lead\":0.280,\"bring\":0.700},{\"name\":\"Indeedee-F\",\"lead\":0.303,\"bring\":0.714},{\"name\":\"Charizard\",\"lead\":0.418,\"bring\":0.759},{\"name\":\"Snorlax\",\"lead\":0.179,\"bring\":0.438},{\"name\":\"Kommo-o\",\"lead\":0.235,\"bring\":0.541}],\"leads\":[{\"lead\":[\"Clefable\",\"Charizard\"],\"p\":0.224},{\"lead\":[\"Clefable\",\"Azumarill\"],\"p\":0.118},{\"lead\":[\"Clefable\",\"Kommo-o\"],\"p\":0.103},{\"lead\":[\"Indeedee-F\",\"Charizard\"],\"p\":0.089},{\"lead\":[\"Clefable\",\"Snorlax\"],\"p\":0.084}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1324",
+     "p": 0.501
+    },
+    {
+     "choice": "team 1435",
+     "p": 0.498
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 79837 rows 68 cols 61 dets 4 value 0.874 time 2029 human 0.852"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 1 2",
+     "p": 0.646
+    },
+    {
+     "choice": "move 3 mega, move 3 2",
+     "p": 0.354
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.993",
+    "sims 72129 rows 54 cols 61 dets 4 value 0.903 time 2010 human 0.893"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.599
+    },
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.401
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.993",
+    "sims 106376 rows 54 cols 41 dets 4 value 0.985 time 2015 human 0.893"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.996
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 104226 rows 54 cols 35 dets 4 value 1.000 time 2008 human 0.896"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.911
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.029
+    },
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.013
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.011
+    },
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.01
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
