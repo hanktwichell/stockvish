@@ -2,10 +2,10 @@
 
 The engine plays the Pokémon Showdown ladder as two bots, **Stockvish 1.0** and **Stockvishy**: [Gen 9 Champions] VGC 2026 Reg M-D, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Showdown never pairs two players from the same address, so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client's game files.
 
-**Record: 825-830** in 1655 games (both bots).
+**Record: 832-832** in 1664 games (both bots).
 
 - Stockvish 1.0: **44-32** in 76 games · ladder rating 1104
-- Stockvishy: **781-798** in 1579 games · ladder rating 1547
+- Stockvishy: **788-800** in 1588 games · ladder rating 1628
 
 ## Version history
 
@@ -14,7 +14,7 @@ Each version is the engine and settings that played; `ladder/versions.json` list
 | Version | Played (UTC) | Accounts | Engine | Record | What it was |
 |---|---|---|---|---|---|
 | **Pilot campaign** | 2026-12-20 19:46 – now | Stockvishy | `f34204f` | **198-369** in 567 games · ladder rating 1143<br>greedy: 101-166<br>lookahead: 23-34<br>aggressive: 20-45<br>cautious: 11-40<br>minimax: 21-42<br>erratic: 22-42 | The teambuilder's six play styles (teambuilder/src/ai.mjs, ported to Showdown as teambuilder/showdown/pilots.cjs), not the engine: one style and one of our 11 teams dealt per game from a shuffled deck of every team × style pair; rotation of all 11 of our teams (teams/showdown-teams.txt); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent as soon as the style picks it. Goal: about 1,000 games per team, about 167 per team × style pair (11 teams × 6 styles, about 11,000 games). Engine versions pause on Stockvishy while it runs (Showdown allows one search per account). Its games are kept out of the engine versions' records. From v1.2's start the deck also deals v1.2's six engine-backed styles (11 teams × 12 styles). Styles refrozen at 7cbb24f from Stockvishy's next connection after 21:45 UTC: opponents' formes the styles don't know (e.g. Sinistcha-Masterpiece) now play as their base species instead of falling back to a random move. The choices themselves are unchanged. Refrozen at 3e88bd7 from 03:50 UTC Dec 21: an opponent's Mega Floette no longer breaks the opponent model (before, it made the style fall back to a random move). From Dec 21 (the owner): one combo at a time, 10 games at once, 250 games per combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
-| **1.2** | 2026-12-20 21:31 – now | Stockvishy, Stockvish 1.0 | `f732bc5` | **419-287** in 706 games · ladder rating 1547<br>arm greedy: 162-133<br>arm lookahead: 142-101<br>arm minimax: 34-12<br>arm aggressive: 35-9<br>arm cautious: 23-13<br>arm erratic: 23-19 | The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior; rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
+| **1.2** | 2026-12-20 21:31 – now | Stockvishy, Stockvish 1.0 | `f732bc5` | **426-289** in 715 games · ladder rating 1628<br>arm greedy: 162-133<br>arm lookahead: 149-103<br>arm minimax: 34-12<br>arm aggressive: 35-9<br>arm cautious: 23-13<br>arm erratic: 23-19 | The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior; rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
 | **1.1** | 2026-12-20 17:10 – now | Stockvishy | `1f312c4` | **176-167** in 343 games · ladder rating 1492<br>arm A: 84-84<br>arm B: 92-83 | A/B test, one arm drawn at random per game: A = eng:800:cts (the 1.0 player, the control); B = the candidate: 2 s search (team preview 2.4 s) with the Reg M-D value network (weather and terrain turns) and the Reg M-D human policy, playing the search's likeliest move (pick=max) instead of drawing from its mixed strategy; Team S for Stockvishy's first run; from its second run, a rotation of all 11 of our teams (teams/showdown-teams.txt), one dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request; from Stockvishy's second run, an obvious move (the only legal choice, a search at least 95% sure of one choice, or a decided game) is sent as soon as the engine decides. The plateau rule (switch after 100 games without a new high) was dropped on Dec 20. |
 | **1.0** | 2026-12-20 09:50 – 10:16 | Stockvish 1.0 | `43c08dd` | **32-7** in 39 games · ladder rating 1541 | engine-cts:800: search with the value network and the human-habits prior, 0.8 s a decision; Team S (ladder Snow); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request. First ladder run: two rounds, 39 games. Stopped to register the account as a bot. |
 
@@ -1679,6 +1679,15 @@ Each game links to its replay on Showdown (uploaded at the end of the game), a r
 | 1653 | 2026-12-21 05:34 | 1.2 lookahead | Stockvishy | Loss | 5 | 1547 → 1542 | 1887 | Ninetales-Alola, Raichu, Ceruledge, Glimmora | Gholdengo, Raichu, Rillaboom | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219357) · [file](replays/battle-gen9championsvgc2026regmd-2732219357.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219357.log) |
 | 1654 | 2026-12-21 05:34 | 1.2 lookahead | Stockvishy | **Win** | 6 | 1570 → 1583 | 1452 | Ninetales-Alola, Raichu, Glimmora | Raichu, Kommo-o, Gengar, Primarina | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219409) · [file](replays/battle-gen9championsvgc2026regmd-2732219409.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219409.log) |
 | 1655 | 2026-12-21 05:34 | 1.2 lookahead | Stockvishy | Loss | 5 | 1563 → 1547 | 1640 | Glimmora, Raichu, Kingambit, Staraptor | Glimmora, Metagross, Whimsicott, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219447) · [file](replays/battle-gen9championsvgc2026regmd-2732219447.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219447.log) |
+| 1656 | 2026-12-21 05:35 | 1.2 lookahead | Stockvishy | **Win** | 6 | 1602 → 1613 | 1394 | Glimmora, Kingambit, Raichu, Ninetales-Alola | Charizard, Swampert, Archaludon, Pelipper | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219655) · [file](replays/battle-gen9championsvgc2026regmd-2732219655.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219655.log) |
+| 1657 | 2026-12-21 05:35 | 1.2 lookahead | Stockvishy | **Win** | 6 | 1542 → 1555 | 1423 | Ninetales-Alola, Raichu, Staraptor, Glimmora | Raichu, Kommo-o, Rillaboom, Incineroar | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219730) · [file](replays/battle-gen9championsvgc2026regmd-2732219730.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219730.log) |
+| 1658 | 2026-12-21 05:35 | 1.2 lookahead | Stockvishy | **Win** | 9 | 1555 → 1581 | 1663 | Ninetales-Alola, Glimmora, Staraptor, Kingambit | Sneasler, Kingambit, Basculegion, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219737) · [file](replays/battle-gen9championsvgc2026regmd-2732219737.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219737.log) |
+| 1659 | 2026-12-21 05:35 | 1.2 lookahead | Stockvishy | **Win** | 11 | 1581 → 1593 | 1442 | Glimmora, Ceruledge, Staraptor, Kingambit | Raichu, Heatran, Regidrago, Golisopod | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219748) · [file](replays/battle-gen9championsvgc2026regmd-2732219748.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219748.log) |
+| 1660 | 2026-12-21 05:36 | 1.2 lookahead | Stockvishy | **Win** | 4 | 1593 → 1621 | 1735 | Glimmora, Raichu, Ninetales-Alola, Kingambit | Gardevoir, Indeedee-F, Regidrago, Talonflame | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219952) · [file](replays/battle-gen9championsvgc2026regmd-2732219952.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219952.log) |
+| 1661 | 2026-12-21 05:36 | 1.2 lookahead | Stockvishy | **Win** | 7 | 1613 → 1625 | 1468 | Ninetales-Alola, Glimmora, Staraptor | Floette-Eternal, Basculegion, Registeel, Incineroar | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219991) · [file](replays/battle-gen9championsvgc2026regmd-2732219991.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219991.log) |
+| 1662 | 2026-12-21 05:36 | 1.2 lookahead | Stockvishy | Loss | 5 | 1625 → 1605 | 1628 | Ninetales-Alola, Glimmora, Staraptor, Kingambit | Staraptor, Excadrill, Dragapult | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732220033) · [file](replays/battle-gen9championsvgc2026regmd-2732220033.html) · [log](logs/battle-gen9championsvgc2026regmd-2732220033.log) |
+| 1663 | 2026-12-21 05:37 | 1.2 lookahead | Stockvishy | Loss | 6 | 1621 → 1602 | 1615 | Glimmora, Ceruledge, Kingambit, Staraptor | Basculegion, Froslass, Kingambit, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732220053) · [file](replays/battle-gen9championsvgc2026regmd-2732220053.html) · [log](logs/battle-gen9championsvgc2026regmd-2732220053.log) |
+| 1664 | 2026-12-21 05:37 | 1.2 lookahead | Stockvishy | **Win** | 5 | 1605 → 1628 | 1666 | Glimmora, Staraptor, Ceruledge | Sneasler, Kingambit, Farigiraf, Torkoal | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732220288) · [file](replays/battle-gen9championsvgc2026regmd-2732220288.html) · [log](logs/battle-gen9championsvgc2026regmd-2732220288.log) |
 
 ## Opponents' teams
 
@@ -16337,9 +16346,89 @@ Team preview: Whimsicott, Glimmora, Kingambit, Garchomp, Charizard, Metagross
 - Whimsicott (fainted): Tailwind
 - Kingambit: Defiant · Kowtow Cleave, Low Kick
 
+### 1656. Win in 6 turns (2026-12-21)
+
+Team preview: Charizard, Swampert, Pelipper, Venusaur, Grimmsnarl, Archaludon
+
+- Charizard (fainted): @ Charizardite Y · → Charizard-Mega-Y · Heat Wave, Protect
+- Swampert (fainted): High Horsepower
+- Archaludon (fainted): Stamina · Snarl, Flash Cannon
+- Pelipper (fainted)
+
+### 1657. Win in 6 turns (2026-12-21)
+
+Team preview: Gengar, Raichu, Kommo-o, Rillaboom, Incineroar, Primarina
+
+- Raichu (fainted): @ Raichunite Y · → Raichu-Mega-Y
+- Kommo-o (fainted): Clanging Scales
+- Rillaboom (fainted): Grassy Glide
+- Incineroar (fainted): @ Sitrus Berry · Intimidate · Parting Shot, Helping Hand
+
+### 1658. Win in 9 turns (2026-12-21)
+
+Team preview: Sneasler, Archaludon, Basculegion, Salamence, Froslass, Kingambit
+
+- Sneasler (fainted): @ White Herb · Protect, Close Combat, Dire Claw, Rock Slide
+- Kingambit (fainted): Defiant · Protect, Swords Dance, Sucker Punch
+- Basculegion (fainted): Wave Crash
+- Archaludon (fainted): @ Sitrus Berry · Stamina · Dragon Pulse
+
+### 1659. Win in 11 turns (2026-12-21)
+
+Team preview: Raichu, Golisopod, Rillaboom, Heatran, Primarina, Regidrago
+
+- Raichu (fainted): @ Raichunite Y · → Raichu-Mega-Y · Protect, Focus Blast
+- Heatran (fainted): @ Shuca Berry · Flash Cannon
+- Regidrago (fainted): Dragon Energy, Earth Power, Protect
+- Golisopod (fainted): Protect, Liquidation
+
+### 1660. Win in 4 turns (2026-12-21)
+
+Team preview: Gardevoir, Basculegion, Regidrago, Indeedee-F, Pikachu, Talonflame
+
+- Gardevoir (fainted): @ Gardevoirite · Lightning Rod · → Gardevoir-Mega
+- Indeedee-F (fainted): Psychic, Follow Me
+- Regidrago (fainted): Earth Power
+- Talonflame (fainted)
+
+### 1661. Win in 7 turns (2026-12-21)
+
+Team preview: Incineroar, Salamence, Registeel, Rillaboom, Basculegion, Floette-Eternal
+
+- Floette-Eternal (fainted): @ Floettite · Fairy Aura · → Floette-Mega · Calm Mind
+- Basculegion (fainted): Wave Crash
+- Registeel (fainted): Iron Defense, Protect, Body Press
+- Incineroar (fainted): Intimidate · Fake Out
+
+### 1662. Loss in 5 turns (2026-12-21)
+
+Team preview: Staraptor, Tyranitar, Excadrill, Sinistcha, Dragapult, Primarina
+
+- Staraptor: @ Staraptite · Intimidate · → Staraptor-Mega · Tailwind, Brave Bird, Close Combat
+- Excadrill: Iron Head
+- Dragapult: Dragon Darts
+
+### 1663. Loss in 6 turns (2026-12-21)
+
+Team preview: Basculegion, Kingambit, Froslass, Sneasler, Incineroar, Delphox
+
+- Basculegion (fainted): Liquidation
+- Froslass: @ Froslassite · → Froslass-Mega · Aurora Veil, Blizzard
+- Kingambit (fainted): Defiant · Swords Dance, Protect, Sucker Punch
+- Sneasler: @ White Herb · Close Combat, Fake Out
+
+### 1664. Win in 5 turns (2026-12-21)
+
+Team preview: Farigiraf, Staraptor, Sneasler, Kingambit, Torkoal, Delphox
+
+- Sneasler (fainted): Close Combat
+- Kingambit (fainted): Defiant
+- Farigiraf (fainted): @ Sitrus Berry · Psychic
+- Torkoal (fainted): Earth Power, Weather Ball
+
 ## Version 1.2: play styles
 
-The engine-backed play styles on the ladder with each of our teams: 706 games so far, aiming for about 250 per team × style pair (1500 per team). Each cell is wins-losses. A pair that loses 126 games before 250 is marked unviable and stops being played.
+The engine-backed play styles on the ladder with each of our teams: 715 games so far, aiming for about 250 per team × style pair (1500 per team). Each cell is wins-losses. A pair that loses 126 games before 250 is marked unviable and stops being played.
 
 | Team | greedy | lookahead | minimax | aggressive | cautious | erratic | All |
 |---|---|---|---|---|---|---|---|
@@ -16350,11 +16439,11 @@ The engine-backed play styles on the ladder with each of our teams: 706 games so
 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 3-0 | 3-1 | 2-1 | 3-1 | 4-1 | 2-2 | 17-6 |
 | Mega Salamence + Kingambit + Arcanine-Hisui | 5-1 | 1-1 | 2-1 | 0-3 | 0-2 | 0-4 | 8-12 |
 | Mega Tyranitar Sand | 3-2 | 4-1 | 4-0 | 3-0 | 4-0 | 3-0 | 21-3 |
-| Recommended S (ladder Snow) | 130-120 | 113-92 | 3-3 | 5-0 | 1-4 | 3-0 | 255-219 |
+| Recommended S (ladder Snow) | 130-120 | 120-94 | 3-3 | 5-0 | 1-4 | 3-0 | 262-221 |
 | Team A (run5 built-02) | 4-1 | 1-0 | 2-1 | 3-0 | 4-1 | 3-3 | 17-6 |
 | Team A-Volcarona (run6 built-04) | 4-2 | 3-2 | 7-1 | 4-1 | 2-0 | 2-3 | 22-9 |
 | Team B (run3 built-02) | 3-1 | 2-1 | 2-3 | 4-0 | 3-0 | 3-2 | 17-7 |
-| **All** | 162-133 | 142-101 | 34-12 | 35-9 | 23-13 | 23-19 | **419-287** |
+| **All** | 162-133 | 149-103 | 34-12 | 35-9 | 23-13 | 23-19 | **426-289** |
 
 ## Pilot campaign
 
@@ -16382,7 +16471,7 @@ The engine's games with each team (the pilot campaign has its own table above).
 
 | Team | Record | Win rate |
 |---|---|---|
-| Recommended S (ladder Snow) | 380-301 | 56% |
+| Recommended S (ladder Snow) | 387-303 | 56% |
 | Team A-Volcarona (run6 built-04) | 29-20 | 59% |
 | Mega Raichu-Y + Mega Salamence Offense | 27-16 | 63% |
 | Mega Tyranitar Sand | 27-15 | 64% |
