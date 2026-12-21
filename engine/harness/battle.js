@@ -166,6 +166,8 @@ async function runMatch({makeA, makeB, nameA = 'A', nameB = 'B', games = 100, te
     summary.games++;
     summary.turns += res.turns;
     summary.errors += res.errors.length;
+    // switches rejected for a trap nobody had seen: Showdown's normal way of revealing one, not a fault
+    summary.trapped = (summary.trapped || 0) + res.errors.filter(e => /trapped/i.test(e.error)).length;
     const rec = {game: g, seed: res.seed, aSide, teamA: ta.name, teamB: tb.name, winner: out, turns: res.turns,
       errors: res.errors.length};
     summary.results.push(rec);
