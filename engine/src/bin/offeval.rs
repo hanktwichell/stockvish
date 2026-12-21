@@ -16,7 +16,7 @@
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
-//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`). The first setting is the baseline; each
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
@@ -47,10 +47,12 @@ struct Setting {
     hm: Option<&'static vgc::search::human::HumanModel>,
     /// its own value network or evaluation (`w=PATH`; the judge keeps $VGC_EVAL_WEIGHTS)
     w: Option<&'static vgc::search::eval::Learned>,
+    /// a play style's pick from the search (`st=STYLE`; default the best, as greedy)
+    st: Option<vgc::search::style::Style>,
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, t: 0, ms: None, deep: None, tp: None, hm: None, w: None };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, st: None };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -64,6 +66,8 @@ fn parse(s: &str) -> Setting {
             x.ms = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("hm=") {
             x.hm = Some(vgc::search::human::load_model(v).expect("human model file"));
+        } else if let Some(v) = p.strip_prefix("st=") {
+            x.st = Some(vgc::search::style::Style::parse(v).expect("style"));
         } else if let Some(v) = p.strip_prefix("w=") {
             x.w = Some(vgc::search::eval::load_model(v).expect("evaluation file"));
         } else if let Some(v) = p.strip_prefix("tp=") {
@@ -251,7 +255,10 @@ fn main() {
                                     TREE_PRIOR.with(|c| c.set(None));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
-                                    let ours = r.best();
+                                    let ours = match st.st {
+                                        Some(style) => vgc::search::style::pick(style, b, *s, &r, &mut vgc::rng::Xoshiro::new(seed ^ 0x5717)),
+                                        None => r.best(),
+                                    };
                                     let v = if let Some(&(_, v)) = judged.iter().find(|x| x.0 == ours) {
                                         v
                                     } else {
