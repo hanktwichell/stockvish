@@ -781,3 +781,13 @@ See the log at the end of this file.
     on turn 1 at a 75%+ threat protected 14.6% against 23.0% predicted. The model has a `turn1_protect` feature
     (+0.24); the bias comes from the full model (embeddings and pair terms). Earlier sweeps found a shift of this
     size in the model's Protect odds worth nothing against real replies, so it isn't the next fix.
+  - Our ladder opponents in the human model (`data/candidates/human_policy_v13l.json`). The 1,132 filled ladder
+    games split by game, 80/20 (236 held-out games, 2,378 opponent choices). The v1.3 model refit with the 80%'s
+    opponent choices added (×4) to the M-D data. On the held-out ladder games: log loss 1.6011 against v1.3's
+    1.6196 and v1.2's 1.6230, top-1 39.4% against 38.5% and 37.9%. On the held-out M-D games it is no worse
+    (1.6735 against 1.6748). The people we meet differ from the Bo3 replays' players, and the model learns that
+    from a thousand games. Whether it plays better is `offeval`'s question, on the held-out games (`hm=PATH`, new:
+    a player's or a setting's own human model).
+  - The value net fine-tuned the same way (`vnet_v13` plus the ladder positions ×10, 2 epochs) is no better on the
+    held-out ladder positions (0.4374 against 0.4406 for `vnet_v13` and 0.4379 for v1.2's, ±0.01 on 1,553) and
+    worse on the M-D test (0.4524 against 0.4475). Not kept.
