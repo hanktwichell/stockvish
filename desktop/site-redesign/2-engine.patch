@@ -1,0 +1,326 @@
+diff --git a/engine/web/app.js b/engine/web/app.js
+index 15db4d4..bd93531 100644
+--- a/engine/web/app.js
++++ b/engine/web/app.js
+@@ -27,7 +27,7 @@
+     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+     const pts = points();
+     const css = getComputedStyle(document.body);
+-    const ink = css.getPropertyValue('--ink').trim() || '#101418';
++    const ink = css.getPropertyValue('--text').trim() || '#101418';
+     const parts = [];
+     const maxT = Math.max(2, ...pts.map(p => p[0]));
+     const x = t => pad.l + (W - pad.l - pad.r) * (t - 1) / Math.max(1, maxT - 1);
+@@ -40,18 +40,21 @@
+     for (let t = 1; t <= maxT; t += step) parts.push(`<text x="${x(t)}" y="${H - 8}" text-anchor="middle">T${t}</text>`);
+     if (pts.length) {
+       const area = `M${x(pts[0][0])},${y(0.5)} ` + pts.map(([t, v]) => `L${x(t)},${y(v)}`).join(' ') + ` L${x(pts[pts.length - 1][0])},${y(0.5)} Z`;
+-      parts.push(`<path d="${area}" fill="var(--p1)" opacity="0.10"/>`);
++      parts.push(`<path d="${area}" fill="var(--blue)" opacity="0.10"/>`);
+       parts.push(`<polyline points="${pts.map(([t, v]) => `${x(t)},${y(v)}`).join(' ')}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`);
+       for (const [t, v] of pts) parts.push(`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" fill="${ink}"/>`);
+       // the costly choices, marked on the turn they were made
+       const bad = game.rows.filter(r => r.verdict === 'blunder' || r.verdict === 'mistake').sort((a, b) => b.loss - a.loss).slice(0, 4);
++      const labels = new Map(); // how many labels a turn has already, so that both players' don't overlap
+       for (const r of bad) {
++        const k = labels.get(r.turn) || 0;
++        labels.set(r.turn, k + 1);
+         const v = (pts.find(p => p[0] === r.turn) || [0, 0.5])[1];
+-        const col = r.verdict === 'blunder' ? 'var(--bad)' : 'var(--mid)';
++        const col = r.verdict === 'blunder' ? 'var(--bad)' : 'var(--warn)';
+         const lx = Math.min(Math.max(x(r.turn), pad.l + 40), W - pad.r - 40);
+         const above = v < 0.55;
+         parts.push(`<circle cx="${x(r.turn)}" cy="${y(v)}" r="7" fill="none" stroke="${col}" stroke-width="3"/>`);
+-        parts.push(`<text x="${lx}" y="${y(v) + (above ? -14 : 24)}" text-anchor="middle" style="fill:${col};font-weight:700">P${r.side + 1} −${pct(r.loss)}</text>`);
++        parts.push(`<text x="${lx}" y="${y(v) + (above ? -14 - 17 * k : 24 + 17 * k)}" text-anchor="middle" style="fill:${col};font-weight:700">P${r.side + 1} −${pct(r.loss)}</text>`);
+       }
+     } else {
+       parts.push(`<text x="${W / 2}" y="${H / 2}" text-anchor="middle">No turns yet</text>`);
+@@ -70,19 +73,19 @@
+       const after = pts[i + 1] ? pct(pts[i + 1][1]) : null;
+       const before = i >= 0 ? pct(pts[i][1]) : null;
+       $('finding').textContent = `${who(best.side)}'s ${best.verdict} on turn ${best.turn} cost ${pct(best.loss)} points of win chance` +
+-        (after !== null && before !== null ? `: player 1 went from ${before}% to ${after}%.` : '.');
+-      figs.push(`<div class="fig key"><b>−${pct(best.loss)}</b><small>Costliest choice: turn ${best.turn}, ${esc(who(best.side))}</small></div>`);
++        (after !== null && before !== null ? `: player 1 went from ${before}% to ${after}%` : '');
++      figs.push(`<div class="fig key"><b>−${pct(best.loss)}</b><small>points on turn ${best.turn}, the costliest choice, by ${esc(who(best.side))}</small></div>`);
+     } else if (rows.length) {
+-      $('finding').textContent = `A clean game: no choice cost more than ${best ? pct(best.loss) : 0} points of win chance.`;
++      $('finding').textContent = `A clean game: no choice cost more than ${best ? pct(best.loss) : 0} points of win chance`;
+     }
+     for (const s of [0, 1]) {
+       const mine = rows.filter(r => r.side === s);
+       if (!mine.length) continue;
+       const avg = mine.reduce((a, r) => a + r.loss, 0) / mine.length;
+-      const n = v => mine.filter(r => r.verdict === v).length;
+-      figs.push(`<div class="fig"><b class="${s ? 'p2' : 'p1'}">${(100 * avg).toFixed(1)}</b><small>${esc(who(s))}: points lost a turn; ${n('blunder')} blunders, ${n('mistake')} mistakes, ${n('inaccuracy')} inaccuracies</small></div>`);
++      const n = (v, many) => { const k = mine.filter(r => r.verdict === v).length; return `${k} ${k === 1 ? v : many}`; };
++      figs.push(`<div class="fig"><b class="${s ? 'p2' : 'p1'}">${(100 * avg).toFixed(1)}</b><small>points of win chance ${esc(who(s))} gave up per turn, with ${n('blunder', 'blunders')}, ${n('mistake', 'mistakes')} and ${n('inaccuracy', 'inaccuracies')}</small></div>`);
+     }
+-    if (game.winner === 0 || game.winner === 1) figs.push(`<div class="fig"><b>${game.winner === 0 ? 'P1' : 'P2'}</b><small>Won the game</small></div>`);
++    if (game.winner === 0 || game.winner === 1) figs.push(`<div class="fig"><b>${game.winner === 0 ? 'P1' : 'P2'}</b><small>won the game</small></div>`);
+     $('figs').innerHTML = figs.join('');
+     $('teams').innerHTML = game.teams ? game.teams.map((t, s) => `<span class="${s ? 'p2' : 'p1'}">${esc(who(s))}: ${t.map(esc).join(', ')}</span>`).join('') : '';
+   }
+@@ -140,7 +143,7 @@
+         total = m.turns;
+         game = {teams: m.teams, names: m.names, winner: m.winner, rows: [], sample: false, replay: ''};
+         render();
+-        $('finding').textContent = 'Reviewing…';
++        $('finding').textContent = 'Reviewing your game';
+       } else if (m.type === 'rows') {
+         done++;
+         game.rows.push(...m.rows);
+@@ -187,6 +190,6 @@
+     if (!game.sample) return;
+     game = {...s, sample: true};
+     render();
+-  }).catch(() => { $('finding').textContent = 'Paste a game below to review it.'; draw(); });
++  }).catch(() => { $('finding').textContent = 'Paste a game above to review it'; draw(); });
+   draw();
+ }
+diff --git a/engine/web/index.html b/engine/web/index.html
+index aaf2a2f..0b2554f 100644
+--- a/engine/web/index.html
++++ b/engine/web/index.html
+@@ -3,107 +3,155 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>VGC game review</title>
+-<meta name="claude:search" content="A game review tool for Pokémon VGC doubles (Champions, Regulation M-D): paste a Pokémon Showdown battle log and an engine replays every turn, charts each player's chance to win, and marks blunders, mistakes and inaccuracies beside the move it would have made. Like a chess engine's game analysis, for Showdown replays with open team sheets. Part of Stockvish: a dark page with a blue key figure, a win-chance line chart and a turn-by-turn table.">
++<title>Stockvish game review</title>
++<meta name="claude:search" content="A game review tool for Pokémon VGC doubles (Champions, Regulation M-D): paste a Pokémon Showdown battle log and an engine replays every turn, charts each player's chance to win, and marks blunders, mistakes and inaccuracies beside the move it would have made. Like a chess engine's game analysis, for Showdown replays with open team sheets. Part of Stockvish: a page with a paste box, a win-chance line chart and a turn-by-turn table.">
+ <style>
+-:root{color-scheme:dark;--bg:#0f1419;--ink:#e6edf3;--slate:#8b98a7;--line:#2b3643;--panel:#171e26;--panel2:#1e2731;--blue:#7cc4ec;--key:#7cc4ec;--p1:#7cc4ec;--p2:#e0505a;--bad:#e0505a;--mid:#f0a04b;--soft:#d9c46a;--good:#2fb67c}
++/* A copy of app/web/brand.css, because this page is also shared as a single file. Change that one first. */
++@font-face { font-family: "Besley"; src: url("../app/web/fonts/besley.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
++@font-face { font-family: "Source Sans 3"; src: url("../app/web/fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
++:root {
++  color-scheme: light;
++  --display: "Besley", Georgia, serif;
++  --body: "Source Sans 3", "Segoe UI", sans-serif;
++  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
++  --bg: #f2f5f0; --panel: #fdfefc; --panel-2: #e7ede6; --line: #c6d2c8;
++  --text: #15261f; --muted: #52635a;
++  --accent: #1d6b50; --accent-2: #17563f; --on-accent: #ffffff;
++  --blue: #1f6590; --red: #b92c38;
++  --good: #1f7348; --bad: #b92c38; --warn: #855300;
++  --mark: #ece7c8; --band: #ece7c8; --mark-line: #cfc791;
++  --head: #123b2f; --head-line: #2c5f4d; --head-text: #f3f1e0; --head-muted: #b5cabd;
++  --square: #3f7c60; --square-2: #e9e4c6;
++}
++@media (prefers-color-scheme: dark) {
++  :root {
++    color-scheme: dark;
++    --bg: #0f1a15; --panel: #16251e; --panel-2: #1f3329; --line: #33493e;
++    --text: #e9efe6; --muted: #a3b5a9;
++    --accent: #86cba6; --accent-2: #9fd9ba; --on-accent: #0c1d16;
++    --blue: #8ac6ea; --red: #f28d94;
++    --good: #7bd0a0; --bad: #f28d94; --warn: #e2b861;
++    --mark: #2e3621; --band: #16251e; --mark-line: #565f38;
++    --head: #0b2a21; --head-line: #22483b;
++    --square: #35694f; --square-2: #cfc9a6;
++  }
++}
++.site-head { background: var(--head); color: var(--head-text); }
++.site-head .in { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 28px; max-width: 1240px; margin: 0 auto; padding: 10px max(24px, 4vw); }
++.site-head a { color: inherit; text-decoration: none; }
++.site-head .home { display: flex; align-items: center; gap: 8px; font: 700 22px/1 var(--display); letter-spacing: -.01em; }
++.site-head .home img { width: 40px; height: 40px; }
++.site-head nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-left: auto; font: 500 16px/1.3 var(--body); }
++.site-head nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--head-muted); border-block: 2px solid transparent; }
++.site-head nav a:hover { color: var(--head-text); }
++.site-head nav a[aria-current] { color: var(--head-text); border-bottom-color: var(--square-2); }
++.site-head a:focus-visible { outline: 2px solid var(--square-2); outline-offset: 3px; }
++@media (max-width: 640px) {
++  .site-head .in { padding: 8px 16px 2px; }
++  .site-head nav { margin-left: 0; width: 100%; justify-content: space-between; gap: 0 12px; }
++}
+ *{box-sizing:border-box;min-width:0}
+-html,body{margin:0}
+-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+-.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(5vw,16px)}
+-.wrap{max-width:1240px;margin:0 auto}
+-h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;margin:0 0 6px;font-weight:700}
+-h2{font-size:24px;line-height:1.2;margin:0 0 12px}
++html,html,body{margin:0}
++body{background:var(--bg);color:var(--text);font:17px/1.55 var(--body);overflow-x:clip}
++.wrap{max-width:1240px;margin:0 auto;padding-inline:max(24px,4vw)}
++.band{padding-block:clamp(28px,4vw,56px)}
++.ask{background:var(--band)}
++h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
++h1{font-size:clamp(34px,4.6vw,60px);line-height:1.05;margin:0 0 12px}
++h2{font-size:27px;line-height:1.2;margin:0 0 12px}
+ p{margin:0 0 10px;max-width:70ch}
+-.sub{color:var(--slate)}
++.sub{color:var(--muted)}
+ #chart{width:100%;height:clamp(220px,38vh,380px);display:block}
+-#chart text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--slate)}
+-.finding{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+-.finding h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+-.fig{padding:14px 16px;border-top:3px solid var(--line)}
+-.fig b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+-.fig.key{background:var(--key);color:#08121a;border-top-color:var(--key)}
+-.fig small{display:block;color:inherit;opacity:.8;font-size:14px}
+-.p1{color:var(--p1)}.p2{color:var(--p2)}
+-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+-textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;resize:vertical}
++#chart text{font:15px var(--body);fill:var(--muted)}
++.finding{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:36px}
++#lede{font:600 20px/1.3 var(--display);margin:0 0 4px}
++.finding h2{font-size:clamp(24px,2.7vw,34px);line-height:1.18}
++.figs{border-top:2px solid var(--text)}
++.fig{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
++.fig b{font:600 26px/1.1 var(--display);white-space:nowrap}
++.fig.key b{color:var(--bad)}
++.fig small{font-size:16px}
++.p1{color:var(--blue)}.p2{color:var(--red)}
++form{display:grid;gap:4px;align-content:start}
++.ask .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,5vw,80px)}
++textarea{width:100%;min-height:clamp(130px,20vw,230px);font:14px/1.45 var(--mono);padding:12px;border:1px solid var(--muted);background:var(--panel);color:var(--text);border-radius:4px;resize:vertical}
+ .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+-select,button,label.file{background:var(--panel);font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+-button.go{background:var(--blue);color:#08121a;border-color:var(--blue);cursor:pointer}
++select,button,label.file{font:600 17px var(--body);min-height:46px;padding:8px 14px;border-radius:4px;border:1px solid var(--muted);background:var(--panel);color:var(--text)}
++button.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent);cursor:pointer;padding-inline:24px}
++button.go:hover{background:var(--accent-2)}
++.file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
++::placeholder{color:var(--muted);opacity:1}
+ button:disabled{opacity:.5;cursor:default}
+ label.file{display:inline-flex;align-items:center;cursor:pointer}
+ label.file input{position:absolute;opacity:0;width:1px;height:1px}
+-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+-.prog{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-top:10px}
+-.prog i{display:block;height:100%;width:0;background:var(--blue)}
+-#status{color:var(--slate);font-size:14px;margin-top:6px;min-height:1.4em}
+-.drop{outline:3px dashed var(--blue)}
+-table{width:100%;border-collapse:collapse;font-size:15px}
+-th{text-align:left;font-weight:600;color:var(--slate);font-size:14px;border-bottom:2px solid var(--line);padding:8px 10px}
+-td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
++:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
++.prog{height:6px;overflow:hidden;margin-top:10px}
++.prog i{display:block;height:100%;width:0;background:var(--accent)}
++#status{font-size:16px;margin-top:6px;min-height:1.4em}
++.drop{outline:3px dashed var(--accent)}
++table{width:100%;border-collapse:collapse;font-size:16px}
++th{text-align:left;font-weight:600;color:var(--muted);font-size:15px;border-bottom:2px solid var(--text);padding:8px 16px 8px 0}
++td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+ .bar{display:flex;align-items:center;gap:8px}
+-.bar i{display:block;height:10px;border-radius:2px;background:var(--line)}
+-.v-blunder{color:var(--bad);font-weight:700}.v-mistake{color:var(--mid);font-weight:700}.v-inaccuracy{color:var(--soft);font-weight:600}
+-i.blunder{background:var(--bad)}i.mistake{background:var(--mid)}i.inaccuracy{background:var(--soft)}
+-.same{color:var(--slate)}
+-.teams{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--slate);font-size:14px;margin-top:4px}
+-.note{font-size:14px;color:var(--slate)}
++.bar i{display:block;height:10px;flex:none;background:var(--line)}
++.v-blunder{color:var(--bad);font-weight:700}.v-mistake{color:var(--warn);font-weight:700}.v-inaccuracy{color:var(--muted);font-weight:700}
++i.blunder{background:var(--bad)}i.mistake{background:var(--warn)}i.inaccuracy{background:var(--muted)}
++.same{color:var(--muted)}
++.teams{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;font-weight:600;margin:0 0 12px}
++.note{font-size:16px;color:var(--muted)}
+ footer{border-top:1px solid var(--line)}
+-a{color:var(--blue)}
+-header.top{border-bottom:1px solid var(--line);background:#0b1015;padding-inline:max(5vw,16px)}
+-header.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+-.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+-.brand img{width:36px;height:36px}
+-.wordmark{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1;color:#f2f6fa}
+-.wordmark b{font-weight:800;color:var(--blue)}
+-header nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+-header nav a{color:var(--slate);text-decoration:none}
+-header nav a:hover,header nav a[aria-current]{color:var(--ink)}
+-@media(max-width:700px){.finding{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--slate)}.stack td:empty{display:none}}
++a{color:var(--accent);text-underline-offset:3px}
++@media(max-width:800px){.finding{grid-template-columns:minmax(0,1fr)}.ask .wrap{grid-template-columns:minmax(0,1fr)}}
++@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+ </style>
+ <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+ </head>
+ <body>
+-<header class="top"><div class="wrap">
+-  <a class="brand" href="../"><img src="../app/web/img/dracovish.png" alt=""><span class="wordmark">Stock<b>vish</b></span></a>
+-  <nav><a href="../">Overview</a><a href="./" aria-current="page">Game review</a><a href="../teams/">Team ratings</a></nav>
+-</div></header>
+-<section class="band"><div class="wrap">
+-  <h1>VGC game review</h1>
+-  <p class="sub" id="lede">Player 1's chance to win, turn by turn, with every choice checked by the engine.</p>
+-  <div class="teams" id="teams"></div>
+-  <svg id="chart" role="img" aria-label="Player 1's chance to win by turn"></svg>
+-  <div class="finding">
+-    <div>
+-      <h2 id="finding">Loading the sample game…</h2>
+-      <p class="note" id="which"></p>
+-    </div>
+-    <div class="figs" id="figs"></div>
++<header class="site-head">
++  <div class="in">
++    <a class="home" href="../"><img src="../app/web/img/dracovish.png" alt="">Stockvish</a>
++    <nav aria-label="Stockvish">
++      <a href="../app/">App</a>
++      <a href="../review/" aria-current="page">Game review</a>
++      <a href="../teams/">Team ratings</a>
++      <a href="../ladder/">Ladder</a>
++    </nav>
++  </div>
++</header>
++<section class="band ask"><div class="wrap">
++  <div>
++    <h1>Find the turn that lost you the game</h1>
++    <p>Paste a Showdown battle log. The engine replays it, checks every choice both players made and shows what it would have done.</p>
++    <p class="note">It needs a game that shows both teams, which means Showdown’s Bo3 formats with open team sheets, in Champions VGC Regulation M-D. Everything runs in your browser and nothing is uploaded.</p>
+   </div>
+-</div></section>
+-
+-<section class="band" style="background:var(--panel)"><div class="wrap">
+-  <h2>Review a game</h2>
+   <form id="f">
+-    <div>
+-      <textarea id="log" placeholder="Paste a Showdown battle log here (open the replay, add .log to its address, copy all), or drop a saved replay file on this box."></textarea>
+-      <div class="prog"><i id="bar"></i></div>
+-      <div id="status"></div>
+-    </div>
++    <textarea id="log" aria-label="Showdown battle log" placeholder="Open the replay, add .log to its address, copy everything and paste it here. You can also drop a saved replay file on this box."></textarea>
++    <div class="prog"><i id="bar"></i></div>
++    <div id="status" role="status"></div>
+     <div class="ctl">
++      <button class="go" id="go" type="submit">Review this game</button>
+       <label class="file">Open a file<input type="file" id="file" accept=".html,.htm,.log,.txt,.json"></label>
+       <select id="ms" aria-label="Thinking time per player per turn">
+         <option value="300">Quick (0.3 s a turn)</option>
+         <option value="1000" selected>Standard (1 s)</option>
+         <option value="3000">Deep (3 s)</option>
+       </select>
+-      <button class="go" id="go" type="submit">Review</button>
+     </div>
+   </form>
+-  <p class="note" style="margin-top:12px">Works on games that show both teams (Showdown's Bo3 formats, open team sheets), Champions VGC Regulation M-D. Everything runs in your browser; nothing is uploaded.</p>
++</div></section>
++
++<section class="band"><div class="wrap">
++  <div class="finding">
++    <div>
++      <h2 id="finding">Loading the sample game</h2>
++      <p class="note" id="which"></p>
++    </div>
++    <div class="figs" id="figs"></div>
++  </div>
++  <p id="lede">Player 1’s chance to win, turn by turn</p>
++  <div class="teams" id="teams"></div>
++  <svg id="chart" role="img" aria-label="Player 1's chance to win by turn"></svg>
+ </div></section>
+ 
+ <section class="band"><div class="wrap">
+@@ -115,7 +163,8 @@ header nav a:hover,header nav a[aria-current]{color:var(--ink)}
+ </div></section>
+ 
+ <footer class="band"><div class="wrap">
+-  <p class="note">How to read it. Win chance is player 1's, with both sides playing well from that turn on. Cost is how many points of win chance a choice gave up against the engine's best one, judged against the opponent's likely play (a model of ladder players' habits). Blunder: 15 points or more; mistake: 7; inaccuracy: 3; smaller differences are within the engine's noise. The review knows the four Pokémon each player brought, which neither player knew at the time, and takes HP from the log's percentages, so damage rolls can be off by a point.</p>
++  <h2>How to read it</h2>
++  <p class="note">Win chance is player 1's, with both sides playing well from that turn on. Cost is how many points of win chance a choice gave up against the engine's best one, judged against the opponent's likely play (a model of ladder players' habits). Blunder: 15 points or more; mistake: 7; inaccuracy: 3; smaller differences are within the engine's noise. The review knows the four Pokémon each player brought, which neither player knew at the time, and takes HP from the log's percentages, so damage rolls can be off by a point.</p>
+ </div></footer>
+ 
+ <script src="app.js"></script>

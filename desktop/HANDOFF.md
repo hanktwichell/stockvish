@@ -4,7 +4,7 @@ What `desktop/` needs changed in folders it doesn't own. Nothing here blocks the
 
 ## Desktop app
 
-### 1. Integrator: add the workflow
+### 1. Integrator: add the workflow (done in ca6dea1)
 
 - **What:** copy `desktop/ci/desktop.yml` to `.github/workflows/desktop.yml` on `main`.
 - **Why:** GitHub runs workflows only from there, and Mac and Windows installers can't be built on Linux. It runs by hand, or on a tag `desktop-v*`; ordinary pushes don't start it, and it doesn't touch Pages.
@@ -59,6 +59,10 @@ index e56a872..54058af 100644
    const forme = parts.join('').replace(/[^a-z0-9]/g, '');
    return sprite(forme ? `${base}-${forme}` : base);
 ```
+
+### 8. App, Engine, Teams and Integrator: website redesign
+
+Hank asked for a redesign of the whole site. It is four patches, one per owner, in `site-redesign/`. Its README has the reasoning, the order and what to run after each. App goes first. Please wait for Hank's go-ahead before applying them.
 
 ### Patch for 2, 3 and 4
 
