@@ -1,0 +1,162 @@
+|t:|1797828531
+|gametype|doubles
+|player|p1|Stockvishy|266|1545
+|player|p2|Opponent|1|1631
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797828535
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797828539
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Muddy Water|p1b: Ceruledge|[spread] p1b
+|-miss|p2b: Basculegion|p1a: Staraptor
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|54/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|91/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2a: Golisopod
+|-damage|p2a: Golisopod|60/100
+|-heal|p1b: Ceruledge|127/150|[from] drain|[of] p2a: Golisopod
+|move|p2a: Golisopod|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|139/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797828543
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|47/100
+|move|p2b: Basculegion|Muddy Water|p1b: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Staraptor|42/189
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Staraptor|Close Combat|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|64/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797828545
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|3
+|
+|t:|1797828548
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Ninetales|Freeze-Dry|p2a: Archaludon
+|-damage|p2a: Archaludon|74/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797828550
+|switch|p2a: Pelipper|Pelipper, L50, F|64/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p2b: Basculegion|Ice Beam|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Ninetales|Freeze-Dry|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797828551
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Golisopod|Golisopod, L50, M|60/100
+|turn|5
+|
+|t:|1797828553
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Ninetales|Blizzard|p2b: Golisopod|[spread] p2b
+|-miss|p1b: Ninetales|p2a: Pelipper
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|45/100
+|move|p1a: Glimmora|Power Gem|p2b: Golisopod
+|-damage|p2b: Golisopod|7/100
+|move|p2a: Pelipper|Weather Ball|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|move|p2b: Golisopod|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797828556
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Ninetales|Blizzard|p2b: Golisopod|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-damage|p2a: Pelipper|1/100
+|move|p2a: Pelipper|Weather Ball|p1b: Ninetales
+|-damage|p1b: Ninetales|38/150
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797828558
+|move|p2b: Golisopod|Sucker Punch|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent

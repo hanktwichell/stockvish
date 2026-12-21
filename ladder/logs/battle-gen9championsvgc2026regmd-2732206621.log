@@ -1,0 +1,196 @@
+|t:|1797828435
+|gametype|doubles
+|player|p1|Opponent|170|1609
+|player|p2|Stockvishy|266|1521
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797828441
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797828457
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|82/100
+|-status|p1a: Gholdengo|frz
+|cant|p1a: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797828486
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|31/100
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|cant|p1a: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797828498
+|move|p2b: Raichu|Zap Cannon|p1a: Gholdengo
+|-damage|p1a: Gholdengo|11/100 frz
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|36/150
+|-status|p2a: Ninetales|par
+|-curestatus|p1a: Gholdengo|frz|[msg]
+|move|p1a: Gholdengo|Shadow Ball|p2b: Raichu
+|-damage|p2b: Raichu|41/137
+|-unboost|p2b: Raichu|spd|1
+|cant|p2a: Ninetales|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797828503
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797828512
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1a: Gholdengo
+|-crit|p1a: Gholdengo
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-weather|none
+|upkeep
+|
+|t:|1797828513
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|31/100
+|turn|6
+|
+|t:|1797828519
+|move|p1a: Raichu|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|19/137
+|cant|p2b: Raichu|flinch
+|move|p1b: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Iron Head|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1797828521
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Glimmora|atk|1
+|turn|7
+|
+|t:|1797828523
+|move|p1a: Incineroar|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|150/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Whimsicott|Light Screen|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Light Screen
+|cant|p2b: Glimmora|flinch
+|move|p2a: Kingambit|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Babiri Berry|[eat]
+|-enditem|p1b: Whimsicott|Babiri Berry|[weaken]
+|-damage|p1b: Whimsicott|9/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797828525
+|move|p1b: Whimsicott|Charm|p2a: Kingambit
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2a: Kingambit
+|move|p2b: Glimmora|Earth Power|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Incineroar|Darkest Lariat|p2b: Glimmora
+|-damage|p2b: Glimmora|90/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|62/100
+|
+|upkeep
+|turn|9
+|
+|t:|1797828527
+|move|p2b: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|13/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|38/100|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Darkest Lariat|p2b: Glimmora
+|-damage|p2b: Glimmora|21/160
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|1/100
+|
+|upkeep
+|turn|10
+|
+|t:|1797828529
+|move|p2b: Glimmora|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

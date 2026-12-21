@@ -1,0 +1,189 @@
+|t:|1797828692
+|gametype|doubles
+|player|p1|Opponent|hilbert|1391
+|player|p2|Stockvishy|266|1532
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797828719
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797828734
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Excadrill|Rock Slide|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|136/160
+|-damage|p2b: Staraptor|160/189
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Glimmora|Earth Power|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|18/100
+|-unboost|p1b: Excadrill|spd|1
+|move|p1a: Tyranitar|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|72/189
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|61/189|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797828761
+|move|p2b: Staraptor|Brave Bird|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|-damage|p2b: Staraptor|49/189|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Tyranitar
+|-damage|p1a: Tyranitar|74/100
+|move|p1a: Tyranitar|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797828778
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Latios|Latios, L50, M|100/100
+|turn|3
+|
+|t:|1797828791
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Latios
+|-damage|p1b: Latios|44/100
+|move|p1b: Latios|Tailwind|p1b: Latios
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Tyranitar|Low Kick|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Latios|38/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797828803
+|move|p1b: Latios|Protect|p1b: Latios
+|-singleturn|p1b: Latios|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Glimmora|Power Gem|p1b: Latios
+|-activate|p1b: Latios|move: Protect
+|move|p1a: Tyranitar|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|67/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Latios|33/100|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797828834
+|move|p2b: Kingambit|Sucker Punch|p1b: Latios
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|move|p1a: Tyranitar|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|60/100
+|-status|p1a: Tyranitar|psn
+|
+|-weather|none
+|-damage|p1a: Tyranitar|48/100 psn|[from] psn
+|upkeep
+|
+|t:|1797828847
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|6
+|
+|t:|1797828856
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Charizard|Scorching Sands|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1a: Tyranitar|Knock Off|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Tyranitar|35/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797828875
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Charizard|Scorching Sands|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|74/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|111/150|[from] item: Sitrus Berry
+|move|p2b: Glimmora|Power Gem|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Tyranitar|Knock Off|p2b: Glimmora
+|-crit|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p2b: Glimmora|Focus Sash|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Tyranitar|23/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797828895
+|move|p2a: Ceruledge|Bitter Blade|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|-heal|p2a: Ceruledge|134/150|[from] drain|[of] p1a: Tyranitar
+|faint|p1a: Tyranitar
+|
+|win|Stockvishy
