@@ -1,0 +1,119 @@
+|t:|1797851777
+|gametype|doubles
+|player|p1|Opponent|169|1673
+|player|p2|Stockvishy|266|1628
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797851786
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|1
+|
+|t:|1797851805
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Regidrago|Draco Meteor|p2b: Basculegion
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Basculegion
+|move|p1a: Sneasler|Gunk Shot|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797851807
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|2
+|
+|t:|1797851812
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|98/187
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Garchomp|Draco Meteor|p1b: Farigiraf
+|-damage|p1b: Farigiraf|59/100
+|-unboost|p2b: Garchomp|spa|2
+|move|p2a: Sneasler|Dire Claw|p1b: Farigiraf
+|-damage|p1b: Farigiraf|15/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|40/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1797851820
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|11/187
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|26/100
+|move|p2a: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1797851828
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797851832
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Sneasler|Throat Chop|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|upkeep
+|turn|5
+|
+|t:|1797851834
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Sneasler
+|
+|win|Opponent

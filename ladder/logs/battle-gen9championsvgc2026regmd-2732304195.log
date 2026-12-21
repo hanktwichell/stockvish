@@ -1,0 +1,164 @@
+|t:|1797852108
+|gametype|doubles
+|player|p1|Opponent|266|1622
+|player|p2|Stockvishy|266|1594
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797852111
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797852129
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Garchomp|Draco Meteor|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Garchomp
+|-damage|p2b: Garchomp|56/183
+|move|p2a: Incineroar|Flare Blitz|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|3/100
+|-status|p1a: Metagross|brn
+|-damage|p2a: Incineroar|122/172|[from] Recoil
+|
+|-damage|p1a: Metagross|0 fnt|[from] brn
+|faint|p1a: Metagross
+|upkeep
+|
+|t:|1797852130
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|2
+|
+|t:|1797852137
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Garchomp|Draco Meteor|p1a: Indeedee
+|-damage|p1a: Indeedee|35/100
+|-unboost|p2b: Garchomp|spa|2
+|move|p1b: Regidrago|Dragon Energy|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Incineroar
+|faint|p2b: Garchomp
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797852139
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797852146
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|68/100
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-heal|p1a: Sneasler|74/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|96/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797852152
+|switch|p1b: Indeedee|Indeedee-F, L50, F|35/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1a: Sneasler|Rock Tomb|p2b: Basculegion
+|-damage|p2b: Basculegion|147/205
+|-unboost|p2b: Basculegion|spe|1
+|move|p2b: Basculegion|Last Respects|p1b: Indeedee
+|-immune|p1b: Indeedee
+|move|p2a: Rillaboom|High Horsepower|p1b: Indeedee
+|-damage|p1b: Indeedee|2/100
+|-damage|p2a: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|upkeep
+|turn|5
+|
+|t:|1797852161
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Basculegion|Last Respects|p1b: Indeedee
+|-immune|p1b: Indeedee
+|
+|upkeep
+|turn|6
+|
+|t:|1797852166
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|91/205
+|-status|p2b: Basculegion|slp
+|cant|p2b: Basculegion|slp
+|
+|upkeep
+|turn|7
+|
+|t:|1797852173
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|38/205 slp
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Last Respects|p1b: Indeedee
+|-immune|p1b: Indeedee
+|
+|upkeep
+|turn|8
+|
+|t:|1797852175
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

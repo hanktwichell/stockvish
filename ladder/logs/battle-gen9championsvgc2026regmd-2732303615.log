@@ -1,0 +1,104 @@
+|t:|1797851982
+|gametype|doubles
+|player|p1|Opponent|101|1352
+|player|p2|Stockvishy|266|1578
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Glalie, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Metagross, L50|
+|poke|p1|Lucario, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797852001
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glalie|Glalie, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri-Stretchy, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797852014
+|detailschange|p1a: Glalie|Glalie-Mega, L50, M
+|-mega|p1a: Glalie|Glalie|Glalitite
+|move|p1b: Tatsugiri|Endure|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|move: Endure
+|move|p2a: Rillaboom|Fake Out|p1a: Glalie
+|-damage|p1a: Glalie|78/100
+|move|p2b: Sneasler|Close Combat|p1a: Glalie
+|-supereffective|p1a: Glalie|1
+|-damage|p1a: Glalie|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Glalie
+|
+|upkeep
+|
+|t:|1797852017
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|2
+|
+|t:|1797852025
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|83/100
+|move|p1a: Dondozo|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|104/204
+|-damage|p1a: Dondozo|69/100|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|2/100
+|-enditem|p1a: Dondozo|Weakness Policy
+|-boost|p1a: Dondozo|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Dondozo|spa|2|[from] item: Weakness Policy
+|-damage|p2a: Rillaboom|54/204|[from] Recoil
+|
+|-heal|p1a: Dondozo|8/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797852031
+|move|p2a: Rillaboom|Grassy Glide|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2b: Sneasler|Close Combat|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Tatsugiri
+|
+|-heal|p2a: Rillaboom|78/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797852032
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
