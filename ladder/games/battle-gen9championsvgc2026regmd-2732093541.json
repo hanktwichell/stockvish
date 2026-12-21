@@ -1,0 +1,168 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732093541",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T23:06:18.000Z",
+ "version": "pilots",
+ "arm": "cautious",
+ "result": "loss",
+ "turns": 12,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732093541",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1374,
+  "ratingAfter": 1353,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Farigiraf",
+   "Kingambit",
+   "Dragonite"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Farigiraf"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me",
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Psychic",
+     "Protect",
+     "Helping Hand"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Protect",
+     "Heat Wave"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1354,
+  "preview": [
+   "Tyranitar",
+   "Excadrill",
+   "Milotic",
+   "Sinistcha",
+   "Staraptor",
+   "Gholdengo"
+  ],
+  "brought": [
+   "Staraptor",
+   "Gholdengo",
+   "Milotic",
+   "Excadrill"
+  ],
+  "leads": [
+   "Staraptor",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat",
+     "Protect"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Nasty Plot",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Milotic",
+    "moves": [
+     "Scald",
+     "Ice Beam",
+     "Icy Wind"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Excadrill",
+    "moves": [
+     "High Horsepower",
+     "Protect",
+     "Rock Slide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:cautious",
+  "decisions": 15,
+  "rejected": 0
+ },
+ "thinking": null
+}

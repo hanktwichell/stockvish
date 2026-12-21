@@ -1,0 +1,163 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732062117",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T21:39:53.000Z",
+ "version": "pilots",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 8,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732062117",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1110,
+  "ratingAfter": 1142,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Salamence",
+   "Rillaboom",
+   "Kingambit",
+   "Arcanine-Hisui"
+  ],
+  "leads": [
+   "Salamence",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Draco Meteor"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "High Horsepower",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Head Smash",
+     "Flare Blitz",
+     "Extreme Speed"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1209,
+  "preview": [
+   "Staraptor",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Gholdengo",
+   "Rillaboom",
+   "Primarina"
+  ],
+  "brought": [
+   "Raichu",
+   "Gholdengo",
+   "Arcanine-Hisui",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Raichu",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Shadow Ball",
+     "Nasty Plot",
+     "Make It Rain"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Protect",
+     "Head Smash",
+     "Flare Blitz",
+     "Extreme Speed"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:aggressive",
+  "decisions": 10,
+  "rejected": 0
+ },
+ "thinking": null
+}

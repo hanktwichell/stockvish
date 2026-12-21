@@ -1,0 +1,119 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732061740-hwc3ys6xifforj1p4foxgyks7lelo1apw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T21:38:50.000Z",
+ "version": "pilots",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1075,
+  "ratingAfter": 1110,
+  "preview": [
+   "Raichu",
+   "Sneasler",
+   "Salamence",
+   "Primarina",
+   "Rillaboom",
+   "Heatran"
+  ],
+  "brought": [
+   "Salamence",
+   "Sneasler"
+  ],
+  "leads": [
+   "Salamence",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Draco Meteor",
+     "Hyper Voice"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1155,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Whimsicott",
+   "Kingambit",
+   "Regidrago",
+   "Sneasler"
+  ],
+  "brought": [
+   "Regidrago",
+   "Sneasler",
+   "Floette-Eternal"
+  ],
+  "leads": [
+   "Regidrago",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Floette-Eternal",
+    "moves": [],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "pilot:aggressive",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": null
+}

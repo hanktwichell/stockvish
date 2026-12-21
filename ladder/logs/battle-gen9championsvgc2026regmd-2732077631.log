@@ -1,0 +1,124 @@
+|t:|1797805330
+|gametype|doubles
+|player|p1|Stockvishy|101|1286
+|player|p2|Opponent|cynthia-gen4|1355
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797805333
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797805334
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Indeedee|Psychic|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|upkeep
+|
+|t:|1797805335
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1797805336
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2a: Gengar|Icy Wind|p1a: Indeedee|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Indeedee|146/177
+|-damage|p1b: Dragonite|116/168
+|-unboost|p1a: Indeedee|spe|1
+|-unboost|p1b: Dragonite|spe|1
+|move|p1b: Dragonite|Heat Wave|p2a: Gengar|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Gengar|57/100
+|-damage|p2b: Kingambit|42/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Kingambit|26/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797805336
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|turn|3
+|
+|t:|1797805337
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Gengar|Sludge Bomb|p1b: Dragonite
+|-damage|p1b: Dragonite|37/168
+|move|p1a: Milotic|Scald|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Gengar|15/100
+|
+|upkeep
+|turn|4
+|
+|t:|1797805338
+|move|p2a: Gengar|Sludge Bomb|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Milotic|Icy Wind|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Gengar|0 fnt
+|-damage|p2b: Kingambit|21/100
+|-unboost|p2b: Kingambit|spe|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|faint|p2a: Gengar
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|upkeep
+|
+|t:|1797805339
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1797805340
+|move|p2b: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|30/207
+|move|p2a: Garchomp|Dragon Claw|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

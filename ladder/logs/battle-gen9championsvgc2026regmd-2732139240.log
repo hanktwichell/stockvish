@@ -1,0 +1,170 @@
+|t:|1797815846
+|gametype|doubles
+|player|p1|Stockvishy|101|1453
+|player|p2|Opponent|1|1381
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1797815849
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-block|p1b: Rillaboom|ability: Flower Veil|[of] p1a: Floette
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797815853
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|182/204
+|move|p2a: Salamence|Hyper Voice|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|60/204
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p1b: Rillaboom|72/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797815857
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|51/173
+|move|p2a: Salamence|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Floette|2/173
+|-damage|p1b: Sneasler|11/187
+|move|p1a: Floette|Dazzling Gleam|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Sneasler|45/100
+|faint|p2a: Salamence
+|
+|-heal|p1b: Sneasler|22/187|[from] Grassy Terrain
+|-heal|p2b: Sneasler|51/100|[from] Grassy Terrain
+|-heal|p1a: Floette|12/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797815858
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|3
+|
+|t:|1797815862
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-heal|p1b: Sneasler|33/187|[from] Grassy Terrain
+|-heal|p2b: Sneasler|57/100|[from] Grassy Terrain
+|-heal|p1a: Floette|22/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797815866
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|2/187
+|
+|-heal|p1b: Sneasler|13/187|[from] Grassy Terrain
+|-heal|p2b: Sneasler|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797815872
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797815880
+|move|p1b: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|69/100
+|-status|p2a: Basculegion|par
+|move|p1a: Basculegion|Flip Turn|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|47/100 par
+|
+|t:|1797815882
+|switch|p1a: Rillaboom|Rillaboom, L50, F|72/204|[from] Flip Turn
+|move|p2b: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Sneasler|69/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|53/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797815884
+|switch|p1b: Floette|Floette-Mega, L50, F|22/173
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|-ability|p1b: Floette|Fairy Aura
+|turn|6
+|
+|t:|1797815891
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Dire Claw|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797815893
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvishy

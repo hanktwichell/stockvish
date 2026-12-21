@@ -1,0 +1,146 @@
+|t:|1797815418
+|gametype|doubles
+|player|p1|Stockvishy|101|1286
+|player|p2|Opponent|102|1391
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kommo-o, L50, M, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797815421
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|turn|1
+|
+|t:|1797815423
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797815425
+|move|p1a: Raichu|Zap Cannon|p2a: Gengar
+|-damage|p2a: Gengar|17/100
+|-status|p2a: Gengar|par
+|-start|p1a: Raichu|Disable|Zap Cannon|[from] ability: Cursed Body|[of] p2a: Gengar
+|move|p2b: Kommo-o|Aura Sphere|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|72/198
+|move|p1b: Heatran|Flash Cannon|p2b: Kommo-o
+|-damage|p2b: Kommo-o|50/100g
+|move|p2a: Gengar|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|11/198
+|-unboost|p1b: Heatran|spd|1
+|
+|-heal|p2b: Kommo-o|56/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797815427
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|move|p1a: Raichu|Focus Blast|p2b: Kommo-o
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|move|p1b: Heatran|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|1/100
+|
+|upkeep
+|
+|t:|1797815428
+|switch|p2b: Gengar|Gengar, L50, F, shiny|17/100 par
+|turn|4
+|
+|t:|1797815430
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Heatran|Flash Cannon|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|upkeep
+|
+|t:|1797815430
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1797815432
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p2b: Rillaboom|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|97/137
+|cant|p1a: Raichu|flinch
+|
+|-heal|p1a: Raichu|105/137|[from] Grassy Terrain
+|-end|p1a: Raichu|Disable
+|upkeep
+|turn|6
+|
+|t:|1797815434
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|85/100
+|move|p1a: Raichu|Focus Blast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|49/100
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1a: Raichu|113/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|55/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797815437
+|switch|p1a: Sneasler|Sneasler, L50, M|157/157
+|move|p2b: Rillaboom|U-turn|p1a: Sneasler
+|-resisted|p1a: Sneasler|2
+|-damage|p1a: Sneasler|141/157
+|move|p1b: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|11/100
+|-damage|p1b: Rillaboom|177/207|[from] Recoil
+|
+|-heal|p1a: Sneasler|150/157|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|189/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|16/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797815439
+|move|p1a: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Rillaboom
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|win|Stockvishy

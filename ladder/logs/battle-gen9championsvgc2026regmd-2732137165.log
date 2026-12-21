@@ -1,0 +1,110 @@
+|t:|1797815486
+|gametype|doubles
+|player|p1|Stockvishy|101|1315
+|player|p2|Opponent|cynthia-gen4|1292
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797815489
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797815491
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|36/210
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-heal|p1b: Basculegion|49/210|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797815495
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1b: Basculegion|Aqua Jet|p2a: Gengar
+|-damage|p2a: Gengar|57/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Dragonite|Dragon Pulse|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|upkeep
+|
+|t:|1797815498
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1797815502
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-heal|p1b: Sneasler|149/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797815503
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1797815505
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797815507
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|115/202
+|move|p1a: Dragonite|Dragon Pulse|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Stockvishy

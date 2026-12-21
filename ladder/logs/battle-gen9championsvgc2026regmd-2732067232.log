@@ -1,0 +1,148 @@
+|t:|1797803635
+|gametype|doubles
+|player|p1|Opponent|102|1277
+|player|p2|Stockvishy|101|1161
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797803637
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797803641
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2b: Rillaboom|140/207|[from] Recoil
+|move|p1a: Gholdengo|Make It Rain|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Dragonite|123/168
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Rillaboom
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Gholdengo|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797803642
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|2
+|
+|t:|1797803646
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|move|p1b: Incineroar|Fake Out|p2a: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Dragonite|102/168
+|cant|p2a: Dragonite|flinch
+|move|p1a: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Dragonite|58/168
+|-damage|p2b: Sneasler|84/155
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|86/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1797803650
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|-damage|p2b: Sneasler|69/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|75/100
+|
+|upkeep
+|
+|t:|1797803650
+|switch|p1b: Gholdengo|Gholdengo, L50|86/100
+|turn|4
+|
+|t:|1797803653
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|75/100
+|-damage|p2b: Sneasler|54/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|cant|p1b: Gholdengo|flinch
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797803656
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1b: Gholdengo|Shadow Ball|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1797803656
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|turn|6
+|
+|t:|1797803658
+|move|p1a: Salamence|Hyper Voice|p2a: Indeedee|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Indeedee|116/177
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Gholdengo|Make It Rain|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Indeedee
+|-damage|p1b: Gholdengo|65/100|[from] item: Life Orb
+|
+|win|Opponent

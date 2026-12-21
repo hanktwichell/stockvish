@@ -1,0 +1,122 @@
+|t:|1797805197
+|gametype|doubles
+|player|p1|Stockvishy|101|1244
+|player|p2|Opponent|102|1212
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri-Stretchy, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Flamigo, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797805263
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Flamigo|Flamigo, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p2a: Regidrago
+|-copyboost|p2b: Flamigo|p2a: Regidrago|[from] ability: Costar
+|turn|1
+|
+|t:|1797805278
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Regidrago|Draco Meteor|p1b: Indeedee
+|-damage|p1b: Indeedee|34/154
+|-unboost|p2a: Regidrago|spa|2
+|move|p2b: Flamigo|Brave Bird|p1a: Gardevoir
+|-damage|p1a: Gardevoir|60/171
+|-damage|p2b: Flamigo|76/100|[from] Recoil
+|move|p1a: Gardevoir|Expanding Force|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2b: Flamigo|1
+|-damage|p2a: Regidrago|15/100
+|-damage|p2b: Flamigo|0 fnt
+|faint|p2b: Flamigo
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|
+|t:|1797805293
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1797805308
+|switch|p2a: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|-activate|p2a: tatsugiristretchy|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2b: Dondozo
+|-damage|p2b: Dondozo|56/100
+|move|p2b: Dondozo|Order Up|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-boost|p2b: Dondozo|spe|1
+|
+|-heal|p2b: Dondozo|62/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797805310
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797805326
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|68/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797805341
+|move|p2b: Dondozo|Protect||[still]
+|-fail|p2b: Dondozo
+|move|p1b: Regidrago|Dragon Energy|p2b: Dondozo
+|-crit|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|-damage|p1b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2a: tatsugiristretchy
+|-damage|p2a: tatsugiristretchy|0 fnt
+|faint|p2a: tatsugiristretchy
+|
+|upkeep
+|
+|t:|1797805356
+|switch|p2a: Regidrago|Regidrago, L50|15/100
+|turn|5
+|
+|t:|1797805371
+|move|p1b: Regidrago|Dragon Energy|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Regidrago|221/275|[from] item: Life Orb
+|
+|win|Stockvishy

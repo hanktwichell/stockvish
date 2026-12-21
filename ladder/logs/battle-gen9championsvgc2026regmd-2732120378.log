@@ -1,0 +1,167 @@
+|t:|1797812530
+|gametype|doubles
+|player|p1|Stockvishy|101|1419
+|player|p2|Opponent|1|1502
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797812533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797812536
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|17/137
+|move|p2a: Dragapult|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Raichu
+|-damage|p2a: Dragapult|90/100|[from] item: Life Orb
+|move|p1b: Rillaboom|Wood Hammer|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|34/100
+|-damage|p1b: Rillaboom|174/204|[from] Recoil
+|
+|-heal|p2a: Dragapult|40/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|186/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797812539
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|2
+|
+|t:|1797812542
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Rillaboom
+|-status|p1b: Rillaboom|brn
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Focus Sash
+|-damage|p2b: Kingambit|1/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Dragapult
+|-damage|p2a: Dragapult|14/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|92/204 brn
+|
+|-heal|p2a: Dragapult|20/100y|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|104/204 brn|[from] Grassy Terrain
+|-heal|p2b: Kingambit|6/100|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|92/204 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797812545
+|move|p2b: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|8/204 brn
+|move|p2a: Dragapult|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|117/187
+|-damage|p2a: Dragapult|10/100|[from] item: Life Orb
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|-damage|p1b: Rillaboom|2/204 brn|[from] Recoil
+|
+|-heal|p1a: Annihilape|128/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|14/204 brn|[from] Grassy Terrain
+|-heal|p2b: Kingambit|12/100|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|2/204 brn|[from] brn
+|upkeep
+|
+|t:|1797812545
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|-enditem|p2a: Farigiraf|Grassy Seed
+|-boost|p2a: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797812547
+|move|p2b: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Annihilape|Drain Punch|p2a: Farigiraf
+|-damage|p2a: Farigiraf|69/100
+|-heal|p1a: Annihilape|163/187|[from] drain|[of] p2a: Farigiraf
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2b: Kingambit|17/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|75/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|174/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797812548
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|5
+|
+|t:|1797812550
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Kingambit|Low Kick|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2a: Farigiraf|Psychic|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|48/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|94/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2a: Farigiraf
+|-damage|p2a: Farigiraf|47/100
+|-heal|p1a: Annihilape|126/187|[from] drain|[of] p2a: Farigiraf
+|
+|-heal|p2b: Kingambit|23/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|53/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|137/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797812552
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Annihilape
+|-damage|p1a: Annihilape|67/187
+|move|p2a: Farigiraf|Psychic|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Arcanine|Flare Blitz|p2a: Farigiraf
+|-damage|p2a: Farigiraf|20/100y
+|
+|upkeep
+|turn|7
+|
+|t:|1797812554
+|move|p2b: Kingambit|Low Kick|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|36/202
+|move|p2a: Farigiraf|Psychic|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent

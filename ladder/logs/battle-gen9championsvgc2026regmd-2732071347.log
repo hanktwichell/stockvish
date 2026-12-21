@@ -1,0 +1,150 @@
+|t:|1797804309
+|gametype|doubles
+|player|p1|Opponent|steven-gen6|1132
+|player|p2|Stockvishy|101|1143
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sceptile, L50, M|
+|poke|p1|Jolteon, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797804346
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Jolteon|Jolteon, L50, M|100/100
+|switch|p1b: Elektra|Primarina, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Jolteon|atk|1
+|-unboost|p1b: Elektra|atk|1
+|turn|1
+|
+|t:|1797804360
+|move|p1b: Elektra|Protect|p1b: Elektra
+|-singleturn|p1b: Elektra|Protect
+|move|p1a: Jolteon|Discharge|p2a: Incineroar|[spread] p2a,p2b
+|-activate|p1b: Elektra|move: Protect
+|-damage|p2a: Incineroar|121/172
+|-damage|p2b: Sneasler|133/187
+|move|p2b: Sneasler|Dire Claw|p1b: Elektra
+|-activate|p1b: Elektra|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Elektra
+|-activate|p1b: Elektra|move: Protect
+|
+|-status|p1a: Jolteon|brn|[from] item: Flame Orb
+|upkeep
+|turn|2
+|
+|t:|1797804391
+|move|p1a: Jolteon|Round|p2b: Sneasler
+|-damage|p2b: Sneasler|91/187
+|move|p1b: Elektra|Round|p2b: Sneasler|[from] move: Round
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Incineroar|Parting Shot|p2: Sneasler|[notarget]
+|-fail|p2a: Incineroar
+|
+|-damage|p1a: Jolteon|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797804393
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|3
+|
+|t:|1797804419
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1a: Jolteon|Round|p2b: Gengar
+|-immune|p2b: Gengar
+|move|p1b: Elektra|Round|p2b: Gengar|[from] move: Round
+|-damage|p2b: Gengar|30/135
+|move|p2b: Gengar|Sludge Bomb|p1b: Elektra
+|-supereffective|p1b: Elektra|1
+|-damage|p1b: Elektra|9/100
+|-status|p1b: Elektra|psn
+|move|p2a: Incineroar|Flare Blitz|p1b: Elektra
+|-resisted|p1b: Elektra|1
+|-damage|p1b: Elektra|0 fnt
+|faint|p1b: Elektra
+|-damage|p2a: Incineroar|115/172|[from] Recoil
+|
+|-damage|p1a: Jolteon|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1797804439
+|switch|p1b: Shogun|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1797804465
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Jolteon|Volt Switch|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Shogun
+|-supereffective|p1b: Shogun|1
+|-damage|p1b: Shogun|9/100
+|-damage|p2a: Incineroar|53/172|[from] Recoil
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|96/172|[from] item: Sitrus Berry
+|move|p1b: Shogun|Brick Break|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-damage|p1a: Jolteon|83/100 brn|[from] brn
+|upkeep
+|
+|t:|1797804465
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|5
+|
+|t:|1797804505
+|move|p1a: Jolteon|Protect|p1a: Jolteon
+|-singleturn|p1a: Jolteon|Protect
+|move|p1b: Shogun|Sucker Punch|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Regidrago|Dragon Energy|p1b: Shogun|[spread] p1b
+|-activate|p1a: Jolteon|move: Protect
+|-resisted|p1b: Shogun|1
+|-damage|p1b: Shogun|0 fnt
+|faint|p1b: Shogun
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|-damage|p1a: Jolteon|77/100 brn|[from] brn
+|upkeep
+|
+|t:|1797804518
+|switch|p1b: Yukihime|Froslass, L50, F|100/100
+|turn|6
+|
+|t:|1797804528
+|detailschange|p1b: Yukihime|Froslass-Mega, L50, F
+|-mega|p1b: Yukihime|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Yukihime
+|move|p1a: Jolteon|Volt Switch|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|212/275
+|move|p1b: Yukihime|Blizzard|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Opponent

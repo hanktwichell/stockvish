@@ -1,0 +1,198 @@
+|t:|1797804907
+|gametype|doubles
+|player|p1|Opponent|266|1231
+|player|p2|Stockvishy|101|1149
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Cinderace, L50, M|
+|poke|p1|Zangoose, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797804968
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Zangoose|Zangoose, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|1
+|
+|t:|1797804978
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Zangoose|Detect|p1b: Zangoose
+|-singleturn|p1b: Zangoose|Protect
+|move|p2a: Raichu|Fake Out|p1b: Zangoose
+|-activate|p1b: Zangoose|move: Protect
+|move|p2b: Arcanine|Head Smash|p1b: Zangoose
+|-activate|p1b: Zangoose|move: Protect
+|
+|-status|p1b: Zangoose|tox|[from] item: Toxic Orb
+|upkeep
+|turn|2
+|
+|t:|1797804992
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Zangoose|Facade|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-damage|p1b: Zangoose|93/100 tox|[from] psn
+|upkeep
+|
+|t:|1797804994
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Zangoose|atk|1
+|turn|3
+|
+|t:|1797805016
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Arcanine|Extreme Speed|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Zangoose|Facade|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|78/172
+|
+|-heal|p1b: Zangoose|100/100 tox|[from] Grassy Terrain
+|-heal|p2b: Arcanine|88/172|[from] Grassy Terrain
+|-damage|p1b: Zangoose|87/100 tox|[from] psn
+|upkeep
+|
+|t:|1797805030
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Arcanine|atk|1
+|turn|4
+|
+|t:|1797805037
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Zangoose|atk|1
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Zangoose|Detect|p1b: Zangoose
+|-singleturn|p1b: Zangoose|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Zangoose
+|-activate|p1b: Zangoose|move: Protect
+|
+|-heal|p1b: Zangoose|93/100 tox|[from] Grassy Terrain
+|-damage|p1b: Zangoose|75/100 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797805054
+|switch|p1a: Cinderace|Cinderace, L50, M|100/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Zangoose|Facade|p2a: Rillaboom
+|-damage|p2a: Rillaboom|71/207
+|move|p2a: Rillaboom|Wood Hammer|p1a: Cinderace
+|-resisted|p1a: Cinderace|1
+|-damage|p1a: Cinderace|50/100g
+|-damage|p2a: Rillaboom|46/207|[from] Recoil
+|
+|-heal|p1a: Cinderace|56/100|[from] Grassy Terrain
+|-heal|p1b: Zangoose|81/100 tox|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|58/207|[from] Grassy Terrain
+|-damage|p1b: Zangoose|57/100 tox|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797805072
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|88/172
+|move|p1a: Cinderace|Pyro Ball|p2a: Arcanine
+|-resisted|p2a: Arcanine|2
+|-damage|p2a: Arcanine|40/172
+|-damage|p1a: Cinderace|47/100|[from] item: Life Orb
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Zangoose|Facade|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-heal|p2a: Arcanine|50/172|[from] Grassy Terrain
+|-heal|p1a: Cinderace|52/100|[from] Grassy Terrain
+|-heal|p1b: Zangoose|63/100 tox|[from] Grassy Terrain
+|-damage|p1b: Zangoose|33/100 tox|[from] psn
+|upkeep
+|
+|t:|1797805073
+|switch|p2b: Rillaboom|Rillaboom, L50, M|58/207
+|turn|7
+|
+|t:|1797805094
+|move|p1a: Cinderace|Protect|p1a: Cinderace
+|-start|p1a: Cinderace|typechange|Normal|[from] ability: Libero
+|-singleturn|p1a: Cinderace|Protect
+|move|p1b: Zangoose|Detect|p1b: Zangoose
+|-singleturn|p1b: Zangoose|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Zangoose
+|-activate|p1b: Zangoose|move: Protect
+|move|p2a: Arcanine|Head Smash|p1a: Cinderace
+|-activate|p1a: Cinderace|move: Protect
+|
+|-heal|p2a: Arcanine|60/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|70/207|[from] Grassy Terrain
+|-heal|p1a: Cinderace|58/100|[from] Grassy Terrain
+|-heal|p1b: Zangoose|39/100 tox|[from] Grassy Terrain
+|-damage|p1b: Zangoose|2/100 tox|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797805112
+|move|p2a: Arcanine|Flare Blitz|p1a: Cinderace
+|-damage|p1a: Cinderace|0 fnt
+|faint|p1a: Cinderace
+|move|p2b: Rillaboom|Wood Hammer|p1b: Zangoose
+|-damage|p1b: Zangoose|0 fnt
+|faint|p1b: Zangoose
+|-damage|p2b: Rillaboom|69/207|[from] Recoil
+|
+|upkeep
+|
+|t:|1797805120
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|100/100
+|turn|9
+|
+|t:|1797805123
+|move|p2a: Arcanine|Head Smash|p1a: Staraptor
+|-damage|p1a: Staraptor|11/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Rillaboom|63/207|[from] Recoil
+|
+|win|Stockvishy

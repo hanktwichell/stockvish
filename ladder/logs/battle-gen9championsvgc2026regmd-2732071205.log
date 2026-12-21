@@ -1,0 +1,136 @@
+|t:|1797804285
+|gametype|doubles
+|player|p1|Opponent|ghetsis|1118
+|player|p2|Stockvishy|101|1161
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Typhlosion-Hisui, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797804314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Typhlosion|Typhlosion-Hisui, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1797804326
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Typhlosion|Protect|p1a: Typhlosion
+|-singleturn|p1a: Typhlosion|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Rock Slide|p1a: Typhlosion|[spread] p1b
+|-activate|p1a: Typhlosion|move: Protect
+|-damage|p1b: Whimsicott|76/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1b: Whimsicott|[spread] p1b
+|-activate|p1a: Typhlosion|move: Protect
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|2/100
+|-status|p1b: Whimsicott|brn
+|
+|-damage|p1b: Whimsicott|0 fnt|[from] brn
+|faint|p1b: Whimsicott
+|upkeep
+|
+|t:|1797804351
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1797804357
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Typhlosion|Eruption|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|141/168
+|-damage|p1a: Typhlosion|90/100|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1797804357
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|turn|3
+|
+|t:|1797804377
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Typhlosion|Eruption|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|153/202
+|-damage|p1a: Typhlosion|81/100|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1797804377
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1797804395
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Typhlosion|Eruption|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Sneasler|14/155
+|-damage|p1a: Typhlosion|71/100|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797804413
+|move|p1a: Typhlosion|Protect|p1a: Typhlosion
+|-singleturn|p1a: Typhlosion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Typhlosion
+|-activate|p1a: Typhlosion|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|
+|upkeep
+|turn|6
+|
+|t:|1797804424
+|move|p2a: Basculegion|Aqua Jet|p1a: Typhlosion
+|-supereffective|p1a: Typhlosion|1
+|-damage|p1a: Typhlosion|0 fnt
+|faint|p1a: Typhlosion
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

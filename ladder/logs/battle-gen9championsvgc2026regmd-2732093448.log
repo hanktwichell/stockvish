@@ -1,0 +1,147 @@
+|t:|1797807960
+|gametype|doubles
+|player|p1|Opponent|pokekid|1378
+|player|p2|Stockvishy|101|1400
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797807975
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797807990
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Regidrago|Dragon Energy|p1a: Sylveon|[spread] p1b
+|-immune|p1a: Sylveon
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|56/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|39/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1797807992
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p1b: Kingambit
+|turn|2
+|
+|t:|1797808019
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gardevoir|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-crit|p1a: Sylveon
+|-damage|p1a: Sylveon|44/100
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Sylveon|Hyper Voice|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|111/171
+|-damage|p2b: Sneasler|87/187
+|
+|upkeep
+|
+|t:|1797808030
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|3
+|
+|t:|1797808048
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Salamence
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Salamence|[spread] p1a
+|-activate|p1b: Salamence|move: Protect
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|upkeep
+|
+|t:|1797808057
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797808070
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|80/100
+|move|p1b: Salamence|Hyper Voice|p2a: Gardevoir|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Basculegion|Last Respects|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|
+|upkeep
+|
+|t:|1797808070
+|switch|p2b: Regidrago|Regidrago, L50|248/275
+|turn|5
+|
+|t:|1797808099
+|move|p1b: Salamence|Hyper Voice|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|63/171
+|-damage|p2b: Regidrago|184/275
+|move|p2a: Gardevoir|Expanding Force|p1b: Salamence|[spread] p1a,p1b
+|-damage|p1a: Basculegion|6/100
+|-damage|p1b: Salamence|44/100
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797808111
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Salamence|Double-Edge|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1b: Salamence|33/100|[from] Recoil
+|
+|win|Opponent

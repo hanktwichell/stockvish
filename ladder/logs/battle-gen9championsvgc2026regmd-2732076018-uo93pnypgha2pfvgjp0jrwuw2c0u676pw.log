@@ -1,0 +1,121 @@
+|t:|1797805063
+|gametype|doubles
+|player|p1|Opponent|miku-flying|1168
+|player|p2|Stockvishy|101|1153
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Chandelure, L50, F, shiny|
+|poke|p1|Weavile, L50, M|
+|poke|p1|Whimsicott, L50, F, shiny|
+|poke|p1|Mamoswine, L50, M|
+|poke|p1|Cobalion, L50, shiny|
+|poke|p1|Latias, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797805118
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Weavile|Weavile, L50, M|100/100
+|switch|p1b: Mamoswine|Mamoswine, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Weavile|atk|1
+|-unboost|p1b: Mamoswine|atk|1
+|turn|1
+|
+|t:|1797805143
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Weavile|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|134/157
+|move|p1b: Mamoswine|Ice Shard|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|108/172
+|move|p2a: Salamence|Draco Meteor|p1b: Mamoswine
+|-damage|p1b: Mamoswine|46/100
+|-unboost|p2a: Salamence|spa|2
+|cant|p2b: Sneasler|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797805162
+|switch|p2a: Primarina|Primarina, L50, M|187/187
+|move|p1b: Mamoswine|Ice Shard|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|173/187
+|move|p1a: Weavile|Icy Wind|p2b: Sneasler|[spread] p2b
+|-miss|p1a: Weavile|p2a: Primarina
+|-damage|p2b: Sneasler|118/157
+|-unboost|p2b: Sneasler|spe|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2b: Sneasler|Close Combat|p1b: Mamoswine
+|-supereffective|p1b: Mamoswine|1
+|-damage|p1b: Mamoswine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Mamoswine
+|
+|-heal|p2a: Primarina|184/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797805186
+|switch|p1b: Whimsicott|Whimsicott, L50, F, shiny|100/100
+|turn|3
+|
+|t:|1797805194
+|move|p2b: Sneasler|Dire Claw|p1a: Weavile
+|-damage|p1a: Weavile|23/100
+|-status|p1a: Weavile|par
+|move|p1b: Whimsicott|Energy Ball|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-crit|p2a: Primarina
+|-damage|p2a: Primarina|58/187
+|move|p1a: Weavile|Triple Axel|p2b: Sneasler|[miss]
+|-miss|p1a: Weavile|p2b: Sneasler
+|move|p2a: Primarina|Hyper Voice|p1a: Weavile|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Weavile|0 fnt
+|-damage|p1b: Whimsicott|77/100
+|faint|p1a: Weavile
+|
+|-heal|p2a: Primarina|69/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797805219
+|switch|p1a: Chandelure|Chandelure, L50, F, shiny|100/100
+|turn|4
+|
+|t:|1797805257
+|detailschange|p1a: Chandelure|Chandelure-Mega, L50, F, shiny
+|-mega|p1a: Chandelure|Chandelure|Chandelurite
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Chandelure|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|32/187
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Primarina|Hyper Voice|p1a: Chandelure
+|-supereffective|p1a: Chandelure|1
+|-damage|p1a: Chandelure|0 fnt
+|faint|p1a: Chandelure
+|
+|win|Stockvishy

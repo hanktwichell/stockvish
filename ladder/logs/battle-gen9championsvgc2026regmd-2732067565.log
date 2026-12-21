@@ -1,0 +1,190 @@
+|t:|1797803686
+|gametype|doubles
+|player|p1|Opponent|102|1185
+|player|p2|Stockvishy|101|1227
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Gogoat, L50, F, shiny|
+|poke|p1|Terrakion, L50|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797803712
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gogoat|Gogoat, L50, F, shiny|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gogoat|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1797803719
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Incineroar|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|158/172
+|cant|p2a: Salamence|flinch
+|move|p2b: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|52/100
+|move|p1a: Gogoat|Bulk Up|p1a: Gogoat
+|-boost|p1a: Gogoat|atk|1
+|-boost|p1a: Gogoat|def|1
+|
+|-heal|p1b: Incineroar|58/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797803732
+|move|p2a: Salamence|Draco Meteor|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Incineroar
+|move|p2b: Rillaboom|High Horsepower|p1a: Gogoat
+|-resisted|p1a: Gogoat|1
+|-damage|p1a: Gogoat|90/100
+|move|p1a: Gogoat|Bulk Up|p1a: Gogoat
+|-boost|p1a: Gogoat|atk|1
+|-boost|p1a: Gogoat|def|1
+|
+|-heal|p1a: Gogoat|96/100|[from] Grassy Terrain
+|-heal|p1a: Gogoat|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797803745
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|turn|3
+|
+|t:|1797803749
+|detailschange|p1b: Raichu|Raichu-Mega-X, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1b: Raichu
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|180/207
+|move|p2a: Salamence|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|55/100
+|-unboost|p2a: Salamence|spa|2
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Gogoat|Bulk Up|p1a: Gogoat
+|-boost|p1a: Gogoat|atk|1
+|-boost|p1a: Gogoat|def|1
+|
+|upkeep
+|turn|4
+|
+|t:|1797803753
+|move|p2a: Salamence|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|24/100
+|-unboost|p2a: Salamence|spa|2
+|move|p1b: Raichu|Volt Tackle|p2a: Salamence
+|-damage|p2a: Salamence|43/172
+|-damage|p1b: Raichu|0 fnt|[from] Recoil
+|faint|p1b: Raichu
+|move|p2b: Rillaboom|High Horsepower|p1a: Gogoat
+|-resisted|p1a: Gogoat|1
+|-damage|p1a: Gogoat|94/100
+|move|p1a: Gogoat|Bulk Up|p1a: Gogoat
+|-boost|p1a: Gogoat|atk|1
+|-boost|p1a: Gogoat|def|1
+|
+|-heal|p1a: Gogoat|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797803759
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|turn|5
+|
+|t:|1797803769
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Regieleki|Rising Voltage|p2b: Rillaboom
+|-hint|Rising Voltage's BP doubled on grounded target.
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|81/207
+|move|p2b: Rillaboom|High Horsepower|p1b: Regieleki
+|-supereffective|p1b: Regieleki|1
+|-damage|p1b: Regieleki|13/100
+|move|p1a: Gogoat|Bulk Up|p1a: Gogoat
+|-boost|p1a: Gogoat|atk|1
+|-boost|p1a: Gogoat|def|1
+|
+|upkeep
+|turn|6
+|
+|t:|1797803784
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regieleki
+|-activate|p1b: Regieleki|move: Protect
+|move|p1a: Gogoat|Horn Leech|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1797803784
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|7
+|
+|t:|1797803790
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Regieleki|Rising Voltage|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Excadrill|Rock Slide|p1b: Regieleki|[spread] p1a,p1b
+|-damage|p1a: Gogoat|92/100
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|cant|p1a: Gogoat|flinch
+|
+|-heal|p1a: Gogoat|98/100|[from] item: Leftovers
+|-fieldend|move: Electric Terrain
+|upkeep
+|turn|8
+|
+|t:|1797803797
+|move|p2b: Sneasler|Dire Claw|p1a: Gogoat
+|-supereffective|p1a: Gogoat|1
+|-damage|p1a: Gogoat|66/100
+|-status|p1a: Gogoat|psn
+|move|p2a: Excadrill|Iron Head|p1a: Gogoat
+|-damage|p1a: Gogoat|50/100g psn
+|cant|p1a: Gogoat|flinch
+|
+|-heal|p1a: Gogoat|56/100 psn|[from] item: Leftovers
+|-damage|p1a: Gogoat|44/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1797803807
+|move|p2a: Excadrill|Iron Head|p1a: Gogoat
+|-damage|p1a: Gogoat|27/100 psn
+|move|p2b: Sneasler|Dire Claw|p1a: Gogoat
+|-supereffective|p1a: Gogoat|1
+|-damage|p1a: Gogoat|0 fnt
+|faint|p1a: Gogoat
+|
+|win|Stockvishy

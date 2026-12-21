@@ -1,0 +1,292 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732092541",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T23:03:28.000Z",
+ "version": "1.2",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732092541",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1407,
+  "ratingAfter": 1427,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Staraptor",
+   "Kingambit"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird",
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1400,
+  "preview": [
+   "Tatsugiri",
+   "Dondozo",
+   "Floette-Eternal",
+   "Incineroar",
+   "Glimmora",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Glimmora",
+   "Floette-Eternal",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "leads": [
+   "Glimmora",
+   "Floette-Eternal"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Calm Mind",
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Wave Crash",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:pick=max:style=greedy",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1246",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.886",
+    "oppbring {\"mons\":[{\"name\":\"Tatsugiri\",\"lead\":0.326,\"bring\":0.665},{\"name\":\"Dondozo\",\"lead\":0.299,\"bring\":0.651},{\"name\":\"Floette-Eternal\",\"lead\":0.326,\"bring\":0.665},{\"name\":\"Incineroar\",\"lead\":0.273,\"bring\":0.528},{\"name\":\"Glimmora\",\"lead\":0.451,\"bring\":0.827},{\"name\":\"Rillaboom\",\"lead\":0.326,\"bring\":0.665}],\"leads\":[{\"lead\":[\"Incineroar\",\"Glimmora\"],\"p\":0.102},{\"lead\":[\"Glimmora\",\"Rillaboom\"],\"p\":0.092},{\"lead\":[\"Tatsugiri\",\"Glimmora\"],\"p\":0.092},{\"lead\":[\"Floette-Eternal\",\"Glimmora\"],\"p\":0.092},{\"lead\":[\"Dondozo\",\"Glimmora\"],\"p\":0.073}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1246",
+     "p": 0.586
+    },
+    {
+     "choice": "team 1236",
+     "p": 0.414
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 77385 rows 61 cols 96 dets 4 value 0.747 time 2057 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.789
+    },
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.211
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.978",
+    "sims 87915 rows 61 cols 35 dets 4 value 0.777 time 2032 human 0.880"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [
+    "sims 143436 rows 2 cols 1 dets 4 value 0.686 time 2005 human 0.880"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.978",
+    "sims 121156 rows 42 cols 41 dets 4 value 0.844 time 2005 human 0.880"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2 mega, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.979",
+    "sims 132882 rows 42 cols 5 dets 4 value 0.997 time 2003 human 0.881"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.97
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.018
+    },
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.011
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.979",
+    "sims 172512 rows 16 cols 5 dets 4 value 1.000 time 2001 human 0.881"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+|t:|1797806456
+|gametype|doubles
+|player|p1|Stockvishy|101|1357
+|player|p2|Opponent|169|1415
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Latias, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797806461
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Arcanine|atk|1
+|turn|1
+|
+|t:|1797806463
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Annihilape|Drain Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|65/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2a: Sneasler|71/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797806466
+|move|p1b: Rillaboom|Grassy Glide|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|18/100
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|40/204
+|move|p1a: Annihilape|Rage Fist|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-heal|p2a: Sneasler|77/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|52/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797806466
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|3
+|
+|t:|1797806468
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|100/172
+|-status|p1b: Salamence|slp
+|move|p2b: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|73/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|119/187|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|81/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|24/100
+|-heal|p1a: Annihilape|178/187|[from] drain|[of] p2b: Rillaboom
+|
+|-heal|p2a: Sneasler|82/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|30/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|187/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797806471
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|move|p2a: Sneasler|Dire Claw|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|172/202
+|-status|p1b: Arcanine|par
+|move|p2b: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|75/187
+|-damage|p2b: Rillaboom|12/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1a: Annihilape|88/187|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Sneasler|88/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|99/187|[from] Grassy Terrain
+|-heal|p1b: Arcanine|184/202 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797806471
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Arcanine|atk|1
+|turn|5
+|
+|t:|1797806473
+|switch|p1b: Salamence|Salamence, L50, F|100/172 slp
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|75/187
+|-status|p1a: Annihilape|psn
+|move|p1a: Annihilape|Drain Punch|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|-heal|p1a: Annihilape|176/187 psn|[from] drain|[of] p2b: Incineroar
+|faint|p2b: Incineroar
+|
+|-heal|p2a: Sneasler|94/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|187/187 psn|[from] Grassy Terrain
+|-damage|p1a: Annihilape|164/187 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797806475
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|cant|p1b: Salamence|slp
+|move|p1a: Annihilape|Rage Fist|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-damage|p1a: Annihilape|141/187 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797806477
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|115/187 psn
+|cant|p1b: Salamence|slp
+|move|p1a: Annihilape|Drain Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|53/100
+|-heal|p1a: Annihilape|147/187 psn|[from] drain|[of] p2a: Sneasler
+|
+|-damage|p1a: Annihilape|124/187 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797806479
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|100/187 psn
+|-curestatus|p1b: Salamence|slp|[msg]
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Annihilape|Rage Fist|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvishy

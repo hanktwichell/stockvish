@@ -1,0 +1,152 @@
+|t:|1797816273
+|gametype|doubles
+|player|p1|Opponent|1|1360
+|player|p2|Stockvishy|101|1354
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797816302
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797816310
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|197/207
+|move|p2a: Salamence|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|16/100
+|-unboost|p2a: Salamence|spa|2
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p1b: Raichu|22/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797816323
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|90/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Raichu|28/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816325
+|switch|p2b: Sneasler|Sneasler, L50, M|157/157
+|turn|3
+|
+|t:|1797816342
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Kingambit|Sucker Punch|p2a: Salamence
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Salamence|28/172
+|move|p2a: Salamence|Draco Meteor|p1b: Indeedee
+|-damage|p1b: Indeedee|69/100
+|-unboost|p2a: Salamence|spa|2
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1797816350
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|turn|4
+|
+|t:|1797816353
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|8/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Indeedee|Sitrus Berry|[eat]
+|-heal|p1b: Indeedee|33/100|[from] item: Sitrus Berry
+|move|p2a: Salamence|Hyper Voice|p1a: Armarouge|[spread] p1a,p1b
+|-damage|p1a: Armarouge|86/100
+|-damage|p1b: Indeedee|20/100r
+|move|p1a: Armarouge|Expanding Force|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|2
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797816353
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|turn|5
+|
+|t:|1797816370
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Heatran|Earth Power|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Armarouge|Expanding Force|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|119/198
+|
+|upkeep
+|
+|t:|1797816376
+|switch|p1b: Raichu|Raichu, L50, M|28/100
+|turn|6
+|
+|t:|1797816380
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent

@@ -1,0 +1,140 @@
+|t:|1797813104
+|gametype|doubles
+|player|p1|Opponent|102|1418
+|player|p2|Stockvishy|101|1379
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797813121
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Grimmsnarl|atk|1
+|-unboost|p1b: Charizard|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797813138
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Grimmsnarl|Reflect|p1a: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Staraptor|Brave Bird|p1b: Charizard
+|-damage|p1b: Charizard|34/100
+|-damage|p2a: Staraptor|128/162|[from] Recoil
+|move|p1b: Charizard|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Staraptor|1/162
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797813138
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|2
+|
+|t:|1797813146
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Grimmsnarl|Parting Shot|p2b: Arcanine
+|-unboost|p2b: Arcanine|atk|1
+|-unboost|p2b: Arcanine|spa|1
+|
+|t:|1797813153
+|switch|p1a: Politoed|Politoed, L50, F|100/100|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2a: Staraptor|Brave Bird|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|83/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Arcanine|Flare Blitz|p1a: Politoed
+|-resisted|p1a: Politoed|1
+|-damage|p1a: Politoed|93/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|89/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|95/100|[from] item: Leftovers
+|-heal|p1a: Politoed|99/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797813153
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|turn|3
+|
+|t:|1797813159
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|45/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Gholdengo
+|-damage|p2a: Gholdengo|38/164
+|move|p1a: Politoed|Weather Ball|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Gholdengo|48/164|[from] Grassy Terrain
+|-heal|p1b: Archaludon|51/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|57/100|[from] item: Leftovers
+|-heal|p1a: Politoed|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797813163
+|move|p2b: Arcanine|Extreme Speed|p1a: Politoed
+|-damage|p1a: Politoed|88/100
+|move|p2a: Gholdengo|Make It Rain|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Politoed|1
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Politoed|59/100
+|-damage|p1b: Archaludon|28/100
+|-unboost|p2a: Gholdengo|spa|2
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Gholdengo|32/164|[from] item: Life Orb
+|move|p1b: Archaludon|Snarl|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|-damage|p2b: Arcanine|136/172
+|-unboost|p2b: Arcanine|spa|1
+|faint|p2a: Gholdengo
+|move|p1a: Politoed|Weather Ball|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

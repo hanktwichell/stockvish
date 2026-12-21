@@ -1,0 +1,128 @@
+|t:|1797801386
+|gametype|doubles
+|player|p1|Opponent|marshal|1018
+|player|p2|Stockvishy|101|1079
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F, shiny|
+|poke|p1|Gardevoir, L50, F, shiny|
+|poke|p1|Abomasnow, L50, M, shiny|
+|poke|p1|Aromatisse, L50, F, shiny|
+|poke|p1|Rhyperior, L50, M, shiny|
+|poke|p1|Krookodile, L50, M, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797801404
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: VibeCheck|Indeedee-F, L50, F, shiny|100/100
+|switch|p1b: Croc-o-dial|Krookodile, L50, M, shiny|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: VibeCheck|atk|1
+|-unboost|p1b: Croc-o-dial|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: VibeCheck
+|-enditem|p1a: VibeCheck|Psychic Seed
+|-boost|p1a: VibeCheck|spd|1|[from] item: Psychic Seed
+|-ability|p1b: Croc-o-dial|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|1
+|
+|t:|1797801425
+|move|p1b: Croc-o-dial|Protect|p1b: Croc-o-dial
+|-singleturn|p1b: Croc-o-dial|Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Croc-o-dial
+|-activate|p1b: Croc-o-dial|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Croc-o-dial
+|-activate|p1b: Croc-o-dial|move: Protect
+|move|p1a: VibeCheck|Trick Room|p1a: VibeCheck
+|-fieldstart|move: Trick Room|[of] p1a: VibeCheck
+|
+|upkeep
+|turn|2
+|
+|t:|1797801439
+|move|p1a: VibeCheck|Helping Hand|p1b: Croc-o-dial
+|-singleturn|p1b: Croc-o-dial|Helping Hand|[of] p1a: VibeCheck
+|move|p1b: Croc-o-dial|Gunk Shot|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|52/204
+|move|p2a: Rillaboom|Wood Hammer|p1b: Croc-o-dial
+|-supereffective|p1b: Croc-o-dial|1
+|-damage|p1b: Croc-o-dial|6/100
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p2b: Incineroar|Flare Blitz|p1b: Croc-o-dial
+|-damage|p1b: Croc-o-dial|0 fnt
+|faint|p1b: Croc-o-dial
+|-damage|p2b: Incineroar|167/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797801454
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Yeti|Abomasnow, L50, M, shiny|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Yeti
+|turn|3
+|
+|t:|1797801465
+|detailschange|p1b: Yeti|Abomasnow-Mega, L50, M, shiny
+|-mega|p1b: Yeti|Abomasnow|Abomasite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: VibeCheck|Helping Hand|p1b: Yeti
+|-singleturn|p1b: Yeti|Helping Hand|[of] p1a: VibeCheck
+|move|p1b: Yeti|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Floette|Dazzling Gleam|p1b: Yeti|[spread] p1a,p1b
+|-damage|p1a: VibeCheck|64/100
+|-damage|p1b: Yeti|51/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797801465
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797801484
+|move|p1b: Yeti|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Floette|113/173
+|-damage|p2b: Sneasler|93/187
+|move|p1a: VibeCheck|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Floette|Dazzling Gleam|p1a: VibeCheck|[spread] p1a,p1b
+|-damage|p1a: VibeCheck|33/100
+|-damage|p1b: Yeti|5/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797801501
+|move|p1a: VibeCheck|Helping Hand|p1b: Yeti
+|-singleturn|p1b: Yeti|Helping Hand|[of] p1a: VibeCheck
+|move|p1b: Yeti|Blizzard|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent

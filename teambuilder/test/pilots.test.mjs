@@ -42,6 +42,29 @@ test('every pilot answers ladder-game requests with legal choices, without falli
 	assert.ok(kinds.move > 20, `too few move requests (${kinds.move})`);
 });
 
+// Opponents may bring cosmetic or alternate formes this simulator does not list (on the ladder:
+// Sinistcha-Masterpiece). Rename every opponent species to such a forme: the pilots must still answer
+// without falling back.
+test('pilots play through opponent formes this simulator does not know', { timeout: 300_000 }, async () => {
+	const cases = [...ladderCases(3)].filter(c => !c.request.teamPreview);
+	if (!cases.length) return;
+	for (const style of STYLES) {
+		const pilot = makePilot(style);
+		for (const c of cases) {
+			const opp = c.request.side.id === 'p1' ? 'p2' : 'p1';
+			const lines = c.lines.map(l => {
+				const p = l.split('|');
+				if (p[1] === 'poke' && p[2] === opp) p[3] = p[3].replace(/^([^,]+)/, '$1-Masterpiece');
+				else if (['switch', 'drag', 'replace', 'detailschange'].includes(p[1]) && p[2]?.startsWith(opp)) p[3] = p[3].replace(/^([^,]+)/, '$1-Masterpiece');
+				return p.join('|');
+			});
+			const choice = await pilot.choose(c.request, { team: c.team, log: () => lines, memo: {}, side: c.request.side.id });
+			assert.ok(C.jointChoices(c.request).includes(choice), `${style}: "${choice}" is not legal`);
+		}
+		assert.equal(pilot.stats.fallbacks, 0, `${style}: ${pilot.stats.fallbacks} fallbacks, e.g. ${pilot.stats.errors[0]}`);
+	}
+});
+
 // Live Showdown battles, when Showdown is built.
 let sd = null;
 try { sd = require('../../engine/harness/lib/sd.js'); } catch { sd = null; }

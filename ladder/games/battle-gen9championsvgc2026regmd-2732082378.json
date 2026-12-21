@@ -1,0 +1,159 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732082378",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T22:35:28.000Z",
+ "version": "1.2",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 1,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732082378",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1350,
+  "ratingAfter": 1369,
+  "preview": [
+   "Raichu",
+   "Sneasler",
+   "Salamence",
+   "Primarina",
+   "Rillaboom",
+   "Heatran"
+  ],
+  "brought": [
+   "Sneasler",
+   "Heatran"
+  ],
+  "leads": [
+   "Sneasler",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Heatran",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1340,
+  "preview": [
+   "Charizard",
+   "Garchomp",
+   "Gholdengo",
+   "Archaludon",
+   "Pelipper",
+   "Grimmsnarl"
+  ],
+  "brought": [
+   "Charizard",
+   "Grimmsnarl"
+  ],
+  "leads": [
+   "Charizard",
+   "Grimmsnarl"
+  ],
+  "revealed": [
+   {
+    "species": "Charizard",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Grimmsnarl",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=cautious",
+  "decisions": 2,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2614",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.887",
+    "oppbring {\"mons\":[{\"name\":\"Charizard\",\"lead\":0.416,\"bring\":0.821},{\"name\":\"Garchomp\",\"lead\":0.231,\"bring\":0.583},{\"name\":\"Gholdengo\",\"lead\":0.251,\"bring\":0.474},{\"name\":\"Archaludon\",\"lead\":0.162,\"bring\":0.637},{\"name\":\"Pelipper\",\"lead\":0.276,\"bring\":0.708},{\"name\":\"Grimmsnarl\",\"lead\":0.663,\"bring\":0.777}],\"leads\":[{\"lead\":[\"Charizard\",\"Grimmsnarl\"],\"p\":0.246},{\"lead\":[\"Gholdengo\",\"Grimmsnarl\"],\"p\":0.194},{\"lead\":[\"Garchomp\",\"Grimmsnarl\"],\"p\":0.111},{\"lead\":[\"Charizard\",\"Pelipper\"],\"p\":0.093},{\"lead\":[\"Archaludon\",\"Grimmsnarl\"],\"p\":0.072}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2614",
+     "p": 0.426
+    },
+    {
+     "choice": "team 1236",
+     "p": 0.254
+    },
+    {
+     "choice": "team 1624",
+     "p": 0.22
+    },
+    {
+     "choice": "team 1426",
+     "p": 0.078
+    },
+    {
+     "choice": "team 2634",
+     "p": 0.022
+    }
+   ],
+   "memory": 12
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 1",
+   "engine": true,
+   "info": [
+    "sims 61396 rows 61 cols 70 dets 4 value 0.747 time 2087 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.406
+    },
+    {
+     "choice": "move 3 2, move 1",
+     "p": 0.404
+    },
+    {
+     "choice": "move 2 2, move 1",
+     "p": 0.181
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

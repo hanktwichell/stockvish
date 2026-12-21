@@ -1,0 +1,110 @@
+|t:|1797810113
+|gametype|doubles
+|player|p1|Stockvishy|101|1386
+|player|p2|Opponent|miku-ghost|1353
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1797810117
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Charizard|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797810119
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Rillaboom|Fake Out|p2b: Charizard
+|-damage|p2b: Charizard|76/100
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p2b: Charizard|flinch
+|move|p1a: Staraptor|Brave Bird|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p1a: Staraptor|117/162|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Whimsicott|6/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797810120
+|move|p1b: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Charizard|Heat Wave|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Staraptor
+|faint|p1b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797810121
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|turn|3
+|
+|t:|1797810122
+|move|p2b: Charizard|Weather Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2a: Regidrago|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Arcanine|Head Smash|p2b: Charizard|[miss]
+|-miss|p1a: Arcanine|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Regidrago|96/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|11/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797810122
+|move|p1a: Arcanine|Extreme Speed|p2a: Regidrago
+|-damage|p2a: Regidrago|67/100
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent

@@ -1,0 +1,119 @@
+|t:|1797814350
+|gametype|doubles
+|player|p1|Stockvishy|101|1356
+|player|p2|Opponent|miku-ghost|1300
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797814354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797814356
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|79/207
+|-status|p1b: Rillaboom|par
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Rillaboom|34/207 par|[from] Recoil
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797814356
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|2
+|
+|t:|1797814359
+|move|p1b: Rillaboom|Wood Hammer|p2a: Arcanine
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/100
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|move|p1a: Indeedee|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Gholdengo|Shadow Ball|p1a: Indeedee
+|-immune|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797814359
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797814366
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|32/177
+|-damage|p2a: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Rillaboom|60/100|[from] Recoil
+|move|p1b: Basculegion|Last Respects|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-heal|p1a: Indeedee|43/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797814368
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Indeedee|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|43/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-heal|p1a: Indeedee|54/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|49/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797814373
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|move|p2a: Rillaboom|Grassy Glide|p1a: Dragonite
+|-resisted|p1a: Dragonite|2
+|-damage|p1a: Dragonite|149/168
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy

@@ -228,11 +228,11 @@ function results(games) {
       out.push('');
     });
   }
-  { const pv = VERSIONS.find(v => v.kind === 'pilots'), pg = games.filter(g => g.version === 'pilots');
-    if (pv && pg.length) {
+  for (const pv of VERSIONS.filter(v => v.kind === 'pilots' || v.pilots)) { const pg = games.filter(g => g.version === pv.version);
+    if (pg.length) {
       const styles = Object.keys(pv.arms), teams = [...new Set(pg.map(g => g.us.team))].sort();
       const wl = gs => `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`;
-      out.push('## Pilot campaign', '', `The teambuilder's six play styles on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +
+      out.push(`## ${pv.kind === 'pilots' ? 'Pilot campaign' : 'Version ' + pv.version + ': play styles'}`, '', `${pv.kind === 'pilots' ? 'The teambuilder\'s six play styles' : 'The engine-backed play styles'} on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +
         `${pv.target.perCell} per team × style pair (${pv.target.perTeam} per team). Each cell is wins-losses.`, '');
       out.push(`| Team | ${styles.join(' | ')} | All |`, `|---|${styles.map(() => '---|').join('')}---|`);
       for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => wl(tg.filter(g => g.arm === s))).join(' | ')} | ${wl(tg)} |`); }

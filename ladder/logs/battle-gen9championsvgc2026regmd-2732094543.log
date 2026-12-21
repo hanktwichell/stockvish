@@ -1,0 +1,150 @@
+|t:|1797808141
+|gametype|doubles
+|player|p1|Opponent|102|1434
+|player|p2|Stockvishy|101|1374
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kommo-o, L50, M, shiny|
+|poke|p1|Rillaboom, L50, F, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797808144
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Soundproof|Trace|[from] ability: Trace|[of] p1b: Kommo-o
+|turn|1
+|
+|t:|1797808147
+|switch|p1b: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Incineroar|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-immune|p1b: Incineroar
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797808149
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Gardevoir
+|-damage|p2a: Gardevoir|92/171
+|-status|p2a: Gardevoir|brn
+|-damage|p1b: Incineroar|87/100|[from] Recoil
+|move|p2a: Gardevoir|Expanding Force|p1a: Primarina|[spread] p1a
+|-immune|p1b: Incineroar
+|-damage|p1a: Primarina|35/100
+|
+|-damage|p2a: Gardevoir|82/171 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797808151
+|move|p1b: Incineroar|Flare Blitz|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1b: Incineroar|73/100|[from] Recoil
+|move|p1a: Primarina|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|83/275
+|-unboost|p2b: Regidrago|spa|1
+|move|p2b: Regidrago|Dragon Energy|p1b: Incineroar|[spread] p1b
+|-immune|p1a: Primarina
+|-damage|p1b: Incineroar|56/100
+|-damage|p2b: Regidrago|56/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797808154
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797808156
+|move|p1b: Incineroar|Flare Blitz|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Incineroar|47/100|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|72/100|[from] item: Sitrus Berry
+|move|p1a: Primarina|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|81/187
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-crit|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1797808156
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|turn|5
+|
+|t:|1797808158
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Incineroar|Flare Blitz|p2b: Indeedee
+|-damage|p2b: Indeedee|70/154
+|-damage|p1b: Incineroar|55/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1b: Incineroar|41/100|[from] Recoil
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|18/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797808160
+|move|p1b: Incineroar|Helping Hand|p1a: Raichu
+|-singleturn|p1a: Raichu|Helping Hand|[of] p1b: Incineroar
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

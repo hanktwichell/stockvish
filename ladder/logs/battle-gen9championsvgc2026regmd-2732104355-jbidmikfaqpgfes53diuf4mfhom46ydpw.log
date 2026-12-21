@@ -1,0 +1,136 @@
+|t:|1797809817
+|gametype|doubles
+|player|p1|Opponent|elesa|1397
+|player|p2|Stockvishy|101|1408
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Scizor, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797809843
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Scizor|Scizor, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Scizor|atk|1
+|-unboost|p1b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797809860
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|163/172
+|cant|p2a: Salamence|flinch
+|move|p2b: Rillaboom|High Horsepower|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Scizor|Bug Bite|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|19/207
+|
+|-heal|p2b: Rillaboom|31/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797809872
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|turn|2
+|
+|t:|1797809875
+|move|p1b: Dragapult|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2a: Salamence
+|-damage|p1b: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|26/100
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|move|p1a: Scizor|Bug Bite|p2: Salamence|[notarget]
+|-fail|p1a: Scizor
+|
+|-heal|p1b: Dragapult|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797809875
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|3
+|
+|t:|1797809887
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p2b: Tyranitar|Rock Slide|p1b: Primarina|[spread] p1a,p1b
+|-damage|p1a: Scizor|70/100
+|-damage|p1b: Primarina|68/100
+|move|p2a: Gholdengo|Make It Rain|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Scizor|1
+|-damage|p1a: Scizor|24/100
+|-damage|p1b: Primarina|22/100
+|-unboost|p2a: Gholdengo|spa|2
+|move|p1a: Scizor|Bug Bite|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|25/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Primarina|16/100|[from] Sandstorm
+|-heal|p2b: Tyranitar|36/177|[from] Grassy Terrain
+|-heal|p1a: Scizor|30/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|22/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797809891
+|move|p2b: Tyranitar|Rock Slide|p1a: Scizor|[spread] p1a,p1b
+|-damage|p1a: Scizor|0 fnt
+|-damage|p1b: Primarina|0 fnt
+|faint|p1a: Scizor
+|faint|p1b: Primarina
+|move|p2a: Gholdengo|Make It Rain|p1: Scizor|[notarget]
+|-fail|p2a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p2b: Tyranitar|47/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797809895
+|switch|p1b: Dragapult|Dragapult, L50, F|32/100
+|turn|5
+|
+|t:|1797809905
+|move|p1b: Dragapult|Shadow Ball|p2b: Tyranitar
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|17/177
+|-damage|p1b: Dragapult|22/100|[from] item: Life Orb
+|move|p2b: Tyranitar|Knock Off|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|-enditem|p1b: Dragapult|Life Orb|[from] move: Knock Off|[of] p2b: Tyranitar
+|faint|p1b: Dragapult
+|
+|win|Stockvishy

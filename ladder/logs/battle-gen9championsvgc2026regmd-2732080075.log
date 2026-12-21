@@ -1,0 +1,208 @@
+|t:|1797805737
+|gametype|doubles
+|player|p1|Stockvishy|101|1334
+|player|p2|Opponent|102|1225
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Milotic, L50, F|
+|teampreview|4
+|
+|t:|1797805739
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Competitive|Trace|[from] ability: Trace|[of] p2b: Milotic
+|turn|1
+|
+|t:|1797805743
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|116/172
+|-damage|p1b: Indeedee|71/154
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797805746
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Milotic|Scald|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Incineroar|Flare Blitz|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|81/100
+|-damage|p1a: Incineroar|103/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797805746
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797805750
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p1a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2a: Incineroar
+|-ability|p1a: Gardevoir|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|move|p2a: Incineroar|Darkest Lariat|p1b: Regidrago
+|-damage|p1b: Regidrago|188/275
+|move|p1b: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a,p2b
+|-crit|p2b: Milotic
+|-damage|p2a: Incineroar|11/100
+|-damage|p2b: Milotic|24/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|36/100|[from] item: Sitrus Berry
+|-damage|p1b: Regidrago|161/275|[from] item: Life Orb
+|move|p2b: Milotic|Ice Beam|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-heal|p2b: Milotic|30/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797805750
+|switch|p1b: Incineroar|Incineroar, L50, M|103/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|turn|4
+|
+|t:|1797805753
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Milotic|Scald|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|8/100
+|-damage|p1b: Incineroar|88/172|[from] Recoil
+|
+|-heal|p2b: Milotic|14/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797805756
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1b: Incineroar|Throat Chop|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|20/100y|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797805757
+|switch|p2a: Gholdengo|Gholdengo, L50|90/100
+|turn|6
+|
+|t:|1797805759
+|move|p2a: Gholdengo|Make It Rain|p1a: Gardevoir|[spread] p1a,p1b
+|-supereffective|p1a: Gardevoir|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Gardevoir|5/171
+|-damage|p1b: Incineroar|23/172
+|-unboost|p2a: Gholdengo|spa|2
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|66/172|[from] item: Sitrus Berry
+|-damage|p2a: Gholdengo|80/100|[from] item: Life Orb
+|move|p1b: Incineroar|Throat Chop|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p1a: Gardevoir|Expanding Force|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|53/100
+|
+|upkeep
+|
+|t:|1797805759
+|switch|p2b: Incineroar|Incineroar, L50, M|36/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|7
+|
+|t:|1797805761
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|38/172
+|move|p2a: Gholdengo|Make It Rain|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|7/172
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|43/100|[from] item: Life Orb
+|cant|p1b: Incineroar|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1797805762
+|move|p2a: Gholdengo|Make It Rain|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Gardevoir|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Gardevoir|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Gardevoir
+|faint|p1b: Incineroar
+|-damage|p2a: Gholdengo|33/100|[from] item: Life Orb
+|
+|win|Opponent

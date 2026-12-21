@@ -1,0 +1,165 @@
+|t:|1797811816
+|gametype|doubles
+|player|p1|Opponent|1|1313
+|player|p2|Stockvishy|101|1386
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797811821
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Grimmsnarl|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797811837
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|5/100
+|-damage|p2b: Rillaboom|144/207|[from] Recoil
+|move|p1a: Charizard|Weather Ball|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Grimmsnarl|11/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811838
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|turn|2
+|
+|t:|1797811849
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Salamence|Hyper Voice|p1a: Charizard|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p2b: Excadrill|Rock Slide|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797811862
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|3
+|
+|t:|1797811870
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Salamence|Hyper Voice|p1b: Pelipper|[spread] 
+|-activate|p1a: Charizard|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p2b: Excadrill|Rock Slide|p1b: Pelipper|[spread] 
+|-activate|p1a: Charizard|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p1a: Charizard|Weather Ball|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Excadrill|12/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797811878
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Salamence|Hyper Voice|p1b: Pelipper|[spread] 
+|-activate|p1a: Charizard|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p2b: Excadrill|Rock Slide|p1b: Pelipper|[spread] 
+|-activate|p1a: Charizard|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p1a: Charizard|Hurricane|p2a: Salamence
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Excadrill|23/187|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797811879
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|turn|5
+|
+|t:|1797811893
+|move|p1a: Charizard|Heat Wave|p2b: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Gholdengo|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Gholdengo|109/183
+|-damage|p2b: Excadrill|0 fnt
+|-status|p2a: Gholdengo|brn
+|faint|p2b: Excadrill
+|move|p2a: Gholdengo|Power Gem|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Pelipper|Weather Ball|p2a: Gholdengo
+|-damage|p2a: Gholdengo|18/183 brn
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Gholdengo|29/183 brn|[from] Grassy Terrain
+|-damage|p2a: Gholdengo|18/183 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797811896
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|turn|6
+|
+|t:|1797811903
+|move|p2a: Gholdengo|Power Gem|p1b: Pelipper
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|11/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|36/100|[from] item: Sitrus Berry
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent

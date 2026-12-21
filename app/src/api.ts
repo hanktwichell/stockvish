@@ -7,7 +7,9 @@ import { listVgcFormats, getFormat } from './data/formats.ts';
 import { loadUsage } from './data/usage.ts';
 import { loadCurated } from './data/curated.ts';
 import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts';
-import { findTeams } from './engine/teamfinder.ts';
+import { findTeams, testTeam } from './engine/teamfinder.ts';
+import { speedTiers } from './engine/speed.ts';
+import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
@@ -177,8 +179,21 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     });
     return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
   }
+  if (method === 'POST' && p === '/api/speed-tiers') {
+    // Speed tiers: both teams and the metagame's most-used Pokémon (calcs only, quick).
+    const format = getFormat(String(body.format || ''));
+    const usage = await loadUsage(format.id);
+    if (!usage) throw new Error(`No usage statistics are available for ${format.name}.`);
+    return send(200, speedTiers(format.id, await factoryFor(format.id), usage, body.mine || [], body.opp || []));
+  }
+  if (method === 'POST' && p === '/api/jobs/test-team') {
+    // Test the user's own team against the metagame.
+    const team: PokemonSet[] = body.team || [];
+    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog));
+    return send(200, { id: job.id });
+  }
   if (method === 'POST' && p === '/api/jobs/teams') {
-        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, exclude: body.exclude }, prog));
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, exclude: body.exclude, target: body.target }, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {
@@ -264,6 +279,16 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
     const board: Board = body.board;
     return send(200, positionLog(board, await factoryFor(board.formatId)));
+  }
+  if (method === 'POST' && p === '/api/turn-options') {
+    // Every legal play for both sides (analysis board).
+    const board: Board = body.board;
+    return send(200, turnOptions(board, await factoryFor(board.formatId)));
+  }
+  if (method === 'POST' && p === '/api/play-turn') {
+    // Play one turn with the chosen plays and return the board after it (analysis board).
+    const board: Board = body.board;
+    return send(200, playTurn(board, await factoryFor(board.formatId), String(body.mine || ''), String(body.opp || ''), Number(body.seed) || 1, Array.isArray(body.switches) ? body.switches : []));
   }
   if (method === 'POST' && p === '/api/report') {
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.

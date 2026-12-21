@@ -1,0 +1,222 @@
+|t:|1797803045
+|gametype|doubles
+|player|p1|Opponent|102|1089
+|player|p2|Stockvishy|101|1120
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797803065
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1797803092
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797803107
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|180/204
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Arcanine|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797803124
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1797803133
+|move|p1b: Incineroar|Helping Hand|p1a: Floette
+|-singleturn|p1a: Floette|Helping Hand|[of] p1b: Incineroar
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|80/100
+|move|p1a: Floette|Dazzling Gleam|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|104/202
+|-damage|p2b: Rillaboom|41/204
+|move|p2a: Arcanine|Flare Blitz|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|78/100
+|
+|-heal|p1a: Floette|86/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|116/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|53/204|[from] Grassy Terrain
+|-heal|p1b: Incineroar|84/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797803155
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Incineroar|Helping Hand|p1a: Floette
+|-singleturn|p1a: Floette|Helping Hand|[of] p1b: Incineroar
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|20/207
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Floette|93/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|90/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|32/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797803155
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|116/202
+|turn|5
+|
+|t:|1797803178
+|move|p1b: Incineroar|Helping Hand|p1a: Floette
+|-singleturn|p1a: Floette|Helping Hand|[of] p1b: Incineroar
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Arcanine|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1a: Floette|99/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|128/202|[from] Grassy Terrain
+|-heal|p1b: Incineroar|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797803178
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|6
+|
+|t:|1797803208
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Draco Meteor|p1a: Floette
+|-immune|p1a: Floette
+|move|p1a: Floette|Dazzling Gleam|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Arcanine|55/202
+|faint|p2a: Salamence
+|move|p2b: Arcanine|Head Smash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1797803223
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1797803228
+|move|p2b: Arcanine|Extreme Speed|p1b: Sneasler
+|-damage|p1b: Sneasler|53/100
+|move|p1b: Sneasler|Coaching|p1a: Floette
+|-boost|p1a: Floette|atk|1
+|-boost|p1a: Floette|def|1
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|upkeep
+|turn|8
+|
+|t:|1797803241
+|move|p1b: Sneasler|Coaching|p1a: Floette
+|-boost|p1a: Floette|atk|1
+|-boost|p1a: Floette|def|1
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2b: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|turn|9
+|
+|t:|1797803258
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797803266
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797803272
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797803279
+|move|p1a: Floette|Dazzling Gleam|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

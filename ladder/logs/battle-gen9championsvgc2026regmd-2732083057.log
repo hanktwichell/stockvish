@@ -1,0 +1,114 @@
+|t:|1797806242
+|gametype|doubles
+|player|p1|Stockvishy|101|1326
+|player|p2|Opponent|266|1445
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797806285
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Gengar|Gengar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Gengar|atk|1
+|-ability|p1a: Gardevoir|Cursed Body|Trace|[from] ability: Trace|[of] p2b: Gengar
+|turn|1
+|
+|t:|1797806310
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Incineroar|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|83/100
+|move|p2b: Gengar|Sludge Bomb|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|19/171
+|-status|p1a: Gardevoir|psn
+|cant|p2a: Regidrago|flinch
+|move|p1a: Gardevoir|Expanding Force|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|-damage|p1a: Gardevoir|0 fnt|[from] psn
+|faint|p1a: Gardevoir
+|upkeep
+|
+|t:|1797806318
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1797806322
+|move|p2a: Regidrago|Dragon Energy|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|3/275
+|-damage|p1b: Incineroar|52/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|95/172|[from] item: Sitrus Berry
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Regidrago|Dragon Energy|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|82/100
+|-damage|p2b: Sneasler|99/100
+|-damage|p1a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1797806322
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|turn|3
+|
+|t:|1797806326
+|move|p1a: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|66/100
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|116/187
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Regidrago|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1797806330
+|move|p2b: Sneasler|Gunk Shot|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|46/187
+|move|p2a: Regidrago|Dragon Energy|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

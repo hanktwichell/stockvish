@@ -58,6 +58,16 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 
 **Use as my team** loads a result into the Battle Assistant.
 
+**Test my team** runs your own team (the one under **Your team** in the Battle Assistant) against the whole metagame instead of searching:
+- its simulated win rate
+- **Biggest threats:** the metagame Pokémon that beat most of your team one-on-one, with your answers to each (or "none") and how many metagame teams bring them
+- **Every matchup**, worst first, naming each tournament team's player, placing and event
+- **Swaps worth trying:** the three single swaps the model likes best, each played against the same teams, with the win-rate change and which threats the newcomer answers. **Use this version** puts it under **Your team**.
+- **Set tweaks worth trying:** another common item, or one attack for another common one, on one of your Pokémon. Each is played with the same luck as your team, so the change in win rate is the change's. **Use this version** edits that set in your paste.
+- **Compare with a saved team:** pick one of your saved teams next to the button, and both play the same metagame teams. You get both win rates, both top threats, and every matchup with the change, biggest gains first.
+
+**Beat their team** searches for teams built to beat the opponent in the Battle Assistant, e.g. the event winner you expect to face (their open sheet, or their likeliest sets on closed sheets). Teams are scored mostly against that team, with a little of the wider metagame so they stay playable, then each plays 16+ simulated games against it.
+
 **Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
 
 - **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
@@ -79,6 +89,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
      - Each turn shows the engine's preferred play and an overall accuracy score.
      - An **eval graph** plots how good the position was turn by turn, with the inaccuracies, mistakes and blunders marked. Click a point to load that turn.
      - **Board** on any turn loads it onto the battle board.
+   - **Puzzle: guess the play** loads a random turn from a top-rated game, from the winner's side. You pick among the engine's best plays and the play the player really made, shuffled. Then you see every option's engine value. It's 2 points for the engine's pick and 1 for the player's, with a running score in this browser. **Puzzle from this game** does the same with the loaded replay. **Daily puzzle** is the same game and turn for everyone that day (UTC). Only your first answer counts, and it keeps a streak.
    - **Review player** takes a Showdown username and reviews their most recent public games in the regulation (3 to 20). You get:
      - overall accuracy and their record
      - **What to work on**: the mistake patterns they repeat (Protected when attacking was better, stayed in when a switch was better, wrong target...), ranked by how many position points they cost
@@ -87,8 +98,10 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
    - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
+   - **Speed tiers** (under the teams): your team, theirs and the metagame's 30 most-used Pokémon by actual Speed, with Mega Speed (and the Speed before Mega Evolving), Choice Scarf, and views for your Tailwind, their Tailwind and Trick Room.
    - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
-2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board.
+   - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview tells you their usual lead and starts the board with it. They also list what each Pokémon showed (moves, item, ability). On closed sheets, the likely sets for that team start from it.
+2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board. **Game plan** turns the preview into a one-page plan for the matchup: your bring and lead, plan B, their likely leads, the speed order, and for each of their Pokémon your answers, its big hits on your four, and who it outspeeds. **Print** it or **Copy as text**.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
    - HP %, status and stat boosts
@@ -107,12 +120,14 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
    - **Compare engines** (Champions regulations, when the Rust engine is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
+   - **Play a turn ▸** picks your play and their reply from every legal option. It starts on the engine's pick and likeliest reply after **Find best move**. The simulator plays the turn and the board moves to the result: HP, boosts, field, effects, KOs. It asks you who comes in after a KO or a U-turn. **◂ Back** undoes the turn, and **Same plays, other luck** replays it with other damage rolls, accuracy and speed ties. It's an analysis board for exploring lines.
+   - **Copy link to this turn** (on an imported Showdown replay) copies a short link that opens that replay at that turn, from that side.
    - **Share position** copies a link that opens this board and both teams in anyone's Stockvish. Everything travels inside the link; nothing is uploaded. Links from the web version work anywhere; links from the desktop app open that computer's app.
 
 What the numbers mean:
 
 - **Position:** the expected board score after the turn against the opponent's best mix of replies. 50 is even.
-- **Worst case:** the score against their most punishing likely reply.
+- **Worst case:** the score against their most punishing likely reply. Hover it to see which reply. When that reply costs the recommendation 3+ points, the card names it under **Watch out for**.
 - **Win chance:** games played to the end by the engine's own heuristic players.
 - **Mix:** how often the game-theory optimal strategy uses this play. Doubles turns are simultaneous guessing games, so mixing your plays is often correct.
 

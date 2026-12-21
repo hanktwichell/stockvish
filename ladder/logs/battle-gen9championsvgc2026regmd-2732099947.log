@@ -1,0 +1,177 @@
+|t:|1797809058
+|gametype|doubles
+|player|p1|Opponent|gentleman|1388
+|player|p2|Stockvishy|101|1305
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F, shiny|
+|poke|p1|Basculegion, L50, M, shiny|
+|poke|p1|Volcarona, L50, M, shiny|
+|poke|p1|Sneasler, L50, F, shiny|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797809063
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F, shiny|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M, shiny|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|1
+|
+|t:|1797809064
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F, shiny
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Volcarona|Struggle Bug|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Farigiraf|1
+|-crit|p2a: Farigiraf
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|110/226
+|-damage|p2b: Dragonite|162/168
+|-unboost|p2a: Farigiraf|spa|1
+|-unboost|p2b: Dragonite|spa|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|166/226|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1797809066
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Kingambit|Kingambit, L50, F, shiny|100/100
+|move|p2b: Dragonite|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|81/100
+|move|p1b: Volcarona|Struggle Bug|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|192/210
+|-damage|p2b: Dragonite|150/168
+|-unboost|p2a: Basculegion|spa|1
+|-unboost|p2b: Dragonite|spa|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797809067
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|160/207
+|-damage|p1a: Kingambit|71/100|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1797809069
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p2b: Kingambit|Low Kick|p1b: Volcarona
+|-resisted|p1b: Volcarona|1
+|-damage|p1b: Volcarona|86/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|62/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797809069
+|switch|p2a: Dragonite|Dragonite-Mega, L50, F|150/168
+|turn|5
+|
+|t:|1797809071
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p2b: Kingambit|Low Kick|p1b: Volcarona
+|-resisted|p1b: Volcarona|1
+|-damage|p1b: Volcarona|71/100
+|-status|p2b: Kingambit|brn|[from] ability: Flame Body|[of] p1b: Volcarona
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|47/168
+|-damage|p1a: Kingambit|52/100|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Volcarona|42/100
+|-enditem|p1b: Volcarona|Sitrus Berry|[eat]
+|-heal|p1b: Volcarona|67/100|[from] item: Sitrus Berry
+|faint|p1a: Kingambit
+|
+|-damage|p2b: Kingambit|148/207 brn|[from] brn
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797809074
+|switch|p1a: Salamence|Salamence-Mega, L50, F, shiny|100/100
+|turn|6
+|
+|t:|1797809077
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Kingambit|107/207 brn
+|faint|p2a: Dragonite
+|move|p1b: Volcarona|Fiery Dance|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1b: Volcarona|spa|1
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797809077
+|switch|p2a: Farigiraf|Farigiraf, L50, F|166/226
+|turn|7
+|
+|t:|1797809080
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|8
+|
+|t:|1797809083
+|move|p2a: Farigiraf|Psychic|p1b: Volcarona
+|-damage|p1b: Volcarona|35/100
+|move|p1b: Volcarona|Fiery Dance|p2a: Farigiraf
+|-damage|p2a: Farigiraf|58/226
+|-boost|p1b: Volcarona|spa|1
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

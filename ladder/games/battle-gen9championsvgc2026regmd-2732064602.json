@@ -1,0 +1,76 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732064602",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-20T21:46:39.000Z",
+ "version": "1.2",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 0,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732064602",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Floette Goodstuff",
+  "ratingBefore": 1114,
+  "ratingAfter": 1141,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Garchomp"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1145,
+  "preview": [
+   "Beedrill",
+   "Annihilape",
+   "Torkoal",
+   "Indeedee-F",
+   "Armarouge",
+   "Rhyperior"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=lookahead",
+  "decisions": 1,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3645",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.834",
+    "oppbring {\"mons\":[{\"name\":\"Beedrill\",\"lead\":0.302,\"bring\":0.453},{\"name\":\"Annihilape\",\"lead\":0.551,\"bring\":0.803},{\"name\":\"Torkoal\",\"lead\":0.057,\"bring\":0.353},{\"name\":\"Indeedee-F\",\"lead\":0.508,\"bring\":0.836},{\"name\":\"Armarouge\",\"lead\":0.419,\"bring\":0.740},{\"name\":\"Rhyperior\",\"lead\":0.163,\"bring\":0.815}],\"leads\":[{\"lead\":[\"Annihilape\",\"Armarouge\"],\"p\":0.200},{\"lead\":[\"Annihilape\",\"Indeedee-F\"],\"p\":0.179},{\"lead\":[\"Indeedee-F\",\"Armarouge\"],\"p\":0.141},{\"lead\":[\"Beedrill\",\"Annihilape\"],\"p\":0.117},{\"lead\":[\"Beedrill\",\"Indeedee-F\"],\"p\":0.105}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3456",
+     "p": 0.342
+    },
+    {
+     "choice": "team 3615",
+     "p": 0.335
+    },
+    {
+     "choice": "team 3645",
+     "p": 0.323
+    }
+   ]
+  }
+ ]
+}

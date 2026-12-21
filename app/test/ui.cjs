@@ -76,6 +76,13 @@ async function waitForServer() {
     assert.match(lead, /Bring .+ and lead .+ \+ /, `preview recommends a bring and a lead: ${lead}`);
     assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
     console.log(`  preview [${previewEngine}]: ${lead}`);
+    // Game plan: one row per opposing Pokémon, with the bring and the speed order.
+    await page.click('#plan-btn');
+    await page.waitForSelector('#game-plan .plan-table', { timeout: 60000 });
+    assert.equal(await page.locator('#game-plan .plan-table tr').count(), 7, 'game plan covers their six');
+    assert.match(await page.locator('#game-plan').innerText(), /Bring .*lead/, 'game plan names the bring');
+    assert.match(await page.locator('#game-plan').innerText(), /Speed order/, 'game plan has the speed order');
+    console.log(`  game plan: ${(await page.locator('#game-plan .plan-table tr').nth(1).innerText()).replace(/\s+/g, ' ').slice(0, 140)}`);
     await page.click('[data-lead="0"]');
     await page.waitForSelector('#board-report .report-grid', { timeout: 30000 });
     assert.ok((await page.locator('#board-report .calc-block').count()) >= 4, 'damage panel shows matchups');
@@ -94,6 +101,40 @@ async function waitForServer() {
     const engineName = async () => /Rust engine/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
     console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
+
+    // Analysis board: play the engine's pick against its predicted reply, then step back.
+    const turnBefore = await page.locator('#turn').inputValue();
+    const boardBefore = await page.evaluate(() => JSON.stringify(S.board));
+    await page.click('#play-turn');
+    await page.waitForSelector('#play-go');
+    assert.match(await page.locator('#play-panel').innerText(), /Preselected: the engine/, 'play panel preselects the engine pick');
+    await page.click('#play-go');
+    for (let k = 0; k < 4; k++) {
+      await page.waitForSelector('#play-switch, #play-next, #play-out .error', { timeout: 60000 });
+      if (await page.locator('#play-out .error').count()) throw new Error(await page.locator('#play-out .error').innerText());
+      if (!(await page.locator('#play-switch').count())) break;
+      await page.click('#play-switch');
+      await page.waitForTimeout(300);
+    }
+    await page.waitForSelector('#play-next');
+    assert.equal(await page.locator('#turn').inputValue(), String(Number(turnBefore) + 1), 'board moved to the next turn');
+    const played = await page.locator('#play-panel .play-log li').count();
+    assert.ok(played >= 2, 'the turn has events');
+    console.log(`  play a turn: ${(await page.locator("#play-panel h3").innerText()).replace(/\s+/g, " ")} — ${played} events, e.g. ${(await page.locator('#play-panel .play-log li').first().innerText())}`);
+    await page.click('#board-back');
+    assert.equal(await page.evaluate(() => JSON.stringify(S.board)), boardBefore, 'Back restores the board exactly');
+
+    // Speed tiers: both teams and the metagame, re-sorted for Trick Room.
+    await page.click('#speed-wrap > summary');
+    await page.waitForSelector('#speed-tiers .speed-table');
+    const fastest = await page.locator('#speed-tiers .speed-table tr').nth(1).innerText();
+    await page.click('[data-speed-mode="tr"]');
+    const slowest = await page.locator('#speed-tiers .speed-table tr').nth(1).innerText();
+    assert.notEqual(fastest, slowest, 'Trick Room reverses the order');
+    assert.ok(await page.locator('#speed-tiers .mine-row').count() >= 4, 'your team is in the speed tiers');
+    console.log(`  speed tiers: fastest ${fastest.replace(/\s+/g, ' ').trim()}; under Trick Room ${slowest.replace(/\s+/g, ' ').trim()}`);
+    await page.click('[data-speed-mode="normal"]');
+    await page.click('#speed-wrap > summary');
 
     // 2. Replay import from a raw log → turn 9 → board → best move with the replay comparison.
     await page.click('#import-card summary');
@@ -122,6 +163,16 @@ async function waitForServer() {
     if (process.env.UI_SHOTS) await page.locator('#review-box').screenshot({ path: path.join(process.env.UI_SHOTS, 'review.png') });
     await page.locator('[data-review-turn="4"]').click();
     await page.waitForFunction(() => document.querySelector('#turn').value === '4');
+    // Opponent history: the replay's game logged against the opponent's team, then shown with their notes.
+    await page.click('#replay-note');
+    await page.waitForFunction(() => /1 game against this team/.test(document.querySelector('#opp-history')?.textContent || ''));
+    const hist = await page.locator('#opp-history').innerText();
+    assert.match(hist, /Their leads: \S/, 'history lists their lead');
+    assert.match(hist, /Seen: .*\S/, 'history lists the sets they revealed');
+    console.log(`  opponent history: ${hist.split('\n').slice(0, 2).join(' · ')}`);
+    await page.click('#analyse-preview');
+    await page.waitForSelector('#preview-results .notice:has-text("From your notes")', { timeout: 240000 });
+    console.log(`  preview with history: ${(await page.locator('#preview-results .notice').innerText()).slice(0, 90)}…`);
 
     // 3. Team finder (fast).
     await page.click('text=Team Finder');
@@ -130,6 +181,54 @@ async function waitForServer() {
     const teams = await page.locator('#finder-results .team-card').count();
     assert.ok(teams >= 3, 'team finder returns several teams');
     console.log(`  finder: ${teams} teams, best: ${(await page.locator('#finder-results .team-card .team-strip').first().innerText()).replace(/\n/g, ', ')}`);
+    // Test my team: the Battle Assistant's team against every metagame team, compared with a saved team.
+    await page.evaluate(paste => {
+      localStorage.setItem('vgc.savedTeams', JSON.stringify([{ name: 'Alt team', paste, format: S.format, at: Date.now() }]));
+      renderSavedTeams();
+    }, fixture('team-opp.txt'));
+    await page.selectOption('#compare-with', 'Alt team');
+    await page.click('#test-team');
+    await page.waitForSelector('#finder-results .test-team', { timeout: 300000 });
+    await page.waitForSelector('#finder-results .compare-teams');
+    const cmpRows = await page.locator('#finder-results .compare-teams table tr').count();
+    assert.ok(cmpRows > 5, 'comparison lists the shared matchups');
+    console.log(`  compare teams: ${(await page.locator('#finder-results .compare-teams .recommend').innerText()).trim()} over ${cmpRows - 1} matchups`);
+    await page.selectOption('#compare-with', '');
+    const matchups = await page.locator('#finder-results .test-team h3:has-text("Every matchup") + table tr').count();
+    assert.ok(matchups > 5, 'test my team lists the matchups');
+    console.log(`  test my team: ${await page.locator('#finder-results .test-team .big-num').innerText()} over ${matchups - 1} matchups; top threat ${(await page.locator('#finder-results .test-team h3:has-text("threats") + table tr').nth(1).locator('td').first().innerText().catch(() => 'none'))}`);
+    // Swaps worth trying: "Use this version" rewrites the pasted team (then put it back for the later steps).
+    const swaps = await page.locator('[data-swap]').count();
+    if (swaps) {
+      const before = await page.locator('#my-paste').inputValue();
+      const row = (await page.locator('[data-swap="0"]').locator('xpath=ancestor::tr').innerText()).split('\n')[0];
+      await page.click('[data-swap="0"]');
+      assert.match(await page.locator('[data-swap="0"]').innerText(), /Now your team/, 'swap applied to the paste');
+      assert.notEqual(await page.locator('#my-paste').inputValue(), before, 'paste changed');
+      console.log(`  swaps: ${swaps}, first ${row.trim()}`);
+      await page.evaluate(v => { const t = document.querySelector('#my-paste'); t.value = v; t.dispatchEvent(new Event('input')); }, before);
+      await page.waitForTimeout(800);
+    } else console.log('  swaps: none better by the model');
+    // Set tweaks: same, for another item or attack on one of your Pokémon.
+    const tweaks = await page.locator('[data-tweak]').count();
+    if (tweaks) {
+      const before = await page.locator('#my-paste').inputValue();
+      const row = (await page.locator('[data-tweak="0"]').locator('xpath=ancestor::tr').innerText()).split('\n')[0];
+      await page.click('[data-tweak="0"]');
+      assert.match(await page.locator('[data-tweak="0"]').innerText(), /Now your team/, 'tweak applied to the paste');
+      const after = await page.locator('#my-paste').inputValue();
+      assert.notEqual(after, before, 'paste changed');
+      assert.equal(after.trim().split(/\n\s*\n/).length, before.trim().split(/\n\s*\n/).length, 'still the same number of Pokémon');
+      console.log(`  set tweaks: ${tweaks}, first ${row.trim()}`);
+      await page.evaluate(v => { const t = document.querySelector('#my-paste'); t.value = v; t.dispatchEvent(new Event('input')); }, before);
+      await page.waitForTimeout(800);
+    } else console.log('  set tweaks: none better by the model');
+    // Beat their team: teams built against the Battle Assistant's opponent.
+    await page.click('#beat-team');
+    await page.waitForSelector('#finder-results .notice:has-text("Teams built to beat")', { timeout: 300000 });
+    const counters = await page.locator('#finder-results .team-card').count();
+    assert.ok(counters >= 2, 'counter teams found');
+    console.log(`  beat their team: ${counters} teams, best ${(await page.locator('#finder-results .team-card .big-num').first().innerText())} vs them`);
 
     // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
     if (await page.locator('#curated .event-table').count()) {
@@ -158,9 +257,15 @@ async function waitForServer() {
       await page.waitForSelector('#move-results h3:has-text("Opponent")', { timeout: 240000 });
       assert.ok(!/Rust engine/.test(await page.locator('#move-results h2').innerText()), 'TS engine on request');
       const withPrior = await page.locator('#move-results p:has-text("model of how people play")').count();
+      const risk = await page.locator('#move-results .risk').count() ? (await page.locator('#move-results .risk').innerText()) : '(no reply costs 3+ points)';
+      console.log(`  ts worst case: ${risk}`);
       console.log(`  ts engine${withPrior ? ' + human prior' : ''}: ${(await page.locator('#move-results .recommend').innerText()).split('\n').join(' / ')}`);
       await page.selectOption('#engine', 'rust');
     }
+
+    // The board's own log: "I won" adds a second game; team preview then shows their usual lead.
+    await page.click('[data-record="W"]');
+    await page.waitForFunction(() => /logged/i.test(document.querySelector('#record-status')?.textContent || ''));
 
     // 6. Compare engines (when the Rust engine is there): both searches side by side.
     if (await page.locator('#compare-engines:not(.hidden)').count()) {
@@ -191,8 +296,20 @@ async function waitForServer() {
     console.log(`  share position: ${link.length}-character link opens the same board`);
     await ctx2.close();
 
+    // Puzzle from the loaded replay (offline): pick an option, then every option's value is shown.
+    await page.locator('#import-card').evaluate(d => { d.open = true; });
+    if (!(await page.locator('#replay-puzzle').count())) { await page.click('#replay-load'); await page.waitForSelector('#replay-puzzle'); }
+    await page.click('#replay-puzzle');
+    await page.waitForSelector('#move-results .puzzle-option', { timeout: 240000 });
+    const opts = await page.locator('#move-results .puzzle-option').count();
+    assert.ok(opts >= 3, 'puzzle offers several plays');
+    await page.locator('#move-results .puzzle-option').first().click();
+    await page.waitForSelector('#puzzle-reveal table');
+    assert.ok(await page.locator('#puzzle-reveal .tag.la').count(), "puzzle reveals the player's play");
+    console.log(`  puzzle: turn ${await page.locator('#turn').inputValue()}, ${opts} options — ${(await page.locator('#puzzle-reveal .recommend').innerText()).trim()}`);
+
     // 8. Opponent notes: kept per opponent team across reloads.
-    await page.locator('#opp-notes-wrap summary').click();
+    if (!(await page.locator('#opp-notes-wrap[open]').count())) await page.click('#opp-notes-wrap > summary');
     await page.fill('#opp-notes', 'Leads Kingambit + Basculegion; Protects turn 2.');
     await page.waitForTimeout(700);
     await page.reload();

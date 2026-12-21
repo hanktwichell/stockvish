@@ -1,0 +1,132 @@
+|t:|1797811384
+|gametype|doubles
+|player|p1|Opponent|169|1383
+|player|p2|Stockvishy|101|1468
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797811387
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797811390
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|178/204
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Floette|Dazzling Gleam|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Sneasler|93/187
+|-damage|p2b: Rillaboom|102/204
+|
+|-heal|p2a: Sneasler|104/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|114/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797811392
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|61/100
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Sneasler|115/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811394
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|3
+|
+|t:|1797811397
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|40/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Garchomp|Draco Meteor|p1b: Sneasler|[miss]
+|-miss|p2b: Garchomp|p1b: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|63/187
+|-status|p2a: Sneasler|par
+|move|p1a: Garchomp|Scale Shot|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|123/183
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|61/183
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|5/183
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-hitcount|p2: Garchomp|4
+|-unboost|p1a: Garchomp|def|1
+|-boost|p1a: Garchomp|spe|1
+|
+|-heal|p1b: Sneasler|46/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|74/187 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811398
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797811400
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-heal|p1b: Sneasler|52/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|85/187 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797811402
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

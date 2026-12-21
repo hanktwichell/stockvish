@@ -1,0 +1,165 @@
+|t:|1797810653
+|gametype|doubles
+|player|p1|Opponent|169|1402
+|player|p2|Stockvishy|101|1388
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Meowscarada, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Runerigus, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797810655
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Meowscarada|Meowscarada, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Meowscarada|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797810656
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Meowscarada|Triple Axel|p2a: Salamence
+|-start|p1a: Meowscarada|typechange|Ice|[from] ability: Protean
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|124/172
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|52/172
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-hitcount|p2: Salamence|3
+|move|p2b: Rillaboom|Wood Hammer|p1a: Meowscarada
+|-damage|p1a: Meowscarada|0 fnt
+|faint|p1a: Meowscarada
+|-damage|p2b: Rillaboom|157/207|[from] Recoil
+|
+|upkeep
+|
+|t:|1797810656
+|switch|p1a: Runerigus|Runerigus, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|157/157
+|turn|2
+|
+|t:|1797810657
+|move|p1a: Runerigus|Ally Switch|p1a: Runerigus
+|swap|p1a: Runerigus|1|[from] move: Ally Switch
+|move|p2a: Sneasler|Close Combat|p1b: Runerigus
+|-immune|p1b: Runerigus
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|47/157
+|-damage|p2b: Rillaboom|1/207
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|73/100
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1797810658
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|3
+|
+|t:|1797810659
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Runerigus
+|-immune|p1b: Runerigus
+|move|p2b: Primarina|Hyper Voice|p1b: Runerigus|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-supereffective|p1b: Runerigus|1
+|-damage|p1b: Runerigus|38/100
+|-enditem|p1b: Runerigus|Sitrus Berry|[eat]
+|-heal|p1b: Runerigus|63/100|[from] item: Sitrus Berry
+|move|p1b: Runerigus|Body Press|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|10/157
+|
+|upkeep
+|turn|4
+|
+|t:|1797810660
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|move|p1b: Runerigus|Protect|p1b: Runerigus
+|-singleturn|p1b: Runerigus|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Runerigus
+|-activate|p1b: Runerigus|move: Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Runerigus|[spread] p1a
+|-activate|p1b: Runerigus|move: Protect
+|-damage|p1a: Indeedee|64/100
+|
+|upkeep
+|turn|5
+|
+|t:|1797810661
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Runerigus|[spread] p1b
+|-activate|p1a: Indeedee|move: Protect
+|-supereffective|p1b: Runerigus|1
+|-damage|p1b: Runerigus|0 fnt
+|faint|p1b: Runerigus
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797810661
+|switch|p1b: Heatran|Heatran, L50, F|73/100
+|turn|6
+|
+|t:|1797810662
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|2/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p2a: Sneasler
+|move|p2b: Primarina|Hyper Voice|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|upkeep
+|turn|7
+|
+|t:|1797810663
+|move|p1b: Heatran|Power Gem|p2b: Primarina
+|-damage|p2b: Primarina|122/187
+|-damage|p1b: Heatran|63/100|[from] item: Life Orb
+|move|p2b: Primarina|Hyper Voice|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

@@ -1,0 +1,149 @@
+|t:|1797807187
+|gametype|doubles
+|player|p1|Opponent|266|1349
+|player|p2|Stockvishy|101|1334
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797807189
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1797807192
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regieleki|Volt Switch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-damage|p1a: Regieleki|90/100|[from] item: Life Orb
+|
+|t:|1797807193
+|switch|p1a: Froslass|Froslass, L50, F|100/100|[from] Volt Switch
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Froslass
+|-crit|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|upkeep
+|
+|t:|1797807194
+|switch|p1a: Regieleki|Regieleki, L50|90/100
+|turn|2
+|
+|t:|1797807196
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|17/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|136/155|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2b: Sneasler|121/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797807198
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|3
+|
+|t:|1797807200
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regieleki|Thunderbolt|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-heal|p2b: Sneasler|130/155|[from] Grassy Terrain
+|-heal|p1a: Regieleki|96/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797807202
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Rillaboom|High Horsepower|p2a: Indeedee
+|-damage|p2a: Indeedee|121/177
+|-damage|p1b: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Sneasler|Close Combat|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Regieleki
+|-damage|p2b: Sneasler|115/155|[from] item: Life Orb
+|
+|-heal|p2a: Indeedee|132/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|124/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807203
+|switch|p1a: Garchomp|Garchomp, L50, M|17/100
+|turn|5
+|
+|t:|1797807205
+|move|p2a: Indeedee|Psychic|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Rillaboom|68/100|[from] Recoil
+|
+|-heal|p2a: Indeedee|143/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807206
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|6
+|
+|t:|1797807208
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Indeedee|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|54/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Indeedee
+|-damage|p2a: Indeedee|8/177
+|-damage|p1b: Rillaboom|37/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1b: Rillaboom|15/100|[from] Recoil
+|move|p2b: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy

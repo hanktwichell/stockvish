@@ -51,6 +51,9 @@
             <input id="exclude" list="species-list" placeholder="e.g. Incineroar">
           </label>
           <button id="find-teams" class="primary">Find best teams</button>
+          <button id="test-team" title="Test the team pasted under “Your team” in the Battle Assistant against this metagame">Test my team</button>
+          <select id="compare-with" title="Also test a saved team against the same metagame, side by side"></select>
+          <button id="beat-team" title="Find teams built to beat the opponent's team in the Battle Assistant (e.g. an event winner you expect to face)">Beat their team</button>
         </div>
         <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
@@ -67,6 +70,8 @@
           <button id="replay-load">Load</button>
         </div>
         <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
+          <button id="puzzle-start" class="small" title="A turn from a random top-rated game: guess the play, then see how the engine and the player rate it">Puzzle: guess the play</button>
+          <button id="puzzle-daily" class="small">Daily puzzle</button>
           <span class="muted small">or review a player's recent games:</span>
           <input id="player-name" class="player-name" placeholder="Showdown username" autocomplete="off">
           <select id="player-count" title="How many of their most recent games"><option value="3">3 games</option><option value="5" selected>5 games</option><option value="10">10 games</option><option value="20">20 games</option></select>
@@ -108,9 +113,19 @@
             <div id="opp-team" class="team-strip"></div>
             <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
               <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)."></textarea>
+              <div id="opp-history"></div>
             </details>
           </div>
         </div>
+        <details id="speed-wrap" class="speed-wrap"><summary>Speed tiers <span class="muted small">— your team, theirs and the metagame's most used Pokémon</span></summary>
+          <div class="row small">
+            <button class="small" data-speed-mode="normal">Normal</button>
+            <button class="small" data-speed-mode="tw-mine">Your Tailwind</button>
+            <button class="small" data-speed-mode="tw-opp">Their Tailwind</button>
+            <button class="small" data-speed-mode="tr">Trick Room</button>
+          </div>
+          <div id="speed-tiers"></div>
+        </details>
         <div class="row">
           <button id="analyse-preview" class="primary">Analyse team preview (best bring &amp; lead)</button>
         </div>
@@ -131,11 +146,21 @@
         <div class="row">
           <button id="best-move" class="primary">Find best move</button>
           <button id="compare-engines" class="hidden" title="Run the Rust engine and Stockvish's own search on this board, side by side">Compare engines</button>
-          <button id="next-turn">Next turn ▸</button>
+          <button id="play-turn" title="Pick your play and their reply, and the simulator plays the turn: the board moves on, and Back undoes it">Play a turn ▸</button>
+          <button id="board-back" class="hidden" title="Undo the last played turn">◂ Back</button>
+          <button id="next-turn" title="Move to the next turn by hand: counts down durations; you update HP and the rest">Next turn ▸</button>
           <button id="share-position" title="Copy a link that opens this board and both teams">Share position</button>
           <span id="share-status" class="muted small"></span>
         </div>
-        <p class="muted small">After each turn, update HP, boosts and the field, then ask again. “Next turn” counts down durations for you.</p>
+        <div id="play-panel" class="play-panel hidden"></div>
+        <p class="muted small">After each turn, update HP, boosts and the field, then ask again. “Next turn” counts down durations for you; “Play a turn” simulates one with the plays you pick, to explore lines.</p>
+        <div class="row small">
+          <span class="muted">Game over? Log it in your notes on this opponent:</span>
+          <button class="small" data-record="W">I won</button>
+          <button class="small" data-record="L">I lost</button>
+          <button class="small" data-record="">Unfinished</button>
+          <span id="record-status" class="muted"></span>
+        </div>
         <div id="move-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
       <div id="move-results"></div>

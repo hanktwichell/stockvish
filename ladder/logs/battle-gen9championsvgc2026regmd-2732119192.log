@@ -1,0 +1,121 @@
+|t:|1797812322
+|gametype|doubles
+|player|p1|Opponent|birdkeeper-gen4dp|1262
+|player|p2|Stockvishy|101|1354
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797812390
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797812419
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Pelipper
+|-crit|p1b: Pelipper
+|-damage|p1b: Pelipper|85/100
+|move|p1a: Raichu|Volt Tackle|p2a: Annihilape
+|-crit|p2a: Annihilape
+|-damage|p2a: Annihilape|61/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|107/187|[from] item: Sitrus Berry
+|-damage|p1a: Raichu|73/100|[from] Recoil
+|move|p2a: Annihilape|Drain Punch|p1a: Raichu
+|-damage|p1a: Raichu|6/100
+|-heal|p2a: Annihilape|162/187|[from] drain|[of] p1a: Raichu
+|cant|p1b: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797812470
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1a: Raichu|Volt Tackle|p2a: Annihilape
+|-damage|p2a: Annihilape|78/187
+|-damage|p1a: Raichu|0 fnt|[from] Recoil
+|faint|p1a: Raichu
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Pelipper|Hurricane|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797812481
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797812492
+|move|p2a: Rillaboom|Fake Out|p1b: Pelipper
+|-damage|p1b: Pelipper|69/100
+|move|p2b: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|1/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Raichu
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|73/137
+|cant|p1b: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Raichu|81/137|[from] Grassy Terrain
+|-heal|p1a: Archaludon|7/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797812512
+|move|p2b: Raichu|Zap Cannon|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2a: Rillaboom|Wood Hammer|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|-damage|p2a: Rillaboom|166/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Raichu|89/137|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|178/204|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,132 @@
+|t:|1797809898
+|gametype|doubles
+|player|p1|Stockvishy|101|1389
+|player|p2|Opponent|gentleman|1423
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1797809901
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1797809903
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|11/100
+|move|p2a: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|21/173
+|-damage|p2a: Basculegion|0 fnt|[from] Recoil
+|faint|p2a: Basculegion
+|move|p1a: Floette|Dazzling Gleam|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|
+|t:|1797809903
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|2
+|
+|t:|1797809907
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Basculegion|[spread] p1b
+|-immune|p1a: Floette
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Floette|Dazzling Gleam|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Whimsicott|14/100
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1797809909
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1797809911
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Floette|Moonblast|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|55/100
+|
+|-heal|p2a: Whimsicott|20/100y|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|61/100|[from] Grassy Terrain
+|-heal|p1a: Floette|31/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797809913
+|move|p2a: Whimsicott|Protect||[still]
+|-fail|p2a: Whimsicott
+|move|p1b: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Gholdengo|Make It Rain|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Rillaboom|15/204
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Floette
+|
+|-heal|p2b: Gholdengo|67/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|27/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797809914
+|switch|p1a: Garchomp|Garchomp, L50, F|183/183
+|turn|5
+|
+|t:|1797809916
+|move|p1b: Rillaboom|Grassy Glide|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|46/100
+|move|p2b: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Garchomp|63/183
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Rillaboom
+|move|p1a: Garchomp|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|Stockvishy

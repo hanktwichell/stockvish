@@ -1,0 +1,123 @@
+|t:|1797811953
+|gametype|doubles
+|player|p1|Opponent|1|1315
+|player|p2|Stockvishy|101|1339
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797811956
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797811960
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|181/207
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Rillaboom|7/207
+|faint|p2a: Staraptor
+|
+|-heal|p2b: Rillaboom|19/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811960
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|2
+|
+|t:|1797811964
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2a: Arcanine|Head Smash|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|16/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|76/100
+|-damage|p2b: Rillaboom|3/207|[from] Recoil
+|move|p1a: Salamence|Draco Meteor|p2a: Arcanine
+|-damage|p2a: Arcanine|37/172
+|-unboost|p1a: Salamence|spa|2
+|
+|-heal|p2a: Arcanine|47/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|15/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|82/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797811968
+|move|p1b: Incineroar|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Arcanine|Head Smash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Salamence|Draco Meteor|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Arcanine
+|
+|upkeep
+|
+|t:|1797811969
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797811971
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent

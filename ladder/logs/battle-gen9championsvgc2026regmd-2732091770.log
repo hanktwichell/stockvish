@@ -1,0 +1,161 @@
+|t:|1797807682
+|gametype|doubles
+|player|p1|Opponent|bugcatcher-gen4dp|1300
+|player|p2|Stockvishy|101|1322
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F, shiny|
+|poke|p1|Ceruledge, L50, F, shiny|
+|poke|p1|Garchomp, L50, M, shiny|
+|poke|p1|Lucario, L50, F, shiny|
+|poke|p1|Whimsicott, L50, M, shiny|
+|poke|p1|Greninja, L50, M, shiny|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797807703
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M, shiny|100/100
+|switch|p1b: Greninja|Greninja, L50, M, shiny|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797807716
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Greninja|Protect|p1b: Greninja
+|-start|p1b: Greninja|typechange|Normal|[from] ability: Protean
+|-singleturn|p1b: Greninja|Protect
+|move|p1a: Garchomp|Earthquake|p2a: Rillaboom|[spread] p2a
+|-activate|p1b: Greninja|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|189/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Greninja|93/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|177/207|[from] Sandstorm
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Greninja|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|189/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797807739
+|switch|p1a: shiny whimsicott|Whimsicott, L50, M, shiny|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, F, shiny|100/100
+|-enditem|p1b: Ceruledge|Grassy Seed
+|-boost|p1b: Ceruledge|def|1|[from] item: Grassy Seed
+|move|p2a: Rillaboom|Grassy Glide|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|83/100
+|-ability|p1b: Ceruledge|Weak Armor|boost
+|-unboost|p1b: Ceruledge|def|1
+|-boost|p1b: Ceruledge|spe|2
+|move|p2b: Sneasler|Dire Claw|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|54/100
+|-ability|p1b: Ceruledge|Weak Armor|boost
+|-unboost|p1b: Ceruledge|def|1
+|-boost|p1b: Ceruledge|spe|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Ceruledge|48/100|[from] Sandstorm
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: shiny whimsicott|94/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|177/207|[from] Sandstorm
+|-heal|p1b: Ceruledge|54/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: shiny whimsicott|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|189/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797807771
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: shiny whimsicott
+|-supereffective|p1a: shiny whimsicott|2
+|-enditem|p1a: shiny whimsicott|Focus Sash
+|-damage|p1a: shiny whimsicott|1/100
+|-status|p1a: shiny whimsicott|slp
+|cant|p1a: shiny whimsicott|slp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Ceruledge|48/100|[from] Sandstorm
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: shiny whimsicott|0 fnt|[from] Sandstorm
+|faint|p1a: shiny whimsicott
+|-heal|p1b: Ceruledge|54/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807776
+|switch|p1a: Greninja|Greninja, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1797807797
+|detailschange|p1a: Greninja|Greninja-Mega, L50, M, shiny
+|-mega|p1a: Greninja|Greninja|Greninjite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Ceruledge|Bulk Up|p1b: Ceruledge
+|-boost|p1b: Ceruledge|atk|1
+|-boost|p1b: Ceruledge|def|1
+|move|p2b: Sneasler|Close Combat|p1a: Greninja
+|-supereffective|p1a: Greninja|1
+|-damage|p1a: Greninja|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Greninja
+|move|p2a: Tyranitar|Rock Slide|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807812
+|switch|p1a: Garchomp|Garchomp, L50, M, shiny|100/100
+|turn|5
+|
+|t:|1797807820
+|move|p2b: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|29/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|164/187|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Tyranitar|Knock Off|p1a: Garchomp
+|-crit|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Tyranitar|155/177|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-enditem|p1a: Garchomp|Choice Scarf|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Garchomp
+|
+|win|Stockvishy

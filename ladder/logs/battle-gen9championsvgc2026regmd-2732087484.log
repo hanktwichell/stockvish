@@ -1,0 +1,105 @@
+|t:|1797806981
+|gametype|doubles
+|player|p1|Opponent|102|1375
+|player|p2|Stockvishy|101|1337
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797807053
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1797807068
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|68/168
+|-damage|p2b: Sneasler|10/155
+|move|p2b: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|2/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Dondozo|Wave Crash|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|21/168
+|-damage|p1a: Dondozo|93/100|[from] Recoil
+|
+|-heal|p1a: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797807083
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797807098
+|move|p1b: Rillaboom|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2b: Rillaboom|122/207|[from] Recoil
+|
+|-heal|p2b: Rillaboom|134/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807099
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|turn|3
+|
+|t:|1797807114
+|detailschange|p1a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1a: tatsugiristretchy|Special Order|boost
+|-boost|p1a: tatsugiristretchy|spa|1
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|16/210
+|move|p1a: tatsugiristretchy|Icy Wind|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Rillaboom|38/207
+|-unboost|p2b: Rillaboom|spe|1
+|faint|p2a: Basculegion
+|move|p2b: Rillaboom|Wood Hammer|p1a: tatsugiristretchy
+|-damage|p1a: tatsugiristretchy|0 fnt
+|faint|p1a: tatsugiristretchy
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|win|Opponent

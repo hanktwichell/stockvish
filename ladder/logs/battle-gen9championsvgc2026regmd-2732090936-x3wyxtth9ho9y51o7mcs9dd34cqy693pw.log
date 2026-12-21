@@ -1,0 +1,169 @@
+|t:|1797807536
+|gametype|doubles
+|player|p1|Opponent|hilbert|1275
+|player|p2|Stockvishy|101|1362
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gardevoir, L50, F, shiny|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Conkeldurr, L50, M, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797807590
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M, shiny|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|1
+|
+|t:|1797807605
+|move|p2b: Incineroar|Flare Blitz|p1b: Farigiraf
+|-damage|p1b: Farigiraf|60/100
+|-damage|p2b: Incineroar|143/172|[from] Recoil
+|move|p2a: Rillaboom|High Horsepower|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|59/100
+|move|p1a: Incineroar|Parting Shot|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2a: Rillaboom|spa|1
+|
+|t:|1797807615
+|switch|p1a: Conkeldurr|Conkeldurr, L50, M, shiny|100/100|[from] Parting Shot
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|67/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|153/172|[from] Grassy Terrain
+|-status|p1a: Conkeldurr|brn|[from] item: Flame Orb
+|upkeep
+|turn|2
+|
+|t:|1797807625
+|move|p1a: Conkeldurr|Fire Punch|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|46/204
+|move|p1b: Farigiraf|Psychic Fangs|p2a: Rillaboom
+|-damage|p2a: Rillaboom|13/204
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|31/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|56/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p2b: Incineroar|Parting Shot|p1b: Farigiraf
+|-unboost|p1b: Farigiraf|atk|1
+|-unboost|p1b: Farigiraf|spa|1
+|
+|t:|1797807625
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205|[from] Parting Shot
+|
+|-heal|p1b: Farigiraf|62/100|[from] Grassy Terrain
+|-damage|p1a: Conkeldurr|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797807625
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1797807644
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Conkeldurr|Fire Punch|p2a: Floette
+|-damage|p2a: Floette|83/173
+|move|p1b: Farigiraf|Psychic Fangs|p2a: Floette
+|-damage|p2a: Floette|58/173
+|move|p2a: Floette|Moonblast|p1a: Conkeldurr
+|-supereffective|p1a: Conkeldurr|1
+|-damage|p1a: Conkeldurr|0 fnt
+|faint|p1a: Conkeldurr
+|move|p2b: Basculegion|Wave Crash|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Basculegion|159/205|[from] Recoil
+|
+|-heal|p2a: Floette|68/173|[from] Grassy Terrain
+|-heal|p2b: Basculegion|171/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807653
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|59/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|4
+|
+|t:|1797807658
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|1/205
+|-start|p2b: Basculegion|Throat Chop|[silent]
+|move|p1a: Primarina|Hyper Voice|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Primarina|90/100|[from] item: Life Orb
+|
+|-heal|p1b: Incineroar|65/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|96/100|[from] Grassy Terrain
+|-heal|p2a: Floette|78/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797807658
+|switch|p2b: Incineroar|Incineroar, L50, F|153/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|5
+|
+|t:|1797807663
+|move|p2b: Incineroar|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|78/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Floette
+|-damage|p2a: Floette|15/173
+|-status|p2a: Floette|brn
+|-damage|p1b: Incineroar|54/100|[from] Recoil
+|cant|p1a: Primarina|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Primarina|[spread] p1a,p1b
+|-damage|p1a: Primarina|37/100
+|-damage|p1b: Incineroar|16/100
+|
+|-heal|p1b: Incineroar|22/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|43/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|163/172|[from] Grassy Terrain
+|-heal|p2a: Floette|25/173 brn|[from] Grassy Terrain
+|-damage|p2a: Floette|15/173 brn|[from] brn
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

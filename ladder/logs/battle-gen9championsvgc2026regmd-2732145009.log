@@ -1,0 +1,191 @@
+|t:|1797816878
+|gametype|doubles
+|player|p1|Stockvishy|101|1319
+|player|p2|Opponent|102|1266
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797816880
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p2b: Grimmsnarl
+|turn|1
+|
+|t:|1797816887
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p2a: Charizard|Heat Wave|p1b: Indeedee|[spread] 
+|-miss|p2a: Charizard|p1a: Gardevoir
+|-miss|p2a: Charizard|p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2a: Charizard|[spread] p2a
+|-immune|p2b: Grimmsnarl
+|-damage|p2a: Charizard|54/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797816895
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Grimmsnarl|Spirit Break|p1a: Gardevoir
+|-crit|p1a: Gardevoir
+|-damage|p1a: Gardevoir|80/171
+|-unboost|p1a: Gardevoir|spa|1
+|move|p1a: Gardevoir|Expanding Force|p2b: Grimmsnarl|[spread] p2a
+|-immune|p2b: Grimmsnarl
+|-damage|p2a: Charizard|10/100
+|move|p2a: Charizard|Weather Ball|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797816895
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Grimmsnarl|atk|1
+|turn|3
+|
+|t:|1797816902
+|move|p1b: Indeedee|Helping Hand|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-activate|p2a: Charizard|move: Protect
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797816909
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Indeedee|Helping Hand|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Grimmsnarl|Spirit Break|p1b: Indeedee
+|-damage|p1b: Indeedee|117/154
+|-unboost|p1b: Indeedee|spa|1
+|-damage|p2b: Grimmsnarl|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Incineroar|Throat Chop|p2a: Archaludon
+|-damage|p2a: Archaludon|66/100
+|-start|p2a: Archaludon|Throat Chop|[silent]
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Archaludon|72/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797816916
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1b: Indeedee|Helping Hand|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Indeedee
+|-damage|p1b: Indeedee|40/154
+|move|p1a: Incineroar|Flare Blitz|p2b: Pelipper
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|86/100
+|-damage|p1a: Incineroar|165/172|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|78/100|[from] item: Leftovers
+|-end|p2a: Archaludon|Throat Chop|[silent]
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797816924
+|move|p1a: Incineroar|Throat Chop|p2b: Pelipper
+|-damage|p2b: Pelipper|64/100
+|-start|p2b: Pelipper|Throat Chop|[silent]
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2b: Pelipper|Weather Ball|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|84/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797816925
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|7
+|
+|t:|1797816926
+|move|p2a: Archaludon|Flash Cannon|p1a: Regidrago
+|-damage|p1a: Regidrago|140/275
+|move|p1a: Regidrago|Dragon Energy|p2a: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Archaludon|52/100
+|-damage|p2b: Pelipper|13/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|38/100|[from] item: Sitrus Berry
+|-damage|p1a: Regidrago|113/275|[from] item: Life Orb
+|move|p2b: Pelipper|Hurricane|p1a: Regidrago
+|-damage|p1a: Regidrago|32/275
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|58/100|[from] item: Leftovers
+|-end|p2b: Pelipper|Throat Chop|[silent]
+|upkeep
+|turn|8
+|
+|t:|1797816928
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Opponent

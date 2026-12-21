@@ -1,0 +1,145 @@
+|t:|1797811670
+|gametype|doubles
+|player|p1|Stockvishy|101|1415
+|player|p2|Opponent|169|1470
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797811695
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regieleki|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|1
+|
+|t:|1797811711
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Regieleki|Thunderbolt|p1b: Ninetales
+|-damage|p1b: Ninetales|15/150
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Ninetales|Blizzard|p2b: Charizard|[spread] p2b
+|-miss|p1b: Ninetales|p2a: Regieleki
+|-damage|p2b: Charizard|60/100
+|move|p2b: Charizard|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|12/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797811739
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|move|p1a: Staraptor|Brave Bird|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Ninetales|Blizzard|p2a: Dondozo|[miss]
+|-miss|p1b: Ninetales|p2a: Dondozo
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797811750
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Regieleki|Regieleki, L50|100/100
+|turn|3
+|
+|t:|1797811759
+|move|p1b: Ninetales|Blizzard|p2b: Regieleki|[spread] p2a
+|-miss|p1b: Ninetales|p2b: Regieleki
+|-resisted|p2a: Dondozo|1
+|-damage|p2a: Dondozo|77/100
+|move|p2b: Regieleki|Volt Switch|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|t:|1797811766
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100|[from] Volt Switch
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p2a: Dondozo|Order Up|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|172/207
+|-boost|p2a: Dondozo|atk|1
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dondozo
+|-damage|p2a: Dondozo|57/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Dondozo|63/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797811766
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|turn|4
+|
+|t:|1797811778
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Raichu|Fake Out|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Dondozo|70/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797811786
+|move|p1a: Kingambit|Sucker Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|51/100
+|move|p2a: Dondozo|Double-Edge|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2a: Dondozo|31/100|[from] Recoil
+|
+|-weather|none
+|-heal|p2a: Dondozo|37/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797811790
+|move|p1a: Kingambit|Sucker Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|18/100
+|move|p2a: Dondozo|Wave Crash|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Dondozo|0 fnt|[from] Recoil
+|faint|p2a: Dondozo
+|
+|win|Opponent

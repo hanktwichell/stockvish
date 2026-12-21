@@ -28,7 +28,17 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Saved teams** in the browser, per regulation.
 - **Share position:** a link that opens a board and both teams in anyone's Stockvish (nothing uploaded).
 - **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
-- **Opponent notes** per opponent team, in the browser.
+- **Opponent notes** per opponent team, in the browser, with a **game log** (leads and picks from the board or an imported replay) that team preview uses for their usual lead.
+- **Watch out for:** the TS search names the opponent reply behind each play's worst case.
+- **Test my team:** your own team against the metagame, with every matchup, its biggest threats, the swaps worth trying and set tweaks (another item, or one attack for another), all played with the same luck as your team.
+- **Revealed sets in the game log:** what their Pokémon showed in your logged games, which closed-sheet set guesses then start from.
+- **Replay turn links:** a short link that opens a Showdown replay at a turn, from a side.
+- **Beat their team:** teams built to beat a given opponent's team.
+- **Compare two versions** of a team against the same metagame.
+- **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
+- **Analysis board:** play a turn with any two plays and the board moves to the result (switch choices included), with Back and a reroll for other luck.
+- **Game plan:** a printable one-page plan for a matchup after team preview: the bring and lead, plan B, their likely leads, the speed order, and how to handle each of their Pokémon.
+- **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player, plus a **daily puzzle** with a streak.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
 - **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
@@ -59,11 +69,14 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Deeper lookahead** in endgames (3+ turns when few Pokémon remain), for Perish Song endgames, Trick Room turn counts and Protect stalling.
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.
 - **Better win chances:** calibrate the playout policy against replay outcomes, so the reported chances become closer to real odds.
-- **Team Finder:** show which tested team does best into each event's top cut, and weight event teams by recency and placing (today they fill up to half the metagame, newest first, equally weighted). Lock a core, then fill the rest. Add "teams that beat X". Export a ladder-ready Showdown paste with EV/SP explanations.
+- **Team Finder:** show which tested team does best into each event's top cut, and weight event teams by recency and placing (today they fill up to half the metagame, newest first, equally weighted). Lock a core, then fill the rest. Export a ladder-ready Showdown paste with EV/SP explanations.
 - **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node. The web build covers most of this need now; a desktop build would mainly add more threads.
 
 ## Ideas parking lot
 
 - "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
-- Opponent notes, next step: fill them automatically from an imported replay (their leads and revealed sets).
-- Share links for a whole game (replay + turn + review), not just one board.
+- Game log, next steps: a per-player view across teams.
+- Test my team, next steps: status moves and spreads (needs a judge beyond the damage table, e.g. a few games per candidate); more games for the top version before calling it better.
+- Puzzles, next steps: puzzles picked for turns where the engine and the player agree, so the answer is clear; the same options for everyone on the daily puzzle (a fixed engine seed, or the options in the link).
+- Replay links, next steps: carry a finished review, so the link opens with grades.
+- Analysis board, next steps: "engine plays the opponent" mode (their reply from the human-play model or the search), and a branch tree instead of a single undo stack.

@@ -1,0 +1,249 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732138055-xu9vccot8949qrn0a0xvgp4vxy17v9lpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T01:14:06.000Z",
+ "version": "1.2",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1337,
+  "ratingAfter": 1348,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "leads": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1158,
+  "preview": [
+   "Goodra-Hisui",
+   "Sylveon",
+   "Regieleki",
+   "Basculegion",
+   "Rillaboom",
+   "Delphox"
+  ],
+  "brought": [
+   "Delphox",
+   "Sylveon",
+   "Regieleki",
+   "Goodra-Hisui"
+  ],
+  "leads": [
+   "Delphox",
+   "Sylveon"
+  ],
+  "revealed": [
+   {
+    "species": "Delphox",
+    "moves": [
+     "Protect",
+     "Nasty Plot"
+    ],
+    "item": "Delphoxite",
+    "ability": null,
+    "mega": "Delphox-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sylveon",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Volt Switch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Goodra-Hisui",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=aggressive",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1635",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.790",
+    "oppbring {\"mons\":[{\"name\":\"Goodra-Hisui\",\"lead\":0.212,\"bring\":0.539},{\"name\":\"Sylveon\",\"lead\":0.346,\"bring\":0.713},{\"name\":\"Regieleki\",\"lead\":0.381,\"bring\":0.686},{\"name\":\"Basculegion\",\"lead\":0.227,\"bring\":0.640},{\"name\":\"Rillaboom\",\"lead\":0.375,\"bring\":0.658},{\"name\":\"Delphox\",\"lead\":0.458,\"bring\":0.764}],\"leads\":[{\"lead\":[\"Regieleki\",\"Delphox\"],\"p\":0.123},{\"lead\":[\"Rillaboom\",\"Delphox\"],\"p\":0.117},{\"lead\":[\"Sylveon\",\"Delphox\"],\"p\":0.103},{\"lead\":[\"Sylveon\",\"Regieleki\"],\"p\":0.085},{\"lead\":[\"Sylveon\",\"Rillaboom\"],\"p\":0.085}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1635",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 1, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 67886 rows 78 cols 46 dets 4 value 0.759 time 2008 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 2",
+     "p": 0.592
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.236
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.172
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 69370 rows 78 cols 23 dets 4 value 0.846 time 2006 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.573",
+    "sims 83045 rows 78 cols 34 dets 4 value 0.766 time 2019 human 0.515"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.462
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.245
+    },
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.188
+    },
+    {
+     "choice": "move 3 1, move 1 2",
+     "p": 0.078
+    },
+    {
+     "choice": "move 3 1, move 2",
+     "p": 0.025
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.869",
+    "sims 84038 rows 68 cols 27 dets 4 value 0.887 time 2009 human 0.782"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.732
+    },
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.223
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.044
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

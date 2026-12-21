@@ -385,4 +385,70 @@ export const TEAMS = [
 			},
 		],
 	},
+	// ---------------------------------------------------------------------------------
+	{
+		id: 'zard-aerodactyl-hybrid',
+		name: 'Mega Charizard-Y / Mega Aerodactyl Sun, Tailwind and Trick Room (Quiroga)',
+		summary: 'Bruno Quiroga\'s Buenos Aires Special 2027 runner-up (2nd of 128, 7-2 Swiss); the same six also placed 9th at Stuttgart (11-1) and 29th at LAIC. Played as published: two Megas (Charizard-Y sun, Aerodactyl Tailwind), Farigiraf Trick Room as a second speed mode, Sylveon, Kingambit and Garchomp. Added Dec 20 from an Engine screen.',
+		members: [
+			{
+				set: { species: 'Charizard', item: 'Charizardite Y', ability: 'Blaze', nature: 'Modest',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Heat Wave', 'Weather Ball', 'Protect', 'Solar Beam'] },
+				notes: 'Why this team: in the Engine it won 57.7% against all 47 lists at full search (56.6% in an earlier screen), well above our Gardevoir TR (52.3%) and Froslass veil (48.7%) in the same run (results/engine/tr-confirm.md). Played as published; spreads are guessed (no Stat Points in the open team list).',
+			},
+			{
+				set: { species: 'Aerodactyl', item: 'Aerodactylite', ability: 'Unnerve', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Dual Wingbeat', 'Rock Slide', 'Protect', 'Tailwind'] },
+			},
+			{
+				set: { species: 'Sylveon', item: 'Fairy Feather', ability: 'Pixilate', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Hyper Voice', 'Moonblast', 'Protect', 'Yawn'] },
+			},
+			{
+				set: { species: 'Farigiraf', item: 'Sitrus Berry', ability: 'Armor Tail', nature: 'Bold',
+					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Psychic Noise', 'Protect', 'Trick Room', 'Helping Hand'] },
+			},
+			{
+				set: { species: 'Kingambit', item: 'Focus Sash', ability: 'Defiant', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, def: 2 }, moves: ['Kowtow Cleave', 'Iron Head', 'Sucker Punch', 'Low Kick'] },
+			},
+			{
+				set: { species: 'Garchomp', item: 'Life Orb', ability: 'Rough Skin', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Dragon Claw', 'Stomping Tantrum', 'Protect', 'Earthquake'] },
+			},
+		],
+	},
+	// ---------------------------------------------------------------------------------
+	{
+		id: 'delphox-floette-balance',
+		name: 'Mega Delphox / Mega Floette Balance (Vasquez)',
+		summary: 'Benny Vasquez\'s Las Vegas Regional 2027 top 8 (5th of about 984 Masters, 10-2 Swiss); the same six also placed 14th at LAIC. Played as published: Mega Delphox and Mega Floette, Sinistcha, Incineroar, Kingambit and Sneasler. Added Dec 20 from an Engine screen.',
+		members: [
+			{
+				set: { species: 'Delphox', item: 'Delphoxite', ability: 'Blaze', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Heat Wave', 'Psychic', 'Nasty Plot', 'Protect'] },
+				notes: 'Why this team: in the Engine it won 58.9% against all 47 lists at full search, above our Gardevoir TR (52.3%) and Froslass veil (48.7%) in the same run (results/engine/tr-confirm.md). Played as published; spreads are guessed (no Stat Points in the open team list).',
+			},
+			{
+				set: { species: 'Floette-Eternal', item: 'Floettite', ability: 'Flower Veil', nature: 'Modest',
+					sps: { hp: 32, spa: 32, spd: 2 }, moves: ['Moonblast', 'Dazzling Gleam', 'Calm Mind', 'Protect'] },
+			},
+			{
+				set: { species: 'Sinistcha', item: 'Colbur Berry', ability: 'Hospitality', nature: 'Bold',
+					sps: { hp: 32, def: 32, spd: 2 }, moves: ['Matcha Gotcha', 'Rage Powder', 'Trick Room', 'Protect'] },
+			},
+			{
+				set: { species: 'Incineroar', item: 'Sitrus Berry', ability: 'Intimidate', nature: 'Careful',
+					sps: { hp: 32, def: 2, spd: 32 }, moves: ['Flare Blitz', 'Throat Chop', 'Fake Out', 'Parting Shot'] },
+			},
+			{
+				set: { species: 'Kingambit', item: 'Life Orb', ability: 'Defiant', nature: 'Adamant',
+					sps: { hp: 32, atk: 32, spd: 2 }, moves: ['Kowtow Cleave', 'Sucker Punch', 'Swords Dance', 'Protect'] },
+			},
+			{
+				set: { species: 'Sneasler', item: 'Focus Sash', ability: 'Poison Touch', nature: 'Jolly',
+					sps: { hp: 2, atk: 32, spe: 32 }, moves: ['Close Combat', 'Poison Jab', 'Fake Out', 'Quick Guard'] },
+			},
+		],
+	},
 ];
