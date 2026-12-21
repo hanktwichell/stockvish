@@ -1,0 +1,149 @@
+|t:|1797839562
+|gametype|doubles
+|player|p1|Opponent|dawn|1270
+|player|p2|Stockvishy|266|1436
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797839584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1b: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p2b: Sneasler
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797839603
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Psychic Terrain
+|move|p2b: Sneasler|Dire Claw|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797839619
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Gardevoir|Expanding Force|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Rillaboom|87/204
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|35/100
+|-damage|p2a: Rillaboom|53/204|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Rillaboom|15/204|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1797839634
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Sneasler|156/187|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p1b: Gardevoir|Expanding Force|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|2
+|-crit|p2b: Sneasler
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797839653
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1797839679
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Dire Claw|p2b: Garchomp
+|-damage|p2b: Garchomp|87/183
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|41/100
+|move|p2a: Basculegion|Last Respects|p1b: Whimsicott
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|
+|upkeep
+|turn|5
+|
+|t:|1797839694
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Dire Claw|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Basculegion|Last Respects|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797839704
+|switch|p1b: Gardevoir|Gardevoir-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1797839710
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|119/205
+|move|p2a: Basculegion|Last Respects|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797839722
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|65/205
+|move|p1b: Gardevoir|Hyper Voice|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

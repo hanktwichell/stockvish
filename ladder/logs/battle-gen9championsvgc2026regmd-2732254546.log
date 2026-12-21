@@ -1,0 +1,127 @@
+|t:|1797840154
+|gametype|doubles
+|player|p1|Stockvishy|266|1497
+|player|p2|Opponent|1|1534
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797840158
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797840161
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|87/100
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|47/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|107/204
+|
+|-heal|p1a: Rillaboom|119/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797840163
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Floette|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Floette|122/173
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|65/173
+|
+|-heal|p1a: Floette|75/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797840165
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Kingambit|Sucker Punch|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|35/173
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|27/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Salamence|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Floette
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Kingambit|33/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797840168
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p1a: Rillaboom|Rillaboom, L50, F|119/204
+|turn|4
+|
+|t:|1797840170
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1a: Rillaboom|131/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|39/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797840170
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1797840172
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Sneasler|Poison Jab|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

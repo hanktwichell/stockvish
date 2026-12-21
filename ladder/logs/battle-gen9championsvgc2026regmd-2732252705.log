@@ -1,0 +1,104 @@
+|t:|1797839674
+|gametype|doubles
+|player|p1|Opponent|fisherman-gen4|1350
+|player|p2|Stockvishy|266|1429
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F, shiny|
+|poke|p1|Regice, L50, shiny|
+|poke|p1|Rillaboom, L50, F, shiny|
+|poke|p1|Annihilape, L50, F, shiny|
+|poke|p1|Heatran, L50, F, shiny|
+|poke|p1|Rotom-Wash, L50, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797839710
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F, shiny|100/100
+|switch|p1b: Heatran|Heatran, L50, F, shiny|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797839732
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F, shiny
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797839776
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p1a: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Floette|139/173
+|-damage|p2b: Basculegion|154/205
+|-status|p2b: Basculegion|frz
+|move|p2a: Floette|Moonblast|p1a: Froslass
+|-damage|p1a: Froslass|21/100
+|move|p1b: Heatran|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Floette|105/173
+|-damage|p2b: Basculegion|114/205 frz
+|-curestatus|p2b: Basculegion|frz|[msg]
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|126/205|[from] Grassy Terrain
+|-heal|p1a: Froslass|27/100|[from] Grassy Terrain
+|-heal|p2a: Floette|115/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797839784
+|switch|p1b: Annihilape|Annihilape, L50, F, shiny|100/100
+|move|p2b: Basculegion|Wave Crash|p1b: Annihilape
+|-damage|p1b: Annihilape|59/100
+|-damage|p2b: Basculegion|97/205|[from] Recoil
+|move|p1a: Froslass|Icicle Spear|p1b: Annihilape
+|-damage|p1b: Annihilape|55/100
+|-damage|p1b: Annihilape|51/100
+|-damage|p1b: Annihilape|47/100
+|-crit|p1b: Annihilape
+|-damage|p1b: Annihilape|38/100
+|-hitcount|p1b: Annihilape|4
+|move|p2a: Floette|Dazzling Gleam|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1b: Annihilape|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1a: Froslass
+|faint|p1b: Annihilape
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|109/205|[from] Grassy Terrain
+|-heal|p2a: Floette|125/173|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
