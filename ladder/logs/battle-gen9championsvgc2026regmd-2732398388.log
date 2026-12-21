@@ -1,0 +1,149 @@
+|t:|1797868755
+|gametype|doubles
+|player|p1|Opponent|2|1561
+|player|p2|Stockvishy|266|1654
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, F, shiny|
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797868758
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, F, shiny|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M, shiny|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|1
+|
+|t:|1797868761
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M, shiny
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Incineroar|Parting Shot|p1b: Golisopod
+|-unboost|p1b: Golisopod|atk|1
+|-unboost|p1b: Golisopod|spa|1
+|
+|t:|1797868763
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183|[from] Parting Shot
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|34/100
+|-damage|p2b: Rillaboom|166/204|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|32/204
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|39/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|44/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797868765
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Fake Out|p2a: Garchomp
+|-damage|p2a: Garchomp|156/183
+|cant|p2a: Garchomp|flinch
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Golisopod|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797868768
+|switch|p1a: Farigiraf|Farigiraf, L50, M, shiny|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|3
+|
+|t:|1797868770
+|switch|p1b: Politoed|Politoed, L50, F, shiny|100/100
+|move|p2a: Garchomp|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|54/100
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797868771
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1797868773
+|move|p2a: Garchomp|Earth Power|p1a: Golisopod
+|-damage|p1a: Golisopod|72/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2b: Incineroar|128/172|[from] Recoil
+|move|p1b: Politoed|Weather Ball|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797868774
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797868777
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Politoed
+|-activate|p1b: Politoed|move: Protect
+|move|p2a: Garchomp|Dragon Pulse|p1b: Politoed
+|-activate|p1b: Politoed|move: Protect
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797868779
+|move|p2b: Sneasler|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|16/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Garchomp|Dragon Pulse|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|
+|win|Stockvishy
