@@ -1,0 +1,161 @@
+|t:|1797825457
+|gametype|doubles
+|player|p1|Opponent|170|1260
+|player|p2|Stockvishy|266|1385
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797825459
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Grimmsnarl|atk|1
+|turn|1
+|
+|t:|1797825468
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|43/100
+|-damage|p2a: Staraptor|160/189|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1b: Grimmsnarl|[spread] p1b
+|-miss|p2b: Ninetales|p1a: Charizard
+|-damage|p1b: Grimmsnarl|64/100
+|move|p1a: Charizard|Heat Wave|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Staraptor|28/189
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797825470
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1797825475
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Staraptor|Brave Bird|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|86/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2a: Staraptor|19/189|[from] Recoil
+|move|p2b: Glimmora|Sludge Bomb|p1a: Archaludon
+|-immune|p1a: Archaludon
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|92/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797825482
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Glimmora
+|-unboost|p2b: Glimmora|atk|1
+|-unboost|p2b: Glimmora|spa|1
+|
+|t:|1797825491
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|43/100|[from] Parting Shot
+|move|p2a: Staraptor|Close Combat|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|18/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Glimmora|Sludge Bomb|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Archaludon|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|98/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797825494
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|4
+|
+|t:|1797825501
+|move|p2b: Glimmora|Power Gem|p1b: Pelipper
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|40/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|64/100|[from] item: Sitrus Berry
+|move|p1a: Archaludon|Flash Cannon|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|20/160
+|move|p1b: Pelipper|Weather Ball|p2a: Kingambit
+|-damage|p2a: Kingambit|111/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|34/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|100/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797825508
+|move|p2a: Kingambit|Sucker Punch|p1b: Pelipper
+|-damage|p1b: Pelipper|10/100
+|move|p2b: Glimmora|Power Gem|p1b: Pelipper
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797825509
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|64/100
+|turn|6
+|
+|t:|1797825513
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,181 @@
+|t:|1797825150
+|gametype|doubles
+|player|p1|Opponent|1|1292
+|player|p2|Stockvishy|266|1396
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797825153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|turn|1
+|
+|t:|1797825157
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Incineroar|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|177/189
+|cant|p2a: Staraptor|flinch
+|move|p2b: Ninetales|Blizzard|p1b: Floette|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|85/100
+|-damage|p1b: Floette|67/100
+|-status|p1b: Floette|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Floette|74/100 frz|[from] Grassy Terrain
+|-heal|p1a: Incineroar|91/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797825162
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|37/100 frz
+|-damage|p2a: Staraptor|156/189|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|77/100
+|-damage|p1b: Floette|9/100 frz
+|cant|p1b: Floette|frz
+|move|p1a: Incineroar|Flare Blitz|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|60/150
+|-status|p2b: Ninetales|brn
+|-damage|p1a: Incineroar|62/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ninetales|69/150 brn|[from] Grassy Terrain
+|-heal|p1b: Floette|15/100 frz|[from] Grassy Terrain
+|-heal|p1a: Incineroar|68/100|[from] Grassy Terrain
+|-damage|p2b: Ninetales|60/150 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797825166
+|move|p2a: Staraptor|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Floette
+|move|p2b: Ninetales|Blizzard|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|50/100g
+|move|p1a: Incineroar|Flare Blitz|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1a: Incineroar|40/100|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|65/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Incineroar|71/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797825171
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797825175
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|51/100
+|-damage|p2a: Staraptor|125/189|[from] Recoil
+|move|p1b: Basculegion|Liquidation|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p1b: Basculegion|39/100|[from] Spiky Shield|[of] p2b: Glimmora
+|move|p1a: Incineroar|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|88/189
+|-damage|p1a: Incineroar|65/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|45/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|71/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797825179
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Staraptor|59/189|[from] Recoil
+|move|p2b: Glimmora|Power Gem|p1a: Rillaboom
+|-damage|p1a: Rillaboom|50/100g
+|
+|-weather|none
+|-heal|p1a: Rillaboom|56/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797825184
+|switch|p1b: Incineroar|Incineroar, L50, M|71/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|turn|6
+|
+|t:|1797825188
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|37/189
+|-damage|p1a: Rillaboom|46/100|[from] item: Life Orb
+|cant|p2a: Staraptor|flinch
+|move|p2b: Glimmora|Sludge Bomb|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Incineroar|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Incineroar|65/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797825188
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|7
+|
+|t:|1797825189
+|move|p2b: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

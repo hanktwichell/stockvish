@@ -1,0 +1,149 @@
+|t:|1797825391
+|gametype|doubles
+|player|p1|Opponent|1|1538
+|player|p2|Stockvishy|266|1449
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797825393
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|1
+|
+|t:|1797825397
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Politoed|Ice Beam|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|95/189
+|-status|p2a: Staraptor|frz
+|cant|p2a: Staraptor|frz
+|move|p2b: Ninetales|Blizzard|p1b: Annihilape|[spread] p1a,p1b
+|-resisted|p1a: Politoed|1
+|-damage|p1a: Politoed|79/100
+|-damage|p1b: Annihilape|76/100
+|-status|p1a: Politoed|frz
+|move|p1b: Annihilape|Drain Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|57/189 frz
+|-heal|p1b: Annihilape|85/100|[from] drain|[of] p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797825400
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|cant|p2a: Staraptor|frz
+|move|p2b: Ninetales|Freeze-Dry|p1a: Golisopod
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|36/100
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1797825400
+|switch|p1a: Politoed|Politoed, L50, M|79/100 frz
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p1b: Annihilape|Rage Fist|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797825402
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797825404
+|move|p2a: Kingambit|Sucker Punch|p1b: Annihilape
+|-damage|p1b: Annihilape|36/100
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|61/100|[from] item: Sitrus Berry
+|cant|p1a: Politoed|frz
+|move|p2b: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|11/100 frz
+|move|p1b: Annihilape|Drain Punch|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Annihilape|100/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797825404
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1797825406
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|move|p2b: Ninetales|Blizzard|p1b: Annihilape
+|-damage|p1b: Annihilape|66/100
+|move|p1b: Annihilape|Rage Fist|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797825406
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|turn|5
+|
+|t:|1797825407
+|switch|p1a: Golisopod|Golisopod, L50, M|36/100
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Annihilape|[spread] p1a
+|-activate|p1b: Annihilape|move: Protect
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|15/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797825408
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Ninetales|Freeze-Dry|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|3/100
+|move|p1b: Annihilape|Rage Fist|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent
