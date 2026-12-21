@@ -9,6 +9,7 @@ import { loadCurated } from './data/curated.ts';
 import { SetFactory, importTeam, exportTeam, validateTeam } from './data/sets.ts';
 import { findTeams, testTeam } from './engine/teamfinder.ts';
 import { speedTiers } from './engine/speed.ts';
+import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
@@ -278,6 +279,16 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
     const board: Board = body.board;
     return send(200, positionLog(board, await factoryFor(board.formatId)));
+  }
+  if (method === 'POST' && p === '/api/turn-options') {
+    // Every legal play for both sides (analysis board).
+    const board: Board = body.board;
+    return send(200, turnOptions(board, await factoryFor(board.formatId)));
+  }
+  if (method === 'POST' && p === '/api/play-turn') {
+    // Play one turn with the chosen plays and return the board after it (analysis board).
+    const board: Board = body.board;
+    return send(200, playTurn(board, await factoryFor(board.formatId), String(body.mine || ''), String(body.opp || ''), Number(body.seed) || 1, Array.isArray(body.switches) ? body.switches : []));
   }
   if (method === 'POST' && p === '/api/report') {
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.
