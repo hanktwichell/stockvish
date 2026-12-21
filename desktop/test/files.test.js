@@ -63,7 +63,7 @@ test('files', { timeout: 170_000 }, async t => {
       await page.evaluate(() => { document.querySelector('#opp-notes-wrap').open = true; });
       await page.fill('#opp-notes', 'Always leads Incineroar');
       const notes = path.join(library, 'Notes', FORMAT);
-      const [name] = await until(() => existsSync(notes) && readdirSync(notes).filter(f => f.endsWith('.md')), 'notes file');
+      const name = await until(() => existsSync(notes) && readdirSync(notes).find(f => f.endsWith('.md')), 'notes file');
       assert.match(readFileSync(path.join(notes, name), 'utf8'), /Always leads Incineroar/);
     });
     await t.test('a downloaded replay is offered, opened and archived', async () => {
