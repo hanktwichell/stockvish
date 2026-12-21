@@ -1,0 +1,205 @@
+|t:|1797867747
+|gametype|doubles
+|player|p1|Opponent|2|1670
+|player|p2|Stockvishy|266|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797867814
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|1
+|
+|t:|1797867829
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|84/100
+|move|p1a: Dondozo|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|102/204
+|-damage|p1a: Dondozo|71/100|[from] Recoil
+|
+|-heal|p1a: Dondozo|77/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|84/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|114/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797867845
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|90/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|96/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|126/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797867860
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|56/100
+|move|p1a: Dondozo|Earthquake|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Rillaboom|105/204
+|-damage|p2b: Sneasler|47/187
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|2/100
+|-damage|p2a: Rillaboom|59/204|[from] Recoil
+|
+|-heal|p2b: Sneasler|58/187|[from] Grassy Terrain
+|-heal|p1a: Dondozo|8/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|14/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|71/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797867875
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2b: Sneasler|69/187|[from] Grassy Terrain
+|-heal|p1a: Dondozo|21/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|27/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797867890
+|move|p1a: Dondozo|Protect||[still]
+|-fail|p1a: Dondozo
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|7/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Dragapult|Draco Meteor|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Dondozo
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|80/187|[from] Grassy Terrain
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797867906
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797867921
+|switch|p2a: Rillaboom|Rillaboom, L50, M|71/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1b: tatsugiristretchy|Special Order|boost
+|-boost|p1b: tatsugiristretchy|spa|1
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: tatsugiristretchy|Muddy Water|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|91/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797867923
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|7
+|
+|t:|1797867938
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|34/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: tatsugiristretchy|Muddy Water|p2b: Sneasler|[spread] p2b
+|-miss|p1b: tatsugiristretchy|p2a: Floette
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Floette|Dazzling Gleam|p1b: tatsugiristretchy|[spread] p1a,p1b
+|-supereffective|p1b: tatsugiristretchy|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: tatsugiristretchy|1/100
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: tatsugiristretchy|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797867939
+|switch|p2b: Dragapult|Dragapult, L50, F|159/165
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1797867954
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p1a: Regidrago|Dragon Pulse|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Floette|Dazzling Gleam|p1b: tatsugiristretchy|[spread] p1a
+|-activate|p1b: tatsugiristretchy|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p1b: tatsugiristretchy|13/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797867969
+|move|p1b: tatsugiristretchy|Muddy Water|p2a: Floette
+|-damage|p2a: Floette|88/173
+|move|p2a: Floette|Moonblast|p1b: tatsugiristretchy
+|-supereffective|p1b: tatsugiristretchy|1
+|-crit|p1b: tatsugiristretchy
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|
+|win|Stockvishy
