@@ -1,0 +1,103 @@
+|t:|1797845428
+|gametype|doubles
+|player|p1|Stockvishy|266|1563
+|player|p2|Opponent|1|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797845433
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797845437
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Sneasler|Dire Claw|p2a: Indeedee
+|-damage|p2a: Indeedee|57/100
+|-damage|p1b: Sneasler|156/187|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Indeedee|Psyshock|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1797845439
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|-ability|p2b: Staraptor|Intimidate|boost
+|-block|p1a: Rillaboom|ability: Flower Veil|[of] p1b: Floette
+|-unboost|p1b: Floette|atk|1
+|turn|2
+|
+|t:|1797845442
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|38/173
+|-damage|p2b: Staraptor|76/100|[from] Recoil
+|move|p1b: Floette|Dazzling Gleam|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Indeedee|11/100
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Indeedee|Psyshock|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Rillaboom|High Horsepower|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1797845442
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1797845444
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|45/100
+|-damage|p1b: Basculegion|168/205|[from] Recoil
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

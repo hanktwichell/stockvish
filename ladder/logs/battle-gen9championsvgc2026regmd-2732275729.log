@@ -1,0 +1,287 @@
+|t:|1797845425
+|gametype|doubles
+|player|p1|Stockvishy|266|1563
+|player|p2|Opponent|170|1818
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797845434
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797845460
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Garchomp|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|30/100
+|move|p2a: Gholdengo|Shadow Ball|p1b: Garchomp
+|-damage|p1b: Garchomp|84/183
+|-damage|p2a: Gholdengo|20/100y|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|26/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797845478
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Garchomp|Earth Power|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2a: Gholdengo|32/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797845491
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Rillaboom|110/204
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|23/100|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|28/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|122/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797845499
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Gholdengo|53/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p2a: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|103/173
+|-damage|p1b: Rillaboom|78/204
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|44/100|[from] item: Life Orb
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|2/100
+|-damage|p1b: Rillaboom|55/204|[from] Recoil
+|
+|-heal|p2a: Gholdengo|8/100|[from] Grassy Terrain
+|-heal|p1a: Floette|113/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|67/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797845510
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Archaludon
+|-resisted|p2a: Archaludon|2
+|-damage|p2a: Archaludon|93/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Floette|83/173
+|-damage|p1b: Rillaboom|40/204
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-heal|p2a: Archaludon|100/100|[from] Grassy Terrain
+|-heal|p1a: Floette|93/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|52/204|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797845515
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|70/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Flash Cannon|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Sinistcha|Trick Room|p2b: Sinistcha
+|-fieldstart|move: Trick Room|[of] p2b: Sinistcha
+|
+|upkeep
+|turn|7
+|
+|t:|1797845523
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p2a: Archaludon|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|45/173
+|move|p1b: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|48/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Floette|Moonblast|p2b: Sinistcha
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|
+|upkeep
+|
+|t:|1797845523
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|100/100
+|turn|8
+|
+|t:|1797845528
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|66/100
+|-damage|p1b: Rillaboom|31/204|[from] Recoil
+|move|p2a: Archaludon|Flash Cannon|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1797845530
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|9
+|
+|t:|1797845536
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, F|84/183
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Archaludon|Flash Cannon|p1a: Garchomp
+|-damage|p1a: Garchomp|12/183
+|move|p1b: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|29/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|upkeep
+|turn|10
+|
+|t:|1797845540
+|switch|p1a: Floette|Floette-Eternal, L50, F|45/173
+|move|p2a: Archaludon|Snarl|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1a: Floette|1
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Floette|36/173
+|-damage|p1b: Basculegion|153/205
+|-unboost|p1a: Floette|spa|1
+|-unboost|p1b: Basculegion|spa|1
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|27/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|11
+|
+|t:|1797845543
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Archaludon|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|20/205
+|-unboost|p2a: Archaludon|spa|2
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Archaludon|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|upkeep
+|
+|t:|1797845543
+|switch|p2a: Gholdengo|Gholdengo, L50|8/100
+|turn|12
+|
+|t:|1797845546
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|23/100|[from] Recoil
+|move|p2a: Gholdengo|Shadow Ball|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2a: Gholdengo
+|
+|upkeep
+|
+|t:|1797845549
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, F|12/183
+|turn|13
+|
+|t:|1797845551
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|14
+|
+|t:|1797845555
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Garchomp|Draco Meteor|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1797845557
+|move|p1a: Garchomp|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1a: Garchomp|spa|2
+|faint|p2b: Staraptor
+|
+|win|Stockvishy
