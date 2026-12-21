@@ -1,0 +1,196 @@
+|t:|1797873097
+|gametype|doubles
+|player|p1|Opponent|265|1481
+|player|p2|Stockvishy|266|1564
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797873138
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797873154
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p1b: Milotic|Ice Beam|p2b: Sneasler
+|-damage|p2b: Sneasler|138/187
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|137/204|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|127/187|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|125/204|[from] Sandstorm
+|-heal|p2b: Sneasler|138/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|137/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797873154
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1797873171
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Excadrill|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|38/172
+|move|p1a: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|73/204
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Rillaboom|High Horsepower|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|33/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|88/100|[from] Sandstorm
+|-damage|p2b: Incineroar|28/172|[from] Sandstorm
+|-damage|p2a: Rillaboom|61/204|[from] Sandstorm
+|-heal|p1b: Excadrill|39/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|38/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|73/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797873189
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|79/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|cant|p1a: Staraptor|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|73/100|[from] Sandstorm
+|-damage|p2b: Incineroar|28/172|[from] Sandstorm
+|-damage|p2a: Rillaboom|61/204|[from] Sandstorm
+|-heal|p1b: Excadrill|45/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|38/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|73/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797873203
+|move|p1b: Excadrill|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1a: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|67/100|[from] Sandstorm
+|-heal|p1b: Excadrill|51/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797873207
+|switch|p2b: Sneasler|Sneasler, L50, F|138/187
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|5
+|
+|t:|1797873226
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Garchomp|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|42/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|none
+|-heal|p1b: Excadrill|57/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|149/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797873238
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|16/100|[from] Recoil
+|move|p1b: Excadrill|Iron Head|p2a: Garchomp
+|-damage|p2a: Garchomp|123/183
+|move|p2a: Garchomp|Earth Power|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|upkeep
+|
+|t:|1797873239
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|7
+|
+|t:|1797873247
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|10/100|[from] Sandstorm
+|-damage|p2a: Garchomp|112/183|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1797873254
+|move|p1b: Tyranitar|Knock Off|p2a: Garchomp
+|-damage|p2a: Garchomp|24/183
+|move|p1a: Staraptor|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Garchomp
+|
+|win|Opponent

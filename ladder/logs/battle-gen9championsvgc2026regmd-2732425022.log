@@ -1,0 +1,198 @@
+|t:|1797872570
+|gametype|doubles
+|player|p1|Stockvishy|266|1512
+|player|p2|Opponent|101|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797872591
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797872618
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Fake Out|p2b: Ninetales
+|-damage|p2b: Ninetales|91/100
+|move|p1b: Garchomp|Power Gem|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|27/100
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|102/204
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|cant|p2b: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ninetales|33/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|114/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797872637
+|switch|p1a: Dragapult|Dragapult, L50, F|165/165
+|move|p1b: Garchomp|Power Gem|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|78/183
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797872638
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1797872663
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Staraptor|[miss]
+|-miss|p1a: Dragapult|p2a: Staraptor
+|move|p2a: Staraptor|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|116/173
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Floette|126/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797872670
+|move|p2b: Farigiraf|Psychic|p1a: Dragapult
+|-damage|p1a: Dragapult|92/165
+|move|p1b: Floette|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|56/100
+|move|p2a: Staraptor|Brave Bird|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|-damage|p2a: Staraptor|39/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Floette|136/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797872672
+|switch|p1a: Rillaboom|Rillaboom, L50, M|114/204
+|turn|5
+|
+|t:|1797872678
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Floette
+|-damage|p1b: Floette|85/173
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|15/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|40/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|51/204|[from] Recoil
+|move|p1b: Floette|Dazzling Gleam|p2b: Farigiraf|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Farigiraf|14/100
+|
+|-weather|none
+|-heal|p2b: Farigiraf|20/100y|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|63/204|[from] Grassy Terrain
+|-heal|p1b: Floette|95/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797872683
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|6/204
+|move|p1a: Rillaboom|High Horsepower|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1b: Floette|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1797872683
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1797872686
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Floette|Moonblast|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1797872689
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Floette|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|36/100
+|
+|upkeep
+|
+|t:|1797872691
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, M|78/183
+|turn|9
+|
+|t:|1797872695
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Garchomp|Dragon Pulse|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Floette|Moonblast|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797872697
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p1a: Garchomp|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvishy

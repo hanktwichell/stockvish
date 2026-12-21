@@ -1,0 +1,153 @@
+|t:|1797874190
+|gametype|doubles
+|player|p1|Opponent|101|1456
+|player|p2|Stockvishy|266|1566
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Blastoise, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Hatterene, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797874202
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Hatterene|Hatterene, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|turn|1
+|
+|t:|1797874212
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Hatterene|Protect|p1b: Hatterene
+|-singleturn|p1b: Hatterene|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Hatterene
+|-activate|p1b: Hatterene|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Hatterene|[spread] p1a
+|-activate|p1b: Hatterene|move: Protect
+|-damage|p1a: Farigiraf|54/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1797874219
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1b: Hatterene|Dazzling Gleam|p2b: Dragapult|[spread] 
+|-activate|p2a: Floette|move: Protect
+|-activate|p2b: Dragapult|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797874226
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|move|p1b: Hatterene|Dazzling Gleam|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Floette|91/173
+|-damage|p2b: Sneasler|49/187
+|-damage|p1b: Hatterene|90/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|51/173
+|move|p2a: Floette|Moonblast|p1b: Hatterene
+|-damage|p1b: Hatterene|7/100
+|
+|upkeep
+|turn|4
+|
+|t:|1797874233
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Hatterene|Dazzling Gleam|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Rillaboom|134/204
+|-damage|p1b: Hatterene|0 fnt|[from] item: Life Orb
+|faint|p1b: Hatterene
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1a: Farigiraf|60/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|146/204|[from] Grassy Terrain
+|-heal|p2b: Sneasler|60/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874239
+|switch|p1b: Blastoise|Blastoise, L50, F|100/100
+|turn|5
+|
+|t:|1797874245
+|detailschange|p1b: Blastoise|Blastoise-Mega, L50, F
+|-mega|p1b: Blastoise|Blastoise|Blastoisinite
+|move|p1a: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|89/204
+|move|p1b: Blastoise|Water Spout|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|48/204
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1b: Blastoise
+|-supereffective|p1b: Blastoise|1
+|-damage|p1b: Blastoise|0 fnt
+|faint|p1b: Blastoise
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Farigiraf|66/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797874248
+|switch|p2b: Floette|Floette-Mega, L50, F|51/173
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p2b: Floette|Fairy Aura
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1b: Indeedee|Psychic Seed
+|-boost|p1b: Indeedee|spd|1|[from] item: Psychic Seed
+|turn|6
+|
+|t:|1797874252
+|move|p1b: Indeedee|Helping Hand|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Dragapult|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|4/100
+|-unboost|p2a: Dragapult|spa|2
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|29/100|[from] item: Sitrus Berry
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p2b: Floette|Dazzling Gleam|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Indeedee|67/100
+|faint|p1a: Farigiraf
+|
+|upkeep
+|turn|7
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,227 @@
+|t:|1797874254
+|gametype|doubles
+|player|p1|Opponent|102|1353
+|player|p2|Stockvishy|266|1533
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Lucario, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797874290
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Lucario|Lucario, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Lucario|atk|1
+|turn|1
+|
+|t:|1797874317
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p1b: Lucario|Lucario-Mega-Z, L50, F
+|-mega|p1b: Lucario|Lucario|Lucarionite Z
+|move|p2b: Dragapult|Shadow Ball|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Lucario|Aura Sphere|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|134/173
+|
+|upkeep
+|
+|t:|1797874328
+|switch|p1a: SethRollins|Incineroar, L50, F|100/100
+|-ability|p1a: SethRollins|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|2
+|
+|t:|1797874338
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: SethRollins|atk|1
+|-unboost|p1b: Lucario|atk|1
+|move|p2b: Dragapult|Shadow Ball|p1b: Lucario
+|-damage|p1b: Lucario|24/100
+|-damage|p2b: Dragapult|133/165|[from] item: Life Orb
+|move|p1b: Lucario|Flash Cannon|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|88/172
+|move|p1a: SethRollins|Snarl|p2b: Dragapult|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Incineroar|77/172
+|-damage|p2b: Dragapult|79/165
+|-unboost|p2a: Incineroar|spa|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797874357
+|move|p1b: Lucario|Protect|p1b: Lucario
+|-singleturn|p1b: Lucario|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Lucario
+|-activate|p1b: Lucario|move: Protect
+|move|p2a: Incineroar|Parting Shot|p1a: SethRollins
+|-unboost|p1a: SethRollins|atk|1
+|-unboost|p1a: SethRollins|spa|1
+|
+|t:|1797874359
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187|[from] Parting Shot
+|move|p1a: SethRollins|Snarl|p2b: Dragapult|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Sneasler|179/187
+|-damage|p2b: Dragapult|47/165
+|-unboost|p2a: Sneasler|spa|1
+|
+|upkeep
+|turn|4
+|
+|t:|1797874385
+|switch|p1b: Kaplan|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Kaplan
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|-enditem|p1a: SethRollins|Mirror Herb
+|-boost|p1a: SethRollins|def|1|[from] item: Mirror Herb
+|move|p2a: Sneasler|Close Combat|p1a: SethRollins
+|-supereffective|p1a: SethRollins|1
+|-damage|p1a: SethRollins|24/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Dragapult|Shadow Ball|p1b: Kaplan
+|-damage|p1b: Kaplan|67/100
+|-damage|p2b: Dragapult|31/165|[from] item: Life Orb
+|move|p1a: SethRollins|Snarl|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Sneasler|165/187
+|-damage|p2b: Dragapult|0 fnt
+|-unboost|p2a: Sneasler|spa|1
+|faint|p2b: Dragapult
+|
+|-heal|p2a: Sneasler|176/187|[from] Grassy Terrain
+|-heal|p1b: Kaplan|72/100|[from] Grassy Terrain
+|-heal|p1a: SethRollins|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874388
+|switch|p2b: Incineroar|Incineroar, L50, M|77/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: SethRollins|atk|1
+|-unboost|p1b: Kaplan|atk|1
+|turn|5
+|
+|t:|1797874424
+|move|p1b: Kaplan|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|152/187
+|move|p2b: Incineroar|Fake Out|p1b: Kaplan
+|-damage|p1b: Kaplan|60/100
+|cant|p2a: Sneasler|flinch
+|move|p1a: SethRollins|Parting Shot|p2b: Incineroar
+|-unboost|p2b: Incineroar|atk|1
+|-unboost|p2b: Incineroar|spa|1
+|
+|t:|1797874431
+|switch|p1a: Lucario|Lucario-Mega-Z, L50, F|24/100|[from] Parting Shot
+|
+|-heal|p2a: Sneasler|163/187|[from] Grassy Terrain
+|-heal|p1a: Lucario|30/100|[from] Grassy Terrain
+|-heal|p1b: Kaplan|66/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|87/172|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797874458
+|switch|p1b: SethRollins|Incineroar, L50, F|30/100
+|-ability|p1b: SethRollins|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Lucario|Protect|p1a: Lucario
+|-singleturn|p1a: Lucario|Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Lucario
+|-activate|p1a: Lucario|move: Protect
+|
+|-heal|p2a: Sneasler|174/187|[from] Grassy Terrain
+|-heal|p1a: Lucario|36/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|97/172|[from] Grassy Terrain
+|-heal|p1b: SethRollins|36/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797874480
+|move|p1b: SethRollins|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|145/187
+|cant|p2a: Sneasler|flinch
+|move|p1a: Lucario|Flash Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Incineroar|Flare Blitz|p1a: Lucario
+|-supereffective|p1a: Lucario|1
+|-damage|p1a: Lucario|0 fnt
+|faint|p1a: Lucario
+|-damage|p2b: Incineroar|79/172|[from] Recoil
+|
+|-heal|p2b: Incineroar|89/172|[from] Grassy Terrain
+|-heal|p1b: SethRollins|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874490
+|switch|p1a: Kaplan|Rillaboom, L50, M|66/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|134/173
+|turn|8
+|
+|t:|1797874505
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Kaplan|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|62/172
+|move|p2a: Floette|Moonblast|p1b: SethRollins
+|-damage|p1b: SethRollins|0 fnt
+|faint|p1b: SethRollins
+|cant|p2b: Incineroar|flinch
+|
+|-heal|p2a: Floette|144/173|[from] Grassy Terrain
+|-heal|p2b: Incineroar|72/172|[from] Grassy Terrain
+|-heal|p1a: Kaplan|71/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797874509
+|move|p2a: Floette|Moonblast|p1a: Kaplan
+|-damage|p1a: Kaplan|18/100
+|-unboost|p1a: Kaplan|spa|1
+|move|p2b: Incineroar|Flare Blitz|p1a: Kaplan
+|-supereffective|p1a: Kaplan|1
+|-damage|p1a: Kaplan|0 fnt
+|faint|p1a: Kaplan
+|-damage|p2b: Incineroar|59/172|[from] Recoil
+|
+|win|Stockvishy

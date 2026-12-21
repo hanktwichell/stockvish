@@ -1,0 +1,240 @@
+|t:|1797873705
+|gametype|doubles
+|player|p1|Stockvishy|266|1554
+|player|p2|Opponent|101|1752
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Meganium, L50, M|
+|teampreview|4
+|
+|t:|1797873724
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1797873740
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Kingambit
+|-status|p2b: Kingambit|brn
+|move|p2a: Basculegion|Wave Crash|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|102/204
+|-damage|p2a: Basculegion|82/100|[from] Recoil
+|
+|-heal|p2a: Basculegion|88/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|114/204|[from] Grassy Terrain
+|-damage|p2b: Kingambit|94/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797873766
+|switch|p2a: Meganium|Meganium, L50, M|100/100
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|87/100 brn
+|move|p1b: Dragapult|Shadow Ball|p2a: Meganium
+|-damage|p2a: Meganium|52/100
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p2a: Meganium|58/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|126/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|93/100 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|87/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797873789
+|detailschange|p2a: Meganium|Meganium-Mega, L50, M
+|-mega|p2a: Meganium|Meganium|Meganiumite
+|move|p1a: Rillaboom|Grassy Glide|p2a: Meganium
+|-resisted|p2a: Meganium|1
+|-damage|p2a: Meganium|39/100
+|move|p1b: Dragapult|Shadow Ball|p2a: Meganium
+|-damage|p2a: Meganium|0 fnt
+|faint|p2a: Meganium
+|-damage|p1b: Dragapult|143/165|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|31/165
+|
+|-heal|p1b: Dragapult|41/165|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|138/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|93/100 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|87/100 brn|[from] brn
+|upkeep
+|
+|t:|1797873790
+|switch|p2a: Latias|Latias, L50, F|100/100
+|turn|4
+|
+|t:|1797873800
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Dragapult|Will-O-Wisp|p2a: Latias
+|-status|p2a: Latias|brn
+|move|p2a: Latias|Tailwind|p2a: Latias
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Rillaboom|Wood Hammer|p2a: Latias
+|-resisted|p2a: Latias|1
+|-damage|p2a: Latias|53/100 brn
+|-damage|p1a: Rillaboom|111/204|[from] Recoil
+|
+|-heal|p1b: Dragapult|51/165|[from] Grassy Terrain
+|-heal|p2b: Kingambit|93/100 brn|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|123/204|[from] Grassy Terrain
+|-damage|p2a: Latias|47/100 brn|[from] brn
+|-damage|p2b: Kingambit|87/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797873807
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Rillaboom|Grassy Glide|p2a: Latias
+|-resisted|p2a: Latias|1
+|-damage|p2a: Latias|26/100 brn
+|move|p2a: Latias|Draco Meteor|p1a: Rillaboom|[miss]
+|-miss|p2a: Latias|p1a: Rillaboom
+|
+|-heal|p2b: Kingambit|93/100 brn|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|135/204|[from] Grassy Terrain
+|-damage|p2a: Latias|20/100y brn|[from] brn
+|-damage|p2b: Kingambit|87/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797873816
+|switch|p1a: Dragapult|Dragapult, L50, F|51/165
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Latias|Mist Ball|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|-damage|p2a: Latias|14/100 brn|[from] brn
+|-damage|p2b: Kingambit|81/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797873822
+|move|p2a: Latias|Mist Ball|p1b: Floette
+|-damage|p1b: Floette|124/173
+|move|p1a: Dragapult|Shadow Ball|p2a: Latias
+|-supereffective|p2a: Latias|1
+|-damage|p2a: Latias|0 fnt
+|faint|p2a: Latias
+|-damage|p1a: Dragapult|35/165|[from] item: Life Orb
+|move|p2b: Kingambit|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|34/173
+|cant|p1b: Floette|flinch
+|
+|-damage|p2b: Kingambit|75/100 brn|[from] brn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797873823
+|switch|p2a: Basculegion|Basculegion, L50, M|88/100
+|turn|8
+|
+|t:|1797873826
+|move|p2a: Basculegion|Aqua Jet|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Basculegion
+|-status|p2a: Basculegion|brn
+|
+|-damage|p2a: Basculegion|82/100 brn|[from] brn
+|-damage|p2b: Kingambit|69/100 brn|[from] brn
+|upkeep
+|
+|t:|1797873828
+|switch|p1b: Rillaboom|Rillaboom, L50, F|135/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|9
+|
+|t:|1797873832
+|move|p2a: Basculegion|Aqua Jet|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|118/204
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1a: Dragapult|Draco Meteor|p2b: Kingambit|[miss]
+|-miss|p1a: Dragapult|p2b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|75/204
+|
+|-heal|p1a: Dragapult|45/165|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|87/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|75/100 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|69/100 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797873836
+|move|p2b: Kingambit|Sucker Punch|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|19/100 brn
+|
+|-heal|p1b: Rillaboom|99/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|25/100 brn|[from] Grassy Terrain
+|-damage|p2b: Kingambit|19/100 brn|[from] brn
+|upkeep
+|
+|t:|1797873838
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|11
+|
+|t:|1797873840
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Rillaboom|86/204|[from] Recoil
+|
+|win|Stockvishy

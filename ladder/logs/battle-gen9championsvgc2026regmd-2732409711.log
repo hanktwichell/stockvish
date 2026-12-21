@@ -1,0 +1,159 @@
+|t:|1797870415
+|gametype|doubles
+|player|p1|Opponent|2|1674
+|player|p2|Stockvishy|266|1622
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797870422
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797870425
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|131/204
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797870427
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|turn|2
+|
+|t:|1797870429
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|6/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|16/187
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|27/187|[from] Grassy Terrain
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1b: Kingambit|12/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797870431
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797870434
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|135/172
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|38/187|[from] Grassy Terrain
+|-heal|p2a: Incineroar|145/172|[from] Grassy Terrain
+|-heal|p1b: Kingambit|17/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797870437
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|74/100
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Incineroar|93/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|81/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|103/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797870438
+|switch|p1b: Kingambit|Kingambit, L50, M|17/100
+|switch|p2b: Dragapult|Dragapult, L50, F|159/165
+|turn|5
+|
+|t:|1797870442
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Basculegion
+|-status|p1a: Basculegion|brn
+|move|p1a: Basculegion|Last Respects|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|71/172
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Incineroar|59/172|[from] Recoil
+|
+|-weather|none
+|-heal|p2b: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1a: Basculegion|87/100 brn|[from] Grassy Terrain
+|-heal|p2a: Incineroar|69/172|[from] Grassy Terrain
+|-damage|p1a: Basculegion|81/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797870444
+|move|p2b: Dragapult|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|
+|win|Stockvishy

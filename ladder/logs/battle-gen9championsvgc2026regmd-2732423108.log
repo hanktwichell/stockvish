@@ -1,0 +1,145 @@
+|t:|1797872304
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1423
+|player|p2|Stockvishy|266|1490
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797872307
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797872309
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Dragapult|Draco Meteor|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Primarina|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|123/204
+|
+|-heal|p2b: Rillaboom|135/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797872311
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|79/100
+|move|p2a: Dragapult|Shadow Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|42/100
+|-unboost|p1a: Rillaboom|spd|1
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|48/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|147/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797872314
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|116/204
+|move|p2a: Dragapult|Shadow Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Dragapult|143/165|[from] item: Life Orb
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Primarina|Moonblast|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-heal|p2b: Rillaboom|128/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797872317
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797872320
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|64/100
+|move|p2a: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Regidrago
+|
+|-heal|p2b: Rillaboom|140/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797872321
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|5
+|
+|t:|1797872323
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|114/204
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|126/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797872325
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797872327
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Raichu
+|
+|win|Stockvishy

@@ -1,0 +1,167 @@
+|t:|1797871133
+|gametype|doubles
+|player|p1|Opponent|265|1431
+|player|p2|Stockvishy|266|1576
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Droopy, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Scovillain, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797871188
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797871201
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|157/183
+|-damage|p1a: Sneasler|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|cant|p2b: Garchomp|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|20/100y
+|-damage|p1b: Kingambit|51/100
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1797871237
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Sneasler|Poison Jab|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|23/173
+|-status|p2a: Floette|psn
+|move|p2a: Floette|Dazzling Gleam|p1a: Sneasler|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-damage|p2a: Floette|2/173 psn|[from] psn
+|upkeep
+|
+|t:|1797871244
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1797871256
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|64/187
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-damage|p2a: Floette|0 fnt|[from] psn
+|faint|p2a: Floette
+|upkeep
+|
+|t:|1797871263
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|4
+|
+|t:|1797871273
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|84/100
+|-status|p1a: Dondozo|par
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|18/100 par
+|-damage|p2a: Rillaboom|154/204|[from] Recoil
+|move|p1a: Dondozo|Ice Fang|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Dondozo|9/100 par|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|75/187|[from] Grassy Terrain
+|-heal|p1a: Dondozo|15/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797871273
+|switch|p2a: Garchomp|Garchomp, L50, M|157/183
+|turn|5
+|
+|t:|1797871291
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Garchomp|Earth Power|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2b: Sneasler|86/187|[from] Grassy Terrain
+|-heal|p2a: Garchomp|168/183|[from] Grassy Terrain
+|-heal|p1a: Dondozo|21/100 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797871328
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|3/100 par
+|move|p2a: Garchomp|Earth Power|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-heal|p2b: Sneasler|97/187|[from] Grassy Terrain
+|-heal|p2a: Garchomp|179/183|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797871338
+|detailschange|p1b: Tatsugiri|Tatsugiri-Droopy-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Sneasler|Close Combat|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|27/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Garchomp|Dragon Pulse|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|Stockvishy

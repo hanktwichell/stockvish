@@ -1,0 +1,210 @@
+|t:|1797873411
+|gametype|doubles
+|player|p1|Opponent|266|1690
+|player|p2|Stockvishy|266|1499
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797873454
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797873462
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|73/100
+|move|p2b: Dragapult|Shadow Ball|p1b: Regidrago
+|-damage|p1b: Regidrago|48/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|cant|p1a: Sneasler|flinch
+|
+|-heal|p2b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Sneasler|79/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|54/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797873474
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Regidrago
+|-damage|p1b: Regidrago|2/100
+|-damage|p2b: Dragapult|143/165|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-crit|p2a: Rillaboom
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Rillaboom|199/204
+|-damage|p2b: Dragapult|133/165
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p2b: Dragapult|143/165|[from] Grassy Terrain
+|-heal|p1a: Sneasler|85/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797873487
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1797873514
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Golisopod
+|-status|p1b: Golisopod|brn
+|move|p1a: Sneasler|Gunk Shot|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Dragapult|153/165|[from] Grassy Terrain
+|-heal|p1a: Sneasler|91/100|[from] Grassy Terrain
+|-damage|p1b: Golisopod|93/100 brn|[from] brn
+|upkeep
+|
+|t:|1797873516
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797873543
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|49/100
+|move|p1a: Sneasler|Gunk Shot|p2b: Incineroar|[miss]
+|-miss|p1a: Sneasler|p2b: Incineroar
+|move|p1b: Golisopod|Iron Head|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|151/172
+|
+|-heal|p1a: Sneasler|54/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|161/172|[from] Grassy Terrain
+|-heal|p1b: Golisopod|100/100 brn|[from] Grassy Terrain
+|-damage|p1b: Golisopod|93/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797873550
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1b: Regieleki
+|-unboost|p1b: Regieleki|atk|1
+|-unboost|p1b: Regieleki|spa|1
+|
+|t:|1797873550
+|switch|p2b: Dragapult|Dragapult, L50, M|153/165|[from] Parting Shot
+|
+|-heal|p2b: Dragapult|163/165|[from] Grassy Terrain
+|-heal|p1a: Sneasler|60/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797873577
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|93/100 brn
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|50/100g brn
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Dragapult|Shadow Ball|p1a: Golisopod
+|-damage|p1a: Golisopod|13/100 brn
+|-unboost|p1a: Golisopod|spd|1
+|-damage|p2b: Dragapult|147/165|[from] item: Life Orb
+|
+|-damage|p1a: Golisopod|7/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797873588
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Golisopod
+|move|p1b: Regieleki|Electroweb|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Dragapult|1
+|-damage|p2a: Sneasler|136/187
+|-damage|p2b: Dragapult|132/165
+|-unboost|p2a: Sneasler|spe|1
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Regieleki
+|-status|p1b: Regieleki|brn
+|
+|-damage|p1b: Regieleki|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797873588
+|switch|p1a: Sneasler|Sneasler, L50, F|60/100
+|turn|8
+|
+|t:|1797873595
+|switch|p2a: Incineroar|Incineroar, L50, F|161/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regieleki|atk|1
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Regieleki|Thunderbolt|p2a: Incineroar
+|-damage|p2a: Incineroar|103/172
+|move|p2b: Dragapult|Draco Meteor|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1b: Regieleki
+|-damage|p2b: Dragapult|116/165|[from] item: Life Orb
+|
+|upkeep
+|turn|9
+|
+|t:|1797873599
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Sneasler
+|-status|p1a: Sneasler|brn
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|58/172
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Incineroar|27/172|[from] Recoil
+|
+|win|Stockvishy
