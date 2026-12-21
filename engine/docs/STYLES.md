@@ -21,6 +21,17 @@ simulator sweep: `--sim DIR`).
 | Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
 | Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
 
+Update, Dec 21, 09:30 UTC (2,271 games on the ladder; v1.2's 964 and v1.3's first 358): the campaign's long combos
+read, as plain win rates at the ratings they reached: v1.2 Team S greedy 130-120 (52%, around 1,600), Team S
+lookahead 120-94 (56%, around 1,540), Taoka's Gengar greedy 123-126 (49%, around 1,460: dropped at 126 losses);
+v1.3 Floette greedy 102-98 (51%, around 1,510), Floette lookahead 82-76 (52%, around 1,570). Each is within its
+interval (about ±6 points) of the Elo expectation at its rating: once an account settles, wins and losses even out
+by design, and **the comparison between versions is the rating where each combo settles**, not its win rate. The
+fit's high figures for the styles with few games (aggressive and minimax, 70%) come mostly from early games while the
+rating was still climbing, where the rating before the game is below the account's level: they overstate those
+styles. v1.3 has played only Floette so far, which v1.2 played 14 times, so the two versions can't yet be compared
+on one team; the campaign's slate will give pairs.
+
 Update, Dec 21 later (1,273 games of v1.2 and pilots, 1,655 on the ladder in all; most new games are the combo
 campaign's Team S with v1.2 greedy, 130-120, and lookahead, 113-92): against an equal-rated opponent, v1.2
 aggressive 70%, minimax 70%, lookahead 65%, greedy 62%, cautious 61%, erratic 53%; pilots lookahead 42%, greedy
