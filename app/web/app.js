@@ -324,7 +324,7 @@ function renderSpeedTiers() {
       <td>${tag[r.who]}</td>
       <td class="num muted">${r.usage != null ? r.usage + '%' : ''}</td></tr>`).join('')}
     </table>
-    <p class="muted small">Level 50 Speed with each set: your and their sheets, the most common spread for the rest. Megas show their Mega Speed, which counts from the turn they Mega Evolve. ${mode === 'tr' ? 'Trick Room: slowest moves first.' : mode === 'tw-mine' ? 'Tailwind doubles your side.' : mode === 'tw-opp' ? "Tailwind doubles their side (and the metagame's)." : ''} Ties are random.</p>` : '<p class="muted small">Paste a team to see speed tiers.</p>';
+    <p class="muted small">Level 50 Speed with each set: your and their sheets, the most common spread for the rest. Megas show their Mega Speed, which counts from the turn they Mega Evolve. ${mode === 'tr' ? 'Trick Room: slowest moves first.' : mode === 'tw-mine' ? 'Tailwind doubles your side.' : mode === 'tw-opp' ? "Tailwind doubles their side (and the metagame's)." : ''} Ties are random.</p>` : '<p class="muted small">Paste a team to see speed tiers</p>';
 }
 
 /* ---------------- opponent notes ---------------- */
@@ -536,7 +536,7 @@ async function reviewPlayer() {
     ${historyLine}
     ${mistakes ? `<h3>What to work on</h3>
     <table><tr><th>Pattern</th><th class="num">Times</th><th class="num">Cost</th><th>Examples</th></tr>${mistakes}</table>
-    <p class="muted small">From the Inaccuracies, Mistakes and Blunders, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No inaccuracies or worse in these games.</p>'}
+    <p class="muted small">From the Inaccuracies, Mistakes and Blunders, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No inaccuracies or worse in these games</p>'}
     ${worst ? `<h3>Costliest turns</h3>
     <table><tr><th>Game</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th></th></tr>${worst}</table>` : ''}
     <h3>Games</h3>
@@ -604,7 +604,7 @@ function renderReplay() {
       <button id="replay-note" title="Log this game's leads and brought Pokémon in your notes on ${esc(r.players[1 - me] || 'the opponent')}'s team">Save to notes on ${esc(r.players[1 - me] || 'opponent')}'s team</button>
     </div>
     <div class="two-col small">
-      <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out.</span>'}</div>
+      <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out</span>'}</div>
       <div><details><summary><b>What was played on turn ${k}</b> <span class="muted">(spoiler: compare with the engine)</span></summary>
         <p><b>${name(me)}</b><br>${played(t.actions[me])}</p><p><b>${name(1 - me)}</b><br>${played(t.actions[1 - me])}</p></details></div>
     </div>`;
@@ -646,7 +646,7 @@ function evalGraph(r) {
     `<circle class="eg-dot g-dot-${p.t.grade}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/><text class="eg-sym" x="${X(p.x)}" y="${Y(p.y) - 9}" text-anchor="middle">${GRADES[p.t.grade].sym}</text>`).join('');
   const endMark = end ? `<circle class="eg-end" cx="${X(end.x)}" cy="${Y(end.y)}" r="4"/><text class="eg-axis" x="${X(end.x) + 7}" y="${Y(end.y) + 4}">${r.won ? 'won' : 'lost'}</text>` : '';
   return `<div class="eval-graph" data-maxx="${maxX}">
-    <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Position score by turn for ${esc(r.player)}; the table below lists every value.">
+    <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Position score by turn for ${esc(r.player)}; the table below lists every value">
       ${grid}
       <line class="eg-even" x1="${L}" x2="${W - R}" y1="${Y(50)}" y2="${Y(50)}"/><text class="eg-axis eg-even-label" x="${W - R + 6}" y="${Y(50) + 4}">even</text>
       <path class="eg-area" d="${area}"/><path class="eg-line" d="${line}"/>
@@ -1071,7 +1071,7 @@ const previewCallout = (best, win) => `<div class="callout">
 
 /** The one-on-one matchup heat table (both engines' preview cards). */
 function matchupDetails(t) {
-  const heat = v => { const g = Math.round(120 * (v + 1) / 2); return `background: hsla(${g}, 60%, 38%, ${0.25 + Math.abs(v) * 0.5})`; };
+  const heat = v => `background: color-mix(in srgb, var(${v >= 0 ? '--good' : '--bad'}) ${Math.round(6 + Math.min(1, Math.abs(v)) * 44)}%, var(--panel))`;
   return `<details open><summary>One-on-one matchups (your damage → their HP / their damage → your HP)</summary>
       <div class="scroll-x"><table class="heat"><tr><th class="corner"></th>${t.theirs.map(n => `<th>${showdownSprite(n)}<span>${esc(n)}</span></th>`).join('')}</tr>
       ${t.mine.map((n, i) => `<tr><th class="row-head" title="${esc(n)}"><span class="pk">${showdownSprite(n)}<span>${esc(n)}</span></span></th>${t.theirs.map((_, j) => `<td style="${heat(t.m[i][j])}" title="${esc(t.myBest[i][j])} / ${esc(t.theirBest[j][i])}">${t.myDmg[i][j]}%<span class="sep">/</span>${t.theirDmg[j][i]}%</td>`).join('')}</tr>`).join('')}
@@ -1228,7 +1228,7 @@ function startBoard(pick, oppPick) {
 const fmt = () => S.formats.find(f => f.id === S.format) || {};
 
 /** HP slider colour, as in the games: green above half, yellow above a fifth, red below. */
-const hpColor = hp => hp > 50 ? '#2fb67c' : hp > 20 ? '#d6a22a' : '#e5534b';
+const hpColor = hp => hp > 50 ? 'var(--good)' : hp > 20 ? 'var(--warn)' : 'var(--bad)';
 
 function monCard(side, m, i) {
   const summ = (side === 'mine' ? S.my.summaries : S.opp.summaries)[m.idx] || {};
@@ -1435,7 +1435,7 @@ async function openPlayPanel() {
   S.play = { opts, seed: 1, switches: [], oppPick: null, grading: null };
   box.innerHTML = `<div class="play-grid">
       <label>Your play ${select('play-mine', opts.mine, pickIdx(opts.mine, last?.mine))}</label>
-      <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp)).replace('>', `><option value="engine" ${S.practice ? 'selected' : ''}>🎲 Engine picks (hidden until played)</option>`)}</label>
+      <label>Their reply ${select('play-opp', opts.opp, pickIdx(opts.opp, last?.opp)).replace('>', `><option value="engine" ${S.practice ? 'selected' : ''}>Engine picks (hidden until played)</option>`)}</label>
     </div>
     <div class="row"><button class="primary" id="play-go">Play this turn</button>
       <label class="checkbox" title="The engine ranks this board as you play and grades your play, like the game review"><input type="checkbox" id="play-coach" ${S.coach ? 'checked' : ''}> Grade my play</label>
@@ -1727,7 +1727,7 @@ function renderReport(r) {
     </div>
     <div><h3>Damage <span class="muted small">(after current boosts, field and effects; ${S.reportCrit ? 'every hit a critical hit' : 'no crits'})</span>
       <label class="small crit-toggle"><input type="checkbox" id="report-crit"${S.reportCrit ? ' checked' : ''}> Crits</label></h3>
-      <div class="calc-blocks">${blocks.join('') || '<p class="muted">No damaging moves on the field.</p>'}</div>
+      <div class="calc-blocks">${blocks.join('') || '<p class="muted">No damaging moves on the field</p>'}</div>
       ${switches ? `<h3>Switch-ins <span class="muted small">(the strongest hit each benched Pokémon would take from each attacker on the field)</span></h3><div class="calc-blocks">${switches}</div>` : ''}
     </div>
   </div>`;
@@ -1978,7 +1978,7 @@ async function rustPreview() {
         ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
         ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td></tr>`).join('')}
         </table>
-        <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available.</p>'}
+        <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
       </div>
     </div>
     ${matchupDetails(pos.table)}
