@@ -832,3 +832,11 @@ See the log at the end of this file.
     positions. Most of the gain is already in hand by 2 s. Getting more would mean pondering at team preview or
     more threads per battle; at under half a point of win rate at best, that isn't worth the code or the ladder
     machine's cores (4, shared by 4-6 battles and the integrator's builds). Not built.
+  - The human model retrained on v1.2's whole campaign (Dec 21, after the turn-1 tests): 2,549 ladder games, twice
+    v1.3's, the same settings and the same hash split, so v1.3's validated model (`human_policy_v13l.json`) never saw
+    the 532 held-out games either. It predicts them better: log loss 1.5989 against 1.6127, top-1 39.5% against
+    38.8% (5,572 choices; no worse on the review set, 1.6712 against 1.6735). It doesn't play better: on our 2,491
+    positions in those games, judged against the real reply with playouts to the end, 0.5051 against 0.5069,
+    -0.0018 [-0.0068, +0.0032]. A better guess at what people do no longer moves the engine's choice: the choices
+    it changes are near-ties. Not shipped; no v1.3.1. (Recipe: `lad5/build.sh` and `fit.sh` in the session cache;
+    the Taoka and Garchomp-Z lists from `teams/added/` need their `#` lines stripped for `fill_closed.js`.)
