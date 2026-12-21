@@ -273,6 +273,22 @@ pub struct QuickPlayer {
     pub samples: u32,
 }
 
+/// `side`'s value of the turn by the quick player's matrix game (reduced candidates, `samples` simulations a pair):
+/// a turn-1 look that knows Tailwind, Trick Room, Fake Out and Protect, for a hundredth of a search's time.
+pub fn quick_value(b: &Battle, side: usize, samples: u32, rng: &mut Xoshiro) -> f32 {
+    let mine = super::reduced_candidates(b, side);
+    let theirs = super::reduced_candidates(b, 1 - side);
+    let (r, c) = (mine.len(), theirs.len());
+    let mut m = vec![0f32; r * c];
+    for i in 0..r {
+        for j in 0..c {
+            let v = super::value_pair(b, side, mine[i], theirs[j], samples, rng.next_u64());
+            m[i * c + j] = v;
+        }
+    }
+    super::nash::solve(&m, r, c, 300).value
+}
+
 impl Player for QuickPlayer {
     fn name(&self) -> String {
         format!("quick{}", self.samples)

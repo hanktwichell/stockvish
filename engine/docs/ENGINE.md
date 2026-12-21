@@ -917,3 +917,18 @@ See the log at the end of this file.
   `position.rs` locks a Choice item's user to it. With both, the gap is gone: Protect against attack +0.2 points
   [-0.3, +0.9] for us, -0.0 [-0.5, +0.5] for them, and the same for switches. Next: the value net and the human model
   (whose `repeat_move` input was always 0 in training) refit on re-ingested records, then judged against real replies.
+- Dec 21, **team preview can't see Tailwind** (a lead from the Teams agent). The two-Mega team is 1-12 against Mega
+  Gardevoir + Talonflame leads, all one repeat opponent, who led that pair in all 14 v1.3 games. Gale Wings Tailwind,
+  then Hyper Voice takes Dragapult and Mega Garchomp-Z before they move; the engine led those two into it six times.
+  The search isn't at fault: in five of those games it has the opponent at 93-99% at turn 1. Preview is. It scores
+  each pairing with greedy playouts of 3 turns, and the greedy player gives every status move 0.05, so there is no
+  Tailwind, Trick Room, Protect or redirection in it (nor can the opponent memory help: it changes how likely a lead
+  is, not what it's worth).
+  - `leadcheck` (new) scores estimates of a pairing against games played to the end from it (`search:20` on both
+    sides). Our two-Mega team into that lead pair, 55 random pairings of fours: truth 0.38, preview's playouts 0.51
+    (correlation 0.41), a short turn-1 search 0.45 (0.65). Dragapult + Garchomp: truth 0.00, preview 0.56 (2
+    pairings); Floette + Rillaboom: 0.67 and 0.39 (5).
+  - Random pairings of our 11 ladder teams (69): preview's playouts correlate 0.26 with the truth, the turn-1 search
+    0.45 (+0.20 [-0.06, +0.43], not settled). `player::quick_value`, the turn's matrix game over reduced candidates,
+    costs about a tenth of that search; a bigger sample with it is running. If it holds, the plan is a second stage
+    in `preview_search`: the likely cells re-scored with it, judged in games against v1.3's preview.
