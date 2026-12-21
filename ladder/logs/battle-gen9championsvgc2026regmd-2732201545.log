@@ -1,0 +1,132 @@
+|t:|1797827387
+|gametype|doubles
+|player|p1|Opponent|korrina-masters|1091
+|player|p2|Stockvishy|266|1055
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Blastoise, L50, M|
+|poke|p1|Maushold, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797827399
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Blastoise|Blastoise, L50, M|100/100
+|switch|p1b: Maushold|Maushold, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Blastoise|atk|1
+|-unboost|p1b: Maushold|atk|1
+|turn|1
+|
+|t:|1797827409
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Blastoise|Blastoise-Mega, L50, M
+|-mega|p1a: Blastoise|Blastoise|Blastoisinite
+|move|p1b: Maushold|Follow Me|p1b: Maushold
+|-singleturn|p1b: Maushold|move: Follow Me
+|move|p2a: Staraptor|Close Combat|p1b: Maushold
+|-supereffective|p1b: Maushold|1
+|-enditem|p1b: Maushold|Chople Berry|[eat]
+|-enditem|p1b: Maushold|Chople Berry|[weaken]
+|-damage|p1b: Maushold|29/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ninetales|Blizzard|p1a: Blastoise|[spread] p1a,p1b
+|-resisted|p1a: Blastoise|1
+|-damage|p1a: Blastoise|88/100
+|-damage|p1b: Maushold|0 fnt
+|faint|p1b: Maushold
+|move|p1a: Blastoise|Shell Smash|p1a: Blastoise
+|-unboost|p1a: Blastoise|def|1
+|-unboost|p1a: Blastoise|spd|1
+|-boost|p1a: Blastoise|atk|2
+|-boost|p1a: Blastoise|spa|2
+|-boost|p1a: Blastoise|spe|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797827429
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1797827433
+|move|p1b: Sneasler|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|170/189
+|move|p1a: Blastoise|Water Spout|p2b: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Staraptor|40/189
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|cant|p2a: Staraptor|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797827433
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797827451
+|move|p1a: Blastoise|Protect|p1a: Blastoise
+|-singleturn|p1a: Blastoise|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Blastoise
+|-activate|p1a: Blastoise|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797827463
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797827474
+|move|p2b: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Blastoise|Water Spout|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Blastoise
+|-damage|p1a: Blastoise|15/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797827487
+|move|p1a: Blastoise|Dark Pulse|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent

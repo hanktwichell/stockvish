@@ -1,0 +1,135 @@
+|t:|1797827528
+|gametype|doubles
+|player|p1|Opponent|102|1185
+|player|p2|Stockvishy|266|1075
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797827530
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|1
+|
+|t:|1797827535
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Milotic
+|-damage|p1b: Milotic|62/100
+|-damage|p2a: Staraptor|164/189|[from] Recoil
+|move|p1b: Milotic|Scald|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|-heal|p1b: Milotic|68/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797827540
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Staraptor|14/189
+|-damage|p2b: Glimmora|121/160
+|move|p2a: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|27/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Glimmora|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Milotic|Scald|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p1b: Milotic|33/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797827540
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797827545
+|move|p1a: Gholdengo|Make It Rain|p2b: Glimmora|[spread] p2a
+|-miss|p1a: Gholdengo|p2b: Glimmora
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|146/207
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Glimmora|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|upkeep
+|
+|t:|1797827545
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797827548
+|move|p1a: Rillaboom|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|108/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|cant|p2b: Glimmora|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|45/100
+|
+|-heal|p2b: Glimmora|118/160|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|51/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|158/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797827549
+|move|p1a: Rillaboom|Grassy Glide|p2b: Glimmora
+|-damage|p2b: Glimmora|46/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Glimmora|Sludge Bomb|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

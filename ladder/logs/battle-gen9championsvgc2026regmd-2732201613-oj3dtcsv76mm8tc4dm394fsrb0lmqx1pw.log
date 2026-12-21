@@ -1,0 +1,63 @@
+|t:|1797827402
+|gametype|doubles
+|player|p1|Opponent|170|1070
+|player|p2|Stockvishy|266|1055
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Noivern, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797827478
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|turn|1
+|
+|t:|1797827531
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Dragapult|Dragon Cheer|p1a: Salamence
+|-start|p1a: Salamence|move: Dragon Cheer
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Ninetales|Blizzard|p1b: Dragapult|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|2
+|-supereffective|p1b: Dragapult|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Dragapult|12/100
+|faint|p1a: Salamence
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dragapult|18/100|[from] item: Leftovers
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
