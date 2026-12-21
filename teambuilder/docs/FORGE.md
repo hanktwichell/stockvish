@@ -1,0 +1,156 @@
+# The forge: automated team improvement in the Engine
+
+`scripts/forge.mjs` (driver) and `src/forge.mjs` (everything that does not need the Engine) take a seed team or an archetype and a game budget. They return the best team they can confirm, a log of every candidate and game, and the team's fit and held-out results. They automate the manual process in `results/engine/chompz-summary.md` (screen, confirm, single swaps, held-out check), with fixes for what went wrong there.
+
+The Engine's `teameval` is the only rating used. The JS simulator in `src/` is never used for fitness.
+
+## How it works
+
+Each round starts from the current team (the incumbent) and has four steps.
+
+1. **Candidates from real data.** These are single changes to the incumbent (`neighborhood`). On the seed team they came to 63.
+   - **Moves.** Each member gets its 4 most used moves that it can learn, from `engine/data/usage.json`, using its Mega forme's entry when it holds its stone. Physical attacks are left out for special sets and special attacks for physical sets. A new move replaces a move of its own type (Draco Meteor → Dragon Pulse), and also the set's least used move.
+   - **Items.** The 3 most used items that the rest of the team does not already hold (Item Clause). A Mega keeps its stone. Choice items are only offered to sets with no status moves.
+   - **Abilities and spreads.** Abilities with at least 10% usage. The 2 most used spreads that fit the set's attack style. Also `spreadopt`'s best proposal, if it keeps the attacking stat and wins at least 3 more points of its 1v1 races.
+   - **Members.** The 8 species the team's members are most often played with (usage teammates). Each one is tried in two slots: in place of the member it shares the most types with, and in place of the member the rest of the team is least often played with.
+   - **Member sets.** A new member's set is the most typical real set in the pool. The pool is the 47 fit lists, `meta/sets-extra.txt`, our `teams/`, and Las Vegas (Dec 6). Nothing comes from `holdout-dec` or ladder lists. If that set's item clashes with the team, the item is swapped for the next most used free one. A species with no real set gets one built from usage data.
+   - **Legality.** Every candidate passes `validateTeam` (Reg M-D, Species and Item Clause, 32/66 stat points), with at most two Mega Stones on the team.
+2. **Race the singles (successive halving).** In each rung, every surviving candidate and the incumbent play the same number of games on one new seed, against the 47 fit lists only.
+   - `teameval` seeds each game by game number only. So every team in a batch meets the same opponent in game g, with the same battle seed.
+   - A candidate's score is its paired difference to the incumbent, summed over all its rungs and taken list by list. Within one list the games are paired, so the luck of which opponents were drawn cancels.
+   - The best third goes on to the next rung. The defaults are 47, 94 and 188 games.
+3. **Combinations.** These are for interactions (lesson 4).
+   - The forge takes the top 6 singles. It makes every compatible pair, and every compatible triple of the top 5. Two changes are incompatible if they touch the same move, item, spread or ability of one member, or if either replaces a member.
+   - The combinations and the top 3 singles race again on new seeds: 94 games, then 235.
+4. **Confirm on a new seed** (lesson 1). The top 3 finalists and the incumbent play 705 games each on a seed no step has used.
+   - The best finalist is adopted only if it beats the incumbent there by at least one standard error of the paired difference.
+   - Adoption uses only the confirm games. Selection games are never reused.
+   - If nothing passes, the search stops.
+
+**Next round.** The next round starts from the new incumbent. Changes that were cut in the first two rungs of an earlier round are not raced again.
+
+**Budget.** The confirm cost is reserved first. The singles race gets 55% of the rest, and the combinations get what remains. A rung that would go over budget plays fewer candidates.
+
+**Finals** (lessons 2 and 3). Every team in the chain of adopted teams, the seed, and any `--compare` teams play the same fresh seeds:
+- the 47 fit lists at search:20 (940 games);
+- the 47 fit lists at the strong setting (235 games). An earlier team in the chain replaces the last one only if it beats it here by one sd;
+- held-out lists, reported and never used for selection: `holdout-dec` and `ladder-repeat` at search:20 (380 games each), and the ladder Indeedee-F rebuild (`ladder-indeedee-rep`) at the strong setting (120 games).
+
+**Resume.** The run is deterministic given its Engine results. Every batch's matrix is written to `cache/` under its batch number, the teams, games, player and seed. A rerun of the same command replays every finished batch from disk in seconds and carries on from the first missing one. The floette run was killed and resumed twice this way.
+
+## How to run
+
+From `teambuilder/`:
+
+```
+ENGINE_BIN=/path/to/teameval ENGINE_DIR=/path/to/engine \
+  node scripts/forge.mjs --seed teams/floette-goodstuff.txt --name floette --budget 22000 --threads 4 \
+  --holdout holdout-dec,/abs/path/meta/ladder-repeat --compare teams/garchomp-z-floette.txt
+```
+
+**Seed team.** Use `--archetype "Floette-Mega, Incineroar, Rillaboom, ..."` in place of `--seed` to start from six species. Each species gets its most typical pool set.
+
+**Options:**
+- `--budget`: search games. Finals are extra: about 6,200 games for three teams.
+- `--rounds`: the most rounds to run.
+- `--rungs 47,94,188` and `--combo-rungs 94,235`: games per rung.
+- `--keep 0.333`: the share of candidates kept after each rung.
+- `--confirm-games 705` and `--min-z 1`: the confirm size and the bar for adoption.
+- `--final-games 940`, `--final-strong 235`, `--holdout-games 380` and `--holdout-strong-games 120`: the finals.
+- `--fit`, `--holdout` and `--holdout-strong`: list sets. Each is a folder under `meta/` or a path.
+- `--player` (default search:20) and `--strong`: the two players. The strong player also gets the v13 value net and human model through `VGC_EVAL_WEIGHTS` / `VGC_HUMAN`.
+- `--pool`: where real sets come from.
+- `--spreadopt 0`: turns off spreadopt's spread proposals.
+
+**Output** goes to `results/forge/<name>/`:
+- `progress.log`;
+- `log.tsv`: one row per team per batch, with stage, round, seed, player, lists, wins, games, win rate, ± and the paired difference to the incumbent with its ±;
+- `state.json`: rounds, confirms, the chain of adopted teams, finals, games used;
+- `teams/`: every candidate's paste;
+- `cache/`: the Engine matrices;
+- `report.md` and `best.txt`.
+
+**Speed.** On 4 cores, search:20 runs at about 0.37 s a game and the strong setting at about 1.5 s. Other heavy jobs must stay off the machine while it runs. Both players are time-based, so a busy CPU quietly plays weaker games.
+
+## The proof run: from Floette Goodstuff
+
+Run: `results/forge/floette/`, 22,000-game budget, search:20, threads 4.
+
+**Round 1** (13,254 games, 1.6 hours)
+- 63 singles. Mega Garchomp-Z → Life Orb Kingambit led every rung: +8.5, then +11.3 and +7.9 cumulative.
+- In the combinations, Kingambit plus a faster Sneasler spread led at +10.3 after 329 games.
+- **Confirm** (705 games, seed 500006): Kingambit alone 72.5 against the incumbent's 66.1, **+6.4 ± 1.7**. Adopted. The Sneasler combination confirmed at only +2.4 ± 1.7: a winner's curse of 8 points, caught.
+
+**Round 2** (8,366 games)
+- 59 singles on the Kingambit team, with the budget tight.
+- The best combination raced at +10.6 after 94 games and confirmed at **+0.6 ± 1.8**. That is below the bar, so the search stopped.
+
+**Finals.** Fresh seeds: every team below played the same games in each column. ± is one sd. "Forge − X" is the paired difference.
+
+| Team | 47 lists, search:20 (940) | 47 lists, strong (235) | holdout-dec (380) | ladder-repeat, search:20 (380) | ladder Indeedee-F, strong (120) | ladder Gardevoir, strong (150) |
+|---|---|---|---|---|---|---|
+| Floette Goodstuff (seed) | 62.1 ± 1.6 | 49.8 ± 3.3 | 65.8 ± 2.4 | 58.9 ± 2.5 | 36.7 ± 4.4 | 48.7 ± 4.1 |
+| **forge: Kingambit for Garchomp-Z** (`teams/forge-floette-kingambit.txt`) | **69.9 ± 1.5** | **58.7 ± 3.2** | **70.3 ± 2.3** | 60.8 ± 2.5 | 38.3 ± 4.4 | **62.7 ± 3.9** |
+| Manual result: `garchomp-z-floette` | 68.7 ± 1.5 | 54.9 ± 3.2 | 68.7 ± 2.4 | **65.0 ± 2.4** | **67.5 ± 4.3** | 6.0 ± 1.9 |
+| Forge − manual (paired) | +1.2 ± 2.0 | +3.8 ± 4.3 | +1.6 ± 3.0 | −4.2 ± 3.2 | −29.2 ± 6.2 | +56.7 ± 4.4 |
+| Forge − seed (paired) | +7.8 ± 2.0 | +8.9 ± 4.3 | +4.5 ± 3.0 | +1.8 ± 3.1 | +1.7 ± 6.3 | +14.0 ± 5.7 |
+
+**Breakdown on the 47 lists, search:20:**
+
+| Team | gauntlet | holdout | holdout-official | holdout-extra |
+|---|---|---|---|---|
+| forge | 81.5 | 68.8 | 55.3 | 65.0 |
+| garchomp-z-floette | 72.5 | 59.1 | 67.9 | 70.0 |
+| seed | 69.7 | 53.2 | 56.8 | 60.8 |
+
+The ladder Gardevoir column is a separate `engine-rate.mjs` run after the finals (`results/forge/floette/ladder-gardevoir-strong.*`): one list, `meta/ladder-gardevoir` from the main checkout, seed 9101. It is reported only and was never used for selection.
+
+**Did the confirmed gain hold up?**
+
+| Measure | Forge − seed |
+|---|---|
+| Confirm (705 games) | +6.4 ± 1.7 |
+| Finals, 47 lists, search:20 (fresh seed) | +7.8 ± 2.0 |
+| Finals, 47 lists, strong | +8.9 ± 4.3 |
+| Finals, holdout-dec | +4.5 ± 3.0 |
+
+All of the confirmed gain held on the 47 lists at both strengths, and most of it held on holdout-dec. The one adoption was the only change that passed its confirm.
+
+**Cost compared with the manual search:**
+
+| | Manual two-Mega search (`chompz-summary.md`) | Forge |
+|---|---|---|
+| Games to the final team | 35,626 on the 47 lists, plus 6,650 held-out (42,276 in total, 3.6 h) | 13,254 (round 1, 1.6 h); 21,620 with the round that found nothing more (2.4 h) |
+| Hand work | five rounds chosen by hand | none |
+| Starting point | 52 starting teams, including the Dragon Pulse line from the earlier single-Mega search | Floette Goodstuff only |
+
+## Verdict
+
+**On the 47 fit lists, the forge did as well or better with about a third of the games.**
+- At search:20, on the same fresh games, the forge's team is level with the manual result: 69.9 against 68.7, a difference of +1.2 ± 2.0.
+- Against the manual result's pooled 71.5 (2,350 games over three seeds), it is within the run-to-run swing. On these seeds, `garchomp-z-floette` itself scored 68.7.
+- At the strong setting the forge's team is ahead: +3.8 ± 4.3.
+- On holdout-dec it is level or slightly ahead: +1.6 ± 3.0.
+
+**Against the ladder's repeat opponents the results go both ways.**
+- On `ladder-repeat` (search:20) it is 4 points behind: −4.2 ± 3.2.
+- Against the Indeedee-F rebuild at the strong setting it is far behind: 38% against 68%. That matchup was barely moved from the seed (36.7%). The manual team's Dragon Pulse and Dragapult are what fix it in the simulator (`indeedee-summary.md`).
+- The 68% for `garchomp-z-floette` against the Indeedee-F rebuild is a simulator-only result. The ladder does not back it: that exact six is 1-5 against it on the ladder.
+- Against the ladder's Mega Gardevoir + Talonflame six at the strong setting, it is far ahead: 62.7% against 6.0%, with the seed at 48.7%. Here the simulator reproduces a known ladder weakness: `garchomp-z-floette` is 1-14 on the ladder when that opponent leads Gardevoir + Talonflame, because Tailwind lets Mega Gardevoir's Hyper Voice OHKO both Dragapult and Mega Garchomp-Z. The forge's team has neither of them.
+
+**So neither team dominates the other.** On the fit and holdout-dec lists they are level, with the forge's team slightly ahead. Against the ladder's repeat opponents they trade two big matchups. The forge's team is saved as a new alternative, `teams/forge-floette-kingambit.txt`, and no existing team file was changed. It is a one-Mega team: Life Orb Kingambit replaces Mega Garchomp-Z.
+
+## What did not work, and what to change
+
+- **Screens at 47 games are almost pure noise.**
+  - In round 1's first rung, the spread of the 63 paired differences (sd 8.1 points) was no wider than their noise (about 9).
+  - Dragon Pulse, which the manual search found, made the cut at rung 1. After rung 2 it ranked 8th of 21 (+6.4 cumulative) and missed the top 7 by under a point.
+  - Chople Berry screened at −8.5 and was cut at once.
+  - Successive halving with a hard one-third cut can lose real +3 to +5 changes. A confidence-based cut would help: keep everyone within one sd of the cut line. So would rung 1 at 94 games.
+- **Pairing helps less than hoped.**
+  - The paired sd of a difference at 940 games was 2.0, against about 2.1 unpaired. The shared opponent and battle seed remove the luck of the opponent draw, but games soon diverge.
+  - `teameval` reports only per-list totals, so a per-game paired test is not possible.
+- **Round 2 got too little budget.** Its singles race was cut to 3 candidates at rung 2, so round 2 was mostly a 47-game screen. A better rule: before a round starts, drop candidates by prior (usage share) until the full rung schedule fits.
+- **The ladder matchups are not in the fitness.** On the 47 lists Kingambit is clearly better than Mega Garchomp-Z. Against the ladder's Indeedee-F team it is clearly worse, and the 47 lists cannot see that. If ladder results matter, a ladder-weighted fit set (with `ladder-repeat` and its own held-out split) should be part of the fitness, at the strong setting.
+- **The member candidates are generic.** Usage teammates put Heatran, Kingambit, Raichu and Whimsicott at the top for almost any core. Dragapult, the manual search's best member, was never offered. A candidate source from real lists that share 3 or more members with the team would be more specific.
+- **An overlapping job spoiled one finals run.** The first finals run of the two ladder columns overlapped the ladder Gardevoir run, two Engine jobs on 4 cores. Those results were thrown away and both columns replayed on an idle machine; the numbers above are the clean ones. Don't run two Engine jobs at once.

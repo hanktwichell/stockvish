@@ -1,0 +1,66 @@
+{
+ "args": {
+  "seed": "teams/floette-goodstuff.txt",
+  "name": "floette",
+  "budget": "22000",
+  "rounds": "3",
+  "threads": "4",
+  "holdout": "holdout-dec,/home/user/vgc-engine/teambuilder/meta/ladder-repeat",
+  "final-strong": "235",
+  "compare": "teams/garchomp-z-floette.txt"
+ },
+ "budget": 22000,
+ "fit": [
+  "gauntlet",
+  "holdout",
+  "holdout-official",
+  "holdout-extra"
+ ],
+ "holdout": [
+  "holdout-dec",
+  "/home/user/vgc-engine/teambuilder/meta/ladder-repeat"
+ ],
+ "holdoutStrong": [
+  "ladder-indeedee-rep"
+ ],
+ "fast": "search:20",
+ "strong": "search:200:hp=0.9:max:p=480:te=5",
+ "strongEnv": {
+  "VGC_EVAL_WEIGHTS": "data/candidates/vnet_v13.json",
+  "VGC_HUMAN": "data/candidates/human_policy_v13f.json"
+ },
+ "rungs": [
+  47,
+  94,
+  188
+ ],
+ "comboRungs": [
+  94,
+  235
+ ],
+ "keep": 0.3333333333333333,
+ "confirm": 705,
+ "finalists": 3,
+ "comboTop": 6,
+ "minZ": 1,
+ "rounds": 3,
+ "finalGames": 940,
+ "finalStrong": 235,
+ "holdoutGames": 380,
+ "holdoutStrongGames": 120,
+ "threads": 4,
+ "seedBase": 500,
+ "compare": [
+  "teams/garchomp-z-floette.txt"
+ ],
+ "pool": [
+  "meta/gauntlet",
+  "meta/holdout",
+  "meta/holdout-official",
+  "meta/holdout-extra",
+  "meta/sets-extra.txt",
+  "teams",
+  "../engine/teams/real/lasvegas-regional-2026-12.txt"
+ ],
+ "spreadopt": true
+}
