@@ -1,0 +1,152 @@
+|t:|1797895371
+|gametype|doubles
+|player|p1|Stockvishy|266|1586
+|player|p2|Opponent|265|1728
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797895377
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1797895405
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Heatran|Earth Power|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|move|p1b: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|19/100
+|-unboost|p2a: Heatran|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797895417
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2b: Staraptor|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p2a: Heatran|Flash Cannon|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|113/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895419
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|3
+|
+|t:|1797895431
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p1b: Ninetales|Blizzard|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895431
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-status|p2a: Basculegion|psn
+|turn|4
+|
+|t:|1797895438
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Staraptor|Brave Bird|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2b: Staraptor|78/100|[from] Recoil
+|move|p2a: Basculegion|Last Respects|p1a: Ninetales
+|-damage|p1a: Ninetales|48/150
+|move|p1a: Ninetales|Blizzard|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Basculegion|79/100 psn
+|-damage|p2b: Staraptor|28/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Basculegion|67/100 psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797895438
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|5
+|
+|t:|1797895442
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p1a: Ninetales|Freeze-Dry|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|none
+|upkeep
+|
+|t:|1797895442
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-status|p2a: Regidrago|psn
+|turn|6
+|
+|t:|1797895445
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[miss]
+|-miss|p1a: Ninetales|p2a: Regidrago
+|move|p2a: Regidrago|Earth Power|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|win|Opponent

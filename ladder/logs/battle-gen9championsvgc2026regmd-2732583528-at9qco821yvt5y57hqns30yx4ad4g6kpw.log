@@ -1,0 +1,195 @@
+|t:|1797895267
+|gametype|doubles
+|player|p1|Opponent|169|1432
+|player|p2|Stockvishy|266|1563
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Meowscarada, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797895302
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p1b: Meowscarada|Meowscarada, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797895330
+|move|p1a: Grimmsnarl|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|151/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Meowscarada|U-turn|p2a: Ninetales
+|-start|p1b: Meowscarada|typechange|Bug|[from] ability: Protean
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|126/150
+|
+|t:|1797895340
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100|[from] U-turn
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|move|p2a: Ninetales|Blizzard|p1a: Grimmsnarl|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Grimmsnarl|52/100
+|-damage|p1b: Staraptor|5/100
+|cant|p2b: Glimmora|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797895363
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p1a: Grimmsnarl|Parting Shot|p2b: Glimmora
+|-unboost|p2b: Glimmora|atk|1
+|-unboost|p2b: Glimmora|spa|1
+|
+|t:|1797895367
+|switch|p1a: Meowscarada|Meowscarada, L50, M|100/100|[from] Parting Shot
+|-status|p1a: Meowscarada|psn
+|move|p2a: Ninetales|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Meowscarada|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Meowscarada|0 fnt
+|-damage|p1b: Heatran|92/100
+|faint|p1a: Meowscarada
+|move|p2b: Glimmora|Sludge Bomb|p1b: Heatran
+|-immune|p1b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|98/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797895370
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|52/100
+|-status|p1a: Grimmsnarl|psn
+|turn|3
+|
+|t:|1797895377
+|move|p1a: Grimmsnarl|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|142/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Ninetales|Blizzard|p1a: Grimmsnarl|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Grimmsnarl|7/100 psn
+|-damage|p1b: Heatran|90/100
+|-enditem|p1a: Grimmsnarl|Sitrus Berry|[eat]
+|-heal|p1a: Grimmsnarl|32/100 psn|[from] item: Sitrus Berry
+|cant|p2b: Glimmora|flinch
+|move|p1b: Heatran|Flash Cannon|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|95/100|[from] item: Leftovers
+|-damage|p1a: Grimmsnarl|20/100r psn|[from] psn
+|upkeep
+|
+|t:|1797895379
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Grimmsnarl|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|4
+|
+|t:|1797895391
+|switch|p1a: Staraptor|Staraptor, L50, F|5/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|38/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Glimmora|Power Gem|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Heatran|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797895405
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|20/100r psn
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|5
+|
+|t:|1797895413
+|move|p1a: Grimmsnarl|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|175/189
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|18/100
+|cant|p2a: Staraptor|flinch
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|62/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|99/150|[from] item: Sitrus Berry
+|
+|-weather|none
+|-heal|p1b: Heatran|24/100|[from] item: Leftovers
+|-damage|p1a: Grimmsnarl|7/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797895430
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Grimmsnarl|Parting Shot|p2b: Ceruledge
+|-unboost|p2b: Ceruledge|atk|1
+|-unboost|p2b: Ceruledge|spa|1
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p1b: Heatran|30/100|[from] item: Leftovers
+|-damage|p1a: Grimmsnarl|0 fnt|[from] psn
+|faint|p1a: Grimmsnarl
+|upkeep
+|turn|7
+|
+|t:|1797895449
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Heatran
+|
+|win|Stockvishy
