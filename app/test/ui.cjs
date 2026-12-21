@@ -94,7 +94,15 @@ async function waitForServer() {
     const sel = card.locator('select[data-fx=encoreMove]');
     const encored = await sel.locator('option').last().innerText();
     await sel.selectOption({ label: encored });
-    await page.click('#next-turn');
+    // Keyboard: N is Next turn, but not while a control has focus.
+    const turnAtKey = Number(await page.locator('#turn').inputValue());
+    await sel.press('n');
+    assert.equal(Number(await page.locator('#turn').inputValue()), turnAtKey, 'typing in a control is not a shortcut');
+    await page.evaluate(() => document.activeElement.blur());
+    await page.keyboard.press('n');
+    assert.equal(Number(await page.locator('#turn').inputValue()), turnAtKey + 1, 'N moves to the next turn');
+    const benchCard = page.locator('#board .side.me .bench .mon').first();
+    assert.equal(await benchCard.locator('[data-k=boost]').count(), 0, 'bench cards leave out stat changes');
     await page.click('#best-move');
     await page.waitForSelector('#move-results .card', { timeout: 240000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
