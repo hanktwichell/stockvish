@@ -719,3 +719,7 @@ See the log at the end of this file.
     change whom the engine attacks, and protecting as often as people do is worth the same. The equilibrium with
     no human prior is clearly worse against real people (as the minimax style's ladder record says); a lighter
     prior than 0.9 may be better. The arena's protect bonus is also neutral (+7, -9, +23 Elo at 0.01, 0.02, 0.04).
+  - The prior-weight sweep (same positions, a second run): against `hp=0.9`, `hp=0.8` +0.0002, `hp=0.7` +0.0004,
+    `hp=0.5` -0.0010, `hp=0.3` -0.0039 [-0.0079, +0.0001], `hp=0.5:sh=1` -0.0014. The first run's +0.0033 for
+    `hp=0.5` was noise (time-based search differs run to run). Flat from 0.5 to 0.9, worse below: v1.2's 0.9
+    stays, and nothing here makes a v1.3.
