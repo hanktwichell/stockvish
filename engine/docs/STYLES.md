@@ -21,6 +21,14 @@ simulator sweep: `--sim DIR`).
 | Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
 | Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
 
+Update, Dec 21, 19:40 UTC (3,908 games): the two-Mega team's minimax went 100-100 (-3.5 ±13.5) and aggressive
+111-84 (+4.5 ±13.2). Aggressive is the best of the four on both teams so far, but pooled over both it is 220-175,
++7.9 ±18.9 wins over expectation: z about 0.8, as likely luck as not, and the offline test of styles against real
+replies put it last (`ENGINE.md`). The other pooled styles: greedy +2.6, minimax -1.8, lookahead -3.4 (each ±19).
+No style is better than another yet, so none goes into a v1.3.x. With more games the two-Mega team's performance
+rating has come down from about 1,635 to about 1,590 (427-368 against an average of 1,565), against Floette
+Goodstuff's 1,568: the gap between the teams is now about 20 points, inside the noise.
+
 Update, Dec 21, 17:40 UTC (3,591 games): the two-Mega team (Mega Floette + Mega Garchomp-Z, Dragapult) on v1.3,
 by wins over expectation: greedy 113-87 (+1.6 ±13.3, the account's high of 1,844), lookahead 103-97 (-1.4 ±13.3),
 minimax 42-36 so far (-0.3 ±8.3). Again every style is at its expectation. As a team, against the account's
