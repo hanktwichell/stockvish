@@ -3,215 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stockvish · VGC engine</title>
-<meta name="description" content="Stockvish is an engine for Pokémon VGC doubles: team building, team preview, best move and game review.">
+<title>Stockvish, a chess engine that plays Pokémon doubles</title>
+<meta name="description" content="Stockvish is an engine for Pokémon VGC doubles. It finds teams, picks the four to bring, solves the turn in front of you and grades your games afterwards.">
 <link rel="icon" type="image/png" sizes="32x32" href="app/web/img/icon-32.png">
 <link rel="apple-touch-icon" href="app/web/img/icon-180.png">
+<link rel="stylesheet" href="app/web/brand.css">
 <style>
-  :root {
-    --bg: #0f1419; --panel: #171e26; --panel-2: #1e2731; --line: #2b3643;
-    --text: #e6edf3; --muted: #8b98a7; --blue: #7cc4ec; --red: #e0505a; --good: #2fb67c;
-    --radius: 12px;
-  }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--blue); }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.55 var(--body); }
+  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible, pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(24px, 4vw); }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -.02em; font-weight: 600; }
+  p { margin: 0; text-wrap: pretty; }
 
-  header.top { border-bottom: 1px solid var(--line); background: #0b1015; }
-  header.top .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
-  .brand img { width: 36px; height: 36px; }
-  .wordmark { font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1; color: #f2f6fa; }
-  .wordmark b { font-weight: 800; background: linear-gradient(90deg, var(--blue), var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tagline { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--blue); font-weight: 600; align-self: flex-end; padding-bottom: 18px; }
-  nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--text); }
+  /* The first screen: the claim, and a real position to back it */
+  .hero { background: var(--head); color: var(--head-text); overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 80px); padding-block: clamp(32px, 5vw, 72px) clamp(32px, 4vw, 60px); }
+  .hero h1 { font-size: clamp(38px, 4.1vw, 58px); line-height: 1.02; letter-spacing: -.03em; font-weight: 600; }
+  .hero .lede { font-size: clamp(18px, 1.5vw, 21px); color: #d9e4d9; max-width: 34em; margin: 28px 0 32px; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .go a { color: var(--head-text); font-weight: 600; }
+  .go .main { background: var(--square-2); color: #15261f; text-decoration: none; padding: 13px 24px; border-radius: 4px; }
+  .go .main:hover { background: #fffbe0; }
+  .go a:focus-visible, .diagram a:focus-visible { outline-color: var(--square-2); }
 
-  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
-  .hero h1 { font-size: 46px; line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; }
-  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--blue), var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p.lede { font-size: 19px; color: #c5d0db; margin: 0 0 28px; max-width: 36em; }
-  .hero .art { justify-self: center; position: relative; }
-  .hero .art img { width: min(320px, 70vw); border-radius: 28%; box-shadow: 0 30px 80px rgba(0,0,0,.5); display: block; }
-  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
-  .btn.primary { background: var(--blue); color: #08121a; border-color: var(--blue); }
-  .btn:hover { filter: brightness(1.1); }
+  .diagram { margin: 0; }
+  .diagram { container-type: inline-size; }
+  .position { display: grid; grid-template-columns: 22px minmax(0, 1fr); }
+  .position > * { --sq: calc((100cqw - 22px) / 6); --sq: round(down, (100cqw - 22px) / 6, 1px); height: calc(4 * var(--sq)); }
+  .eval { position: relative; background: #a93440; border-radius: 3px 0 0 3px; overflow: hidden; }
+  .eval i { position: absolute; inset: auto 0 0; height: 60%; background: #9fd0ec; }
+  .squares { position: relative; }
+  /* the board runs off the right edge of the page */
+  .squares::before { content: ""; position: absolute; inset: 0 -100vw 0 0; background: repeating-conic-gradient(var(--square) 0 25%, var(--square-2) 0 50%) 0 0 / calc(2 * var(--sq)) calc(2 * var(--sq)); }
+  .mon { position: absolute; width: var(--sq); height: var(--sq); left: calc(var(--x) * var(--sq)); top: calc(var(--y) * var(--sq)); }
+  .mon img { position: absolute; width: 150%; max-width: none; height: auto; left: -25%; bottom: 4%; }
+  .mon span { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #15261f; color: #fff; font: 600 14px/1 var(--body); padding: 4px 7px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+  .diagram figcaption { color: #d9e4d9; font-size: 17px; line-height: 1.5; padding-top: 18px; max-width: 38em; }
+  .diagram figcaption b { color: #fff; font-weight: 600; }
+  .diagram figcaption a { color: inherit; white-space: nowrap; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 72px; }
-  .stat { background: var(--panel); padding: 20px 20px 18px; }
-  .stat .n { font-size: 30px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .stat .l { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px; }
+  /* When you would open it */
+  .when { padding-block: clamp(56px, 8vw, 112px); }
+  .when h2 { max-width: 16em; margin-bottom: 36px; }
+  .when dl { margin: 0; border-top: 2px solid var(--text); }
+  .when dl > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2.4fr); gap: 6px 40px; padding: 24px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .when dt { font: 600 23px/1.25 var(--display); letter-spacing: -.01em; }
+  .when dd { margin: 0; }
+  .when dd:last-child { font-weight: 600; }
 
-  section { margin-bottom: 72px; }
-  h2 { font-size: 28px; letter-spacing: -.015em; margin: 0 0 8px; }
-  .sub { color: var(--muted); margin: 0 0 28px; max-width: 46em; }
+  /* The ladder record */
+  .ladder { background: var(--band); }
+  .ladder .wrap { padding-block: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
+  .ladder h2 { font-size: clamp(34px, 5vw, 68px); line-height: 1.05; font-variant-numeric: lining-nums; }
+  .ladder p + p { margin-top: 14px; }
 
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px; display: flex; flex-direction: column; }
-  .card .kicker { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
-  .card.engine .kicker { color: var(--red); }
-  .card.app .kicker { color: var(--blue); }
-  .card.teams .kicker { color: var(--good); }
-  .card h3 { font-size: 20px; margin: 0 0 10px; }
-  .card p { color: #c5d0db; margin: 0 0 14px; font-size: 15px; }
-  .card ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
-  .card ul li { margin: 3px 0; }
-  .card .go { margin-top: auto; display: flex; gap: 14px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
-  .card .go a { text-decoration: none; }
-  .card .go a:hover { text-decoration: underline; }
-  .card .folder { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  /* What was measured */
+  .measured { padding-block: clamp(56px, 8vw, 104px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); }
+  .measured > div > p { margin-top: 16px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; }
+  .measured th { text-align: right; font: 600 27px/1.2 var(--display); white-space: nowrap; padding: 15px 28px 15px 0; vertical-align: baseline; width: 1%; font-variant-numeric: lining-nums; }
+  .measured td { padding: 15px 0; vertical-align: baseline; }
+  .measured tr { border-bottom: 1px solid var(--line); }
+  .measured tr:first-child { border-top: 1px solid var(--line); }
 
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
-  .step { border-top: 2px solid var(--line); padding-top: 14px; }
-  .step::before { counter-increment: step; content: counter(step); display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--panel-2); color: var(--blue); font-weight: 700; text-align: center; line-height: 26px; font-size: 14px; margin-bottom: 10px; }
-  .step h4 { margin: 0 0 6px; font-size: 16px; }
-  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  /* The source, and running it */
+  .source { padding-block: 0 clamp(48px, 6vw, 88px); }
+  .source .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); margin-top: 32px; }
+  .source h3 { font: 600 20px/1.3 var(--display); margin-bottom: 6px; }
+  .source .two p { max-width: 34em; }
+  pre { font: 15px/1.65 var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; margin: 16px 0; overflow-x: auto; }
+  pre span { color: var(--muted); }
+  code { font: .88em var(--mono); }
 
-  .run { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  pre { background: #0b1015; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 0; overflow-x: auto; color: #d4dde6; line-height: 1.6; }
-  pre .c { color: #6b7886; }
-  .run h4 { margin: 0 0 10px; font-size: 16px; }
-  .run p { color: var(--muted); font-size: 14.5px; margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  footer .wrap { padding-block: 28px 48px; display: grid; gap: 8px; }
+  footer a { color: inherit; }
+  footer p { max-width: 62em; }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding: 44px 0 40px; gap: 32px; }
-    .hero .art { order: -1; justify-self: start; }
-    .hero .art img { width: 132px; }
-    .hero h1 { font-size: 34px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .cards, .run { grid-template-columns: 1fr; }
-    .flow { grid-template-columns: repeat(2, 1fr); }
-    nav { gap: 14px; font-size: 14px; }
-    .tagline { display: none; }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .when dl > div { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+    .ladder .wrap, .measured, .source .two { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 480px) { nav a.hide-sm { display: none; } .flow { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .measured th, .measured td { display: block; width: auto; text-align: left; padding: 14px 0 0; }
+    .measured td { padding: 2px 0 14px; }
+    .mon span { font-size: 12px; padding: 3px 5px; }
+    .go a { padding-block: 10px; }
+  }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./">
-      <img src="app/web/img/dracovish.png" alt="">
-      <span class="wordmark">Stock<b>vish</b></span>
-    </a>
-    <span class="tagline">VGC engine</span>
-    <nav>
+<header class="site-head">
+  <div class="in">
+    <a class="home" href="./"><img src="app/web/img/dracovish.png" alt="">Stockvish</a>
+    <nav aria-label="Stockvish">
       <a href="app/">App</a>
       <a href="review/">Game review</a>
       <a href="teams/">Team ratings</a>
       <a href="ladder/">Ladder</a>
-      <a class="hide-sm" href="https://github.com/hanktwichell/stockvish">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>A chess engine that plays Pokémon doubles</h1>
+        <p class="lede">Stockvish reads a VGC turn the way Stockfish reads a chess position, except that here both players move at once. It gives you the best play and the four to bring, and shows where your last game got away.</p>
+        <p class="go"><a class="main" href="app/">Open the app</a><a href="review/">Review a game you played</a></p>
+      </div>
+      <figure class="diagram">
+        <div class="position">
+          <div class="eval" role="img" aria-label="Player 1, at the bottom, has a 60% chance to win"><i></i></div>
+          <div class="squares">
+            <div class="mon" style="--x:1;--y:0.3"><img src="img/sneasler.webp" width="192" height="192" alt="Sneasler"><span>2% HP</span></div>
+            <div class="mon" style="--x:3.6;--y:0.3"><img src="img/salamence-mega.webp" width="192" height="192" alt="Mega Salamence"><span>100% HP</span></div>
+            <div class="mon" style="--x:1.6;--y:2.5"><img src="img/rillaboom.webp" width="192" height="192" alt="Rillaboom"><span>4% HP</span></div>
+            <div class="mon" style="--x:4.3;--y:2.5"><img src="img/volcarona.webp" width="192" height="192" alt="Volcarona"><span>100% HP</span></div>
+          </div>
+        </div>
+        <figcaption><b>Turn 3 of a rated game.</b> The top player chose Protect and Hyper Voice. Stockvish wanted Gunk Shot into Volcarona, with Salamence switching out for Heatran. The difference was 24 points of win chance. <a href="review/">Go through the whole game</a></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="when wrap" aria-labelledby="when-h">
+    <h2 id="when-h">Four moments you might want a second opinion</h2>
+    <dl>
+      <div>
+        <dt>You need a team</dt>
+        <dd>The Team Finder builds around the Pokémon you like, for every VGC regulation since 2024, and plays simulated games to rank what it finds. The ratings page scores our own teams beside 17 lists from real events.</dd>
+        <dd><a href="teams/">See the team ratings</a></dd>
+      </div>
+      <div>
+        <dt>You’re at team preview</dt>
+        <dd>Give it both sixes. It weighs every four and every lead against every answer, then says what to bring and what they will probably bring.</dd>
+        <dd><a href="app/">Open the app</a></dd>
+      </div>
+      <div>
+        <dt>You’re stuck on a turn</dt>
+        <dd>Set up the board and ask. Damage and speed update as you type. Sets you can’t see are filled in from usage data and narrowed by whatever has been revealed.</dd>
+        <dd><a href="app/">Open the app</a></dd>
+      </div>
+      <div>
+        <dt>You lost and want to know why</dt>
+        <dd>Paste the Showdown log. Every turn gets a win chance, every blunder gets marked, and the move it preferred is written next to yours. The review runs in your browser and nothing is uploaded.</dd>
+        <dd><a href="review/">Review a game</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="ladder" aria-labelledby="ladder-h">
+    <div class="wrap">
+      <h2 id="ladder-h"><span id="wins">2,091</span> wins and <span id="losses">1,983</span> losses on the Showdown ladder</h2>
+      <div>
+        <p>That is Stockvish against real opponents, under the names Stockvish 1.0 and Stockvishy. The count includes the experiments that went badly.</p>
+        <p>Every game is saved with its replay, so you can check any of them. <a href="ladder/">Look through the games</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="measured wrap" aria-labelledby="measured-h">
     <div>
-      <h1>A chess engine's brain for <em>Pokémon VGC</em>.</h1>
-      <p class="lede">Stockvish plays doubles the way Stockfish plays chess. It searches the turn as a simultaneous-move game, values positions with a trained network and tells you the best move, the best four to bring and the best team for the format.</p>
-      <div class="ctas">
-        <a class="btn primary" href="app/">Open the app</a>
-        <a class="btn" href="review/">Review a game in your browser</a>
-        <a class="btn" href="teams/">See the team ratings</a>
-      </div>
+      <h2 id="measured-h">What we’ve measured so far</h2>
+      <p>The first number matters most. Advice from a simulator is only as good as the simulator.</p>
     </div>
-    <div class="art"><img src="app/web/img/icon-512.png" alt="Stockvish icon: Dracovish beside a chess engine's eval bar"></div>
-  </div>
-
-  <div class="stats" aria-label="Engine numbers">
-    <div class="stat"><div class="n">99.98%</div><div class="l">of 12,000 random-choice test games played identically to Pokémon Showdown's Champions simulator</div></div>
-    <div class="stat"><div class="n">~9,000</div><div class="l">self-play games a second on the Rust simulator</div></div>
-    <div class="stat"><div class="n">92.5%</div><div class="l">wins against a heuristic bot in simulated games, with real tournament teams</div></div>
-    <div class="stat"><div class="n">~70,000</div><div class="l">public Showdown games between people, studied to model how players choose</div></div>
-  </div>
-
-  <section id="projects">
-    <h2>Three parts, one engine</h2>
-    <p class="sub">Stockvish is built as three projects in one repository. The engine thinks, the app is where you use it, and the team lab scouts the metagame and stress-tests teams against real tournament lists.</p>
-    <div class="cards">
-      <div class="card engine">
-        <div class="kicker">The brain</div>
-        <div class="folder">engine/</div>
-        <h3>Stockvish Engine</h3>
-        <p>A doubles simulator in Rust, checked game for game against Showdown, with search on top.</p>
-        <ul>
-          <li>Nash equilibrium per turn, with two-turn lookahead</li>
-          <li>Value network trained on self-play</li>
-          <li>Closed team sheets from usage priors</li>
-          <li>Game review compiled to WebAssembly</li>
-        </ul>
-        <div class="go"><a href="review/">Open game review →</a><a href="https://github.com/hanktwichell/stockvish/tree/main/engine">Code</a></div>
-      </div>
-      <div class="card app">
-        <div class="kicker">The app</div>
-        <div class="folder">app/</div>
-        <h3>Stockvish App</h3>
-        <p>Where you use it: from team building to the turn you're stuck on.</p>
-        <ul>
-          <li>Team Finder for every VGC regulation since 2024</li>
-          <li>Bring-4 and lead advice at team preview</li>
-          <li>Battle Assistant with a live damage & speed panel</li>
-          <li>Replay import, game review and player review</li>
-        </ul>
-        <div class="go"><a href="app/">Open the app →</a><a href="#run">Run it locally</a><a href="https://github.com/hanktwichell/stockvish/tree/main/app">Code</a></div>
-      </div>
-      <div class="card teams">
-        <div class="kicker">The scout</div>
-        <div class="folder">teambuilder/</div>
-        <h3>Stockvish Teams</h3>
-        <p>Teams built, tuned and rated against what people actually bring.</p>
-        <ul>
-          <li>Champions damage calc and spread optimizer</li>
-          <li>Tournaments against 17 real event lists</li>
-          <li>Holdout tests on lists nothing was tuned on</li>
-          <li>Meta forecast for the next event</li>
-        </ul>
-        <div class="go"><a href="teams/">See the ratings →</a><a href="https://github.com/hanktwichell/stockvish/tree/main/teambuilder">Code</a></div>
-      </div>
-    </div>
+    <table>
+      <tr><th scope="row">99.98%</th><td>of 12,000 random test games played out exactly as they do in Pokémon Showdown’s Champions simulator</td></tr>
+      <tr><th scope="row">92.5%</th><td>of simulated games won against a rule-based bot, both sides using real tournament teams</td></tr>
+      <tr><th scope="row">~70,000</th><td>public Showdown games studied to learn what people really click</td></tr>
+      <tr><th scope="row">~9,000</th><td>games a second when the engine practises against itself</td></tr>
+    </table>
   </section>
 
-  <section id="how">
-    <h2>From team sheet to turn 10</h2>
-    <p class="sub">How the parts work together on a game.</p>
-    <div class="flow">
-      <div class="step"><h4>Build</h4><p>Teams are found and their spreads tuned against the current metagame, then rated in simulated tournaments.</p></div>
-      <div class="step"><h4>Preview</h4><p>Against a specific six, a matrix game over every bring-4 and lead picks yours and predicts theirs.</p></div>
-      <div class="step"><h4>Play</h4><p>Each turn is solved as a simultaneous-move game. Unknown sets are filled in from usage data and narrowed by what's been revealed.</p></div>
-      <div class="step"><h4>Review</h4><p>Afterwards every turn is graded, from Best to Blunder, with the swing turns marked on an eval graph.</p></div>
-    </div>
-  </section>
-
-  <section id="run">
-    <h2>Run it yourself</h2>
-    <p class="sub">The app, game review and team ratings run right here on this site. To run them on your own machine:</p>
-    <div class="run">
+  <section class="source wrap" id="run" aria-labelledby="run-h">
+    <h2 id="run-h">Run it on your own machine</h2>
+    <div class="two">
       <div>
-        <h4>The app</h4>
-<pre><span class="c"># Node.js 22.18+ and git</span>
-git clone https://github.com/hanktwichell/stockvish
+        <h3>The app</h3>
+        <p>You need git and Node.js 22.18 or newer. The install also builds the Showdown simulator, which takes two or three minutes.</p>
+<pre tabindex="0">git clone https://github.com/hanktwichell/stockvish
 cd stockvish/app
-npm install   <span class="c"># builds the Showdown simulator, ~2-3 min</span>
-npm start     <span class="c"># http://localhost:3000</span></pre>
-        <p>In Chrome or Edge you can install it as a desktop app from the address bar.</p>
+npm install
+npm start   <span># then open http://localhost:3000</span></pre>
+        <p>Chrome and Edge can also install it as a desktop app from the address bar.</p>
       </div>
       <div>
-        <h4>The engine</h4>
-<pre><span class="c"># Rust toolchain</span>
-cd stockvish/engine
+        <h3>The engine by itself</h3>
+        <p>You need the Rust toolchain. The engine speaks a plain text protocol, described in <a href="https://github.com/hanktwichell/stockvish/blob/main/engine/docs/ENGINE.md">its documentation</a>.</p>
+<pre tabindex="0">cd stockvish/engine
 cargo build --release
-./target/release/engine   <span class="c"># text protocol</span></pre>
-        <p>Protocol, players and measurements are in <a href="https://github.com/hanktwichell/stockvish/blob/main/engine/docs/ENGINE.md">engine/docs/ENGINE.md</a>.</p>
+./target/release/engine</pre>
+        <p>All of it is <a href="https://github.com/hanktwichell/stockvish">on GitHub</a>: <a href="https://github.com/hanktwichell/stockvish/tree/main/engine">the engine</a>, <a href="https://github.com/hanktwichell/stockvish/tree/main/app">the app</a> and <a href="https://github.com/hanktwichell/stockvish/tree/main/teambuilder">the team lab</a>.</p>
       </div>
     </div>
   </section>
@@ -219,10 +209,28 @@ cargo build --release
 
 <footer>
   <div class="wrap">
-    <span>Stockvish · an engine for Pokémon VGC doubles. Battle mechanics follow <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a>; usage data from <a href="https://www.smogon.com/stats/">Smogon</a>.</span>
-    <span>Pokémon is © Nintendo, Creatures Inc. and GAME FREAK. This is a fan project, not affiliated with them.</span>
+    <p>Battle mechanics follow <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a>. Usage data comes from <a href="https://www.smogon.com/stats/">Smogon</a>.</p>
+    <p>Pokémon is © Nintendo, Creatures Inc. and GAME FREAK. Stockvish is a fan project and is not affiliated with them.</p>
   </div>
 </footer>
 
+<script>
+// Keep the ladder record current: it is in the first lines of ladder/RESULTS.md, so read those and stop.
+fetch('ladder/RESULTS.md').then(async r => {
+  if (!r.ok) return;
+  const reader = r.body.getReader(), text = new TextDecoder();
+  let head = '', m = null;
+  while (!m && head.length < 8000) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    head += text.decode(value, { stream: true });
+    m = /\*\*Record: (\d+)-(\d+)\*\*/.exec(head);
+  }
+  reader.cancel();
+  if (!m) return;
+  document.getElementById('wins').textContent = (+m[1]).toLocaleString('en-US');
+  document.getElementById('losses').textContent = (+m[2]).toLocaleString('en-US');
+}).catch(() => { /* the numbers in the page stay */ });
+</script>
 </body>
 </html>

@@ -1,0 +1,105 @@
+|t:|1797889887
+|gametype|doubles
+|player|p1|Stockvishy|266|1608
+|player|p2|Opponent|169|1765
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797889893
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|165/165
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1797889899
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|1/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Dragapult|1
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Dragapult|159/165
+|-damage|p1b: Garchomp|181/183
+|move|p1a: Dragapult|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|3/100
+|-unboost|p1a: Dragapult|spa|2
+|-damage|p1a: Dragapult|143/165|[from] item: Life Orb
+|move|p2b: Sneasler|Gunk Shot|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|63/165
+|
+|upkeep
+|turn|2
+|
+|t:|1797889901
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Garchomp|Dragon Pulse|p2a: Farigiraf
+|-damage|p2a: Farigiraf|59/100
+|move|p1a: Dragapult|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Dragapult|47/165|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797889905
+|switch|p2b: Regidrago|Regidrago, L50|1/100
+|turn|3
+|
+|t:|1797889912
+|move|p1b: Garchomp|Power Gem|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Farigiraf
+|-status|p2a: Farigiraf|brn
+|move|p2a: Farigiraf|Psyshock|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-damage|p2a: Farigiraf|53/100 brn|[from] brn
+|upkeep
+|
+|t:|1797889914
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797889917
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Garchomp|Power Gem|p2b: Charizard
+|-supereffective|p2b: Charizard|2
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Rillaboom|164/204|[from] Recoil
+|
+|win|Stockvishy

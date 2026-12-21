@@ -881,27 +881,39 @@ See the log at the end of this file.
   The value is pinned to an average opponent: about 10 points too high against strong players in the middle bins,
   5 to 10 too low against weak ones. The value net learned from self-play and the average human game; it has no
   input for who the opponent is.
-  - **The opponent's Protects and switches aren't the mistakes the review calls them.** The review prices each
-    choice against the other side's strategy (the equilibrium mixed with the human prior); a choice's loss should
-    show up, on average, in the next turn's value. Per choice, the review's predicted move in our chance against the
-    move that followed (the next turn's value, or the result, less the other side's own predicted loss):
+  - **Corrected the same day.** This entry first said that the opponents' Protects and switches aren't the mistakes
+    the review calls them (people reading an engine that attacks the obvious target), and that review losses under 15
+    points are mostly noise. Both were wrong. The test compared the opponent's loss with the next change in *our*
+    value, and our value is our best choice against the human prior, so people's usual mistakes were already in it;
+    and part of the gap was the bug below. Against the game's result instead (the side's own value before the turn,
+    983 games, 95% intervals by game), compared with the same players' turns under 3 points:
 
-    | The opponent chose | 1,650+: review says | followed | under 1,450: review says | followed |
-    |---|---|---|---|---|
-    | an attack | +0.050 | +0.025 | +0.053 | +0.062 |
-    | Protect | +0.112 | -0.034 | +0.119 | -0.004 |
-    | a switch | +0.092 | -0.021 | +0.101 | -0.011 |
+    | Review's loss | A person's turns | Called | Followed in the result |
+    |---|---|---|---|
+    | 3-7 | 734 | -4.4 | -4.7 [-8.1, -1.2] |
+    | 7-15 | 840 | -10.0 | -6.3 [-9.8, -3.0] |
+    | 15-30 | 652 | -20.5 | -10.9 [-15.3, -7.1] |
+    | 30+ | 249 | -40.0 | -22.7 [-30.2, -16.1] |
 
-    The review prices the opponent's attacks right, against weak players exactly; it calls an average Protect or
-    switch an 11-12 point mistake, and none of it shows up, against strong or weak players. A third of their
-    Protects get a loss of 15 points or more (533 of 1,601), as do the screens and a quarter of the switches. Our own
-    choices don't split this way (our Protects and switches fall short of the review by about as much as our attacks
-    do, 2-5 points). So the engine misjudges the other side's defensive choices, and in play that is exactly the
-    opponent model: people protect the Pokémon the engine attacks (33% against the model's 18%, the v1.2 note above),
-    because they read an engine that, unlike the average player the prior describes, attacks the obvious target.
-  - **The review's losses under 15 points are mostly noise.** By the size of the review's loss (both samples, after
-    the drift above): our choices with a loss of 7-15 points were followed by 0-2 points less than our other turns,
-    15-30 points by 5-7, 30 or more by 28-39 (as called). The opponent's of 7-30 points by nothing, 30 or more by 6
-    (against 40 called). The search's best value is the largest of ~50 noisy ones, so the best minus the played is
-    biased up. For the review tool: a "mistake" (7) or "inaccuracy" (3) is not evidence on its own; 30 or more on our
-    side is.
+    So a called loss is real, at about 56% of its size [43%, 70%] (attacks 76%, Protects 53%, switches 44%, with
+    overlapping intervals). The engine's own turns: 69% [42%, 91%], though its 7-15 point ones don't show (-1.0
+    [-5.3, +3.0], 630 turns). The review's 3 / 7 / 15 thresholds stand.
+- Dec 21, **three things the engine's positions left out** (CODE, changes decisions: v1.3.1's, not v1.3's; found by
+  `paircheck`, new: it values the two choices really played and compares that with the next turn's position). After a
+  Protect the next position was 5.1 points better for the protecting side than the simulated turn said, relative to
+  an attack, for us and for them alike (1,994 games), with HP and the Protect counter matching. The cause:
+  - The state never sent a Pokémon's **last move**. The evaluation's `protect_ready` reads it, so every logged
+    position called Protect ready the turn after one, where a simulated position doesn't. The value net was trained
+    on both kinds (human games one way, self-play the other).
+  - For the same reason the search called **Encore** useless at the root, for both sides (`slot_useless` drops it
+    when the target has no last move): v1.3 never sees an Encore coming this turn, nor plays one. In the ladder
+    logs v1.0 and v1.2 made 903 Ninetales moves with Team S, whose Ninetales carries Encore, and none was Encore. (No
+    sign it cost games against Encore teams: opponents with Whimsicott and no Indeedee-F are at expectation, 107-126,
+    +0.7 ±14.5; v1.3's two teams carry no Encore.)
+  - A **Choice item** the tracker doesn't know of yet (guessed, or from an open sheet) didn't lock its user: of
+    2,010 turns after a Choice user moved, 10 had the lock. The engine took a locked Choice Scarf Basculegion for one
+    free to use any move.
+  `harness/tracker.js` now sends `lastmove` (checked against Showdown's own state in `tracker.test.js`), and
+  `position.rs` locks a Choice item's user to it. With both, the gap is gone: Protect against attack +0.2 points
+  [-0.3, +0.9] for us, -0.0 [-0.5, +0.5] for them, and the same for switches. Next: the value net and the human model
+  (whose `repeat_move` input was always 0 in training) refit on re-ingested records, then judged against real replies.

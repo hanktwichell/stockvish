@@ -33,16 +33,18 @@ Principles:
 ## Brand
 
 - **Name:** Stockvish.
-- **Website header: logo A.**
-  - The Dracovish HOME render sits next to the wordmark.
-  - The wordmark is "Stock" in white and "vish" in a `#7cc4ec → #e0505a` gradient (Dracovish's blue → red).
-  - Under it is a small spaced "VGC ENGINE" tagline. CSS: `.brand`, `.wordmark`, `.tagline` in `web/style.css`.
+- **Website header.**
+  - The Dracovish HOME render sits next to the wordmark on a board-green bar.
+  - The wordmark is "Stockvish" in Besley, one colour. CSS: `.brand` and `.wordmark` in `web/style.css`, `.site-head` in `web/brand.css` for the other pages.
 - **App icon, favicon and PWA: icon B.**
   - A rounded square with a faint chessboard.
   - Dracovish sits on a radial glow, with a red/white "eval bar" on the side as a nod to chess engines.
   - Rendered by `scripts/render-icons.cjs` to `web/img/icon-*.png`.
   - Sizes of 48 px and below use the pixel sprite, which stays legible.
-- **Theme:** dark UI, accent blue `#7cc4ec`, accent red `#e0505a`.
+- **Theme:** a chess book and the green and buff roll-up tournament board, in Dracovish's colours. Light or dark follows the system. Tokens and fonts are in `web/brand.css`, which every page shares.
+  - Green is for actions, blue is you (player 1), red is the opponent or a loss, buff marks the engine's answer. Use the tokens, not new hex values.
+  - Headings are Besley, everything else Source Sans 3. Both are self-hosted in `web/fonts/` (SIL Open Font License), so the app still works offline.
+  - Headings, buttons, labels and placeholders take no full stop.
 
 To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
 
@@ -62,7 +64,7 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
 
 - **Top bar.** The brand and the two tabs sit on the left; the settings (regulation, depth, engine, usage-stats source) are one group on the right.
   - The group wraps as a whole on narrower windows, so the tabs never end up alone on a second row.
-  - The tagline hides below 1500 px. The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
+  - The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
   - On a phone the tabs are a full-width segmented control under the brand.
 - **Lead with the answer.** A result card opens with a **callout**: the recommendation, its number, and the actions that follow from it.
   - Team preview: the four to bring as sprite chips (lead, then back), the win chance, **Start with this** and **Game plan**. The plan opens at the foot of the card and scrolls into view.

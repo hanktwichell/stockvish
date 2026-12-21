@@ -27,7 +27,7 @@
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const pts = points();
     const css = getComputedStyle(document.body);
-    const ink = css.getPropertyValue('--ink').trim() || '#101418';
+    const ink = css.getPropertyValue('--text').trim() || '#101418';
     const parts = [];
     const maxT = Math.max(2, ...pts.map(p => p[0]));
     const x = t => pad.l + (W - pad.l - pad.r) * (t - 1) / Math.max(1, maxT - 1);
@@ -40,18 +40,21 @@
     for (let t = 1; t <= maxT; t += step) parts.push(`<text x="${x(t)}" y="${H - 8}" text-anchor="middle">T${t}</text>`);
     if (pts.length) {
       const area = `M${x(pts[0][0])},${y(0.5)} ` + pts.map(([t, v]) => `L${x(t)},${y(v)}`).join(' ') + ` L${x(pts[pts.length - 1][0])},${y(0.5)} Z`;
-      parts.push(`<path d="${area}" fill="var(--p1)" opacity="0.10"/>`);
+      parts.push(`<path d="${area}" fill="var(--blue)" opacity="0.10"/>`);
       parts.push(`<polyline points="${pts.map(([t, v]) => `${x(t)},${y(v)}`).join(' ')}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`);
       for (const [t, v] of pts) parts.push(`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" fill="${ink}"/>`);
       // the costly choices, marked on the turn they were made
       const bad = game.rows.filter(r => r.verdict === 'blunder' || r.verdict === 'mistake').sort((a, b) => b.loss - a.loss).slice(0, 4);
+      const labels = new Map(); // how many labels a turn has already, so that both players' don't overlap
       for (const r of bad) {
+        const k = labels.get(r.turn) || 0;
+        labels.set(r.turn, k + 1);
         const v = (pts.find(p => p[0] === r.turn) || [0, 0.5])[1];
-        const col = r.verdict === 'blunder' ? 'var(--bad)' : 'var(--mid)';
+        const col = r.verdict === 'blunder' ? 'var(--bad)' : 'var(--warn)';
         const lx = Math.min(Math.max(x(r.turn), pad.l + 40), W - pad.r - 40);
         const above = v < 0.55;
         parts.push(`<circle cx="${x(r.turn)}" cy="${y(v)}" r="7" fill="none" stroke="${col}" stroke-width="3"/>`);
-        parts.push(`<text x="${lx}" y="${y(v) + (above ? -14 : 24)}" text-anchor="middle" style="fill:${col};font-weight:700">P${r.side + 1} −${pct(r.loss)}</text>`);
+        parts.push(`<text x="${lx}" y="${y(v) + (above ? -14 - 17 * k : 24 + 17 * k)}" text-anchor="middle" style="fill:${col};font-weight:700">P${r.side + 1} −${pct(r.loss)}</text>`);
       }
     } else {
       parts.push(`<text x="${W / 2}" y="${H / 2}" text-anchor="middle">No turns yet</text>`);
@@ -70,19 +73,19 @@
       const after = pts[i + 1] ? pct(pts[i + 1][1]) : null;
       const before = i >= 0 ? pct(pts[i][1]) : null;
       $('finding').textContent = `${who(best.side)}'s ${best.verdict} on turn ${best.turn} cost ${pct(best.loss)} points of win chance` +
-        (after !== null && before !== null ? `: player 1 went from ${before}% to ${after}%.` : '.');
-      figs.push(`<div class="fig key"><b>−${pct(best.loss)}</b><small>Costliest choice: turn ${best.turn}, ${esc(who(best.side))}</small></div>`);
+        (after !== null && before !== null ? `: player 1 went from ${before}% to ${after}%` : '');
+      figs.push(`<div class="fig key"><b>−${pct(best.loss)}</b><small>points on turn ${best.turn}, the costliest choice, by ${esc(who(best.side))}</small></div>`);
     } else if (rows.length) {
-      $('finding').textContent = `A clean game: no choice cost more than ${best ? pct(best.loss) : 0} points of win chance.`;
+      $('finding').textContent = `A clean game: no choice cost more than ${best ? pct(best.loss) : 0} points of win chance`;
     }
     for (const s of [0, 1]) {
       const mine = rows.filter(r => r.side === s);
       if (!mine.length) continue;
       const avg = mine.reduce((a, r) => a + r.loss, 0) / mine.length;
-      const n = v => mine.filter(r => r.verdict === v).length;
-      figs.push(`<div class="fig"><b class="${s ? 'p2' : 'p1'}">${(100 * avg).toFixed(1)}</b><small>${esc(who(s))}: points lost a turn; ${n('blunder')} blunders, ${n('mistake')} mistakes, ${n('inaccuracy')} inaccuracies</small></div>`);
+      const n = (v, many) => { const k = mine.filter(r => r.verdict === v).length; return `${k} ${k === 1 ? v : many}`; };
+      figs.push(`<div class="fig"><b class="${s ? 'p2' : 'p1'}">${(100 * avg).toFixed(1)}</b><small>points of win chance ${esc(who(s))} gave up per turn, with ${n('blunder', 'blunders')}, ${n('mistake', 'mistakes')} and ${n('inaccuracy', 'inaccuracies')}</small></div>`);
     }
-    if (game.winner === 0 || game.winner === 1) figs.push(`<div class="fig"><b>${game.winner === 0 ? 'P1' : 'P2'}</b><small>Won the game</small></div>`);
+    if (game.winner === 0 || game.winner === 1) figs.push(`<div class="fig"><b>${game.winner === 0 ? 'P1' : 'P2'}</b><small>won the game</small></div>`);
     $('figs').innerHTML = figs.join('');
     $('teams').innerHTML = game.teams ? game.teams.map((t, s) => `<span class="${s ? 'p2' : 'p1'}">${esc(who(s))}: ${t.map(esc).join(', ')}</span>`).join('') : '';
   }
@@ -140,7 +143,7 @@
         total = m.turns;
         game = {teams: m.teams, names: m.names, winner: m.winner, rows: [], sample: false, replay: ''};
         render();
-        $('finding').textContent = 'Reviewing…';
+        $('finding').textContent = 'Reviewing your game';
       } else if (m.type === 'rows') {
         done++;
         game.rows.push(...m.rows);
@@ -187,6 +190,6 @@
     if (!game.sample) return;
     game = {...s, sample: true};
     render();
-  }).catch(() => { $('finding').textContent = 'Paste a game below to review it.'; draw(); });
+  }).catch(() => { $('finding').textContent = 'Paste a game above to review it'; draw(); });
   draw();
 }

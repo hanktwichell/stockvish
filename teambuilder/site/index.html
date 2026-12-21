@@ -5,88 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Champions Reg M-D team ratings</title>
 <meta name="claude:search" content="A ranked leaderboard of Pokémon Champions VGC Regulation M-D doubles teams, rated by a battle simulator that plays each team against 17 real tournament lists under six AI pilot styles. Each row shows the six Pokémon, the overall win rate as a bar and the win rate under each pilot style, and opens to full sets with a copyable Showdown paste. Also a matchup grid, method notes and an update log, like a tier list or power ranking.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#ece8e2);--mute:light-dark(#5d5852,#a59d93);--rule:light-dark(#111,#ece8e2);--hair:light-dark(#cfcac3,#3a3530);--brick:#c8371e;--good:light-dark(#2e6f8e,#6fb3d2);--bad:light-dark(#c8371e,#e8664f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* A copy of app/web/brand.css, because this page is also shared as a single file. Change that one first. */
+@font-face { font-family: "Besley"; src: url("../../app/web/fonts/besley.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../../app/web/fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --display: "Besley", Georgia, serif;
+  --body: "Source Sans 3", "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: #f2f5f0; --panel: #fdfefc; --panel-2: #e7ede6; --line: #c6d2c8;
+  --text: #15261f; --muted: #52635a;
+  --accent: #1d6b50; --accent-2: #17563f; --on-accent: #ffffff;
+  --blue: #1f6590; --red: #b92c38;
+  --good: #1f7348; --bad: #b92c38; --warn: #855300;
+  --mark: #ece7c8; --band: #ece7c8; --mark-line: #cfc791;
+  --head: #123b2f; --head-line: #2c5f4d; --head-text: #f3f1e0; --head-muted: #b5cabd;
+  --square: #3f7c60; --square-2: #e9e4c6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1a15; --panel: #16251e; --panel-2: #1f3329; --line: #33493e;
+    --text: #e9efe6; --muted: #a3b5a9;
+    --accent: #86cba6; --accent-2: #9fd9ba; --on-accent: #0c1d16;
+    --blue: #8ac6ea; --red: #f28d94;
+    --good: #7bd0a0; --bad: #f28d94; --warn: #e2b861;
+    --mark: #2e3621; --band: #16251e; --mark-line: #565f38;
+    --head: #0b2a21; --head-line: #22483b;
+    --square: #35694f; --square-2: #cfc9a6;
+  }
+}
+.site-head { background: var(--head); color: var(--head-text); }
+.site-head .in { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 28px; max-width: 1240px; margin: 0 auto; padding: 10px max(24px, 4vw); }
+.site-head a { color: inherit; text-decoration: none; }
+.site-head .home { display: flex; align-items: center; gap: 8px; font: 700 22px/1 var(--display); letter-spacing: -.01em; }
+.site-head .home img { width: 40px; height: 40px; }
+.site-head nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-left: auto; font: 500 16px/1.3 var(--body); }
+.site-head nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--head-muted); border-block: 2px solid transparent; }
+.site-head nav a:hover { color: var(--head-text); }
+.site-head nav a[aria-current] { color: var(--head-text); border-bottom-color: var(--square-2); }
+.site-head a:focus-visible { outline: 2px solid var(--square-2); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .site-head .in { padding: 8px 16px 2px; }
+  .site-head nav { margin-left: 0; width: 100%; justify-content: space-between; gap: 0 12px; }
+}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:.2em 0 .35em;max-width:20ch;letter-spacing:-.01em}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 .4em}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--body);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(24px,4vw)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+h3{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:0}
+h1{font-size:clamp(34px,4.6vw,60px);line-height:1.05;font-weight:600;margin:0 0 .35em;max-width:19ch;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:0 0 .4em}
 p{max-width:68ch;margin:.4em 0}
-.kicker{color:var(--mute);font-weight:500;margin:0}
+li{overflow-wrap:anywhere}
+.about{color:var(--muted)}
 .lede{font-size:18px;max-width:62ch}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:3px solid var(--rule);margin-top:28px}
-.fig{padding:14px 16px 6px 0;border-bottom:1px solid var(--hair)}
-.fig b{display:block;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.1}
-.fig span{color:var(--mute);font-size:14px}
-.fig.hot b{color:var(--brick)}
-.bar-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--rule);padding-bottom:10px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
-.legend{color:var(--mute);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.bar-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--text);padding-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--muted);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--text);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{background:var(--panel-2)}
+.seg button:focus-visible{outline-offset:-3px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
 .legend i{display:inline-block;width:22px;height:8px;vertical-align:middle;margin-right:6px}
 #board{list-style:none;margin:0;padding:0}
-.row{border-bottom:1px solid var(--hair)}
+.row{border-bottom:1px solid var(--line)}
 .row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,280px) 4.2em;gap:8px 18px;align-items:center;width:100%;padding:14px 0;cursor:pointer}
-.row>button:focus-visible{outline:3px solid var(--brick);outline-offset:-3px}
-.row:hover{background:light-dark(#efece8,#1d1a17)}
-.rk{font-size:26px;font-weight:800;text-align:right;padding-right:4px}
-.row.ours .rk{color:var(--brick)}
-.nm{font-weight:700;font-size:17px;line-height:1.25}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brick);border:1.5px solid var(--brick);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px}
+.row>button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.row:hover{background:var(--panel-2)}
+.rk{font:600 26px/1.2 var(--display);text-align:right;padding-right:4px}
+.row.ours .rk{color:var(--accent)}
+.nm{font-weight:700;font-size:19px;line-height:1.25}
+.nm{margin-right:10px}
+.tag{display:inline-block;font-size:15px;font-weight:600;color:var(--accent)}
 .mons{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
-.mon{font-size:13px;padding:1px 8px 1px 6px;border-radius:4px;background:var(--panel);border:1px solid var(--hair);white-space:nowrap}
+.mon{font-size:15px;white-space:nowrap;margin-right:8px}
 .mon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--t,#999);margin-right:5px;vertical-align:1px}
 .mon.mg{font-weight:700}
-.bars{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:5px;font-size:13px;color:var(--muted)}
 .bar{display:grid;grid-template-columns:5.8em minmax(0,1fr) 2.6em;align-items:center;gap:8px}
-.track{position:relative;height:10px;background:light-dark(#d9d4cd,#2c2824)}
-.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--mute)}
-.fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
-.ci{position:absolute;top:4px;height:2px;background:var(--brick)}
-.bar b{color:var(--ink);font-weight:700;text-align:right}
+.track{position:relative;height:10px;background:var(--panel-2)}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--muted)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.ci{position:absolute;top:3px;height:4px;background:var(--mark-line);outline:1px solid var(--text)}
+.bar b{color:var(--text);font-weight:700;text-align:right}
 .pil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:6px}
-.pil span{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--ink);padding:1px 0 2px;line-height:1.2}
-.pil small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
-.avg{font-size:24px;font-weight:800;text-align:right}
-.avg small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.pil span{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--text);padding:1px 0 2px;line-height:1.2}
+.pil small{display:block;font-size:13px;font-weight:500}
+.avg{font:600 24px/1.2 var(--display);text-align:right}
+.avg small{display:block;font:500 14px/1.3 var(--body);color:var(--muted)}
 .detail{padding:4px 0 26px calc(3em + 18px)}
 .sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin:8px 0 14px}
-.set{background:var(--panel);border:1px solid var(--hair);padding:10px 12px;font-size:14px;line-height:1.45}
+.set{background:var(--panel);border:1px solid var(--line);padding:10px 12px;font-size:14px;line-height:1.45}
 .set h4{margin:0 0 2px;font-size:16px}
-.set .meta{color:var(--mute)}
+.set .meta{color:var(--muted)}
 .set ul{margin:6px 0 0;padding-left:18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 28px;font-size:15px}
-.facts h5{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:500}
+.facts h5{margin:0 0 4px;font-size:14px;color:var(--muted);font-weight:500}
 .facts ol{margin:0;padding-left:20px}
-.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--brick);color:#fff;border-radius:6px;cursor:pointer;margin-top:12px}
-pre{background:var(--panel);border:1px solid var(--hair);padding:12px;font-size:13px;max-height:260px;overflow:auto;margin:8px 0 0}
+.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--accent);color:var(--on-accent);border-radius:4px;cursor:pointer;margin-top:12px}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px;font-size:13px;max-height:260px;overflow:auto;margin:8px 0 0}
 .grid-band{background:var(--panel)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:14px}
 th,td{padding:6px 8px;text-align:center}
-thead th{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--mute);white-space:nowrap;font-size:13px;vertical-align:bottom;text-align:left}
+thead th{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;color:var(--muted);white-space:nowrap;font-size:13px;vertical-align:bottom;text-align:left}
 tbody th{text-align:left;font-weight:700;padding-right:14px;min-width:10em;max-width:18em;line-height:1.25}
-td{min-width:44px;font-weight:700}
+td{min-width:44px;font-weight:700;color:var(--text)}
 table.plain thead th{writing-mode:horizontal-tb;transform:none;white-space:normal;vertical-align:bottom;text-align:center;min-width:5em}
 table.plain thead th:first-child,table.plain tbody th{text-align:left}
 .mx{font-size:13px;margin-top:6px}
 .mx td,.mx th{padding:4px 6px}
-.mx thead th{writing-mode:horizontal-tb;transform:none;text-align:center;font-size:12px}
+.mx thead th{writing-mode:horizontal-tb;transform:none;text-align:center;font-size:13px}
 .mx tbody th{font-weight:500;min-width:12em}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 48px}
-.log{list-style:none;margin:0;padding:0;border-top:3px solid var(--rule)}
-.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--text)}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .log time{font-weight:700}
-footer{color:var(--mute);font-size:14px}
-a{color:inherit}
+footer{color:var(--muted);font-size:14px}
+a{color:var(--accent);text-underline-offset:3px}
 @media(max-width:760px){
 .row>button{grid-template-columns:2.2em minmax(0,1fr) 3.6em}
 .bars{grid-column:2/4;grid-row:2}
@@ -98,14 +140,24 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<header class="band">
+<header class="site-head" id="site-head" hidden>
+  <div class="in">
+    <a class="home" href="../../"><img src="../../app/web/img/dracovish.png" alt="">Stockvish</a>
+    <nav aria-label="Stockvish">
+      <a href="../../app/">App</a>
+      <a href="../../review/">Game review</a>
+      <a href="../../teams/" aria-current="page">Team ratings</a>
+      <a href="../../ladder/">Ladder</a>
+    </nav>
+  </div>
+</header>
+<div class="band">
 <div class="wrap">
-<p class="kicker"><a id="home" href="../" hidden>← Stockvish</a> Pokémon Champions · VGC Regulation M-D doubles · <span id="upd"></span></p>
 <h1 id="title">Reg M-D team ratings</h1>
 <p class="lede" id="lede">Every team below played the same 17 real tournament lists in a doubles battle simulator, under six AI pilot styles. Teams are ranked by their win rate across all of them.</p>
-<div class="figs" id="figs"></div>
+<p class="about" id="figs"></p>
 </div>
-</header>
+</div>
 
 <main>
 <section class="band" style="padding-top:0" aria-labelledby="board-h">
@@ -113,8 +165,8 @@ a{color:inherit}
 <div class="bar-top">
 <div>
 <h2 id="board-h">Leaderboard</h2>
-<div class="legend"><span><i style="background:var(--ink)"></i>Win rate, all pilots</span><span><i style="background:var(--brick);height:3px"></i>95% range</span><span>Dashed line: 50%</span></div>
-<p class="legend" style="margin:6px 0 0;display:block">Cells: win rate when each pilot style plays the team — <b>G</b>reedy, <b>L</b>ookahead, <b>A</b>ggressive, <b>C</b>autious, <b>M</b>inimax, <b>E</b>rratic. Blue = better than the average team under that style, red = worse.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>Win rate, all pilots</span><span><i style="background:var(--mark-line);outline:1px solid var(--text);height:4px"></i>95% range</span><span>Dashed line: 50%</span></div>
+<p class="legend" style="margin:6px 0 0;display:block">Cells: win rate when each pilot style plays the team, <b>G</b>reedy, <b>L</b>ookahead, <b>A</b>ggressive, <b>C</b>autious, <b>M</b>inimax, <b>E</b>rratic. Green is better than the average team under that style, red is worse.</p>
 </div>
 <div style="display:grid;gap:8px;justify-items:end">
 <div class="seg" role="group" aria-label="Rank by">
@@ -130,14 +182,14 @@ a{color:inherit}
 </div>
 </div>
 <ol id="board"></ol>
-<p style="color:var(--mute);font-size:14px;margin-top:14px">Open a team for its six sets, a paste you can import into Showdown, and its worst matchups. “Engine-built” teams were made with this engine's damage calculator and spread optimizer; the others are real lists from Reg M-D events.</p>
+<p style="color:var(--muted);font-size:14px;margin-top:14px">Open a team for its six sets, a paste you can import into Showdown, and its worst matchups. “Engine-built” teams were made with this engine's damage calculator and spread optimizer; the others are real lists from Reg M-D events.</p>
 </div>
 </section>
 
 <section class="band grid-band" aria-labelledby="grid-h">
 <div class="wrap">
 <h2 id="grid-h">Engine-built teams against each tournament list</h2>
-<p>Win rate of each engine-built team against each list, all pilot styles. Blue is a winning matchup, red a losing one.</p>
+<p>Win rate of each engine-built team against each list, all pilot styles. Green is a winning matchup, red a losing one.</p>
 <div class="scroll" style="margin-top:16px"><table id="grid"></table></div>
 </div>
 </section>
@@ -145,7 +197,7 @@ a{color:inherit}
 <section class="band" aria-labelledby="sos-h">
 <div class="wrap">
 <h2 id="sos-h">Against the strong part of the meta</h2>
-<p>All teams play the same 17 lists, but some lists are weak in this simulator, and a team can pile up wins against them. So each team is also rated three other ways: <b>strength-adjusted</b> (a Bradley-Terry rating from every game between the 23 teams, shown as the expected win rate against the average list, so a win over a strong list counts for more), its win rate against the <b>strongest and weakest halves</b> of the gauntlet, and a <b>meta-weighted</b> win rate that counts each list by how common its Pokémon are in tournaments.</p>
+<p>All teams play the same 17 lists, but some lists are weak in this simulator, and a team can pile up wins against them. So each team is also rated three other ways: <b>strength-adjusted</b> (a Bradley-Terry rating from every game between the teams, shown as the expected win rate against the average list, so a win over a strong list counts for more), its win rate against the <b>strongest and weakest halves</b> of the gauntlet, and a <b>meta-weighted</b> win rate that counts each list by how common its Pokémon are in tournaments.</p>
 <p id="sos-note"></p>
 <div class="scroll" style="margin-top:12px"><table id="sos" class="plain"></table></div>
 </div>
@@ -216,16 +268,12 @@ const pct = v => (+v).toFixed(1);
 const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
 const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
-$('upd').textContent = 'updated ' + date(D.updated);
-$('title').textContent = top.ours ? `${top.name} is the engine's top team` : `${top.name} tops the engine's ratings`;
+$('title').textContent = top.ours ? `${top.name} is the engine’s top team` : `${top.name} tops the engine’s ratings`;
+// a name like Garchomp-Z stays on one line
+$('title').textContent = $('title').textContent.replace(/-/g, '-\u2060');
 $('lede').textContent = `Every team below played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under ${D.pilots.length} AI pilot styles, and is ranked by its win rate across all of them. ` +
 	(top.ours ? '' : `The best engine-built team, ${bestOurs.name}, is #${bestOurs.rank} at ${pct(bestOurs.wr)}%.`);
-$('figs').innerHTML = [
-	[pct(top.wr) + '%', `#1: ${top.name}`, true],
-	[pct(bestOurs.wr) + '%', `Best engine-built: ${bestOurs.name} (#${bestOurs.rank})`],
-	[T.length, 'Teams rated'],
-	[D.games.toLocaleString('en-US'), 'Simulated games'],
-].map(([b, s, hot]) => `<div class="fig${hot ? ' hot' : ''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${T.length} teams and ${D.games.toLocaleString('en-US')} simulated games, updated ${date(D.updated)}.`;
 $('pp').textContent = D.perPair;
 $('val').textContent = `Spearman ρ = ${D.validation.spearman}, where 1 would be a perfect match`;
 const PIL = { greedy: ['Greedy', 'takes the best-scoring pair of moves'], lookahead: ['Lookahead', "simulates each option against the opponent's likely replies"], aggressive: ['Aggressive', 'hits hard, rarely Protects or switches, doubles into one target'], cautious: ['Cautious', 'Protects and switches out of bad matchups more'], minimax: ['Minimax', "assumes the opponent finds its best reply"], erratic: ['Erratic', 'picks among the good options, like an average ladder player'] };
@@ -236,7 +284,7 @@ $('pilots').innerHTML = `<thead><tr><th style="writing-mode:horizontal-tb;transf
 <tbody>${D.pilots.map(p => `<tr><th scope="row" style="min-width:6em">${esc(pname(p.name))}</th><td>${pct(p.wr)}%</td><td style="font-weight:500">${esc(p.protect)}%</td><td style="font-weight:500">${esc(p.switch)}%</td><td style="text-align:left;font-weight:500;min-width:16em">${esc(PIL[p.name]?.[1] ?? '')}</td></tr>`).join('')}</tbody>`;
 
 const bar = (label, s) => `<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${s.wr}%"></div><div class="ci" style="left:${s.ci[0]}%;width:${s.ci[1] - s.ci[0]}%"></div></div><b>${pct(s.wr)}</b></div>`;
-const tint = v => { const x = Math.abs(v - 50) * 2; return `background:color-mix(in oklab, ${v >= 50 ? 'var(--good)' : 'var(--bad)'} ${Math.round(x * 0.8)}%, transparent)${x > 55 ? ';color:#fff' : ''}`; };
+const tint = v => { const x = Math.abs(v - 50) * 2; return `background:color-mix(in oklab, ${v >= 50 ? 'var(--good)' : 'var(--bad)'} ${Math.round(x * 0.4)}%, transparent)`; };
 const pilotCells = t => `<span class="pil">${D.pilots.map(p => { const v = t.pilots[p.name], f = D.field[p.name]; return `<span style="${tint(50 + 2 * (v - f))}" title="${esc(pname(p.name))} pilot: ${pct(v)}% (average team: ${pct(f)}%)"><small>${esc(pname(p.name)[0])}</small>${Math.round(v)}</span>`; }).join('')}</span>`;
 const mons = t => t.members.map(m => `<span class="mon${m.mega ? ' mg' : ''}" style="--t:${TYPE[m.types[0]] ?? '#999'}" title="${esc(m.types.join(' / '))}">${esc(m.mega ? m.mega : m.species)}</span>`).join('');
 const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
@@ -246,7 +294,7 @@ const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
 		<div><h5>Worst matchups</h5><ol>${t.worst.map(w => `<li>${esc(w.name)}: ${esc(w.wr)}%</li>`).join('')}</ol></div>
 		<div><h5>${t.ours ? 'Real-world evidence' : 'Real tournament win rate'}</h5><p style="margin:0">${t.ours ? esc(t.evidence ?? 'None recorded.') : t.realWR != null ? esc(t.realWR) + '% (Pikalytics)' : 'Not recorded (top-cut or winning list).'}</p></div>${t.engineText ? `<div><h5>Engine (Showdown-accurate), all 47 lists</h5><p style="margin:0">${esc(t.engineText)}</p></div>` : ''}
 	</div>
-	<h5 style="margin:16px 0 0;font-size:14px;color:var(--mute);font-weight:500">Every matchup, by the pilot style playing this team (opponents strongest first)</h5>
+	<h5 style="margin:16px 0 0;font-size:14px;color:var(--muted);font-weight:500">Every matchup, by the pilot style playing this team (opponents strongest first)</h5>
 	<div class="scroll"><table class="mx"><thead><tr><th style="text-align:left">Opponent</th><th>Strength</th><th>All</th>${D.pilots.map(p => `<th title="${esc(pname(p.name))}">${esc(pname(p.name)[0])}</th>`).join('')}</tr></thead>
 	<tbody>${t.sos.opps.map(o => `<tr><th scope="row">${esc(nameOf(o.id))}</th><td style="font-weight:500">${pct(o.strength)}</td>${cellv(o.wr)}${o.pilots.map(cellv).join('')}</tr>`).join('')}</tbody></table></div>
 	<button class="copy" data-copy="${esc(t.id)}">Copy Showdown paste</button>
@@ -284,7 +332,7 @@ for (const [id, f] of [['s-wr', 'wr'], ['s-bt', 'bt'], ['s-top', 'top']]) $(id).
 {
 	const byBt = [...T].sort((a, b) => b.sos.bt - a.sos.bt);
 	$('sos').innerHTML = `<thead><tr><th>Team</th><th>Win rate, all lists</th><th>Strength-adjusted</th><th>vs strongest half</th><th>vs weakest half</th><th>Meta-weighted</th>${D.pilots.map(p => `<th title="win rate vs the strongest half when ${esc(pname(p.name))} plays the team (rank among all teams)">vs strongest, ${esc(pname(p.name).toLowerCase())}</th>`).join('')}</tr></thead>
-	<tbody>${byBt.map(t => `<tr${t.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${t.sos.btRank}. ${esc(t.name)}</th><td>${pct(t.wr)}</td>${cellv(t.sos.bt)}${cellv(t.sos.top)}${cellv(t.sos.bottom)}${cellv(t.sos.weighted)}${D.pilots.map(p => `<td style="${tint(t.sos.pilots[p.name].top)}">${Math.round(t.sos.pilots[p.name].top)}<small style="display:block;font-weight:500;font-size:11px">#${t.sos.pilots[p.name].rank}</small></td>`).join('')}</tr>`).join('')}</tbody>`;
+	<tbody>${byBt.map(t => `<tr${t.ours ? ' style="color:var(--accent)"' : ''}><th scope="row">${t.sos.btRank}. ${esc(t.name)}</th><td>${pct(t.wr)}</td>${cellv(t.sos.bt)}${cellv(t.sos.top)}${cellv(t.sos.bottom)}${cellv(t.sos.weighted)}${D.pilots.map(p => `<td style="${tint(t.sos.pilots[p.name].top)}">${Math.round(t.sos.pilots[p.name].top)}<small style="display:block;font-weight:500;font-size:13px">#${t.sos.pilots[p.name].rank}</small></td>`).join('')}</tr>`).join('')}</tbody>`;
 	$('sos-note').textContent = D.sosNote ?? '';
 }
 $('board').addEventListener('click', async e => {
@@ -308,7 +356,7 @@ if (D.holdouts?.length) {
 	$('ho-sets').innerHTML = D.holdouts.map(H => `<h3 style="margin-top:20px">${esc(H.title)} (${H.lists.length})</h3>
 	<p>${esc(H.note)}</p>
 	<div class="scroll" style="margin-top:12px"><table class="plain"><thead><tr><th>Team</th><th>vs these lists</th><th>Main rating</th>${H.lists.map(l => `<th title="${esc(l.name)}">${esc(l.short)}</th>`).join('')}</tr></thead>
-	<tbody>${H.rows.map((r, i) => `<tr${r.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${i + 1}. ${esc(r.name)}</th>${cellv(r.wr)}<td>${r.gauntlet == null ? '—' : pct(r.gauntlet)}</td>${H.lists.map(l => cell(r.per[l.id])).join('')}</tr>`).join('')}</tbody></table></div>
+	<tbody>${H.rows.map((r, i) => `<tr${r.ours ? ' style="color:var(--accent)"' : ''}><th scope="row">${i + 1}. ${esc(r.name)}</th>${cellv(r.wr)}<td>${r.gauntlet == null ? '—' : pct(r.gauntlet)}</td>${H.lists.map(l => cell(r.per[l.id])).join('')}</tr>`).join('')}</tbody></table></div>
 	<ul style="margin-top:12px;font-size:13px">${H.lists.map(l => `<li><b>${esc(l.short)}</b>: ${esc(l.name)}. ${esc(l.source)}</li>`).join('')}</ul>`).join('');
 }
 
@@ -320,7 +368,7 @@ if (D.engineNow) {
 if (D.engine) {
 	$('eng-band').hidden = false;
 	$('eng-note').textContent = D.engine.note;
-	$('eng-t').innerHTML = `<thead><tr><th>Team</th><th>Engine</th><th>This page's simulator</th></tr></thead><tbody>${D.engine.rows.map(r => `<tr${r.ours ? ' style="color:var(--brick)"' : ''}><th scope="row">${esc(r.name)}</th>${cellv(r.engine)}${r.js == null ? '<td>—</td>' : cellv(r.js)}</tr>`).join('')}</tbody>`;
+	$('eng-t').innerHTML = `<thead><tr><th>Team</th><th>Engine</th><th>This page's simulator</th></tr></thead><tbody>${D.engine.rows.map(r => `<tr${r.ours ? ' style="color:var(--accent)"' : ''}><th scope="row">${esc(r.name)}</th>${cellv(r.engine)}${r.js == null ? '<td>—</td>' : cellv(r.js)}</tr>`).join('')}</tbody>`;
 }
 
 if (D.forecast) {
@@ -332,10 +380,9 @@ if (D.forecast) {
 	$('fc-prep').innerHTML = `<thead><tr><th>Team</th><th>Expected win rate</th></tr></thead><tbody>${F.prep.map(p => `<tr><th scope="row">${esc(p.name)}</th>${cellv(p.expected)}</tr>`).join('')}</tbody>`;
 }
 
-// On the Stockvish site, link back to the overview: the page is served from teambuilder/site/
-// (and /teams/ forwards there). Hidden elsewhere, e.g. in the Claude artifact copy.
-if (/\/teambuilder\/site\/(index\.html)?$/.test(location.pathname)) { $('home').href = '../../'; $('home').hidden = false; }
-else if (/\/teams\/(index\.html)?$/.test(location.pathname)) $('home').hidden = false;
+// The site's header, whose links only work on the Stockvish site: the page is served from teambuilder/site/ (and /teams/
+// forwards there). It stays hidden elsewhere, e.g. in the Claude artifact copy.
+$('site-head').hidden = !/\/teambuilder\/site\/(index\.html)?$/.test(location.pathname);
 $('log').innerHTML = D.changelog.map(c => `<li><time>${esc(date(c.date))}</time><span>${esc(c.text)}</span></li>`).join('');
 
 addEventListener('claude:export', e => e.detail.setRows('#board', T.map(t => ({
