@@ -1,0 +1,262 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732438468",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T17:33:56.000Z",
+ "version": "1.3",
+ "arm": "minimax",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732438468",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1569,
+  "ratingAfter": 1580,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Garchomp",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam",
+     "Moonblast"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Garchomp",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Wood Hammer"
+    ],
+    "item": "Choice Specs",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1392,
+  "preview": [
+   "Charizard",
+   "Whimsicott",
+   "Regidrago",
+   "Zoroark-Hisui",
+   "Raichu",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Whimsicott",
+   "Regidrago",
+   "Raichu",
+   "Zoroark-Hisui"
+  ],
+  "leads": [
+   "Whimsicott",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Moonblast",
+     "Tailwind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Zoroark-Hisui",
+    "moves": [
+     "Trick"
+    ],
+    "item": "Assault Vest",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=minimax:te=5",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1634",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.778",
+    "oppbring {\"mons\":[{\"name\":\"Charizard\",\"lead\":0.153,\"bring\":0.388},{\"name\":\"Whimsicott\",\"lead\":0.499,\"bring\":0.800},{\"name\":\"Regidrago\",\"lead\":0.315,\"bring\":0.782},{\"name\":\"Zoroark-Hisui\",\"lead\":0.281,\"bring\":0.655},{\"name\":\"Raichu\",\"lead\":0.471,\"bring\":0.719},{\"name\":\"Rillaboom\",\"lead\":0.281,\"bring\":0.655}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Raichu\"],\"p\":0.194},{\"lead\":[\"Whimsicott\",\"Regidrago\"],\"p\":0.106},{\"lead\":[\"Zoroark-Hisui\",\"Raichu\"],\"p\":0.085},{\"lead\":[\"Raichu\",\"Rillaboom\"],\"p\":0.085},{\"lead\":[\"Regidrago\",\"Raichu\"],\"p\":0.084}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5624",
+     "p": 0.232
+    },
+    {
+     "choice": "team 5614",
+     "p": 0.2
+    },
+    {
+     "choice": "team 5612",
+     "p": 0.177
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.115
+    },
+    {
+     "choice": "team 5634",
+     "p": 0.093
+    },
+    {
+     "choice": "team 3514",
+     "p": 0.074
+    },
+    {
+     "choice": "team 1634",
+     "p": 0.044
+    },
+    {
+     "choice": "team 2516",
+     "p": 0.033
+    },
+    {
+     "choice": "team 3615",
+     "p": 0.015
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, switch 3",
+   "engine": true,
+   "info": [
+    "sims 68575 rows 84 cols 47 dets 4 value 0.732 time 2041 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, switch 3",
+     "p": 0.466
+    },
+    {
+     "choice": "move 1 mega, switch 4",
+     "p": 0.376
+    },
+    {
+     "choice": "move 1 mega, move 2 1",
+     "p": 0.133
+    },
+    {
+     "choice": "move 1 mega, move 4",
+     "p": 0.013
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.958",
+    "sims 73471 rows 68 cols 40 dets 4 value 0.858 time 2027 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.523
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.477
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.958",
+    "sims 93609 rows 54 cols 42 dets 4 value 0.994 time 2004 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+|t:|1797874306
+|gametype|doubles
+|player|p1|Opponent|265|1392
+|player|p2|Stockvishy|266|1535
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797874308
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797874313
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-block|p2a: Rillaboom|ability: Flower Veil|[of] p2b: Floette
+|-unboost|p2b: Floette|atk|1
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p1a: Heatran|Heat Wave|p2b: Floette|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|54/204
+|-damage|p2b: Floette|98/173
+|move|p2a: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-heal|p2b: Floette|108/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874317
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|2
+|
+|t:|1797874320
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2b: Floette|Dazzling Gleam|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-damage|p1b: Incineroar|61/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Incineroar|50/100g|[from] Recoil
+|
+|-heal|p2b: Floette|118/173|[from] Grassy Terrain
+|-heal|p1b: Incineroar|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874323
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|turn|3
+|
+|t:|1797874327
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p2b: Floette|Moonblast|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p2b: Floette|128/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874327
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1797874329
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|move|p2b: Floette|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|29/100
+|move|p1a: Primarina|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p2b: Floette|138/173|[from] Grassy Terrain
+|-heal|p1a: Primarina|35/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797874330
+|switch|p2a: Dragapult|Dragapult, L50, F|159/165
+|turn|5
+|
+|t:|1797874332
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Primarina
+|-status|p1a: Primarina|brn
+|move|p2b: Floette|Dazzling Gleam|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy
