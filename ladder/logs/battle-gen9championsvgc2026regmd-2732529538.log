@@ -1,0 +1,147 @@
+|t:|1797887157
+|gametype|doubles
+|player|p1|Stockvishy|266|1469
+|player|p2|Opponent|265|1326
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1797887161
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Primarina|atk|1
+|turn|1
+|
+|t:|1797887167
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Incineroar|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|92/100
+|cant|p2a: Heatran|flinch
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2b: Primarina|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Floette|125/173
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1797887169
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797887172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2a: Heatran|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|88/173
+|-damage|p1b: Rillaboom|64/204
+|-status|p1b: Rillaboom|brn
+|move|p1a: Floette|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Rillaboom|High Horsepower|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|20/100y
+|
+|-heal|p2a: Heatran|26/100|[from] Grassy Terrain
+|-heal|p1a: Floette|98/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|76/204 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|64/204 brn|[from] brn
+|upkeep
+|
+|t:|1797887173
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1797887176
+|move|p1b: Rillaboom|Grassy Glide|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|54/100
+|move|p2a: Heatran|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|65/173
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Floette|Dazzling Gleam|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|5/100
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-heal|p2a: Heatran|11/100|[from] Grassy Terrain
+|-heal|p1a: Floette|75/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797887178
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797887180
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Froslass|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|51/100
+|move|p2b: Froslass|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-crit|p1b: Sneasler
+|-damage|p1a: Floette|36/173
+|-damage|p1b: Sneasler|39/187
+|move|p1a: Floette|Moonblast|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|50/187|[from] Grassy Terrain
+|-heal|p2a: Heatran|17/100|[from] Grassy Terrain
+|-heal|p1a: Floette|46/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797887183
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|
+|win|Stockvishy

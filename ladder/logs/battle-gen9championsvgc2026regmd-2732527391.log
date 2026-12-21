@@ -1,0 +1,149 @@
+|t:|1797886860
+|gametype|doubles
+|player|p1|Opponent|169|1672
+|player|p2|Stockvishy|266|1523
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Gallade, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|player|p1|
+|player|p1|Opponent|169|
+|
+|t:|1797886867
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797886875
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|105/204
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|57/187
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|68/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886879
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1797886884
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|79/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797886889
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|44/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Sneasler
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886890
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|4
+|
+|t:|1797886894
+|move|p1b: Sneasler|Dire Claw|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|131/165
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Dragapult|115/165|[from] item: Life Orb
+|move|p2b: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Incineroar|146/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dragapult|125/165|[from] Grassy Terrain
+|-heal|p2b: Incineroar|156/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797886894
+|switch|p1b: Gallade|Gallade, L50, M|100/100
+|turn|5
+|
+|t:|1797886897
+|move|p2a: Dragapult|Shadow Ball|p1b: Gallade
+|-supereffective|p1b: Gallade|1
+|-enditem|p1b: Gallade|Focus Sash
+|-damage|p1b: Gallade|1/100
+|-damage|p2a: Dragapult|109/165|[from] item: Life Orb
+|move|p1b: Gallade|Psycho Cut|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p2b: Incineroar|Flare Blitz|p1b: Gallade
+|-damage|p1b: Gallade|0 fnt
+|faint|p1b: Gallade
+|-damage|p2b: Incineroar|155/172|[from] Recoil
+|
+|win|Stockvishy

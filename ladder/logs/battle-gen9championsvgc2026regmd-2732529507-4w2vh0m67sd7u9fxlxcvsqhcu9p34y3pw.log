@@ -1,0 +1,269 @@
+|t:|1797887153
+|gametype|doubles
+|player|p1|Opponent|266|1439
+|player|p2|Stockvishy|266|1486
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Droopy, L50, F|
+|poke|p1|Kingambit, L50, M, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797887175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Glimmora|Glimmora, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797887188
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Rillaboom|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|94/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|cant|p1b: Glimmora|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Glimmora|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797887202
+|move|p1a: Ninetales|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|146/173
+|-damage|p2b: Rillaboom|112/204
+|move|p2a: Floette|Moonblast|p1a: Ninetales
+|-damage|p1a: Ninetales|10/100
+|move|p1b: Glimmora|Mortal Spin|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Floette|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|128/173
+|-damage|p2b: Rillaboom|94/204
+|-status|p2a: Floette|psn
+|-status|p2b: Rillaboom|psn
+|move|p2b: Rillaboom|High Horsepower|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Shuca Berry|[eat]
+|-enditem|p1b: Glimmora|Shuca Berry|[weaken]
+|-damage|p1b: Glimmora|64/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|16/100|[from] Grassy Terrain
+|-heal|p2a: Floette|138/173 psn|[from] Grassy Terrain
+|-heal|p1b: Glimmora|70/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|106/204 psn|[from] Grassy Terrain
+|-damage|p2a: Floette|117/173 psn|[from] psn
+|-damage|p2b: Rillaboom|81/204 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797887219
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Glimmora|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|45/100
+|move|p1b: Glimmora|Power Gem|p2b: Rillaboom
+|-damage|p2b: Rillaboom|29/204 psn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|22/100|[from] Grassy Terrain
+|-heal|p2a: Floette|127/173 psn|[from] Grassy Terrain
+|-heal|p1b: Glimmora|51/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|41/204 psn|[from] Grassy Terrain
+|-damage|p2a: Floette|106/173 psn|[from] psn
+|-damage|p2b: Rillaboom|16/204 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797887227
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2a: Floette|Moonblast|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Floette|116/173 psn|[from] Grassy Terrain
+|-heal|p1b: Glimmora|56/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|28/204 psn|[from] Grassy Terrain
+|-damage|p2a: Floette|95/173 psn|[from] psn
+|-damage|p2b: Rillaboom|3/204 psn|[from] psn
+|upkeep
+|
+|t:|1797887229
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|5
+|
+|t:|1797887239
+|switch|p1b: Tatsugiri|Tatsugiri-Droopy, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-sideend|p2: Stockvishy|move: Toxic Spikes|[of] p2b: Sneasler
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Dondozo|Order Up|p2b: Sneasler
+|-damage|p2b: Sneasler|97/187
+|-boost|p1a: Dondozo|def|1
+|move|p2a: Floette|Dazzling Gleam|p1a: Dondozo
+|-damage|p1a: Dondozo|80/100
+|
+|-weather|none
+|-heal|p2b: Sneasler|108/187|[from] Grassy Terrain
+|-heal|p2a: Floette|105/173 psn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|86/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|93/100|[from] item: Leftovers
+|-damage|p2a: Floette|84/173 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797887245
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|99/100|[from] item: Leftovers
+|-damage|p2a: Floette|63/173 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797887250
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|92/100
+|move|p1a: Dondozo|Order Up|p2b: Sneasler
+|-damage|p2b: Sneasler|4/187
+|-boost|p1a: Dondozo|def|1
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|66/100
+|
+|-heal|p1a: Dondozo|73/100|[from] item: Leftovers
+|-damage|p2a: Floette|42/173 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797887256
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|66/100
+|move|p1a: Dondozo|Order Up|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-boost|p1a: Dondozo|def|1
+|move|p2a: Floette|Dazzling Gleam|p1a: Dondozo
+|-damage|p1a: Dondozo|45/100
+|
+|-heal|p1a: Dondozo|51/100|[from] item: Leftovers
+|-damage|p2a: Floette|21/173 psn|[from] psn
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1797887258
+|switch|p2b: Rillaboom|Rillaboom, L50, F|3/204 psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|9
+|
+|t:|1797887260
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2a: Floette|31/173 psn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|57/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|63/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|15/204 psn|[from] Grassy Terrain
+|-damage|p2a: Floette|10/173 psn|[from] psn
+|-damage|p2b: Rillaboom|0 fnt|[from] psn
+|faint|p2b: Rillaboom
+|upkeep
+|
+|t:|1797887261
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|10
+|
+|t:|1797887264
+|move|p2b: Garchomp|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|50/100g
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|14/100
+|move|p1a: Dondozo|Order Up|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|47/183
+|-boost|p1a: Dondozo|def|1
+|
+|-heal|p2b: Garchomp|58/183|[from] Grassy Terrain
+|-heal|p1a: Dondozo|20/100y|[from] Grassy Terrain
+|-heal|p2a: Floette|20/173 psn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|26/100|[from] item: Leftovers
+|-damage|p2a: Floette|0 fnt|[from] psn
+|faint|p2a: Floette
+|upkeep
+|turn|11
+|
+|t:|1797887267
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2b: Garchomp|69/183|[from] Grassy Terrain
+|-heal|p1a: Dondozo|33/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|39/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1797887277
+|move|p2b: Garchomp|Earth Power|p1a: Dondozo
+|-damage|p1a: Dondozo|23/100
+|-unboost|p1a: Dondozo|spd|1
+|move|p1a: Dondozo|Order Up|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Opponent
