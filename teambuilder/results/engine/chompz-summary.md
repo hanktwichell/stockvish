@@ -139,3 +139,114 @@ Adamant Nature
 ```
 
 Spreads are guessed, because the open team list publishes no Stat Points. Each is the species' most common ladder spread for its nature (`engine/data/usage.json`), except Lucario's.
+
+---
+
+# Two-Mega Garchomp-Z search (Dec 21, 2026)
+
+**Goal:** the strongest team with Mega Garchomp-Z and a second Mega. The owner asked for it after the single-Mega result above.
+
+**Result:** `teams/garchomp-z-floette.txt`, Mega Garchomp-Z / Mega Floette (Dragapult).
+
+| | Single Mega: `garchomp-z-offense` | Two Megas: `garchomp-z-floette` |
+|---|---|---|
+| Engine, all 47 lists (search:20) | 62.3% ±1.6 (940 games) | **71.5% ±0.9** (2350 games, three seeds) |
+| by set: gauntlet / online / official / extra | 62 / 59 / 57 / 69 | 76 / 65 / 68 / 73 |
+| Held out: `meta/holdout-dec` (19 lists) | 64.5% (380 games) | **69.7%** (950 games, three runs) |
+| Rank among our 12 teams (Engine) | 6th | **1st** |
+
+For scale: Floette Goodstuff, the unchanged team the two-Mega search started from, pools to about 65.5% on the 47 lists (70.2, 67.4 and 62.2 in three runs) and about 67.4% held out.
+
+## How it was searched
+
+The method was the same as the single-Mega search: screen, confirm at 470 games or more on a fresh seed, then single swaps while a round still gains a point. Each confirm round was also checked on `meta/holdout-dec`, which no swap was chosen on.
+
+| Round | Games per team, seed | What was tested | Result (47 lists; held out) |
+|---|---|---|---|
+| 0 screen | 235, seed 81 | 52 teams: the real Garchomp-Z lists with their second stones kept, and our teams with a second Mega | Floette Goodstuff with Dragon Pulse 71.1, Floette Goodstuff as it is 65.5, Kingambit with Mega Raichu-Y 62.6, the single-Mega line with Earth Power 62.1 |
+| 0 confirm | 470, seed 82; 190 held out | the top 6 | Dragon Pulse version 67.7 (76.8), as it is 67.4 (73.2), real list m28 58.1 (61.1), Kingambit with Raichu-Y 57.4 (65.3), single-Mega line 56.8 (63.7), real list m43 55.7 (54.2) |
+| 1 screen | 94, seed 84 | 74 single swaps on the Dragon Pulse version: members, items, Garchomp-Z moves | Chople Berry 75.5, Glimmora 73.4, Power Gem → Flamethrower 72.3, Talonflame 70.2 |
+| 1 confirm | 470, seed 85; 190 held out | the top 6 and the base | Dragapult for Basculegion 70.2 (65.3), Chople Berry 70.0 (74.2), Talonflame 68.7 (66.3), base 65.1 (74.2), Life Orb Basculegion 63.4, Glimmora 62.6 (60.5), Flamethrower 62.6 |
+| 2 | 940, seed 87; 380 held out | combine the two winners | **Chople + Dragapult 70.6 (67.9)**, Chople alone 68.7 (68.7), the Dragon Pulse base 66.4 (64.7), Floette Goodstuff as it is 62.2 (66.1) |
+| 3 | 940, seed 89; 380 held out | the two winners again, and Chople + Talonflame | **Chople + Dragapult 72.1 (73.7)**, Chople alone 69.9 (70.3), Chople + Talonflame 66.4 (67.6) |
+| 4 | 470, seed 91; 190 held out | 7 more single swaps on the winner | the winner 72.1 (65.3). Modest nature 71.3 (68.4), Flamethrower 70.2 (65.3), White Herb Sneasler 69.8 (68.9), Light of Ruin 68.3 (65.3), Focus Sash Dragapult 67.9 (65.3), Dragon Pulse on Dragapult 64.9 (64.7), Miracle Seed Rillaboom 64.0 (59.5). None beat it on the 47, so the search stopped |
+
+The pooled 71.5% combines rounds 2, 3 and 4 (2350 games). The held-out 69.7% combines the same three rounds (380 + 380 + 190 = 950 games).
+
+Screens are noisy. The round-1 screen put Glimmora at 73.4; it confirmed at 62.6. Only the confirm rows count.
+
+## What the three changes do
+
+- **Garchomp-Z: Draco Meteor → Dragon Pulse.** Dragon Pulse does 95–114% to Mega Garchomp-Z and 98–116% to Mega Salamence, with no Sp. Atk drop. On Dec 20 the Engine rejected Dragon Pulse on the Kingambit team's Salamence. On this team it wins: +4.2 in round 2 (66.4 vs 62.2), and better held out in round 0.
+- **Incineroar: Sitrus Berry → Chople Berry.** Sneasler's Close Combat goes from an OHKO (130–155%) to 65–77%. Mega Annihilape's Drain Punch goes from 81–98% to 41–49%.
+- **Basculegion → Dragapult @ Life Orb** (Clear Body, Timid, Shadow Ball / Draco Meteor / Will-O-Wisp / Protect). Shadow Ball OHKOs Mega Gengar and does 98–119% to Sinistcha and 85–101% to Gholdengo. Draco Meteor OHKOs Mega Raichu-Y, Mega Garchomp-Z and Mega Salamence.
+
+## The two teams
+
+Single Mega, `teams/garchomp-z-offense.txt`: the paste is in the section above.
+
+Two Megas, `teams/garchomp-z-floette.txt`:
+
+```
+Floette-Eternal @ Floettite
+Ability: Flower Veil
+Level: 50
+EVs: 24 HP / 10 Def / 32 SpA
+Modest Nature
+- Dazzling Gleam
+- Moonblast
+- Calm Mind
+- Protect
+
+Incineroar @ Chople Berry
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Fake Out
+- Flare Blitz
+- Parting Shot
+- Throat Chop
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 29 HP / 32 Atk / 5 Def
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Sneasler @ Grassy Seed
+Ability: Unburden
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Close Combat
+- Dire Claw
+- Rock Slide
+- Protect
+
+Dragapult @ Life Orb
+Ability: Clear Body
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Will-O-Wisp
+- Protect
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Dragon Pulse
+- Earth Power
+- Power Gem
+- Protect
+```
+
+All sets except the three changes are Floette Goodstuff's (`teams/floette-goodstuff.txt`). Floette Goodstuff stays unchanged while the ladder campaign plays it. The two-Mega team is the one to use once the campaign ends.

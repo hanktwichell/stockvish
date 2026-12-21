@@ -1,0 +1,271 @@
+{
+ "player": "search:20",
+ "games": 190,
+ "seed": 92,
+ "against": [
+  "holdout-dec"
+ ],
+ "candidates": [
+  "w0-v2",
+  "w1-pult-sash",
+  "w2-pult-dpulse",
+  "w3-chomp-flamethrower",
+  "w4-chomp-modest",
+  "w5-floette-lightofruin",
+  "w6-sneasler-whiteherb",
+  "w7-rilla-miracleseed"
+ ],
+ "seconds": 534,
+ "engineStdout": [
+  "0.689 ±0.066  w6-sneasler-whiteherb  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.684 ±0.066  w4-chomp-modest  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.653 ±0.068  w0-v2  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.653 ±0.068  w1-pult-sash  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.653 ±0.068  w3-chomp-flamethrower  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.653 ±0.068  w5-floette-lightofruin  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.647 ±0.068  w2-pult-dpulse  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.595 ±0.070  w7-rilla-miracleseed  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp"
+ ],
+ "rows": [
+  {
+   "id": "w6-sneasler-whiteherb",
+   "wr": 68.9,
+   "sd": 3.4,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 68.9
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "0/4",
+    "d02-ursavogn-deciduey-incinero": "0/4",
+    "d03-braindamagev-sneasler-dragonit": "9/10",
+    "d04-plantahumana-baxcalib-incinero": "10/12",
+    "d05-nervox-gholdeng-primarin": "4/6",
+    "d06-lost-gallade-indeedee": "12/12",
+    "d07-frogo-excadril-tyranita": "2/14",
+    "d08-flaneurx-sneasler-sinistch": "2/8",
+    "d09-celli1904-starapto-garchomp": "5/14",
+    "d10-annoyedpower-dragonit-kingambi": "9/10",
+    "d11-konnichiwonn-scovilla-archalud": "8/8",
+    "d12-beaverthor5-basculeg-heatran": "10/14",
+    "d13-alexiannonev-gyarados-floettee": "14/14",
+    "d14-everett98-dondozo-tatsugir": "10/10",
+    "d15-paghy-floettee-incinero": "8/12",
+    "d16-cima93-volcaron-cobalion": "12/16",
+    "d17-imstone-golisopo-charizar": "9/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "3/4"
+   }
+  },
+  {
+   "id": "w4-chomp-modest",
+   "wr": 68.4,
+   "sd": 3.4,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 68.4
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "0/4",
+    "d02-ursavogn-deciduey-incinero": "4/4",
+    "d03-braindamagev-sneasler-dragonit": "9/10",
+    "d04-plantahumana-baxcalib-incinero": "12/12",
+    "d05-nervox-gholdeng-primarin": "2/6",
+    "d06-lost-gallade-indeedee": "10/12",
+    "d07-frogo-excadril-tyranita": "3/14",
+    "d08-flaneurx-sneasler-sinistch": "1/8",
+    "d09-celli1904-starapto-garchomp": "2/14",
+    "d10-annoyedpower-dragonit-kingambi": "9/10",
+    "d11-konnichiwonn-scovilla-archalud": "8/8",
+    "d12-beaverthor5-basculeg-heatran": "13/14",
+    "d13-alexiannonev-gyarados-floettee": "12/14",
+    "d14-everett98-dondozo-tatsugir": "10/10",
+    "d15-paghy-floettee-incinero": "8/12",
+    "d16-cima93-volcaron-cobalion": "11/16",
+    "d17-imstone-golisopo-charizar": "9/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "3/4"
+   }
+  },
+  {
+   "id": "w0-v2",
+   "wr": 65.3,
+   "sd": 3.5,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 65.3
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "0/4",
+    "d02-ursavogn-deciduey-incinero": "4/4",
+    "d03-braindamagev-sneasler-dragonit": "8/10",
+    "d04-plantahumana-baxcalib-incinero": "12/12",
+    "d05-nervox-gholdeng-primarin": "3/6",
+    "d06-lost-gallade-indeedee": "12/12",
+    "d07-frogo-excadril-tyranita": "5/14",
+    "d08-flaneurx-sneasler-sinistch": "0/8",
+    "d09-celli1904-starapto-garchomp": "2/14",
+    "d10-annoyedpower-dragonit-kingambi": "10/10",
+    "d11-konnichiwonn-scovilla-archalud": "6/8",
+    "d12-beaverthor5-basculeg-heatran": "10/14",
+    "d13-alexiannonev-gyarados-floettee": "12/14",
+    "d14-everett98-dondozo-tatsugir": "10/10",
+    "d15-paghy-floettee-incinero": "8/12",
+    "d16-cima93-volcaron-cobalion": "8/16",
+    "d17-imstone-golisopo-charizar": "7/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "3/4"
+   }
+  },
+  {
+   "id": "w1-pult-sash",
+   "wr": 65.3,
+   "sd": 3.5,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 65.3
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "1/4",
+    "d02-ursavogn-deciduey-incinero": "4/4",
+    "d03-braindamagev-sneasler-dragonit": "10/10",
+    "d04-plantahumana-baxcalib-incinero": "12/12",
+    "d05-nervox-gholdeng-primarin": "2/6",
+    "d06-lost-gallade-indeedee": "10/12",
+    "d07-frogo-excadril-tyranita": "4/14",
+    "d08-flaneurx-sneasler-sinistch": "0/8",
+    "d09-celli1904-starapto-garchomp": "2/14",
+    "d10-annoyedpower-dragonit-kingambi": "10/10",
+    "d11-konnichiwonn-scovilla-archalud": "6/8",
+    "d12-beaverthor5-basculeg-heatran": "10/14",
+    "d13-alexiannonev-gyarados-floettee": "12/14",
+    "d14-everett98-dondozo-tatsugir": "8/10",
+    "d15-paghy-floettee-incinero": "9/12",
+    "d16-cima93-volcaron-cobalion": "7/16",
+    "d17-imstone-golisopo-charizar": "9/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "4/4"
+   }
+  },
+  {
+   "id": "w3-chomp-flamethrower",
+   "wr": 65.3,
+   "sd": 3.5,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 65.3
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "0/4",
+    "d02-ursavogn-deciduey-incinero": "4/4",
+    "d03-braindamagev-sneasler-dragonit": "10/10",
+    "d04-plantahumana-baxcalib-incinero": "12/12",
+    "d05-nervox-gholdeng-primarin": "4/6",
+    "d06-lost-gallade-indeedee": "12/12",
+    "d07-frogo-excadril-tyranita": "5/14",
+    "d08-flaneurx-sneasler-sinistch": "0/8",
+    "d09-celli1904-starapto-garchomp": "5/14",
+    "d10-annoyedpower-dragonit-kingambi": "10/10",
+    "d11-konnichiwonn-scovilla-archalud": "6/8",
+    "d12-beaverthor5-basculeg-heatran": "2/14",
+    "d13-alexiannonev-gyarados-floettee": "12/14",
+    "d14-everett98-dondozo-tatsugir": "10/10",
+    "d15-paghy-floettee-incinero": "8/12",
+    "d16-cima93-volcaron-cobalion": "9/16",
+    "d17-imstone-golisopo-charizar": "8/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "3/4"
+   }
+  },
+  {
+   "id": "w5-floette-lightofruin",
+   "wr": 65.3,
+   "sd": 3.5,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 65.3
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "2/4",
+    "d02-ursavogn-deciduey-incinero": "3/4",
+    "d03-braindamagev-sneasler-dragonit": "7/10",
+    "d04-plantahumana-baxcalib-incinero": "12/12",
+    "d05-nervox-gholdeng-primarin": "1/6",
+    "d06-lost-gallade-indeedee": "12/12",
+    "d07-frogo-excadril-tyranita": "6/14",
+    "d08-flaneurx-sneasler-sinistch": "5/8",
+    "d09-celli1904-starapto-garchomp": "2/14",
+    "d10-annoyedpower-dragonit-kingambi": "6/10",
+    "d11-konnichiwonn-scovilla-archalud": "7/8",
+    "d12-beaverthor5-basculeg-heatran": "3/14",
+    "d13-alexiannonev-gyarados-floettee": "10/14",
+    "d14-everett98-dondozo-tatsugir": "8/10",
+    "d15-paghy-floettee-incinero": "8/12",
+    "d16-cima93-volcaron-cobalion": "13/16",
+    "d17-imstone-golisopo-charizar": "11/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "4/4"
+   }
+  },
+  {
+   "id": "w2-pult-dpulse",
+   "wr": 64.7,
+   "sd": 3.5,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 64.7
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "0/4",
+    "d02-ursavogn-deciduey-incinero": "4/4",
+    "d03-braindamagev-sneasler-dragonit": "10/10",
+    "d04-plantahumana-baxcalib-incinero": "12/12",
+    "d05-nervox-gholdeng-primarin": "1/6",
+    "d06-lost-gallade-indeedee": "10/12",
+    "d07-frogo-excadril-tyranita": "7/14",
+    "d08-flaneurx-sneasler-sinistch": "0/8",
+    "d09-celli1904-starapto-garchomp": "2/14",
+    "d10-annoyedpower-dragonit-kingambi": "9/10",
+    "d11-konnichiwonn-scovilla-archalud": "3/8",
+    "d12-beaverthor5-basculeg-heatran": "10/14",
+    "d13-alexiannonev-gyarados-floettee": "12/14",
+    "d14-everett98-dondozo-tatsugir": "9/10",
+    "d15-paghy-floettee-incinero": "9/12",
+    "d16-cima93-volcaron-cobalion": "7/16",
+    "d17-imstone-golisopo-charizar": "10/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "4/4"
+   }
+  },
+  {
+   "id": "w7-rilla-miracleseed",
+   "wr": 59.5,
+   "sd": 3.6,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 59.5
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "1/4",
+    "d02-ursavogn-deciduey-incinero": "2/4",
+    "d03-braindamagev-sneasler-dragonit": "6/10",
+    "d04-plantahumana-baxcalib-incinero": "12/12",
+    "d05-nervox-gholdeng-primarin": "2/6",
+    "d06-lost-gallade-indeedee": "12/12",
+    "d07-frogo-excadril-tyranita": "2/14",
+    "d08-flaneurx-sneasler-sinistch": "2/8",
+    "d09-celli1904-starapto-garchomp": "2/14",
+    "d10-annoyedpower-dragonit-kingambi": "10/10",
+    "d11-konnichiwonn-scovilla-archalud": "7/8",
+    "d12-beaverthor5-basculeg-heatran": "6/14",
+    "d13-alexiannonev-gyarados-floettee": "6/14",
+    "d14-everett98-dondozo-tatsugir": "9/10",
+    "d15-paghy-floettee-incinero": "10/12",
+    "d16-cima93-volcaron-cobalion": "8/16",
+    "d17-imstone-golisopo-charizar": "8/14",
+    "d18-magicrana-indeedee-cobalion": "4/4",
+    "d19-scarybeppe-palafin-raichu": "4/4"
+   }
+  }
+ ]
+}
