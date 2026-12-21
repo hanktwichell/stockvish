@@ -21,6 +21,13 @@ simulator sweep: `--sim DIR`).
 | Froslass Veil | B | cautious | minimax | minimax | lookahead | v1.2 aggressive |
 | Team B | A | erratic | aggressive | n/a | erratic | v1.2 aggressive; the team is the weakest |
 
+Update, Dec 21, 14:40 UTC (v1.3's Floette slate done but erratic): aggressive 109-91, minimax 104-96, greedy
+102-98, lookahead 97-103, cautious 95-96 at 191. The spread is about one standard deviation of a 200-game record
+(±7 wins), so the order isn't yet a finding. The offline test (`offeval st=`, 2,000 of our positions judged against
+the real replies) doesn't reproduce it either: aggressive came out last there, -0.0042 [-0.0096, +0.0012] against
+greedy, with every style inside the noise (`ENGINE.md`, "Play styles can't be told apart offline"). Until a team's
+styles separate by more than that, pick by the rating each settles at, and don't spend ladder games tuning a style.
+
 Update, Dec 21, 09:30 UTC (2,271 games on the ladder; v1.2's 964 and v1.3's first 358): the campaign's long combos
 read, as plain win rates at the ratings they reached: v1.2 Team S greedy 130-120 (52%, around 1,600), Team S
 lookahead 120-94 (56%, around 1,540), Taoka's Gengar greedy 123-126 (49%, around 1,460: dropped at 126 losses);

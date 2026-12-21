@@ -840,3 +840,12 @@ See the log at the end of this file.
     -0.0018 [-0.0068, +0.0032]. A better guess at what people do no longer moves the engine's choice: the choices
     it changes are near-ties. Not shipped; no v1.3.1. (Recipe: `lad5/build.sh` and `fit.sh` in the session cache;
     the Taoka and Garchomp-Z lists from `teams/added/` need their `#` lines stripped for `fill_closed.js`.)
+  - Play styles can't be told apart offline (Dec 21, the new `st=` option): the five styles' picks on 2,000 of our
+    ladder positions, each judged against the real reply with 20 playouts to the end (300 ms a move): greedy 0.4988,
+    aggressive 0.4946 (-0.0042 [-0.0096, +0.0012]), cautious +0.0002, lookahead -0.0004, minimax +0.0057
+    [-0.0049, +0.0164]. None differs from greedy, and aggressive, first on the ladder with v1.3's Floette (109-91
+    against greedy's 102-98), comes out last here. The ladder's own gap is about one standard deviation of a
+    200-game record (±7 wins). So no style is shown better than another, on either test, and there is nothing to tune
+    a stronger aggressive against: the offline test is blind to what styles change (they pick among near-ties of the
+    search's own values), and the ladder needs far more games per style to separate them. No v1.3.x. Styles stay a
+    per-team choice from the ladder's settled ratings (`STYLES.md`).
