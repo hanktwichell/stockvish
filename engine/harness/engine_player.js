@@ -20,6 +20,7 @@
 //   crn        common random numbers in the search's samples
 //   bring      closed sheets: the human preview model's odds for which unseen Pokémon the opponent brought
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
+//   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
 // e.g. engine:500:cts:t2, stub-cts, eng:300:ots:t1 (agent 1's tools/engine_player.js syntax works too).
 // The binary is $VGC_ENGINE, else target/release/engine (or target/release/vgc-engine).
@@ -481,6 +482,7 @@ function single(spec) {
     else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
     else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
+    else if (/^te=\d+$/.test(p)) o.env = {...(o.env || {}), VGC_TREE_END: p.slice(3)};   // the tree to the end in endgames
     else if (/^(u|h|w|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
       const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];
