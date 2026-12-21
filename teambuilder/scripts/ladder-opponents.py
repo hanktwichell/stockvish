@@ -6,7 +6,7 @@ Usage: python3 -I scripts/ladder-opponents.py [--min-games 30] [--out meta/ladde
 An opponent is one exact team preview (six species) seen at least --min-games times in ladder/games.
 For each Pokémon it takes, over all those games:
   - the mega forme and item seen most often (a Mega's stone from its forme);
-  - the ability seen most often, if the base forme can have it;
+  - the ability seen most often, if the base forme can have it (Trace, if it only ever showed ours);
   - the moves seen most often, up to four.
 The rest comes from the Engine's usage data (engine/data/usage.json): items not already on the team
 (Item Clause), the top ability, the top moves, and the top spread. So spreads are always guessed.
@@ -70,6 +70,8 @@ def build(prev, games):
         used_items.add(item)
         legal = set((base.get('abilities') or {}).values())
         ability = next((a for a, _ in s['ability'].most_common() if a in legal), None)
+        if not ability and 'Trace' in legal and s['ability']:
+            ability = 'Trace'  # only abilities it cannot have were seen: it copied ours
         if not ability:
             ability = next((abil_name(a) for a, _ in u.get('abilities', []) if abil_name(a) in legal), None) or sorted(legal)[0]
         moves = [m for m, _ in s['moves'].most_common(4)]

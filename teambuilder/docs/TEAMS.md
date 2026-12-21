@@ -481,7 +481,15 @@ It leads on every set of lists: gauntlet 68.9, online M-D 62.8, official 61.1 an
 - Dragapult's Shadow Ball OHKOs Mega Gengar and does 98–119% to Sinistcha and 85–101% to Gholdengo. Its Draco Meteor OHKOs Mega Raichu-Y, Mega Garchomp-Z and Mega Salamence.
 - Dragon attacks do nothing to Mega Floette. Dragapult's Shadow Ball does 30–35% to it, so Sneasler's Dire Claw and Rillaboom carry that matchup.
 
-**Against the ladder's Indeedee-F player** (Charizard-Y / Metagross / Life Orb Regidrago / Indeedee-F, 49-26 against our engines): about 73% with the engine at full strength, against about 40% for Floette Goodstuff. It needs Dragon Pulse together with Dragapult or Chople Berry; see `results/engine/indeedee-summary.md`.
+**Against the ladder's Indeedee-F player** (Charizard-Y / Metagross / Life Orb Regidrago / Indeedee-F, 49-26 against our engines): about 73% in the simulator with the engine at full strength, against about 40% for Floette Goodstuff. **The ladder has not backed this up:** this team is 1-5 against that exact six so far. Six games is few, but a true 73% team would do that badly less than 1% of the time. Treat the 73% as wrong until more games say otherwise; see `results/engine/indeedee-summary.md`.
+
+**Worst matchup on the ladder: Mega Gardevoir + Talonflame** (usually with Indeedee-F). This team is **1-14** when the opponent leads that pair, where the ratings predicted about 6 wins. Talonflame's Gale Wings Tailwind goes up first, then Hyper Voice hits both of our Pokémon. It always OHKOs Dragapult (125–149%) and Mega Garchomp-Z (102–121%).
+- **Don't lead Dragapult + Garchomp into it.** Two Dragons are the reason this matchup is worse than it should be.
+- **Rillaboom, Incineroar and Sneasler each survive a Hyper Voice** (36–43%, 52–62% and 52–61%), and Wood Hammer, Flare Blitz and Dire Claw each OHKO Gardevoir.
+- **An untested plan:** Rillaboom + Sneasler. Fake Out flinches Talonflame before Tailwind, and Unburden Sneasler (280 Speed) outruns Gardevoir (167). Their answer is Protect on Gardevoir while Indeedee-F switches in for Talonflame, which blocks Fake Out; that happened in the one ladder game with this lead, and we lost it.
+- The rebuilt list is in `meta/ladder-gardevoir/`.
+
+Across all opponents with Indeedee-F the team is 19 points below what the ratings predict (71 games, ±6). It is the worst of the opposing species we checked, so some of that is picking the extreme.
 
 **Watch out for:** Fairies and Steel types. Kingambit takes only 21–39% from the Dragon attacks. Farigiraf is immune to Shadow Ball and takes 45–82% from them.
 
