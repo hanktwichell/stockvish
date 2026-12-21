@@ -1,0 +1,160 @@
+|t:|1797857440
+|gametype|doubles
+|player|p1|Opponent|2|1482
+|player|p2|Stockvishy|266|1557
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797857510
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797857525
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1b: Regidrago
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|56/100
+|-damage|p2a: Rillaboom|174/204|[from] Recoil
+|
+|-heal|p2a: Rillaboom|186/204|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|62/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797857540
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1797857556
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|-activate|p1a: tatsugiristretchy|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p2a: Rillaboom|198/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797857571
+|move|p2b: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|78/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Dondozo|Order Up|p2a: Rillaboom
+|-damage|p2a: Rillaboom|106/204
+|-boost|p1b: Dondozo|spe|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|20/100y
+|-damage|p2a: Rillaboom|56/204|[from] Recoil
+|
+|-heal|p1b: Dondozo|26/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|33/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|68/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797857586
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|39/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|45/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|80/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797857601
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|move|p2a: Rillaboom|Grassy Glide|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|19/100
+|move|p2b: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Dondozo
+|
+|-heal|p2a: Rillaboom|92/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797857602
+|switch|p1b: Rillaboom|Rillaboom, L50, F|62/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1797857617
+|detailschange|p1a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1a: tatsugiristretchy|Special Order|boost
+|-boost|p1a: tatsugiristretchy|spa|1
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: tatsugiristretchy|Draco Meteor|p2a: Rillaboom|[miss]
+|-miss|p1a: tatsugiristretchy|p2a: Rillaboom
+|move|p2a: Rillaboom|Wood Hammer|p1a: tatsugiristretchy
+|-damage|p1a: tatsugiristretchy|0 fnt
+|faint|p1a: tatsugiristretchy
+|-damage|p2a: Rillaboom|44/204|[from] Recoil
+|
+|-heal|p1b: Rillaboom|68/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|56/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797857633
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy
