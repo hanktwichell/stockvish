@@ -1,0 +1,178 @@
+|t:|1797848995
+|gametype|doubles
+|player|p1|Stockvishy|266|1587
+|player|p2|Opponent|1|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Delphox, L50, F|
+|teampreview|4
+|
+|t:|1797848999
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1797849002
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|152/183
+|-status|p1b: Garchomp|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|cant|p1b: Garchomp|flinch
+|move|p1a: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|36/100
+|
+|t:|1797849005
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172|[from] Flip Turn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2a: Farigiraf|Psychic|p1a: Incineroar
+|-immune|p1a: Incineroar
+|
+|-damage|p1b: Garchomp|130/183 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797849008
+|move|p2a: Farigiraf|Helping Hand|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Garchomp|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Garchomp|spa|2
+|faint|p2b: Sneasler
+|move|p1a: Incineroar|Throat Chop|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|32/100
+|-start|p2a: Farigiraf|Throat Chop|[silent]
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|57/100|[from] item: Sitrus Berry
+|
+|-damage|p1b: Garchomp|108/183 psn|[from] psn
+|upkeep
+|
+|t:|1797849008
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|3
+|
+|t:|1797849011
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|116/173
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|133/205
+|
+|-end|p2a: Farigiraf|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1797849013
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Farigiraf|29/100
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|39/205
+|
+|upkeep
+|turn|5
+|
+|t:|1797849016
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|48/100
+|-damage|p1a: Basculegion|7/205|[from] Recoil
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Staraptor|28/100|[from] Recoil
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1797849018
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Garchomp|Garchomp-Mega-Z, L50, M|108/183 psn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|6
+|
+|t:|1797849021
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Garchomp|Draco Meteor|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Incineroar|Throat Chop|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-damage|p1b: Garchomp|86/183 psn|[from] psn
+|upkeep
+|
+|t:|1797849021
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1797849023
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|
+|-damage|p1b: Garchomp|64/183 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797849025
+|move|p1b: Garchomp|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|29/100
+|move|p2b: Staraptor|Brave Bird|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-damage|p2b: Staraptor|16/100|[from] Recoil
+|
+|win|Opponent
