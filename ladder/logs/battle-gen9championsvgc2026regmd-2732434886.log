@@ -1,0 +1,179 @@
+|t:|1797873938
+|gametype|doubles
+|player|p1|Opponent|101|1417
+|player|p2|Stockvishy|266|1561
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797873951
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797873965
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|90/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-heal|p2a: Incineroar|100/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797873973
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1797873975
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|3
+|
+|t:|1797873981
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2b: Sneasler|Dire Claw|p1b: Sinistcha
+|-damage|p1b: Sinistcha|62/100
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p1b: Sinistcha|69/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797873987
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|
+|-heal|p1b: Sinistcha|75/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797873993
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|58/100
+|move|p2b: Sneasler|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|
+|-heal|p1b: Sinistcha|64/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797873994
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|6
+|
+|t:|1797873999
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|97/187
+|-damage|p1a: Kingambit|86/100|[from] item: Life Orb
+|move|p2b: Sneasler|Dire Claw|p1b: Sinistcha
+|-damage|p1b: Sinistcha|30/100
+|move|p1b: Sinistcha|Trick Room|p1b: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1b: Sinistcha
+|
+|upkeep
+|turn|7
+|
+|t:|1797874004
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|-damage|p1a: Kingambit|76/100|[from] item: Life Orb
+|move|p2b: Sneasler|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|
+|upkeep
+|turn|8
+|
+|t:|1797874008
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797874012
+|switch|p1b: Floette|Floette-Mega, L50, F|100/100
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Kingambit|67/100|[from] item: Life Orb
+|
+|win|Opponent
