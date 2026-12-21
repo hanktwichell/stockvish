@@ -253,3 +253,18 @@ button.link { background: none; border: none; color: #8fb3cc; padding: 0 4px; cu
 .speed-table { max-width: 560px; }
 .speed-table tr.mine-row td { background: rgba(127, 214, 154, 0.08); }
 [data-speed-mode].active { outline: 2px solid #7cc4ec; }
+
+/* Game plan */
+.game-plan { border-top: 1px solid var(--line, #333); margin-top: 12px; padding-top: 8px; }
+.game-plan .plan-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.game-plan .plan-head h2 { margin: 0; }
+.game-plan .plan-actions { margin-left: auto; }
+.plan-table td { vertical-align: top; }
+@media print {
+  body.print-plan * { visibility: hidden; }
+  body.print-plan .game-plan, body.print-plan .game-plan * { visibility: visible; }
+  body.print-plan .game-plan { position: absolute; left: 0; top: 0; width: 100%; border: 0; color: #000; background: #fff; }
+  body.print-plan .game-plan .muted, body.print-plan .game-plan .good-text, body.print-plan .game-plan .bad-text { color: #333; }
+  body.print-plan .plan-actions { display: none; }
+  body.print-plan .game-plan td, body.print-plan .game-plan th { border-color: #999; }
+}
