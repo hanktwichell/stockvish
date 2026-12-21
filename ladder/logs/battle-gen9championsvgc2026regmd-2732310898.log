@@ -1,0 +1,173 @@
+|t:|1797853580
+|gametype|doubles
+|player|p1|Stockvishy|266|1578
+|player|p2|Opponent|265|1607
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Venusaur, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Archaludon, L50, F|
+|teampreview|4
+|
+|t:|1797853590
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Swampert|Swampert, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797853613
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Rillaboom|Grassy Glide|p2b: Archaludon
+|-resisted|p2b: Archaludon|2
+|-damage|p2b: Archaludon|93/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Basculegion|Wave Crash|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|12/100
+|-damage|p1b: Basculegion|157/205|[from] Recoil
+|move|p2a: Charizard|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Rillaboom|6/204
+|-damage|p1b: Basculegion|90/205
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Basculegion|102/205|[from] Grassy Terrain
+|-heal|p2b: Archaludon|99/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|18/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797853638
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Basculegion|Wave Crash|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|-damage|p1b: Basculegion|95/205|[from] Recoil
+|move|p2b: Archaludon|Snarl|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Sneasler|175/187
+|-damage|p1b: Basculegion|41/205
+|-unboost|p1a: Sneasler|spa|1
+|-unboost|p1b: Basculegion|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Sneasler|186/187|[from] Grassy Terrain
+|-heal|p1b: Basculegion|53/205|[from] Grassy Terrain
+|-heal|p2b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797853639
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|3
+|
+|t:|1797853656
+|move|p1a: Sneasler|Dire Claw|p2a: Pelipper
+|-damage|p2a: Pelipper|54/100
+|move|p1b: Basculegion|Wave Crash|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1b: Basculegion|23/205|[from] Recoil
+|move|p2b: Archaludon|Snarl|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Sneasler|174/187
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p1a: Sneasler|spa|1
+|faint|p1b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|185/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797853659
+|switch|p1b: Rillaboom|Rillaboom, L50, F|18/204
+|switch|p2a: Swampert|Swampert, L50, F|100/100
+|turn|4
+|
+|t:|1797853674
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p1a: Sneasler|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|38/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2b: Archaludon|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797853675
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|turn|5
+|
+|t:|1797853687
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Archaludon
+|move|p1b: Garchomp|Earth Power|p2a: Swampert
+|-damage|p2a: Swampert|65/100
+|move|p2a: Swampert|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|71/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797853692
+|move|p1b: Garchomp|Draco Meteor|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|-unboost|p1b: Garchomp|spa|2
+|faint|p2a: Swampert
+|
+|win|Stockvishy
