@@ -1,0 +1,139 @@
+|t:|1797855776
+|gametype|doubles
+|player|p1|Opponent|1|1606
+|player|p2|Stockvishy|266|1728
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797855778
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797855782
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Dire Claw|p1a: Politoed
+|-damage|p1a: Politoed|31/100
+|move|p1a: Politoed|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|49/187
+|move|p1b: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|81/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|124/172|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|60/187|[from] Grassy Terrain
+|-heal|p1a: Politoed|37/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|134/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797855786
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|move|p2a: Incineroar|Parting Shot|p1b: Annihilape
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-unboost|p1b: Annihilape|spa|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|
+|t:|1797855789
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173|[from] Parting Shot
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|71/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797855789
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|3
+|
+|t:|1797855792
+|switch|p2b: Incineroar|Incineroar, L50, F|134/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Moonblast|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|move|p1a: Golisopod|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|23/173
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|33/173|[from] Grassy Terrain
+|-heal|p2b: Incineroar|144/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797855792
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1797855796
+|move|p2b: Incineroar|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|86/100
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Floette|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|63/172
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|43/173|[from] Grassy Terrain
+|-heal|p2b: Incineroar|73/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797855798
+|move|p2a: Floette|Moonblast|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|63/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2b: Incineroar|35/172|[from] Recoil
+|
+|win|Stockvishy
