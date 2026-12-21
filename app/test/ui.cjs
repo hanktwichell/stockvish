@@ -76,6 +76,13 @@ async function waitForServer() {
     assert.match(lead, /Bring .+ and lead .+ \+ /, `preview recommends a bring and a lead: ${lead}`);
     assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
     console.log(`  preview [${previewEngine}]: ${lead}`);
+    // Game plan: one row per opposing Pokémon, with the bring and the speed order.
+    await page.click('#plan-btn');
+    await page.waitForSelector('#game-plan .plan-table', { timeout: 60000 });
+    assert.equal(await page.locator('#game-plan .plan-table tr').count(), 7, 'game plan covers their six');
+    assert.match(await page.locator('#game-plan').innerText(), /Bring .*lead/, 'game plan names the bring');
+    assert.match(await page.locator('#game-plan').innerText(), /Speed order/, 'game plan has the speed order');
+    console.log(`  game plan: ${(await page.locator('#game-plan .plan-table tr').nth(1).innerText()).replace(/\s+/g, ' ').slice(0, 140)}`);
     await page.click('[data-lead="0"]');
     await page.waitForSelector('#board-report .report-grid', { timeout: 30000 });
     assert.ok((await page.locator('#board-report .calc-block').count()) >= 4, 'damage panel shows matchups');

@@ -1047,6 +1047,80 @@ function matchupDetails(t) {
     </details>`;
 }
 
+/* ---------------- game plan ---------------- */
+
+const planButton = () => `<div class="row plan-row"><button id="plan-btn" title="A one-page plan for this matchup: bring and lead, plan B, their likely leads, the speed order, and how each of their Pokémon is handled">Game plan</button></div><div id="game-plan"></div>`;
+const samePick = (a, b) => [...a.lead].sort().join() === [...b.lead].sort().join() && [...a.back].sort().join() === [...b.back].sort().join();
+function wirePlan(out, info) {
+  $('#plan-btn', out).addEventListener('click', () => showGamePlan($('#game-plan', out), info));
+}
+
+/**
+ * The plan for this matchup, from what the preview already worked out: the pick and a different
+ * lead as plan B, their likeliest leads, every brought Pokémon and their six in speed order, and per
+ * Pokémon of theirs: your best answers (1-on-1 table), what it hits hardest, and who it outspeeds.
+ */
+async function showGamePlan(box, { picks, oppPicks, table, engine, win }) {
+  box.innerHTML = '<p class="muted small">Writing the plan…</p>';
+  let speeds = [];
+  try { speeds = (await api('/api/speed-tiers', { format: S.format, mine: S.my.team, opp: S.opp.team })).filter(x => x.who !== 'meta'); } catch { /* the plan works without speeds */ }
+  const best = picks[0];
+  const planB = picks.find(p => [...p.lead].sort().join() !== [...best.lead].sort().join());
+  const brought = [...best.lead, ...best.back];
+  const mi = name => table.mine.findIndex(n => samePokemon(n, name));
+  const spd = (name, who) => speeds.find(x => x.who === who && samePokemon(x.species, name));
+  const spText = x => x ? `${x.speed}${x.scarf ? ' Scarf' : ''}${x.before != null && x.before !== x.speed ? `, ${x.before} before Mega` : ''}` : '?';
+  const names = list => list.map(esc).join(', ');
+  const theirs = table.theirs.map((their, j) => {
+    const mine = brought.map(n => ({ n, i: mi(n) })).filter(x => x.i >= 0);
+    const answers = mine.map(x => ({ ...x, m: table.m[x.i][j], move: table.myBest[x.i][j], dmg: table.myDmg[x.i][j] }))
+      .sort((a, b) => b.m - a.m).filter(a => a.m > 0.3).slice(0, 2);
+    const hits = mine.map(x => ({ ...x, move: table.theirBest[j][x.i], dmg: table.theirDmg[j][x.i] }))
+      .filter(h => h.dmg >= 50).sort((a, b) => b.dmg - a.dmg).slice(0, 3);
+    const sp = spd(their, 'opp');
+    const faster = sp ? mine.filter(x => { const y = spd(x.n, 'mine'); return y && y.speed < sp.speed; }).map(x => x.n) : [];
+    const ties = sp ? mine.filter(x => spd(x.n, 'mine')?.speed === sp.speed).map(x => x.n) : [];
+    const danger = hits.length - answers.length;
+    return { their, sp, answers, hits, faster, ties, danger };
+  }).sort((a, b) => b.danger - a.danger);
+  const order = speeds.filter(x => x.who === 'opp' || brought.some(n => samePokemon(n, x.species))).sort((a, b) => b.speed - a.speed);
+  const notes = allOppNotes()[oppNotesKey()];
+  const tend = notes?.games?.length ? oppTendencies(notes.games) : null;
+  const lead = list => list.map(esc).join(' + ');
+  const pickLine = p => `lead <b>${lead(p.lead)}</b>, back ${names(p.back)}${p.mix != null ? ` <span class="muted">(${p.mix}% of the mix)</span>` : ''}`;
+  box.innerHTML = `<div class="game-plan">
+    <div class="plan-head"><h2>Game plan</h2><span class="muted small">${esc(fmt().name || S.format)} · ${S.sheets} sheets · ${engine}</span>
+      <span class="plan-actions"><button class="small" id="plan-print">Print</button> <button class="small" id="plan-copy">Copy as text</button> <span id="plan-status" class="muted small"></span></span></div>
+    <p><b>Bring</b> ${names(brought)}: ${pickLine(best)}${win != null ? ` · win chance ${win}%` : ''}.</p>
+    ${planB ? `<p><b>Plan B</b> (if their lead beats yours): ${pickLine(planB)}.</p>` : ''}
+    ${oppPicks?.length ? `<p><b>They likely lead</b> ${oppPicks.slice(0, 3).map(p => `${lead(p.lead)} <span class="muted">(${p.mix}%)</span>`).join(' · ')}${tend?.leads?.length ? `; <b>in your games</b> ${tend.leads.slice(0, 2).map(l => `${lead(l.lead)} ×${l.n}`).join(' · ')}` : ''}.</p>` : ''}
+    ${order.length ? `<p><b>Speed order</b> <span class="muted small">(<b class="good-text">yours</b>; Trick Room reverses it, Tailwind doubles a side)</span><br>${order.map(x => x.who === 'mine' ? `<b class="good-text">${esc(x.species)} ${spText(x)}</b>` : `<span>${esc(x.species)} ${spText(x)}</span>`).join(' › ')}</p>` : ''}
+    <table class="plan-table"><tr><th>Their Pokémon</th><th>Your answers</th><th>Watch out</th><th>Outspeeds</th></tr>
+    ${theirs.map(t => `<tr><td>${showdownSprite(t.their)}<b>${esc(t.their)}</b>${t.sp ? `<div class="muted small">${spText(t.sp)}</div>` : ''}</td>
+      <td>${t.answers.length ? t.answers.map(a => `${esc(a.n)} <span class="muted">(${esc(a.move)} ${a.dmg}%)</span>`).join('<br>') : '<span class="bad-text">no clean answer</span>'}</td>
+      <td>${t.hits.length ? t.hits.map(h => `${esc(h.move)} → ${esc(h.n)} ${h.dmg}%`).join('<br>') : '<span class="muted">—</span>'}</td>
+      <td>${t.faster.length ? names(t.faster) : t.ties.length ? '' : '<span class="muted">none of yours</span>'}${t.ties.length ? `${t.faster.length ? '<br>' : ''}<span class="muted">speed tie:</span> ${names(t.ties)}` : ''}</td></tr>`).join('')}
+    </table>
+    ${notes?.text ? `<p><b>Your notes</b><br>${esc(notes.text).replace(/\n/g, '<br>')}</p>` : ''}
+    <p class="muted small">Answers win the one-on-one (KO first, counting speed); damage is the expected roll against their likeliest set${S.sheets === 'closed' ? ' (closed sheets: guessed from usage)' : ''}. "Watch out" lists hits of 50% or more on what you bring.</p>
+  </div>`;
+  $('#plan-print', box).addEventListener('click', () => {
+    document.body.classList.add('print-plan');
+    box.classList.add('printing');
+    const done = () => { document.body.classList.remove('print-plan'); box.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+  });
+  $('#plan-copy', box).addEventListener('click', async () => {
+    const actions = $('.plan-actions', box);
+    actions.style.display = 'none';
+    const text = $('.game-plan', box).innerText;
+    actions.style.display = '';
+    try { await navigator.clipboard.writeText(text); $('#plan-status', box).textContent = 'Copied.'; } catch { $('#plan-status', box).textContent = 'No clipboard access here.'; }
+  });
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 async function analysePreview() {
   const out = $('#preview-results');
   try { ensureTeams(); } catch (e) { out.innerHTML = `<div class="card error">${esc(e.message)}</div>`; return; }
@@ -1076,8 +1150,10 @@ async function analysePreview() {
       </div>
     </div>
     ${matchupDetails(r.table)}
+    ${planButton()}
   </div>`;
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0])));
+  wirePlan(out, { picks: r.mine, oppPicks: r.opponent, table: r.table, engine: 'Stockvish search', win: best.winChance });
 }
 
 /* ---------------- battle board ---------------- */
@@ -1644,8 +1720,10 @@ async function rustPreview() {
       </div>
     </div>
     ${matchupDetails(pos.table)}
+    ${planButton()}
   </div>`;
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
+  wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: 'Rust engine', win: Math.round((r.value ?? r.p1_win) * 1000) / 10 });
 }
 
 async function rustBestMove() {
