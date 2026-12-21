@@ -139,6 +139,7 @@ async function waitForServer() {
     await page.waitForFunction(() => /1 game against this team/.test(document.querySelector('#opp-history')?.textContent || ''));
     const hist = await page.locator('#opp-history').innerText();
     assert.match(hist, /Their leads: \S/, 'history lists their lead');
+    assert.match(hist, /Seen: .*\S/, 'history lists the sets they revealed');
     console.log(`  opponent history: ${hist.split('\n').slice(0, 2).join(' · ')}`);
     await page.click('#analyse-preview');
     await page.waitForSelector('#preview-results .notice:has-text("From your notes")', { timeout: 240000 });
@@ -179,6 +180,20 @@ async function waitForServer() {
       await page.evaluate(v => { const t = document.querySelector('#my-paste'); t.value = v; t.dispatchEvent(new Event('input')); }, before);
       await page.waitForTimeout(800);
     } else console.log('  swaps: none better by the model');
+    // Set tweaks: same, for another item or attack on one of your Pokémon.
+    const tweaks = await page.locator('[data-tweak]').count();
+    if (tweaks) {
+      const before = await page.locator('#my-paste').inputValue();
+      const row = (await page.locator('[data-tweak="0"]').locator('xpath=ancestor::tr').innerText()).split('\n')[0];
+      await page.click('[data-tweak="0"]');
+      assert.match(await page.locator('[data-tweak="0"]').innerText(), /Now your team/, 'tweak applied to the paste');
+      const after = await page.locator('#my-paste').inputValue();
+      assert.notEqual(after, before, 'paste changed');
+      assert.equal(after.trim().split(/\n\s*\n/).length, before.trim().split(/\n\s*\n/).length, 'still the same number of Pokémon');
+      console.log(`  set tweaks: ${tweaks}, first ${row.trim()}`);
+      await page.evaluate(v => { const t = document.querySelector('#my-paste'); t.value = v; t.dispatchEvent(new Event('input')); }, before);
+      await page.waitForTimeout(800);
+    } else console.log('  set tweaks: none better by the model');
     // Beat their team: teams built against the Battle Assistant's opponent.
     await page.click('#beat-team');
     await page.waitForSelector('#finder-results .notice:has-text("Teams built to beat")', { timeout: 300000 });

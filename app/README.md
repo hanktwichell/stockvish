@@ -63,6 +63,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
 - **Biggest threats:** the metagame Pokémon that beat most of your team one-on-one, with your answers to each (or "none") and how many metagame teams bring them
 - **Every matchup**, worst first, naming each tournament team's player, placing and event
 - **Swaps worth trying:** the three single swaps the model likes best, each played against the same teams, with the win-rate change and which threats the newcomer answers. **Use this version** puts it under **Your team**.
+- **Set tweaks worth trying:** another common item, or one attack for another common one, on one of your Pokémon. Each is played with the same luck as your team, so the change in win rate is the change's. **Use this version** edits that set in your paste.
 - **Compare with a saved team:** pick one of your saved teams next to the button, and both play the same metagame teams. You get both win rates, both top threats, and every matchup with the change, biggest gains first.
 
 **Beat their team** searches for teams built to beat the opponent in the Battle Assistant, e.g. the event winner you expect to face (their open sheet, or their likeliest sets on closed sheets). Teams are scored mostly against that team, with a little of the wider metagame so they stay playable, then each plays 16+ simulated games against it.
@@ -99,7 +100,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
    - **Speed tiers** (under the teams): your team, theirs and the metagame's 30 most-used Pokémon by actual Speed, with Mega Speed (and the Speed before Mega Evolving), Choice Scarf, and views for your Tailwind, their Tailwind and Trick Room.
    - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
-   - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview tells you their usual lead and starts the board with it.
+   - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview tells you their usual lead and starts the board with it. They also list what each Pokémon showed (moves, item, ability). On closed sheets, the likely sets for that team start from it.
 2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
@@ -119,6 +120,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
    - **Compare engines** (Champions regulations, when the Rust engine is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
+   - **Copy link to this turn** (on an imported Showdown replay) copies a short link that opens that replay at that turn, from that side.
    - **Share position** copies a link that opens this board and both teams in anyone's Stockvish. Everything travels inside the link; nothing is uploaded. Links from the web version work anywhere; links from the desktop app open that computer's app.
 
 What the numbers mean:

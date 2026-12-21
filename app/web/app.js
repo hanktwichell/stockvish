@@ -138,7 +138,17 @@ async function init() {
   await loadSpecies();
   // A shared position (#pos=...) replaces the teams and board; otherwise pick up where we left off.
   if (location.hash.startsWith('#pos=')) await openSharedPosition(location.hash.slice(5));
-  else { parseMine(); parseOpp(); }
+  else {
+    parseMine(); parseOpp();
+    // A shared replay turn (#game=<replay id>/<side>/<turn>) opens that game on the board at that turn.
+    const g = location.hash.match(/^#game=([\w-]+)\/([01])\/(\d+)$/);
+    if (g) {
+      history.replaceState(null, '', location.pathname + location.search);
+      showTab('battle');
+      $('#replay-source').closest('details').open = true;
+      await openReviewedTurn(g[1], Number(g[2]), Number(g[3]));
+    }
+  }
 }
 
 function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -252,9 +262,17 @@ async function parseOpp() {
       if (!species.length) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
       // Known Mega Stones from a tournament team sheet (setOpponent), if any.
       const hints = S.opp.itemHints || {};
-      const r = await api('/api/likely-sets', { format: S.format, species, known: species.map(sp => (hints[sp] ? { item: hints[sp] } : {})) });
+      // What this team showed in your logged games (notes) narrows the guesses: game 2 of a Bo3 uses game 1.
+      const seen = seenSets(allOppNotes()[`${S.format}:${species.map(baseId).sort().join(',')}`]?.games || []);
+      const known = species.map(sp => {
+        const x = seen[baseId(sp)];
+        const k = x ? { ...(x.moves.length ? { moves: x.moves } : {}), ...(x.item ? { item: x.item } : {}), ...(x.ability ? { ability: x.ability } : {}) } : {};
+        return hints[sp] ? { ...k, item: hints[sp] } : k;
+      });
+      const r = await api('/api/likely-sets', { format: S.format, species, known });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
-      $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats)</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
+      const used = Object.keys(seen).length;
+      $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats${used ? ', and what they showed in your logged games' : ''})</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
       renderOppNotes();
       if ($('#speed-wrap').open) loadSpeedTiers();
     }
@@ -377,9 +395,26 @@ function historyHtml(games) {
     <p><b>${games.length} game${games.length > 1 ? 's' : ''} against this team</b>${won + lost ? ` · you ${won}–${lost}` : ''}</p>
     ${t.leads.length ? `<p>Their leads: ${t.leads.map(l => `${l.lead.map(esc).join(' + ')} <span class="muted">×${l.n}</span>`).join(', ')}</p>` : ''}
     ${t.brought.length ? `<p>Brought: ${t.brought.map(([sp, n]) => `${esc(sp)} <span class="muted">${n}/${games.length}</span>`).join(', ')}</p>` : ''}
+    ${(() => { const seen = Object.values(seenSets(games)); return seen.length ? `<p>Seen: ${seen.map(x => `${esc(x.species)}${x.item ? ` @ ${esc(x.item)}` : ''}${x.ability ? ` (${esc(x.ability)})` : ''}${x.moves.length ? `: ${x.moves.map(esc).join(', ')}` : ''}`).join(' · ')}</p>` : ''; })()}
     <details><summary>Each game</summary><ul class="game-log">${games.map((g, i) => `<li>${new Date(g.at).toLocaleDateString()}${g.vs ? ` vs ${esc(g.vs)}` : ''}: they led ${(g.theirLead || []).map(esc).join(' + ') || '?'}${g.theirBrought?.length ? `, brought ${g.theirBrought.map(esc).join(', ')}` : ''}; you led ${(g.myLead || []).map(esc).join(' + ') || '?'}${res[g.result] ? ` — you ${res[g.result]}` : ''} <button class="small link" data-del-game="${i}" title="Remove this game from the log">×</button></li>`).join('')}</ul></details>
   </div>`;
 }
+/** What each of their Pokémon showed (moves, item, ability), for the game log. */
+const revealed = mons => mons.filter(m => m.known && (m.known.moves?.length || m.known.item || m.known.ability))
+  .map(m => ({ species: m.species, moves: [...(m.known.moves || [])], item: m.known.item || '', ability: m.known.ability || '' }));
+/** Everything seen across the logged games, by Pokémon (base id): moves (up to 4), last item and ability seen. */
+function seenSets(games) {
+  const out = {};
+  for (const g of games) for (const x of g.theirSets || []) {
+    const k = baseId(x.species);
+    const e = out[k] ||= { species: x.species, moves: [], item: '', ability: '' };
+    for (const mv of x.moves) if (!e.moves.some(m => toID(m) === toID(mv)) && e.moves.length < 4) e.moves.push(mv);
+    if (x.item) e.item = x.item;
+    if (x.ability) e.ability = x.ability;
+  }
+  return out;
+}
+
 /** The preview cards' line on past games, and the lead the board should start them with. */
 function historyForPreview() {
   const games = allOppNotes()[oppNotesKey()]?.games || [];
@@ -404,6 +439,7 @@ function recordBoardGame(result) {
     at: Date.now(), source: 'board', result,
     theirLead: leads.opp, theirBrought: b.opp.mons.filter(seen).map(m => m.species),
     myLead: leads.mine, myBrought: b.mine.mons.filter(m => m.brought).map(m => m.species),
+    theirSets: revealed(b.opp.mons),
   });
   $('#record-status').textContent = 'Logged in your notes on this opponent.';
   setTimeout(() => { $('#record-status').textContent = ''; }, 4000);
@@ -418,6 +454,7 @@ function recordReplayGame() {
   addOppGame(key, {
     at: Date.now(), source: 'replay', vs: r.players[opp], result: r.winner ? (r.winner === r.players[me] ? 'W' : 'L') : '',
     theirLead: lead(opp), theirBrought: brought(opp), myLead: lead(me), myBrought: brought(me),
+    theirSets: revealed(last.sides[opp].mons),
   });
   $('#replay-note').textContent = 'Saved to notes ✓';
   $('#replay-note').disabled = true;
@@ -550,6 +587,7 @@ function renderReplay() {
       <button id="replay-apply" class="primary">Put turn ${k} on the board</button>
       <button id="replay-review" title="Run the engine on every turn and grade each play, like a chess engine's game review">Review ${esc(r.players[me] || 'this player')}'s game</button>
       <button id="replay-puzzle" title="A random turn of this game as a puzzle: guess the play before you see it">Puzzle from this game</button>
+      ${r.id ? '<button id="replay-share" class="small" title="A link that opens this game at this turn, from this side">Copy link to this turn</button> <span id="replay-share-status" class="muted small"></span>' : ''}
       <button id="replay-note" title="Log this game's leads and brought Pokémon in your notes on ${esc(r.players[1 - me] || 'the opponent')}'s team">Save to notes on ${esc(r.players[1 - me] || 'opponent')}'s team</button>
     </div>
     <div class="two-col small">
@@ -562,6 +600,11 @@ function renderReplay() {
   $('#replay-apply').addEventListener('click', applyReplayTurn);
   $('#replay-review').addEventListener('click', reviewReplay);
   $('#replay-note').addEventListener('click', recordReplayGame);
+  $('#replay-share')?.addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}#game=${r.id}/${me}/${k}`;
+    const status = $('#replay-share-status');
+    try { await navigator.clipboard.writeText(url); status.textContent = 'Link copied.'; } catch { status.innerHTML = `<input class="share-link" readonly value="${esc(url)}">`; }
+  });
   $('#replay-puzzle').addEventListener('click', () => startPuzzle(true));
 }
 
@@ -865,6 +908,13 @@ async function testMyTeam() {
           <td><button class="small" data-swap="${i}" title="Put this version of the team under “Your team”">Use this version</button></td></tr>`).join('')}
         </table>
         <p class="muted small">The single swaps the team-building model likes best, each played against the same teams with the newcomer's most common set. Each matchup is only a few games, so a few points either way is noise; Normal or Deep plays more.</p>` : ''}
+        ${r.tweaks?.length ? `<h3>Set tweaks worth trying</h3>
+        <table><tr><th>Change</th><th class="num">Win rate</th><th></th></tr>
+        ${r.tweaks.map((x, i) => `<tr><td>${showdownSprite(x.species)}<b>${esc(x.species)}</b>: ${esc(x.what)}</td>
+          <td class="num">${x.winRate}% <span class="${x.delta > 0 ? 'good-text' : x.delta < 0 ? 'bad-text' : 'muted'}">(${x.delta > 0 ? '+' : ''}${x.delta})</span></td>
+          <td><button class="small" data-tweak="${i}" title="Change this set under “Your team”">Use this version</button></td></tr>`).join('')}
+        </table>
+        <p class="muted small">Other common items, or one attack for another common one, picked by the damage and speed table and then played against the same teams with the same luck as your team, so the change is the difference. Only attacks and non-Mega items are tried: the table can't judge status moves.</p>` : ''}
       </div>
       <div>
         <h3>Every matchup <span class="muted small">worst first</span></h3>
@@ -875,24 +925,28 @@ async function testMyTeam() {
       </div>
     </div>
   </div>`;
-  $$('[data-swap]', out).forEach(b => b.addEventListener('click', () => {
-    const x = r.swaps[Number(b.dataset.swap)];
-    // Replace the outgoing Pokémon's block in the pasted team with the newcomer's set.
+  const useVersion = (b, out, paste) => {
+    // Replace that Pokémon's block in the pasted team with the new set.
     const blocks = $('#my-paste').value.trim().split(/\n\s*\n/);
     const speciesOf = block => {
       const head = block.split('\n')[0].replace(/\s*@.*$/, '').replace(/\s*\([MF]\)\s*$/, '').trim();
       const nick = head.match(/\(([^)]+)\)\s*$/);
       return nick ? nick[1] : head;
     };
-    const k = blocks.findIndex(bl => samePokemon(speciesOf(bl), x.out));
+    const k = blocks.findIndex(bl => samePokemon(speciesOf(bl), out));
     if (k < 0) { b.textContent = 'Not found in your paste'; return; }
-    blocks[k] = x.paste.trim();
+    // Keep the nickname line if there was one.
+    const nick = blocks[k].split('\n')[0].match(/^(.+?) \(([^)]+)\)/);
+    blocks[k] = nick && samePokemon(nick[2], out) && samePokemon(paste.split('\n')[0].replace(/\s*@.*$/, ''), out)
+      ? paste.trim().replace(/^[^@\n]+/, `${nick[1]} (${nick[2]}) `) : paste.trim();
     $('#my-paste').value = blocks.join('\n\n') + '\n';
     localStorage.setItem('vgc.myPaste', $('#my-paste').value);
     parseMine();
     b.textContent = 'Now your team ✓';
     b.disabled = true;
-  }));
+  };
+  $$('[data-swap]', out).forEach(b => b.addEventListener('click', () => { const x = r.swaps[Number(b.dataset.swap)]; useVersion(b, x.out, x.paste); }));
+  $$('[data-tweak]', out).forEach(b => b.addEventListener('click', () => { const x = r.tweaks[Number(b.dataset.tweak)]; useVersion(b, x.species, x.paste); }));
 }
 
 async function loadCurated() {
