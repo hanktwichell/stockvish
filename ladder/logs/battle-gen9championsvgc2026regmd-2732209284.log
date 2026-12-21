@@ -1,0 +1,139 @@
+|t:|1797829002
+|gametype|doubles
+|player|p1|Stockvishy|266|1519
+|player|p2|Opponent|170|1650
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1797829008
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1797829029
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Stomping Tantrum|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p2b: Sneasler|Rock Tomb|p1a: Glimmora
+|-damage|p1a: Glimmora|122/160
+|-unboost|p1a: Glimmora|spe|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|15/100
+|
+|upkeep
+|
+|t:|1797829031
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1797829048
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Staraptor|Close Combat|p2a: Metagross
+|-damage|p2a: Metagross|55/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Metagross|Iron Head|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Metagross|43/100|[from] Spiky Shield|[of] p1a: Glimmora
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|153/189
+|
+|upkeep
+|turn|3
+|
+|t:|1797829063
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|119/189
+|move|p1a: Glimmora|Sludge Bomb|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797829064
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-status|p2b: Indeedee|psn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|4
+|
+|t:|1797829069
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Metagross|Psychic Fangs|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Glimmora|Sludge Bomb|p2b: Indeedee
+|-damage|p2b: Indeedee|55/100 psn
+|
+|-damage|p2b: Indeedee|43/100 psn|[from] psn
+|upkeep
+|
+|t:|1797829069
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|5
+|
+|t:|1797829071
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Metagross|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p2b: Indeedee|Psychic|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Indeedee|31/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797829073
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p2b: Indeedee|Psychic|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

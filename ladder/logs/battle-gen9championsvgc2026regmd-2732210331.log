@@ -1,0 +1,158 @@
+|t:|1797829235
+|gametype|doubles
+|player|p1|Stockvishy|266|1531
+|player|p2|Opponent|cynthia-gen4|1475
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797829239
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1797829243
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|96/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|cant|p2b: Heatran|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797829246
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|48/150
+|-status|p1b: Ceruledge|par
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|85/150 par|[from] item: Sitrus Berry
+|move|p1a: Raichu|Zap Cannon|p2b: Heatran
+|-damage|p2b: Heatran|29/100
+|-status|p2b: Heatran|par
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-heal|p1b: Ceruledge|150/150 par|[from] drain|[of] p2a: Raichu
+|faint|p2a: Raichu
+|move|p2b: Heatran|Flash Cannon|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|118/150 par
+|
+|upkeep
+|
+|t:|1797829246
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797829249
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|cant|p1b: Ceruledge|par
+|move|p2a: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Heatran|Heat Wave|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|
+|t:|1797829252
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797829254
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|51/100
+|-status|p2a: Regidrago|par
+|move|p2a: Regidrago|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Regidrago|41/100 par|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|upkeep
+|
+|t:|1797829255
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|5
+|
+|t:|1797829257
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Golisopod|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|81/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|38/100
+|move|p2b: Golisopod|Iron Head|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797829259
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Golisopod|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|140/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797829262
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797829264
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|Stockvishy
