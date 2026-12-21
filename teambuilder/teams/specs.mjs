@@ -451,4 +451,37 @@ export const TEAMS = [
 			},
 		],
 	},
+	// ---------------------------------------------------------------------------------
+	{
+		id: 'garchomp-z-offense',
+		name: 'Mega Garchomp-Z Offense (Rillaboom / Lucario / Basculegion)',
+		summary: 'Our best team with Mega Garchomp-Z as its only Mega, built by Engine search on Dec 21. Start: William Brown\'s Baltimore Regional list (28th of 1081, 10-3), the best of 45 real Garchomp-Z lists and 6 of our own teams rebuilt around it. Changes: Earth Power over Power Gem on Garchomp-Z, and a plain Choice Scarf Lucario (it held Lucarionite Z in the source). Fake Out and Grassy Glide from Rillaboom, Intimidate and Parting Shot from Incineroar, Unburden Sneasler and Last Respects Basculegion.',
+		members: [
+			{
+				set: { species: 'Sneasler', item: 'Grassy Seed', ability: 'Unburden', nature: 'Adamant',
+					sps: { atk: 32, spd: 2, spe: 32 }, moves: ['Close Combat', 'Rock Tomb', 'Protect', 'Dire Claw'] },
+				notes: 'Why this team: Engine, all 47 lists at full search: 62.3% (940 games; the round-1 build with the source\'s Lucario moves scored 63.8% over 1880 games, a tie). On 19 fresh December lists held out of the search: 64.5%. A Floette-based Garchomp-Z build scored higher on the 47 (65%) but dropped to about 53% on the held-out lists, so it was not chosen. Spreads are guessed: the open team list has no Stat Points. Full log: results/engine/chompz-*.md.',
+			},
+			{
+				set: { species: 'Garchomp', item: 'Garchompite Z', ability: 'Rough Skin', nature: 'Modest',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Draco Meteor', 'Flamethrower', 'Earth Power', 'Protect'] },
+			},
+			{
+				set: { species: 'Rillaboom', item: 'Miracle Seed', ability: 'Grassy Surge', nature: 'Adamant',
+					sps: { hp: 32, atk: 15, spd: 19 }, moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
+			},
+			{
+				set: { species: 'Lucario', item: 'Choice Scarf', ability: 'Inner Focus', nature: 'Timid',
+					sps: { hp: 2, spa: 32, spe: 32 }, moves: ['Aura Sphere', 'Flash Cannon', 'Dark Pulse', 'Vacuum Wave'] },
+			},
+			{
+				set: { species: 'Incineroar', item: 'Sitrus Berry', ability: 'Intimidate', nature: 'Careful',
+					sps: { hp: 32, def: 2, spd: 32 }, moves: ['Parting Shot', 'Helping Hand', 'Flare Blitz', 'Fake Out'] },
+			},
+			{
+				set: { species: 'Basculegion', item: 'Life Orb', ability: 'Adaptability', nature: 'Adamant',
+					sps: { hp: 15, atk: 32, def: 3, spd: 2, spe: 14 }, moves: ['Wave Crash', 'Protect', 'Aqua Jet', 'Last Respects'] },
+			},
+		],
+	},
 ];

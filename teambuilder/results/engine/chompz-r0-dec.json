@@ -1,0 +1,143 @@
+{
+ "player": "search:20",
+ "games": 190,
+ "seed": 13,
+ "against": [
+  "holdout-dec"
+ ],
+ "candidates": [
+  "c06-sneasle-rillabo-lucario",
+  "c14-kingamb-whimsic-bascule",
+  "c43-floette-inciner-rillabo",
+  "o2-floette-feather"
+ ],
+ "seconds": 247,
+ "engineStdout": [
+  "0.700 ±0.065  c06-sneasle-rillabo-lucario  Sneasler / Garchomp / Rillaboom / Lucario / Incineroar / Basculegion",
+  "0.695 ±0.065  c14-kingamb-whimsic-bascule  Kingambit / Whimsicott / Basculegion / Glimmora / Volcarona / Garchomp",
+  "0.642 ±0.068  c43-floette-inciner-rillabo  Floette-Eternal / Incineroar / Rillaboom / Garchomp / Basculegion / Sneasler",
+  "0.574 ±0.070  o2-floette-feather  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Garchomp"
+ ],
+ "rows": [
+  {
+   "id": "c06-sneasle-rillabo-lucario",
+   "wr": 70,
+   "sd": 3.3,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 70
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "4/4",
+    "d02-ursavogn-deciduey-incinero": "12/16",
+    "d03-braindamagev-sneasler-dragonit": "13/14",
+    "d04-plantahumana-baxcalib-incinero": "2/4",
+    "d05-nervox-gholdeng-primarin": "7/8",
+    "d06-lost-gallade-indeedee": "12/12",
+    "d07-frogo-excadril-tyranita": "3/8",
+    "d08-flaneurx-sneasler-sinistch": "10/14",
+    "d09-celli1904-starapto-garchomp": "5/12",
+    "d10-annoyedpower-dragonit-kingambi": "5/6",
+    "d11-konnichiwonn-scovilla-archalud": "4/10",
+    "d12-beaverthor5-basculeg-heatran": "5/10",
+    "d13-alexiannonev-gyarados-floettee": "10/14",
+    "d14-everett98-dondozo-tatsugir": "3/10",
+    "d15-paghy-floettee-incinero": "6/8",
+    "d16-cima93-volcaron-cobalion": "12/12",
+    "d17-imstone-golisopo-charizar": "10/14",
+    "d18-magicrana-indeedee-cobalion": "2/4",
+    "d19-scarybeppe-palafin-raichu": "8/10"
+   }
+  },
+  {
+   "id": "c14-kingamb-whimsic-bascule",
+   "wr": 69.5,
+   "sd": 3.3,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 69.5
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "2/4",
+    "d02-ursavogn-deciduey-incinero": "9/16",
+    "d03-braindamagev-sneasler-dragonit": "8/14",
+    "d04-plantahumana-baxcalib-incinero": "4/4",
+    "d05-nervox-gholdeng-primarin": "4/8",
+    "d06-lost-gallade-indeedee": "12/12",
+    "d07-frogo-excadril-tyranita": "3/8",
+    "d08-flaneurx-sneasler-sinistch": "13/14",
+    "d09-celli1904-starapto-garchomp": "9/12",
+    "d10-annoyedpower-dragonit-kingambi": "3/6",
+    "d11-konnichiwonn-scovilla-archalud": "8/10",
+    "d12-beaverthor5-basculeg-heatran": "7/10",
+    "d13-alexiannonev-gyarados-floettee": "2/14",
+    "d14-everett98-dondozo-tatsugir": "9/10",
+    "d15-paghy-floettee-incinero": "8/8",
+    "d16-cima93-volcaron-cobalion": "12/12",
+    "d17-imstone-golisopo-charizar": "11/14",
+    "d18-magicrana-indeedee-cobalion": "2/4",
+    "d19-scarybeppe-palafin-raichu": "6/10"
+   }
+  },
+  {
+   "id": "c43-floette-inciner-rillabo",
+   "wr": 64.2,
+   "sd": 3.5,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 64.2
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "0/4",
+    "d02-ursavogn-deciduey-incinero": "7/16",
+    "d03-braindamagev-sneasler-dragonit": "12/14",
+    "d04-plantahumana-baxcalib-incinero": "4/4",
+    "d05-nervox-gholdeng-primarin": "8/8",
+    "d06-lost-gallade-indeedee": "7/12",
+    "d07-frogo-excadril-tyranita": "2/8",
+    "d08-flaneurx-sneasler-sinistch": "4/14",
+    "d09-celli1904-starapto-garchomp": "10/12",
+    "d10-annoyedpower-dragonit-kingambi": "5/6",
+    "d11-konnichiwonn-scovilla-archalud": "10/10",
+    "d12-beaverthor5-basculeg-heatran": "2/10",
+    "d13-alexiannonev-gyarados-floettee": "10/14",
+    "d14-everett98-dondozo-tatsugir": "7/10",
+    "d15-paghy-floettee-incinero": "3/8",
+    "d16-cima93-volcaron-cobalion": "12/12",
+    "d17-imstone-golisopo-charizar": "9/14",
+    "d18-magicrana-indeedee-cobalion": "2/4",
+    "d19-scarybeppe-palafin-raichu": "8/10"
+   }
+  },
+  {
+   "id": "o2-floette-feather",
+   "wr": 57.4,
+   "sd": 3.6,
+   "games": 190,
+   "bySet": {
+    "holdout-dec": 57.4
+   },
+   "per": {
+    "d01-aerxdri-heatran-floettee": "2/4",
+    "d02-ursavogn-deciduey-incinero": "14/16",
+    "d03-braindamagev-sneasler-dragonit": "9/14",
+    "d04-plantahumana-baxcalib-incinero": "2/4",
+    "d05-nervox-gholdeng-primarin": "8/8",
+    "d06-lost-gallade-indeedee": "9/12",
+    "d07-frogo-excadril-tyranita": "2/8",
+    "d08-flaneurx-sneasler-sinistch": "6/14",
+    "d09-celli1904-starapto-garchomp": "1/12",
+    "d10-annoyedpower-dragonit-kingambi": "5/6",
+    "d11-konnichiwonn-scovilla-archalud": "7/10",
+    "d12-beaverthor5-basculeg-heatran": "0/10",
+    "d13-alexiannonev-gyarados-floettee": "14/14",
+    "d14-everett98-dondozo-tatsugir": "5/10",
+    "d15-paghy-floettee-incinero": "6/8",
+    "d16-cima93-volcaron-cobalion": "7/12",
+    "d17-imstone-golisopo-charizar": "8/14",
+    "d18-magicrana-indeedee-cobalion": "1/4",
+    "d19-scarybeppe-palafin-raichu": "3/10"
+   }
+  }
+ ]
+}

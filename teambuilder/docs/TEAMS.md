@@ -43,23 +43,24 @@ So the order is now set by the Engine, playing each team as it is today against 
 
 | # | Team | Real-world evidence | Engine: all 47 lists (gauntlet / online M-D / official / extra) | This simulator: gauntlet; out of sample (online / official / extra) |
 |---|---|---|---|---|
-| 1 | **Mega Floette Goodstuff** (`floette-goodstuff`) | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **70.2** (76 / 55 / 67 / 73) | **66.7%, #1**; 63.8 / 59.2 / 64.1. Strong everywhere. Worst matchup: Rain / Mega Golisopod |
-| 2 | **Mega Tyranitar Sand** (`tyranitar-sand`) *(rebuilt Dec 20)* | Ryan Loseto's list: 4th of 280 (9-2) at VR December Challenge #1, then 7-1 after eight rounds of #2; we changed two of the six | **68.7** (78 / **71** / 48 / 68); the old build 43 and 47 on the online M-D lists (two seeds) | 61.1% (#2); 58.1 / 58.2 / 57.6 |
-| 3 | **Mega Raichu-Y / Mega Staraptor Tailwind (Pereira)** (`raichu-staraptor-tailwind`) *(new Dec 20)* | Samuel Pereira's list: 4th of 652 Masters at LAIC 2027 (10-2 Swiss); the same six also 8th at LAIC and 3rd at the Buenos Aires Special. Played as published | **66.2** (69 / 63 / 61 / 68), the best of seven strong real lists screened to replace Sun | 46.0%; 51.0 / 50.1 / 46.7. This simulator pilots it badly, as it does the other real top lists |
-| 4 | **Mega Salamence / Kingambit / Arcanine-H** (`salamence-kingambit-arcanine`) *(Raichu back, Dec 20)* | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players). We keep its Raichu and add Annihilape, Brick Break and bulkier Arcanine and Rillaboom | **64.9** (61 / **76** / 62 / 66); 68.8 against the source list's 65.5 on 30 unseen lists | 55.5%; 58.9 / 58.8 / 59.3. This simulator pilots this list badly (it rates the 75%-in-tournaments source list at about 51%) |
-| 5 | **Mega Raichu-Y / Mega Salamence** (`raichu-salamence-offense`) *(source list, Dec 20)* | The exact list went 12-0 and 7-0; the Basculegion version is 90-52 (63%) | 59.1 (61 / 56 / 57 / 61) | 50.5%; 59.1 / 56.5 / 53.6 |
-| 6 | **Mega Delphox / Mega Floette Balance (Vasquez)** (`delphox-floette-balance`) *(new Dec 20)* | Benny Vasquez's list: 5th of about 984 Masters at the Las Vegas Regional 2027 (10-2 Swiss); the same six also 14th at LAIC. Played as published | 58.9 (62 / 62 / 56 / 57) | 46.6%; 53.3 / 54.3 / 49.1. Underrated here, like the other real top lists |
-| 7 | **Mega Charizard-Y / Mega Aerodactyl (Quiroga)** (`zard-aerodactyl-hybrid`) *(new Dec 20)* | Bruno Quiroga's list: 2nd of 128 at the Buenos Aires Special 2027 (7-2 Swiss); the same six also 9th at Stuttgart (11-1) and 29th at LAIC. Played as published | 57.7 (60 / 51 / 60 / 58) | 50.2%; 62.7 / 60.9 / 60.0 |
-| 8 | **Mega Froslass / Regieleki Aurora Veil** (`froslass-eleki-veil`) | Built from the Pikalytics Froslass / Regieleki / Garchomp list (46.8% over 109 lists) | 50.0 (53 / 40 / 54 / 49) | 57.4%; **66.5 / 68.8** / 61.3, our best out of sample in this simulator |
-| 9 | **Mega Gardevoir Trick Room** (`gardevoir-trickroom`) *(rebuilt)* | Core of a 13-1 top-cut list (AdityaKS) | 51.1 (58 / 44 / 42 / 52) | 53.4%; 50.7 / 56.1 / 54.9 |
-| 10 | **Charizard-Y / Kingambit Psychic Terrain** (`sun-psyterrain-tailwind`) | Exact list (with Mega Metagross) 114-72 (61%, 33 players); 12-0, 11-0, 11-1 runs | 38.7 (45 / 41 / 27 / 36), the weakest of ours there, though above its source list (28–37) | 60.5% (#3); 63.8 / 60.3 / 56.6. The team the two simulators disagree on most; replaced as our Tailwind offense by Pereira's team (#3) |
+| 1 | **Mega Floette Goodstuff** (`floette-goodstuff`) | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **70.2** (76 / 55 / 67 / 73) | **64.8%, #1**; 63.8 / 59.2 / 64.1. Strong everywhere. Worst matchup: Rain / Mega Golisopod |
+| 2 | **Mega Tyranitar Sand** (`tyranitar-sand`) *(rebuilt Dec 20)* | Ryan Loseto's list: 4th of 280 (9-2) at VR December Challenge #1, then 7-1 after eight rounds of #2; we changed two of the six | **68.7** (78 / **71** / 48 / 68); the old build 43 and 47 on the online M-D lists (two seeds) | 60.4% (#3); 58.1 / 58.2 / 57.6 |
+| 3 | **Mega Raichu-Y / Mega Staraptor Tailwind (Pereira)** (`raichu-staraptor-tailwind`) *(new Dec 20)* | Samuel Pereira's list: 4th of 652 Masters at LAIC 2027 (10-2 Swiss); the same six also 8th at LAIC and 3rd at the Buenos Aires Special. Played as published | **66.2** (69 / 63 / 61 / 68), the best of seven strong real lists screened to replace Sun | 46.8%; 51.0 / 50.1 / 46.7. This simulator pilots it badly, as it does the other real top lists |
+| 4 | **Mega Salamence / Kingambit / Arcanine-H** (`salamence-kingambit-arcanine`) *(Raichu back, Dec 20)* | Source list is the highest-WR list on Pikalytics: 52-17 (75.4%, 10 players). We keep its Raichu and add Annihilape, Brick Break and bulkier Arcanine and Rillaboom | **64.9** (61 / **76** / 62 / 66); 68.8 against the source list's 65.5 on 30 unseen lists | 54.1%; 58.9 / 58.8 / 59.3. This simulator pilots this list badly (it rates the 75%-in-tournaments source list at about 51%) |
+| 5 | **Mega Garchomp-Z Offense** (`garchomp-z-offense`) *(new Dec 21)* | Built by an Engine search for the best team with Garchomp-Z as its only Mega. Base: William Brown's list, 28th of 1081 at the Baltimore Regional (10-3) | 62.3 (62 / 59 / 57 / 69); 64.5 on 19 fresh December lists the search never saw | 55.0%; 53.8 / 50.4 / 52.2 |
+| 6 | **Mega Raichu-Y / Mega Salamence** (`raichu-salamence-offense`) *(source list, Dec 20)* | The exact list went 12-0 and 7-0; the Basculegion version is 90-52 (63%) | 59.1 (61 / 56 / 57 / 61) | 55.6%; 59.1 / 56.5 / 53.6 |
+| 7 | **Mega Delphox / Mega Floette Balance (Vasquez)** (`delphox-floette-balance`) *(new Dec 20)* | Benny Vasquez's list: 5th of about 984 Masters at the Las Vegas Regional 2027 (10-2 Swiss); the same six also 14th at LAIC. Played as published | 58.9 (62 / 62 / 56 / 57) | 49.8%; 53.3 / 54.3 / 49.1. Underrated here, like the other real top lists |
+| 8 | **Mega Charizard-Y / Mega Aerodactyl (Quiroga)** (`zard-aerodactyl-hybrid`) *(new Dec 20)* | Bruno Quiroga's list: 2nd of 128 at the Buenos Aires Special 2027 (7-2 Swiss); the same six also 9th at Stuttgart (11-1) and 29th at LAIC. Played as published | 57.7 (60 / 51 / 60 / 58) | 51.0%; 62.7 / 60.9 / 60.0 |
+| 9 | **Mega Froslass / Regieleki Aurora Veil** (`froslass-eleki-veil`) | Built from the Pikalytics Froslass / Regieleki / Garchomp list (46.8% over 109 lists) | 50.0 (53 / 40 / 54 / 49) | 58.0%; **66.5 / 68.8** / 61.3, our best out of sample in this simulator |
+| 10 | **Mega Gardevoir Trick Room** (`gardevoir-trickroom`) *(rebuilt)* | Core of a 13-1 top-cut list (AdityaKS) | 51.1 (58 / 44 / 42 / 52) | 55.6%; 50.7 / 56.1 / 54.9 |
+| 11 | **Charizard-Y / Kingambit Psychic Terrain** (`sun-psyterrain-tailwind`) | Exact list (with Mega Metagross) 114-72 (61%, 33 players); 12-0, 11-0, 11-1 runs | 38.7 (45 / 41 / 27 / 36), the weakest of ours there, though above its source list (28–37) | 60.7% (#2); 63.8 / 60.3 / 56.6. The team the two simulators disagree on most; replaced as our Tailwind offense by Pereira's team (#3) |
 
 Out-of-sample sets: 8 online Reg M-D lists / 10 official top cuts / 12 official top-16 and December online lists (`results/holdout*.md`). They were never used to build or tune any team, except that the Sand rebuild used the first set to rank its swaps (so its 58.1 there is optimistic).
 
-**How far to trust this simulator.** The two simulators agree only loosely (correlation 0.39 over 68 team-and-list pairs, average gap 19.1 points; `results/engine-xcheck.md`). Real results decide between them. Each simulator's rating of the 15 gauntlet lists with known tournament records was compared with how those lists actually did. The Engine tracks reality (correlation 0.58, rank 0.54) and this simulator does not (−0.02, rank 0.25). The lists it gets most wrong are real top performers: Salamence / Arcanine (75% in tournaments), the two Mega Floette lists (67–68%), Mega Heatran Trick Room (64%) and Raichu / Regirock (61%). This simulator's AI pilots them badly (in game logs Raichu / Regirock never brings Regirock or Floette, and Mega Heatran Trick Room loses Farigiraf before the room goes up), so our teams beat them more easily here than they should. Pokémon and move data are not the cause: all 381 species and 523 moves match the Engine's Showdown data. What this means for the ranking:
+**How far to trust this simulator.** The two simulators agree only loosely (correlation 0.40 over 68 team-and-list pairs, average gap 19.3 points; `results/engine-xcheck.md`). Real results decide between them. Each simulator's rating of the 15 gauntlet lists with known tournament records was compared with how those lists actually did. The Engine tracks reality (correlation 0.58, rank 0.54) and this simulator does not (−0.09, rank 0.13). The lists it gets most wrong are real top performers: Salamence / Arcanine (75% in tournaments), the two Mega Floette lists (67–68%), Mega Heatran Trick Room (64%) and Raichu / Regirock (61%). This simulator's AI pilots them badly (in game logs Raichu / Regirock never brings Regirock or Floette, and Mega Heatran Trick Room loses Farigiraf before the room goes up), so our teams beat them more easily here than they should. Pokémon and move data are not the cause: all 381 species and 523 moves match the Engine's Showdown data. What this means for the ranking:
 - **Floette's lead is real:** first in both simulators, out of sample and in real results.
 - **The two real lists this simulator underrates were the ones it damaged most.** Kingambit's and Raichu's source lists are both top performers that this simulator pilots badly. So it rated our swaps away from them (Specs Gholdengo, Dragon Pulse) as improvements, and the Engine showed they were not. Both teams are back near their sources, and they rank by the Engine.
-- **Sun is the opposite case:** #3 here, last in the Engine (38.7%), with a real record of 61%. On Dec 20 it was replaced as our Tailwind offense by Pereira's LAIC top-4 team (section 8). Sun stays in the files and in this ranking at the bottom.
+- **Sun is the opposite case:** #2 here, last in the Engine (38.7%), with a real record of 61%. On Dec 20 it was replaced as our Tailwind offense by Pereira's LAIC top-4 team (section 8). Sun stays in the files and in this ranking at the bottom.
 - Within our own teams (this simulator): Floette beats every other team (51–59%), and Sand beats Raichu, Sun and Gardevoir (53–58%).
 
 **Spreads chosen by simulation (Dec 2026).** Calculation alone cannot say whether a Speed point is worth more than an HP point in a real game, so every set of every team was also put through a spread search in the simulator (`scripts/spread-search.mjs`, full tables in [RESULTS.md](RESULTS.md) and `results/spreads/`):
@@ -423,6 +424,34 @@ It leads on every set of lists: gauntlet 68.9, online M-D 62.8, official 61.1 an
 **Key numbers**
 - Mega Floette's Moonblast OHKOs Mega Raichu-Y and Sneasler, and its spread Dazzling Gleam OHKOs both Garchomp and Mega Garchomp-Z.
 - Mega Delphox's spread Heat Wave does 59–71% to bulky Assault Vest Rillaboom.
+
+---
+
+## 11. Mega Garchomp-Z Offense (Rillaboom / Lucario / Basculegion) — `teams/garchomp-z-offense.txt` *(new Dec 21)*
+
+**Where it comes from:** the owner asked for the best team built around Mega Garchomp-Z, with Garchomp-Z as its only Mega. The search started from 45 real Garchomp-Z lists (at least 8 games and 75% wins in `meta/events/`) and six of our own teams rebuilt around it. Every rating came from the Engine. The winner's base is William Brown's Baltimore Regional list (28th of 1081, 10-3). Its Lucario held Lucarionite Z there and is a plain Choice Scarf Lucario here. The spreads are guessed. The full search log is in `results/engine/chompz-summary.md`.
+
+**Why it is here:** 62.3% against all 47 lists (940 games). It also scores 64.5% on 19 fresh December top-8 lists (`meta/holdout-dec`) that the search never saw; our best teams score 65–67% there. A Floette-based Garchomp-Z build scored more on the 47 (65%) but only about 53% on the fresh lists, so it was rejected as fitted to the 47.
+
+**Identity:** fast special Dragon offense with Fake Out support.
+- **Mega Garchomp-Z:** base 151 Speed and 141 Sp. Atk, pure Dragon with Levitate. It attacks with Draco Meteor, Flamethrower and Earth Power.
+- **Rillaboom:** Fake Out and Grassy Glide.
+- **Incineroar:** Intimidate, Fake Out and Parting Shot.
+- **Unburden Sneasler (Grassy Seed):** fast Close Combat and Dire Claw.
+- **Choice Scarf Lucario:** Aura Sphere and Flash Cannon.
+- **Basculegion (Life Orb):** Last Respects late in the game.
+
+**What the search changed and gained (all 47 lists)**
+- Power Gem → Earth Power: 59.6 → 63.6. Earth Power hits the Steel types (Kingambit, Gholdengo, Heatran, Metagross) that resist Dragon.
+- Lucario's set: no measurable gain, a tie within noise. The Engine rates the source's moves under Scarf (Detect, Calm Mind) the same as a proper set, and the proper set is kept. A Focus Sash set scored 61.2.
+- Nothing else held up. About 140 single swaps were tried on this line and the Floette line: members, Garchomp-Z moves, nature and spread, and items. Screen gains shrank to noise in the 470-game confirm runs.
+
+**Key numbers**
+- Mega Garchomp-Z's Earth Power OHKOs Mega Raichu-Y. Its Draco Meteor OHKOs Sneasler 94% of the time and Mega Garchomp-Z every time.
+- Its Earth Power does 66–77% to bulky Kingambit, and Lucario's Aura Sphere OHKOs it.
+- Mega Floette walls Garchomp-Z (Draco Meteor does nothing). Lucario's Flash Cannon does 50–60% to it.
+
+**Watch out for:** Mega Floette and other Fairies. Garchomp-Z has no answer to them beyond 24–28% from Earth Power or Flamethrower; Flash Cannon and Sneasler's Dire Claw are the plan.
 
 ---
 
