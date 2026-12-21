@@ -822,3 +822,6 @@ See the log at the end of this file.
     now turns it on once N or fewer Pokémon are left. Engine against engine it is level, as depth always was:
     `te=5` 296-304 (600 games, 300 ms). At about two endgame decisions a game and +0.006 each, it is worth
     roughly one point of win rate against people: small, and the first measured gain from search since v1.2.
+    One band further up, six or seven Pokémon left (`mid_rec`, 1,621 of our positions, 16 playouts), the tree is no
+    better: 0.5034 against 0.5064, -0.0030 [-0.0112, +0.0052]. So the threshold stays at five (`te=6` was also
+    289-311 engine against engine).
