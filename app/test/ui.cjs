@@ -105,6 +105,8 @@ async function waitForServer() {
     assert.equal(await benchCard.locator('[data-k=boost]').count(), 0, 'bench cards leave out stat changes');
     await page.click('#best-move');
     await page.waitForSelector('#move-results .card', { timeout: 240000 });
+    // The jump to the answer lands below the sticky top bar, not under it.
+    await page.waitForFunction(() => { const y = document.querySelector('#move-results').getBoundingClientRect().top, bar = document.querySelector('.topbar').getBoundingClientRect().bottom; return y >= bar && y < bar + 60; }, null, { timeout: 5000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
     const mine = rec.find(l => l.startsWith(who.split('-')[0]));
     const engineName = async () => /Rust engine/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
