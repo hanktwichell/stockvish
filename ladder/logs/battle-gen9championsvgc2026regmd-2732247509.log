@@ -1,0 +1,275 @@
+|t:|1797838308
+|gametype|doubles
+|player|p1|Opponent|170|1655
+|player|p2|Stockvishy|266|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797838313
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797838335
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Gholdengo
+|-damage|p1b: Gholdengo|80/100
+|
+|t:|1797838337
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187|[from] Flip Turn
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1797838354
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Whimsicott|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Whimsicott|39/100
+|-damage|p1b: Gholdengo|54/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Floette|1
+|-crit|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797838356
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797838372
+|move|p2a: Rillaboom|Fake Out|p1a: Whimsicott
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|12/100
+|cant|p1a: Whimsicott|flinch
+|move|p2b: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|111/204
+|-damage|p2b: Sneasler|64/187
+|-unboost|p1b: Gholdengo|spa|2
+|
+|-heal|p2b: Sneasler|75/187|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|60/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|123/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797838373
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1797838378
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p2b: Sneasler|Rock Slide|p1a: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Incineroar|72/100
+|-damage|p1b: Gholdengo|53/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|172/205
+|-damage|p2b: Sneasler|15/187
+|-unboost|p1b: Gholdengo|spa|2
+|cant|p1a: Incineroar|flinch
+|
+|-heal|p2b: Sneasler|26/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|184/205|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|59/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|78/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797838382
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|18/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|43/100|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-immune|p1b: Staraptor
+|move|p1a: Incineroar|Parting Shot|p2a: Basculegion
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2a: Basculegion|spa|1
+|
+|t:|1797838383
+|switch|p1a: Gholdengo|Gholdengo, L50|59/100|[from] Parting Shot
+|
+|-heal|p2b: Sneasler|37/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|196/205|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|64/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797838386
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p1b: Staraptor|Close Combat|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|48/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|205/205|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|70/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|player|p2|
+|
+|t:|1797838392
+|switch|p2b: Rillaboom|Rillaboom, L50, F|123/204
+|move|p2a: Basculegion|Last Respects|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|7/100
+|move|p1b: Staraptor|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|15/204
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p1a: Gholdengo|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|17/205
+|
+|-heal|p2a: Basculegion|29/205|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|13/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|27/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1797838430
+|switch|p1a: Incineroar|Incineroar, L50, M|43/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|93/100
+|move|p2a: Basculegion|Last Respects|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|31/100
+|cant|p1b: Staraptor|flinch
+|
+|upkeep
+|turn|9
+|
+|t:|1797838432
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|78/100
+|move|p1b: Staraptor|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Rillaboom
+|move|p1a: Incineroar|Parting Shot|p2a: Basculegion
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2a: Basculegion|spa|1
+|
+|t:|1797838432
+|switch|p1a: Gholdengo|Gholdengo, L50|13/100|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1797838433
+|switch|p2b: Sneasler|Sneasler, L50, F|48/187
+|turn|10
+|
+|t:|1797838435
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|63/100
+|move|p1b: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Staraptor|57/100|[from] Recoil
+|move|p2b: Sneasler|Rock Slide|p1a: Gholdengo|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-damage|p1b: Staraptor|47/100
+|
+|upkeep
+|turn|11
+|
+|t:|1797838437
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Gholdengo|Shadow Ball|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797838440
+|move|p1b: Staraptor|Roost|p1b: Staraptor
+|-heal|p1b: Staraptor|97/100
+|-singleturn|p1b: Staraptor|move: Roost
+|move|p2b: Sneasler|Rock Slide|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-resisted|p1b: Staraptor|1
+|-damage|p1a: Gholdengo|2/100
+|-damage|p1b: Staraptor|92/100
+|move|p1a: Gholdengo|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent
