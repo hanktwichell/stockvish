@@ -329,6 +329,14 @@ pub fn value_pair(b: &Battle, side: usize, ours: Choice, theirs: Choice, k: u32,
     if side == 0 { v } else { 1.0 - v }
 }
 
+/// As `value_pair`, with the next turn searched as a matrix game (`sample_pair`'s `deep`).
+pub fn value_pair_deep(b: &Battle, side: usize, ours: Choice, theirs: Choice, k: u32, seed: u64) -> f32 {
+    let mut rng = Xoshiro::new(seed);
+    let (c0, c1) = if side == 0 { (ours, theirs) } else { (theirs, ours) };
+    let v: f32 = (0..k).map(|_| sample_pair(b, c0, c1, &mut rng, true).0).sum::<f32>() / k as f32;
+    if side == 0 { v } else { 1.0 - v }
+}
+
 fn sample_pair(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool) -> (f32, u32) {
     sample_pair_r(b, c0, c1, rng, deep, 0)
 }
