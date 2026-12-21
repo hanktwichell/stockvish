@@ -825,3 +825,9 @@ See the log at the end of this file.
     One band further up, six or seven Pokémon left (`mid_rec`, 1,621 of our positions, 16 playouts), the tree is no
     better: 0.5034 against 0.5064, -0.0030 [-0.0112, +0.0052]. So the threshold stays at five (`te=6` was also
     289-311 engine against engine).
+  - Turn 1 is where time pays. Ten times the time on our first move of the game (`t1_rec`, 909 of our turn-1
+    positions from the ladder, 16 playouts to the end against the real reply): 300 ms 0.5615, 3 s 0.5793,
+    **+0.0177 [+0.0056, +0.0299]**, three times the endgame tree's gain per decision. The ladder already thinks
+    2 s a move (6 s at team preview), so the open question is 2 s against more: running 2 s against 8 s now. Moves
+    must go 1-3 s after the request, so more turn-1 thinking would have to come from elsewhere: more threads, or
+    searching the 15 possible opponent lead pairs while the opponent is still at team preview (pondering).
