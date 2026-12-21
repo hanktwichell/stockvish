@@ -1,0 +1,191 @@
+|t:|1797886922
+|gametype|doubles
+|player|p1|Opponent|dancer|1439
+|player|p2|Stockvishy|266|1542
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sableye, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797886926
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sataint|Sableye, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|1
+|
+|t:|1797886930
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Heatran|[spread] 
+|-activate|p1a: Heatran|move: Protect
+|-activate|p1b: Sataint|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797886941
+|switch|p1a: Golisopod|Golisopod, L50, M, shiny|100/100
+|move|p1b: Sataint|Disable|p2a: Floette
+|-start|p2a: Floette|Disable|Dazzling Gleam
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|73/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Floette|Disable|Dazzling Gleam
+|
+|upkeep
+|turn|3
+|
+|t:|1797886955
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M, shiny
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Sataint|Encore|p2a: Floette
+|-start|p2a: Floette|Encore
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|27/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Floette|Disable|Dazzling Gleam
+|move|p1a: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797886957
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Sataint|atk|1
+|turn|4
+|
+|t:|1797886976
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Heatran
+|-start|p1a: Heatran|ability: Flash Fire
+|move|p1b: Sataint|Foul Play|p2a: Rillaboom
+|-damage|p2a: Rillaboom|101/204
+|
+|-heal|p2a: Rillaboom|113/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797887003
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Heatran
+|-damage|p1a: Heatran|60/100
+|-start|p1a: Heatran|Throat Chop|[silent]
+|move|p2a: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-heal|p2a: Rillaboom|125/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797887014
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M, shiny|27/100
+|turn|6
+|
+|t:|1797887018
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Sataint|Encore|p2a: Rillaboom
+|-start|p2a: Rillaboom|Encore
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-heal|p2a: Rillaboom|137/204|[from] Grassy Terrain
+|-heal|p1a: Golisopod|33/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797887026
+|switch|p2a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2a: Floette|Fairy Aura
+|switch|p1a: Renée Fleming|Primarina, L50, F, shiny|100/100
+|move|p1b: Sataint|Disable||[still]
+|-fail|p1b: Sataint
+|move|p2b: Incineroar|Flare Blitz|p1a: Renée Fleming
+|-resisted|p1a: Renée Fleming|1
+|-damage|p1a: Renée Fleming|64/100
+|-status|p1a: Renée Fleming|brn
+|-damage|p2b: Incineroar|152/172|[from] Recoil
+|
+|-heal|p2b: Incineroar|162/172|[from] Grassy Terrain
+|-heal|p1a: Renée Fleming|70/100 brn|[from] Grassy Terrain
+|-heal|p1a: Renée Fleming|76/100 brn|[from] item: Leftovers
+|-damage|p1a: Renée Fleming|70/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797887034
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M, shiny|33/100
+|move|p2a: Floette|Dazzling Gleam|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Renée Fleming|25/100 brn
+|-damage|p1b: Golisopod|10/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Renée Fleming
+|-resisted|p1a: Renée Fleming|1
+|-damage|p1a: Renée Fleming|0 fnt
+|faint|p1a: Renée Fleming
+|-damage|p2b: Incineroar|147/172|[from] Recoil
+|
+|-heal|p2b: Incineroar|157/172|[from] Grassy Terrain
+|-heal|p1b: Golisopod|16/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797887042
+|switch|p1a: Sataint|Sableye, L50, M|100/100
+|turn|9
+|
+|t:|1797887047
+|move|p1a: Sataint|Disable|p2a: Floette
+|-start|p2a: Floette|Disable|Dazzling Gleam
+|cant|p2a: Floette|Disable|Dazzling Gleam
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Incineroar|147/172|[from] Recoil
+|
+|upkeep
+|turn|10
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

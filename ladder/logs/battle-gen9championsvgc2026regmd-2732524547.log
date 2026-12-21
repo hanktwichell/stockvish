@@ -1,0 +1,169 @@
+|t:|1797886461
+|gametype|doubles
+|player|p1|Opponent|1|1413
+|player|p2|Stockvishy|266|1494
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797886499
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797886514
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|138/172
+|cant|p2a: Incineroar|flinch
+|move|p1a: Primarina|Moonblast|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797886529
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|move|p2a: Incineroar|Parting Shot|p1a: Primarina
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1a: Primarina|spa|1
+|
+|t:|1797886531
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165|[from] Parting Shot
+|move|p1a: Primarina|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|120/187
+|
+|upkeep
+|turn|3
+|
+|t:|1797886542
+|switch|p2b: Incineroar|Incineroar, L50, F|138/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797886558
+|move|p2a: Dragapult|Shadow Ball|p1b: Staraptor
+|-damage|p1b: Staraptor|53/100
+|-boost|p1b: Staraptor|spd|1
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Heatran|Flash Cannon|p2a: Dragapult
+|-damage|p2a: Dragapult|50/165
+|move|p2b: Incineroar|Flare Blitz|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Incineroar|106/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797886561
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1797886572
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Heatran|Flash Cannon|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Dragapult|[spread] p2b
+|-activate|p2a: Dragapult|move: Protect
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1797886575
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|turn|6
+|
+|t:|1797886581
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Heatran|Flash Cannon|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p1b: Primarina|Moonblast|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|
+|t:|1797886581
+|switch|p2a: Sneasler|Sneasler, L50, M|120/187
+|turn|7
+|
+|t:|1797886590
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Heatran|Earth Power|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Garchomp|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|27/100
+|move|p1b: Primarina|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797886593
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
