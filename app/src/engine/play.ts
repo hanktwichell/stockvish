@@ -14,6 +14,8 @@ import type { Board, MonBoard, SideBoard } from './types.ts';
 import { createBattle } from './state.ts';
 import { buildWorlds, validateBoard } from './worlds.ts';
 import { jointActions, describeAction, forcedSwitchChoices } from './choices.ts';
+import { policyChoice } from './policy.ts';
+import { makeRng } from '../data/sets.ts';
 
 export interface TurnOption { choice: string; labels: string[] }
 export interface PlayedTurn {
@@ -27,7 +29,11 @@ export interface PlayedTurn {
    * stage number (play again with `switches[stage]` set). endOfTurn: replacing KOs after the turn,
    * not a mid-turn switch, so the board is complete apart from the empty slots.
    */
-  pending?: { stage: number; mine?: TurnOption[]; opp?: TurnOption[]; endOfTurn: boolean };
+  pending?: {
+    stage: number; mine?: TurnOption[]; opp?: TurnOption[]; endOfTurn: boolean;
+    /** The heuristic player's pick for each side that must choose (the least threatened, most threatening replacement). */
+    suggested: { mine?: string; opp?: string };
+  };
   winner?: 'mine' | 'opp' | 'tie';
 }
 
@@ -85,7 +91,8 @@ export function playTurn(board: Board, factory: SetFactory, mine: string, opp: s
       labels: c.split(', ').map((x, slot) => x.startsWith('switch ') ? `${side.active[slot]?.species.name || 'slot ' + (slot + 1)} → ${side.pokemon[Number(x.slice(7)) - 1].species.name}` : '').filter(Boolean),
     }));
   };
-  const pending = needs().some(Boolean) ? { stage, mine: choicesFor(0), opp: choicesFor(1), endOfTurn: endOfTurn() } : null;
+  const suggest = (i: number) => (needs()[i] ? policyChoice(battle, i, makeRng(seed * 7 + stage)) : undefined);
+  const pending = needs().some(Boolean) ? { stage, mine: choicesFor(0), opp: choicesFor(1), endOfTurn: endOfTurn(), suggested: { mine: suggest(0), opp: suggest(1) } } : null;
   const reveals = revealsIn(battle.log);
 
   const out: Board = JSON.parse(JSON.stringify(board));
