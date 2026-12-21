@@ -1,0 +1,177 @@
+|t:|1797819573
+|gametype|doubles
+|player|p1|Stockvish 1.0|265|1346
+|player|p2|Opponent|102|1324
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Milotic, L50, F|
+|teampreview|4
+|
+|t:|1797819575
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|turn|1
+|
+|t:|1797819579
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Brave Bird|p2b: Milotic
+|-damage|p2b: Milotic|40/100
+|-damage|p1a: Staraptor|149/189|[from] Recoil
+|move|p1b: Ninetales|Blizzard|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Gholdengo|79/100
+|-damage|p2b: Milotic|27/100
+|move|p2a: Gholdengo|Make It Rain|p1b: Ninetales|[spread] p1a,p1b
+|-supereffective|p1b: Ninetales|2
+|-damage|p1a: Staraptor|32/189
+|-damage|p1b: Ninetales|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Ninetales
+|-damage|p2a: Gholdengo|70/100|[from] item: Life Orb
+|move|p2b: Milotic|Ice Beam|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|33/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797819580
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1797819583
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Gholdengo|Make It Rain|p1a: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|1
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Glimmora|33/160
+|-damage|p1b: Ceruledge|127/150
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|60/100|[from] item: Life Orb
+|move|p1a: Glimmora|Sludge Bomb|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Gholdengo
+|faint|p2a: Gholdengo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|39/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797819584
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|3
+|
+|t:|1797819587
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Milotic|Scald|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|move|p1b: Ceruledge|Bitter Blade|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|21/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|27/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797819588
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Milotic
+|-damage|p2b: Milotic|10/100
+|move|p2b: Milotic|Recover|p2b: Milotic
+|-heal|p2b: Milotic|60/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|66/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|72/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797819589
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Milotic
+|-damage|p2b: Milotic|56/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|49/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|86/150|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|83/100|[from] Recoil
+|move|p2b: Milotic|Recover|p2b: Milotic
+|-heal|p2b: Milotic|100/100
+|
+|-weather|none
+|-heal|p2a: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|95/150|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797819590
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2b: Milotic|Scald|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-heal|p2a: Rillaboom|95/100|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|104/150|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797819591
+|switch|p2a: Salamence|Salamence-Mega, L50, M|100/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|86/100
+|-heal|p1b: Ceruledge|116/150|[from] drain|[of] p2a: Salamence
+|move|p2b: Milotic|Scald|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

@@ -723,3 +723,20 @@ See the log at the end of this file.
     `hp=0.5` -0.0010, `hp=0.3` -0.0039 [-0.0079, +0.0001], `hp=0.5:sh=1` -0.0014. The first run's +0.0033 for
     `hp=0.5` was noise (time-based search differs run to run). Flat from 0.5 to 0.9, worse below: v1.2's 0.9
     stays, and nothing here makes a v1.3.
+- Dec 21, v1.3 (the owner: work from here on is v1.3, built from what v1.1 and v1.2 showed).
+  - `logcheck` (new): plays each logged turn's real choices through the sim 48 times and flags a turn when a
+    Pokémon's HP at the next turn is outside every sample's (by 7 points); the moves of flagged turns point at the
+    fault. On the 659 ladder games, 69.5% of the checkable turns were flagged at first; three bugs later, 7.5%,
+    the rest mostly the opponents' guessed sets.
+    - `ingest.js` read a player's own downloaded log (that side's HP as points, 130/150) as percentages (130%).
+    - `ingest.js` mapped every forme to its line's base: Ninetales-Alola became a Fire-type Ninetales, Rotom-Wash
+      Rotom, Indeedee-F Indeedee (66 formes). A third of the M-D training positions hold one (Indeedee-F,
+      Ninetales-Alola, Arcanine-Hisui, the Tatsugiri, Basculegion-F, Sinistcha-Masterpiece...). Live play read
+      them right (`harness/state.js`); the training data, the reviews and the App's review did not.
+    - `position::from_json` gave a Mega the state's ability, which for an opponent can be the one it revealed
+      before Mega Evolving (Intimidate on switch-in, then Mega Salamence: its Hyper Voice stayed Normal). This
+      one is in live play. A Mega's ability is now always one of the Mega's; other in-battle formes
+      (Palafin-Hero, Mimikyu-Busted) are restored too.
+  - Next for v1.3: the human model and the value net retrained on the re-ingested data; the search looking to
+    the end of the battle (the persistent SM-MCTS tree, `t=99`, the value net only where the tree stops), as a
+    chess engine does, instead of two turns.
