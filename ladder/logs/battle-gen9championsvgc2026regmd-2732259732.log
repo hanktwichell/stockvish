@@ -1,0 +1,197 @@
+|t:|1797841442
+|gametype|doubles
+|player|p1|Opponent|1|1560
+|player|p2|Stockvishy|266|1528
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797841445
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797841449
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|95/100
+|move|p2b: Sneasler|Dire Claw|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|cant|p1b: Metagross|flinch
+|
+|-heal|p1b: Metagross|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797841453
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Glimmora
+|-resisted|p1a: Glimmora|2
+|-damage|p1a: Glimmora|86/100
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p2a: Rillaboom|High Horsepower|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|-heal|p1a: Glimmora|92/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797841456
+|move|p2b: Sneasler|Rock Slide|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Glimmora|64/100
+|-damage|p1b: Metagross|93/100
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p1b: Metagross|Psychic Fangs|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Glimmora|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|40/204
+|move|p2a: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|48/100
+|
+|-heal|p1b: Metagross|54/100|[from] Grassy Terrain
+|-heal|p1a: Glimmora|70/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|52/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797841458
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-status|p2b: Garchomp|tox
+|turn|4
+|
+|t:|1797841460
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-status|p2a: Incineroar|tox
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Metagross|atk|1
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Garchomp|Earth Power|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|72/100
+|
+|-heal|p1a: Whimsicott|78/100|[from] Grassy Terrain
+|-heal|p1b: Metagross|60/100|[from] Grassy Terrain
+|-damage|p2b: Garchomp|172/183 tox|[from] psn
+|-damage|p2a: Incineroar|162/172 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797841463
+|move|p2b: Garchomp|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|4/100
+|move|p1a: Whimsicott|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|38/183 tox
+|move|p1b: Metagross|Stomping Tantrum|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|66/172 tox
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|109/172 tox|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Occa Berry|[eat]
+|-enditem|p1a: Whimsicott|Occa Berry|[weaken]
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Incineroar|74/172 tox|[from] Recoil
+|
+|-heal|p1b: Metagross|10/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|84/172 tox|[from] Grassy Terrain
+|-damage|p2b: Garchomp|16/183 tox|[from] psn
+|-damage|p2a: Incineroar|64/172 tox|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797841463
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|6
+|
+|t:|1797841466
+|switch|p2b: Rillaboom|Rillaboom, L50, F|52/204
+|-status|p2b: Rillaboom|tox
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Metagross|Bullet Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|13/204 tox
+|move|p1a: Garchomp|Rock Slide|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Incineroar
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Metagross|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797841468
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|16/183 tox
+|turn|7
+|
+|t:|1797841470
+|switch|p1a: Glimmora|Glimmora, L50, F|70/100
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Metagross|Psychic Fangs|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|-heal|p1a: Glimmora|76/100|[from] Grassy Terrain
+|-heal|p1b: Metagross|22/100|[from] Grassy Terrain
+|-damage|p2a: Garchomp|5/183 tox|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797841472
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|move|p2a: Garchomp|Power Gem|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|83/100
+|move|p1b: Metagross|Stomping Tantrum|p2a: Garchomp
+|-immune|p2a: Garchomp|[from] ability: Levitate
+|
+|-heal|p1a: Garchomp|89/100|[from] Grassy Terrain
+|-heal|p1b: Metagross|27/100|[from] Grassy Terrain
+|-damage|p2a: Garchomp|0 fnt|[from] psn
+|faint|p2a: Garchomp
+|
+|win|Opponent

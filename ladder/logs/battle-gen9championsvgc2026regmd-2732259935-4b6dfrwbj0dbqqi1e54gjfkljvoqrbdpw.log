@@ -1,0 +1,103 @@
+|t:|1797841493
+|gametype|doubles
+|player|p1|Opponent|101|1265
+|player|p2|Stockvishy|266|1511
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Greninja, L50, M|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797841508
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1a: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p2a: Basculegion
+|turn|1
+|
+|t:|1797841518
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Garchomp|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Garchomp|spa|2
+|faint|p1b: Regidrago
+|move|p2a: Basculegion|Wave Crash|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2a: Basculegion|157/205|[from] Recoil
+|
+|upkeep
+|
+|t:|1797841534
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|2
+|
+|t:|1797841542
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Wave Crash|p1b: Indeedee
+|-damage|p1b: Indeedee|31/100
+|-damage|p2a: Basculegion|123/205|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-damage|p2a: Basculegion|83/205|[from] Recoil
+|move|p1a: Armarouge|Expanding Force|p2b: Rillaboom
+|-damage|p2b: Rillaboom|135/204
+|
+|-heal|p2a: Basculegion|95/205|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|147/204|[from] Grassy Terrain
+|-heal|p1b: Indeedee|37/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797841551
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Rillaboom|Grassy Glide|p1b: Indeedee
+|-damage|p1b: Indeedee|1/100
+|-damage|p2b: Rillaboom|113/204|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Basculegion|Wave Crash|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Basculegion|61/205|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Basculegion|60/205|[from] Recoil
+|move|p1a: Armarouge|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Basculegion|18/205
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Basculegion|30/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797841553
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
