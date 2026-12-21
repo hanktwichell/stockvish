@@ -1,0 +1,185 @@
+|t:|1797858036
+|gametype|doubles
+|player|p1|Opponent|1|1704
+|player|p2|Stockvishy|266|1596
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797858040
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797858044
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Basculegion|Wave Crash|p1a: Froslass
+|-damage|p1a: Froslass|18/100
+|-damage|p2b: Basculegion|165/205|[from] Recoil
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|130/187
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Sneasler|22/187
+|-damage|p2b: Basculegion|108/205
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|33/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|120/205|[from] Grassy Terrain
+|-heal|p1a: Froslass|24/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797858048
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|44/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|132/205|[from] Grassy Terrain
+|-heal|p1a: Froslass|30/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797858050
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Sneasler
+|move|p2b: Basculegion|Wave Crash|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|53/100
+|-damage|p2b: Basculegion|102/205|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|114/205|[from] Grassy Terrain
+|-heal|p1a: Basculegion|59/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797858053
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1797858055
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|57/205
+|-status|p2b: Basculegion|psn
+|move|p2a: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Basculegion|Wave Crash|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|69/205 psn|[from] Grassy Terrain
+|-heal|p1a: Basculegion|65/100|[from] Grassy Terrain
+|-damage|p2b: Basculegion|44/205 psn|[from] psn
+|upkeep
+|
+|t:|1797858056
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1797858058
+|move|p2a: Garchomp|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|35/100
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Basculegion|20/205 psn|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-weather|none
+|-heal|p2b: Basculegion|32/205 psn|[from] Grassy Terrain
+|-heal|p1a: Basculegion|71/100|[from] Grassy Terrain
+|-damage|p2b: Basculegion|7/205 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797858059
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Froslass|Froslass-Mega, L50, F|30/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797858061
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|19/205 psn|[from] Grassy Terrain
+|-heal|p1b: Froslass|36/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|77/100|[from] Grassy Terrain
+|-damage|p2b: Basculegion|0 fnt|[from] psn
+|faint|p2b: Basculegion
+|upkeep
+|turn|7
+|
+|t:|1797858063
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Froslass|Blizzard|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent
