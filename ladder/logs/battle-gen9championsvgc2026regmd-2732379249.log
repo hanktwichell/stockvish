@@ -1,0 +1,153 @@
+|t:|1797865925
+|gametype|doubles
+|player|p1|Stockvishy|266|1812
+|player|p2|Opponent|265|1847
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1797865929
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797865931
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Kingambit
+|-status|p2b: Kingambit|brn
+|move|p2a: Delphox|Psychic|p1b: Dragapult
+|-damage|p1b: Dragapult|44/165
+|move|p1a: Incineroar|Throat Chop|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|1/100
+|-start|p2a: Delphox|Throat Chop|[silent]
+|
+|-damage|p2b: Kingambit|93/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797865933
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Delphox|Heat Wave|p1b: Dragapult|[spread] p1a
+|-activate|p1b: Dragapult|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|137/172
+|move|p1a: Incineroar|Flare Blitz|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|-damage|p1a: Incineroar|136/172|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|
+|-damage|p2b: Kingambit|87/100 brn|[from] brn
+|upkeep
+|
+|t:|1797865934
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797865936
+|move|p1b: Dragapult|Will-O-Wisp|p2a: Sneasler
+|-status|p2a: Sneasler|brn
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|67/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Incineroar|16/172|[from] Recoil
+|
+|-damage|p2a: Sneasler|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797865936
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797865938
+|move|p2a: Sneasler|Gunk Shot|p1a: Incineroar|[miss]
+|-miss|p2a: Sneasler|p1a: Incineroar
+|move|p1b: Dragapult|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|3/100
+|-unboost|p2b: Basculegion|spd|1
+|-damage|p1b: Dragapult|28/165|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-damage|p2a: Sneasler|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1797865940
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1797865942
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Sneasler|Gunk Shot|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|75/204
+|move|p1b: Dragapult|Draco Meteor|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2a: Sneasler
+|-damage|p1b: Dragapult|12/165|[from] item: Life Orb
+|
+|-heal|p1b: Dragapult|22/165|[from] Grassy Terrain
+|-heal|p2b: Basculegion|9/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|87/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797865945
+|move|p1b: Dragapult|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Dragapult|6/165|[from] item: Life Orb
+|
+|win|Stockvishy
