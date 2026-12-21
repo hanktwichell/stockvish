@@ -146,7 +146,7 @@ Spreads are guessed, because the open team list publishes no Stat Points. Each i
 
 **Goal:** the strongest team with Mega Garchomp-Z and a second Mega. The owner asked for it after the single-Mega result above.
 
-**Result:** `teams/garchomp-z-floette.txt`, Mega Garchomp-Z / Mega Floette (Dragapult).
+**Result:** `teams/garchomp-z-floette.txt`, Mega Floette + Mega Garchomp-Z (Dragapult).
 
 | | Single Mega: `garchomp-z-offense` | Two Megas: `garchomp-z-floette` |
 |---|---|---|

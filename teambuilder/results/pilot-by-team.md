@@ -4,7 +4,7 @@ Each cell: our team played by that pilot against the 17 gauntlet lists (g01, g02
 
 | Team | id | all pilots | greedy | lookahead | aggressive | cautious | minimax | erratic | best |
 |---|---|---|---|---|---|---|---|---|---|
-| Mega Garchomp-Z / Mega Floette (Dragapult) | `garchomp-z-floette` | 64.1 | 57.5 (612) | 76.4 (612) | 58.3 (612) | 60.8 (612) | 75.0 (612) | 56.5 (612) | lookahead |
+| Mega Floette + Mega Garchomp-Z (Dragapult) | `garchomp-z-floette` | 64.1 | 57.5 (612) | 76.4 (612) | 58.3 (612) | 60.8 (612) | 75.0 (612) | 56.5 (612) | lookahead |
 | Mega Tyranitar Sand | `tyranitar-sand` | 63.6 | 54.2 (612) | 76.6 (612) | 56.9 (612) | 62.8 (612) | 76.1 (612) | 55.0 (612) | lookahead |
 | Mega Floette Goodstuff | `floette-goodstuff` | 62.9 | 59.7 (612) | 69.6 (612) | 55.0 (612) | 61.9 (612) | 75.3 (612) | 56.0 (612) | minimax |
 | Charizard-Y / Kingambit Psychic Terrain Tailwind | `sun-psyterrain-tailwind` | 60.7 | 54.2 (612) | 78.3 (612) | 51.4 (612) | 55.1 (612) | 74.5 (612) | 50.6 (612) | lookahead |
