@@ -1,0 +1,167 @@
+|t:|1797860630
+|gametype|doubles
+|player|p1|Stockvishy|266|1518
+|player|p2|Opponent|102|1611
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797860633
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797860640
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|52/100
+|
+|t:|1797860643
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|move|p2a: Salamence|Hyper Voice|p1b: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|29/187
+|-damage|p1b: Floette|116/173
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Sneasler
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-heal|p2b: Sneasler|58/100|[from] Grassy Terrain
+|-heal|p1b: Floette|126/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797860646
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1797860650
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Sneasler|Gunk Shot|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|t:|1797860650
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204|[from] Flip Turn
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|24/204
+|
+|-heal|p1a: Rillaboom|36/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797860651
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1797860655
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|84/100
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Basculegion|121/205
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Basculegion|133/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797860655
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1797860658
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-heal|p1b: Basculegion|145/205|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797860660
+|move|p1b: Basculegion|Last Respects|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Heatran|Heat Wave|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|84/205
+|
+|-heal|p1b: Basculegion|96/205|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797860665
+|move|p1b: Basculegion|Last Respects|p2b: Heatran
+|-damage|p2b: Heatran|1/100
+|move|p2b: Heatran|Heat Wave|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|29/205
+|
+|upkeep
+|turn|7
+|
+|t:|1797860670
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797860672
+|move|p1b: Basculegion|Last Respects|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|win|Stockvishy

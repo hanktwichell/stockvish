@@ -1,0 +1,182 @@
+|t:|1797860486
+|gametype|doubles
+|player|p1|Opponent|265|1467
+|player|p2|Stockvishy|266|1495
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797860490
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797860522
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Sneasler|Rock Slide|p1a: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-miss|p2b: Sneasler|p1b: Grimmsnarl
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797860544
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Sneasler
+|-unboost|p2b: Sneasler|atk|1
+|-unboost|p2b: Sneasler|spa|1
+|
+|t:|1797860545
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100|[from] Parting Shot
+|move|p2b: Sneasler|Rock Slide|p1a: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Charizard|56/100
+|-damage|p1b: Archaludon|96/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|cant|p1a: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797860561
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|67/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Basculegion|Wave Crash|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|60/100
+|-damage|p2a: Basculegion|184/205|[from] Recoil
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|73/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797860563
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797860586
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|48/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Floette|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Pelipper|Weather Ball|p2a: Floette
+|-damage|p2a: Floette|109/173
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|119/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797860587
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|56/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|5
+|
+|t:|1797860603
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p1b: Charizard|Heat Wave|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Floette|41/173
+|move|p2a: Floette|Moonblast|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|20/100r
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Floette|51/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797860618
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p2b: Sneasler|Dire Claw|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Floette|Moonblast|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797860619
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|7
+|
+|t:|1797860625
+|move|p1a: Grimmsnarl|Parting Shot|p2a: Floette
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2a: Floette|spa|1
+|move|p2b: Sneasler|Close Combat|p1a: Grimmsnarl
+|-damage|p1a: Grimmsnarl|70/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Floette|Moonblast|p1a: Grimmsnarl
+|-supereffective|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|0 fnt
+|faint|p1a: Grimmsnarl
+|
+|win|Stockvishy

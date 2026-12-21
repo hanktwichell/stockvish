@@ -1,0 +1,195 @@
+|t:|1797860338
+|gametype|doubles
+|player|p1|Opponent|265|1487
+|player|p2|Stockvishy|266|1542
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797860341
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797860376
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|94/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Sneasler|Rock Slide|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|91/100
+|-damage|p1b: Grimmsnarl|86/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-heal|p1a: Archaludon|97/100|[from] Grassy Terrain
+|-heal|p1b: Grimmsnarl|92/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797860396
+|move|p2a: Rillaboom|Grassy Glide|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|66/100
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2a: Rillaboom|spa|1
+|
+|t:|1797860397
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2b: Sneasler|Dire Claw|p1b: Pelipper
+|-damage|p1b: Pelipper|68/100
+|-status|p1b: Pelipper|par
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|61/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|72/187|[from] Grassy Terrain
+|-heal|p1a: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797860413
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p2b: Sneasler|Rock Slide|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-supereffective|p1b: Pelipper|1
+|-damage|p1a: Archaludon|97/100
+|-damage|p1b: Pelipper|38/100 par
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|63/100 par|[from] item: Sitrus Berry
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Pelipper|Hurricane|p2a: Floette
+|-damage|p2a: Floette|118/173
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|100/100|[from] Grassy Terrain
+|-heal|p2a: Floette|128/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797860415
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1797860433
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|move|p2b: Basculegion|Flip Turn|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|44/100 par
+|
+|t:|1797860434
+|switch|p2b: Floette|Floette-Eternal, L50, F|128/173|[from] Flip Turn
+|move|p1a: Archaludon|Flash Cannon|p2a: Rillaboom
+|-damage|p2a: Rillaboom|86/204
+|cant|p1b: Pelipper|par
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Floette|138/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|98/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797860450
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Rillaboom|Fake Out|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|98/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|cant|p1a: Archaludon|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Floette|148/173|[from] Grassy Terrain
+|-heal|p1a: Archaludon|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|110/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797860471
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Weather Ball|p2b: Floette
+|-damage|p2b: Floette|79/173
+|move|p2b: Floette|Moonblast|p1a: Archaludon
+|-damage|p1a: Archaludon|17/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Flash Cannon|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p2a: Rillaboom|Wood Hammer|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|15/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2a: Rillaboom|108/204|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797860471
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|7
+|
+|t:|1797860483
+|move|p2b: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|3/100
+|move|p1b: Charizard|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Basculegion|136/205
+|faint|p2a: Rillaboom
+|move|p1a: Archaludon|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent
