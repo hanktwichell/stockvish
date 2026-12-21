@@ -1,0 +1,144 @@
+|t:|1797858625
+|gametype|doubles
+|player|p1|Opponent|1|1689
+|player|p2|Stockvishy|266|1564
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797858628
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797858631
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|move|p2a: Basculegion|Flip Turn|p1b: Staraptor
+|-damage|p1b: Staraptor|70/100
+|
+|t:|1797858633
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|move|p1a: Farigiraf|Thunderbolt|p2a: Floette
+|-damage|p2a: Floette|140/173
+|
+|upkeep
+|turn|2
+|
+|t:|1797858637
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Farigiraf|Helping Hand|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|38/173
+|-damage|p1b: Staraptor|52/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Farigiraf|54/100
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1797858637
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1797858641
+|move|p1b: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Basculegion|Wave Crash|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Basculegion|165/205|[from] Recoil
+|
+|upkeep
+|
+|t:|1797858643
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797858646
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Kingambit|80/100|[from] item: Life Orb
+|move|p1a: Sneasler|Poison Jab|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|143/183
+|-damage|p1a: Sneasler|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p2a: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797858647
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1797858649
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797858651
+|move|p2a: Garchomp|Power Gem|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|67/100
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Incineroar|126/172|[from] Recoil
+|
+|win|Stockvishy
