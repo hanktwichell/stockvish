@@ -54,7 +54,9 @@ Protect calibration, the Protect shrink (`sh=X`) and bonus (`sb=X`) knobs (both 
 against real replies: docs/ENGINE.md, Dec 21), and a sim check against the ladder logs. Nothing yet changes v1.2's
 decisions; what does goes into v1.3 and through the A/B before it plays.
 
-v1.3, proposed for freezing (Dec 21; docs/ENGINE.md has the measurements):
+v1.3, frozen at cd05504 (Dec 21; merged to main as 5f80d4c; docs/ENGINE.md has the measurements). It goes on the
+ladder once v1.2 finishes its battle slate (the owner's call: the combo campaign, 40 team and style combos at 250
+games each, a combo dropped at 126 losses). Until then later engine work goes in separate commits as v1.4 material.
 - **Spec**: v1.2's with the v1.3 models:
   `eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=FILE:pick=max:style=X`.
 - **Models**: the value net retrained on the forme-fixed records (`vnet_v13.json`: held-out M-D log loss 0.4475
