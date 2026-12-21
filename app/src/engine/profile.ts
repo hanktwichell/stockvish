@@ -115,7 +115,8 @@ export async function reviewPlayer(player: string, games: { id: string; load: ()
       out.counts[t.grade!]++;
       credit += CREDIT[t.grade!];
       graded++;
-      if (t.grade === 'inaccuracy' || t.grade === 'mistake' || t.grade === 'blunder') {
+      // Rust-engine Inaccuracies are losses under 15 points, mostly noise (review.ts RUST_GRADE_LIMITS): not evidence of a habit.
+      if ((t.grade === 'inaccuracy' && res.engine !== 'rust') || t.grade === 'mistake' || t.grade === 'blunder') {
         bad.push({ gameId: id, side: res.side, opponent, turn: t.turn, played: t.playedLabels || [], engine: t.engine || [], regret: t.regret || 0, grade: t.grade, kinds: classifyMistake(t.playedLabels || [], t.engine || []) });
       }
     }
