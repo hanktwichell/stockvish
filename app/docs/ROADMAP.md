@@ -36,7 +36,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Beat their team:** teams built to beat a given opponent's team.
 - **Compare two versions** of a team against the same metagame.
 - **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
-- **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player.
+- **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player, plus a **daily puzzle** with a streak.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
 - **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
@@ -75,5 +75,5 @@ This is a living plan. Move items between sections as they land or get repriorit
 - "Why" follow-up: name the opponent reply each recommended play guards against (needs per-reply payoffs from the search).
 - Game log, next steps: a per-player view across teams.
 - Test my team, next steps: status moves and spreads (needs a judge beyond the damage table, e.g. a few games per candidate); more games for the top version before calling it better.
-- Puzzles, next steps: a daily puzzle (the same turn for everyone, from the date), and puzzles picked for turns where the engine and the player agree, so the answer is clear.
+- Puzzles, next steps: puzzles picked for turns where the engine and the player agree, so the answer is clear; the same options for everyone on the daily puzzle (a fixed engine seed, or the options in the link).
 - Replay links, next steps: carry a finished review, so the link opens with grades.
