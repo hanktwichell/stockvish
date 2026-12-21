@@ -1,0 +1,214 @@
+|t:|1797890861
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1471
+|player|p2|Stockvishy|266|1505
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797890889
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|turn|1
+|
+|t:|1797890901
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Tyranitar|[miss]
+|-miss|p2b: Dragapult|p1a: Tyranitar
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|move|p2a: Incineroar|Parting Shot|p1a: Tyranitar
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1a: Tyranitar|spa|1
+|
+|t:|1797890903
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragapult|155/165|[from] Sandstorm
+|-damage|p2a: Rillaboom|192/204|[from] Sandstorm
+|-damage|p1b: Primarina|94/100|[from] Sandstorm
+|-heal|p2b: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1b: Primarina|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797890915
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Tyranitar|[miss]
+|-miss|p2b: Dragapult|p1a: Tyranitar
+|move|p1a: Tyranitar|Knock Off|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-crit|p2b: Dragapult
+|-damage|p2b: Dragapult|0 fnt
+|-enditem|p2b: Dragapult|Life Orb|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Dragapult
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-crit|p1b: Staraptor
+|-damage|p1b: Staraptor|11/100
+|-damage|p2a: Rillaboom|150/204|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|5/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|138/204|[from] Sandstorm
+|-heal|p2a: Rillaboom|150/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797890917
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|3
+|
+|t:|1797890929
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Excadrill
+|-damage|p1b: Excadrill|62/100
+|move|p1a: Tyranitar|Rock Slide|p2b: Incineroar|[spread] p2a,p2b
+|-crit|p2a: Rillaboom
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Rillaboom|57/204
+|-damage|p2b: Incineroar|110/172
+|cant|p2b: Incineroar|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Incineroar|100/172|[from] Sandstorm
+|-damage|p2a: Rillaboom|45/204|[from] Sandstorm
+|-heal|p1b: Excadrill|68/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|110/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|57/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797890940
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|move|p1b: Excadrill|High Horsepower|p2b: Garchomp
+|-damage|p2b: Garchomp|80/183
+|-damage|p1b: Excadrill|55/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p1a: Tyranitar|Knock Off|p2a: Rillaboom
+|-damage|p2a: Rillaboom|3/204
+|-enditem|p2a: Rillaboom|Assault Vest|[from] move: Knock Off|[of] p1a: Tyranitar
+|move|p2a: Rillaboom|High Horsepower|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|0 fnt|[from] Sandstorm
+|faint|p2a: Rillaboom
+|-heal|p2b: Garchomp|91/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797890941
+|switch|p1b: Staraptor|Staraptor, L50, M|5/100
+|switch|p2a: Incineroar|Incineroar, L50, F|110/172
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|5
+|
+|t:|1797890953
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|90/100
+|move|p2b: Garchomp|Power Gem|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|none
+|-heal|p2a: Incineroar|120/172|[from] Grassy Terrain
+|-heal|p1a: Primarina|96/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797890965
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Garchomp|Power Gem|p1b: Tyranitar
+|-damage|p1b: Tyranitar|82/100
+|move|p2a: Incineroar|Throat Chop|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|73/100
+|-start|p1b: Tyranitar|Throat Chop|[silent]
+|move|p1a: Primarina|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Garchomp|60/183
+|faint|p2a: Incineroar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Garchomp|49/183|[from] Sandstorm
+|-damage|p1a: Primarina|94/100|[from] Sandstorm
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797890977
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Tyranitar|Knock Off|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Primarina|Moonblast|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Garchomp|38/183|[from] Sandstorm
+|-damage|p1a: Primarina|94/100|[from] Sandstorm
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|-end|p1b: Tyranitar|Throat Chop|[silent]
+|upkeep
+|turn|8
+|
+|t:|1797890988
+|move|p2b: Garchomp|Earth Power|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|39/100
+|move|p1b: Tyranitar|Knock Off|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Opponent
