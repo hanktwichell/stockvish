@@ -43,7 +43,7 @@ So the order is now set by the Engine, playing each team as it is today against 
 
 | # | Team | Real-world evidence | Engine: all 47 lists (gauntlet / online M-D / official / extra) | This simulator: gauntlet; out of sample (online / official / extra) |
 |---|---|---|---|---|
-| 1 | **Mega Garchomp-Z / Mega Floette (Dragapult)** (`garchomp-z-floette`) *(new Dec 21)* | No list with all six. It is Floette Goodstuff (row 2) with three changes found by an Engine search: Dragon Pulse on Garchomp-Z, Chople Berry on Incineroar, Dragapult for Basculegion | **71.5** (76 / 65 / 68 / 73) over 2350 games on three seeds; **69.7** on 19 fresh December lists the search never saw | **64.1%, #1**; 61.6 / 57.3 / 61.3. Slightly below Floette Goodstuff out of sample in this simulator |
+| 1 | **Mega Floette + Mega Garchomp-Z (Dragapult)** (`garchomp-z-floette`) *(new Dec 21)* | No list with all six. It is Floette Goodstuff (row 2) with three changes found by an Engine search: Dragon Pulse on Garchomp-Z, Chople Berry on Incineroar, Dragapult for Basculegion | **71.5** (76 / 65 / 68 / 73) over 2350 games on three seeds; **69.7** on 19 fresh December lists the search never saw | **64.1%, #1**; 61.6 / 57.3 / 61.3. Slightly below Floette Goodstuff out of sample in this simulator |
 | 2 | **Mega Floette Goodstuff** (`floette-goodstuff`) | Exact list 67-33 (67%, 19 players), incl. 9-1, 6-0, 5-0 runs; Kingambit/Mega Garchomp variant 68% | **70.2** (76 / 55 / 67 / 73) in this run; about 65.5 pooled over three runs, and 67.4 on the fresh December lists | 62.9% (#3); 63.8 / 59.2 / 64.1. Strong everywhere. Worst matchup: Rain / Mega Golisopod |
 | 3 | **Mega Tyranitar Sand** (`tyranitar-sand`) *(rebuilt Dec 20)* | Ryan Loseto's list: 4th of 280 (9-2) at VR December Challenge #1, then 7-1 after eight rounds of #2; we changed two of the six | **68.7** (78 / **71** / 48 / 68); the old build 43 and 47 on the online M-D lists (two seeds) | 63.6% (#2); 58.1 / 58.2 / 57.6 |
 | 4 | **Mega Raichu-Y / Mega Staraptor Tailwind (Pereira)** (`raichu-staraptor-tailwind`) *(new Dec 20)* | Samuel Pereira's list: 4th of 652 Masters at LAIC 2027 (10-2 Swiss); the same six also 8th at LAIC and 3rd at the Buenos Aires Special. Played as published | **66.2** (69 / 63 / 61 / 68), the best of seven strong real lists screened to replace Sun | 46.1% (#12); 51.0 / 50.1 / 46.7. This simulator pilots it badly, as it does the other real top lists |
@@ -456,7 +456,7 @@ It leads on every set of lists: gauntlet 68.9, online M-D 62.8, official 61.1 an
 
 ---
 
-## 12. Mega Garchomp-Z / Mega Floette (Dragapult) — `teams/garchomp-z-floette.txt` *(new Dec 21)*
+## 12. Mega Floette + Mega Garchomp-Z (Dragapult) — `teams/garchomp-z-floette.txt` *(new Dec 21)*
 
 **Where it comes from:** the owner asked for the best Garchomp-Z team with a second Mega as well. The search re-screened the real Garchomp-Z lists with their second Mega Stones kept, and our teams with a second Mega added. Every rating came from the Engine. Our Floette Goodstuff team, which already pairs Mega Floette with Mega Garchomp-Z, came out on top. Three rounds of single swaps then changed three things. Each change was confirmed over 470–940 games on fresh seeds and checked on the 19 fresh December lists (`meta/holdout-dec`). Floette Goodstuff itself is unchanged, because the ladder campaign is playing it. The full log is in `results/engine/chompz-summary.md`.
 

@@ -487,7 +487,7 @@ export const TEAMS = [
 	// ---------------------------------------------------------------------------------
 	{
 		id: 'garchomp-z-floette',
-		name: 'Mega Garchomp-Z / Mega Floette (Dragapult)',
+		name: 'Mega Floette + Mega Garchomp-Z (Dragapult)',
 		summary: 'Our best team with Mega Garchomp-Z and a second Mega, built by Engine search on Dec 21. It is our Mega Floette Goodstuff team with three changes: Dragon Pulse over Draco Meteor on Garchomp-Z, Chople Berry over Sitrus Berry on Incineroar, and Life Orb Dragapult in place of Choice Scarf Basculegion. The game chooses which of Floette and Garchomp-Z mega-evolves.',
 		members: [
 			{
