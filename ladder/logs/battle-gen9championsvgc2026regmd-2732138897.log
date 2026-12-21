@@ -1,0 +1,206 @@
+|t:|1797815785
+|gametype|doubles
+|player|p1|Opponent|gentleman|1486
+|player|p2|Stockvishy|101|1389
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Blaziken, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797815790
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Blaziken|Blaziken, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797815793
+|move|p1a: Blaziken|Detect|p1a: Blaziken
+|-singleturn|p1a: Blaziken|Protect
+|move|p2a: Indeedee|Psychic|p1a: Blaziken
+|-activate|p1a: Blaziken|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-ability|p1a: Blaziken|Speed Boost|boost
+|-boost|p1a: Blaziken|spe|1
+|upkeep
+|turn|2
+|
+|t:|1797815795
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Indeedee|Psychic|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p1b: Farigiraf|Thunderbolt|p2a: Indeedee
+|-damage|p2a: Indeedee|138/177
+|move|p2b: Farigiraf|Psychic|p1a: Kingambit
+|-immune|p1a: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1797815797
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|172/207
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|4
+|
+|t:|1797815797
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|41/100
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|54/207
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-heal|p2b: Kingambit|66/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|46/100|[from] Grassy Terrain
+|-heal|p2a: Indeedee|149/177|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797815798
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Kingambit|Low Kick|p1a: Farigiraf
+|-damage|p1a: Farigiraf|63/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Indeedee
+|-damage|p2a: Indeedee|91/177
+|-damage|p1b: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|
+|-heal|p2b: Kingambit|78/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|70/100|[from] Grassy Terrain
+|-heal|p2a: Indeedee|102/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|89/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797815799
+|switch|p1a: Kingambit|Kingambit, L50, F|46/100
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|42/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Rillaboom|26/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1b: Rillaboom|10/100|[from] Recoil
+|
+|-heal|p1a: Kingambit|52/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|90/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|15/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797815799
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|turn|7
+|
+|t:|1797815801
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Rillaboom|High Horsepower|p2a: Dragonite
+|-immune|p2a: Dragonite
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1797815802
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1a: Blaziken|Blaziken, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|70/100
+|turn|8
+|
+|t:|1797815804
+|detailschange|p1a: Blaziken|Blaziken-Mega, L50, F
+|-mega|p1a: Blaziken|Blaziken|Blazikenite
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Blaziken|Detect|p1a: Blaziken
+|-singleturn|p1a: Blaziken|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Blaziken
+|-activate|p1a: Blaziken|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-heal|p1b: Farigiraf|76/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|-ability|p1a: Blaziken|Speed Boost|boost
+|-boost|p1a: Blaziken|spe|1
+|upkeep
+|turn|9
+|
+|t:|1797815805
+|move|p1b: Farigiraf|Helping Hand|p1a: Blaziken
+|-singleturn|p1a: Blaziken|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Blaziken|Rock Slide|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|108/168
+|-damage|p2b: Farigiraf|140/224
+|move|p2a: Dragonite|Heat Wave|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Blaziken|1
+|-damage|p1a: Blaziken|80/100
+|-damage|p1b: Farigiraf|53/100
+|move|p2b: Farigiraf|Psychic|p1a: Blaziken
+|-supereffective|p1a: Blaziken|1
+|-damage|p1a: Blaziken|0 fnt
+|faint|p1a: Blaziken
+|
+|upkeep
+|turn|10
+|
+|t:|1797815805
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Stockvishy

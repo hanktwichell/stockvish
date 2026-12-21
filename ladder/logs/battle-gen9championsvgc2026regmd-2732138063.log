@@ -1,0 +1,243 @@
+|t:|1797815648
+|gametype|doubles
+|player|p1|Stockvishy|101|1343
+|player|p2|Opponent|2|1369
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Talonflame, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri-Droopy, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797815657
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Glimmora|Glimmora, L50, F|100/100
+|turn|1
+|
+|t:|1797815674
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|248/275
+|move|p1b: Gengar|Icy Wind|p2b: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Raichu|77/100
+|-damage|p2b: Glimmora|89/100
+|-unboost|p2a: Raichu|spe|1
+|-unboost|p2b: Glimmora|spe|1
+|cant|p1a: Regidrago|flinch
+|move|p2b: Glimmora|Power Gem|p1a: Regidrago
+|-damage|p1a: Regidrago|176/275
+|
+|upkeep
+|turn|2
+|
+|t:|1797815685
+|move|p1b: Gengar|Sludge Bomb|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Regidrago|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|-damage|p1a: Regidrago|149/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797815690
+|switch|p2a: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|turn|3
+|
+|t:|1797815694
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-damage|p2b: Dondozo|77/100
+|move|p2b: Dondozo|Order Up|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-boost|p2b: Dondozo|def|1
+|
+|-heal|p2b: Dondozo|83/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797815697
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797815700
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|89/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797815707
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Dondozo
+|-damage|p2b: Dondozo|82/100
+|move|p2b: Dondozo|Order Up|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|-heal|p2b: Dondozo|88/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797815713
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tatsugiri|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|move|p1a: Sneasler|Dire Claw|p2b: Dondozo
+|-damage|p2b: Dondozo|80/100
+|move|p2b: Dondozo|Order Up|p1b: Incineroar
+|-crit|p1b: Incineroar
+|-damage|p1b: Incineroar|94/172
+|-boost|p2b: Dondozo|def|1
+|
+|-heal|p2b: Dondozo|87/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797815716
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1b: Incineroar|Parting Shot|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|93/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797815728
+|move|p1a: Sneasler|Dire Claw|p2b: Dondozo
+|-damage|p2b: Dondozo|86/100
+|-status|p2b: Dondozo|psn
+|move|p1b: Incineroar|Parting Shot|p2b: Dondozo
+|-unboost|p2b: Dondozo|atk|1
+|-unboost|p2b: Dondozo|spa|1
+|
+|t:|1797815728
+|switch|p1b: Gengar|Gengar-Mega, L50, M|135/135|[from] Parting Shot
+|move|p2b: Dondozo|Wave Crash|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|58/187
+|-damage|p2b: Dondozo|68/100 psn|[from] Recoil
+|
+|-heal|p2b: Dondozo|75/100 psn|[from] item: Leftovers
+|-damage|p2b: Dondozo|62/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1797815731
+|switch|p1a: Incineroar|Incineroar, L50, F|94/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Tatsugiri|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|68/100 psn|[from] item: Leftovers
+|-damage|p2b: Dondozo|56/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1797815733
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|62/100 psn|[from] item: Leftovers
+|-damage|p2b: Dondozo|50/100g psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1797815737
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-damage|p2b: Dondozo|28/100 psn
+|move|p1a: Incineroar|Parting Shot|p2b: Dondozo
+|-unboost|p2b: Dondozo|atk|1
+|-unboost|p2b: Dondozo|spa|1
+|
+|t:|1797815737
+|switch|p1a: Sneasler|Sneasler, L50, F|58/187|[from] Parting Shot
+|move|p2b: Dondozo|Body Press|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Dondozo|34/100 psn|[from] item: Leftovers
+|-damage|p2b: Dondozo|22/100 psn|[from] psn
+|upkeep
+|
+|t:|1797815737
+|switch|p1a: Incineroar|Incineroar, L50, F|94/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Tatsugiri|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|turn|12
+|
+|t:|1797815740
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1a: Incineroar|Throat Chop|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|28/100 psn|[from] item: Leftovers
+|-damage|p2b: Dondozo|16/100 psn|[from] psn
+|upkeep
+|turn|13
+|
+|t:|1797815744
+|move|p1b: Gengar|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|move|p1a: Incineroar|Throat Chop|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|25/100
+|-start|p2a: Tatsugiri|Throat Chop|[silent]
+|
+|upkeep
+|turn|14
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
