@@ -1,0 +1,223 @@
+|t:|1797833269
+|gametype|doubles
+|player|p1|Opponent|2|1533
+|player|p2|Stockvishy|266|1511
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Meowscarada, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797833292
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p1b: Gardevoir|Grassy Surge|Trace|[from] ability: Trace|[of] p2b: Rillaboom
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Gardevoir
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|turn|1
+|player|p2|
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1797833316
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Rillaboom|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|95/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Incineroar|Parting Shot|p1b: Archaludon
+|-unboost|p1b: Archaludon|atk|1
+|-unboost|p1b: Archaludon|spa|1
+|
+|t:|1797833322
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197|[from] Parting Shot
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797833364
+|move|p1b: Archaludon|Snarl|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Archaludon|182/197
+|-damage|p2b: Rillaboom|186/207
+|-unboost|p2a: Archaludon|spa|1
+|-unboost|p2b: Rillaboom|spa|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-enditem|p1a: Pelipper|Focus Sash
+|-damage|p1a: Pelipper|1/100
+|move|p1a: Pelipper|Hurricane|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|194/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797833366
+|switch|p2b: Swampert|Swampert, L50, M|177/177
+|turn|3
+|
+|t:|1797833394
+|detailschange|p2b: Swampert|Swampert-Mega, L50, M
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p2b: Swampert|High Horsepower|p1b: Archaludon|[miss]
+|-miss|p2b: Swampert|p1b: Archaludon
+|move|p1b: Archaludon|Snarl|p2a: Archaludon|[spread] p2b
+|-miss|p1b: Archaludon|p2a: Archaludon
+|-crit|p2b: Swampert
+|-damage|p2b: Swampert|145/177
+|-unboost|p2b: Swampert|spa|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Swampert|156/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833419
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|4
+|
+|t:|1797833426
+|move|p2b: Swampert|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|35/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Snarl|p2a: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Archaludon|182/197
+|-damage|p2b: Swampert|143/177
+|-unboost|p2a: Archaludon|spa|1
+|-unboost|p2b: Swampert|spa|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Indeedee
+|-damage|p1a: Indeedee|50/100g
+|move|p1a: Indeedee|Psychic|p2b: Swampert
+|-damage|p2b: Swampert|80/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|194/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797833452
+|move|p2b: Swampert|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|-weather|none
+|-heal|p2a: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797833466
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|-ability|p1b: Gardevoir|Stamina|Trace|[from] ability: Trace|[of] p2a: Archaludon
+|turn|6
+|
+|t:|1797833471
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Gardevoir|Hyper Voice|p2a: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Archaludon|106/197
+|-damage|p2b: Swampert|0 fnt
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|faint|p2b: Swampert
+|move|p2a: Archaludon|Snarl|p1b: Gardevoir
+|-damage|p1b: Gardevoir|75/100
+|-unboost|p1b: Gardevoir|spa|1
+|
+|-heal|p2a: Archaludon|118/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797833472
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Gardevoir|atk|1
+|turn|7
+|
+|t:|1797833489
+|move|p1b: Gardevoir|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|-damage|p2b: Incineroar|136/202
+|faint|p2a: Archaludon
+|move|p2b: Incineroar|Parting Shot|p1b: Gardevoir
+|-unboost|p1b: Gardevoir|atk|1
+|-unboost|p1b: Gardevoir|spa|1
+|
+|upkeep
+|turn|8
+|
+|t:|1797833498
+|move|p1b: Gardevoir|Hyper Voice|p2b: Incineroar
+|-damage|p2b: Incineroar|60/202
+|move|p2b: Incineroar|Flare Blitz|p1b: Gardevoir
+|-damage|p1b: Gardevoir|5/100
+|-damage|p2b: Incineroar|21/202|[from] Recoil
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|9
+|
+|t:|1797833506
+|move|p1b: Gardevoir|Hyper Voice|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

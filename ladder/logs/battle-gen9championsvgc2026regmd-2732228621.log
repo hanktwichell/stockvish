@@ -1,0 +1,183 @@
+|t:|1797833524
+|gametype|doubles
+|player|p1|Opponent|emmet|1433
+|player|p2|Stockvishy|266|1482
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797833547
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797833553
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Basculegion|Flip Turn|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|152/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|t:|1797833557
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100|[from] Flip Turn
+|move|p2b: Rillaboom|U-turn|p1b: Sneasler
+|-resisted|p1b: Sneasler|2
+|-damage|p1b: Sneasler|90/100
+|
+|t:|1797833561
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202|[from] U-turn
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1a: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|142/202
+|
+|-heal|p1b: Sneasler|96/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|164/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|176/197|[from] item: Leftovers
+|-heal|p2b: Incineroar|154/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797833573
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|move|p2b: Incineroar|Flare Blitz|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|74/100
+|-damage|p2b: Incineroar|137/202|[from] Recoil
+|
+|-heal|p1b: Basculegion|80/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|188/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|197/197|[from] item: Leftovers
+|-heal|p2b: Incineroar|149/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797833579
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Basculegion|Flip Turn|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|168/207
+|
+|t:|1797833581
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|100/100|[from] Flip Turn
+|move|p2a: Archaludon|Electro Shot|p1a: Pelipper|[from] lockedmove
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|180/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833584
+|switch|p1a: Sneasler|Sneasler, L50, M|96/100
+|turn|4
+|
+|t:|1797833603
+|switch|p2b: Incineroar|Incineroar, L50, M|149/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|113/197
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Draco Meteor|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1a: Sneasler
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|88/202
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|125/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|137/197|[from] item: Leftovers
+|-heal|p2b: Incineroar|100/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797833609
+|switch|p1a: Basculegion|Basculegion, L50, M|80/100
+|turn|5
+|
+|t:|1797833614
+|switch|p2b: Swampert|Swampert, L50, F|177/177
+|move|p1a: Basculegion|Wave Crash|p2b: Swampert
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|-damage|p1a: Basculegion|51/100|[from] Recoil
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Golisopod|Leech Life|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|122/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|134/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|146/197|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797833616
+|switch|p2b: Incineroar|Incineroar, L50, M|100/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Golisopod|atk|1
+|turn|6
+|
+|t:|1797833640
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Golisopod
+|-damage|p1b: Golisopod|58/100
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Incineroar|66/202|[from] Recoil
+|
+|win|Stockvishy
