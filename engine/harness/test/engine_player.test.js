@@ -78,12 +78,13 @@ test('stub engine plays whole games in OTS and CTS with no fallbacks and no sche
   for (const [spec, opp] of [['stub:50:ots', 'heuristic'], ['stub-cts:50', 'random']]) {
     const s = await match(spec, opp, 6, 'stub-' + spec);
     assert.strictEqual(s.games, 6);
-    assert.strictEqual(s.errors, 0, spec);
     const st = s.statsA;
+    // Showdown may reject a switch into a trap nobody had seen (either side); the player asks the engine again
+    assert.strictEqual(s.errors, s.trapped || 0, spec);
     assert.ok(st.decisions > 30, `${spec}: ${st.decisions} decisions`);
     assert.strictEqual(st.engine, st.decisions, `${spec}: ${JSON.stringify(st)}`);
     for (const k of ['fallbacks', 'illegal', 'corrected', 'errors', 'rejected', 'crashes', 'timeouts', 'restarts']) {
-      assert.strictEqual(st[k], 0, `${spec} ${k}: ${st.lastError}`);
+      assert.strictEqual(st[k], 0, `${spec} ${k}: ${st.lastError} ${JSON.stringify(st)}`);
     }
   }
 });
