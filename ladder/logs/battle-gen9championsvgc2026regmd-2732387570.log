@@ -1,0 +1,227 @@
+|t:|1797867186
+|gametype|doubles
+|player|p1|Opponent|265|1519
+|player|p2|Stockvishy|266|1729
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797867194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797867212
+|switch|p1a: Venusaur|Venusaur, L50, M|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Power Gem|p1a: Venusaur
+|-damage|p1a: Venusaur|66/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Pelipper
+|-damage|p1b: Pelipper|16/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|40/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|158/204|[from] Recoil
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|72/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|170/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797867225
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Venusaur|Sludge Bomb|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|141/187
+|move|p2b: Garchomp|Power Gem|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|89/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Sneasler|152/187|[from] Grassy Terrain
+|-heal|p1a: Venusaur|78/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|95/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797867243
+|switch|p2b: Rillaboom|Rillaboom, L50, M|170/204
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|28/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Venusaur|Sleep Powder|p2b: Rillaboom
+|-immune|p2b: Rillaboom
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|84/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|35/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|182/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797867245
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|turn|4
+|
+|t:|1797867259
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Venusaur
+|-damage|p1a: Venusaur|64/100
+|cant|p1a: Venusaur|flinch
+|move|p1b: Archaludon|Dragon Pulse|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Venusaur|70/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|41/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|194/204|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797867282
+|move|p2a: Dragapult|Draco Meteor|p1b: Archaludon
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1b: Archaludon
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Venusaur|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|44/204
+|-status|p2b: Rillaboom|psn
+|move|p2b: Rillaboom|High Horsepower|p1a: Venusaur
+|-damage|p1a: Venusaur|25/100
+|
+|-weather|none
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Venusaur|31/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/204 psn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|31/204 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797867282
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|6
+|
+|t:|1797867298
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Venusaur|Sleep Powder|p2a: Dragapult
+|-status|p2a: Dragapult|slp|[from] move: Sleep Powder
+|cant|p2a: Dragapult|slp
+|move|p1b: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2a
+|-miss|p1b: Charizard|p2b: Rillaboom
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|96/165 slp
+|move|p2b: Rillaboom|Grassy Glide|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|90/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Rillaboom|6/204 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797867312
+|move|p1a: Venusaur|Sludge Bomb|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|51/165 slp
+|cant|p2a: Dragapult|slp
+|move|p1b: Charizard|Heat Wave|p2a: Dragapult|[spread] p2a,p2b
+|-resisted|p2a: Dragapult|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Dragapult
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797867316
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|turn|8
+|
+|t:|1797867326
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Venusaur|Sludge Bomb|p2a: Garchomp
+|-damage|p2a: Garchomp|102/183
+|-status|p2a: Garchomp|psn
+|move|p2a: Garchomp|Earth Power|p1a: Venusaur
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Garchomp|80/183 psn|[from] psn
+|upkeep
+|
+|t:|1797867327
+|switch|p1a: Pelipper|Pelipper, L50, M|40/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|9
+|
+|t:|1797867333
+|move|p2a: Garchomp|Power Gem|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Garchomp|58/183 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1797867337
+|move|p2a: Garchomp|Power Gem|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|win|Stockvishy
