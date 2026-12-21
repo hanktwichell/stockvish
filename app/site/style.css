@@ -1,6 +1,8 @@
 /* Colours, fonts and the light and dark themes are in brand.css. */
 :root { --radius: 4px; }
 * { box-sizing: border-box; }
+/* --bar is the sticky top bar's height, kept up to date by app.js, so jumps land below it. */
+html { scroll-padding-top: calc(var(--bar, 0px) + 12px); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 var(--body); }
 h2 { font: 600 23px/1.2 var(--display); letter-spacing: -.01em; margin: 0 0 8px; }
 h3 { font-size: 16px; margin: 12px 0 6px; }
