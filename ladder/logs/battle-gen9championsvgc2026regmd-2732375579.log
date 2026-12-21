@@ -1,0 +1,199 @@
+|t:|1797865374
+|gametype|doubles
+|player|p1|Opponent|265|1864
+|player|p2|Stockvishy|266|1793
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797865377
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1797865379
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|36/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Incineroar|Throat Chop|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797865381
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Incineroar|Throat Chop|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|79/100
+|-start|p1b: Sylveon|Throat Chop|[silent]
+|cant|p1b: Sylveon|move: Throat Chop
+|
+|upkeep
+|turn|3
+|
+|t:|1797865384
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Incineroar|Parting Shot|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|-end|p1b: Sylveon|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1797865387
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2b: Dragapult|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Dragapult|133/165|[from] item: Life Orb
+|move|p2a: Incineroar|Throat Chop|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|59/100
+|-start|p1b: Sylveon|Throat Chop|[silent]
+|cant|p1b: Sylveon|move: Throat Chop
+|
+|upkeep
+|
+|t:|1797865388
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797865391
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Sylveon|Yawn|p2a: Sneasler
+|-start|p2a: Sneasler|move: Yawn|[of] p1b: Sylveon
+|
+|-end|p1b: Sylveon|Throat Chop|[silent]
+|upkeep
+|turn|6
+|
+|t:|1797865394
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-unboost|p1a: Basculegion|spd|1
+|-damage|p2b: Dragapult|117/165|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-end|p2a: Sneasler|move: Yawn|[silent]
+|-status|p2a: Sneasler|slp
+|upkeep
+|
+|t:|1797865394
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|turn|7
+|
+|t:|1797865396
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|cant|p2a: Sneasler|slp
+|move|p1b: Sylveon|Hyper Voice|p2b: Dragapult|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Sneasler|96/187 slp
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|upkeep
+|
+|t:|1797865398
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|8
+|
+|t:|1797865400
+|move|p1a: Delphox|Protect||[still]
+|-fail|p1a: Delphox
+|cant|p2a: Sneasler|slp
+|move|p2b: Incineroar|Throat Chop|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|1/100
+|-start|p1a: Delphox|Throat Chop|[silent]
+|move|p1b: Sylveon|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Incineroar|90/172
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1797865401
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1797865404
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p2b: Incineroar|Throat Chop|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|-heal|p2b: Incineroar|100/172|[from] Grassy Terrain
+|-heal|p1b: Sylveon|65/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797865406
+|move|p2b: Incineroar|Throat Chop|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|44/100
+|-start|p1b: Sylveon|Throat Chop|[silent]
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2a: Rillaboom|177/204|[from] Recoil
+|
+|win|Stockvishy

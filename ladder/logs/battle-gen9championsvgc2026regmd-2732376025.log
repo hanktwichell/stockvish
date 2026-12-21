@@ -1,0 +1,143 @@
+|t:|1797865442
+|gametype|doubles
+|player|p1|Opponent|1|1592
+|player|p2|Stockvishy|266|1765
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Chandelure, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797865445
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797865447
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797865450
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sylveon|Quick Attack|p2a: Floette
+|-damage|p2a: Floette|145/173
+|move|p1a: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|24/173
+|-damage|p1a: Staraptor|76/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1b: Sylveon|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Sylveon|55/100
+|faint|p1a: Staraptor
+|
+|-heal|p2a: Floette|34/173|[from] Grassy Terrain
+|-heal|p1b: Sylveon|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797865450
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797865453
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|77/187
+|move|p2a: Floette|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|19/100
+|
+|-heal|p2b: Sneasler|88/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|25/100|[from] Grassy Terrain
+|-heal|p2a: Floette|44/173|[from] Grassy Terrain
+|-heal|p1b: Sylveon|67/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797865455
+|move|p1b: Sylveon|Protect||[still]
+|-fail|p1b: Sylveon
+|move|p2b: Sneasler|Dire Claw|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Floette|Dazzling Gleam|p1a: Basculegion
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2a: Floette|54/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797865457
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1797865459
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2a: Floette|64/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797865463
+|move|p1b: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|19/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Kingambit
+|-damage|p1b: Kingambit|26/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Stockvishy
