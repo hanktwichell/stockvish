@@ -1,0 +1,155 @@
+|t:|1797852252
+|gametype|doubles
+|player|p1|Opponent|266|1654
+|player|p2|Stockvishy|266|1591
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797852254
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797852271
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|85/100
+|move|p2b: Basculegion|Wave Crash|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-heal|p1b: Kingambit|91/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797852290
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|66/100
+|move|p2b: Basculegion|Wave Crash|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2b: Basculegion|166/205|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|111/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|178/205|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|123/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797852292
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797852309
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797852317
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Garchomp|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|64/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797852319
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|5
+|
+|t:|1797852326
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|7/183
+|move|p2a: Garchomp|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2a: Garchomp|spa|2
+|faint|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797852333
+|move|p1b: Staraptor|Tailwind||[still]
+|-fail|p1b: Staraptor
+|move|p2b: Sneasler|Close Combat|p1b: Staraptor
+|-damage|p1b: Staraptor|42/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Garchomp|Power Gem|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|1/100
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797852337
+|switch|p2b: Basculegion|Basculegion, L50, M|178/205
+|move|p2a: Garchomp|Power Gem|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|Stockvishy
