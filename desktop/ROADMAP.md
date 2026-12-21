@@ -17,11 +17,11 @@ Living plan for the app in `desktop/`. The reasoning is in [DESIGN.md](DESIGN.md
 
 ## Next
 
-1. **Try the installers on a real Mac and PC.** The workflow builds and tests on both, but nobody has installed one yet.
+1. **Try the installers on a real Mac and PC.** The workflow passes on all three systems and builds their installers (d7530c7), but nobody has installed one yet.
 2. **First release,** then check that an installed copy updates itself.
 3. **Signing,** when Hank has the certificates (README.md, "Signing").
 4. **Progress for longer think times.** With a longer time in Settings, the page's bar waits at 97% until the engine answers. It needs a hook in the page.
-5. **Engine speed on Windows.** In CI the native engine reports about half the simulations it does on Linux. The figure is too coarse to say why. It needs a longer search on a real PC.
+5. **Engine speed on Windows.** The CI figure varies too much between runs to compare systems: 33,532 simulations in one, 110,072 in another with the same allocator. It needs a longer search on a real PC.
 
 ## Ideas for players
 
