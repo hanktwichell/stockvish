@@ -46,7 +46,11 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Engine v1.3 (in development, from Dec 21)
+## Engine v1.3 (frozen at b91ef07; in testing from Dec 21)
+
+**Versions (the owner, Dec 21): v1.3 is being tested now. Any change to its engine or weights from here on is
+v1.3.x (v1.3.1, v1.3.2, ...), each frozen by the integrator before it plays; changes to logging, docs or tools that
+change no decision keep the version. v1.3 as tested is b91ef07's.**
 
 The owner, Dec 21: work from here on is **v1.3**. v1.2 stays as frozen at f732bc5 and is the version playing on
 the ladder. Since then: `offeval` (engine settings scored against ladder players' real replies), `logacts --score`'s
@@ -58,8 +62,8 @@ v1.3, first frozen at cd05504 (Dec 21; merged to main as 5f80d4c; docs/ENGINE.md
 the ladder once v1.2 finishes its battle slate (the owner's call: the combo campaign, 40 team and style combos at 250
 games each, a combo dropped at 126 losses). Until then v1.3 keeps being refined (the owner, Dec 21: a change too
 small to measure on its own on the ladder joins v1.3 rather than making a v1.4; v1.4 is for the next real change,
-such as models retrained on v1.2's campaign). The endgame tree (`te=5`) is the first such addition, to be re-frozen
-once its Showdown-sim check is clean.
+such as models retrained on v1.2's campaign). The endgame tree (`te=5`) was the first such addition; the
+integrator re-froze v1.3 with it at b91ef07.
 - **Spec**: v1.2's with the v1.3 models:
   `eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=FILE:pick=max:style=X:te=5`.
 - **Models**: the value net retrained on the forme-fixed records (`vnet_v13.json`: held-out M-D log loss 0.4475
