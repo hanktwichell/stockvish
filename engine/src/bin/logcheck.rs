@@ -43,6 +43,7 @@ fn main() {
     let n = kv("n", 48.0) as usize;
     let margin = kv("margin", 0.07) as f32;
     let show = kv("show", 20.0) as usize;
+    let only: Option<String> = a.iter().find_map(|x| x.strip_prefix("move=")).map(|x| x.to_string());
     let trace: Option<(String, i64)> = a.iter().find_map(|x| x.strip_prefix("trace=")).and_then(|x| {
         let (g, t) = x.rsplit_once(':')?;
         Some((g.to_string(), t.parse().ok()?))
@@ -170,7 +171,7 @@ fn main() {
                 for m in &uniq {
                     used.entry(m.clone()).or_default().1 += 1;
                 }
-                if examples.len() < show {
+                if examples.len() < show && only.as_ref().map_or(true, |o| uniq.contains(o)) {
                     examples.push(format!("{g} turn {t} [{}]: {}", moves.join(", "), bad.join("; ")));
                 }
             }

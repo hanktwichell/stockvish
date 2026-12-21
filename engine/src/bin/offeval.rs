@@ -5,17 +5,28 @@
 //! against people, including where the human model is wrong in a way the search exploits (which games against the
 //! model itself can't show).
 //!
-//!   offeval RECORDS.jsonl SIDES.txt SETTING... [--ms 100] [--k 16] [--threads 4] [--max N]
+//!   offeval RECORDS.jsonl SIDES.txt SETTING... [--ms 100] [--k 16] [--threads 4] [--max N] [--judge J]
+//!
+//! The judge (`--judge`) values our choice against theirs: `eval` (default: one turn, then the evaluation), `deep`
+//! (one turn, then a matrix game over the next turn's choices) or `play:SPEC` (one turn, then the game played to its
+//! end by two `player::from_spec(SPEC)` players, won 1 or lost 0). The one-turn judges favour settings that search
+//! one turn, as that is what they measure; `play:` is the fair judge for deeper search. Settings that pick the same
+//! choice get the same judged value (one judgement per position and choice).
 //!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
-//! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`). The first setting is the baseline; each
+//! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
 use vgc::logmatch::match_act;
 use vgc::position::from_json;
-use vgc::search::{search, value_pair, SearchParams, STALL_BONUS};
+use vgc::rng::Xoshiro;
+use vgc::search::player::from_spec;
+use vgc::search::{advance, search, value_pair, value_pair_deep, SearchParams, STALL_BONUS};
+use vgc::sim::Ctx;
+
 use vgc::search::human::STALL_SHRINK;
 use vgc::sim::choice::{Choice, SlotChoice};
 use vgc::state::{Battle, Pos};
@@ -26,10 +37,14 @@ struct Setting {
     hp: f32,
     sh: Option<f32>,
     sb: Option<f32>,
+    /// tree depth below the root's pairs (`t=N`, 0 = the two-turn lookahead), time (`ms=N`, else --ms), deep share
+    t: u8,
+    ms: Option<u64>,
+    deep: Option<f32>,
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, t: 0, ms: None, deep: None };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -37,6 +52,12 @@ fn parse(s: &str) -> Setting {
             x.sh = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("sb=") {
             x.sb = Some(v.parse().unwrap());
+        } else if let Some(v) = p.strip_prefix("t=") {
+            x.t = v.parse().unwrap();
+        } else if let Some(v) = p.strip_prefix("ms=") {
+            x.ms = Some(v.parse().unwrap());
+        } else if let Some(v) = p.strip_prefix("d=") {
+            x.deep = Some(v.parse().unwrap());
         }
     }
     x
@@ -73,6 +94,47 @@ fn reads(b: &Battle, side: usize, ours: &Choice, theirs: &Choice) -> (u32, u32, 
     (att, into, st)
 }
 
+/// Our choice's value against theirs by the judge (see the header).
+fn judge_pair(judge: &str, b: &Battle, side: usize, ours: Choice, theirs: Choice, k: u32, seed: u64) -> f32 {
+    if judge == "eval" {
+        return value_pair(b, side, ours, theirs, k, seed);
+    }
+    if judge == "deep" {
+        return value_pair_deep(b, side, ours, theirs, k, seed);
+    }
+    let spec = judge.strip_prefix("play:").expect("--judge eval, deep or play:SPEC");
+    let mut rng = Xoshiro::new(seed);
+    let ch = if side == 0 { [ours, theirs] } else { [theirs, ours] };
+    let mut won = 0.0;
+    for g in 0..k {
+        let mut t = *b;
+        let mut cx = Ctx::new(&mut rng);
+        advance(&mut t, &mut cx, ch);
+        let mut pa = from_spec(spec, seed ^ (g as u64 + 1) << 8);
+        let mut pb = from_spec(spec, seed ^ (g as u64 + 1) << 8 ^ 0xABCDEF);
+        let mut steps = 0;
+        while !t.ended && steps < 200 {
+            steps += 1;
+            let c0 = pa.choose(&t, 0);
+            let c1 = pb.choose(&t, 1);
+            pa.observe(&t, 0, c1);
+            pb.observe(&t, 1, c0);
+            t.choose(&mut cx, [c0, c1]);
+        }
+        won += if t.ended {
+            match t.winner {
+                Some(w) if w as usize == side => 1.0,
+                Some(_) => 0.0,
+                None => 0.5,
+            }
+        } else {
+            let v = vgc::search::eval::evaluate(&t);
+            if side == 0 { v } else { 1.0 - v }
+        };
+    }
+    won / k as f32
+}
+
 fn main() {
     let mut a: Vec<String> = std::env::args().skip(1).collect();
     let mut opt = |name: &str, def: u64| -> u64 {
@@ -88,6 +150,13 @@ fn main() {
     let k = opt("--k", 16) as u32;
     let threads = opt("--threads", 4) as usize;
     let max = opt("--max", u64::MAX) as usize;
+    let judge = if let Some(i) = a.iter().position(|x| x == "--judge") {
+        let j = a[i + 1].clone();
+        a.drain(i..i + 2);
+        j
+    } else {
+        "eval".to_string()
+    };
     let sides: std::collections::HashSet<(String, usize)> = std::fs::read_to_string(&a[1])
         .unwrap()
         .lines()
@@ -136,7 +205,7 @@ fn main() {
         }
     }
     pos.truncate(max);
-    eprintln!("{} positions, {} settings, {ms} ms, {k} samples", pos.len(), settings.len());
+    eprintln!("{} positions, {} settings, {ms} ms, {k} samples, judge {judge}", pos.len(), settings.len());
     // per position, per setting: (value, attacks, into a stall, our stalls)
     let chunk = pos.len().div_ceil(threads.max(1)).max(1);
     let res: Vec<Vec<(f32, u32, u32, u32)>> = std::thread::scope(|sc| {
@@ -145,22 +214,33 @@ fn main() {
             .enumerate()
             .map(|(ti, part)| {
                 let settings = &settings;
+                let judge = &judge;
                 sc.spawn(move || {
                     part.iter()
                         .enumerate()
                         .map(|(i, (b, s, theirs))| {
                             let seed = ((ti * 1_000_003 + i) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+                            let mut judged: Vec<(Choice, f32)> = vec![];
                             settings
                                 .iter()
                                 .map(|st| {
                                     STALL_SHRINK.with(|c| c.set(st.sh));
                                     STALL_BONUS.with(|c| c.set(st.sb));
-                                    let p = SearchParams { time_ms: ms, threads: 1, seed, human: st.hp, ..Default::default() };
+                                    let mut p = SearchParams { time_ms: st.ms.unwrap_or(ms), threads: 1, seed, human: st.hp, tree_depth: st.t, ..Default::default() };
+                                    if let Some(d) = st.deep {
+                                        p.deep = d;
+                                    }
                                     let r = search(b, *s, &p);
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));
                                     let ours = r.best();
-                                    let v = value_pair(b, *s, ours, *theirs, k, seed ^ 0xABCD);
+                                    let v = if let Some(&(_, v)) = judged.iter().find(|x| x.0 == ours) {
+                                        v
+                                    } else {
+                                        let v = judge_pair(&judge, b, *s, ours, *theirs, k, seed ^ 0xABCD);
+                                        judged.push((ours, v));
+                                        v
+                                    };
                                     let (att, into, sl) = reads(b, *s, &ours, theirs);
                                     (v, att, into, sl)
                                 })

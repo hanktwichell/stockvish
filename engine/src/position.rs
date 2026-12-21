@@ -397,13 +397,31 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     m.types = sp.types;
                     let st = calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
-                    let ab = d.ability_id(s(p, "ability")).filter(|&a| a != NO_ABILITY).or(sp.abilities.first().copied());
+                    // the Mega's own ability: the state's may be the one revealed before it Mega Evolved (an
+                    // Intimidate on switch-in, then Mega Salamence's Aerilate)
+                    let ab = d
+                        .ability_id(s(p, "ability"))
+                        .filter(|a| sp.abilities.contains(a))
+                        .or(sp.abilities.first().copied());
                     if let Some(ab) = ab {
                         m.ability = ab;
                         m.base_ability = ab;
                     }
                     m.weight_hg = sp.weight_hg;
                     m.can_mega = None;
+                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == d.sp(m.species).name {
+                    // an in-battle forme of this Pokémon (Palafin-Hero, Mimikyu-Busted, Aegislash-Blade,
+                    // Morpeko-Hangry, Castform's weathers): the set is built from the out-of-battle species
+                    let sp = d.sp(cid);
+                    m.species = cid;
+                    m.types = sp.types;
+                    let st = calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
+                    m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+                    m.weight_hg = sp.weight_hg;
+                    if sp.forme == "Hero" {
+                        // Zero to Hero lasts the rest of the battle
+                        m.base_species = cid;
+                    }
                 }
             }
             if side_ref.mega_used {
