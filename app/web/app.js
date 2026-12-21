@@ -110,6 +110,8 @@ async function init() {
   $('#replay-load').addEventListener('click', loadReplay);
   $('#replay-browse').addEventListener('click', browseReplays);
   $('#puzzle-start').addEventListener('click', () => startPuzzle(false));
+  $('#puzzle-daily').addEventListener('click', () => startPuzzle(false, true));
+  renderDailyLabel();
   $('#player-review').addEventListener('click', reviewPlayer);
   $('#player-name').addEventListener('keydown', e => { if (e.key === 'Enter') reviewPlayer(); });
   $('#player-name').value = localStorage.getItem('vgc.player') || '';
@@ -1738,16 +1740,47 @@ async function rankBoard(button) {
   return { rows: r.best.map(a => ({ labels: a.labels, value: a.score })), unit: 'position', engine: 'Stockvish TS' };
 }
 
-async function startPuzzle(fromLoaded) {
+/* The daily puzzle: a game and turn picked from the UTC date and the regulation, so everyone who
+   opens it that day gets the same one (as long as Showdown's top-rated list hasn't changed). */
+const utcDay = () => new Date().toISOString().slice(0, 10);
+function seededRandom(text) {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const dailyLog = () => { try { return JSON.parse(localStorage.getItem('vgc.dailyPuzzles')) || {}; } catch { return {}; } };
+/** Days in a row with a daily puzzle answered, ending today (or yesterday, if today's isn't done yet). */
+function dailyStreak(log) {
+  let n = 0;
+  const d = new Date(`${utcDay()}T00:00:00Z`);
+  if (!(utcDay() in log)) d.setUTCDate(d.getUTCDate() - 1);
+  while (d.toISOString().slice(0, 10) in log) { n++; d.setUTCDate(d.getUTCDate() - 1); }
+  return n;
+}
+function renderDailyLabel() {
+  const log = dailyLog(), done = log[utcDay()], streak = dailyStreak(log);
+  $('#puzzle-daily').textContent = done ? `Daily puzzle ✓ (+${done.points})` : 'Daily puzzle';
+  $('#puzzle-daily').title = `Today's puzzle (UTC date): the same game and turn for everyone.${streak ? ` Streak: ${streak} day${streak > 1 ? 's' : ''}.` : ''}`;
+}
+
+async function startPuzzle(fromLoaded, daily = false) {
   const out = $('#move-results');
-  const button = fromLoaded ? $('#replay-puzzle') : $('#puzzle-start');
+  const button = fromLoaded ? $('#replay-puzzle') : daily ? $('#puzzle-daily') : $('#puzzle-start');
+  const rand = daily ? seededRandom(`${utcDay()}:${S.format}`) : Math.random;
   out.innerHTML = '';
   try {
     if (!fromLoaded) {
-      out.innerHTML = '<div class="card muted">Picking a top-rated game…</div>';
-      const list = await api(`/api/replays?format=${S.format}`);
+      out.innerHTML = `<div class="card muted">Picking ${daily ? "today's" : 'a top-rated'} game…</div>`;
+      let list = await api(`/api/replays?format=${S.format}`);
       if (!list.length) throw new Error('No public replays for this regulation yet.');
-      const pick = list[Math.floor(Math.random() * list.length)];
+      // Daily: games uploaded before today (UTC) only, by id, so today's new games and rating ties
+      // don't move the pick during the day.
+      if (daily) {
+        const start = Date.parse(`${utcDay()}T00:00:00Z`) / 1000;
+        const older = list.filter(x => x.uploadtime && x.uploadtime < start);
+        list = (older.length ? older : list).sort((a, b) => a.id.localeCompare(b.id));
+      }
+      const pick = list[Math.floor(rand() * list.length)];
       $('#replay-source').value = `https://replay.pokemonshowdown.com/${pick.id}`;
       S.replay = await api('/api/import-replay', { source: $('#replay-source').value });
       // No spoilers: the replay view (with what was played) stays closed for a random game.
@@ -1763,20 +1796,22 @@ async function startPuzzle(fromLoaded) {
       return actors && t.actions[side].length >= actors;
     });
     if (!turns.length) throw new Error('This game has no turn with a full recorded choice to guess.');
-    const { n } = turns[Math.floor(Math.random() * turns.length)];
+    const { n } = turns[Math.floor(rand() * turns.length)];
     S.replaySide = side;
     S.replayTurn = n;
     await applyReplayTurn();
     out.innerHTML = '';
     const ranking = await rankBoard(button);
     if (!ranking) return;
-    renderPuzzle(ranking, r, side, n, fromLoaded);
+    renderPuzzle(ranking, r, side, n, fromLoaded, daily ? rand : null);
   } catch (e) {
     out.innerHTML = `<div class="card error">${esc(e.message)}</div>`;
   }
 }
 
-function renderPuzzle({ rows, unit, engine }, r, side, turn, fromLoaded) {
+function renderPuzzle({ rows, unit, engine }, r, side, turn, fromLoaded, dailyRand = null) {
+  const shuffle = dailyRand || Math.random;
+  const today = dailyRand ? dailyLog()[utcDay()] : null;
   const out = $('#move-results');
   const played = r.turns[turn - 1].actions[side];
   const playedIdx = rows.findIndex(x => playedBy(x.labels, played));
@@ -1796,11 +1831,12 @@ function renderPuzzle({ rows, unit, engine }, r, side, turn, fromLoaded) {
   }
   const options = pickIdx.map(i => ({ ...rows[i], rank: i, played: i === playedIdx }));
   if (playedIdx < 0) options.push({ labels: played.map(actionText), value: null, rank: -1, played: true });
-  for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; }
+  for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(shuffle() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; }
   const who = esc(r.players[side]);
   const rating = r.ratings[side] ? ` (${r.ratings[side]})` : '';
   out.innerHTML = `<div class="card puzzle">
-    <h2>Puzzle — turn ${turn}</h2>
+    <h2>${dailyRand ? `Daily puzzle — ${utcDay()}` : 'Puzzle'} — turn ${turn}</h2>
+    ${today ? `<p class="notice">You've answered today's puzzle (+${today.points}). Another go doesn't change your score or streak.</p>` : ''}
     <p>You're <b>${who}</b>${rating}${r.winner === r.players[side] ? ', who went on to win' : ''}. The board above is the position. What do you click?</p>
     <div class="puzzle-options">${options.map((o, i) => `<button class="puzzle-option" data-opt="${i}">${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</button>`).join('')}</div>
     <div id="puzzle-reveal"></div>
@@ -1810,8 +1846,18 @@ function renderPuzzle({ rows, unit, engine }, r, side, turn, fromLoaded) {
     const engineBest = pick.rank === 0, playerPick = pick.played;
     const points = (engineBest ? 2 : 0) + (playerPick ? 1 : 0);
     const st = puzzleStats();
-    st.n++; st.points += points; st.engine += engineBest ? 1 : 0; st.player += playerPick ? 1 : 0;
-    localStorage.setItem('vgc.puzzles', JSON.stringify(st));
+    if (!today) {
+      st.n++; st.points += points; st.engine += engineBest ? 1 : 0; st.player += playerPick ? 1 : 0;
+      localStorage.setItem('vgc.puzzles', JSON.stringify(st));
+    }
+    let streakLine = '';
+    if (dailyRand) {
+      const log = dailyLog();
+      if (!today) { log[utcDay()] = { points, replay: r.id, turn }; localStorage.setItem('vgc.dailyPuzzles', JSON.stringify(log)); }
+      const streak = dailyStreak(log);
+      streakLine = ` Daily streak: ${streak} day${streak === 1 ? '' : 's'}.`;
+      renderDailyLabel();
+    }
     const best = rows[0].value;
     const verdict = engineBest && playerPick ? `Perfect: the engine's pick, and what ${who} played.`
       : engineBest ? `The engine's pick. ${who} played something else.`
@@ -1827,7 +1873,7 @@ function renderPuzzle({ rows, unit, engine }, r, side, turn, fromLoaded) {
         <td class="num">${o.value ?? '—'}</td>
         <td>${o.rank === 0 ? '<span class="tag">engine\'s pick</span> ' : ''}${o.played ? `<span class="tag la">${who} played</span> ` : ''}${o === pick ? '<span class="tag both">your pick</span>' : ''}</td></tr>`).join('')}
       </table>
-      <p class="muted small">Your puzzles: ${st.points} points from ${st.n} (engine's pick ${st.engine}, player's pick ${st.player}). 2 points for the engine's pick, 1 for the player's. Strong players and the engine disagree often; both can be right in a guessing game.</p>
+      <p class="muted small">Your puzzles: ${st.points} points from ${st.n} (engine's pick ${st.engine}, player's pick ${st.player}).${streakLine} 2 points for the engine's pick, 1 for the player's. Strong players and the engine disagree often; both can be right in a guessing game.</p>
       <div class="row"><button class="primary" id="puzzle-next">Next puzzle</button>${fromLoaded ? '' : ' <button id="puzzle-same">Another turn of this game</button>'}</div>`;
     $('#puzzle-next').addEventListener('click', () => startPuzzle(fromLoaded));
     $('#puzzle-same')?.addEventListener('click', () => startPuzzle(true));

@@ -89,7 +89,7 @@ Click **Find best teams**. You can optionally name Pokémon to build around or l
      - Each turn shows the engine's preferred play and an overall accuracy score.
      - An **eval graph** plots how good the position was turn by turn, with the inaccuracies, mistakes and blunders marked. Click a point to load that turn.
      - **Board** on any turn loads it onto the battle board.
-   - **Puzzle: guess the play** loads a random turn from a top-rated game, from the winner's side. You pick among the engine's best plays and the play the player really made, shuffled. Then you see every option's engine value. It's 2 points for the engine's pick and 1 for the player's, with a running score in this browser. **Puzzle from this game** does the same with the loaded replay.
+   - **Puzzle: guess the play** loads a random turn from a top-rated game, from the winner's side. You pick among the engine's best plays and the play the player really made, shuffled. Then you see every option's engine value. It's 2 points for the engine's pick and 1 for the player's, with a running score in this browser. **Puzzle from this game** does the same with the loaded replay. **Daily puzzle** is the same game and turn for everyone that day (UTC). Only your first answer counts, and it keeps a streak.
    - **Review player** takes a Showdown username and reviews their most recent public games in the regulation (3 to 20). You get:
      - overall accuracy and their record
      - **What to work on**: the mistake patterns they repeat (Protected when attacking was better, stayed in when a switch was better, wrong target...), ranked by how many position points they cost
