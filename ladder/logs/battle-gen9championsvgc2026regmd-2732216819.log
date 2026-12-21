@@ -1,0 +1,127 @@
+|t:|1797830678
+|gametype|doubles
+|player|p1|Opponent|1|1599
+|player|p2|Stockvishy|266|1590
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797830681
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797830685
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|35/100
+|-status|p1b: Indeedee|par
+|-enditem|p1b: Indeedee|Lum Berry|[eat]
+|-curestatus|p1b: Indeedee|par|[msg]
+|move|p2a: Glimmora|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Pelipper|Muddy Water|p2b: Raichu|[spread] p2b
+|-miss|p1a: Pelipper|p2a: Glimmora
+|-damage|p2b: Raichu|61/137
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797830686
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1797830688
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Basculegion|Wave Crash|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-crit|p2a: Glimmora
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|move|p2b: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2a: Glimmora|Power Gem|p1b: Basculegion
+|-damage|p1b: Basculegion|21/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797830689
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|turn|3
+|
+|t:|1797830691
+|move|p1b: Basculegion|Wave Crash|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Basculegion|11/100|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|18/100
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797830693
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|4
+|
+|t:|1797830695
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Basculegion|Wave Crash|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1a: Pelipper|Hurricane|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|171/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797830697
+|switch|p2b: Glimmora|Glimmora, L50, F|1/160
+|move|p2a: Kingambit|Sucker Punch|p1a: Pelipper
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|45/207
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|
+|win|Stockvishy
