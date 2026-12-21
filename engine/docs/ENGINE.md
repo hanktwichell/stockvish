@@ -763,3 +763,21 @@ See the log at the end of this file.
   - `offeval --judge play:SPEC` (new) judges each choice against the opponent's real one by playing the game to
     its end with two engine players. The one-turn judge favours one-turn search by construction, so it can't
     judge depth.
+  - Where the ladder games are won (`tools/turn_gain.py`, new): every turn of our 1,132 filled ladder games valued
+    for our side by the v1.3 network. A turn's gain is the next turn's value minus its own. The network is fit on
+    human games, so against a typical player of its data the gains average zero. "Play" is the result minus the
+    turn-1 value (where preview and leads left us):
+    | Version | Games | Turn-1 value | Won | Play | Turn 1 | Turn 2 | Turn 3 | Turn 4 |
+    |---|---|---|---|---|---|---|---|---|
+    | v1.1 | 326 | 0.513 | 0.503 | -0.010 | +0.008 ±0.022 | -0.010 ±0.021 | +0.003 | +0.003 |
+    | v1.2 | 371 | 0.558 | 0.655 | +0.097 | +0.002 ±0.019 | +0.038 ±0.019 | +0.018 | +0.021 |
+    | pilots | 396 | 0.526 | 0.331 | -0.195 | -0.076 ±0.019 | -0.042 ±0.018 | -0.030 | -0.050 |
+    v1.2's previews and leads start it 6 points ahead, and its play adds 10, most of it on turns 2-4. On turn 1
+    the engine only matches people (five of six v1.2 styles slightly negative). That is the turn where people play
+    their prepared opening and the engine knows least about their sets. The pilots lose 7.6 points there. The
+    ratings differ between versions (v1.2 played lower at first), so compare turns within a version, not across.
+  - The human model on turn 1 over-predicts Protect: 19.4% predicted, 15.2% chosen by our ladder opponents, and
+    19.6% against 16.6% in the held-out M-D games (later turns calibrated: 20.6% against 20.6%). Foes we attacked
+    on turn 1 at a 75%+ threat protected 14.6% against 23.0% predicted. The model has a `turn1_protect` feature
+    (+0.24); the bias comes from the full model (embeddings and pair terms). Earlier sweeps found a shift of this
+    size in the model's Protect odds worth nothing against real replies, so it isn't the next fix.
