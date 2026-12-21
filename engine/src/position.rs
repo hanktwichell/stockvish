@@ -364,6 +364,9 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
         }
         src[si] = chosen;
     }
+    if sets.iter().any(|x| x.is_empty()) {
+        return Err("a side with no Pokémon".into());
+    }
     let mut b = Battle::new([&sets[0], &sets[1]]);
     b.turn = n(v, "turn").max(0) as u16;
     let f = v.get("field").cloned().unwrap_or(Value::Null);
