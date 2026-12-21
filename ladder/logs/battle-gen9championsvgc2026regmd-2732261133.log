@@ -1,0 +1,172 @@
+|t:|1797841782
+|gametype|doubles
+|player|p1|Opponent|1|1520
+|player|p2|Stockvishy|266|1617
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797841785
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797841789
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|95/100
+|move|p2b: Sneasler|Dire Claw|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|cant|p1b: Metagross|flinch
+|
+|-heal|p1b: Metagross|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797841792
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Metagross|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|54/100
+|
+|-heal|p1b: Metagross|60/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797841796
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Metagross|atk|1
+|turn|3
+|
+|t:|1797841799
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|91/100
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|cant|p1a: Glimmora|flinch
+|move|p2a: Rillaboom|High Horsepower|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|-heal|p1b: Metagross|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797841799
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1797841801
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-status|p2b: Garchomp|tox
+|move|p1a: Garchomp|Rock Slide|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Rillaboom|166/204
+|-damage|p2b: Garchomp|165/183 tox
+|move|p1b: Metagross|Psychic Fangs|p2a: Rillaboom
+|-damage|p2a: Rillaboom|88/204
+|move|p2a: Rillaboom|Wood Hammer|p1a: Garchomp
+|-damage|p1a: Garchomp|15/100
+|-damage|p2a: Rillaboom|63/204|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2a: Rillaboom|11/204|[from] Recoil
+|
+|-heal|p1a: Garchomp|21/100|[from] Grassy Terrain
+|-heal|p1b: Metagross|72/100|[from] Grassy Terrain
+|-heal|p2b: Garchomp|176/183 tox|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|23/204|[from] Grassy Terrain
+|-damage|p2b: Garchomp|165/183 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797841804
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Metagross|Bullet Punch|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Garchomp|Rock Slide|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-heal|p1a: Garchomp|27/100|[from] Grassy Terrain
+|-heal|p1b: Metagross|78/100|[from] Grassy Terrain
+|-damage|p2b: Garchomp|143/183 tox|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797841804
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-status|p2a: Incineroar|tox
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Metagross|atk|1
+|turn|6
+|
+|t:|1797841807
+|move|p1a: Garchomp|Rock Slide|p2a: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|114/172 tox
+|-damage|p2b: Garchomp|115/183 tox
+|move|p2b: Garchomp|Earth Power|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p1b: Metagross|Psychic Fangs|p2b: Garchomp
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Incineroar|Flare Blitz|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2a: Incineroar|66/172 tox|[from] Recoil
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|109/172 tox|[from] item: Sitrus Berry
+|
+|win|Stockvishy
