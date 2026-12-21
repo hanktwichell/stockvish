@@ -1,0 +1,179 @@
+|t:|1797835695
+|gametype|doubles
+|player|p1|Opponent|1|1232
+|player|p2|Stockvishy|266|1382
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797835703
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|turn|1
+|
+|t:|1797835707
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Gengar|Sludge Bomb|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Politoed
+|-damage|p2b: Politoed|110/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797835714
+|move|p1b: Sneasler|Dire Claw|p2b: Politoed
+|-damage|p2b: Politoed|50/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|99/197|[from] item: Sitrus Berry
+|move|p2a: Gengar|Sludge Bomb|p1a: Salamence
+|-damage|p1a: Salamence|34/100
+|move|p1a: Salamence|Hyper Voice|p2b: Politoed|[spread] p2a,p2b
+|-damage|p2a: Gengar|58/137
+|-damage|p2b: Politoed|23/197
+|move|p2b: Politoed|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797835722
+|cant|p1b: Sneasler|slp
+|move|p2a: Gengar|Shadow Ball|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Politoed|Weather Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|48/100 slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797835723
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797835729
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1a: Rillaboom|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|184/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1a: Rillaboom|90/100|[from] item: Life Orb
+|cant|p1b: Sneasler|slp
+|move|p2a: Gengar|Sludge Bomb|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|54/100 slp|[from] Grassy Terrain
+|-heal|p2a: Gengar|66/137|[from] Grassy Terrain
+|-heal|p2b: Archaludon|196/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835730
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|turn|5
+|
+|t:|1797835736
+|move|p1a: Incineroar|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|192/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-curestatus|p1b: Sneasler|slp|[msg]
+|move|p1b: Sneasler|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|114/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Gengar|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p2b: Archaludon|flinch
+|
+|-weather|none
+|-heal|p2a: Gengar|74/137|[from] Grassy Terrain
+|-heal|p2b: Archaludon|126/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|138/197|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797835739
+|move|p2a: Gengar|Sludge Bomb|p1a: Incineroar
+|-damage|p1a: Incineroar|52/100
+|move|p2b: Archaludon|Draco Meteor|p1a: Incineroar|[miss]
+|-miss|p2b: Archaludon|p1a: Incineroar
+|move|p1a: Incineroar|Flare Blitz|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|-damage|p1a: Incineroar|40/100|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|65/100|[from] item: Sitrus Berry
+|
+|-heal|p2b: Archaludon|150/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|162/197|[from] item: Leftovers
+|-heal|p1a: Incineroar|71/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835741
+|switch|p2a: Politoed|Politoed, L50, F|23/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|7
+|
+|t:|1797835743
+|move|p2b: Archaludon|Snarl|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|65/100
+|-unboost|p1a: Incineroar|spa|1
+|move|p2a: Politoed|Weather Ball|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

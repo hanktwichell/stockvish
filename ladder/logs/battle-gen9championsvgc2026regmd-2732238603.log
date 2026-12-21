@@ -1,0 +1,191 @@
+|t:|1797835995
+|gametype|doubles
+|player|p1|Opponent|1|1249
+|player|p2|Stockvishy|266|1373
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797835999
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Politoed|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Politoed|atk|1
+|turn|1
+|
+|t:|1797836003
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Incineroar|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|189/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Gengar|Sludge Bomb|p1a: Salamence
+|-damage|p1a: Salamence|39/100
+|move|p1a: Salamence|Hyper Voice|p2a: Gengar|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Gengar|61/137
+|-damage|p2b: Archaludon|153/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|165/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797836007
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Gengar|Sludge Bomb|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|59/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Gengar
+|-damage|p2a: Gengar|15/137
+|-damage|p1b: Incineroar|52/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|177/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797836012
+|move|p2a: Gengar|Shadow Ball|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Archaludon|Draco Meteor|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1b: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|189/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797836015
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1797836019
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|115/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|127/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|139/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797836027
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|15/100
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|105/207
+|-status|p2a: Rillaboom|par
+|move|p1a: Basculegion|Liquidation|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|40/207 par
+|-unboost|p2a: Rillaboom|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|none
+|-heal|p2b: Archaludon|151/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|163/197|[from] item: Leftovers
+|-heal|p2a: Rillaboom|52/207 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797836032
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1b: Sneasler|Dire Claw|p2a: Politoed
+|-damage|p2a: Politoed|139/197
+|-status|p2a: Politoed|par
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Sneasler
+|-damage|p1b: Sneasler|21/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|28/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|175/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|187/197|[from] item: Leftovers
+|-heal|p2a: Politoed|151/197 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797836034
+|move|p1b: Sneasler|Close Combat|p2a: Politoed
+|-damage|p2a: Politoed|72/197 par
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|121/197 par|[from] item: Sitrus Berry
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

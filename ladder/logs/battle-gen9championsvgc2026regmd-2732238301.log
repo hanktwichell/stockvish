@@ -1,0 +1,206 @@
+|t:|1797835922
+|gametype|doubles
+|player|p1|Stockvishy|266|1330
+|player|p2|Opponent|1|1392
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797835926
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|177/177
+|switch|p1b: Politoed|Politoed, L50, F|197/197
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1797835929
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|72/100
+|move|p1b: Politoed|Hypnosis|p2a: Kingambit|[miss]
+|-miss|p1b: Politoed|p2a: Kingambit
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Politoed
+|-damage|p1b: Politoed|124/197
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p1b: Politoed|136/197|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797835931
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|move|p2b: Rillaboom|Wood Hammer|p1b: Politoed
+|-supereffective|p1b: Politoed|1
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|-damage|p2b: Rillaboom|56/100|[from] Recoil
+|move|p2a: Kingambit|Low Kick|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|113/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|62/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|125/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|137/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835933
+|switch|p1b: Swampert|Swampert-Mega, L50, M|177/177
+|turn|3
+|
+|t:|1797835935
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|48/100
+|move|p2a: Kingambit|Low Kick|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|77/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|89/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|101/197|[from] item: Leftovers
+|-heal|p2a: Kingambit|54/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797835937
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|82/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Archaludon
+|-damage|p1a: Archaludon|67/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|cant|p2b: Sneasler|flinch
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|79/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|91/197|[from] item: Leftovers
+|-heal|p2a: Kingambit|60/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797835937
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1797835940
+|switch|p1b: Swampert|Swampert-Mega, L50, M|177/177
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|none
+|-heal|p1a: Archaludon|103/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|115/197|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797835941
+|switch|p2a: Rillaboom|Rillaboom, L50, M|62/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797835943
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|153/207
+|-damage|p2a: Rillaboom|53/100|[from] Recoil
+|move|p1a: Archaludon|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2a: Rillaboom
+|move|p2b: Heatran|Heat Wave|p1a: Archaludon|[spread] p1a,p1b
+|-crit|p1a: Archaludon
+|-supereffective|p1b: Rillaboom|1
+|-enditem|p1b: Rillaboom|Occa Berry|[eat]
+|-enditem|p1b: Rillaboom|Occa Berry|[weaken]
+|-damage|p1a: Archaludon|16/197
+|-damage|p1b: Rillaboom|57/207
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-heal|p1a: Archaludon|28/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|40/197|[from] item: Leftovers
+|-heal|p1b: Rillaboom|69/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797835945
+|switch|p1a: Swampert|Swampert-Mega, L50, M|177/177
+|move|p1b: Rillaboom|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|94/100
+|cant|p2b: Heatran|flinch
+|
+|-heal|p2b: Heatran|100/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|81/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797835947
+|switch|p1b: Archaludon|Archaludon, L50, M|40/197
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Swampert|Wave Crash|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-heal|p1b: Archaludon|52/197|[from] Grassy Terrain
+|-heal|p1b: Archaludon|64/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797835949
+|switch|p1b: Rillaboom|Rillaboom, L50, F|81/207
+|move|p1a: Swampert|Wave Crash|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Swampert|113/177|[from] Recoil
+|
+|win|Stockvishy

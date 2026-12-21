@@ -1,0 +1,197 @@
+|t:|1797835745
+|gametype|doubles
+|player|p1|Stockvishy|266|1403
+|player|p2|Opponent|265|1304
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797835748
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|1
+|
+|t:|1797835762
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Gengar|Sludge Bomb|p2b: Grimmsnarl
+|-supereffective|p2b: Grimmsnarl|1
+|-damage|p2b: Grimmsnarl|26/100
+|move|p2a: Charizard|Heat Wave|p1a: Gengar|[spread] p1a,p1b
+|-damage|p1a: Gengar|10/137
+|-damage|p1b: Archaludon|86/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Snarl|p2b: Grimmsnarl|[spread] p2a,p2b
+|-resisted|p2b: Grimmsnarl|2
+|-damage|p2a: Charizard|91/100
+|-damage|p2b: Grimmsnarl|24/100
+|-unboost|p2a: Charizard|spa|1
+|-unboost|p2b: Grimmsnarl|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|98/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797835770
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Gengar|Sludge Bomb|p2b: Grimmsnarl
+|-supereffective|p2b: Grimmsnarl|1
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|move|p2a: Charizard|Heat Wave|p1b: Archaludon|[spread] p1a
+|-activate|p1b: Archaludon|move: Protect
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|110/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835772
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|3
+|
+|t:|1797835780
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Swampert|Wave Crash|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|85/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|122/197|[from] item: Leftovers
+|-heal|p2b: Archaludon|91/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797835788
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2a: Charizard|Hurricane|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|86/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1b: Archaludon
+|-damage|p1b: Archaludon|26/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|97/100|[from] item: Leftovers
+|-heal|p1b: Archaludon|38/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835789
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|turn|5
+|
+|t:|1797835796
+|move|p1a: Swampert|Wave Crash|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|76/100
+|-damage|p1a: Swampert|164/177|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p2a: Pelipper|Weather Ball|p1a: Swampert
+|-damage|p1a: Swampert|56/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797835797
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|turn|6
+|
+|t:|1797835804
+|move|p1b: Incineroar|Fake Out|p2a: Pelipper
+|-damage|p2a: Pelipper|71/100
+|move|p1a: Swampert|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|71/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|64/202
+|cant|p2a: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|77/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797835812
+|move|p1a: Swampert|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|50/100g
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p2a: Pelipper|Weather Ball|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Opponent
