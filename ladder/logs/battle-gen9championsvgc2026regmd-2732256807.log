@@ -1,0 +1,142 @@
+|t:|1797840731
+|gametype|doubles
+|player|p1|Opponent|fisherman-gen4|1362
+|player|p2|Stockvishy|266|1503
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F, shiny|
+|poke|p1|Regice, L50, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Annihilape, L50, M, shiny|
+|poke|p1|Heatran, L50, M, shiny|
+|poke|p1|Rotom-Wash, L50, shiny|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797840770
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F, shiny|100/100
+|switch|p1b: Annihilape|Annihilape, L50, M, shiny|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|1
+|
+|t:|1797840788
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F, shiny
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|48/100
+|move|p1a: Froslass|Icicle Spear|p1b: Annihilape
+|-damage|p1b: Annihilape|94/100
+|-damage|p1b: Annihilape|88/100
+|-damage|p1b: Annihilape|82/100
+|-damage|p1b: Annihilape|76/100
+|-damage|p1b: Annihilape|71/100
+|-hitcount|p1b: Annihilape|5
+|move|p2a: Floette|Dazzling Gleam|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1b: Annihilape|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Annihilape|9/100
+|faint|p1a: Froslass
+|move|p1b: Annihilape|Rage Fist|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797840812
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1797840829
+|switch|p1b: Regice|Regice, L50, shiny|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|85/100
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|21/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|27/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797840843
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|137/187
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Rillaboom|186/204|[from] Recoil
+|move|p1b: Regice|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|54/204
+|-damage|p2b: Sneasler|59/187
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|70/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797840849
+|switch|p1a: Annihilape|Annihilape, L50, M, shiny|9/100
+|turn|4
+|
+|t:|1797840854
+|move|p1a: Annihilape|Vacuum Wave|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|90/100
+|-enditem|p1b: Regice|Weakness Policy
+|-boost|p1b: Regice|atk|2|[from] item: Weakness Policy
+|-boost|p1b: Regice|spa|2|[from] item: Weakness Policy
+|move|p2b: Sneasler|Close Combat|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|9/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Regice
+|-damage|p1b: Regice|0 fnt
+|faint|p1b: Regice
+|-damage|p2a: Rillaboom|60/204|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|81/187|[from] Grassy Terrain
+|-heal|p1a: Annihilape|15/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|72/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797840867
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Annihilape|Vacuum Wave|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|win|Stockvishy
