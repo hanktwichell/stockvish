@@ -1,0 +1,282 @@
+|t:|1797817874
+|gametype|doubles
+|player|p1|Opponent|hilbert|1299
+|player|p2|Stockvishy|101|1336
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Hippowdon, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Toxapex, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797817924
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Gengar|Gengar, L50, M, shiny|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1797817932
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M, shiny
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Incineroar|Fake Out|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|171/177
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-start|p1a: Incineroar|perish3|[silent]
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Tyranitar|perish3|[silent]
+|-start|p2b: Sneasler|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2b: Sneasler|Rock Slide|p1a: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|73/100
+|-damage|p1b: Gengar|80/100
+|cant|p2a: Tyranitar|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Gengar|74/100|[from] Sandstorm
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: Incineroar|67/100|[from] Sandstorm
+|-start|p1b: Gengar|perish3
+|-start|p2b: Sneasler|perish3
+|-start|p2a: Tyranitar|perish3
+|-start|p1a: Incineroar|perish3
+|upkeep
+|turn|2
+|
+|t:|1797817939
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Incineroar|Protect|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-activate|p1a: Incineroar|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Gengar|68/100|[from] Sandstorm
+|-damage|p2b: Sneasler|165/187|[from] Sandstorm
+|-damage|p1a: Incineroar|61/100|[from] Sandstorm
+|-start|p1b: Gengar|perish2
+|-start|p2b: Sneasler|perish2
+|-start|p2a: Tyranitar|perish2
+|-start|p1a: Incineroar|perish2
+|upkeep
+|turn|3
+|
+|t:|1797817945
+|switch|p1b: Toxapex|Toxapex, L50, F|100/100
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|20/100y
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Tyranitar|Knock Off|p1b: Toxapex
+|-damage|p1b: Toxapex|70/100
+|-enditem|p1b: Toxapex|Sitrus Berry|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1a: Incineroar|Parting Shot|p2a: Tyranitar
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2a: Tyranitar|spa|1
+|
+|t:|1797817963
+|switch|p1a: Gengar|Gengar-Mega, L50, M, shiny|68/100|[from] Parting Shot
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Gengar|62/100|[from] Sandstorm
+|-damage|p2b: Sneasler|154/187|[from] Sandstorm
+|-damage|p1b: Toxapex|64/100|[from] Sandstorm
+|-start|p2b: Sneasler|perish1
+|-start|p2a: Tyranitar|perish1
+|upkeep
+|turn|4
+|
+|t:|1797817966
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p1b: Toxapex|Baneful Bunker|p1b: Toxapex
+|-singleturn|p1b: Toxapex|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Toxapex
+|-activate|p1b: Toxapex|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Gengar|56/100|[from] Sandstorm
+|-damage|p2b: Sneasler|143/187|[from] Sandstorm
+|-damage|p1b: Toxapex|59/100|[from] Sandstorm
+|-start|p2b: Sneasler|perish0
+|-start|p2a: Tyranitar|perish0
+|faint|p2b: Sneasler
+|faint|p2a: Tyranitar
+|upkeep
+|
+|t:|1797817968
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1797817978
+|-heal|p1b: Toxapex|92/100|[from] ability: Regenerator|[silent]
+|switch|p1b: Incineroar|Incineroar, L50, M|20/100y
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2a: Excadrill|High Horsepower|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|move|p2b: Rillaboom|Wood Hammer|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Rillaboom|193/207|[from] Recoil
+|
+|-weather|none
+|-heal|p2b: Rillaboom|205/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797817991
+|switch|p1a: Toxapex|Toxapex, L50, F|92/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|turn|6
+|
+|t:|1797817999
+|move|p1b: Rillaboom|Fake Out|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|171/187
+|cant|p2a: Excadrill|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|74/100
+|-damage|p2b: Rillaboom|188/207|[from] Recoil
+|move|p1a: Toxapex|Infestation|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|167/187
+|-activate|p2a: Excadrill|move: Infestation|[of] p1a: Toxapex
+|
+|-heal|p2a: Excadrill|178/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|200/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|80/100|[from] Grassy Terrain
+|-heal|p1a: Toxapex|98/100|[from] Grassy Terrain
+|-damage|p2a: Excadrill|155/187|[from] move: Infestation|[partiallytrapped]
+|upkeep
+|turn|7
+|
+|t:|1797818020
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|53/100
+|-damage|p2b: Rillaboom|182/207|[from] Recoil
+|
+|-heal|p2a: Excadrill|166/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|194/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|59/100|[from] Grassy Terrain
+|-heal|p1a: Toxapex|100/100|[from] Grassy Terrain
+|-damage|p2a: Excadrill|143/187|[from] move: Infestation|[partiallytrapped]
+|upkeep
+|turn|8
+|
+|t:|1797818025
+|move|p1b: Rillaboom|Grassy Glide|p2a: Excadrill
+|-damage|p2a: Excadrill|56/187
+|move|p2a: Excadrill|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|33/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|8/100
+|-damage|p2b: Rillaboom|177/207|[from] Recoil
+|move|p1a: Toxapex|Toxic|p2b: Rillaboom
+|-status|p2b: Rillaboom|tox
+|
+|-heal|p2a: Excadrill|67/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|189/207 tox|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|14/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|177/207 tox|[from] psn
+|-damage|p2a: Excadrill|44/187|[from] move: Infestation|[partiallytrapped]
+|upkeep
+|turn|9
+|
+|t:|1797818046
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Rillaboom|Protect|p1b: Rillaboom
+|-singleturn|p1b: Rillaboom|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-activate|p1b: Rillaboom|move: Protect
+|move|p1a: Toxapex|Infestation|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|-heal|p2a: Excadrill|55/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|189/207 tox|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|20/100y|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|165/207 tox|[from] psn
+|-damage|p2a: Excadrill|32/187|[from] move: Infestation|[partiallytrapped]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797818053
+|move|p2a: Excadrill|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Rillaboom|High Horsepower|p1a: Toxapex
+|-supereffective|p1a: Toxapex|1
+|-damage|p1a: Toxapex|64/100
+|move|p1a: Toxapex|Infestation|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-crit|p2a: Excadrill
+|-damage|p2a: Excadrill|26/187
+|
+|-damage|p2b: Rillaboom|129/207 tox|[from] psn
+|-damage|p2a: Excadrill|3/187|[from] move: Infestation|[partiallytrapped]
+|upkeep
+|turn|11
+|
+|t:|1797818067
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Excadrill|High Horsepower|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|
+|-damage|p2b: Rillaboom|81/207 tox|[from] psn
+|-end|p2a: Excadrill|Infestation|[partiallytrapped]
+|upkeep
+|turn|12
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

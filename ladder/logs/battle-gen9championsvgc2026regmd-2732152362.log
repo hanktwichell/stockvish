@@ -1,0 +1,183 @@
+|t:|1797818193
+|gametype|doubles
+|player|p1|Opponent|102|1360
+|player|p2|Stockvishy|101|1314
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F, shiny|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kommo-o, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797818194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, M, shiny|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kommo-o|atk|1
+|-ability|p2a: Gardevoir|Lightning Rod|Trace|[from] ability: Trace|[of] p1a: Raichu
+|turn|1
+|
+|t:|1797818195
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Raichu|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|160/171
+|move|p2b: Incineroar|Fake Out|p1b: Kommo-o
+|-damage|p1b: Kommo-o|85/100
+|cant|p1b: Kommo-o|flinch
+|cant|p2a: Gardevoir|flinch
+|
+|-heal|p1b: Kommo-o|91/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797818197
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Incineroar
+|-damage|p2b: Incineroar|61/172
+|-status|p2b: Incineroar|par
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|104/172 par|[from] item: Sitrus Berry
+|move|p1b: Kommo-o|Aura Sphere|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Gardevoir|Expanding Force|p1b: Kommo-o
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1b: Kommo-o
+|
+|upkeep
+|
+|t:|1797818197
+|switch|p1b: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797818198
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Gengar|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Gengar|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797818199
+|move|p1a: Raichu|Zap Cannon|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|210/275
+|-status|p2b: Regidrago|par
+|move|p1b: Gengar|Sludge Bomb|p2b: Regidrago
+|-damage|p2b: Regidrago|126/275 par
+|move|p2a: Gardevoir|Expanding Force|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|-start|p2a: Gardevoir|Disable|Expanding Force|[from] ability: Cursed Body|[of] p1b: Gengar
+|faint|p1b: Gengar
+|move|p2b: Regidrago|Dragon Energy|p1a: Raichu
+|-damage|p1a: Raichu|6/100
+|-damage|p2b: Regidrago|99/275 par|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797818199
+|switch|p1b: Incineroar|Incineroar, L50, M, shiny|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|5
+|
+|t:|1797818200
+|move|p1b: Incineroar|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|140/171
+|move|p1a: Raichu|Focus Blast|p2b: Regidrago
+|-damage|p2b: Regidrago|6/275 par
+|cant|p2a: Gardevoir|flinch
+|move|p2b: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|2/100
+|-damage|p1b: Incineroar|98/100
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1797818200
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|6
+|
+|t:|1797818200
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Gardevoir|Hyper Voice|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Incineroar|57/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Gardevoir
+|-damage|p2a: Gardevoir|47/171
+|-damage|p1b: Incineroar|42/100|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|67/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1797818201
+|move|p1a: Raichu|Zap Cannon|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|turn|8
+|
+|t:|1797818202
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797818203
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Raichu
+|
+|win|Stockvishy
