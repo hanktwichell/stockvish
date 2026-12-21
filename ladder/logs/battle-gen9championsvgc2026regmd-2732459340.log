@@ -1,0 +1,111 @@
+|t:|1797877297
+|gametype|doubles
+|player|p1|Opponent|2|1577
+|player|p2|Stockvishy|266|1532
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797877303
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797877309
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|157/187
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragapult|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-crit|p2b: Dragapult
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Dragapult
+|
+|upkeep
+|
+|t:|1797877312
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|turn|2
+|
+|t:|1797877317
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|71/100
+|move|p2a: Garchomp|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|cant|p1a: Sneasler|flinch
+|
+|-heal|p1a: Sneasler|77/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797877322
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1797877326
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Garchomp|Power Gem|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|44/183
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797877326
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1797877330
+|move|p1a: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p1b: Charizard|Heat Wave|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

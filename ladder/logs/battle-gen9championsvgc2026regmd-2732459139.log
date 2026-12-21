@@ -1,0 +1,184 @@
+|t:|1797877271
+|gametype|doubles
+|player|p1|Stockvishy|266|1532
+|player|p2|Opponent|169|1722
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Armarouge, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1797877279
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797877286
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Dragapult|Draco Meteor|p2b: Indeedee
+|-damage|p2b: Indeedee|23/100
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1a: Rillaboom|156/204|[from] Recoil
+|move|p2a: Primarina|Moonblast|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1797877294
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|2
+|
+|t:|1797877298
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Sneasler|Dire Claw|p1a: Incineroar
+|-damage|p1a: Incineroar|117/172
+|-status|p1a: Incineroar|psn
+|move|p1b: Floette|Dazzling Gleam|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Primarina|69/100
+|-damage|p2b: Sneasler|56/100
+|move|p2a: Primarina|Moonblast|p1b: Floette
+|-damage|p1b: Floette|88/173
+|
+|-damage|p1a: Incineroar|96/172 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797877301
+|move|p2b: Sneasler|Dire Claw|p1a: Incineroar
+|-damage|p1a: Incineroar|35/172 psn
+|move|p1b: Floette|Moonblast|p2a: Primarina
+|-damage|p2a: Primarina|19/100
+|move|p1a: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Incineroar|4/172 psn|[from] Recoil
+|move|p2a: Primarina|Hyper Voice|p1a: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Floette|49/173
+|faint|p1a: Incineroar
+|
+|upkeep
+|
+|t:|1797877303
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|156/204
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Floette|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797877307
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|-heal|p1b: Floette|59/173|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|168/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797877309
+|move|p2b: Salamence|Double-Edge|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Salamence|88/100|[from] Recoil
+|move|p1a: Rillaboom|Wood Hammer|p2b: Salamence
+|-resisted|p2b: Salamence|2
+|-damage|p2b: Salamence|76/100
+|-damage|p1a: Rillaboom|161/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|173/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797877311
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1a: Rillaboom|185/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797877313
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1a: Rillaboom|197/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797877315
+|move|p2b: Salamence|Earthquake|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|180/204
+|move|p1a: Rillaboom|Wood Hammer|p2b: Salamence
+|-resisted|p2b: Salamence|2
+|-damage|p2b: Salamence|64/100
+|-damage|p1a: Rillaboom|173/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|185/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797877319
+|move|p2b: Salamence|Double-Edge|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Salamence|29/100|[from] Recoil
+|
+|win|Opponent
