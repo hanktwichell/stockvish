@@ -1,0 +1,94 @@
+|t:|1797891869
+|gametype|doubles
+|player|p1|Opponent|170|1695
+|player|p2|Stockvishy|266|1620
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797891878
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-item|p1a: Heatran|Air Balloon
+|turn|1
+|
+|t:|1797891903
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Dragapult|Shadow Ball|p1a: Whimsicott
+|-damage|p1a: Whimsicott|26/100
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1797891928
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Dragapult
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797891932
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1797891953
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|99/172
+|move|p2a: Sneasler|Dire Claw|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797891973
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|-item|p1a: Heatran|Air Balloon
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Incineroar
+|
+|win|Opponent
