@@ -1,0 +1,198 @@
+|t:|1797831977
+|gametype|doubles
+|player|p1|Opponent|2|1644
+|player|p2|Stockvishy|266|1567
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rhyperior, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797831993
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1797831999
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2a: Politoed|[spread] p2a
+|-activate|p2b: Archaludon|move: Protect
+|-damage|p2a: Politoed|32/197
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|81/197|[from] item: Sitrus Berry
+|move|p2a: Politoed|Hypnosis|p1a: Regidrago
+|-status|p1a: Regidrago|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797832009
+|move|p1b: Whimsicott|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|151/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|cant|p1a: Regidrago|slp
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|79/100 slp
+|move|p2a: Politoed|Weather Ball|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|60/100 slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|163/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797832021
+|move|p1b: Whimsicott|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|120/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|cant|p1a: Regidrago|slp
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|53/100
+|move|p2a: Politoed|Weather Ball|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|21/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|132/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797832027
+|move|p1b: Whimsicott|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|86/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-curestatus|p1a: Regidrago|slp|[msg]
+|move|p1a: Regidrago|Dragon Energy|p2a: Politoed|[spread] p2a,p2b
+|-damage|p2a: Politoed|0 fnt
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2a: Politoed
+|faint|p2b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797832031
+|switch|p2b: Swampert|Swampert, L50, F|177/177
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|5
+|
+|t:|1797832034
+|detailschange|p2b: Swampert|Swampert-Mega, L50, F
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Swampert|Ice Punch|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797832045
+|move|p2b: Swampert|Ice Punch|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Incineroar|Flare Blitz|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-damage|p2a: Incineroar|190/202|[from] Recoil
+|
+|upkeep
+|
+|t:|1797832049
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|turn|7
+|
+|t:|1797832051
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2b: Swampert|Wave Crash|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Farigiraf
+|-damage|p1b: Farigiraf|55/100
+|-damage|p2a: Incineroar|157/202|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|8
+|
+|t:|1797832057
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p1a: Camerupt|Earth Power|p2b: Swampert
+|-damage|p2b: Swampert|68/177
+|move|p1b: Farigiraf|Psychic|p2b: Swampert
+|-damage|p2b: Swampert|10/177
+|move|p2a: Incineroar|Parting Shot|p1b: Farigiraf
+|-unboost|p1b: Farigiraf|atk|1
+|-unboost|p1b: Farigiraf|spa|1
+|move|p2b: Swampert|Wave Crash|p1a: Camerupt
+|-supereffective|p1a: Camerupt|2
+|-damage|p1a: Camerupt|0 fnt
+|faint|p1a: Camerupt
+|-damage|p2b: Swampert|0 fnt|[from] Recoil
+|faint|p2b: Swampert
+|
+|upkeep
+|turn|9
+|
+|t:|1797832061
+|move|p1b: Farigiraf|Bulldoze|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|131/202
+|-unboost|p2a: Incineroar|spe|1
+|move|p2a: Incineroar|Flare Blitz|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Incineroar|89/202|[from] Recoil
+|
+|win|Stockvishy

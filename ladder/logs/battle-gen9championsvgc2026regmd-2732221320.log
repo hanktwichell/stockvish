@@ -1,0 +1,170 @@
+|t:|1797831728
+|gametype|doubles
+|player|p1|Stockvishy|266|1561
+|player|p2|Opponent|170|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1797831748
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|137/137
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|1
+|
+|t:|1797831769
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Gengar|[spread] p1b
+|-activate|p1a: Gengar|move: Protect
+|-damage|p1b: Incineroar|33/202
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Indeedee|Psychic|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Regidrago
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2a: Regidrago|spa|1
+|
+|t:|1797831771
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197|[from] Parting Shot
+|
+|upkeep
+|turn|2
+|
+|t:|1797831789
+|switch|p1a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2a: Regidrago|Dragon Energy|p1b: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Politoed|88/197
+|-damage|p1b: Archaludon|103/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1a: Politoed|Sitrus Berry|[eat]
+|-heal|p1a: Politoed|137/197|[from] item: Sitrus Berry
+|-damage|p2a: Regidrago|80/100|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Indeedee
+|-damage|p2b: Indeedee|47/100
+|move|p2b: Indeedee|Psychic|p1a: Politoed
+|-damage|p1a: Politoed|71/197
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|115/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797831800
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2a: Regidrago|Draco Meteor|p1b: Archaludon
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Archaludon
+|-damage|p2a: Regidrago|70/100|[from] item: Life Orb
+|move|p1a: Politoed|Hypnosis|p2a: Regidrago
+|-status|p2a: Regidrago|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797831802
+|switch|p1b: Gengar|Gengar-Mega, L50, M|137/137
+|turn|4
+|
+|t:|1797831807
+|cant|p2a: Regidrago|slp
+|move|p1a: Politoed|Protect|p1a: Politoed
+|-singleturn|p1a: Politoed|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Politoed
+|-activate|p1a: Politoed|move: Protect
+|move|p1b: Gengar|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|52/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797831811
+|move|p2b: Sneasler|Close Combat|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Politoed
+|move|p1b: Gengar|Sludge Bomb|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797831812
+|switch|p2a: Indeedee|Indeedee-F, L50, F|47/100
+|switch|p1a: Incineroar|Incineroar, L50, M|33/202
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|6
+|
+|t:|1797831815
+|move|p1a: Incineroar|Protect|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-activate|p1a: Incineroar|move: Protect
+|move|p1b: Gengar|Sludge Bomb|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|
+|-weather|none
+|upkeep
+|
+|t:|1797831815
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|7
+|
+|t:|1797831817
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Sneasler|Dire Claw|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Gengar|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Charizard|Weather Ball|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|win|Opponent
