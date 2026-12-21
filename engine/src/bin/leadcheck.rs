@@ -75,11 +75,7 @@ fn main() {
                         tot / k as f32
                     };
                     let mut est = serde_json::json!({});
-                    est["q3x1"] = timed(&mut || pl("quick", 1, 3));
-                    est["q3x8"] = timed(&mut || pl("quick", 8, 3));
                     est["h3x32"] = timed(&mut || pl("human", 32, 3));
-                    est["h30x32"] = timed(&mut || pl("human", 32, 30));
-                    est["s5"] = timed(&mut || sv(5, 0.0));
                     est["s100"] = timed(&mut || sv(100, 0.0));
                     est["m1"] = timed(&mut || vgc::search::player::quick_value(&s, 0, 1, &mut Xoshiro::new(i as u64 + 3)));
                     est["m4"] = timed(&mut || vgc::search::player::quick_value(&s, 0, 4, &mut Xoshiro::new(i as u64 + 4)));

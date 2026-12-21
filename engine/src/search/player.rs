@@ -380,6 +380,8 @@ pub struct SearchPlayer {
     pub tree_prior: Option<f32>,
     /// The tree to the battle's end in endgames of this many Pokémon or fewer (spec `te=N`, `search::TREE_END`).
     pub tree_end: Option<u8>,
+    /// Team preview's turn-1 look (spec `t1=W[/SHARE]`, `preview::PREVIEW_T1`).
+    pub preview_t1: Option<(f32, f32)>,
     /// Its own human model (spec `hm=PATH`, `human::MODEL_OVERRIDE`).
     pub human_model: Option<&'static super::human::HumanModel>,
 }
@@ -396,8 +398,10 @@ impl Player for SearchPlayer {
         }
         if self.preview_ms > 0 {
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(self.preview_net));
+            super::preview::PREVIEW_T1.with(|c| c.set(self.preview_t1));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(false));
+            super::preview::PREVIEW_T1.with(|c| c.set(None));
             return r.pick(&mut self.rng);
         }
         super::preview::heuristic_preview(b, side, &mut self.rng)
@@ -642,6 +646,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 stall: parts.iter().find_map(|p| p.strip_prefix("sb=").and_then(|x| x.parse().ok())),
                 tree_prior: parts.iter().find_map(|p| p.strip_prefix("tp=").and_then(|x| x.parse().ok())),
                 tree_end: parts.iter().find_map(|p| p.strip_prefix("te=").and_then(|x| x.parse().ok())),
+                preview_t1: parts.iter().find_map(|p| p.strip_prefix("t1=")).and_then(super::preview::parse_t1),
                 human_model: parts.iter().find_map(|p| p.strip_prefix("hm=")).map(|p| super::human::load_model(p).expect("human model file")),
             })
         }
