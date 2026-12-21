@@ -19,6 +19,8 @@ const BIN = app.isPackaged ? path.join(PAYLOAD, 'bin') : path.join(HERE, '..', '
 const ORIGIN = 'stockvish://app';
 const SCHEME = { scheme: 'stockvish', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } };
 
+// Chromium fetches optional components (Widevine and the like) by itself; nothing here uses them.
+app.commandLine.appendSwitch('disable-component-update');
 protocol.registerSchemesAsPrivileged([SCHEME]);
 if (!app.requestSingleInstanceLock()) app.exit(0);
 

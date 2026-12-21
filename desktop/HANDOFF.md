@@ -38,6 +38,28 @@ The desktop app uses these ids and keys, and its tests check them:
 
 `desktop/sidecar` calls `vgc::advise::best` and `vgc::advise::policy`. If their arguments or JSON change, the desktop build needs the same change.
 
+### 7. App: sprites missing for names with a hyphen
+
+- **What:** `showdownSprite` in `app/web/app.js`, patch below. It is separate from the one after it, and both apply together.
+- **Why:** it reads the hyphen in Kommo-o, Porygon-Z, Ho-Oh, Ting-Lu, Chien-Pao, Wo-Chien and Chi-Yu as a forme, and asks Showdown for `kommo-o.png`, which doesn't exist (`kommoo.png` does). The web version has the same gap.
+
+```diff
+diff --git a/app/web/app.js b/app/web/app.js
+index e56a872..54058af 100644
+--- a/app/web/app.js
++++ b/app/web/app.js
+@@ -27,7 +27,8 @@ const sprite = id => id ? `<img class="sprite" src="https://play.pokemonshowdown
+ const spriteFor = name => sprite(toID(name).replace(/^(\w+?)(mega)(x|y|z)?$/, (m, a, b, c) => `${a}-mega${c ? '-' + c : ''}`));
+ const showdownSprite = name => {
+   // Showdown sprite ids: base-forme (e.g. charizard-megay, basculegion-f).
+-  const parts = String(name).toLowerCase().split('-');
++  // A hyphen that is part of the name itself isn't a forme: "ho-oh" is hooh.
++  const parts = String(name).toLowerCase().replace(/^(ho-oh|porygon-z|jangmo-o|hakamo-o|kommo-o|ting-lu|chien-pao|wo-chien|chi-yu)/, m => m.replace('-', '')).split('-');
+   const base = parts.shift().replace(/[^a-z0-9]/g, '');
+   const forme = parts.join('').replace(/[^a-z0-9]/g, '');
+   return sprite(forme ? `${base}-${forme}` : base);
+```
+
 ### Patch for 2, 3 and 4
 
 Against `main`; type-checks. Apply with `git apply` from the repository root.
