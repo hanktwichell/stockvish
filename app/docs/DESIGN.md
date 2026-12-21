@@ -307,11 +307,8 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   Two adjustments:
   - **Mixed plays.** A play the engine's own equilibrium mixes in at least 10% of the time is never graded below Good, because doubles turns are mixed strategies.
   - **Decided positions.** When both plays score at least 75 or at most 25, regret counts half, as chess engines treat slips in won positions.
-- **Rust engine reviews use their own scale** (`RUST_GRADE_LIMITS`), in win-chance points: Excellent ≤ 3, Good ≤ 7, Inaccuracy ≤ 15, Mistake ≤ 30, Blunder more than 30.
-  - Why: the Engine project checked its review's losses against the games that followed (`engine/docs/ENGINE.md`, Dec 21). Losses under 15 points were mostly noise (its best is the largest of ~50 noisy values, so best minus played is biased up), 15-30 showed up as a few points, and 30 or more about as called. With the old position-point limits, a 13-point "loss" was a Blunder.
-  - **Protect and switch allowance.** The same study found the engine prices a human's Protect or switch as an 11-12 point loss on average, and none of it shows up in results. A play with a Protect-type move or a switch gets 10 points back before grading (`RUST_DEFENSIVE_ALLOWANCE`). The table still shows the raw cost, with a * and the graded value on hover.
-  - The practice-mode coach uses the same limits and allowance, and the player review leaves Rust Inaccuracies out of its habit patterns (they're noise on their own).
-  - The TS search's limits are unchanged: its noise hasn't been measured the same way.
+- **Rust engine reviews use the Engine project's cut-offs** (`RUST_GRADE_LIMITS`), because its losses are win-chance points, not position points: Excellent up to 0.75, Good under 3, Inaccuracy from 3, Mistake from 7, Blunder from 15. The practice-mode coach uses the same ones.
+  - For part of Dec 21 the app used a laxer scale (Blunder above 30) and gave Protects and switches 10 points back. Both came from an Engine study that was withdrawn the same day. Its redo against final results (983 games, reported by the Engine agent) found that losses from 3 points up do cost games, at about 56% of their size [43%, 70%], with no clear difference between Protects, switches and attacks. So a cost is real, but likely smaller than the number shown.
 - **Accuracy.** 100 × average credit: Best/Excellent 1, Good 0.85, Inaccuracy 0.55, Mistake 0.25, Blunder 0.
 - **Eval graph.** The engine's best-play score at the start of each turn, from the reviewed player's side, drawn as a line around the dashed 50 "even" line and ending at 100 or 0 for the result.
   - Turns that can't be graded (a Pokémon never got to act) still get a score, so the line has no gaps.
