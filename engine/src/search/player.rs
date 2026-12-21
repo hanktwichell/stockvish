@@ -360,6 +360,8 @@ pub struct SearchPlayer {
     pub style: Option<super::style::Style>,
     /// Bonus for our rows with a stalling move (spec `sb=X`, `search::STALL_BONUS`).
     pub stall: Option<f32>,
+    /// Weight of the human policy as a prior in the lookahead tree's nodes (spec `tp=X`, `search::TREE_PRIOR`).
+    pub tree_prior: Option<f32>,
 }
 
 impl Player for SearchPlayer {
@@ -394,8 +396,10 @@ impl Player for SearchPlayer {
         super::human::EMB_OFF.with(|f| f.set(self.human_old));
         super::eval::MODEL.with(|m| m.set(self.model));
         super::STALL_BONUS.with(|c| c.set(self.stall));
+        super::TREE_PRIOR.with(|c| c.set(self.tree_prior));
         let r = search(b, side, &self.params);
         super::STALL_BONUS.with(|c| c.set(None));
+        super::TREE_PRIOR.with(|c| c.set(None));
         super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
         super::eval::MODEL.with(|m| m.set(None));
         let ch = match self.style {
@@ -612,6 +616,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 base_human: parts.iter().find_map(|p| p.strip_prefix("hp=").and_then(|x| x.parse().ok())).unwrap_or(0.0),
                 style: parts.iter().find_map(|p| p.strip_prefix("st=")).and_then(super::style::Style::parse),
                 stall: parts.iter().find_map(|p| p.strip_prefix("sb=").and_then(|x| x.parse().ok())),
+                tree_prior: parts.iter().find_map(|p| p.strip_prefix("tp=").and_then(|x| x.parse().ok())),
             })
         }
         "x" => {

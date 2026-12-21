@@ -457,6 +457,16 @@ fn crn_on() -> bool {
 thread_local! {
     /// A player's own stall bonus (arena spec `sb=X`), over $VGC_STALL_BONUS.
     pub static STALL_BONUS: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
+    /// A player's own tree prior weight (arena spec `tp=X`, `mcts::MctsParams::prior`), over $VGC_TREE_PRIOR.
+    pub static TREE_PRIOR: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
+}
+
+fn tree_prior() -> f32 {
+    if let Some(x) = TREE_PRIOR.with(|c| c.get()) {
+        return x;
+    }
+    static B: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
+    *B.get_or_init(|| std::env::var("VGC_TREE_PRIOR").ok().and_then(|x| x.parse().ok()).unwrap_or(0.0))
 }
 
 /// Experiment ($VGC_STALL_BONUS=X): X win-probability points added to every cell of each of our rows, per slot of the
@@ -593,7 +603,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     let mut dcnt = vec![0u32; n];
     // persistent lookahead trees, one per thread; a pair always goes to the same tree
     let trees: Vec<std::sync::Mutex<mcts::Tree>> = (0..if p.tree_depth > 0 { threads } else { 0 })
-        .map(|_| std::sync::Mutex::new(mcts::Tree::new(mcts::MctsParams { depth: p.tree_depth, ..Default::default() })))
+        .map(|_| std::sync::Mutex::new(mcts::Tree::new(mcts::MctsParams { depth: p.tree_depth, prior: tree_prior(), ..Default::default() })))
         .collect();
     let run_tree = |work: &[usize], round: u64| -> Vec<(usize, f32)> {
         let one = |ti: usize, w: Vec<usize>| -> Vec<(usize, f32)> {
@@ -768,6 +778,20 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         (opp_policy.clone(), sol.value)
     };
     let opp_human = if q_human.len() >= theirs.len() { q_human[..theirs.len()].to_vec() } else { vec![] };
+    if !trees.is_empty() && std::env::var_os("VGC_TREE_DEBUG").is_some() {
+        let mut per = [0u32; 16];
+        let mut md = 0;
+        for t in &trees {
+            let t = t.lock().unwrap();
+            md = md.max(t.max_depth);
+            for (a, b) in per.iter_mut().zip(t.per_depth) {
+                *a += b;
+            }
+        }
+        let deep: u32 = dcnt.iter().sum();
+        let used = dcnt.iter().filter(|&&c| c > 0).count();
+        eprintln!("tree turn {} pairs {n} deep visits {deep} over {used} pairs, max depth {md}, nodes by depth {:?}", b.turn, &per[..(md as usize + 1).min(16)]);
+    }
     SearchResult {
         choices: mine,
         policy: sol.row,
