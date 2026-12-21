@@ -1,0 +1,108 @@
+|t:|1797862902
+|gametype|doubles
+|player|p1|Opponent|265|1539
+|player|p2|Stockvishy|266|1509
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797862910
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|1
+|
+|t:|1797862931
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Dragapult|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Floette|Moonblast|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1797862932
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|turn|2
+|
+|t:|1797862947
+|move|p1a: Excadrill|Rock Slide|p2b: Dragapult|[spread] p2a,p2b
+|-damage|p2a: Floette|132/173
+|-damage|p2b: Dragapult|102/165
+|move|p2b: Dragapult|Shadow Ball|p1a: Excadrill
+|-damage|p1a: Excadrill|39/100
+|-damage|p2b: Dragapult|86/165|[from] item: Life Orb
+|move|p1b: Milotic|Ice Beam|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Floette|Moonblast|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|upkeep
+|
+|t:|1797862950
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1797862958
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2a: Floette|142/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797862965
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2b: Rillaboom|Grassy Glide|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|25/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|50/100g|[from] item: Sitrus Berry
+|move|p2a: Floette|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Stockvishy

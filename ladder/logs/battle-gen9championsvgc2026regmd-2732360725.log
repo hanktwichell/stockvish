@@ -1,0 +1,134 @@
+|t:|1797863021
+|gametype|doubles
+|player|p1|Opponent|169|1644
+|player|p2|Stockvishy|266|1570
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797863034
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1797863044
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1b: Primarina
+|-damage|p1b: Primarina|70/100
+|-unboost|p1b: Primarina|spd|1
+|move|p2a: Dragapult|Draco Meteor|p1b: Primarina
+|-immune|p1b: Primarina
+|move|p1a: Incineroar|Darkest Lariat|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1797863046
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1797863048
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Garchomp|Earth Power|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Primarina|[spread] p1a
+|-activate|p1b: Primarina|move: Protect
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|51/100
+|move|p1a: Incineroar|Parting Shot|p2a: Floette
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2a: Floette|spa|1
+|
+|t:|1797863055
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100|[from] Parting Shot
+|
+|upkeep
+|turn|3
+|
+|t:|1797863059
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|14/100
+|move|p1a: Sneasler|Gunk Shot|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Primarina|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-damage|p1b: Primarina|60/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797863062
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|4
+|
+|t:|1797863064
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|upkeep
+|
+|t:|1797863067
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|5
+|
+|t:|1797863071
+|move|p1a: Sneasler|Throat Chop|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|146/187
+|-start|p2a: Sneasler|Throat Chop|[silent]
+|move|p2a: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|33/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|58/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|6
+|
+|t:|1797863074
+|move|p1b: Farigiraf|Psyshock|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

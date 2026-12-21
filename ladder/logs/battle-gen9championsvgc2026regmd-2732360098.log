@@ -1,0 +1,174 @@
+|t:|1797862920
+|gametype|doubles
+|player|p1|Opponent|102|1581
+|player|p2|Stockvishy|266|1532
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797862923
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797862926
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|174/204
+|move|p2a: Floette|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|186/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797862927
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1797862929
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Fake Out|p2a: Floette
+|-damage|p2a: Floette|144/173
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p2a: Floette|flinch
+|
+|-heal|p2a: Floette|154/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797862931
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Salamence|Draco Meteor|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2b: Dragapult
+|move|p1a: Rillaboom|Wood Hammer|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2a: Floette|164/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797862933
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797862936
+|switch|p2a: Rillaboom|Rillaboom, L50, F|186/204
+|move|p1b: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Rillaboom|124/204
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|39/204
+|-damage|p1a: Rillaboom|85/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|91/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|51/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797862936
+|switch|p2b: Floette|Floette-Mega, L50, F|164/173
+|-ability|p2b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1797862939
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|84/100
+|move|p1b: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Floette|140/173
+|faint|p2a: Rillaboom
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1a: Primarina|90/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|96/100|[from] item: Leftovers
+|-heal|p2b: Floette|150/173|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797862941
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Floette
+|-damage|p2b: Floette|125/173
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797862944
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Primarina|Moonblast|p2b: Floette
+|-damage|p2b: Floette|85/173
+|move|p2b: Floette|Dazzling Gleam|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Primarina|5/100
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|-heal|p1a: Primarina|11/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797862944
+|switch|p1b: Rillaboom|Rillaboom, L50, M|91/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|8
+|
+|t:|1797862948
+|move|p1b: Rillaboom|Wood Hammer|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1b: Rillaboom|77/100|[from] Recoil
+|
+|win|Opponent

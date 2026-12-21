@@ -1,0 +1,167 @@
+|t:|1797862972
+|gametype|doubles
+|player|p1|Opponent|102|1583
+|player|p2|Stockvishy|266|1560
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797862975
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797862978
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|150/183
+|cant|p2b: Garchomp|flinch
+|move|p2a: Dragapult|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|1/100
+|-unboost|p2a: Dragapult|spa|2
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Primarina|Moonblast|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1797862981
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|2
+|
+|t:|1797862983
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|64/100
+|
+|-heal|p1b: Rillaboom|70/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797862985
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|159/187
+|cant|p2a: Sneasler|flinch
+|move|p2b: Garchomp|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|31/100
+|move|p1a: Primarina|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-heal|p2a: Sneasler|170/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797862985
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1797862988
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p1a: Primarina|Hyper Voice|p2b: Floette|[spread] p2a,p2b
+|-crit|p2b: Floette
+|-damage|p2a: Sneasler|101/187
+|-damage|p2b: Floette|97/173
+|
+|-heal|p2a: Sneasler|112/187|[from] Grassy Terrain
+|-heal|p2b: Floette|107/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797862988
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Floette|atk|1
+|turn|5
+|
+|t:|1797862990
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Floette|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-crit|p2b: Floette
+|-damage|p2b: Floette|17/173
+|move|p2b: Floette|Dazzling Gleam|p1a: Primarina|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Primarina|58/100
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Primarina|Moonblast|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-heal|p2a: Sneasler|123/187|[from] Grassy Terrain
+|-heal|p1a: Primarina|64/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|71/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797862991
+|switch|p1b: Sneasler|Sneasler, L50, M|1/100
+|turn|6
+|
+|t:|1797862993
+|move|p1b: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|94/187
+|cant|p2a: Sneasler|flinch
+|move|p1a: Primarina|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|7/187
+|
+|-heal|p2a: Sneasler|18/187|[from] Grassy Terrain
+|-heal|p1b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|77/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|83/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797862995
+|move|p2a: Sneasler|Rock Slide|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Sneasler|1
+|-damage|p1a: Primarina|69/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Primarina|Hyper Voice|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
