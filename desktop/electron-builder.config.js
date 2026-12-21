@@ -2,6 +2,8 @@
 //
 // Signing is off until the credentials are there (README.md, "Signing"): set them in the environment and the same
 // command signs and notarizes.
+// The workflow passes secrets that don't exist as empty strings, and electron-builder takes an empty CSC_LINK for a path.
+for (const k of ['CSC_LINK', 'CSC_KEY_PASSWORD', 'APPLE_ID', 'APPLE_APP_SPECIFIC_PASSWORD', 'APPLE_TEAM_ID']) if (!process.env[k]) delete process.env[k];
 const signedMac = !!(process.env.CSC_LINK || process.env.CSC_NAME);
 
 export default {
