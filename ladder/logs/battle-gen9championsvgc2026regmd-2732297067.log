@@ -1,0 +1,145 @@
+|t:|1797850528
+|gametype|doubles
+|player|p1|Stockvishy|266|1616
+|player|p2|Opponent|1|1586
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Delphox, L50, F|
+|teampreview|4
+|
+|t:|1797850532
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1797850536
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Earth Power|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p1a: Basculegion|Flip Turn|p2b: Staraptor
+|-damage|p2b: Staraptor|68/100
+|
+|t:|1797850538
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173|[from] Flip Turn
+|move|p2a: Farigiraf|Psychic|p1a: Floette
+|-damage|p1a: Floette|125/173
+|
+|upkeep
+|turn|2
+|
+|t:|1797850542
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Garchomp|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Garchomp|spa|2
+|faint|p2b: Staraptor
+|move|p1a: Floette|Moonblast|p2a: Farigiraf
+|-damage|p2a: Farigiraf|50/100y
+|-unboost|p2a: Farigiraf|spa|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|75/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1b: Garchomp
+|-crit|p1b: Garchomp
+|-damage|p1b: Garchomp|80/183
+|
+|upkeep
+|
+|t:|1797850543
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1797850546
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Garchomp|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|50/100g
+|move|p2b: Sneasler|Poison Jab|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1797850548
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1797850551
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|10/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|53/172|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Incineroar|0 fnt|[from] Recoil
+|faint|p1a: Incineroar
+|
+|upkeep
+|
+|t:|1797850554
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Farigiraf|Farigiraf, L50, M|75/100
+|turn|5
+|
+|t:|1797850557
+|move|p1a: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Basculegion|179/205|[from] Recoil
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|67/205
+|
+|upkeep
+|turn|6
+|
+|t:|1797850560
+|move|p1a: Basculegion|Wave Crash|p2a: Farigiraf
+|-damage|p2a: Farigiraf|11/100
+|-damage|p1a: Basculegion|20/205|[from] Recoil
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

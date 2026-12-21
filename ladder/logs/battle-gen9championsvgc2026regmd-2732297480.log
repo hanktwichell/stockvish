@@ -1,0 +1,180 @@
+|t:|1797850624
+|gametype|doubles
+|player|p1|Stockvishy|266|1624
+|player|p2|Opponent|1|1577
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797850628
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Farigiraf|Grassy Seed
+|-boost|p2b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797850632
+|move|p2a: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|178/204
+|move|p1b: Basculegion|Wave Crash|p2b: Farigiraf
+|-damage|p2b: Farigiraf|62/100
+|-damage|p1b: Basculegion|177/205|[from] Recoil
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2b: Farigiraf|68/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|190/204|[from] Grassy Terrain
+|-heal|p1b: Basculegion|189/205|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797850635
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|133/204
+|move|p1a: Rillaboom|High Horsepower|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|82/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Rillaboom|52/100|[from] Recoil
+|
+|-heal|p2b: Farigiraf|74/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|145/204|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850637
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|turn|3
+|
+|t:|1797850641
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|81/204
+|move|p1a: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|15/100
+|-damage|p1a: Rillaboom|52/204|[from] Recoil
+|move|p2a: Rillaboom|U-turn|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|t:|1797850641
+|switch|p2a: Camerupt|Camerupt, L50, F|100/100|[from] U-turn
+|move|p1b: Incineroar|Throat Chop|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|28/100
+|-start|p2b: Farigiraf|Throat Chop|[silent]
+|
+|-heal|p2b: Farigiraf|34/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797850641
+|switch|p1a: Garchomp|Garchomp, L50, M|183/183
+|turn|4
+|
+|t:|1797850643
+|detailschange|p2a: Camerupt|Camerupt-Mega, L50, F
+|-mega|p2a: Camerupt|Camerupt|Cameruptite
+|detailschange|p1a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Camerupt|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2b: Farigiraf|Psychic|p1a: Garchomp
+|-damage|p1a: Garchomp|105/183
+|move|p1a: Garchomp|Earth Power|p2a: Camerupt
+|-supereffective|p2a: Camerupt|1
+|-damage|p2a: Camerupt|33/100
+|
+|-heal|p2a: Camerupt|39/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|40/100|[from] Grassy Terrain
+|-end|p2b: Farigiraf|Throat Chop|[silent]
+|upkeep
+|turn|5
+|
+|t:|1797850647
+|switch|p2a: Rillaboom|Rillaboom, L50, M|15/100
+|move|p2b: Farigiraf|Psychic|p1a: Garchomp
+|-damage|p1a: Garchomp|33/183
+|move|p1a: Garchomp|Power Gem|p2b: Farigiraf
+|-damage|p2b: Farigiraf|11/100
+|
+|-heal|p2b: Farigiraf|17/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|21/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797850649
+|switch|p2b: Camerupt|Camerupt-Mega, L50, F|39/100
+|move|p2a: Rillaboom|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|2/183
+|cant|p1a: Garchomp|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1797850652
+|move|p1a: Garchomp|Power Gem|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Camerupt|Earth Power|p1a: Garchomp
+|-immune|p1a: Garchomp|[from] ability: Levitate
+|
+|upkeep
+|
+|t:|1797850652
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|8
+|
+|t:|1797850655
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Kingambit|Sucker Punch|p2b: Camerupt
+|-damage|p2b: Camerupt|0 fnt
+|faint|p2b: Camerupt
+|
+|upkeep
+|
+|t:|1797850657
+|switch|p2b: Farigiraf|Farigiraf, L50, M|17/100
+|turn|9
+|
+|t:|1797850659
+|move|p2a: Kingambit|Sucker Punch|p1a: Garchomp
+|-crit|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Opponent
