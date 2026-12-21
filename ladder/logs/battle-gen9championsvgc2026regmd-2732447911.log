@@ -1,0 +1,244 @@
+|t:|1797875710
+|gametype|doubles
+|player|p1|Opponent|1|1566
+|player|p2|Stockvishy|266|1476
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797875801
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1797875806
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Incineroar|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|91/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p1a: Whimsicott|Moonblast|p2a: Floette
+|-damage|p2a: Floette|116/173
+|cant|p1b: Glimmora|flinch
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797875810
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Incineroar|Parting Shot|p1a: Whimsicott
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1a: Whimsicott|spa|1
+|
+|t:|1797875812
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Parting Shot
+|-status|p2b: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|
+|-heal|p1b: Glimmora|98/100|[from] Grassy Terrain
+|-heal|p2a: Floette|126/173|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|179/204 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797875816
+|move|p2b: Rillaboom|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|88/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p1a: Whimsicott|Encore|p2a: Floette
+|-start|p2a: Floette|Encore
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|cant|p1b: Glimmora|flinch
+|
+|-heal|p1b: Glimmora|95/100|[from] Grassy Terrain
+|-heal|p2a: Floette|136/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|191/204 psn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|166/204 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797875821
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-status|p2a: Incineroar|tox
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|move|p2b: Rillaboom|Grassy Glide|p1b: Glimmora
+|-damage|p1b: Glimmora|44/100
+|move|p1a: Whimsicott|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|124/172 tox
+|move|p1b: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|8/204 psn
+|
+|-heal|p1b: Glimmora|50/100g|[from] Grassy Terrain
+|-heal|p2a: Incineroar|134/172 tox|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|20/204 psn|[from] Grassy Terrain
+|-damage|p2a: Incineroar|124/172 tox|[from] psn
+|-damage|p2b: Rillaboom|0 fnt|[from] psn
+|faint|p2b: Rillaboom
+|upkeep
+|
+|t:|1797875825
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-sideend|p2: Stockvishy|move: Toxic Spikes|[of] p2b: Sneasler
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797875828
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p2a: Floette|Floette-Mega, L50, F|136/173
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2b: Sneasler|164/187|[from] Spiky Shield|[of] p1b: Glimmora
+|
+|-heal|p2b: Sneasler|175/187|[from] Grassy Terrain
+|-heal|p1b: Glimmora|56/100|[from] Grassy Terrain
+|-heal|p2a: Floette|146/173|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797875831
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Glimmora|Sludge Bomb|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2b: Sneasler|186/187|[from] Grassy Terrain
+|-heal|p1b: Glimmora|63/100|[from] Grassy Terrain
+|-heal|p2a: Floette|156/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797875835
+|switch|p2b: Incineroar|Incineroar, L50, M|124/172 tox
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|move|p1b: Glimmora|Sludge Bomb|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|10/173
+|move|p1a: Metagross|Psychic Fangs|p2b: Incineroar
+|-immune|p2b: Incineroar
+|move|p2a: Floette|Moonblast|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|10/100
+|
+|-damage|p2b: Incineroar|114/172 tox|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797875837
+|move|p2b: Incineroar|Fake Out|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|95/100
+|cant|p1a: Metagross|flinch
+|move|p1b: Glimmora|Power Gem|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-damage|p2b: Incineroar|94/172 tox|[from] psn
+|upkeep
+|
+|t:|1797875838
+|switch|p2a: Sneasler|Sneasler, L50, M|186/187
+|turn|9
+|
+|t:|1797875840
+|move|p2a: Sneasler|Rock Slide|p1b: Glimmora|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|88/100
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1b: Glimmora
+|cant|p1a: Metagross|flinch
+|move|p2b: Incineroar|Flare Blitz|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|-damage|p2b: Incineroar|40/172 tox|[from] Recoil
+|
+|-damage|p2b: Incineroar|10/172 tox|[from] psn
+|upkeep
+|
+|t:|1797875840
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|10
+|
+|t:|1797875842
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Garchomp|Earthquake|p2a: Sneasler|[spread] p1a,p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p1a: Whimsicott|1
+|-supereffective|p2b: Incineroar|1
+|-damage|p1a: Whimsicott|67/100
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|upkeep
+|turn|11
+|
+|t:|1797875844
+|move|p1b: Garchomp|Earthquake|p2a: Sneasler|[spread] p1a,p2a
+|-resisted|p1a: Whimsicott|1
+|-supereffective|p2a: Sneasler|1
+|-damage|p1a: Whimsicott|35/100
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
