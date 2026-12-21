@@ -141,6 +141,8 @@ From the benchmark work ([`BENCHMARKS.md`](BENCHMARKS.md) has the measurements).
 
 **Patch:** [`bench/patches/1-carry-over.patch`](bench/patches/1-carry-over.patch) (`position.rs`, `harness/tracker.js`, and a test in each project)
 
+**On v1.3.1 (380263c),** use [`bench/patches/1-carry-over-v1.3.1.patch`](bench/patches/1-carry-over-v1.3.1.patch) instead. It is the same change with the test placed after yours. With it and patch 2 on 380263c, `cargo test --release` passes and so do all 39 harness tests. The paired games below were played on v1.3, not v1.3.1.
+
 **What happens.** The simulator doubles an Unburden holder's Speed while `item_lost` is set. Nothing sets it when a position comes in as JSON, and the harness doesn't send it, although `tracker.js` knows (`itemLostActive`). So from the next decision on, the engine plans with Sneasler at half its real Speed, on either side. The arena never shows this because it doesn't go through the JSON.
 
 **How often.** 39% of v1.3's ladder decisions (1,409 of 3,642 sampled) have such a Pokémon on the field, usually ours: both v1.3 teams run Grassy Seed Sneasler with Rillaboom, so the seed is often gone on turn 1.
