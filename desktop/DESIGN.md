@@ -73,7 +73,7 @@ The files are the truth. They fill localStorage before the page's script runs. E
 
 ## Size
 
-The payload is 27 MB. Showdown is 158 MB as installed, and 12 MB after leaving out source maps, sources, the chat server, random-battle sets and other generations' data. `stage.mjs` works out which data the VGC formats need. The other mods' folders stay, almost empty, because Showdown checks that they exist.
+The payload is 27 MB. Showdown is 164 MB as installed, and 14 MB after leaving out source maps, sources, the chat server, random-battle sets and other generations' data. `stage.mjs` works out which data the VGC formats need. The other mods' folders stay, almost empty, because Showdown checks that they exist.
 
 ## Security
 
