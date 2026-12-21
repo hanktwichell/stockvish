@@ -495,6 +495,10 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     apply_volatile(m, vs);
                 }
             }
+            // a Choice item the state's sender couldn't know of (a guess, or an open sheet's) locks the user all the same
+            if m.active && m.vol.choice_lock.is_none() && d.item(m.item).is_choice {
+                m.vol.choice_lock = m.last_move.filter(|&x| m.move_slot(x).is_some());
+            }
         }
         side_ref.fainted_total = side_ref.mons[..side_ref.n as usize].iter().filter(|m| m.fainted).count() as u8;
         // Showdown numbers its Pokémon with the actives first; our team indices follow the state's order

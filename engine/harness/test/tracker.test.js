@@ -47,6 +47,7 @@ function compare(battle, tracker, sideId) {
         eq(`${who} boost ${b}`, m.boosts[b] || 0, p.boosts[b] || 0);
       }
       eq(`${who} fakeoutused`, m.moveActions > 0, p.activeMoveActions > 0);
+      if (m.slot !== null) eq(`${who} lastmove`, m.lastMove, p.lastMove ? p.lastMove.id : '');
       const stall = p.volatiles.stall;
       // Showdown caps its counter at 3^6 (1/729); Wide/Quick Guard can push consecutive uses past 6
       eq(`${who} protect_count`, Math.min(6, m.protectCount + (m.protectedThisTurn ? 1 : 0)),

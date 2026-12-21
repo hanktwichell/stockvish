@@ -24,3 +24,32 @@ fn determinizations_keep_our_side() {
     }
     assert!(differ >= 5, "guesses should differ from the likeliest set, {differ} of 8 did");
 }
+
+/// The last move reaches the battle: Encore has a target move, and a Choice item the sender couldn't know of locks.
+#[test]
+fn last_move_and_choice_lock() {
+    let mon = |sp: &str, item: &str, moves: [&str; 4], active: Option<u8>, vol: &[&str]| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": item, "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": vol, "revealed": true, "brought": 1})
+    };
+    let state = |item: &str, vol: &[&str]| {
+        let side = |v: &[&str]| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+            mon("basculegion", item, ["wavecrash", "lastrespects", "aquajet", "protect"], Some(0), v),
+            mon("whimsicott", "mentalherb", ["encore", "moonblast", "tailwind", "protect"], Some(1), &[]),
+        ]});
+        serde_json::json!({"request": "move", "side": 0, "turn": 2, "field": {}, "sides": [side(&[]), side(vol)]})
+    };
+    let read = |item: &str, vol: &[&str]| from_json(&state(item, vol)).unwrap().battle.sides[1].mons[0];
+    let id = vgc::dex::dex().move_id("wavecrash");
+    let m = read("lifeorb", &["lastmove:wavecrash", "fakeoutused"]);
+    assert_eq!((m.last_move, m.vol.choice_lock), (id, None));
+    assert_eq!(read("choicescarf", &["lastmove:wavecrash", "fakeoutused"]).vol.choice_lock, id);
+    assert_eq!(read("choicescarf", &[]).vol.choice_lock, None);
+    // Encore at a foe that has moved is worth a look; at one that hasn't, it isn't
+    let p = vgc::state::Pos::new(0, 1);
+    for (vol, useless) in [(&["lastmove:wavecrash"][..], false), (&[][..], true)] {
+        let b = from_json(&state("lifeorb", vol)).unwrap().battle;
+        let o = vgc::sim::choice::SlotChoice::Move { slot: 0, target: 1, mega: false };
+        assert_eq!(vgc::search::slot_useless(&b, p, &o), useless);
+    }
+}
