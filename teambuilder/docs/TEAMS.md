@@ -486,7 +486,8 @@ It leads on every set of lists: gauntlet 68.9, online M-D 62.8, official 61.1 an
 **Worst matchup on the ladder: Mega Gardevoir + Talonflame** (usually with Indeedee-F). This team is **1-14** when the opponent leads that pair, where the ratings predicted about 6 wins. Talonflame's Gale Wings Tailwind goes up first, then Hyper Voice hits both of our Pokémon. It always OHKOs Dragapult (125–149%) and Mega Garchomp-Z (102–121%).
 - **Don't lead Dragapult + Garchomp into it.** Two Dragons are the reason this matchup is worse than it should be.
 - **Rillaboom, Incineroar and Sneasler each survive a Hyper Voice** (36–43%, 52–62% and 52–61%), and Wood Hammer, Flare Blitz and Dire Claw each OHKO Gardevoir.
-- **An untested plan:** Rillaboom + Sneasler. Fake Out flinches Talonflame before Tailwind, and Unburden Sneasler (280 Speed) outruns Gardevoir (167). Their answer is Protect on Gardevoir while Indeedee-F switches in for Talonflame, which blocks Fake Out; that happened in the one ladder game with this lead, and we lost it.
+- **A plan with little testing so far:** Rillaboom + Sneasler. Fake Out flinches Talonflame before Tailwind, and Unburden Sneasler (280 Speed) outruns Gardevoir (167). Their answer is Protect on Gardevoir while Indeedee-F switches in for Talonflame, which blocks Fake Out; that happened in the one ladder game with this lead, and we lost it.
+- **Part of this is the engine's play:** its team preview doesn't account for Tailwind, so it kept choosing the bad lead. In the Engine session's small test, Dragapult + Garchomp won 0 of 24 against this list and Rillaboom + Sneasler about 81% of 36.
 - The rebuilt list is in `meta/ladder-gardevoir/`.
 
 Across all opponents with Indeedee-F the team is 19 points below what the ratings predict (71 games, ±6). It is the worst of the opposing species we checked, so some of that is picking the extreme.
