@@ -9,7 +9,8 @@
 //!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
-//! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`). The first setting is the baseline; each
+//! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
@@ -26,10 +27,14 @@ struct Setting {
     hp: f32,
     sh: Option<f32>,
     sb: Option<f32>,
+    /// tree depth below the root's pairs (`t=N`, 0 = the two-turn lookahead), time (`ms=N`, else --ms), deep share
+    t: u8,
+    ms: Option<u64>,
+    deep: Option<f32>,
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, t: 0, ms: None, deep: None };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -37,6 +42,12 @@ fn parse(s: &str) -> Setting {
             x.sh = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("sb=") {
             x.sb = Some(v.parse().unwrap());
+        } else if let Some(v) = p.strip_prefix("t=") {
+            x.t = v.parse().unwrap();
+        } else if let Some(v) = p.strip_prefix("ms=") {
+            x.ms = Some(v.parse().unwrap());
+        } else if let Some(v) = p.strip_prefix("d=") {
+            x.deep = Some(v.parse().unwrap());
         }
     }
     x
@@ -155,7 +166,10 @@ fn main() {
                                 .map(|st| {
                                     STALL_SHRINK.with(|c| c.set(st.sh));
                                     STALL_BONUS.with(|c| c.set(st.sb));
-                                    let p = SearchParams { time_ms: ms, threads: 1, seed, human: st.hp, ..Default::default() };
+                                    let mut p = SearchParams { time_ms: st.ms.unwrap_or(ms), threads: 1, seed, human: st.hp, tree_depth: st.t, ..Default::default() };
+                                    if let Some(d) = st.deep {
+                                        p.deep = d;
+                                    }
                                     let r = search(b, *s, &p);
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));
