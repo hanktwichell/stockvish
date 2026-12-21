@@ -53,3 +53,25 @@ fn last_move_and_choice_lock() {
         assert_eq!(vgc::search::slot_useless(&b, p, &o), useless);
     }
 }
+
+/// What the harness says about the field and an active Pokémon beyond its set reaches the battle: Unburden's doubled
+/// Speed after the item went on an earlier turn, Supreme Overlord's count, entry hazards.
+#[test]
+fn earlier_turns_carry_over() {
+    use vgc::state::Pos;
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cts_state.json")).unwrap();
+    let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    // Sneasler (our third) takes Incineroar's place, its item gone
+    v["sides"][0]["pokemon"][0]["active"] = serde_json::Value::Null;
+    v["sides"][0]["pokemon"][2]["active"] = 0.into();
+    v["sides"][0]["pokemon"][2]["item"] = "".into();
+    let speed = |v: &serde_json::Value| from_json(v).unwrap().battle.speed(Pos::new(0, 0));
+    let before = speed(&v);
+    v["sides"][0]["pokemon"][2]["volatiles"] = serde_json::json!(["itemlost", "fallen2"]);
+    assert_eq!(speed(&v), 2 * before);
+    v["sides"][0]["conditions"] = serde_json::json!({"stealthrock": 1, "spikes": 2, "toxicspikes": 1, "stickyweb": 1});
+    let b = from_json(&v).unwrap().battle;
+    assert_eq!(b.m(Pos::new(0, 0)).vol.fallen, 2);
+    let c = &b.sides[0].cond;
+    assert_eq!((c.stealth_rock, c.spikes, c.toxic_spikes, c.sticky_web), (true, 2, 1, true));
+}

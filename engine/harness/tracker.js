@@ -953,6 +953,7 @@ class Tracker {
     // before encore, whose own move takes precedence
     if (m.lastMove) out.push(`lastmove:${m.lastMove}`);
     if (m.choiceLock) out.push(`choicelock:${m.choiceLock}`);
+    if (m.itemLostActive) out.push('itemlost');   // Unburden is on
     for (const [k, v] of Object.entries(m.volatiles)) {
       // single-turn effects (protect, helpinghand, followme, ...) only exist mid-turn; they end at upkeep
       if (k === 'encore') out.push(`encore:${v.turns ?? 3}:${v.move || ''}`);

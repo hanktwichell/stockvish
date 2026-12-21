@@ -49,6 +49,10 @@ function compare(battle, tracker, sideId) {
       eq(`${who} fakeoutused`, m.moveActions > 0, p.activeMoveActions > 0);
       if (m.slot !== null) eq(`${who} lastmove`, m.lastMove, p.lastMove ? p.lastMove.id : '');
       const stall = p.volatiles.stall;
+      // Unburden is on (the engine doubles its Speed for `itemlost`)
+      if (toID(p.ability) === 'unburden' && !p.item) {
+        eq(`${who} itemlost`, tracker.volatileStrings(m).includes('itemlost'), !!p.volatiles.unburden);
+      }
       // Showdown caps its counter at 3^6 (1/729); Wide/Quick Guard can push consecutive uses past 6
       eq(`${who} protect_count`, Math.min(6, m.protectCount + (m.protectedThisTurn ? 1 : 0)),
         stall ? Math.round(Math.log(stall.counter) / Math.log(3)) : 0);
