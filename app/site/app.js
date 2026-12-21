@@ -1220,6 +1220,9 @@ function startBoard(pick, oppPick) {
 
 const fmt = () => S.formats.find(f => f.id === S.format) || {};
 
+/** HP slider colour, as in the games: green above half, yellow above a fifth, red below. */
+const hpColor = hp => hp > 50 ? '#2fb67c' : hp > 20 ? '#d6a22a' : '#e5534b';
+
 function monCard(side, m, i) {
   const summ = (side === 'mine' ? S.my.summaries : S.opp.summaries)[m.idx] || {};
   const pos = m.slot === 0 ? 'L' : m.slot === 1 ? 'R' : m.brought === false ? 'X' : 'B';
@@ -1227,19 +1230,23 @@ function monCard(side, m, i) {
     ? [['L', 'Active (left)'], ['R', 'Active (right)'], ['B', 'Bench (brought)'], ['X', 'Not brought']]
     : [['L', 'Active (left)'], ['R', 'Active (right)'], ['B', 'Back / unknown'], ['X', 'Not brought']];
   const closed = side === 'opp' && S.sheets === 'closed';
-  return `<div class="mon ${m.slot !== null && m.slot !== undefined ? 'active' : ''} ${m.fainted ? 'fainted' : ''}" data-side="${side}" data-i="${i}">
+  // Boosts, Protect and "out 1+ turns" reset on switching out, so bench cards leave them off.
+  const onField = m.slot === 0 || m.slot === 1;
+  const statusSel = `<select data-k="status">${STATUSES.map(([v, l]) => `<option value="${v}" ${m.status === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  return `<div class="mon ${onField ? 'active' : 'compact'} ${m.fainted ? 'fainted' : ''}" data-side="${side}" data-i="${i}">
     <div class="mhead"><span>${showdownSprite(m.mega && summ.megaForme ? summ.megaForme : m.species)}<span class="name">${esc(m.mega && summ.megaForme ? summ.megaForme : m.species)}</span></span>
       <select data-k="pos">${posOpts.map(([v, l]) => `<option value="${v}" ${v === pos ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-    <div class="line"><span class="hp-input">HP <input type="range" min="0" max="100" value="${m.hp}" data-k="hp"><input type="number" class="tiny" min="0" max="100" value="${m.hp}" data-k="hpn">%</span>
-      <select data-k="status">${STATUSES.map(([v, l]) => `<option value="${v}" ${m.status === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-    <div class="line boosts">${BOOSTS.map(b => `<label>${BOOST_LABEL[b]}<input type="number" class="mini" min="-6" max="6" value="${m.boosts[b] || 0}" data-k="boost" data-b="${b}"></label>`).join('')}</div>
+    <div class="line"><span class="hp-input">HP <input type="range" min="0" max="100" value="${m.hp}" data-k="hp" style="accent-color: ${hpColor(m.hp)}"><input type="number" class="tiny" min="0" max="100" value="${m.hp}" data-k="hpn">%</span>
+      ${onField ? statusSel : ''}</div>
+    ${onField ? `<div class="line boosts">${BOOSTS.map(b => `<label>${BOOST_LABEL[b]}<input type="number" class="mini" min="-6" max="6" value="${m.boosts[b] || 0}" data-k="boost" data-b="${b}"></label>`).join('')}</div>` : ''}
     <div class="line">
+      ${onField ? '' : statusSel}
       <label class="checkbox"><input type="checkbox" data-k="fainted" ${m.fainted ? 'checked' : ''}>Fainted</label>
       ${summ.canMega || (closed && fmt().mega) ? `<label class="checkbox"><input type="checkbox" data-k="mega" ${m.mega ? 'checked' : ''}>Mega Evolved</label>` : ''}
       ${fmt().tera ? `<label class="checkbox"><input type="checkbox" data-k="tera" ${m.tera ? 'checked' : ''}>Terastallized</label>` : ''}
-      <label class="checkbox"><input type="checkbox" data-k="itemConsumed" ${m.itemConsumed ? 'checked' : ''}>Item used up</label>
-      <label class="checkbox" title="Protect / Detect used last turn"><input type="checkbox" data-k="protectedLastTurn" ${m.protectedLastTurn ? 'checked' : ''}>Protected last turn</label>
-      <label class="checkbox" title="Fake Out / First Impression no longer work"><input type="checkbox" data-k="notFirstTurn" ${m.notFirstTurn ? 'checked' : ''}>Out 1+ turns</label>
+      <label class="checkbox" title="Its held item was used up, knocked off or stolen"><input type="checkbox" data-k="itemConsumed" ${m.itemConsumed ? 'checked' : ''}>${onField ? 'Item used up' : 'Item used'}</label>
+      ${onField ? `<label class="checkbox" title="Protect / Detect used last turn"><input type="checkbox" data-k="protectedLastTurn" ${m.protectedLastTurn ? 'checked' : ''}>Protected last turn</label>
+      <label class="checkbox" title="Fake Out / First Impression no longer work"><input type="checkbox" data-k="notFirstTurn" ${m.notFirstTurn ? 'checked' : ''}>Out 1+ turns</label>` : ''}
     </div>
     ${m.slot === 0 || m.slot === 1 ? fxEditor(side, m, summ) : ""}
     ${closed ? `<div class="line"><span class="muted">Revealed:</span>
@@ -1325,6 +1332,7 @@ function bindBoard() {
         if (k === 'hp' || k === 'hpn') {
           m.hp = Math.max(0, Math.min(100, Number(inp.value) || 0));
           $$('[data-k=hp],[data-k=hpn]', card).forEach(x => { if (x !== inp) x.value = m.hp; });
+          $('[data-k=hp]', card).style.accentColor = hpColor(m.hp);
           if (m.hp === 0) { m.fainted = true; renderBoard(); }
           return;
         }
@@ -1360,17 +1368,25 @@ function bindBoard() {
   }));
 }
 
+/** What switching out resets: stat changes, Protect's counter, a choice lock. */
+function switchedOut(m) {
+  m.boosts = {};
+  m.protectedLastTurn = false;
+  delete m.lockedMove;
+}
+
 function setPosition(side, i, pos) {
   const mons = S.board[side].mons;
   const m = mons[i];
   if (pos === 'L' || pos === 'R') {
     const slot = pos === 'L' ? 0 : 1;
     const prev = mons.find(x => x.slot === slot && x !== m);
-    if (prev) { prev.slot = m.slot ?? null; }
+    if (prev) { prev.slot = m.slot ?? null; if (prev.slot === null) switchedOut(prev); }
     m.slot = slot;
     m.brought = true;
     m.notFirstTurn = false;
   } else if (pos === 'B') {
+    if (m.slot !== null && m.slot !== undefined) switchedOut(m);
     m.slot = null;
     delete m.lockedMove;
     m.brought = side === 'mine' ? true : undefined;
@@ -1381,6 +1397,18 @@ function setPosition(side, i, pos) {
   if (S.board.turn === 1) S.board.leads = { mine: actives(S.board.mine.mons), opp: actives(S.board.opp.mons) };
   renderBoard();
 }
+
+/* Board shortcuts: B best move, P play a turn, N next turn, Z back. Not while typing. */
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.target.closest && e.target.closest('input, select, textarea, [contenteditable]')) return;
+  if ($('#board-card').classList.contains('hidden') || $('#tab-battle').classList.contains('hidden')) return;
+  const id = { b: 'best-move', p: 'play-turn', n: 'next-turn', z: 'board-back' }[e.key.toLowerCase()];
+  const btn = id && $('#' + id);
+  if (!btn || btn.disabled || btn.classList.contains('hidden')) return;
+  e.preventDefault();
+  btn.click();
+});
 
 /* ---------------- analysis board: play a turn ---------------- */
 

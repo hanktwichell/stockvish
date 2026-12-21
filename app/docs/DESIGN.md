@@ -59,6 +59,9 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
   - Best move: the play, the "why" lines, and the win chance as a large number.
 - **Picks in tables are chips.** Each Pokémon is a sprite + name that never splits across lines (`.pk`). The back two are muted, and on a phone their sprites hide and they stack.
 - **Nothing scrolls the page sideways.** Wide tables sit in a `.scroll-x` box. On a phone the matchup heat table keeps its row headers (sprites) pinned while it scrolls.
+- **Bench cards are compact.** Off the field a Pokémon has no stat changes, no Protect counter and no "first turn", so bench cards show only HP, status, Fainted, Item used and Mega. Moving a Pokémon to the bench clears those (as switching out does). This roughly halves the board's height.
+- **HP sliders are coloured** as in the games: green above half, yellow above a fifth, red below.
+- **Keyboard on the board:** B best move, P play a turn, N next turn, Z back. They do nothing while a field, menu or text box has focus.
 - **The board's actions stay in reach.** Find best move, Play a turn, Next turn and the rest are a bar that sticks to the bottom of the screen while the board is in view (the board is several screens tall).
 - **Empty controls hide.** With no saved teams there is no "No saved teams" menu: just Save. "Compare with a saved team" appears only when this regulation has one.
 - **Missing sprites** (offline, or a forme Showdown has no sprite for) show a faint placeholder ball instead of a blank gap.

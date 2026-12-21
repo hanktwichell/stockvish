@@ -133,6 +133,10 @@ tr.best td { background: rgba(79, 156, 255, .09); }
 .mon { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
 .mon.fainted { opacity: .45; }
 .mon.active { border-color: var(--accent-2); }
+.mon.compact { padding: 6px 10px; }
+.mon.compact .line { margin-top: 4px; gap: 4px 7px; }
+.mon.compact select[data-k=status] { width: 92px; padding: 3px 4px; font-size: 12px; }
+kbd { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 0 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--panel-2); color: var(--text); }
 .mon .mhead { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
 .mon .name { font-weight: 600; font-size: 13px; }
 .mon .line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
