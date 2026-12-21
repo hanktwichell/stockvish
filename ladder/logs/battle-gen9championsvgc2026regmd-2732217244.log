@@ -1,0 +1,169 @@
+|t:|1797830773
+|gametype|doubles
+|player|p1|Opponent|265|1488
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797830777
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797830794
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Raichu|Focus Blast|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|move|p2a: Glimmora|Earth Power|p1b: Milotic
+|-damage|p1b: Milotic|77/100
+|move|p1b: Milotic|Scald|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|32/137
+|-status|p2b: Raichu|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|24/137 brn|[from] Sandstorm
+|-damage|p1b: Milotic|71/100|[from] Sandstorm
+|-damage|p2b: Raichu|16/137 brn|[from] brn
+|upkeep
+|
+|t:|1797830794
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|turn|2
+|
+|t:|1797830808
+|move|p1a: Excadrill|Rock Slide|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Glimmora|124/160
+|-damage|p2b: Raichu|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|8/100
+|move|p1b: Milotic|Icy Wind|p2a: Glimmora
+|-damage|p2a: Glimmora|106/160
+|-unboost|p2a: Glimmora|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|65/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797830810
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1797830822
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Excadrill|[spread] p1b
+|-activate|p1a: Excadrill|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|53/100
+|move|p1b: Milotic|Icy Wind|p2b: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Ninetales|1
+|-damage|p2a: Kingambit|196/207
+|-damage|p2b: Ninetales|142/150
+|-unboost|p2a: Kingambit|spe|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ninetales|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797830838
+|move|p2a: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2b: Ninetales|Freeze-Dry|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|9/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|34/100|[from] item: Sitrus Berry
+|move|p1b: Milotic|Scald|p2b: Ninetales
+|-damage|p2b: Ninetales|87/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797830839
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ninetales|atk|1
+|turn|5
+|
+|t:|1797830850
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2b: Ninetales|Blizzard|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797830856
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797830861
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Staraptor|def|1
+|-unboost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Ninetales|Blizzard|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

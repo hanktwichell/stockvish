@@ -2,10 +2,10 @@
 
 The engine plays the Pokémon Showdown ladder as two bots, **Stockvish 1.0** and **Stockvishy**: [Gen 9 Champions] VGC 2026 Reg M-D, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Showdown never pairs two players from the same address, so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client's game files.
 
-**Record: 809-814** in 1623 games (both bots).
+**Record: 825-830** in 1655 games (both bots).
 
 - Stockvish 1.0: **44-32** in 76 games · ladder rating 1104
-- Stockvishy: **765-782** in 1547 games · ladder rating 1612
+- Stockvishy: **781-798** in 1579 games · ladder rating 1547
 
 ## Version history
 
@@ -14,7 +14,7 @@ Each version is the engine and settings that played; `ladder/versions.json` list
 | Version | Played (UTC) | Accounts | Engine | Record | What it was |
 |---|---|---|---|---|---|
 | **Pilot campaign** | 2026-12-20 19:46 – now | Stockvishy | `f34204f` | **198-369** in 567 games · ladder rating 1143<br>greedy: 101-166<br>lookahead: 23-34<br>aggressive: 20-45<br>cautious: 11-40<br>minimax: 21-42<br>erratic: 22-42 | The teambuilder's six play styles (teambuilder/src/ai.mjs, ported to Showdown as teambuilder/showdown/pilots.cjs), not the engine: one style and one of our 11 teams dealt per game from a shuffled deck of every team × style pair; rotation of all 11 of our teams (teams/showdown-teams.txt); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent as soon as the style picks it. Goal: about 1,000 games per team, about 167 per team × style pair (11 teams × 6 styles, about 11,000 games). Engine versions pause on Stockvishy while it runs (Showdown allows one search per account). Its games are kept out of the engine versions' records. From v1.2's start the deck also deals v1.2's six engine-backed styles (11 teams × 12 styles). Styles refrozen at 7cbb24f from Stockvishy's next connection after 21:45 UTC: opponents' formes the styles don't know (e.g. Sinistcha-Masterpiece) now play as their base species instead of falling back to a random move. The choices themselves are unchanged. Refrozen at 3e88bd7 from 03:50 UTC Dec 21: an opponent's Mega Floette no longer breaks the opponent model (before, it made the style fall back to a random move). From Dec 21 (the owner): one combo at a time, 10 games at once, 250 games per combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
-| **1.2** | 2026-12-20 21:31 – now | Stockvishy, Stockvish 1.0 | `f732bc5` | **403-271** in 674 games · ladder rating 1612<br>arm greedy: 162-133<br>arm lookahead: 126-85<br>arm minimax: 34-12<br>arm aggressive: 35-9<br>arm cautious: 23-13<br>arm erratic: 23-19 | The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior; rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
+| **1.2** | 2026-12-20 21:31 – now | Stockvishy, Stockvish 1.0 | `f732bc5` | **419-287** in 706 games · ladder rating 1547<br>arm greedy: 162-133<br>arm lookahead: 142-101<br>arm minimax: 34-12<br>arm aggressive: 35-9<br>arm cautious: 23-13<br>arm erratic: 23-19 | The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior; rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
 | **1.1** | 2026-12-20 17:10 – now | Stockvishy | `1f312c4` | **176-167** in 343 games · ladder rating 1492<br>arm A: 84-84<br>arm B: 92-83 | A/B test, one arm drawn at random per game: A = eng:800:cts (the 1.0 player, the control); B = the candidate: 2 s search (team preview 2.4 s) with the Reg M-D value network (weather and terrain turns) and the Reg M-D human policy, playing the search's likeliest move (pick=max) instead of drawing from its mixed strategy; Team S for Stockvishy's first run; from its second run, a rotation of all 11 of our teams (teams/showdown-teams.txt), one dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request; from Stockvishy's second run, an obvious move (the only legal choice, a search at least 95% sure of one choice, or a decided game) is sent as soon as the engine decides. The plateau rule (switch after 100 games without a new high) was dropped on Dec 20. |
 | **1.0** | 2026-12-20 09:50 – 10:16 | Stockvish 1.0 | `43c08dd` | **32-7** in 39 games · ladder rating 1541 | engine-cts:800: search with the value network and the human-habits prior, 0.8 s a decision; Team S (ladder Snow); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request. First ladder run: two rounds, 39 games. Stopped to register the account as a bot. |
 
@@ -1646,7 +1646,39 @@ Each game links to its replay on Showdown (uploaded at the end of the game), a r
 | 1620 | 2026-12-21 05:23 | 1.2 lookahead | Stockvishy | Loss | 8 | 1641 → 1616 | 1560 | Ninetales-Alola, Glimmora, Ceruledge, Raichu | Armarouge, Indeedee-F, Sneasler, Raichu | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732216401) · [file](replays/battle-gen9championsvgc2026regmd-2732216401.html) · [log](logs/battle-gen9championsvgc2026regmd-2732216401.log) |
 | 1621 | 2026-12-21 05:23 | 1.2 lookahead | Stockvishy | **Win** | 7 | 1607 → 1620 | 1486 | Glimmora, Ceruledge, Staraptor, Ninetales-Alola | Raichu, Heatran, Regidrago, Golisopod | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732216530) · [file](replays/battle-gen9championsvgc2026regmd-2732216530.html) · [log](logs/battle-gen9championsvgc2026regmd-2732216530.log) |
 | 1622 | 2026-12-21 05:24 | 1.2 lookahead | Stockvishy | Loss | 7 | 1612 → 1585 | 1448 | Glimmora, Raichu, Staraptor, Kingambit | Tyranitar, Milotic, Sinistcha, Excadrill | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732216661) · [file](replays/battle-gen9championsvgc2026regmd-2732216661.html) · [log](logs/battle-gen9championsvgc2026regmd-2732216661.log) |
-| 1623 | 2026-12-21 05:24 | 1.2 lookahead | Stockvishy | **Win** | 5 | 1590 → 1612 | 1599 | Glimmora, Raichu, Ninetales-Alola, Kingambit | Pelipper, Indeedee-F, Basculegion, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732216819) · [file](replays/battle-gen9championsvgc2026regmd-2732216819.html) · [log](logs/battle-gen9championsvgc2026regmd-2732216819.log) |
+| 1623 | 2026-12-21 05:24 | 1.2 lookahead | Stockvishy | Loss | 5 | 1617 → 1590 | 1490 | Ninetales-Alola, Glimmora, Staraptor, Ceruledge | Heatran, Rillaboom, Sneasler, Terrakion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732216692) · [file](replays/battle-gen9championsvgc2026regmd-2732216692.html) · [log](logs/battle-gen9championsvgc2026regmd-2732216692.log) |
+| 1624 | 2026-12-21 05:24 | 1.2 lookahead | Stockvishy | **Win** | 5 | 1590 → 1612 | 1599 | Glimmora, Raichu, Ninetales-Alola, Kingambit | Pelipper, Indeedee-F, Basculegion, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732216819) · [file](replays/battle-gen9championsvgc2026regmd-2732216819.html) · [log](logs/battle-gen9championsvgc2026regmd-2732216819.log) |
+| 1625 | 2026-12-21 05:25 | 1.2 lookahead | Stockvishy | Loss | 7 | 1590 → 1564 | 1480 | Glimmora, Kingambit, Ceruledge, Staraptor | Regieleki, Froslass, Heatran, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732216912) · [file](replays/battle-gen9championsvgc2026regmd-2732216912.html) · [log](logs/battle-gen9championsvgc2026regmd-2732216912.log) |
+| 1626 | 2026-12-21 05:25 | 1.2 lookahead | Stockvishy | **Win** | 7 | 1582 → 1597 | 1487 | Glimmora, Kingambit, Ninetales-Alola, Staraptor | Swampert, Grimmsnarl, Pelipper, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217004) · [file](replays/battle-gen9championsvgc2026regmd-2732217004.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217004.log) |
+| 1627 | 2026-12-21 05:25 | 1.2 lookahead | Stockvishy | **Win** | 9 | 1585 → 1606 | 1603 | Glimmora, Ceruledge, Raichu, Ninetales-Alola | Golisopod, Basculegion-F, Pelipper, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217036) · [file](replays/battle-gen9championsvgc2026regmd-2732217036.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217036.log) |
+| 1628 | 2026-12-21 05:25 | 1.2 lookahead | Stockvishy | **Win** | 5 | 1606 → 1617 | 1431 | Ninetales-Alola, Raichu, Glimmora | Raichu, Kommo-o, Rillaboom, Primarina | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217177) · [file](replays/battle-gen9championsvgc2026regmd-2732217177.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217177.log) |
+| 1629 | 2026-12-21 05:26 | 1.2 lookahead | Stockvishy | Loss | 7 | 1564 → 1556 | 1848 | Ninetales-Alola, Raichu, Kingambit, Glimmora | Gengar, Raichu, Incineroar, Primarina | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217183) · [file](replays/battle-gen9championsvgc2026regmd-2732217183.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217183.log) |
+| 1630 | 2026-12-21 05:26 | 1.2 lookahead | Stockvishy | **Win** | 7 | 1565 → 1582 | 1488 | Glimmora, Raichu, Ninetales-Alola, Kingambit | Tyranitar, Milotic, Excadrill, Staraptor | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217244) · [file](replays/battle-gen9championsvgc2026regmd-2732217244.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217244.log) |
+| 1631 | 2026-12-21 05:26 | 1.2 lookahead | Stockvishy | **Win** | 9 | 1591 → 1607 | 1517 | Glimmora, Ceruledge, Staraptor | Heatran, Rillaboom, Sneasler, Froslass | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217419) · [file](replays/battle-gen9championsvgc2026regmd-2732217419.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217419.log) |
+| 1632 | 2026-12-21 05:27 | 1.2 lookahead | Stockvishy | **Win** | 7 | 1556 → 1580 | 1607 | Ninetales-Alola, Glimmora, Kingambit, Staraptor | Sneasler, Kingambit, Archaludon, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217463) · [file](replays/battle-gen9championsvgc2026regmd-2732217463.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217463.log) |
+| 1633 | 2026-12-21 05:27 | 1.2 lookahead | Stockvishy | Loss | 5 | 1580 → 1565 | 1662 | Ninetales-Alola, Raichu, Glimmora, Kingambit | Camerupt, Farigiraf | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217506) · [file](replays/battle-gen9championsvgc2026regmd-2732217506.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217506.log) |
+| 1634 | 2026-12-21 05:27 | 1.2 lookahead | Stockvishy | **Win** | 7 | 1597 → 1607 | 1395 | Ninetales-Alola, Raichu, Staraptor, Glimmora | Raichu, Kommo-o, Incineroar, Primarina | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217646) · [file](replays/battle-gen9championsvgc2026regmd-2732217646.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217646.log) |
+| 1635 | 2026-12-21 05:27 | 1.2 lookahead | Stockvishy | Loss | 6 | 1627 → 1598 | 1489 | Ninetales-Alola, Glimmora, Staraptor, Kingambit | Tyranitar, Staraptor, Excadrill, Gholdengo | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217655) · [file](replays/battle-gen9championsvgc2026regmd-2732217655.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217655.log) |
+| 1636 | 2026-12-21 05:28 | 1.2 lookahead | Stockvishy | **Win** | 6 | 1607 → 1627 | 1603 | Ninetales-Alola, Glimmora, Ceruledge, Staraptor | Whimsicott, Glimmora, Metagross, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217827) · [file](replays/battle-gen9championsvgc2026regmd-2732217827.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217827.log) |
+| 1637 | 2026-12-21 05:28 | 1.2 lookahead | Stockvishy | Loss | 5 | 1598 → 1591 | 1853 | Glimmora, Raichu, Ceruledge, Ninetales-Alola | Metagross, Sneasler, Indeedee-F | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217838) · [file](replays/battle-gen9championsvgc2026regmd-2732217838.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217838.log) |
+| 1638 | 2026-12-21 05:28 | 1.2 lookahead | Stockvishy | **Win** | 9 | 1607 → 1628 | 1633 | Ninetales-Alola, Glimmora, Staraptor, Kingambit | Staraptor, Excadrill, Primarina, Dragapult | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217858) · [file](replays/battle-gen9championsvgc2026regmd-2732217858.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217858.log) |
+| 1639 | 2026-12-21 05:28 | 1.2 lookahead | Stockvishy | **Win** | 6 | 1640 → 1664 | 1712 | Ninetales-Alola, Glimmora, Staraptor, Kingambit | Basculegion, Sneasler, Floette-Eternal, Rillaboom | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732217954) · [file](replays/battle-gen9championsvgc2026regmd-2732217954.html) · [log](logs/battle-gen9championsvgc2026regmd-2732217954.log) |
+| 1640 | 2026-12-21 05:29 | 1.2 lookahead | Stockvishy | **Win** | 5 | 1640 → 1654 | 1525 | Ninetales-Alola, Glimmora, Staraptor | Basculegion, Staraptor, Heatran, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218052) · [file](replays/battle-gen9championsvgc2026regmd-2732218052.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218052.log) |
+| 1641 | 2026-12-21 05:29 | 1.2 lookahead | Stockvishy | **Win** | 8 | 1628 → 1640 | 1490 | Glimmora, Ceruledge, Staraptor, Kingambit | Basculegion, Floette-Eternal, Incineroar, Registeel | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218083) · [file](replays/battle-gen9championsvgc2026regmd-2732218083.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218083.log) |
+| 1642 | 2026-12-21 05:29 | 1.2 lookahead | Stockvishy | Loss | 6 | 1654 → 1626 | 1501 | Ninetales-Alola, Glimmora, Staraptor, Ceruledge | Froslass, Heatran, Terrakion, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218197) · [file](replays/battle-gen9championsvgc2026regmd-2732218197.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218197.log) |
+| 1643 | 2026-12-21 05:29 | 1.2 lookahead | Stockvishy | **Win** | 6 | 1644 → 1655 | 1507 | Kingambit, Staraptor, Ninetales-Alola | Swampert, Pelipper, Archaludon, Venusaur | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218203) · [file](replays/battle-gen9championsvgc2026regmd-2732218203.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218203.log) |
+| 1644 | 2026-12-21 05:30 | 1.2 lookahead | Stockvishy | Loss | 6 | 1664 → 1640 | 1592 | Kingambit, Staraptor, Ninetales-Alola, Raichu | Politoed, Annihilape, Golisopod | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218350) · [file](replays/battle-gen9championsvgc2026regmd-2732218350.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218350.log) |
+| 1645 | 2026-12-21 05:31 | 1.2 lookahead | Stockvishy | Loss | 5 | 1655 → 1646 | 1884 | Ninetales-Alola, Glimmora, Staraptor, Ceruledge | Heatran, Staraptor, Regidrago, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218591) · [file](replays/battle-gen9championsvgc2026regmd-2732218591.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218591.log) |
+| 1646 | 2026-12-21 05:31 | 1.2 lookahead | Stockvishy | **Win** | 8 | 1626 → 1644 | 1589 | Ninetales-Alola, Glimmora, Staraptor, Ceruledge | Kingambit, Metagross, Whimsicott, Glimmora | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218632) · [file](replays/battle-gen9championsvgc2026regmd-2732218632.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218632.log) |
+| 1647 | 2026-12-21 05:32 | 1.2 lookahead | Stockvishy | **Win** | 9 | 1572 → 1584 | 1472 | Glimmora, Raichu, Ninetales-Alola, Kingambit | Pelipper, Grimmsnarl, Swampert, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218786) · [file](replays/battle-gen9championsvgc2026regmd-2732218786.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218786.log) |
+| 1648 | 2026-12-21 05:32 | 1.2 lookahead | Stockvishy | Loss | 5 | 1646 → 1621 | 1557 | Ninetales-Alola, Raichu, Kingambit, Glimmora | Golisopod, Basculegion-F, Pelipper, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732218814) · [file](replays/battle-gen9championsvgc2026regmd-2732218814.html) · [log](logs/battle-gen9championsvgc2026regmd-2732218814.log) |
+| 1649 | 2026-12-21 05:33 | 1.2 lookahead | Stockvishy | Loss | 9 | 1583 → 1563 | 1586 | Ninetales-Alola, Glimmora, Staraptor, Kingambit | Staraptor, Excadrill, Primarina, Dragapult | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219017) · [file](replays/battle-gen9championsvgc2026regmd-2732219017.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219017.log) |
+| 1650 | 2026-12-21 05:33 | 1.2 lookahead | Stockvishy | Loss | 5 | 1621 → 1600 | 1605 | Ninetales-Alola, Glimmora, Raichu, Kingambit | Arcanine-Hisui, Milotic, Raichu, Staraptor | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219103) · [file](replays/battle-gen9championsvgc2026regmd-2732219103.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219103.log) |
+| 1651 | 2026-12-21 05:33 | 1.2 lookahead | Stockvishy | Loss | 7 | 1600 → 1572 | 1443 | Glimmora, Ceruledge, Staraptor, Kingambit | Froslass, Kingambit, Heatran, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219228) · [file](replays/battle-gen9championsvgc2026regmd-2732219228.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219228.log) |
+| 1652 | 2026-12-21 05:34 | 1.2 lookahead | Stockvishy | Loss | 3 | 1584 → 1570 | 1691 | Ninetales-Alola, Glimmora, Ceruledge, Raichu | Primarina, Sneasler, Regidrago, Indeedee-F | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219275) · [file](replays/battle-gen9championsvgc2026regmd-2732219275.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219275.log) |
+| 1653 | 2026-12-21 05:34 | 1.2 lookahead | Stockvishy | Loss | 5 | 1547 → 1542 | 1887 | Ninetales-Alola, Raichu, Ceruledge, Glimmora | Gholdengo, Raichu, Rillaboom | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219357) · [file](replays/battle-gen9championsvgc2026regmd-2732219357.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219357.log) |
+| 1654 | 2026-12-21 05:34 | 1.2 lookahead | Stockvishy | **Win** | 6 | 1570 → 1583 | 1452 | Ninetales-Alola, Raichu, Glimmora | Raichu, Kommo-o, Gengar, Primarina | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219409) · [file](replays/battle-gen9championsvgc2026regmd-2732219409.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219409.log) |
+| 1655 | 2026-12-21 05:34 | 1.2 lookahead | Stockvishy | Loss | 5 | 1563 → 1547 | 1640 | Glimmora, Raichu, Kingambit, Staraptor | Glimmora, Metagross, Whimsicott, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732219447) · [file](replays/battle-gen9championsvgc2026regmd-2732219447.html) · [log](logs/battle-gen9championsvgc2026regmd-2732219447.log) |
 
 ## Opponents' teams
 
@@ -16013,7 +16045,16 @@ Team preview: Tyranitar, Excadrill, Milotic, Sinistcha, Staraptor, Gholdengo
 - Sinistcha: Matcha Gotcha, Rage Powder
 - Excadrill (fainted): Rock Slide, High Horsepower
 
-### 1623. Win in 5 turns (2026-12-21)
+### 1623. Loss in 5 turns (2026-12-21)
+
+Team preview: Froslass, Heatran, Terrakion, Sneasler, Garchomp, Rillaboom
+
+- Heatran (fainted): Heat Wave, Protect
+- Rillaboom (fainted): Fake Out
+- Sneasler: @ Grassy Seed · Acrobatics, Protect
+- Terrakion: Close Combat, Rock Slide
+
+### 1624. Win in 5 turns (2026-12-21)
 
 Team preview: Basculegion, Pelipper, Gardevoir, Golisopod, Archaludon, Indeedee-F
 
@@ -16022,9 +16063,283 @@ Team preview: Basculegion, Pelipper, Gardevoir, Golisopod, Archaludon, Indeedee-
 - Basculegion (fainted): Wave Crash
 - Archaludon (fainted)
 
+### 1625. Loss in 7 turns (2026-12-21)
+
+Team preview: Regieleki, Basculegion, Rillaboom, Sneasler, Froslass, Heatran
+
+- Regieleki (fainted): @ Focus Sash · Thunderbolt, Protect
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Protect, Blizzard
+- Heatran (fainted): Heat Wave, Earth Power
+- Basculegion: Last Respects
+
+### 1626. Win in 7 turns (2026-12-21)
+
+Team preview: Charizard, Swampert, Pelipper, Venusaur, Grimmsnarl, Archaludon
+
+- Swampert (fainted): @ Swampertite · → Swampert-Mega · High Horsepower
+- Grimmsnarl (fainted): Light Screen, Reflect
+- Pelipper (fainted): @ Sitrus Berry · Tailwind, Weather Ball, Hurricane, Wide Guard
+- Archaludon (fainted): Stamina · Snarl, Flash Cannon
+
+### 1627. Win in 9 turns (2026-12-21)
+
+Team preview: Pelipper, Archaludon, Golisopod, Basculegion-F, Charizard, Garchomp
+
+- Golisopod (fainted): @ Golisopite · → Golisopod-Mega · Protect
+- Basculegion-F (fainted): Muddy Water
+- Pelipper (fainted)
+- Archaludon (fainted): @ Sitrus Berry · Stamina · Dragon Pulse, Protect, Electro Shot
+
+### 1628. Win in 5 turns (2026-12-21)
+
+Team preview: Gengar, Raichu, Kommo-o, Rillaboom, Incineroar, Primarina
+
+- Raichu (fainted): @ Raichunite Y · → Raichu-Mega-Y
+- Kommo-o (fainted): Aura Sphere
+- Rillaboom (fainted): Fake Out, U-turn, Grassy Glide
+- Primarina (fainted): @ Grassy Seed
+
+### 1629. Loss in 7 turns (2026-12-21)
+
+Team preview: Gengar, Kommo-o, Incineroar, Primarina, Rillaboom, Raichu
+
+- Gengar: @ Gengarite · → Gengar-Mega · Perish Song, Sludge Bomb, Protect
+- Raichu: Protect, Fake Out
+- Incineroar (fainted): @ Sitrus Berry · Intimidate · Fake Out
+- Primarina: Calm Mind, Hyper Voice
+
+### 1630. Win in 7 turns (2026-12-21)
+
+Team preview: Tyranitar, Excadrill, Milotic, Sinistcha, Staraptor, Gholdengo
+
+- Tyranitar (fainted): @ Tyranitarite · → Tyranitar-Mega
+- Milotic (fainted): @ Sitrus Berry · Scald, Icy Wind
+- Excadrill (fainted): Rock Slide, Protect
+- Staraptor (fainted): Intimidate · Protect, Close Combat
+
+### 1631. Win in 9 turns (2026-12-21)
+
+Team preview: Froslass, Heatran, Terrakion, Sneasler, Garchomp, Rillaboom
+
+- Heatran (fainted): @ Shuca Berry · Earth Power, Protect
+- Rillaboom (fainted): High Horsepower
+- Sneasler (fainted): @ Grassy Seed · Acrobatics, Protect
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Shadow Ball
+
+### 1632. Win in 7 turns (2026-12-21)
+
+Team preview: Sneasler, Archaludon, Basculegion, Salamence, Froslass, Kingambit
+
+- Sneasler (fainted): Protect, Dire Claw, Rock Slide
+- Kingambit (fainted): Swords Dance, Protect, Sucker Punch
+- Archaludon (fainted): @ Sitrus Berry · Stamina · Dragon Pulse
+- Basculegion (fainted): Wave Crash
+
+### 1633. Loss in 5 turns (2026-12-21)
+
+Team preview: Farigiraf, Whimsicott, Gardevoir, Camerupt, Rhyperior, Regidrago
+
+- Camerupt: @ Cameruptite · → Camerupt-Mega · Protect, Eruption
+- Farigiraf: Trick Room, Psychic
+
+### 1634. Win in 7 turns (2026-12-21)
+
+Team preview: Gengar, Raichu, Kommo-o, Rillaboom, Incineroar, Primarina
+
+- Raichu (fainted): @ Raichunite Y · Lightning Rod · → Raichu-Mega-Y · Protect, Zap Cannon
+- Kommo-o (fainted): Clangorous Soul
+- Incineroar (fainted): Intimidate · Fake Out, Parting Shot, Flare Blitz, Helping Hand
+- Primarina (fainted): Calm Mind
+
+### 1635. Loss in 6 turns (2026-12-21)
+
+Team preview: Tyranitar, Excadrill, Milotic, Sinistcha, Staraptor, Gholdengo
+
+- Tyranitar: Rock Slide, Protect
+- Staraptor (fainted): @ Staraptite · Intimidate · → Staraptor-Mega · Close Combat
+- Excadrill: Iron Head, Protect, High Horsepower
+- Gholdengo (fainted): Make It Rain
+
+### 1636. Win in 6 turns (2026-12-21)
+
+Team preview: Whimsicott, Glimmora, Kingambit, Garchomp, Charizard, Metagross
+
+- Whimsicott (fainted): Tailwind
+- Glimmora (fainted): @ Focus Sash · Spiky Shield, Power Gem
+- Metagross (fainted): @ Metagrossite · → Metagross-Mega · Stomping Tantrum, Psychic Fangs
+- Kingambit (fainted): Defiant · Sucker Punch, Protect
+
+### 1637. Loss in 5 turns (2026-12-21)
+
+Team preview: Charizard, Metagross, Regidrago, Sneasler, Indeedee-F, Whimsicott
+
+- Metagross: @ Metagrossite · → Metagross-Mega · Psychic Fangs, Iron Head
+- Sneasler: @ Psychic Seed · Protect, Rock Tomb, Close Combat, Dire Claw
+- Indeedee-F (fainted): Follow Me
+
+### 1638. Win in 9 turns (2026-12-21)
+
+Team preview: Staraptor, Tyranitar, Excadrill, Sinistcha, Dragapult, Primarina
+
+- Staraptor (fainted): @ Staraptite · Intimidate · → Staraptor-Mega · Tailwind, Brave Bird, Close Combat, Protect
+- Excadrill (fainted): Iron Head
+- Primarina (fainted): Hyper Voice
+- Dragapult (fainted): Phantom Force
+
+### 1639. Win in 6 turns (2026-12-21)
+
+Team preview: Basculegion, Floette-Eternal, Kingambit, Rillaboom, Salamence, Sneasler
+
+- Basculegion (fainted): Flip Turn
+- Sneasler (fainted): Fake Out
+- Floette-Eternal (fainted): @ Floettite · Fairy Aura · → Floette-Mega · Dazzling Gleam, Protect
+- Rillaboom (fainted): Fake Out
+
+### 1640. Win in 5 turns (2026-12-21)
+
+Team preview: Froslass, Heatran, Rillaboom, Basculegion, Staraptor, Kingambit
+
+- Basculegion (fainted): Wave Crash
+- Staraptor (fainted): @ Staraptite · Intimidate · → Staraptor-Mega · Close Combat
+- Heatran (fainted): @ Shuca Berry · Protect
+- Kingambit (fainted)
+
+### 1641. Win in 8 turns (2026-12-21)
+
+Team preview: Incineroar, Salamence, Registeel, Rillaboom, Basculegion, Floette-Eternal
+
+- Basculegion (fainted): Wave Crash, Flip Turn
+- Floette-Eternal (fainted): @ Floettite · Fairy Aura · → Floette-Mega · Moonblast
+- Incineroar (fainted): @ Sitrus Berry · Intimidate · Fake Out
+- Registeel (fainted): Iron Defense, Amnesia, Protect
+
+### 1642. Loss in 6 turns (2026-12-21)
+
+Team preview: Froslass, Heatran, Terrakion, Sneasler, Garchomp, Rillaboom
+
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Aurora Veil, Blizzard, Protect
+- Heatran (fainted): @ Shuca Berry · Flash Cannon, Heat Wave, Earth Power
+- Terrakion: Rock Slide
+- Sneasler: Protect
+
+### 1643. Win in 6 turns (2026-12-21)
+
+Team preview: Charizard, Swampert, Pelipper, Venusaur, Grimmsnarl, Archaludon
+
+- Swampert (fainted): @ Swampertite · → Swampert-Mega · High Horsepower, Protect
+- Pelipper (fainted): Weather Ball
+- Archaludon (fainted): Stamina
+- Venusaur (fainted): Protect, Sludge Bomb
+
+### 1644. Loss in 6 turns (2026-12-21)
+
+Team preview: Politoed, Golisopod, Archaludon, Annihilape, Rillaboom, Dragapult
+
+- Politoed (fainted): Weather Ball
+- Annihilape: @ Sitrus Berry · Defiant · Bulk Up, Drain Punch, Protect
+- Golisopod: @ Golisopite · → Golisopod-Mega · Leech Life, Iron Head
+
+### 1645. Loss in 5 turns (2026-12-21)
+
+Team preview: Heatran, Ninetales-Alola, Basculegion, Staraptor, Farigiraf, Regidrago
+
+- Heatran (fainted): Flash Cannon, Earth Power, Power Gem
+- Staraptor (fainted): @ Staraptite · Intimidate · → Staraptor-Mega · Tailwind, Brave Bird, Close Combat
+- Regidrago: Dragon Energy
+- Basculegion: Protect
+
+### 1646. Win in 8 turns (2026-12-21)
+
+Team preview: Whimsicott, Glimmora, Kingambit, Garchomp, Charizard, Metagross
+
+- Kingambit (fainted): Defiant · Sucker Punch
+- Metagross (fainted): @ Metagrossite · → Metagross-Mega · Bullet Punch, Stomping Tantrum, Psychic Fangs
+- Whimsicott (fainted): @ Occa Berry · Tailwind, Moonblast
+- Glimmora (fainted): Sludge Bomb, Spiky Shield, Power Gem
+
+### 1647. Win in 9 turns (2026-12-21)
+
+Team preview: Charizard, Swampert, Pelipper, Venusaur, Grimmsnarl, Archaludon
+
+- Pelipper (fainted): @ Sitrus Berry · Weather Ball
+- Grimmsnarl (fainted): Light Screen, Reflect
+- Swampert (fainted): @ Swampertite · → Swampert-Mega · Wave Crash, High Horsepower
+- Archaludon (fainted): Stamina · Flash Cannon, Electro Shot, Dragon Pulse
+
+### 1648. Loss in 5 turns (2026-12-21)
+
+Team preview: Pelipper, Archaludon, Golisopod, Basculegion-F, Charizard, Garchomp
+
+- Golisopod (fainted): @ Golisopite · → Golisopod-Mega · Leech Life, Iron Head
+- Basculegion-F: Protect, Muddy Water
+- Pelipper (fainted)
+- Archaludon: @ Sitrus Berry · Stamina · Aura Sphere, Protect
+
+### 1649. Loss in 9 turns (2026-12-21)
+
+Team preview: Staraptor, Tyranitar, Excadrill, Sinistcha, Dragapult, Primarina
+
+- Staraptor: @ Staraptite · Intimidate · → Staraptor-Mega · Tailwind, Brave Bird, Protect, Close Combat
+- Excadrill (fainted): Iron Head, Protect
+- Primarina (fainted): Protect, Hyper Voice
+- Dragapult: Phantom Force
+
+### 1650. Loss in 5 turns (2026-12-21)
+
+Team preview: Arcanine-Hisui, Milotic, Raichu, Staraptor, Gholdengo, Kingambit
+
+- Arcanine-Hisui (fainted): @ Focus Sash · Flare Blitz, Head Smash
+- Milotic (fainted): Coil
+- Raichu: Fake Out, Zap Cannon
+- Staraptor: @ Staraptite · Intimidate · → Staraptor-Mega · Close Combat
+
+### 1651. Loss in 7 turns (2026-12-21)
+
+Team preview: Heatran, Rillaboom, Froslass, Kingambit, Basculegion, Salamence
+
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Shadow Ball, Blizzard
+- Kingambit (fainted): @ Chople Berry · Defiant · Sucker Punch
+- Heatran (fainted): Heat Wave
+- Basculegion: Flip Turn
+
+### 1652. Loss in 3 turns (2026-12-21)
+
+Team preview: Primarina, Sneasler, Armarouge, Salamence, Regidrago, Indeedee-F
+
+- Primarina (fainted): Hyper Voice, Aqua Jet
+- Sneasler: Protect, Dire Claw
+- Regidrago: Dragon Energy
+- Indeedee-F
+
+### 1653. Loss in 5 turns (2026-12-21)
+
+Team preview: Staraptor, Rillaboom, Primarina, Gholdengo, Raichu, Heatran
+
+- Gholdengo (fainted): Make It Rain, Shadow Ball
+- Raichu: @ Raichunite Y · → Raichu-Mega-Y · Protect, Zap Cannon
+- Rillaboom: Fake Out, Wood Hammer
+
+### 1654. Win in 6 turns (2026-12-21)
+
+Team preview: Gengar, Raichu, Kommo-o, Rillaboom, Incineroar, Primarina
+
+- Raichu (fainted): Protect, Fake Out
+- Kommo-o (fainted): Clangorous Soul, Protect
+- Gengar (fainted)
+- Primarina (fainted): Hyper Voice
+
+### 1655. Loss in 5 turns (2026-12-21)
+
+Team preview: Whimsicott, Glimmora, Kingambit, Garchomp, Charizard, Metagross
+
+- Glimmora: Earth Power, Spiky Shield, Power Gem
+- Metagross (fainted): @ Metagrossite · → Metagross-Mega
+- Whimsicott (fainted): Tailwind
+- Kingambit: Defiant · Kowtow Cleave, Low Kick
+
 ## Version 1.2: play styles
 
-The engine-backed play styles on the ladder with each of our teams: 674 games so far, aiming for about 250 per team × style pair (1500 per team). Each cell is wins-losses. A pair that loses 126 games before 250 is marked unviable and stops being played.
+The engine-backed play styles on the ladder with each of our teams: 706 games so far, aiming for about 250 per team × style pair (1500 per team). Each cell is wins-losses. A pair that loses 126 games before 250 is marked unviable and stops being played.
 
 | Team | greedy | lookahead | minimax | aggressive | cautious | erratic | All |
 |---|---|---|---|---|---|---|---|
@@ -16035,11 +16350,11 @@ The engine-backed play styles on the ladder with each of our teams: 674 games so
 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 3-0 | 3-1 | 2-1 | 3-1 | 4-1 | 2-2 | 17-6 |
 | Mega Salamence + Kingambit + Arcanine-Hisui | 5-1 | 1-1 | 2-1 | 0-3 | 0-2 | 0-4 | 8-12 |
 | Mega Tyranitar Sand | 3-2 | 4-1 | 4-0 | 3-0 | 4-0 | 3-0 | 21-3 |
-| Recommended S (ladder Snow) | 130-120 | 97-76 | 3-3 | 5-0 | 1-4 | 3-0 | 239-203 |
+| Recommended S (ladder Snow) | 130-120 | 113-92 | 3-3 | 5-0 | 1-4 | 3-0 | 255-219 |
 | Team A (run5 built-02) | 4-1 | 1-0 | 2-1 | 3-0 | 4-1 | 3-3 | 17-6 |
 | Team A-Volcarona (run6 built-04) | 4-2 | 3-2 | 7-1 | 4-1 | 2-0 | 2-3 | 22-9 |
 | Team B (run3 built-02) | 3-1 | 2-1 | 2-3 | 4-0 | 3-0 | 3-2 | 17-7 |
-| **All** | 162-133 | 126-85 | 34-12 | 35-9 | 23-13 | 23-19 | **403-271** |
+| **All** | 162-133 | 142-101 | 34-12 | 35-9 | 23-13 | 23-19 | **419-287** |
 
 ## Pilot campaign
 
@@ -16067,7 +16382,7 @@ The engine's games with each team (the pilot campaign has its own table above).
 
 | Team | Record | Win rate |
 |---|---|---|
-| Recommended S (ladder Snow) | 364-285 | 56% |
+| Recommended S (ladder Snow) | 380-301 | 56% |
 | Team A-Volcarona (run6 built-04) | 29-20 | 59% |
 | Mega Raichu-Y + Mega Salamence Offense | 27-16 | 63% |
 | Mega Tyranitar Sand | 27-15 | 64% |
