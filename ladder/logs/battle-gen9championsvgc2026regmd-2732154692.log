@@ -1,0 +1,174 @@
+|t:|1797818609
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1417
+|player|p2|Stockvishy|101|1381
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797818612
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797818617
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|153/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Ninetales|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Raichu|40/100
+|-damage|p1b: Heatran|92/100
+|cant|p2b: Glimmora|flinch
+|move|p1b: Heatran|Flash Cannon|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797818619
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|2
+|
+|t:|1797818621
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Glimmora|Sludge Bomb|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Heatran|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797818622
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-status|p1a: Regidrago|psn
+|turn|3
+|
+|t:|1797818624
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|72/100
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Heatran
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Staraptor|79/189
+|-damage|p2b: Ceruledge|10/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|47/150|[from] item: Sitrus Berry
+|-damage|p1a: Regidrago|90/100 psn|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Regidrago|77/100 psn|[from] psn
+|upkeep
+|
+|t:|1797818625
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|-status|p1b: Golisopod|psn
+|turn|4
+|
+|t:|1797818627
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|42/100 psn
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Regidrago
+|move|p1b: Golisopod|Liquidation|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Golisopod|87/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797818630
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Golisopod|Protect||[still]
+|-fail|p1b: Golisopod
+|
+|-weather|none
+|-damage|p1b: Golisopod|75/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797818686
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|54/100 psn
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Golisopod|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|45/189
+|
+|-damage|p1b: Golisopod|42/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797818688
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-damage|p1b: Golisopod|30/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797818690
+|move|p2a: Staraptor|Brave Bird|p1b: Golisopod
+|-supereffective|p1b: Golisopod|1
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2a: Staraptor|27/189|[from] Recoil
+|
+|win|Stockvishy
