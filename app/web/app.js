@@ -714,7 +714,7 @@ async function reviewReplay() {
       <td>${(t.playedLabels || t.played.map(actionText)).map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
       <td>${t.rank === 0 ? '<span class="muted">same</span>' : (t.engine || []).map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
       <td>${badge(t.grade)}</td>
-      <td class="num"${t.allowance ? ` title="Graded as −${Math.round((t.regret - t.allowance) * 10) / 10}: a Protect or switch gets ${t.allowance} points back, because the engine overprices them"` : ''}>${t.regret ? '−' + t.regret : '0'}${t.allowance ? '<sup class="muted">*</sup>' : ''}</td>
+      <td class="num">${t.regret ? '−' + t.regret : '0'}</td>
       <td class="num">${Math.round(t.engineScore)}</td>
       <td><button class="small" data-review-turn="${t.turn}">Board</button></td></tr>`
     : `<tr class="muted"><td class="num">${t.turn}</td><td>${t.played.map(x => `<span class="play-line">${esc(actionText(x))}</span>`).join('') || '—'}</td><td colspan="3" class="small">${esc(t.skipped || '')}</td><td class="num">${t.engineScore != null ? Math.round(t.engineScore) : ''}</td>
@@ -728,7 +728,7 @@ async function reviewReplay() {
     ${evalGraph(r)}
     <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
     <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. ${r.engine === 'rust'
-      ? "Cost = win-chance points the Rust engine's search thinks the play gave up against its best. A play its search didn't explore isn't graded. Losses under 15 points are mostly noise in the engine's own tests, so they grade no lower than Inaccuracy, and only 30 or more is a Blunder. * A Protect or switch gets 10 points back before grading: the engine overprices them by about that much."
+      ? "Cost = win-chance points the Rust engine's search thinks the play gave up against its best. A play its search didn't explore isn't graded. An Inaccuracy costs 3 points or more, a Mistake 7, a Blunder 15."
       : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
   </div>`;
   const pick = turn => {
@@ -1536,8 +1536,7 @@ async function runPlay() {
 
 /* Coach grades: the same limits as the game review (src/engine/review.ts), in each engine's points. */
 const COACH_LIMITS = [['excellent', 0.75], ['good', 2], ['inaccuracy', 4.5], ['mistake', 9], ['blunder', Infinity]];
-const COACH_LIMITS_RUST = [['excellent', 3], ['good', 7], ['inaccuracy', 15], ['mistake', 30], ['blunder', Infinity]];
-const DEFENSIVE_PLAY = /: (?:Protect|Detect|Spiky Shield|King's Shield|Baneful Bunker|Silk Trap|Burning Bulwark|Obstruct)\b|: switch to /;
+const COACH_LIMITS_RUST = [['excellent', 0.75], ['good', 2.99], ['inaccuracy', 6.99], ['mistake', 14.99], ['blunder', Infinity]];
 const COACH_CREDIT = { best: 1, excellent: 1, good: 0.85, inaccuracy: 0.55, mistake: 0.25, blunder: 0 };
 /** Grade the play just made against the engine's ranking of the board before it, and keep a running accuracy. */
 function coachGrade(ranking, mine) {
@@ -1547,9 +1546,7 @@ function coachGrade(ranking, mine) {
   if (rank < 0) return `<p class="muted small">No grade: the ${esc(ranking.engine)} didn't rank this play. Its pick: ${esc(rows[0].labels.join(' / '))}.</p>`;
   const regret = Math.max(0, Math.round((rows[0].value - rows[rank].value) * 10) / 10);
   const rust = ranking.engine === 'Rust engine';
-  // As in the review: the Rust engine overprices a Protect or switch by about 10 points.
-  const graded = rust && rows[rank].labels.some(l => DEFENSIVE_PLAY.test(l)) ? Math.max(0, regret - 10) : regret;
-  const grade = rank === 0 || regret <= 0.05 ? 'best' : (rust ? COACH_LIMITS_RUST : COACH_LIMITS).find(([, lim]) => graded <= lim)[0];
+  const grade = rank === 0 || regret <= 0.05 ? 'best' : (rust ? COACH_LIMITS_RUST : COACH_LIMITS).find(([, lim]) => regret <= lim)[0];
   (S.coachTally ||= []).push(COACH_CREDIT[grade]);
   const acc = Math.round(S.coachTally.reduce((a, b) => a + b, 0) / S.coachTally.length * 100);
   const g = GRADES[grade];
