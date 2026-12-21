@@ -1,0 +1,170 @@
+|t:|1797871391
+|gametype|doubles
+|player|p1|Opponent|169|1743
+|player|p2|Stockvishy|266|1596
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797871400
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|1
+|
+|t:|1797871405
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Sneasler|19/187
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Sneasler
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1797871407
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1797871409
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|73/100
+|cant|p1b: Sneasler|flinch
+|move|p2b: Garchomp|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|2/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Rillaboom|201/204
+|-damage|p2b: Garchomp|177/183
+|
+|-heal|p1b: Sneasler|78/100|[from] Grassy Terrain
+|-heal|p1a: Regidrago|8/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797871413
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom
+|move|p1b: Sneasler|Gunk Shot|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1797871418
+|switch|p1b: Regidrago|Regidrago, L50|8/100
+|turn|4
+|
+|t:|1797871422
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|move|p2b: Garchomp|Power Gem|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Farigiraf|Psyshock|p2b: Garchomp
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|90/183
+|
+|upkeep
+|
+|t:|1797871425
+|switch|p1b: Regidrago|Regidrago, L50|8/100
+|turn|5
+|
+|t:|1797871429
+|move|p2b: Garchomp|Earth Power|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|6
+|
+|t:|1797871432
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Farigiraf|Psyshock|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797871434
+|move|p1a: Farigiraf|Helping Hand|p1: Regidrago|[notarget]
+|-fail|p1a: Farigiraf
+|move|p2b: Garchomp|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|61/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797871436
+|move|p1a: Farigiraf|Psyshock|p2b: Garchomp
+|-damage|p2b: Garchomp|29/183
+|move|p2b: Garchomp|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|25/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|50/100y|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|9
+|
+|t:|1797871438
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|10
+|
+|t:|1797871441
+|move|p2b: Garchomp|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|12/100
+|move|p1a: Farigiraf|Psyshock|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Opponent

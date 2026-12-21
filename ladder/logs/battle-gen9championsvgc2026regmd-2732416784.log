@@ -1,0 +1,174 @@
+|t:|1797871426
+|gametype|doubles
+|player|p1|Opponent|swimmerf-gen4dp|1511
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Chesnaught, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797871450
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797871460
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|56/100
+|move|p2b: Garchomp|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797871473
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1797871478
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Garchomp|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|46/100
+|move|p1b: Heatran|Magma Storm|p2a: Rillaboom|[miss]
+|-miss|p1b: Heatran|p2a: Rillaboom
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|52/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797871493
+|switch|p1b: Tatsugiri|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Garchomp|Earth Power|p1a: Dondozo
+|-damage|p1a: Dondozo|85/100
+|move|p1a: Dondozo|Order Up|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|3/183
+|-boost|p1a: Dondozo|spe|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|18/100
+|-damage|p2a: Rillaboom|154/204|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|24/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|31/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|166/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797871508
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|37/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|43/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|178/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797871516
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dondozo|Wave Crash|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2a: Rillaboom|146/204|[from] Recoil
+|
+|-weather|none
+|-heal|p2a: Rillaboom|158/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797871519
+|switch|p1a: Heatran|Heatran, L50, F|52/100
+|turn|6
+|
+|t:|1797871524
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Tatsugiri|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|48/187
+|-unboost|p1b: Tatsugiri|spa|2
+|move|p2a: Rillaboom|Wood Hammer|p1b: Tatsugiri
+|-enditem|p1b: Tatsugiri|Focus Sash
+|-damage|p1b: Tatsugiri|1/100
+|-damage|p2a: Rillaboom|111/204|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1797871535
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Heatran
+|move|p1b: Tatsugiri|Muddy Water|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Rillaboom|97/204
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p2a: Rillaboom|accuracy|1
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|High Horsepower|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|Stockvishy
