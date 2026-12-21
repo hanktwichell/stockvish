@@ -827,7 +827,8 @@ See the log at the end of this file.
     289-311 engine against engine).
   - Turn 1 is where time pays. Ten times the time on our first move of the game (`t1_rec`, 909 of our turn-1
     positions from the ladder, 16 playouts to the end against the real reply): 300 ms 0.5615, 3 s 0.5793,
-    **+0.0177 [+0.0056, +0.0299]**, three times the endgame tree's gain per decision. The ladder already thinks
-    2 s a move (6 s at team preview), so the open question is 2 s against more: running 2 s against 8 s now. Moves
-    must go 1-3 s after the request, so more turn-1 thinking would have to come from elsewhere: more threads, or
-    searching the 15 possible opponent lead pairs while the opponent is still at team preview (pondering).
+    **+0.0177 [+0.0056, +0.0299]**, three times the endgame tree's gain per decision. But the ladder already thinks
+    2 s a move, and past that it flattens: 2 s 0.5720, 8 s 0.5766, +0.0046 [-0.0054, +0.0146] on the same 909
+    positions. Most of the gain is already in hand by 2 s. Getting more would mean pondering at team preview or
+    more threads per battle; at under half a point of win rate at best, that isn't worth the code or the ladder
+    machine's cores (4, shared by 4-6 battles and the integrator's builds). Not built.
