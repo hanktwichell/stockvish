@@ -1,0 +1,209 @@
+|t:|1797812034
+|gametype|doubles
+|player|p1|Opponent|170|1261
+|player|p2|Stockvishy|101|1305
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797812037
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797812046
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p1a: Archaludon|Dragon Pulse|p2a: Farigiraf
+|-damage|p2a: Farigiraf|151/226
+|move|p2b: Kingambit|Iron Head|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-crit|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797812060
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1797812069
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Farigiraf|Thunderbolt|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|50/100g
+|move|p1a: Archaludon|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|123/210
+|move|p1b: Charizard|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Farigiraf|12/226
+|-damage|p2b: Basculegion|54/210
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|68/226|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797812079
+|move|p2a: Farigiraf|Thunderbolt|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|3/100
+|move|p1a: Archaludon|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Charizard|Heat Wave|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797812079
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1797812087
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Archaludon|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|119/168
+|move|p2a: Dragonite|Heat Wave|p1a: Archaludon|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Archaludon|59/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|65/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797812097
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Archaludon|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|15/168
+|move|p2a: Dragonite|Heat Wave|p1a: Archaludon|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Archaludon|25/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|31/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797812105
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Dragonite|Heat Wave|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-weather|none
+|-heal|p1a: Archaludon|38/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797812107
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|7
+|
+|t:|1797812117
+|move|p2a: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Low Kick|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|94/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797812121
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Pelipper|Hurricane|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|68/100
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|Reflect
+|upkeep
+|turn|9
+|
+|t:|1797812129
+|move|p1b: Pelipper|Hurricane|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|26/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|51/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1797812135
+|move|p1b: Pelipper|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|111/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|14/100
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1797812139
+|move|p2b: Kingambit|Sucker Punch|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|win|Stockvishy

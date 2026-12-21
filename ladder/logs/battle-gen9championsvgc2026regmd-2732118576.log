@@ -1,0 +1,112 @@
+|t:|1797812215
+|gametype|doubles
+|player|p1|Opponent|2|1484
+|player|p2|Stockvishy|101|1346
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797812230
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Tsareena|Tsareena, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797812245
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Tsareena|Helping Hand|p1a: Delphox
+|-singleturn|p1a: Delphox|Helping Hand|[of] p1b: Tsareena
+|move|p1a: Delphox|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797812245
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|2
+|
+|t:|1797812269
+|move|p1a: Delphox|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|70/185
+|move|p2b: Garchomp|Rock Slide|p1a: Delphox|[spread] p1a,p1b
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|21/100
+|-damage|p1b: Tsareena|66/100
+|-damage|p2b: Garchomp|52/185|[from] item: Life Orb
+|cant|p1b: Tsareena|flinch
+|move|p2a: Heatran|Heat Wave|p1a: Delphox|[spread] p1b
+|-miss|p2a: Heatran|p1a: Delphox
+|-supereffective|p1b: Tsareena|1
+|-damage|p1b: Tsareena|0 fnt
+|faint|p1b: Tsareena
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Garchomp|63/185|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797812290
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797812298
+|move|p1a: Delphox|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|92/198
+|move|p2a: Heatran|Flash Cannon|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|104/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797812313
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1797812319
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent

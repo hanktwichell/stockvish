@@ -1,0 +1,187 @@
+|t:|1797811835
+|gametype|doubles
+|player|p1|Opponent|101|1405
+|player|p2|Stockvishy|101|1409
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797811837
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Cursed Body|Trace|[from] ability: Trace|[of] p1a: Froslass
+|turn|1
+|
+|t:|1797811840
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797811842
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Hyper Voice|p1a: Froslass|[spread] p1a,p1b
+|-damage|p1a: Froslass|43/100
+|-damage|p1b: Rillaboom|63/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1b: Rillaboom|35/100|[from] Recoil
+|move|p1a: Froslass|Blizzard|p2b: Indeedee
+|-damage|p2b: Indeedee|73/154
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Indeedee|82/154|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|41/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811842
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797811844
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|72/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regidrago|265/275|[from] Grassy Terrain
+|-heal|p2b: Indeedee|91/154|[from] Grassy Terrain
+|-heal|p1a: Heatran|78/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797811845
+|switch|p1b: Froslass|Froslass-Mega, L50, F|49/100
+|turn|4
+|
+|t:|1797811846
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Froslass|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|34/100
+|-damage|p2a: Regidrago|238/275|[from] item: Life Orb
+|move|p1a: Heatran|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|199/275
+|-damage|p2b: Indeedee|40/154
+|-status|p2a: Regidrago|brn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regidrago|216/275 brn|[from] Grassy Terrain
+|-heal|p2b: Indeedee|49/154|[from] Grassy Terrain
+|-heal|p1a: Heatran|40/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|55/100|[from] Grassy Terrain
+|-damage|p2a: Regidrago|199/275 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797811848
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Froslass|atk|1
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Sneasler
+|-damage|p2a: Regidrago|172/275 brn|[from] item: Life Orb
+|move|p1a: Heatran|Heat Wave|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Regidrago|127/275 brn
+|-damage|p2b: Incineroar|131/172
+|
+|-weather|none
+|-heal|p2a: Regidrago|144/275 brn|[from] Grassy Terrain
+|-heal|p1a: Heatran|46/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|141/172|[from] Grassy Terrain
+|-damage|p2a: Regidrago|127/275 brn|[from] brn
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797811848
+|switch|p1b: Froslass|Froslass-Mega, L50, F|55/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|6
+|
+|t:|1797811849
+|move|p1b: Froslass|Blizzard|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Incineroar|99/172
+|faint|p2a: Regidrago
+|move|p2b: Incineroar|Throat Chop|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797811849
+|switch|p2a: Indeedee|Indeedee-F, L50, F|49/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|7
+|
+|t:|1797811850
+|move|p1a: Heatran|Heat Wave|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|
+|win|Opponent
