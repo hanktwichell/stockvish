@@ -1,0 +1,135 @@
+|t:|1797816678
+|gametype|doubles
+|player|p1|Opponent|102|1278
+|player|p2|Stockvishy|101|1331
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797816683
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797816688
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2b: Rillaboom|140/207|[from] Recoil
+|
+|-heal|p2b: Rillaboom|152/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816689
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1797816692
+|move|p2a: Dragonite|Heat Wave|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Gholdengo|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Gholdengo|30/100
+|-damage|p1b: Incineroar|86/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|-damage|p2b: Rillaboom|135/207|[from] Recoil
+|move|p1b: Incineroar|Darkest Lariat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|44/207
+|
+|-heal|p2b: Rillaboom|56/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816693
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1797816696
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Rillaboom|U-turn|p1b: Incineroar
+|-damage|p1b: Incineroar|78/100
+|
+|t:|1797816699
+|switch|p2b: Milotic|Milotic, L50, M|202/202|[from] U-turn
+|move|p1b: Incineroar|Darkest Lariat|p2b: Milotic
+|-damage|p2b: Milotic|123/202
+|
+|-heal|p2b: Milotic|135/202|[from] Grassy Terrain
+|-heal|p1b: Incineroar|84/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797816701
+|move|p2a: Dragonite|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Milotic|Icy Wind|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|76/100
+|-unboost|p1b: Incineroar|spe|1
+|move|p1b: Incineroar|Darkest Lariat|p2b: Milotic
+|-damage|p2b: Milotic|57/202
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|107/202|[from] item: Sitrus Berry
+|
+|-heal|p2b: Milotic|119/202|[from] Grassy Terrain
+|-heal|p1b: Incineroar|82/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797816703
+|move|p2a: Dragonite|Dragon Pulse|p1b: Incineroar
+|-damage|p1b: Incineroar|36/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|60/100|[from] item: Sitrus Berry
+|move|p2b: Milotic|Scald|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

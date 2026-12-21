@@ -1,0 +1,210 @@
+|t:|1797816840
+|gametype|doubles
+|player|p1|Stockvishy|101|1344
+|player|p2|Opponent|102|1247
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Milotic, L50, M|
+|teampreview|4
+|
+|t:|1797816842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797816846
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Gholdengo|Make It Rain|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Rillaboom|102/207
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|move|p1b: Rillaboom|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|52/100
+|
+|-heal|p2a: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|114/207|[from] Grassy Terrain
+|-heal|p2b: Incineroar|58/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797816849
+|move|p2b: Incineroar|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|152/172
+|cant|p1a: Salamence|flinch
+|move|p2a: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Salamence|97/172
+|-damage|p1b: Rillaboom|63/207
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|86/100|[from] item: Life Orb
+|move|p1b: Rillaboom|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-heal|p2a: Gholdengo|92/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|75/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816850
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1797816854
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Salamence|Draco Meteor|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Salamence
+|-damage|p1a: Salamence|65/172
+|-damage|p2a: Gholdengo|82/100|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|89/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797816857
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Heatran|165/198
+|faint|p1a: Salamence
+|move|p1b: Heatran|Heat Wave|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Sneasler|43/100
+|-damage|p2b: Salamence|77/100
+|
+|-heal|p2a: Sneasler|49/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|177/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816858
+|switch|p1a: Sneasler|Sneasler, L50, M|157/157
+|turn|5
+|
+|t:|1797816861
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Sneasler
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-supereffective|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Heatran|189/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797816862
+|switch|p1a: Rillaboom|Rillaboom, L50, F|75/207
+|switch|p2a: Gholdengo|Gholdengo, L50|89/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1797816864
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|65/100
+|cant|p2b: Salamence|flinch
+|move|p1b: Heatran|Heat Wave|p2b: Salamence|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|41/100
+|
+|-heal|p2a: Gholdengo|95/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|87/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|198/198|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797816865
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Heatran|165/198
+|faint|p1a: Rillaboom
+|move|p2a: Gholdengo|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|70/198
+|-damage|p2a: Gholdengo|85/100|[from] item: Life Orb
+|move|p1b: Heatran|Flash Cannon|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-heal|p2a: Gholdengo|91/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|82/198|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797816866
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Gholdengo|97/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|94/198|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797816867
+|move|p2a: Gholdengo|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Gholdengo|87/100|[from] item: Life Orb
+|
+|win|Opponent

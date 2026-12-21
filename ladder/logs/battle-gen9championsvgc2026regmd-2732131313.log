@@ -1,0 +1,190 @@
+|t:|1797814432
+|gametype|doubles
+|player|p1|Stockvishy|101|1367
+|player|p2|Opponent|gentleman|1466
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1797814434
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797814437
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Basculegion|Wave Crash|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|150/207
+|-damage|p2a: Basculegion|90/100|[from] Recoil
+|move|p1a: Salamence|Draco Meteor|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Regidrago
+|
+|-heal|p2a: Basculegion|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|162/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797814438
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|2
+|
+|t:|1797814441
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|145/207
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p1b: Rillaboom|157/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797814443
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|move|p1b: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|8/100
+|-damage|p1b: Rillaboom|107/207|[from] Recoil
+|move|p2b: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|101/198
+|-status|p1a: Heatran|par
+|move|p2a: Incineroar|Parting Shot|p1a: Heatran
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1a: Heatran|spa|1
+|
+|t:|1797814447
+|switch|p2a: Basculegion|Basculegion, L50, M|96/100|[from] Parting Shot
+|
+|-heal|p1b: Rillaboom|119/207|[from] Grassy Terrain
+|-heal|p2a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2b: Raichu|14/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|113/198 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797814450
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|80/100
+|-damage|p1b: Rillaboom|106/207|[from] Recoil
+|move|p2b: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|5/198 par
+|move|p1a: Heatran|Heat Wave|p2b: Raichu|[spread] p2b
+|-miss|p1a: Heatran|p2a: Incineroar
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-heal|p1b: Rillaboom|118/207|[from] Grassy Terrain
+|-heal|p1a: Heatran|17/198 par|[from] Grassy Terrain
+|-heal|p2a: Incineroar|86/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797814452
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797814454
+|move|p2a: Incineroar|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|94/207
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Heatran|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|50/100y
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|74/100|[from] item: Sitrus Berry
+|
+|-heal|p1a: Heatran|29/198 par|[from] Grassy Terrain
+|-heal|p2a: Incineroar|80/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797814456
+|switch|p1b: Salamence|Salamence-Mega, L50, F|172/172
+|turn|6
+|
+|t:|1797814459
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-damage|p1b: Salamence|32/172
+|move|p1b: Salamence|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|49/100
+|-damage|p2b: Basculegion|50/100g
+|move|p2a: Incineroar|Flare Blitz|p1a: Heatran
+|-start|p1a: Heatran|ability: Flash Fire
+|move|p1a: Heatran|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|25/100
+|-unboost|p2b: Basculegion|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1797814461
+|move|p2b: Basculegion|Last Respects|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Incineroar|19/100
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Incineroar|Flare Blitz|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|-damage|p2a: Incineroar|13/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797814463
+|switch|p1a: Primarina|Primarina, L50, F|187/187
+|turn|8
+|
+|t:|1797814465
+|move|p2a: Incineroar|Helping Hand|p2: Basculegion|[notarget]
+|-fail|p2a: Incineroar
+|move|p1a: Primarina|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Stockvishy

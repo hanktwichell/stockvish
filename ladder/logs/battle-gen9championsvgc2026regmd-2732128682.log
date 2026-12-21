@@ -1,0 +1,175 @@
+|t:|1797813971
+|gametype|doubles
+|player|p1|Stockvishy|101|1365
+|player|p2|Opponent|gentleman|1491
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Blaziken, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797813974
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Blaziken|Blaziken, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1797813976
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|detailschange|p2a: Blaziken|Blaziken-Mega, L50, F
+|-mega|p2a: Blaziken|Blaziken|Blazikenite
+|move|p2a: Blaziken|Detect|p2a: Blaziken
+|-singleturn|p2a: Blaziken|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Blaziken
+|-activate|p2a: Blaziken|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-ability|p2a: Blaziken|Speed Boost|boost
+|-boost|p2a: Blaziken|spe|1
+|upkeep
+|
+|t:|1797813980
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1797813982
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|61/100
+|move|p1b: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|76/100
+|move|p2b: Farigiraf|Psychic|p1a: Dragonite
+|-damage|p1a: Dragonite|145/168
+|-unboost|p1a: Dragonite|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797813984
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|14/100
+|-damage|p2b: Farigiraf|38/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|63/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1a: Dragonite
+|-damage|p1a: Dragonite|63/168
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|171/207
+|
+|upkeep
+|turn|4
+|
+|t:|1797813986
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-crit|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1797813986
+|switch|p2b: Blaziken|Blaziken-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1797813990
+|move|p2b: Blaziken|Detect|p2b: Blaziken
+|-singleturn|p2b: Blaziken|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Dragonite|Dragon Pulse|p2b: Blaziken
+|-activate|p2b: Blaziken|move: Protect
+|
+|-ability|p2b: Blaziken|Speed Boost|boost
+|-boost|p2b: Blaziken|spe|1
+|upkeep
+|
+|t:|1797813990
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797813992
+|move|p2a: Rillaboom|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|43/168
+|cant|p1a: Dragonite|flinch
+|move|p2b: Blaziken|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Blaziken|64/100|[from] Recoil
+|
+|-heal|p2b: Blaziken|70/100|[from] Grassy Terrain
+|-ability|p2b: Blaziken|Speed Boost|boost
+|-boost|p2b: Blaziken|spe|1
+|upkeep
+|
+|t:|1797813992
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1797813994
+|move|p1b: Basculegion|Aqua Jet|p2b: Blaziken
+|-supereffective|p2b: Blaziken|1
+|-damage|p2b: Blaziken|0 fnt
+|faint|p2b: Blaziken
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|40/210
+|move|p1a: Dragonite|Heat Wave|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|44/100
+|
+|-heal|p1b: Basculegion|53/210|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|50/100g|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797813997
+|move|p1b: Basculegion|Aqua Jet|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|38/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Dragonite|Heat Wave|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy

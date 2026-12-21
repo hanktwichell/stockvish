@@ -501,7 +501,9 @@ impl HumanModel {
         let mx = s.iter().cloned().fold(f32::MIN, f32::max);
         let e: Vec<f32> = s.iter().map(|x| (x - mx).exp()).collect();
         let z: f32 = e.iter().sum();
-        (e.iter().map(|x| x / z).collect(), f)
+        let mut q: Vec<f32> = e.iter().map(|x| x / z).collect();
+        stall_shrink(b, p, opts, &mut q);
+        (q, f)
     }
 
     /// The model's probability of each team preview choice of `side` (which two lead, which two follow).
@@ -604,6 +606,51 @@ fn speed_drop(mid: MoveId) -> bool {
     let k = ids();
     [k.m_icywind, k.m_electroweb, k.m_bulldoze, k.m_rocktomb, k.m_scaryface, k.m_thunderwave, k.m_glare, k.m_nuzzle, k.m_mudshot]
         .contains(&mid)
+}
+
+thread_local! {
+    /// The Protect shrink for this thread (a player's own setting), over $VGC_STALL_SHRINK.
+    pub static STALL_SHRINK: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
+}
+
+/// Moves `a` of the model's probability of the slot's stalling moves (Protect and kin) toward the ladder's base rate
+/// for a Pokémon this threatened (10% under a 75% threat, 26% above), keeping their split. Ladder data (Dec 21): the
+/// engine attacked the foes the model gave a low Protect chance, and those protected far more than predicted (33%
+/// against 18%), while over all choices the model was calibrated: the search picks out the model's errors.
+fn stall_shrink(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32]) {
+    let a = STALL_SHRINK.with(|c| c.get()).unwrap_or_else(|| {
+        static A: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
+        *A.get_or_init(|| std::env::var("VGC_STALL_SHRINK").ok().and_then(|x| x.parse().ok()).unwrap_or(0.0))
+    });
+    if a <= 0.0 {
+        return;
+    }
+    let m = b.m(p);
+    let st: Vec<bool> = opts
+        .iter()
+        .map(|o| matches!(*o, SlotChoice::Move { slot, .. } if slot < 4 && dex().mv(m.moves[slot as usize]).stalling))
+        .collect();
+    let ps: f32 = q.iter().zip(&st).filter(|(_, &s)| s).map(|(x, _)| *x).sum();
+    if !st.iter().any(|&s| s) || st.iter().all(|&s| s) {
+        return;
+    }
+    let r = if threatened(b, p) >= 0.75 { 0.26 } else { 0.10 };
+    let t = (1.0 - a) * ps + a * r;
+    let n = st.iter().filter(|&&s| s).count() as f32;
+    for (x, &s) in q.iter_mut().zip(&st) {
+        *x = if s {
+            if ps > 0.0 { *x * t / ps } else { t / n }
+        } else if ps < 1.0 {
+            *x * (1.0 - t) / (1.0 - ps)
+        } else {
+            0.0
+        };
+    }
+}
+
+/// The most any one foe's attack takes of `p`'s HP (capped at 1): what the foes threaten on it.
+pub fn threatened(b: &Battle, p: Pos) -> f32 {
+    b.foes_alive(p).map(|q| best_threat(b, q, p)).fold(0f32, f32::max)
 }
 
 /// Best fraction of `t`'s HP (capped at 1) any of `q`'s attacks takes.

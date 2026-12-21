@@ -124,7 +124,9 @@ class Mon {
   }
   get hpPercent() {
     if (this.fainted) return 0;
-    return this.exact ? Math.max(1, Math.floor(100 * this.hp / this.maxhp)) : this.hp;
+    // Exact HP (our side), or any reading not out of 100: a player's own log read without a perspective (ingest.js
+    // on a downloaded game) shows that player's HP as points, e.g. 130/150.
+    return this.exact || this.maxhp !== 100 ? Math.max(1, Math.floor(100 * this.hp / this.maxhp)) : this.hp;
   }
 }
 

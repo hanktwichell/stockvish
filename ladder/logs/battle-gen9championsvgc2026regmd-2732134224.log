@@ -1,0 +1,215 @@
+|t:|1797814957
+|gametype|doubles
+|player|p1|Stockvishy|101|1374
+|player|p2|Opponent|gentleman|1505
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Venusaur, L50, F|
+|teampreview|4
+|
+|t:|1797814961
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797814964
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|move|p2a: Grimmsnarl|Reflect|p2a: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p2b: Archaludon|Aura Sphere|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|3/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-damage|p2b: Archaludon|69/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797814966
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Grimmsnarl|Light Screen|p2a: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|23/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|5/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797814969
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Grimmsnarl
+|-damage|p2a: Grimmsnarl|55/100
+|-status|p2a: Grimmsnarl|par
+|move|p2b: Archaludon|Snarl|p1b: Ceruledge|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Grimmsnarl|Spirit Break|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797814971
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|4
+|
+|t:|1797814973
+|move|p2a: Grimmsnarl|Parting Shot|p1b: Ceruledge
+|-unboost|p1b: Ceruledge|atk|1
+|-unboost|p1b: Ceruledge|spa|1
+|
+|t:|1797814973
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100|[from] Parting Shot
+|move|p1a: Ninetales|Blizzard|p2b: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|79/100
+|-damage|p2b: Archaludon|7/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Ceruledge|Bitter Blade|p2b: Archaludon
+|-damage|p2b: Archaludon|1/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Flash Cannon|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797814974
+|switch|p1a: Kingambit|Kingambit, L50, M|3/207
+|turn|5
+|
+|t:|1797814977
+|move|p1b: Ceruledge|Bitter Blade|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p2a: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|101/150
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|10/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|34/100|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|
+|t:|1797814977
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|6
+|
+|t:|1797814980
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2b: Charizard|Heat Wave|p1a: Kingambit|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|76/100
+|-heal|p1b: Ceruledge|122/150|[from] drain|[of] p2b: Charizard
+|move|p2a: Farigiraf|Psychic|p1b: Ceruledge
+|-crit|p1b: Ceruledge
+|-damage|p1b: Ceruledge|43/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|80/150|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797814982
+|move|p2b: Charizard|Weather Ball|p1b: Ceruledge
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1b: Ceruledge|120/150|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797814983
+|switch|p2a: Grimmsnarl|Grimmsnarl, L50, M|55/100 par
+|turn|8
+|
+|t:|1797814985
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|42/150
+|move|p1b: Ceruledge|Bitter Blade|p2a: Grimmsnarl
+|-damage|p2a: Grimmsnarl|1/100 par
+|-heal|p1b: Ceruledge|97/150|[from] drain|[of] p2a: Grimmsnarl
+|move|p2a: Grimmsnarl|Spirit Break|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|64/150
+|-unboost|p1b: Ceruledge|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|Reflect
+|upkeep
+|turn|9
+|
+|t:|1797814987
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Grimmsnarl|Reflect|p2a: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Light Screen
+|upkeep
+|turn|10
+|
+|t:|1797814990
+|move|p2a: Grimmsnarl|Light Screen|p2a: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

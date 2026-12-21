@@ -1,0 +1,138 @@
+|t:|1797816495
+|gametype|doubles
+|player|p1|Stockvishy|101|1363
+|player|p2|Opponent|1|1512
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797816497
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797816498
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|136/162
+|cant|p1a: Staraptor|flinch
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|28/100
+|
+|-heal|p2b: Sneasler|34/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797816500
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|115/162|[from] Recoil
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|
+|t:|1797816501
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|3
+|
+|t:|1797816502
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/172
+|-damage|p2b: Basculegion|90/100|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2b: Basculegion|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816504
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|turn|4
+|
+|t:|1797816504
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Gholdengo|78/164
+|faint|p1a: Staraptor
+|
+|-heal|p1b: Gholdengo|88/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816505
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Gholdengo|atk|1
+|turn|5
+|
+|t:|1797816506
+|move|p1b: Gholdengo|Shadow Ball|p2a: Floette
+|-damage|p2a: Floette|72/100
+|-damage|p1b: Gholdengo|72/164|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Opponent

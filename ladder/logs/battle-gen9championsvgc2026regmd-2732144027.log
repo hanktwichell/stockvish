@@ -1,0 +1,135 @@
+|t:|1797816705
+|gametype|doubles
+|player|p1|Stockvishy|101|1348
+|player|p2|Opponent|1|1389
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1797816708
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797816712
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|41/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|45/226
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|101/226|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|69/100|[from] Recoil
+|-damage|p2b: Rillaboom|60/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|19/100
+|
+|-heal|p2a: Basculegion|47/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|115/226|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797816716
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|129/226|[from] Grassy Terrain
+|-heal|p2a: Basculegion|53/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816720
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|3
+|
+|t:|1797816724
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|2/100
+|move|p2a: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|17/226
+|move|p1b: Dragonite|Dragon Pulse|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1a: Farigiraf|31/226|[from] Grassy Terrain
+|-heal|p2a: Basculegion|8/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797816728
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Dragonite|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-heal|p1a: Farigiraf|45/226|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797816733
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1797816735
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p1a: Farigiraf|59/226|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797816739
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1a: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvishy

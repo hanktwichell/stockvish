@@ -1,0 +1,142 @@
+|t:|1797814912
+|gametype|doubles
+|player|p1|Opponent|169|1358
+|player|p2|Stockvishy|101|1372
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797814915
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797814918
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Latias|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|detailschange|p1a: Latias|Latias-Mega, L50, F
+|-mega|p1a: Latias|Latias|Latiasite
+|move|p2b: Sneasler|Fake Out|p1a: Latias
+|-damage|p1a: Latias|88/100
+|cant|p1a: Latias|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2a: Salamence
+|-resisted|p2a: Salamence|2
+|-damage|p2a: Salamence|145/172
+|-damage|p1b: Rillaboom|95/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797814920
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Dire Claw|p1a: Latias
+|-damage|p1a: Latias|52/100
+|move|p2a: Salamence|Draco Meteor|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Latias
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|37/157
+|
+|-heal|p2b: Sneasler|46/157|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797814920
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797814923
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|84/172
+|move|p2a: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Sneasler|46/100
+|-damage|p1b: Heatran|91/100
+|move|p2b: Sneasler|Dire Claw|p1b: Heatran
+|-immune|p1b: Heatran
+|
+|-heal|p1a: Sneasler|52/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|55/157|[from] Grassy Terrain
+|-heal|p1b: Heatran|97/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797814925
+|move|p1a: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|21/172
+|-status|p2a: Salamence|par
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Sneasler|64/157|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797814925
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|5
+|
+|t:|1797814927
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|28/157
+|cant|p2b: Sneasler|flinch
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|61/100
+|
+|-heal|p2b: Sneasler|37/157|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|67/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797814930
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

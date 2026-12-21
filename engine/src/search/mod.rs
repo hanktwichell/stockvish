@@ -320,6 +320,15 @@ impl SearchResult {
 
 /// Value of the position for side 0 after one sample of (c0, c1); with `deep`, the next turn is searched too.
 /// Also returns how many turn simulations it took.
+/// The value for `side` of `ours` against `theirs` this turn, averaged over `k` samples (the next turn's position
+/// by the evaluation): `offeval`'s score of a choice against what the opponent really did.
+pub fn value_pair(b: &Battle, side: usize, ours: Choice, theirs: Choice, k: u32, seed: u64) -> f32 {
+    let mut rng = Xoshiro::new(seed);
+    let (c0, c1) = if side == 0 { (ours, theirs) } else { (theirs, ours) };
+    let v: f32 = (0..k).map(|_| sample_pair(b, c0, c1, &mut rng, false).0).sum::<f32>() / k as f32;
+    if side == 0 { v } else { 1.0 - v }
+}
+
 fn sample_pair(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool) -> (f32, u32) {
     sample_pair_r(b, c0, c1, rng, deep, 0)
 }
@@ -435,6 +444,33 @@ pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
 fn crn_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("VGC_CRN").map(|x| x == "1").unwrap_or(false))
+}
+
+thread_local! {
+    /// A player's own stall bonus (arena spec `sb=X`), over $VGC_STALL_BONUS.
+    pub static STALL_BONUS: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
+}
+
+/// Experiment ($VGC_STALL_BONUS=X): X win-probability points added to every cell of each of our rows, per slot of the
+/// row that uses a stalling move (Protect and kin). Ladder data has the engine protecting at 8% where people do at 21%.
+fn stall_bonus() -> f32 {
+    if let Some(x) = STALL_BONUS.with(|c| c.get()) {
+        return x;
+    }
+    static B: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
+    *B.get_or_init(|| std::env::var("VGC_STALL_BONUS").ok().and_then(|x| x.parse().ok()).unwrap_or(0.0))
+}
+
+fn stall_slots(b: &Battle, side: usize, c: &Choice) -> u32 {
+    (0..2)
+        .filter(|&k| match c.slots[k] {
+            SlotChoice::Move { slot, .. } if slot < 4 => {
+                let mi = b.sides[side].active[k] as usize;
+                mi < 6 && dex().mv(b.sides[side].mons[mi].moves[slot as usize]).stalling
+            }
+            _ => false,
+        })
+        .count() as u32
 }
 
 pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchResult {
@@ -599,6 +635,17 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             })
             .collect();
         let mut m = m;
+        let sb = stall_bonus();
+        if sb != 0.0 {
+            for i in 0..rows {
+                let k = stall_slots(b, side, &mine[i]);
+                if k > 0 {
+                    for x in &mut m[i * cols..(i + 1) * cols] {
+                        *x += sb * k as f32;
+                    }
+                }
+            }
+        }
         if lam > 0.0 {
             // the opponent plays the human policy with probability lam: each cell gets lam of that row's value
             // against it

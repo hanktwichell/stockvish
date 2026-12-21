@@ -1,0 +1,165 @@
+|t:|1797818234
+|gametype|doubles
+|player|p1|Opponent|medium|1168
+|player|p2|Stockvishy|101|1337
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797818314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Frosty|Froslass, L50, F|100/100
+|switch|p1b: Willie nelson|Rillaboom, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Willie nelson
+|turn|1
+|
+|t:|1797818323
+|detailschange|p1a: Frosty|Froslass-Mega, L50, F
+|-mega|p1a: Frosty|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Frosty
+|move|p1b: Willie nelson|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Willie nelson
+|move|p1a: Frosty|Aurora Veil|p1a: Frosty
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Kingambit|Iron Head|p1a: Frosty
+|-supereffective|p1a: Frosty|1
+|-damage|p1a: Frosty|33/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Frosty|39/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797818336
+|move|p1a: Frosty|Protect|p1a: Frosty
+|-singleturn|p1a: Frosty|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Frosty
+|-activate|p1a: Frosty|move: Protect
+|move|p2a: Farigiraf|Thunderbolt|p1a: Frosty
+|-activate|p1a: Frosty|move: Protect
+|move|p1b: Willie nelson|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|107/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|119/207|[from] Grassy Terrain
+|-heal|p1a: Frosty|45/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797818390
+|switch|p1a: Oogy boogy|Heatran, L50, F|100/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Oogy boogy
+|-damage|p1a: Oogy boogy|72/100
+|move|p2a: Farigiraf|Psychic|p1b: Willie nelson
+|-damage|p1b: Willie nelson|83/100
+|move|p1b: Willie nelson|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|23/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|35/207|[from] Grassy Terrain
+|-heal|p1a: Oogy boogy|78/100|[from] Grassy Terrain
+|-heal|p1b: Willie nelson|89/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797818413
+|switch|p1b: Slenderwoman|Sneasler, L50, F|100/100
+|-enditem|p1b: Slenderwoman|Grassy Seed
+|-boost|p1b: Slenderwoman|def|1|[from] item: Grassy Seed
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Kingambit|Low Kick|p1a: Oogy boogy
+|-supereffective|p1a: Oogy boogy|1
+|-damage|p1a: Oogy boogy|0 fnt
+|faint|p1a: Oogy boogy
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|47/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797818425
+|switch|p1a: Frosty|Froslass-Mega, L50, F|45/100
+|turn|5
+|
+|t:|1797818430
+|move|p1b: Slenderwoman|Protect|p1b: Slenderwoman
+|-singleturn|p1b: Slenderwoman|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Frosty
+|-supereffective|p1a: Frosty|1
+|-damage|p1a: Frosty|0 fnt
+|faint|p1a: Frosty
+|move|p2a: Farigiraf|Psychic|p1b: Slenderwoman
+|-activate|p1b: Slenderwoman|move: Protect
+|
+|-weather|none
+|-heal|p2b: Kingambit|59/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797818434
+|switch|p1a: Willie nelson|Rillaboom, L50, M|89/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Willie nelson
+|turn|6
+|
+|t:|1797818442
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Slenderwoman|Protect||[still]
+|-fail|p1b: Slenderwoman
+|move|p1a: Willie nelson|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Willie nelson|95/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797818444
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1797818469
+|move|p1b: Slenderwoman|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|123/226
+|-unboost|p1b: Slenderwoman|def|1
+|-unboost|p1b: Slenderwoman|spd|1
+|move|p1a: Willie nelson|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|-damage|p1a: Willie nelson|61/100|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Willie nelson
+|-damage|p1a: Willie nelson|0 fnt
+|faint|p1a: Willie nelson
+|move|p2a: Farigiraf|Psychic|p1b: Slenderwoman
+|-supereffective|p1b: Slenderwoman|2
+|-damage|p1b: Slenderwoman|0 fnt
+|faint|p1b: Slenderwoman
+|
+|win|Stockvishy
