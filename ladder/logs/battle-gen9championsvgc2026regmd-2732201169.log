@@ -1,0 +1,193 @@
+|t:|1797827306
+|gametype|doubles
+|player|p1|Stockvishy|266|1124
+|player|p2|Opponent|101|1099
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Milotic, L50, M|
+|teampreview|4
+|
+|t:|1797827308
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Glimmora|Glimmora, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|turn|1
+|
+|t:|1797827310
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Incineroar|Fake Out|p1b: Ninetales
+|-damage|p1b: Ninetales|136/150
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|cant|p1b: Ninetales|flinch
+|move|p2b: Glimmora|Sludge Bomb|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|-damage|p2b: Glimmora|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797827311
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1797827311
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Staraptor|Close Combat|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p1a: Staraptor|166/189|[from] Spiky Shield|[of] p2b: Glimmora
+|move|p1b: Glimmora|Earth Power|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797827312
+|move|p2b: Glimmora|Spiky Shield||[still]
+|-fail|p2b: Glimmora
+|move|p1a: Staraptor|Close Combat|p2b: Glimmora
+|-damage|p2b: Glimmora|53/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Stockvishy|move: Toxic Spikes
+|move|p1b: Glimmora|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797827312
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-status|p2b: Incineroar|psn
+|-ability|p2b: Incineroar|Intimidate|boost
+|-boost|p1a: Staraptor|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|4
+|
+|t:|1797827313
+|move|p2b: Incineroar|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Staraptor|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|45/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-damage|p1a: Staraptor|143/189|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Staraptor
+|-immune|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Incineroar|87/100 psn|[from] psn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797827314
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|-status|p1b: Raichu|psn
+|turn|5
+|
+|t:|1797827315
+|move|p1b: Raichu|Fake Out|p2a: Garchomp
+|-damage|p2a: Garchomp|37/100
+|-damage|p1b: Raichu|120/137 psn|[from] ability: Rough Skin|[of] p2a: Garchomp
+|cant|p2a: Garchomp|flinch
+|move|p1a: Staraptor|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-damage|p1a: Staraptor|120/189|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|move|p2b: Incineroar|Flare Blitz|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2b: Incineroar|67/100 psn|[from] Recoil
+|
+|-weather|none
+|-damage|p2b: Incineroar|55/100 psn|[from] psn
+|upkeep
+|
+|t:|1797827315
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|6
+|
+|t:|1797827316
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797827316
+|move|p1a: Staraptor|Brave Bird|p2a: Charizard
+|-damage|p2a: Charizard|26/100
+|-damage|p1a: Staraptor|82/189|[from] Recoil
+|move|p2a: Charizard|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|16/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797827317
+|move|p1a: Staraptor|Close Combat|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Charizard
+|
+|win|Stockvishy

@@ -1,0 +1,163 @@
+|t:|1797826934
+|gametype|doubles
+|player|p1|Opponent|miku-ghost|1105
+|player|p2|Stockvishy|266|1139
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797826938
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797826940
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|177/189
+|move|p2b: Raichu|Fake Out|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|88/100
+|cant|p1b: Rillaboom|flinch
+|cant|p2a: Staraptor|flinch
+|
+|-heal|p1b: Rillaboom|94/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797826941
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Staraptor|112/189|[from] Recoil
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|27/100
+|
+|-heal|p1a: Raichu|33/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797826942
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|3
+|
+|t:|1797826943
+|move|p1b: Arcanine|Extreme Speed|p2b: Raichu
+|-damage|p2b: Raichu|62/137
+|move|p1a: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-heal|p1a: Raichu|39/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797826943
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797826944
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Staraptor|94/189|[from] Recoil
+|move|p2b: Glimmora|Earth Power|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|
+|t:|1797826944
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|5
+|
+|t:|1797826948
+|move|p2a: Staraptor|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|15/100
+|move|p1b: Arcanine|Head Smash|p2a: Staraptor
+|-damage|p2a: Staraptor|9/189
+|move|p1a: Primarina|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Glimmora|14/160
+|faint|p2a: Staraptor
+|
+|-heal|p2b: Glimmora|24/160|[from] Grassy Terrain
+|-heal|p1b: Arcanine|6/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|21/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|27/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797826950
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1797826954
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Glimmora|Earth Power|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|27/207
+|move|p2a: Kingambit|Iron Head|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1a: Primarina|33/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797826955
+|move|p2a: Kingambit|Sucker Punch|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p2b: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy

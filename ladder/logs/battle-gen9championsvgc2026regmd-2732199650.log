@@ -1,0 +1,133 @@
+|t:|1797826989
+|gametype|doubles
+|player|p1|Opponent|backpacker|1158
+|player|p2|Stockvishy|266|1092
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Altaria, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797827030
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Altaria|Altaria, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Altaria|atk|1
+|-ability|p1b: Altaria|Cloud Nine
+|turn|1
+|
+|t:|1797827039
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Altaria|Altaria-Mega, L50, M
+|-mega|p1b: Altaria|Altaria|Altarianite
+|move|p1a: Sneasler|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|171/189
+|cant|p2a: Staraptor|flinch
+|move|p2b: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Altaria|1
+|-damage|p1a: Sneasler|52/100
+|-damage|p1b: Altaria|31/100
+|-status|p1a: Sneasler|frz
+|move|p1b: Altaria|Tailwind|p1b: Altaria
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797827073
+|cant|p1a: Sneasler|frz
+|move|p1b: Altaria|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|31/189
+|-damage|p2b: Ninetales|83/150
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|4/189|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1b: Altaria
+|-supereffective|p1b: Altaria|1
+|-damage|p1b: Altaria|0 fnt
+|faint|p1b: Altaria
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797827079
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|turn|3
+|
+|t:|1797827085
+|move|p1b: Incineroar|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Basculegion|Last Respects|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797827085
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797827096
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|33/207
+|-damage|p1b: Incineroar|66/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797827109
+|move|p2a: Kingambit|Sucker Punch|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|38/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|63/100|[from] item: Sitrus Berry
+|move|p2b: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy
