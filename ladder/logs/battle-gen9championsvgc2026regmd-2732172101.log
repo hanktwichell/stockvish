@@ -1,0 +1,147 @@
+|t:|1797821751
+|gametype|doubles
+|player|p1|Stockvishy|266|1606
+|player|p2|Opponent|102|1449
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, F, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1797821756
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797821758
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|87/100
+|cant|p2a: Raichu|flinch
+|move|p1a: Ninetales|Blizzard|p2b: Kommo-o|[spread] p2a,p2b
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2a: Raichu|35/100
+|-damage|p2b: Kommo-o|23/100
+|move|p2b: Kommo-o|Clangorous Soul||[still]
+|-fail|p2b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kommo-o|29/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797821761
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-activate|p2b: Kommo-o|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kommo-o|35/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797821763
+|switch|p2a: Incineroar|Incineroar, L50, M, shiny|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p1b: Raichu|Zap Cannon|p2a: Incineroar
+|-damage|p2a: Incineroar|38/100
+|-status|p2a: Incineroar|par
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|63/100 par|[from] item: Sitrus Berry
+|move|p1a: Ninetales|Blizzard|p2b: Kommo-o|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2a: Incineroar|47/100 par
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821763
+|switch|p2b: Gengar|Gengar, L50, F, shiny|100/100
+|turn|4
+|
+|t:|1797821765
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F, shiny
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2a: Incineroar|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|151/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Raichu|Focus Blast|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Gengar|Sludge Bomb|p1a: Glimmora
+|-resisted|p1a: Glimmora|2
+|-damage|p1a: Glimmora|122/160
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821765
+|switch|p2a: Raichu|Raichu, L50, M|35/100
+|-status|p2a: Raichu|psn
+|turn|5
+|
+|t:|1797821768
+|move|p1b: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Gengar|Sludge Bomb|p1b: Raichu
+|-damage|p1b: Raichu|13/137
+|-status|p1b: Raichu|psn
+|move|p1a: Glimmora|Earth Power|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|27/100
+|
+|-weather|none
+|-damage|p1b: Raichu|0 fnt|[from] psn
+|faint|p1b: Raichu
+|upkeep
+|
+|t:|1797821770
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|6
+|
+|t:|1797821772
+|move|p2b: Gengar|Shadow Ball|p1a: Glimmora
+|-damage|p1a: Glimmora|28/160
+|move|p1a: Glimmora|Earth Power|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|win|Stockvishy

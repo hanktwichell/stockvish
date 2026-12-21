@@ -1,0 +1,144 @@
+|t:|1797821745
+|gametype|doubles
+|player|p1|Stockvishy|266|1606
+|player|p2|Opponent|169|1731
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797821752
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797821761
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Raichu|Zap Cannon|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797821765
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1797821769
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Farigiraf|Psyshock|p1b: Ceruledge
+|-damage|p1b: Ceruledge|87/150
+|move|p2a: Primarina|Moonblast|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|39/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|76/150|[from] item: Sitrus Berry
+|-damage|p2a: Primarina|90/100|[from] item: Life Orb
+|move|p1a: Raichu|Zap Cannon|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797821772
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797821776
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|move|p2b: Farigiraf|Psyshock|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|50/160
+|move|p1b: Ceruledge|Bitter Blade|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|55/100
+|-heal|p1b: Ceruledge|138/150|[from] drain|[of] p2a: Regidrago
+|move|p2a: Regidrago|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|64/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797821778
+|move|p2b: Farigiraf|Psyshock|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|29/100
+|-heal|p1b: Ceruledge|143/150|[from] drain|[of] p2b: Farigiraf
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|54/100|[from] item: Sitrus Berry
+|move|p2a: Regidrago|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|67/150
+|-unboost|p1b: Ceruledge|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797821781
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|5
+|
+|t:|1797821783
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Farigiraf|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797821786
+|move|p1a: Ninetales|Freeze-Dry|p2b: Farigiraf
+|-damage|p2b: Farigiraf|29/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-heal|p1b: Ceruledge|100/150|[from] drain|[of] p2b: Farigiraf
+|faint|p2b: Farigiraf
+|
+|win|Stockvishy

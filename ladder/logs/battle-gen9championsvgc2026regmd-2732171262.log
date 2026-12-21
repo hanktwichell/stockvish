@@ -1,0 +1,149 @@
+|t:|1797821601
+|gametype|doubles
+|player|p1|Opponent|1|1582
+|player|p2|Stockvishy|266|1596
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797821604
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797821607
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Farigiraf|64/100
+|move|p2b: Glimmora|Earth Power|p1a: Farigiraf
+|-damage|p1a: Farigiraf|36/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|61/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797821610
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Farigiraf|29/100
+|-damage|p1b: Kingambit|82/100
+|move|p2b: Glimmora|Sludge Bomb|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Glimmora
+|-damage|p2b: Glimmora|57/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Kingambit|72/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821611
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-status|p1a: Torkoal|psn
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|3
+|
+|t:|1797821613
+|move|p1b: Kingambit|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|-damage|p1b: Kingambit|62/100|[from] item: Life Orb
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Torkoal|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Torkoal|75/100 psn
+|-damage|p1b: Kingambit|45/100
+|move|p1a: Torkoal|Weather Ball|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Torkoal|63/100 psn|[from] psn
+|upkeep
+|
+|t:|1797821615
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Torkoal|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1797821618
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Torkoal
+|-damage|p1a: Torkoal|47/100 psn
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Torkoal|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|41/189
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Torkoal|35/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797821620
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Torkoal
+|-damage|p1a: Torkoal|16/100 psn
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1b: Kingambit|35/100|[from] item: Life Orb
+|move|p1a: Torkoal|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|74/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|111/150|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Torkoal|3/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797821623
+|move|p1b: Kingambit|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1b: Kingambit|26/100|[from] item: Life Orb
+|
+|win|Opponent

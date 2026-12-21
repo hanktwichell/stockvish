@@ -1,0 +1,151 @@
+|t:|1797821602
+|gametype|doubles
+|player|p1|Stockvishy|266|1573
+|player|p2|Opponent|102|1757
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Farigiraf, L50, M|
+|teampreview|4
+|
+|t:|1797821606
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797821617
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|128/150
+|move|p2a: Staraptor|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|67/160
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|cant|p1a: Ninetales|flinch
+|move|p1b: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|23/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|137/150|[from] Grassy Terrain
+|-heal|p1b: Glimmora|77/160|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|29/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797821625
+|move|p2b: Rillaboom|Grassy Glide|p1a: Ninetales
+|-damage|p1a: Ninetales|74/150
+|move|p2a: Staraptor|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Ninetales
+|move|p1b: Glimmora|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|75/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Glimmora|87/160|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|35/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797821629
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1797821638
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Glimmora|97/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797821638
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-status|p2b: Regidrago|psn
+|turn|4
+|
+|t:|1797821642
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Regidrago
+|-damage|p2b: Regidrago|50/100g psn
+|move|p2b: Regidrago|Dragon Energy|p1b: Glimmora|[spread] p1a
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p1a: Raichu|41/137
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Raichu|49/137|[from] Grassy Terrain
+|-heal|p2b: Regidrago|56/100 psn|[from] Grassy Terrain
+|-heal|p1b: Glimmora|107/160|[from] Grassy Terrain
+|-damage|p2b: Regidrago|44/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797821645
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1b: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|none
+|-heal|p1a: Raichu|57/137|[from] Grassy Terrain
+|-heal|p2b: Regidrago|50/100g psn|[from] Grassy Terrain
+|-heal|p1b: Glimmora|117/160|[from] Grassy Terrain
+|-damage|p2b: Regidrago|37/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797821649
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Regidrago|Protect||[still]
+|-fail|p2b: Regidrago
+|move|p1a: Raichu|Focus Blast|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|Stockvishy

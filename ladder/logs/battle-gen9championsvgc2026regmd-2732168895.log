@@ -1,0 +1,171 @@
+|t:|1797821185
+|gametype|doubles
+|player|p1|Stockvishy|266|1603
+|player|p2|Opponent|102|1672
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797821219
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797821235
+|move|p2b: Sneasler|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|124/150
+|move|p2a: Basculegion|Flip Turn|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|28/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|t:|1797821251
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100|[from] Flip Turn
+|-status|p2a: Incineroar|psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|cant|p1a: Ninetales|flinch
+|move|p1b: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|7/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Incineroar|87/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797821267
+|move|p2a: Incineroar|Fake Out|p1a: Ninetales
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|100/150
+|cant|p1a: Ninetales|flinch
+|move|p2b: Sneasler|Poison Jab|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Glimmora|Power Gem|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Incineroar|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1797821284
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Floette|atk|1
+|-status|p2b: Floette|psn
+|turn|3
+|
+|t:|1797821302
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-status|p2a: Basculegion|psn
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Glimmora|Power Gem|p2a: Basculegion
+|-damage|p2a: Basculegion|50/100g psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Basculegion|38/100 psn|[from] psn
+|-damage|p2b: Floette|87/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797821316
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2a: Basculegion|26/100 psn|[from] Spiky Shield|[of] p1b: Glimmora
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Staraptor|172/189|[from] Recoil
+|move|p2b: Floette|Moonblast|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Floette|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1797821317
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Incineroar|Incineroar, L50, F|75/100 psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Glimmora|atk|1
+|turn|5
+|
+|t:|1797821324
+|move|p2a: Incineroar|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|199/207
+|move|p1b: Glimmora|Sludge Bomb|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|2/100 psn
+|cant|p1a: Kingambit|flinch
+|move|p2b: Floette|Dazzling Gleam|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Kingambit|109/207
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|none
+|-damage|p2b: Floette|0 fnt|[from] psn
+|faint|p2b: Floette
+|-damage|p2a: Incineroar|62/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797821326
+|move|p1a: Kingambit|Iron Head|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|32/100 psn
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|57/100 psn|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Incineroar|39/100 psn|[from] Recoil
+|
+|win|Opponent

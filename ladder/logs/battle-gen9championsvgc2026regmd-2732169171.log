@@ -1,0 +1,188 @@
+|t:|1797821235
+|gametype|doubles
+|player|p1|Stockvishy|266|1641
+|player|p2|Opponent|102|1768
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Farigiraf, L50, M|
+|teampreview|4
+|
+|t:|1797821239
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1797821248
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Primarina|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1b: Glimmora|1
+|-damage|p1a: Ninetales|80/150
+|-damage|p1b: Glimmora|1/160
+|-damage|p2b: Primarina|90/100|[from] item: Life Orb
+|move|p1a: Ninetales|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Staraptor|17/100
+|-damage|p2b: Primarina|73/100
+|-status|p2b: Primarina|frz
+|move|p1b: Glimmora|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821251
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1797821257
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Heatran|Heat Wave|p1b: Glimmora|[spread] 
+|-activate|p1b: Glimmora|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797821263
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Glimmora|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p2b: Heatran|Earth Power|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797821266
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|80/150
+|turn|4
+|
+|t:|1797821270
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|76/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Ceruledge|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-damage|p1a: Ceruledge|29/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|66/150|[from] item: Sitrus Berry
+|move|p2b: Heatran|Flash Cannon|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797821274
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1b: Ninetales|Blizzard|p2b: Heatran|[spread] 
+|-activate|p2a: Regidrago|move: Protect
+|-activate|p2b: Heatran|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797821278
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|17/100
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Heatran
+|-damage|p2b: Heatran|74/100
+|move|p1b: Ninetales|Blizzard|p2b: Heatran|[spread] 
+|-miss|p1b: Ninetales|p2a: Staraptor
+|-miss|p1b: Ninetales|p2b: Heatran
+|move|p2b: Heatran|Flash Cannon|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|upkeep
+|
+|t:|1797821278
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|turn|7
+|
+|t:|1797821282
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Raichu|Focus Blast|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1797821282
+|switch|p2a: Regidrago|Regidrago, L50|76/100
+|turn|8
+|
+|t:|1797821284
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|53/100
+|move|p1b: Raichu|Focus Blast|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Raichu
+|
+|upkeep
+|turn|9
+|
+|t:|1797821287
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Heatran|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|win|Opponent
