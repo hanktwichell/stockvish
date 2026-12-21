@@ -1,0 +1,174 @@
+|t:|1797832213
+|gametype|doubles
+|player|p1|Opponent|1|1555
+|player|p2|Stockvishy|266|1472
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797832216
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797832218
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Sneasler|Close Combat|p2b: Politoed
+|-damage|p2b: Politoed|98/197
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|147/197|[from] item: Sitrus Berry
+|move|p2a: Swampert|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Politoed
+|-damage|p2b: Politoed|23/197
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832219
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1797832221
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p2a: Swampert|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|17/100
+|move|p1a: Basculegion|Flip Turn|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-crit|p2b: Archaludon
+|-damage|p2b: Archaludon|132/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|t:|1797832221
+|switch|p1a: Charizard|Charizard, L50, F|100/100|[from] Flip Turn
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-damage|p2b: Archaludon|44/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|56/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797832224
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Swampert|[spread] p2a
+|-activate|p2b: Archaludon|move: Protect
+|-resisted|p2a: Swampert|1
+|-damage|p2a: Swampert|120/177
+|-status|p2a: Swampert|brn
+|move|p2a: Swampert|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|55/100
+|-damage|p2a: Swampert|95/177 brn|[from] Recoil
+|move|p1b: Kingambit|Low Kick|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|68/197|[from] item: Leftovers
+|-damage|p2a: Swampert|84/177 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797832226
+|switch|p2a: Politoed|Politoed, L50, F|23/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Charizard|Scorching Sands|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832229
+|switch|p2b: Swampert|Swampert-Mega, L50, M|84/177 brn
+|turn|5
+|
+|t:|1797832233
+|move|p1b: Kingambit|Sucker Punch|p2b: Swampert
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|move|p1a: Charizard|Scorching Sands|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832235
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|6
+|
+|t:|1797832237
+|move|p2a: Incineroar|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|42/100
+|cant|p1a: Charizard|flinch
+|move|p1b: Kingambit|Low Kick|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|119/202
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797832239
+|move|p1a: Charizard|Scorching Sands|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|11/202
+|move|p1b: Kingambit|Low Kick|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

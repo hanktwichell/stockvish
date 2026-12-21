@@ -1,0 +1,192 @@
+|t:|1797832227
+|gametype|doubles
+|player|p1|Opponent|102|1439
+|player|p2|Stockvishy|266|1483
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797832265
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797832282
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|move|p1b: Sneasler|Fake Out|p2b: Politoed
+|-crit|p2b: Politoed
+|-damage|p2b: Politoed|163/197
+|move|p1a: Heatran|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|89/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Heatran
+|-damage|p1a: Heatran|49/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|101/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797832295
+|move|p1b: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Archaludon
+|move|p1a: Heatran|Earth Power|p2b: Politoed
+|-damage|p2b: Politoed|105/197
+|move|p2b: Politoed|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832297
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|turn|3
+|
+|t:|1797832309
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|cant|p1b: Sneasler|slp
+|move|p2a: Gengar|Sludge Bomb|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|39/100 slp
+|move|p1a: Heatran|Earth Power|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|17/137
+|move|p2b: Politoed|Weather Ball|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797832312
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797832318
+|move|p1a: Rillaboom|Grassy Glide|p2a: Gengar
+|-resisted|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|cant|p1b: Sneasler|slp
+|move|p2b: Politoed|Weather Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Politoed|117/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797832320
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Politoed|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|5
+|
+|t:|1797832332
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Incineroar|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|92/100
+|move|p1b: Salamence|Draco Meteor|p2a: Incineroar
+|-damage|p2a: Incineroar|69/202
+|-unboost|p1b: Salamence|spa|2
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Politoed|Hypnosis|p1a: Rillaboom
+|-status|p1a: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|none
+|-heal|p1a: Rillaboom|98/100 slp|[from] Grassy Terrain
+|-heal|p2b: Politoed|129/197|[from] Grassy Terrain
+|-heal|p2a: Incineroar|81/202|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797832341
+|move|p1b: Salamence|Hyper Voice|p2b: Politoed|[spread] p2a,p2b
+|-damage|p2a: Incineroar|45/202
+|-damage|p2b: Politoed|96/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|145/197|[from] item: Sitrus Berry
+|cant|p1a: Rillaboom|slp
+|move|p2b: Politoed|Weather Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|90/100 slp
+|move|p2a: Incineroar|Parting Shot|p1a: Rillaboom
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1a: Rillaboom|spa|1
+|
+|-heal|p1a: Rillaboom|96/100 slp|[from] Grassy Terrain
+|-heal|p2b: Politoed|157/197|[from] Grassy Terrain
+|-heal|p2a: Incineroar|57/202|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797832351
+|move|p1b: Salamence|Hyper Voice|p2b: Politoed|[spread] p2a,p2b
+|-damage|p2a: Incineroar|21/202
+|-damage|p2b: Politoed|120/197
+|-curestatus|p1a: Rillaboom|slp|[msg]
+|move|p1a: Rillaboom|Wood Hammer|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|-damage|p1a: Rillaboom|76/100|[from] Recoil
+|move|p2a: Incineroar|Parting Shot|p1a: Rillaboom
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1a: Rillaboom|spa|1
+|
+|-heal|p1a: Rillaboom|82/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|33/202|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797832359
+|move|p1b: Salamence|Draco Meteor|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Incineroar
+|
+|win|Opponent
