@@ -13,10 +13,15 @@
 //! With --score, only the current model's log loss on the choices, and its top-1 accuracy: per Pokémon (the
 //! option it gave the most probability) and per side's turn (the likeliest legal joint choice, when both slots'
 //! acts matched).
+//! In --score mode also the model's calibration on stalling moves (Protect and kin): the probability it gave them
+//! against how often they were chosen, in bins of that probability.
+//! With LOGACTS_SIDES=FILE (lines "BATTLE_ID SIDE", SIDE 0 for p1), only those sides' choices: e.g. the ladder
+//! opponents' in our own games.
 //! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
 //! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
 //! probability of each, summed, then `human::PN` pair features) and OUT_PREFIX.pg (decision number, chosen).
 use std::io::{BufRead, Write};
+use vgc::dex::dex;
 use vgc::logmatch::match_act;
 use vgc::position::from_json;
 use vgc::search::human::{model, option_features, pair_features, N, PN};
@@ -45,6 +50,18 @@ fn main() {
         let mut it = x.split(':').map(|y| y.parse::<i64>().unwrap());
         (it.next().unwrap(), it.next().unwrap_or(i64::MAX))
     });
+    let sides_only: Option<std::collections::HashSet<(String, usize)>> = std::env::var("LOGACTS_SIDES").ok().map(|f| {
+        std::fs::read_to_string(f)
+            .unwrap()
+            .lines()
+            .filter_map(|l| {
+                let mut it = l.split_whitespace();
+                Some((it.next()?.to_string(), it.next()?.parse().ok()?))
+            })
+            .collect()
+    });
+    // stall calibration: per bin of the predicted probability, (sum predicted, sum chosen, count)
+    let mut cal = [(0f64, 0f64, 0u64); 10];
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
     let mut ox = std::io::BufWriter::new(std::fs::File::create(format!("{}.x", a[2])).unwrap());
     let mut og = std::io::BufWriter::new(std::fs::File::create(format!("{}.g", a[2])).unwrap());
@@ -92,6 +109,11 @@ fn main() {
             continue;
         }
         for s in 0..2usize {
+            if let Some(so) = &sides_only {
+                if !so.contains(&(g.to_string(), s)) {
+                    continue;
+                }
+            }
             if let Some((lo, hi)) = side_rating {
                 let r = v["rating"].get(s).and_then(|x| x.as_i64()).unwrap_or(0);
                 if r < lo || r >= hi {
@@ -126,6 +148,17 @@ fn main() {
                     ll_n += 1;
                     let am = (0..q.len()).max_by(|&x, &y| q[x].partial_cmp(&q[y]).unwrap()).unwrap();
                     top1 += (am == c) as u64;
+                    let stall = |o: &SlotChoice| match *o {
+                        SlotChoice::Move { slot, .. } if slot < 4 => dex().mv(m.moves[slot as usize]).stalling,
+                        _ => false,
+                    };
+                    if opts.iter().any(|o| stall(o)) {
+                        let ps: f64 = opts.iter().zip(&q).filter(|(o, _)| stall(o)).map(|(_, &x)| x as f64).sum();
+                        let bin = ((ps * 10.0) as usize).min(9);
+                        cal[bin].0 += ps;
+                        cal[bin].1 += stall(&opts[c]) as u64 as f64;
+                        cal[bin].2 += 1;
+                    }
                     matched.push((k, opts, c));
                     continue;
                 }
@@ -207,6 +240,25 @@ fn main() {
             100.0 * joint_top1 as f64 / joint_n.max(1) as f64,
             joint_opts as f64 / joint_n.max(1) as f64
         );
+    }
+    if score {
+        let (tp, ta, tn) = cal.iter().fold((0f64, 0f64, 0u64), |a, c| (a.0 + c.0, a.1 + c.1, a.2 + c.2));
+        eprintln!(
+            "stalling moves, where one was legal: predicted {:.1}%, chosen {:.1}% over {tn} choices",
+            100.0 * tp / tn.max(1) as f64,
+            100.0 * ta / tn.max(1) as f64
+        );
+        for (i, (p, a, n)) in cal.iter().enumerate() {
+            if *n > 0 {
+                eprintln!(
+                    "  predicted {:>3}-{:<3}%: {n:>6} choices, mean predicted {:5.1}%, chosen {:5.1}%",
+                    i * 10,
+                    i * 10 + 10,
+                    100.0 * p / *n as f64,
+                    100.0 * a / *n as f64
+                );
+            }
+        }
     }
     if pairs {
         eprintln!("{}: {pair_decisions} pair decisions ({PN} pair features)", a[1]);

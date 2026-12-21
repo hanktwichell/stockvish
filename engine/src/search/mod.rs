@@ -437,6 +437,33 @@ fn crn_on() -> bool {
     *ON.get_or_init(|| std::env::var("VGC_CRN").map(|x| x == "1").unwrap_or(false))
 }
 
+thread_local! {
+    /// A player's own stall bonus (arena spec `sb=X`), over $VGC_STALL_BONUS.
+    pub static STALL_BONUS: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
+}
+
+/// Experiment ($VGC_STALL_BONUS=X): X win-probability points added to every cell of each of our rows, per slot of the
+/// row that uses a stalling move (Protect and kin). Ladder data has the engine protecting at 8% where people do at 21%.
+fn stall_bonus() -> f32 {
+    if let Some(x) = STALL_BONUS.with(|c| c.get()) {
+        return x;
+    }
+    static B: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
+    *B.get_or_init(|| std::env::var("VGC_STALL_BONUS").ok().and_then(|x| x.parse().ok()).unwrap_or(0.0))
+}
+
+fn stall_slots(b: &Battle, side: usize, c: &Choice) -> u32 {
+    (0..2)
+        .filter(|&k| match c.slots[k] {
+            SlotChoice::Move { slot, .. } if slot < 4 => {
+                let mi = b.sides[side].active[k] as usize;
+                mi < 6 && dex().mv(b.sides[side].mons[mi].moves[slot as usize]).stalling
+            }
+            _ => false,
+        })
+        .count() as u32
+}
+
 pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchResult {
     search_multi_with(dets, side, p, &[])
 }
@@ -599,6 +626,17 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             })
             .collect();
         let mut m = m;
+        let sb = stall_bonus();
+        if sb != 0.0 {
+            for i in 0..rows {
+                let k = stall_slots(b, side, &mine[i]);
+                if k > 0 {
+                    for x in &mut m[i * cols..(i + 1) * cols] {
+                        *x += sb * k as f32;
+                    }
+                }
+            }
+        }
         if lam > 0.0 {
             // the opponent plays the human policy with probability lam: each cell gets lam of that row's value
             // against it
