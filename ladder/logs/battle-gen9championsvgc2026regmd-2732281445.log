@@ -1,0 +1,165 @@
+|t:|1797846812
+|gametype|doubles
+|player|p1|Opponent|169|1377
+|player|p2|Stockvishy|266|1477
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797846842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797846853
+|move|p1a: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|180/204
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|57/205
+|move|p2b: Basculegion|Flip Turn|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|79/100
+|
+|t:|1797846855
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187|[from] Flip Turn
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|
+|-heal|p1b: Basculegion|85/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797846866
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|55/100
+|-damage|p2a: Rillaboom|167/204|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|10/100
+|move|p1a: Rillaboom|U-turn|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|87/204
+|
+|t:|1797846866
+|switch|p1a: Basculegion|Basculegion, L50, M|85/100|[from] U-turn
+|
+|-heal|p1a: Basculegion|91/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|61/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|99/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797846877
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Garchomp|Draco Meteor|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2a: Rillaboom|111/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797846878
+|switch|p1a: Rillaboom|Rillaboom, L50, M|10/100
+|turn|4
+|
+|t:|1797846888
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|87/204
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Garchomp|Earth Power|p2b: Floette
+|-damage|p2b: Floette|120/173
+|
+|-heal|p1a: Rillaboom|15/100|[from] Grassy Terrain
+|-heal|p2b: Floette|130/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|99/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797846899
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|139/187
+|move|p2b: Floette|Dazzling Gleam|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Sneasler|150/187|[from] Grassy Terrain
+|-heal|p2b: Floette|140/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797846899
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|6
+|
+|t:|1797846910
+|move|p1b: Garchomp|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|4/187
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Floette|106/173
+|faint|p2a: Sneasler
+|move|p2b: Floette|Dazzling Gleam|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Ninetales|48/100
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797846912
+|switch|p2a: Basculegion|Basculegion, L50, M|57/205
+|turn|7
+|
+|t:|1797846923
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|-damage|p2a: Basculegion|28/205|[from] Recoil
+|
+|win|Stockvishy
