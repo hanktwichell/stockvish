@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where our ladder games are won and lost, turn by turn, by the value network.
 
-    python3 -I tools/turn_gain.py RECORDS.jsonl SIDES.txt GAMES_DIR [--weights W] [--by version|style|team]
+    python3 -I tools/turn_gain.py RECORDS.jsonl SIDES.txt GAMES_DIR [--weights W] [--by version|style|team] [--only VERSION]
 
 RECORDS: `tools/logs/ingest.js` records of filled ladder games (`fill_closed.js`); SIDES: "BATTLE_ID SIDE" lines,
 our side; GAMES_DIR: `ladder/games` (each game's version, player spec and team).
@@ -22,6 +22,7 @@ def main():
     ap.add_argument('records'); ap.add_argument('sides'); ap.add_argument('games')
     ap.add_argument('--weights', default=os.path.join(ROOT, 'data/candidates/vnet_v13.json'))
     ap.add_argument('--by', default='version', choices=['version', 'style', 'team'])
+    ap.add_argument('--only', help='only games of this version (e.g. 1.2)')
     a = ap.parse_args()
     meta = {}
     for f in glob.glob(os.path.join(a.games, '*.json')):
@@ -39,7 +40,7 @@ def main():
     with open(rec, 'w') as out:
         for l in open(a.records):
             d = json.loads(l)
-            if d['g'] not in ours or d['g'] not in meta:
+            if d['g'] not in ours or d['g'] not in meta or (a.only and meta[d['g']]['version'] != a.only):
                 continue
             st = d['state']
             # logfeat skips these; keep the rows aligned
