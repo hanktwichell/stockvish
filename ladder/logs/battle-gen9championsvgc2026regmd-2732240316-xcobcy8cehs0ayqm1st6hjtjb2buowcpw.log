@@ -1,0 +1,220 @@
+|t:|1797836441
+|gametype|doubles
+|player|p1|Opponent|265|1431
+|player|p2|Stockvishy|266|1395
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797836506
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797836512
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Sneasler|Fake Out|p2a: Swampert
+|-damage|p2a: Swampert|152/177
+|cant|p2a: Swampert|flinch
+|move|p1a: Dragapult|Dragon Darts|p2a: Swampert
+|-damage|p2a: Swampert|88/177
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Politoed
+|-damage|p2b: Politoed|128/197
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|99/177|[from] Grassy Terrain
+|-heal|p2b: Politoed|140/197|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797836527
+|move|p2a: Swampert|High Horsepower|p1b: Sneasler|[miss]
+|-miss|p2a: Swampert|p1b: Sneasler
+|move|p1a: Dragapult|Dragon Darts|p2a: Swampert
+|-damage|p2a: Swampert|36/177
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Politoed
+|-damage|p2b: Politoed|74/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|123/197|[from] item: Sitrus Berry
+|move|p1b: Sneasler|Close Combat|p2b: Politoed
+|-damage|p2b: Politoed|21/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Politoed|Hypnosis|p1a: Dragapult
+|-status|p1a: Dragapult|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|47/177|[from] Grassy Terrain
+|-heal|p2b: Politoed|33/197|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797836547
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|move|p1b: Sneasler|Close Combat|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Swampert
+|cant|p1a: Dragapult|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797836549
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|4
+|player|p1|
+|player|p1|Opponent|265|
+|
+|t:|1797836589
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|71/100
+|cant|p1b: Sneasler|flinch
+|-curestatus|p1a: Dragapult|slp|[msg]
+|move|p1a: Dragapult|Dragon Darts|p2a: Rillaboom
+|-damage|p2a: Rillaboom|150/207
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Archaludon
+|-damage|p2b: Archaludon|143/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|155/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|167/197|[from] item: Leftovers
+|-heal|p2a: Rillaboom|162/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797836598
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1797836610
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Dragapult|Dragon Darts|p2a: Rillaboom
+|-damage|p2a: Rillaboom|104/207
+|-anim|p1a: Dragapult|Dragon Darts|p2a: Rillaboom
+|-damage|p2a: Rillaboom|46/207
+|move|p1b: Charizard|Weather Ball|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|move|p2a: Rillaboom|U-turn|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|85/100
+|
+|t:|1797836610
+|switch|p2a: Politoed|Politoed, L50, M|33/197|[from] U-turn
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dragapult|92/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|179/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|191/197|[from] item: Leftovers
+|-heal|p2a: Politoed|45/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797836618
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Dragapult|Dragon Darts|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Archaludon
+|-damage|p2b: Archaludon|152/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Politoed
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Kingambit
+|-damage|p1b: Kingambit|54/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|164/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797836618
+|switch|p2a: Rillaboom|Rillaboom, L50, F|46/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1797836628
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|49/100
+|move|p1a: Dragapult|Dragon Darts|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Archaludon
+|-damage|p2b: Archaludon|136/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Rillaboom
+|move|p2b: Archaludon|Draco Meteor|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1a: Dragapult
+|cant|p1b: Kingambit|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|148/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|160/197|[from] item: Leftovers
+|-heal|p1b: Kingambit|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797836639
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|8
+|
+|t:|1797836646
+|move|p1a: Charizard|Weather Ball|p2b: Archaludon
+|-damage|p2b: Archaludon|21/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Draco Meteor|p1a: Charizard
+|-damage|p1a: Charizard|51/100
+|-unboost|p2b: Archaludon|spa|2
+|move|p1b: Kingambit|Low Kick|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Opponent

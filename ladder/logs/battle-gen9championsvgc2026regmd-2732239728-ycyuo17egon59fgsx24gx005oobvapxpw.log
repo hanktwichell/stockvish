@@ -1,0 +1,195 @@
+|t:|1797836283
+|gametype|doubles
+|player|p1|Opponent|1|1481
+|player|p2|Stockvishy|266|1443
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797836297
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1797836308
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|81/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2a: Archaludon
+|-resisted|p2a: Archaludon|2
+|-damage|p2a: Archaludon|167/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1b: Rillaboom|95/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|87/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|179/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|191/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797836317
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|64/100
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|77/197
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|21/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|33/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|45/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797836322
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1797836328
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Protect|p2b: Rillaboom
+|-singleturn|p2b: Rillaboom|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a
+|-activate|p2b: Rillaboom|move: Protect
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|20/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1b: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797836330
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|turn|4
+|
+|t:|1797836335
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Politoed|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Politoed|142/197
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Politoed|154/197|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797836342
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1b: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|182/207
+|move|p1a: Salamence|Hyper Voice|p2b: Politoed|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|26/207
+|-damage|p2b: Politoed|100/197
+|move|p2b: Politoed|Hypnosis|p1b: Rillaboom|[miss]
+|-miss|p2b: Politoed|p1b: Rillaboom
+|
+|-weather|none
+|-heal|p2a: Rillaboom|38/207|[from] Grassy Terrain
+|-heal|p2b: Politoed|112/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797836347
+|move|p2a: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|88/100
+|move|p1a: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Politoed|51/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|100/197|[from] item: Sitrus Berry
+|faint|p2a: Rillaboom
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Politoed|Hypnosis|p1b: Rillaboom|[miss]
+|-miss|p2b: Politoed|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1797836347
+|switch|p2a: Swampert|Swampert-Mega, L50, F|177/177
+|turn|7
+|
+|t:|1797836355
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|-damage|p1b: Rillaboom|60/100|[from] Recoil
+|move|p2b: Politoed|Hypnosis|p1a: Salamence
+|-status|p1a: Salamence|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|8
+|
+|t:|1797836362
+|cant|p1a: Salamence|slp
+|move|p1b: Rillaboom|Wood Hammer|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|-damage|p1b: Rillaboom|44/100|[from] Recoil
+|
+|win|Opponent

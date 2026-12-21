@@ -1,0 +1,245 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732240883",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T07:03:04.000Z",
+ "version": "1.2",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732240883",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+  "ratingBefore": 1398,
+  "ratingAfter": 1413,
+  "preview": [
+   "Gengar",
+   "Swampert",
+   "Politoed",
+   "Archaludon",
+   "Incineroar",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Swampert",
+   "Politoed",
+   "Archaludon"
+  ],
+  "leads": [
+   "Swampert",
+   "Politoed"
+  ],
+  "revealed": [
+   {
+    "species": "Swampert",
+    "moves": [
+     "High Horsepower"
+    ],
+    "item": "Swampertite",
+    "ability": null,
+    "mega": "Swampert-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Politoed",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Archaludon",
+    "moves": [
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": "Stamina",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1316,
+  "preview": [
+   "Regieleki",
+   "Raichu",
+   "Ninetales-Alola",
+   "Heatran",
+   "Latios",
+   "Kingambit"
+  ],
+  "brought": [
+   "Raichu",
+   "Regieleki",
+   "Latios",
+   "Kingambit"
+  ],
+  "leads": [
+   "Raichu",
+   "Regieleki"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": "Raichunite X",
+    "ability": null,
+    "mega": "Raichu-Mega-X",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Volt Switch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Latios",
+    "moves": [
+     "Aura Sphere"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:pick=max:style=greedy",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2345",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.659",
+    "oppbring {\"mons\":[{\"name\":\"Regieleki\",\"lead\":0.292,\"bring\":0.616},{\"name\":\"Raichu\",\"lead\":0.666,\"bring\":0.977},{\"name\":\"Ninetales-Alola\",\"lead\":0.262,\"bring\":0.769},{\"name\":\"Heatran\",\"lead\":0.215,\"bring\":0.455},{\"name\":\"Latios\",\"lead\":0.294,\"bring\":0.608},{\"name\":\"Kingambit\",\"lead\":0.273,\"bring\":0.574}],\"leads\":[{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.153},{\"lead\":[\"Regieleki\",\"Raichu\"],\"p\":0.146},{\"lead\":[\"Raichu\",\"Latios\"],\"p\":0.138},{\"lead\":[\"Raichu\",\"Ninetales-Alola\"],\"p\":0.126},{\"lead\":[\"Raichu\",\"Heatran\"],\"p\":0.103}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2634",
+     "p": 0.626
+    },
+    {
+     "choice": "team 2345",
+     "p": 0.374
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1 mega, move 4",
+   "engine": true,
+   "info": [
+    "sims 68770 rows 79 cols 46 dets 4 value 0.710 time 2058 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1 mega, move 4",
+     "p": 0.896
+    },
+    {
+     "choice": "move 2 1 mega, move 3 1",
+     "p": 0.103
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.962",
+    "sims 58140 rows 70 cols 34 dets 4 value 0.868 time 2024 human 0.866"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.962",
+    "sims 45325 rows 62 cols 70 dets 4 value 0.842 time 2016 human 0.866"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.719
+    },
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.281
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.962",
+    "sims 66818 rows 70 cols 39 dets 4 value 0.973 time 2021 human 0.866"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 4",
+     "p": 0.792
+    },
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.195
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

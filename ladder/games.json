@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:59:15.764Z",
+ "updated": "2026-12-21T07:09:26.368Z",
  "versions": [
   {
    "version": "1.0",
@@ -135,6 +135,497 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2732241066",
+   "date": "2026-12-21T07:03:53.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1421,
+   "ratingAfter": 1403,
+   "oppRating": 1460,
+   "ourBrought": [
+    "Swampert",
+    "Politoed",
+    "Archaludon",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Gengar",
+    "Raichu",
+    "Kommo-o",
+    "Rillaboom",
+    "Incineroar",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Gengar",
+    "Kommo-o",
+    "Rillaboom",
+    "Raichu"
+   ],
+   "archetype": "Mega Absol Z / Incineroar / Primarina / Raichu",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732241066",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732241066.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732241066.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240883",
+   "date": "2026-12-21T07:03:04.000Z",
+   "result": "win",
+   "turns": 4,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1398,
+   "ratingAfter": 1413,
+   "oppRating": 1316,
+   "ourBrought": [
+    "Swampert",
+    "Politoed",
+    "Archaludon"
+   ],
+   "oppTeam": [
+    "Regieleki",
+    "Raichu",
+    "Ninetales-Alola",
+    "Heatran",
+    "Latios",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Regieleki",
+    "Latios",
+    "Kingambit"
+   ],
+   "archetype": "Mega Raichu Y / Mega Heatran / Latios / Annihilape",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732240883",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240883.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240883.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240717",
+   "date": "2026-12-21T07:02:22.000Z",
+   "result": "win",
+   "turns": 18,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1413,
+   "ratingAfter": 1433,
+   "oppRating": 1411,
+   "ourBrought": [
+    "Archaludon",
+    "Incineroar",
+    "Politoed",
+    "Swampert"
+   ],
+   "oppTeam": [
+    "Raichu",
+    "Rillaboom",
+    "Volcarona",
+    "Incineroar",
+    "Gholdengo",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Rillaboom",
+    "Volcarona",
+    "Incineroar"
+   ],
+   "archetype": "Mega Raichu Y / Garchomp / Gholdengo / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732240717",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240717.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240717.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240681",
+   "date": "2026-12-21T07:02:14.000Z",
+   "result": "loss",
+   "turns": 17,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1424,
+   "ratingAfter": 1398,
+   "oppRating": 1312,
+   "ourBrought": [
+    "Gengar",
+    "Archaludon",
+    "Incineroar",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Garchomp",
+    "Gholdengo",
+    "Archaludon",
+    "Pelipper",
+    "Grimmsnarl"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Grimmsnarl",
+    "Archaludon",
+    "Pelipper"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732240681",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240681.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240681.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240550-o7wtrsvfpxbas0evv49qjs456wwaftspw",
+   "date": "2026-12-21T07:01:40.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1418,
+   "ratingAfter": 1442,
+   "oppRating": 1486,
+   "ourBrought": [
+    "Swampert",
+    "Incineroar",
+    "Archaludon",
+    "Politoed"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Rillaboom",
+    "Kingambit",
+    "Heatran",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Rillaboom",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240550-o7wtrsvfpxbas0evv49qjs456wwaftspw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240550-o7wtrsvfpxbas0evv49qjs456wwaftspw.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240434-fje5reu00du37ln0ooj606nylueoprqpw",
+   "date": "2026-12-21T07:01:09.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1403,
+   "ratingAfter": 1424,
+   "oppRating": 1424,
+   "ourBrought": [
+    "Archaludon",
+    "Rillaboom",
+    "Politoed",
+    "Swampert"
+   ],
+   "oppTeam": [
+    "Regieleki",
+    "Froslass",
+    "Charizard",
+    "Dondozo",
+    "Tatsugiri",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Regieleki",
+    "Charizard",
+    "Tatsugiri",
+    "Dondozo"
+   ],
+   "archetype": "Mega Tatsugiri-Curly / Mega Froslass / Tatsugiri / Dondozo",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240434-fje5reu00du37ln0ooj606nylueoprqpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240434-fje5reu00du37ln0ooj606nylueoprqpw.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240316-xcobcy8cehs0ayqm1st6hjtjb2buowcpw",
+   "date": "2026-12-21T07:00:41.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1442,
+   "ratingAfter": 1421,
+   "oppRating": 1431,
+   "ourBrought": [
+    "Swampert",
+    "Rillaboom",
+    "Politoed",
+    "Archaludon"
+   ],
+   "oppTeam": [
+    "Kingambit",
+    "Dragapult",
+    "Whimsicott",
+    "Primarina",
+    "Charizard",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Dragapult",
+    "Sneasler",
+    "Charizard",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Aerodactyl / Primarina / Kingambit",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240316-xcobcy8cehs0ayqm1st6hjtjb2buowcpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240316-xcobcy8cehs0ayqm1st6hjtjb2buowcpw.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240196-el8pwsasowo9xtqhnj0wbl0pqbrb13epw",
+   "date": "2026-12-21T07:00:08.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1407,
+   "ratingAfter": 1389,
+   "oppRating": 1445,
+   "ourBrought": [
+    "Swampert",
+    "Politoed",
+    "Archaludon",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Incineroar",
+    "Floette-Eternal",
+    "Rillaboom",
+    "Volcarona",
+    "Raichu",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Incineroar",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Floette / Basculegion / Floette-Eternal / Incineroar",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240196-el8pwsasowo9xtqhnj0wbl0pqbrb13epw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240196-el8pwsasowo9xtqhnj0wbl0pqbrb13epw.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732240050",
+   "date": "2026-12-21T06:59:26.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1378,
+   "ratingAfter": 1407,
+   "oppRating": 1534,
+   "ourBrought": [
+    "Archaludon",
+    "Rillaboom",
+    "Swampert",
+    "Gengar"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Swampert",
+    "Pelipper",
+    "Venusaur",
+    "Grimmsnarl",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Pelipper",
+    "Archaludon",
+    "Grimmsnarl"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732240050",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732240050.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732240050.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732239877",
+   "date": "2026-12-21T06:58:42.000Z",
+   "result": "loss",
+   "turns": 10,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1395,
+   "ratingAfter": 1378,
+   "oppRating": 1447,
+   "ourBrought": [
+    "Archaludon",
+    "Incineroar",
+    "Politoed",
+    "Swampert"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Metagross",
+    "Regidrago",
+    "Sneasler",
+    "Indeedee-F",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Regidrago",
+    "Indeedee-F",
+    "Sneasler"
+   ],
+   "archetype": "Mega Charizard Y / Mega Metagross / Indeedee-F / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732239877",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732239877.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732239877.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732239854",
+   "date": "2026-12-21T06:58:34.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1408,
+   "ratingAfter": 1395,
+   "oppRating": 1529,
+   "ourBrought": [
+    "Gengar",
+    "Rillaboom",
+    "Politoed",
+    "Swampert"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Gholdengo",
+    "Tyranitar",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732239854",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732239854.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732239854.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732239810",
+   "date": "2026-12-21T06:58:24.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1429,
+   "ratingAfter": 1408,
+   "oppRating": 1411,
+   "ourBrought": [
+    "Politoed",
+    "Archaludon",
+    "Swampert",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Gardevoir",
+    "Indeedee-F",
+    "Whimsicott",
+    "Basculegion",
+    "Regidrago"
+   ],
+   "oppBrought": [
+    "Heatran",
+    "Regidrago",
+    "Gardevoir",
+    "Basculegion"
+   ],
+   "archetype": "Mega Metagross / Mega Blaziken / Basculegion / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732239810",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732239810.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732239810.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732239728-ycyuo17egon59fgsx24gx005oobvapxpw",
+   "date": "2026-12-21T06:58:03.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1447,
+   "ratingAfter": 1429,
+   "oppRating": 1481,
+   "ourBrought": [
+    "Politoed",
+    "Rillaboom",
+    "Archaludon",
+    "Swampert"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Rillaboom",
+    "Kingambit",
+    "Heatran",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Rillaboom",
+    "Salamence"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2732239728-ycyuo17egon59fgsx24gx005oobvapxpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732239728-ycyuo17egon59fgsx24gx005oobvapxpw.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2732239631",
    "date": "2026-12-21T06:57:37.000Z",
    "result": "loss",
@@ -247,6 +738,44 @@
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2732239201-sxcy9p5ek9xxxn1yd1ql8wf2ktvq81wpw.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732239201-sxcy9p5ek9xxxn1yd1ql8wf2ktvq81wpw.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732239190",
+   "date": "2026-12-21T06:55:44.000Z",
+   "result": "win",
+   "turns": 26,
+   "version": "1.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1389,
+   "ratingAfter": 1418,
+   "oppRating": 1535,
+   "ourBrought": [
+    "Archaludon",
+    "Rillaboom",
+    "Incineroar",
+    "Gengar"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Swampert",
+    "Pelipper",
+    "Venusaur",
+    "Grimmsnarl",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Grimmsnarl",
+    "Archaludon",
+    "Pelipper"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732239190",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732239190.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732239190.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2732239141",
