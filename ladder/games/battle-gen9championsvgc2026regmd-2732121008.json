@@ -1,0 +1,269 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732121008",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T00:24:04.000Z",
+ "version": "1.2",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732121008",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1390,
+  "ratingAfter": 1416,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu",
+   "Kingambit"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1504,
+  "preview": [
+   "Flamigo",
+   "Gengar",
+   "Primarina",
+   "Farigiraf",
+   "Regidrago",
+   "Incineroar"
+  ],
+  "brought": [
+   "Flamigo",
+   "Regidrago",
+   "Gengar",
+   "Primarina"
+  ],
+  "leads": [
+   "Flamigo",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Flamigo",
+    "moves": [],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:style=aggressive",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1324",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.659",
+    "oppbring {\"mons\":[{\"name\":\"Flamigo\",\"lead\":0.282,\"bring\":0.620},{\"name\":\"Gengar\",\"lead\":0.595,\"bring\":0.815},{\"name\":\"Primarina\",\"lead\":0.157,\"bring\":0.759},{\"name\":\"Farigiraf\",\"lead\":0.349,\"bring\":0.591},{\"name\":\"Regidrago\",\"lead\":0.269,\"bring\":0.606},{\"name\":\"Incineroar\",\"lead\":0.347,\"bring\":0.609}],\"leads\":[{\"lead\":[\"Gengar\",\"Incineroar\"],\"p\":0.181},{\"lead\":[\"Gengar\",\"Farigiraf\"],\"p\":0.126},{\"lead\":[\"Flamigo\",\"Gengar\"],\"p\":0.126},{\"lead\":[\"Gengar\",\"Regidrago\"],\"p\":0.119},{\"lead\":[\"Farigiraf\",\"Incineroar\"],\"p\":0.092}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2614",
+     "p": 0.439
+    },
+    {
+     "choice": "team 1324",
+     "p": 0.353
+    },
+    {
+     "choice": "team 2314",
+     "p": 0.208
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 80050 rows 61 cols 61 dets 4 value 0.855 time 2036 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1 mega",
+     "p": 0.598
+    },
+    {
+     "choice": "move 1, move 1 2 mega",
+     "p": 0.246
+    },
+    {
+     "choice": "move 2 2, move 1 1 mega",
+     "p": 0.155
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 159121 rows 2 cols 2 dets 4 value 0.870 time 2018 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 121638 rows 47 cols 35 dets 4 value 0.902 time 2007 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.775
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.225
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 127816 rows 35 cols 29 dets 4 value 0.949 time 2002 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.964",
+    "sims 127167 rows 47 cols 25 dets 4 value 1.000 time 2005 human 0.867"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.498
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.498
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
