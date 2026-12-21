@@ -387,8 +387,21 @@ fn move_key(name: &str) -> Option<i32> {
     }
 }
 
-/// The model in `data/human_policy.json` (or `$VGC_HUMAN`), loaded once.
+thread_local! {
+    /// A player's own human model for this thread (spec `hm=PATH`, A/B tests in one process), over `model()`'s.
+    pub static MODEL_OVERRIDE: std::cell::Cell<Option<&'static HumanModel>> = const { std::cell::Cell::new(None) };
+}
+
+/// Loads a human model file for a player that brings its own; leaked, as players live for the process.
+pub fn load_model(path: &str) -> Option<&'static HumanModel> {
+    Some(Box::leak(Box::new(HumanModel::load(path)?)))
+}
+
+/// The model in `data/human_policy.json` (or `$VGC_HUMAN`), loaded once; a thread's override first.
 pub fn model() -> Option<&'static HumanModel> {
+    if let Some(m) = MODEL_OVERRIDE.with(|m| m.get()) {
+        return Some(m);
+    }
     static M: OnceLock<Option<HumanModel>> = OnceLock::new();
     M.get_or_init(|| {
         match std::env::var("VGC_HUMAN") {

@@ -16,7 +16,7 @@
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
-//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior). The first setting is the baseline; each
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
@@ -43,10 +43,12 @@ struct Setting {
     deep: Option<f32>,
     /// the tree's prior weight (`tp=X`)
     tp: Option<f32>,
+    /// its own human model (`hm=PATH`)
+    hm: Option<&'static vgc::search::human::HumanModel>,
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, t: 0, ms: None, deep: None, tp: None };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, t: 0, ms: None, deep: None, tp: None, hm: None };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -58,6 +60,8 @@ fn parse(s: &str) -> Setting {
             x.t = v.parse().unwrap();
         } else if let Some(v) = p.strip_prefix("ms=") {
             x.ms = Some(v.parse().unwrap());
+        } else if let Some(v) = p.strip_prefix("hm=") {
+            x.hm = Some(vgc::search::human::load_model(v).expect("human model file"));
         } else if let Some(v) = p.strip_prefix("tp=") {
             x.tp = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("d=") {
@@ -231,6 +235,7 @@ fn main() {
                                     STALL_SHRINK.with(|c| c.set(st.sh));
                                     STALL_BONUS.with(|c| c.set(st.sb));
                                     TREE_PRIOR.with(|c| c.set(st.tp));
+                                    vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                                     let mut p = SearchParams { time_ms: st.ms.unwrap_or(ms), threads: 1, seed, human: st.hp, tree_depth: st.t, ..Default::default() };
                                     if let Some(d) = st.deep {
                                         p.deep = d;
@@ -239,6 +244,7 @@ fn main() {
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));
                                     TREE_PRIOR.with(|c| c.set(None));
+                                    vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     let ours = r.best();
                                     let v = if let Some(&(_, v)) = judged.iter().find(|x| x.0 == ours) {
                                         v
