@@ -825,3 +825,10 @@ See the log at the end of this file.
     One band further up, six or seven Pokémon left (`mid_rec`, 1,621 of our positions, 16 playouts), the tree is no
     better: 0.5034 against 0.5064, -0.0030 [-0.0112, +0.0052]. So the threshold stays at five (`te=6` was also
     289-311 engine against engine).
+  - Turn 1: time pays up to the ladder's 2 s, not past it. Ten times the time on our first move of the game (`t1_rec`, 909 of our turn-1
+    positions from the ladder, 16 playouts to the end against the real reply): 300 ms 0.5615, 3 s 0.5793,
+    **+0.0177 [+0.0056, +0.0299]**, three times the endgame tree's gain per decision. But the ladder already thinks
+    2 s a move, and past that it flattens: 2 s 0.5720, 8 s 0.5766, +0.0046 [-0.0054, +0.0146] on the same 909
+    positions. Most of the gain is already in hand by 2 s. Getting more would mean pondering at team preview or
+    more threads per battle; at under half a point of win rate at best, that isn't worth the code or the ladder
+    machine's cores (4, shared by 4-6 battles and the integrator's builds). Not built.
