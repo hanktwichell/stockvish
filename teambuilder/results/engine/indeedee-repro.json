@@ -1,0 +1,43 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 120,
+ "seed": 1,
+ "against": [
+  "ladder-indeedee-rep"
+ ],
+ "candidates": [
+  "floette-goodstuff",
+  "garchomp-z-floette"
+ ],
+ "seconds": 385,
+ "engineStdout": [
+  "0.767 ±0.076  garchomp-z-floette  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.392 ±0.087  floette-goodstuff  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Garchomp"
+ ],
+ "rows": [
+  {
+   "id": "garchomp-z-floette",
+   "wr": 76.7,
+   "sd": 3.9,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 76.7
+   },
+   "per": {
+    "i03-engine-rebuild": "92/120"
+   }
+  },
+  {
+   "id": "floette-goodstuff",
+   "wr": 39.2,
+   "sd": 4.5,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 39.2
+   },
+   "per": {
+    "i03-engine-rebuild": "47/120"
+   }
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 120,
+ "seed": 2,
+ "against": [
+  "ladder-indeedee-rep"
+ ],
+ "candidates": [
+  "a0-floette",
+  "a1-dpulse",
+  "a2-chople",
+  "a3-dragapult",
+  "a4-gzf"
+ ],
+ "seconds": 914,
+ "engineStdout": [
+  "0.692 ±0.083  a4-gzf  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp",
+  "0.442 ±0.089  a2-chople  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Garchomp",
+  "0.400 ±0.088  a0-floette  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Garchomp",
+  "0.392 ±0.087  a1-dpulse  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Garchomp",
+  "0.217 ±0.074  a3-dragapult  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Dragapult / Garchomp"
+ ],
+ "rows": [
+  {
+   "id": "a4-gzf",
+   "wr": 69.2,
+   "sd": 4.2,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 69.2
+   },
+   "per": {
+    "i03-engine-rebuild": "83/120"
+   }
+  },
+  {
+   "id": "a2-chople",
+   "wr": 44.2,
+   "sd": 4.5,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 44.2
+   },
+   "per": {
+    "i03-engine-rebuild": "53/120"
+   }
+  },
+  {
+   "id": "a0-floette",
+   "wr": 40,
+   "sd": 4.5,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 40
+   },
+   "per": {
+    "i03-engine-rebuild": "48/120"
+   }
+  },
+  {
+   "id": "a1-dpulse",
+   "wr": 39.2,
+   "sd": 4.5,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 39.2
+   },
+   "per": {
+    "i03-engine-rebuild": "47/120"
+   }
+  },
+  {
+   "id": "a3-dragapult",
+   "wr": 21.7,
+   "sd": 3.8,
+   "games": 120,
+   "bySet": {
+    "ladder-indeedee-rep": 21.7
+   },
+   "per": {
+    "i03-engine-rebuild": "26/120"
+   }
+  }
+ ]
+}

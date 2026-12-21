@@ -479,6 +479,8 @@ It leads on every set of lists: gauntlet 68.9, online M-D 62.8, official 61.1 an
 - Dragapult's Shadow Ball OHKOs Mega Gengar and does 98–119% to Sinistcha and 85–101% to Gholdengo. Its Draco Meteor OHKOs Mega Raichu-Y, Mega Garchomp-Z and Mega Salamence.
 - Dragon attacks do nothing to Mega Floette. Dragapult's Shadow Ball does 30–35% to it, so Sneasler's Dire Claw and Rillaboom carry that matchup.
 
+**Against the ladder's Indeedee-F player** (Charizard-Y / Metagross / Life Orb Regidrago / Indeedee-F, 49-26 against our engines): about 73% with the engine at full strength, against about 40% for Floette Goodstuff. It needs Dragon Pulse together with Dragapult or Chople Berry; see `results/engine/indeedee-summary.md`.
+
 **Watch out for:** Fairies and Steel types. Kingambit takes only 21–39% from the Dragon attacks. Farigiraf is immune to Shadow Ball and takes 45–82% from them.
 
 ---
