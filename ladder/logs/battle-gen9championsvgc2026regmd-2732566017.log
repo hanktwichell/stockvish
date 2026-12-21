@@ -1,0 +1,188 @@
+|t:|1797892541
+|gametype|doubles
+|player|p1|Stockvishy|266|1508
+|player|p2|Opponent|scientist-gen4dp|1506
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797892544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|165/165
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797892556
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Tyranitar
+|-status|p2a: Tyranitar|brn
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|155/165|[from] Sandstorm
+|-damage|p1b: Incineroar|162/172|[from] Sandstorm
+|-damage|p2a: Tyranitar|93/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797892567
+|move|p1b: Incineroar|Fake Out|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|89/100 brn
+|move|p2b: Excadrill|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|34/172
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Excadrill
+|-status|p2b: Excadrill|brn
+|cant|p2a: Tyranitar|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|145/165|[from] Sandstorm
+|-damage|p1b: Incineroar|24/172|[from] Sandstorm
+|-damage|p2b: Excadrill|94/100 brn|[from] brn
+|-damage|p2a: Tyranitar|82/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797892579
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Garchomp
+|-damage|p1b: Garchomp|153/183
+|-damage|p2b: Excadrill|81/100 brn|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|135/165|[from] Sandstorm
+|-damage|p2b: Excadrill|75/100 brn|[from] brn
+|-damage|p2a: Tyranitar|76/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797892591
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Garchomp|atk|1
+|switch|p1a: Incineroar|Incineroar, L50, F|24/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Tyranitar|Knock Off|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-enditem|p1a: Incineroar|Chople Berry|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Incineroar
+|move|p1b: Garchomp|Earth Power|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|39/100 brn
+|-unboost|p2a: Tyranitar|spd|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Garchomp|142/183|[from] Sandstorm
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|-damage|p2a: Tyranitar|33/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892596
+|switch|p1a: Dragapult|Dragapult, L50, M|135/165
+|turn|5
+|
+|t:|1797892607
+|switch|p2b: Excadrill|Excadrill, L50, F|75/100 brn
+|move|p2a: Tyranitar|Knock Off|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|5/165
+|-enditem|p1a: Dragapult|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1b: Garchomp|Dragon Pulse|p2a: Tyranitar
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|move|p1a: Dragapult|Draco Meteor|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|36/100 brn
+|-unboost|p1a: Dragapult|spa|2
+|
+|-weather|none
+|-damage|p2b: Excadrill|30/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892608
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|turn|6
+|
+|t:|1797892620
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p1b: Garchomp|Dragon Pulse|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p2b: Excadrill|Iron Head|p1a: Dragapult
+|-activate|p1a: Dragapult|move: Protect
+|
+|-damage|p2b: Excadrill|24/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892620
+|switch|p2a: Staraptor|Staraptor, L50, F|94/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Garchomp|atk|1
+|turn|7
+|
+|t:|1797892632
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Garchomp|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|23/100
+|move|p1a: Dragapult|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1a: Dragapult|spa|2
+|faint|p2a: Staraptor
+|
+|-damage|p2b: Excadrill|18/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797892644
+|move|p1b: Garchomp|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Stockvishy

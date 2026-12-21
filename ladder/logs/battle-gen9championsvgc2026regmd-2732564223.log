@@ -1,0 +1,139 @@
+|t:|1797892265
+|gametype|doubles
+|player|p1|Opponent|265|1370
+|player|p2|Stockvishy|266|1484
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797892268
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Primarina|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797892272
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Incineroar|124/172
+|-damage|p2b: Rillaboom|40/204
+|move|p2a: Incineroar|Throat Chop|p1a: Heatran
+|-damage|p1a: Heatran|70/100
+|-start|p1a: Heatran|Throat Chop|[silent]
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-heal|p2a: Incineroar|134/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|52/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797892273
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|2
+|
+|t:|1797892275
+|move|p2a: Incineroar|Parting Shot|p1a: Primarina
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1a: Primarina|spa|1
+|
+|t:|1797892277
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|94/187
+|-status|p2a: Sneasler|brn
+|-damage|p1b: Incineroar|84/100|[from] Recoil
+|
+|-heal|p2a: Sneasler|105/187 brn|[from] Grassy Terrain
+|-heal|p1b: Incineroar|90/100|[from] Grassy Terrain
+|-damage|p2a: Sneasler|94/187 brn|[from] brn
+|upkeep
+|
+|t:|1797892279
+|switch|p2b: Incineroar|Incineroar, L50, F|134/172
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|3
+|
+|t:|1797892281
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|29/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|53/100|[from] item: Sitrus Berry
+|move|p1a: Froslass|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|6/187 brn
+|move|p2b: Incineroar|Throat Chop|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Incineroar|52/100|[from] Recoil
+|
+|-heal|p2b: Incineroar|144/172|[from] Grassy Terrain
+|-heal|p1b: Incineroar|58/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797892282
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1797892286
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|4/100
+|move|p2b: Incineroar|Flare Blitz|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Incineroar|141/172|[from] Recoil
+|
+|win|Stockvishy

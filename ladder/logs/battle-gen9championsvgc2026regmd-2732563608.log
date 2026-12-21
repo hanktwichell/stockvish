@@ -1,0 +1,175 @@
+|t:|1797892164
+|gametype|doubles
+|player|p1|Stockvishy|266|1510
+|player|p2|Opponent|265|1741
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797892170
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1797892191
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-crit|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|70/100|[from] Recoil
+|
+|-heal|p2a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797892193
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1797892208
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|81/100
+|move|p2a: Whimsicott|Moonblast|p1b: Floette
+|-damage|p1b: Floette|116/173
+|move|p1b: Floette|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|15/100
+|
+|-heal|p2a: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|21/100|[from] Grassy Terrain
+|-heal|p1b: Floette|126/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797892218
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|move|p2b: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|174/204
+|move|p2a: Whimsicott|Encore||[still]
+|-fail|p2a: Whimsicott
+|cant|p1a: Rillaboom|flinch
+|
+|-heal|p2a: Whimsicott|18/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|27/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|186/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797892223
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|111/204
+|-damage|p2b: Rillaboom|14/100|[from] Recoil
+|move|p1b: Dragapult|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|
+|-heal|p2a: Whimsicott|24/100|[from] Grassy Terrain
+|-heal|p1b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|123/204|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797892223
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1797892227
+|switch|p1a: Floette|Floette-Mega, L50, F|126/173
+|-ability|p1a: Floette|Fairy Aura
+|switch|p2b: Basculegion|Basculegion, L50, M|75/100
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2a: Whimsicott|29/100|[from] Grassy Terrain
+|-heal|p1b: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p2b: Basculegion|81/100|[from] Grassy Terrain
+|-heal|p1a: Floette|136/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797892230
+|switch|p1a: Rillaboom|Rillaboom, L50, M|123/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Whimsicott|Moonblast|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Whimsicott|35/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|87/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797892231
+|switch|p1a: Floette|Floette-Mega, L50, F|136/173
+|-ability|p1a: Floette|Fairy Aura
+|turn|7
+|
+|t:|1797892233
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p2a: Whimsicott|41/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|93/100|[from] Grassy Terrain
+|-heal|p1a: Floette|146/173|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797892235
+|move|p2a: Whimsicott|Moonblast|p1a: Floette
+|-damage|p1a: Floette|88/173
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Opponent

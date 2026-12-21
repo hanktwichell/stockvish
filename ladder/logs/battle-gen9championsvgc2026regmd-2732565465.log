@@ -1,0 +1,178 @@
+|t:|1797892458
+|gametype|doubles
+|player|p1|Opponent|265|1351
+|player|p2|Stockvishy|266|1490
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797892490
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797892502
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|105/183
+|move|p2b: Garchomp|Power Gem|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Kingambit
+|-status|p1b: Kingambit|brn
+|
+|-damage|p1b: Kingambit|94/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797892517
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Garchomp|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|54/100
+|move|p2a: Dragapult|Shadow Ball|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|40/165
+|
+|-damage|p1b: Kingambit|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892532
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1797892536
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Garchomp|Earth Power|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-damage|p1b: Kingambit|82/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892538
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1797892551
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Incineroar|Fake Out|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|93/100
+|cant|p1a: Metagross|flinch
+|move|p2b: Garchomp|Earth Power|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|30/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Garchomp
+|-damage|p2b: Garchomp|31/183
+|
+|-damage|p1b: Kingambit|76/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797892559
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Metagross|Stomping Tantrum|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|132/204
+|
+|-heal|p1a: Metagross|36/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|82/100 brn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|144/204|[from] Grassy Terrain
+|-damage|p1b: Kingambit|76/100 brn|[from] brn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797892560
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|31/183
+|turn|6
+|
+|t:|1797892572
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|71/100 brn
+|cant|p1b: Kingambit|flinch
+|move|p2a: Garchomp|Earth Power|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-heal|p1a: Metagross|42/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|156/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|76/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|71/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797892581
+|move|p1b: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p1a: Metagross|Psychic Fangs|p2b: Rillaboom
+|-damage|p2b: Rillaboom|29/204
+|move|p2b: Rillaboom|High Horsepower|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|-heal|p2b: Rillaboom|41/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|76/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|71/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892587
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1797892592
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|11/100
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

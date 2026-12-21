@@ -1,0 +1,141 @@
+|t:|1797892638
+|gametype|doubles
+|player|p1|Opponent|1|1356
+|player|p2|Stockvishy|266|1512
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797892640
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1797892655
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Garchomp|Power Gem|p1a: Staraptor
+|-damage|p1a: Staraptor|62/100
+|move|p2a: Dragapult|Draco Meteor|p1a: Staraptor|[miss]
+|-miss|p2a: Dragapult|p1a: Staraptor
+|move|p1a: Staraptor|Dual Wingbeat|p2a: Dragapult
+|-damage|p2a: Dragapult|111/165
+|-damage|p2a: Dragapult|62/165
+|-hitcount|p2a: Dragapult|2
+|move|p1b: Incineroar|Throat Chop|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1797892657
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1797892673
+|move|p2b: Garchomp|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|45/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|70/100|[from] item: Sitrus Berry
+|move|p1a: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|19/173
+|-damage|p1a: Staraptor|30/100|[from] Recoil
+|move|p2a: Floette|Moonblast|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Incineroar|Parting Shot|p2b: Garchomp
+|-unboost|p2b: Garchomp|atk|1
+|-unboost|p2b: Garchomp|spa|1
+|
+|t:|1797892675
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|
+|-heal|p2a: Floette|29/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797892676
+|switch|p1a: Latias|Latias, L50, F|100/100
+|turn|3
+|
+|t:|1797892692
+|move|p1b: Rillaboom|Fake Out|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Garchomp|Dragon Pulse|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-enditem|p1a: Latias|Haban Berry|[eat]
+|-enditem|p1a: Latias|Haban Berry|[weaken]
+|-damage|p1a: Latias|69/100
+|move|p1a: Latias|Calm Mind|p1a: Latias
+|-boost|p1a: Latias|spa|1
+|-boost|p1a: Latias|spd|1
+|
+|upkeep
+|
+|t:|1797892692
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797892709
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|27/100
+|move|p1a: Latias|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1797892713
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Latias|Mist Ball|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
