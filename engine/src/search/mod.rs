@@ -320,6 +320,15 @@ impl SearchResult {
 
 /// Value of the position for side 0 after one sample of (c0, c1); with `deep`, the next turn is searched too.
 /// Also returns how many turn simulations it took.
+/// The value for `side` of `ours` against `theirs` this turn, averaged over `k` samples (the next turn's position
+/// by the evaluation): `offeval`'s score of a choice against what the opponent really did.
+pub fn value_pair(b: &Battle, side: usize, ours: Choice, theirs: Choice, k: u32, seed: u64) -> f32 {
+    let mut rng = Xoshiro::new(seed);
+    let (c0, c1) = if side == 0 { (ours, theirs) } else { (theirs, ours) };
+    let v: f32 = (0..k).map(|_| sample_pair(b, c0, c1, &mut rng, false).0).sum::<f32>() / k as f32;
+    if side == 0 { v } else { 1.0 - v }
+}
+
 fn sample_pair(b: &Battle, c0: Choice, c1: Choice, rng: &mut Xoshiro, deep: bool) -> (f32, u32) {
     sample_pair_r(b, c0, c1, rng, deep, 0)
 }
