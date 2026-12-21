@@ -1,0 +1,127 @@
+|t:|1797868400
+|gametype|doubles
+|player|p1|Opponent|1|1725
+|player|p2|Stockvishy|266|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797868406
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797868410
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Sneasler|atk|1
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|72/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797868414
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Dragapult|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Sneasler
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868415
+|switch|p1a: Salamence|Salamence, L50, F|72/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Sneasler|atk|1
+|turn|3
+|
+|t:|1797868417
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Basculegion|86/100
+|move|p2a: Dragapult|Draco Meteor|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|cant|p1b: Basculegion|flinch
+|
+|-heal|p2a: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1b: Basculegion|92/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797868420
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|move|p2a: Dragapult|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Salamence
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-heal|p1b: Basculegion|98/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868422
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|5
+|
+|t:|1797868426
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

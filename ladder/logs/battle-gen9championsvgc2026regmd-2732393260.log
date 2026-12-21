@@ -1,0 +1,158 @@
+|t:|1797868022
+|gametype|doubles
+|player|p1|Stockvishy|266|1643
+|player|p2|Opponent|169|1486
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Pawmot, L50, F|
+|teampreview|4
+|
+|t:|1797868035
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Pawmot|Pawmot, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797868037
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Pawmot|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|181/204
+|move|p1b: Dragapult|Shadow Ball|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|16/100
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Gengar|Sludge Bomb|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p2a: Gengar|22/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868039
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797868041
+|move|p1a: Sneasler|Dire Claw|p2b: Pawmot
+|-damage|p2b: Pawmot|24/100
+|move|p1b: Dragapult|Draco Meteor|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2a: Gengar
+|-damage|p1b: Dragapult|143/165|[from] item: Life Orb
+|move|p2b: Pawmot|Double Shock|p1a: Sneasler
+|-damage|p1a: Sneasler|63/187
+|-start|p2b: Pawmot|typechange|???/Fighting|[from] move: Double Shock
+|
+|-heal|p1a: Sneasler|74/187|[from] Grassy Terrain
+|-heal|p1b: Dragapult|153/165|[from] Grassy Terrain
+|-heal|p2b: Pawmot|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868042
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1797868044
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1a: Sneasler|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|76/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Dragapult|Draco Meteor|p2a: Dondozo
+|-damage|p2a: Dondozo|42/100
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|137/165|[from] item: Life Orb
+|move|p2a: Dondozo|Order Up|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-boost|p2a: Dondozo|atk|1
+|
+|-heal|p1a: Sneasler|85/187|[from] Grassy Terrain
+|-heal|p2a: Dondozo|49/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797868044
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1797868046
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Dire Claw|p2a: Dondozo
+|-damage|p2a: Dondozo|38/100
+|move|p1b: Garchomp|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|15/100
+|move|p2a: Dondozo|Wave Crash|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|42/183
+|-damage|p2a: Dondozo|0 fnt|[from] Recoil
+|faint|p2a: Dondozo
+|
+|-heal|p1a: Sneasler|96/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868047
+|switch|p2a: Pawmot|Pawmot, L50, F|30/100
+|turn|5
+|
+|t:|1797868049
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Pawmot|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|17/183
+|cant|p1b: Garchomp|flinch
+|move|p2b: Tatsugiri|Dragon Pulse|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-heal|p1a: Sneasler|107/187|[from] Grassy Terrain
+|-heal|p2a: Pawmot|36/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797868051
+|move|p1a: Sneasler|Dire Claw|p2a: Pawmot
+|-damage|p2a: Pawmot|0 fnt
+|faint|p2a: Pawmot
+|move|p2b: Tatsugiri|Dragon Pulse|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

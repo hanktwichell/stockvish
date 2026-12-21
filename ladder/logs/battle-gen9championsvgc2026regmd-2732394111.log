@@ -1,0 +1,168 @@
+|t:|1797868142
+|gametype|doubles
+|player|p1|Stockvishy|266|1622
+|player|p2|Opponent|265|1907
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1797868147
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797868151
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Incineroar|Throat Chop|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797868155
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|6/100
+|move|p1b: Incineroar|Throat Chop|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|66/100
+|-start|p2a: Sneasler|Throat Chop|[silent]
+|move|p2b: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1797868210
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1797868212
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Sneasler|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|158/187
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Incineroar|137/172|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|85/187
+|
+|-heal|p1a: Sneasler|96/187|[from] Grassy Terrain
+|-heal|p1b: Incineroar|147/172|[from] Grassy Terrain
+|-heal|p2b: Kingambit|12/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868213
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797868215
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|44/187
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Incineroar|Throat Chop|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-start|p2a: Basculegion|Throat Chop|[silent]
+|
+|-heal|p2a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|157/172|[from] Grassy Terrain
+|-heal|p2b: Kingambit|19/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868215
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|turn|5
+|
+|t:|1797868217
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|146/172|[from] Recoil
+|
+|-heal|p2a: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|156/172|[from] Grassy Terrain
+|-end|p2a: Basculegion|Throat Chop|[silent]
+|upkeep
+|
+|t:|1797868217
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|turn|6
+|
+|t:|1797868220
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Incineroar|Throat Chop|p2b: Delphox
+|-activate|p2b: Delphox|move: Protect
+|
+|-heal|p1b: Incineroar|166/172|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797868222
+|move|p2b: Delphox|Protect||[still]
+|-fail|p2b: Delphox
+|move|p1a: Rillaboom|Grassy Glide|p2b: Delphox
+|-resisted|p2b: Delphox|1
+|-damage|p2b: Delphox|74/100
+|move|p1b: Incineroar|Throat Chop|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|
+|win|Stockvishy

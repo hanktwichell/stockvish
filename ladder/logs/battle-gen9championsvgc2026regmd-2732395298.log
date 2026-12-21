@@ -1,0 +1,166 @@
+|t:|1797868317
+|gametype|doubles
+|player|p1|Stockvishy|266|1666
+|player|p2|Opponent|265|1888
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1797868321
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797868326
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Incineroar|Throat Chop|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797868328
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|11/100
+|move|p1b: Incineroar|Throat Chop|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|62/100
+|-start|p2a: Sneasler|Throat Chop|[silent]
+|move|p2b: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1797868330
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|turn|3
+|
+|t:|1797868332
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Dire Claw|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|19/100
+|move|p2a: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|72/204
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|54/187
+|
+|-heal|p2a: Sneasler|25/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|65/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|84/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|17/100|[from] Grassy Terrain
+|-end|p2a: Sneasler|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1797868335
+|move|p1b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Rillaboom|96/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|23/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797868336
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|5
+|
+|t:|1797868338
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Delphox|Heat Wave|p1a: Incineroar|[spread] p1b
+|-miss|p2a: Delphox|p1a: Incineroar
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Incineroar|Throat Chop|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p2b: Kingambit|29/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797868340
+|move|p2a: Delphox|Heat Wave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|121/172
+|move|p1a: Incineroar|Throat Chop|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|10/100
+|-start|p2b: Kingambit|Throat Chop|[silent]
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|5/172
+|
+|-heal|p1a: Incineroar|15/172|[from] Grassy Terrain
+|-heal|p2b: Kingambit|16/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797868342
+|move|p2b: Kingambit|Sucker Punch|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Opponent
