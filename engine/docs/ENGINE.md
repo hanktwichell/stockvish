@@ -870,7 +870,7 @@ See the log at the end of this file.
     the human model playing their side instead, Floette wins 0.85: that player plays like the engine, not like the
     average ladder player the human prior describes. The fix is in the teams (and the bring-four at preview), not
     in the search.
-- Dec 21, the review against real results (v1.3's ladder games, `review ms=600 threads=2 --json`, both sides of
+- Dec 21 (see Dec 22: the turns `review` leaves out make the "won" columns too high), the review against real results (v1.3's ladder games, `review ms=600 threads=2 --json`, both sides of
   every turn). Two samples: the 547 games against opponents rated 1,650 or more (3,817 turns; we won 42.7%), and 436
   against opponents under 1,450 (2,983 turns; we won 68.8%). The engine's win chance at each turn (the review's value
   of the position for our side) against the game's result:
@@ -1068,6 +1068,22 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **where the win chance is off: v1.3.1's 1,401 ladder games of the qualifier so far** (`review --values`, new: each
+  side's win chance before every turn; 300 ms, both teams known; 10,133 turns, 1,395 games; intervals by game).
+  - **`review` alone gives the wrong answer here.** It needs the log to show what we chose, so it leaves out turns where a
+    Pokémon of ours fainted or was stopped before it moved: 2,910 of 10,185, and we won 40% of those games against 59% of
+    the rest. On the reviewed turns alone the engine looks right (-1.4 points ±1.9). The table of Dec 21 below (547 games
+    against 1,650+) has the same fault; its gap against strong players is, if anything, too small.
+  - On every turn: predicted 0.581, won 0.532, **4.9 points too high (±1.8)**: 5 to 6.5 on turns 1 to 6, 2 to 3 from turn 8.
+    So long games aren't a weakness of their own. In the middle (0.5 to 0.8) it's 7 to 11 too high.
+  - By opponent: under 1,500 none or the other way, 1,600 and up 7 to 9 points. The value and the human model stand for an
+    average player.
+  - **By Pokémon, only what shows up twice counts**: the same on 3,839 other ladder games (v1.0 to v1.3, turns 1 and 3, 200 ms;
+    8 points too high overall). Opponents who bring **Indeedee-F: 17 points too high there (±5) and 17 here (±8)**, over at
+    least five different teams, with or without Whimsicott, in the lead or behind; about 7% of games. The rain team of
+    Pelipper, Golisopod, Archaludon, Basculegion and Charizard or Gardevoir: 15 and 16. Golisopod, our Froslass and
+    our Regieleki stood out in one set only. Next: what the evaluation misses with Indeedee (Psychic Terrain, Follow Me,
+    Psychic Seed with Unburden Sneasler).
 - Dec 22, **which two a regular has in the back, from the leads they show** (`bk`, `opp_memory.js` `backs`, `backs` in the
   state; off by default, not in v1.3.2). Until now memory gave each Pokémon's overall rate of being brought, and the
   engine drew the unseen two one after the other from those, so even a pair known at 70% was drawn about 38% of the time.
