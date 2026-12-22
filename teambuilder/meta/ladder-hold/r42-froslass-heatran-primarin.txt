@@ -1,25 +1,15 @@
-# Ladder repeat opponent: Froslass / Heatran / Primarina / Rillaboom / Salamence / Sneasler
-# Rebuilt from 217 ladder games (our record 103-114); 3 of 30 item and move slots filled from usage data, all spreads guessed
+# Ladder repeat opponent: Froslass / Heatran / Primarina / Rillaboom / Sneasler / Staraptor
+# Rebuilt from 30 ladder games (our record 18-12); 2 of 30 item and move slots filled from usage data, all spreads guessed
 
-Salamence @ Salamencite
+Staraptor @ Staraptite
 Ability: Intimidate
 Level: 50
-EVs: 32 HP / 2 Def / 32 Spe
-Timid Nature
-- Hyper Voice
-- Protect
+EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
+Jolly Nature
+- Brave Bird
 - Tailwind
-- Draco Meteor
-
-Sneasler @ White Herb
-Ability: Unburden
-Level: 50
-EVs: 32 Atk / 2 SpD / 32 Spe
-Adamant Nature
-- Close Combat
-- Fake Out
-- Gunk Shot
 - Protect
+- Close Combat
 
 Froslass @ Froslassite
 Ability: Cursed Body
@@ -27,19 +17,29 @@ Level: 50
 EVs: 25 HP / 26 SpD / 15 Spe
 Timid Nature
 - Blizzard
-- Shadow Ball
-- Protect
 - Aurora Veil
+- Protect
+- Shadow Ball
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Adamant Nature
+- Fake Out
+- Close Combat
+- Gunk Shot
+- Protect
 
 Heatran @ Shuca Berry
 Ability: Flash Fire
 Level: 50
 EVs: 32 HP / 32 SpA / 2 SpD
 Modest Nature
-- Heat Wave
 - Earth Power
 - Protect
 - Flash Cannon
+- Heat Wave
 
 Primarina @ Leftovers
 Ability: Liquid Voice
@@ -47,9 +47,9 @@ Level: 50
 EVs: 28 HP / 1 Def / 14 SpA / 23 Spe
 Modest Nature
 - Protect
-- Hyper Voice
 - Moonblast
-- Calm Mind
+- Hyper Voice
+- Haze
 
 Rillaboom @ Assault Vest
 Ability: Grassy Surge
@@ -57,6 +57,6 @@ Level: 50
 EVs: 32 HP / 15 Atk / 19 SpD
 Adamant Nature
 - Fake Out
-- Grassy Glide
 - Wood Hammer
+- Grassy Glide
 - High Horsepower

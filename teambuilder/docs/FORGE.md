@@ -8,7 +8,7 @@ The Engine's `teameval` is the only rating used. The JS simulator in `src/` is n
 
 The proof run below used version 1 (commit `ca3a734e`). It showed where the search was weak, and version 2 changes the defaults:
 
-- **Ladder opponents count.** The fit lists now include `meta/ladder-fit`: 25 of the 49 opponents our accounts met at least 20 times, rebuilt from the ladder logs. The other 24 are in `meta/ladder-hold` and are only reported. Opponents that share 5 or more species are kept on the same side (`scripts/ladder-opponents.py --split`).
+- **Ladder opponents count.** The fit lists now include `meta/ladder-fit`: 26 of the 51 opponents our accounts met at least 20 times, rebuilt from the ladder logs. The other 25 are in `meta/ladder-hold` and are only reported. Opponents that share 5 or more species are kept on the same side (`scripts/ladder-opponents.py --split`).
 - **The strong player has a vote.** The finalists also play 200 strong-setting games each on `ladder-fit` before anything is adopted. The mean of the fast and the strong paired difference has to clear 1.5 sd (it was 1 sd of the fast one alone). The fast player misses some matchups completely, such as the ladder's Indeedee-F team. A strong game counts as four in the budget.
 - **Members from real lists.** Each real list that shares 3 or more species with the team offers its other members with their own sets. This is where Dragapult comes from; usage teammates alone never offered it.
 - **Softer cuts.** Rungs are 72, 144 and 216 games. A candidate within half an sd of the cut stays in, up to half the field.

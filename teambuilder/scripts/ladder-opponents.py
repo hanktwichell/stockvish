@@ -70,8 +70,11 @@ def build(prev, games):
             item = None
         if not item:
             filled += 1
+            # no Choice item or Assault Vest on a set that showed a status move
+            status = any(MOVES[sid(m)].get('category') == 'Status' for m in s['moves'])
             item = next((item_name(i) for i, _ in u.get('items', []) if item_name(i) and item_name(i) not in used_items
-                         and not ITEMS.get(sid(i), {}).get('megaStone')), None)
+                         and not ITEMS.get(sid(i), {}).get('megaStone')
+                         and not (status and (sid(i).startswith('choice') or sid(i) == 'assaultvest'))), None)
         used_items.add(item)
         legal = set((base.get('abilities') or {}).values())
         ability = next((a for a, _ in s['ability'].most_common() if a in legal), None)
@@ -83,6 +86,7 @@ def build(prev, games):
         for m, _ in u.get('moves', []):
             if len(moves) >= 4: break
             n = move_name(m)
+            if MOVES.get(sid(m), {}).get('category') == 'Status' and (sid(item or '').startswith('choice') or sid(item or '') == 'assaultvest'): continue
             if n and n not in moves:
                 moves.append(n); filled += 1
         spread = (u.get('spreads') or [['Hardy:0/0/0/0/0/0']])[0][0]
