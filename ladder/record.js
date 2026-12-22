@@ -232,13 +232,14 @@ function results(games) {
     if (pg.length || pv.circuit) {
       const played = [...new Set(pg.map(g => g.us.team))].sort();
       const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played;
-      const cap = pv.target.unviableLosses, wl = (gs, goal) => { const l = gs.filter(g => g.result === 'loss').length;
+      const own = pv.target.teams || {}, wl = (gs, goal, cap = pv.target.unviableLosses) => { const l = gs.filter(g => g.result === 'loss').length;
         return `${gs.filter(g => g.result === 'win').length}-${l}${goal && cap && l >= cap && gs.length < goal ? ' (unviable)' : ''}`; };
       out.push(`## ${pv.kind === 'pilots' ? 'Pilot campaign' : 'Stockvish Dragonite v' + pv.version + ': play styles'}`, '', `${pv.kind === 'pilots' ? 'The teambuilder\'s six play styles' : 'The engine-backed play styles'} on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +
         `${pv.target.perCell} per team × style pair (${pv.target.perTeam} per team). Each cell is wins-losses.` +
-        (pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before ${pv.target.perCell} is marked unviable and stops being played.` : ''), '');
+        (pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before ${pv.target.perCell} is marked unviable and stops being played.` : '') +
+        Object.entries(own).map(([t, x]) => ` ${t} plays ${x.perCell} per pair instead, unviable at ${x.unviableLosses} losses.`).join(''), '');
       out.push(`| Team | ${styles.join(' | ')} | All |`, `|---|${styles.map(() => '---|').join('')}---|`);
-      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => wl(tg.filter(g => g.arm === s), pv.target.perCell)).join(' | ')} | ${wl(tg)} |`); }
+      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => own[t] ? wl(tg.filter(g => g.arm === s), own[t].perCell, own[t].unviableLosses) : wl(tg.filter(g => g.arm === s), pv.target.perCell)).join(' | ')} | ${wl(tg)} |`); }
       out.push(`| **All** | ${styles.map(s => wl(pg.filter(g => g.arm === s))).join(' | ')} | **${wl(pg)}** |`, ''); } }
   out.push(`## Our teams`, '', 'The engine\'s games with each team (the pilot campaign has its own table above).', '');
   { const by = new Map();

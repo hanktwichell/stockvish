@@ -176,6 +176,7 @@ function pilotTable() {
     const played = [...new Set(pg.map(g => g.team))].sort();
     const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played, goal = pv.target ? pv.target.perCell : 0;
     const cap = pv.target && pv.target.unviableLosses;
+    const own = (pv.target && pv.target.teams) || {};   // teams with their own number of games
     const mean = xs => xs.length ? Math.round(xs.reduce((a, x) => a + x, 0) / xs.length) : null;
     // the first SETTLE games of each team × style pair still carry the rating the pair before it left on the account
     const SETTLE = 50, order = new Map(), settled = new Set();
@@ -185,16 +186,16 @@ function pilotTable() {
     const combo = (gs, g2) => { const e = avgElo(gs.filter(g => settled.has(g)));
       return cell(gs, g2) + (gs.length ? `<div class="small">Elo ${e ?? 'settling'}</div>` : ''); };
     const cell = (gs, g2) => { const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
-      const dead = g2 && cap && l >= cap && gs.length < g2;
+      const lim = gs.length && own[gs[0].team] ? own[gs[0].team].unviableLosses : cap, dead = g2 && lim && l >= lim && gs.length < g2;
       return `${w}-${l}<div class="small">${pct(w, w + l)}${g2 ? ` · ${gs.length}/${g2}` : ''}${dead ? ' · <b>unviable</b>' : ''}</div>`; };
     const eng = pv.kind !== 'pilots';
     const elo = all => { const gs = all.filter(g => settled.has(g)), us = avgElo(gs), opp = mean(gs.map(g => g.oppRating).filter(x => x != null));
       return us == null ? '–' : `${us}${opp == null ? '' : `<div class="small">opp. ${opp}</div>`}`; };
     return `<section class="part"><h2>${eng ? 'Stockvish Dragonite v' + esc(pv.version) + ', engine-backed styles' : 'Pilot campaign, teambuilder styles'}: team × play style</h2>
-      <p class="note">${eng ? 'The six play styles backed by the engine search' : 'The teambuilder\'s six play styles'} playing ${pv.circuit ? `each of the ${pv.circuit.length} teams in its circuit, in the order they play,` : 'each of our teams'} on the ladder: ${pg.length} games so far${pv.target ? `, aiming for about ${pv.target.perCell} per pair (${pv.target.perTeam} per team)` : ''}. Each cell: wins-losses, win rate, games played of the goal, and our average ladder rating (Elo) after the pair's first ${SETTLE} games.${pv.target && pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before its goal is marked unviable and stops being played.` : ''} Those first ${SETTLE} are left out because every pair shares one account and starts from the rating the last one left. Avg Elo is the same average over the team's pairs, with the opponents' average under it. Over 150 games an average can still be off by about 30 points either way.</p>
+      <p class="note">${eng ? 'The six play styles backed by the engine search' : 'The teambuilder\'s six play styles'} playing ${pv.circuit ? `each of the ${pv.circuit.length} teams in its circuit, in the order they play,` : 'each of our teams'} on the ladder: ${pg.length} games so far${pv.target ? `, aiming for about ${pv.target.perCell} per pair (${pv.target.perTeam} per team)` : ''}. ${Object.entries(own).map(([t, x]) => ` ${esc(t)} plays ${x.perCell} per pair instead, unviable at ${x.unviableLosses} losses.`).join('')} Each cell: wins-losses, win rate, games played of the goal, and our average ladder rating (Elo) after the pair's first ${SETTLE} games.${pv.target && pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before its goal is marked unviable and stops being played.` : ''} Those first ${SETTLE} are left out because every pair shares one account and starts from the rating the last one left. Avg Elo is the same average over the team's pairs, with the opponents' average under it. Over 150 games an average can still be off by about 30 points either way.</p>
       <div class="scroll"><table><thead><tr><th>Team</th><th class="num">Avg Elo</th>${styles.map(x => `<th class="num">${esc(x)}</th>`).join('')}<th class="num">All</th></tr></thead><tbody>` +
       teams.map(t => { const tg = pg.filter(g => g.team === t);
-        return `<tr><td>${esc(t)}</td><td class="num">${elo(tg)}</td>${styles.map(x => `<td class="num">${combo(tg.filter(g => g.arm === x), goal)}</td>`).join('')}<td class="num">${cell(tg)}</td></tr>`; }).join('') +
+        return `<tr><td>${esc(t)}</td><td class="num">${elo(tg)}</td>${styles.map(x => `<td class="num">${combo(tg.filter(g => g.arm === x), own[t] ? own[t].perCell : goal)}</td>`).join('')}<td class="num">${cell(tg)}</td></tr>`; }).join('') +
       `<tr><td><b>All</b></td><td class="num">${elo(pg)}</td>${styles.map(x => `<td class="num">${combo(pg.filter(g => g.arm === x))}</td>`).join('')}<td class="num"><b>${cell(pg)}</b></td></tr></tbody></table></div></section>`;
   }).join('');
 }
