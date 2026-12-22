@@ -1,0 +1,111 @@
+|t:|1797910711
+|gametype|doubles
+|player|p1|Opponent|265|1793
+|player|p2|Stockvishy|266|1670
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797910713
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797910716
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Freeze-Dry|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|25/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797910718
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|2
+|
+|t:|1797910720
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Ninetales|Blizzard|p1b: Charizard|[spread] p1a
+|-miss|p2a: Ninetales|p1b: Charizard
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|82/100
+|move|p2b: Staraptor|Brave Bird|p1b: Charizard
+|-damage|p1b: Charizard|48/100
+|-damage|p2b: Staraptor|160/189|[from] Recoil
+|move|p1b: Charizard|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797910720
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797910723
+|move|p2a: Ninetales|Blizzard|p1b: Charizard|[spread] 
+|-miss|p2a: Ninetales|p1a: Kingambit
+|-miss|p2a: Ninetales|p1b: Charizard
+|move|p1b: Charizard|Heat Wave|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Glimmora|100/160
+|faint|p2a: Ninetales
+|move|p2b: Glimmora|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|14/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Glimmora
+|-damage|p2b: Glimmora|22/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797910727
+|move|p1a: Kingambit|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|win|Opponent
