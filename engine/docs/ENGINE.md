@@ -1069,11 +1069,12 @@ See the log at the end of this file.
   | the whole first turn right | 13.1% | **34.2%** |
 
   - It chooses better too. Our turn 1 against their real one (`offeval`, `op=1`, 300 ms, judged by playing on with the
-    quick player), so far 1,549 positions in two separate quarters: **+2.5 points [+1.3, +3.8]** and **+2.0 [+0.7,
-    +3.2]**, with fewer attacks into Protects (22.9% to 19.4%, 20.2% to 16.1%). That is a turn's gain in win chance per
-    game. The refit human model, the last thing to predict moves better, was flat in this test.
+    quick player), 2,968 positions): **+2.5 points of win chance [+1.9,
+    +3.2]**, by quarters of the games +2.5, +2.0, +2.7 and +3.1, each beyond its error, with fewer attacks into Protects
+    (17.7% against 21.5%). That is one turn's gain, once a game. The refit human model, the last thing to predict moves
+    better, gained nothing in the same test over all turns.
   - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68). Later turns
-    repeat less: the same idea lifts turn 2 from 42.9% to 46.7% at best and later ones from 42.2% to 43.5%, by the
+    repeat less: the same idea lifts turn 2 from 42.9% to 47.5% at best and later ones from 42.2% to 43.8%, by the
     choices' counts against the model's expected ones. Not built yet.
   - `op=2` also gives preview's turn-1 look those openings: against leads seen n times, their usual turn 1 with weight
     0.9 n / (n + 1) and best play otherwise. Being checked: whether the look then knows better what leads are worth.
