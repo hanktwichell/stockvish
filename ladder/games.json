@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T08:31:30.142Z",
+ "updated": "2026-12-22T08:32:48.891Z",
  "versions": [
   {
    "version": "1.0",
@@ -73,7 +73,7 @@
   {
    "version": "1.3",
    "start": "2026-12-21T07:12:04Z",
-   "end": null,
+   "end": "2026-12-22T08:32:16Z",
    "accounts": [
     "Stockvishy"
    ],
@@ -98,7 +98,7 @@
    "team": "every team: Mega Floette Goodstuff first, then Mega Floette + Mega Garchomp-Z (Dragapult), then the rest of the 11-team rotation in order, then the Mega Gengar / Incineroar Perish trap (teamfiles order in the ladder notes)",
    "settings": "Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious",
    "evidence": "Engine agent: value net held-out M-D log loss 0.4475 against 0.4496, +17 Elo engine against engine (1,000 games, CI -5 to +38). Human model on held-out ladder games: log loss 1.601 against 1.623, top-1 39.4% against 37.9%. v1.3 models against v1.2's in Showdown's sim: 99-101 (200 games). Endgame search against real ladder replies judged by playouts: +0.0058 a position [+0.0006, +0.0110] on 1,950 endgame positions (about +1 point of win rate against people); te=5 against v1.3 in Showdown's sim 97-103, 0 fallbacks or errors. Local check: 2-0 against the harness heuristic, 14 of 14 decisions from the engine",
-   "notes": "Frozen at b91ef07 (the ladder client carries v1.2's search watchdog and --team-block patches). The owner, 07:11 UTC Dec 21: v1.2 stops, v1.3 starts now; 200 games of every team × style combo, starting with Mega Floette Goodstuff; the two-Mega Garchomp-Z Floette team joins the circuit. A combo that loses 101 games before 200 is marked unviable and dropped.",
+   "notes": "Frozen at b91ef07 (the ladder client carries v1.2's search watchdog and --team-block patches). The owner, 07:11 UTC Dec 21: v1.2 stops, v1.3 starts now; 200 games of every team × style combo, starting with Mega Floette Goodstuff; the two-Mega Garchomp-Z Floette team joins the circuit. A combo that loses 101 games before 200 is marked unviable and dropped. Stopped after The Martyrs (the owner, Dec 22): the qualifier on v1.3.1 replaces the rest of its circuit.",
    "target": {
     "perTeam": 1200,
     "perCell": 200,
@@ -125,7 +125,111 @@
     "Mega Salamence + Kingambit + Arcanine-Hisui",
     "Mega Tyranitar Sand",
     "Mega Gengar + Incineroar Perish Trap (Taoka)"
+   ],
+   "also": [
+    "1.3.1"
    ]
+  },
+  {
+   "version": "1.3.1",
+   "label": "Stockvish Dragonite v1.3.1 (qualifier)",
+   "start": "2026-12-22T08:32:16Z",
+   "end": null,
+   "accounts": [
+    "Stockvishy"
+   ],
+   "engine": "d26eae8",
+   "player": "v1.3 with its position bugs fixed (last move and Encore, guessed Choice locks, Unburden, Supreme Overlord, entry hazards) and refit models",
+   "arms": {
+    "greedy": "style greedy",
+    "lookahead": "style lookahead",
+    "minimax": "style minimax",
+    "aggressive": "style aggressive",
+    "cautious": "style cautious",
+    "erratic": "style erratic"
+   },
+   "pilots": {
+    "greedy": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:pick=max:style=greedy:te=5",
+    "lookahead": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=lookahead:te=5",
+    "minimax": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=minimax:te=5",
+    "aggressive": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=aggressive:te=5",
+    "cautious": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=cautious:te=5",
+    "erratic": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=erratic:te=5"
+   },
+   "team": "16 team and play style pairs, shuffled together",
+   "settings": "Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious",
+   "evidence": "313-287 against v1.3 in Showdown's simulator (52.2%, 95% range 48.2 to 56.1); Team S 59.0% against v1.3's 54.3% on the same 300 matchups. Not proven stronger.",
+   "notes": "The qualifier (the owner, Dec 22): v1.3's five best pairs by performance rating, plus the ten circuit teams v1.3 had not played and Mega Floette Goodstuff with Life Orb Kingambit in place of Mega Garchomp-Z (added by the owner), each on greedy. 100 games each, dealt in rounds of all 16 in random order, with no early stop. The best six go on.",
+   "combos": [
+    {
+     "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Recommended S (ladder Snow)",
+     "arm": "minimax"
+    },
+    {
+     "team": "Recommended S (ladder Snow)",
+     "arm": "cautious"
+    },
+    {
+     "team": "Recommended S (ladder Snow)",
+     "arm": "erratic"
+    },
+    {
+     "team": "Recommended S (ladder Snow)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Team A (run5 built-02)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Team B (run3 built-02)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Team A-Volcarona (run6 built-04)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Froslass + Regieleki Aurora Veil",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Gardevoir + Indeedee Trick Room",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Raichu-Y + Mega Salamence Offense",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Tyranitar Sand",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Floette Goodstuff (Kingambit)",
+     "arm": "greedy"
+    }
+   ],
+   "keep": 6,
+   "target": {
+    "perCell": 100
+   }
   },
   {
    "version": "pilots",
