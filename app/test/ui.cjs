@@ -210,6 +210,7 @@ async function waitForServer() {
     console.log(`  opponent history: ${hist.split('\n').slice(0, 2).join(' · ')}`);
     await page.click('#analyse-preview');
     await page.waitForSelector('#preview-results .notice:has-text("From your notes")', { timeout: 240000 });
+    await page.waitForFunction(() => { const y = document.querySelector('#preview-results').getBoundingClientRect().top; return y >= 0 && y < 200; }, null, { timeout: 5000 });
     console.log(`  preview with history: ${(await page.locator('#preview-results .notice').innerText()).slice(0, 90)}…`);
 
     // 3. Team finder (fast).
@@ -219,6 +220,28 @@ async function waitForServer() {
     const teams = await page.locator('#finder-results .team-card').count();
     assert.ok(teams >= 3, 'team finder returns several teams');
     console.log(`  finder: ${teams} teams, best: ${(await page.locator('#finder-results .team-card .team-strip').first().innerText()).replace(/\n/g, ', ')}`);
+    // Build around your own sets: two kept from the pasted team, one more by name; they lead every team found.
+    await page.locator('[data-keep]').nth(0).click();
+    await page.locator('[data-keep]').nth(1).click();
+    const keptNames = await page.locator('[data-keep][aria-pressed=true]').allInnerTexts();
+    await page.click('#include');
+    await page.keyboard.type('farigiraf,');
+    assert.match(await page.locator('[data-picker=include] .token').innerText(), /Farigiraf/, 'a typed name becomes a chip');
+    await page.click('#exclude');
+    await page.keyboard.type('Notamon');
+    await page.click('#find-teams');
+    await page.waitForSelector('#finder-results .error:has-text("Notamon")');
+    await page.fill('#exclude', '');
+    await page.click('#find-teams');
+    await page.waitForSelector('#finder-results .team-card', { timeout: 300000 });
+    const around = await page.$$eval('#finder-results .team-card', cs => cs.map(c => [...c.querySelectorAll('.mon-chip.fixed')].map(x => x.innerText.trim())));
+    assert.ok(around.length >= 3, `several teams around three fixed Pokémon, got ${around.length}`);
+    for (const t of around) assert.deepEqual(t, [...keptNames.map(x => x.trim()), 'Farigiraf'], 'the fixed Pokémon are on every team');
+    console.log(`  build around: ${around.length} teams with ${around[0].join(', ')}`);
+    await page.locator('[data-keep]').nth(0).click();
+    await page.locator('[data-keep]').nth(1).click();
+    await page.click('[data-drop="Farigiraf"]');
+    assert.equal(await page.locator('.token').count(), 0, 'chips can be removed');
     // Test my team: the Battle Assistant's team against every metagame team, compared with a saved team.
     await page.evaluate(paste => {
       localStorage.setItem('vgc.savedTeams', JSON.stringify([{ name: 'Alt team', paste, format: S.format, at: Date.now() }]));

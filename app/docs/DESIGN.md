@@ -73,6 +73,10 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
 - **Picks in tables are chips.** Each Pokémon is a sprite + name that never splits across lines (`.pk`). The back two are muted, and on a phone their sprites hide and they stack.
 - **Opposing teams are sprite strips.** In the Team Finder cards ("Best into" and "Struggles into") and Test my team's "Every matchup", a team is its six sprites (names on hover), its win rate and its event label ("sampled from usage" when it has none). Six names in a pill were unreadable at a glance. The finder returns the structured `bestVs` / `worstVs` for this; the old `bestMatchups` strings stay for other callers.
 - **Nothing scrolls the page sideways.** Wide tables sit in a `.scroll-x` box. On a phone the matchup heat table keeps its row headers (sprites) pinned while it scrolls.
+- **Every answer scrolls into view:** team preview, the board, best move, the game plan. The button that asks for it can be at the bottom of the window, with the answer below the fold.
+- **Bars start at zero.** Shares (mix, likelihood) run 0-100%. Win chances sit too close together for that, so their bar shows what the play gives up against the best one, full at 15 points (a review's Blunder), with the number beside the win chance.
+- **Name lists are chips.** Team Finder's "Build around" and "Leave out" turn each name into a chip on Enter, a comma, leaving the field or picking a suggestion. A plain comma-separated field got no suggestions after the first name. Unknown names stay in the field and stop the search with a message.
+- **Rare flags live in Effects.** On active cards "Item used up" and "Out 1+ turns" are in the Effects drawer; the closed drawer says when they're set.
 - **Bench cards are compact.** Off the field a Pokémon has no stat changes, no Protect counter and no "first turn", so bench cards show only HP, status, Fainted, Item used and Mega. Moving a Pokémon to the bench clears those (as switching out does). This roughly halves the board's height.
 - **HP sliders are coloured** as in the games: green above half, yellow above a fifth, red below.
 - **Keyboard on the board:** B best move, P play a turn, N next turn, Z back. They do nothing while a field, menu or text box has focus.
@@ -206,7 +210,13 @@ Choices:
   - The metagame is up to half real teams: the most recent tournament top cuts for the regulation (`teambuilder/meta/events`, newest first, no repeats, each Pokémon as its Mega forme when it Mega Evolved in that run). Their Pokémon join the candidate pool even when usage stats rank them low. The rest are sampled by teammate lift. The two kinds alternate, so the simulated games cover both, and results name the event teams ("Tzegu's team (1st)").
   - A pool-wide matchup table feeds a fast fitness score.
   - Several beam searches are each anchored on a different popular Pokémon, so results don't all collapse to one core.
-  - A diversity filter keeps finalists sharing fewer than 4 members. Finalists then play simulated games.
+  - With fixed members (`include` by name, `keep` as exact sets), the beam grows from them, once on its own and once more per popular partner. They come first on every team; when items clash, the newcomers change theirs.
+  - A diversity filter keeps finalists sharing fewer than 4 members. Only the free places count when some are fixed: under 60% of them may match. Counting the fixed ones left a single team for any core of two or more.
+  - Finalists **race** (`race.ts`): all play every metagame team, then the better half plays a longer round, and so on until two are left for the last. An even split spent most games on teams that were clearly out ([measurements](BENCHMARKS.md#team-finder-ranking)).
+    - Game *g* against a metagame team uses the same seed for every finalist, so they share their luck.
+    - The final order is by win rate, each pulled toward the group's average as if by 30 extra games, so 60% over 16 games doesn't outrank 56% over 200. The card shows the plain win rate, its games and its 95% margin.
+    - Single matchups ("Best into", "Struggles into") count the matchup model as two extra games. One or two games alone say 0% or 100%.
+  - The search scores hundreds of thousands of teams, so everything about one Pokémon (moves by role, weaknesses, Pokédex number, teammate rates) is computed once (`traitsOf`, `logLift`), and so are the bring-and-lead bonuses (`optionTraits` in `preview.ts`).
 - **Usage data (`usage.ts`).**
   - Uses the largest-sample month among the 6 most recent, at the highest rating cutoff whose file is at least min(1.5 MB, 50% of the largest).
   - New regulations with no stats yet borrow the previous regulation's stats.

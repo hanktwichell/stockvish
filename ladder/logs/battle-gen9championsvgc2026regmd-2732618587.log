@@ -1,0 +1,183 @@
+|t:|1797901106
+|gametype|doubles
+|player|p1|Opponent|265|1750
+|player|p2|Stockvishy|266|1773
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797901108
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797901111
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|124/150
+|move|p1b: Regidrago|Dragon Energy|p2b: Raichu|[spread] 
+|-activate|p2b: Raichu|move: Protect
+|-immune|p2a: Ninetales
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797901115
+|move|p1b: Regidrago|Dragon Energy|p2b: Raichu|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Sneasler|45/100
+|-damage|p1b: Regidrago|16/100
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797901117
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797901119
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797901121
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|87/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Garchomp
+|-damage|p1b: Garchomp|43/100
+|-damage|p2a: Kingambit|62/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797901123
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Kingambit|37/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|none
+|upkeep
+|
+|t:|1797901124
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|6
+|
+|t:|1797901126
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Charizard|Scorching Sands|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797901128
+|move|p1a: Sneasler|Dire Claw|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|100/150
+|-status|p2b: Ceruledge|psn
+|move|p1b: Charizard|Scorching Sands|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|20/150 psn
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|57/150 psn|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|55/100
+|-heal|p2b: Ceruledge|95/150 psn|[from] drain|[of] p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Ceruledge|77/150 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797901130
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Charizard|Scorching Sands|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Ceruledge|59/150 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1797901132
+|move|p1a: Sneasler|Dire Claw|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|10/150 psn
+|move|p1b: Charizard|Scorching Sands|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

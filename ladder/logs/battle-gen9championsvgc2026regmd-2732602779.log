@@ -1,0 +1,156 @@
+|t:|1797898435
+|gametype|doubles
+|player|p1|Opponent|265|1538
+|player|p2|Stockvishy|266|1540
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797898438
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797898454
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Raichu|Fake Out|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-resisted|p2b: Raichu|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Raichu|72/137
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1797898472
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Excadrill|High Horsepower|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|178/189|[from] Sandstorm
+|upkeep
+|
+|t:|1797898474
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797898490
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|103/207
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|43/100
+|move|p1b: Tyranitar|Rock Slide|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|22/189
+|-damage|p2b: Kingambit|80/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|11/189|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797898504
+|move|p2b: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|24/100
+|move|p2a: Staraptor|Close Combat|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-crit|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Excadrill
+|move|p1b: Tyranitar|Knock Off|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|39/207
+|-enditem|p2b: Kingambit|Black Glasses|[from] move: Knock Off|[of] p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|0 fnt|[from] Sandstorm
+|faint|p2a: Staraptor
+|upkeep
+|
+|t:|1797898505
+|switch|p2a: Glimmora|Glimmora, L50, F|1/160
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|5
+|
+|t:|1797898520
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Glimmora|Power Gem|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797898521
+|switch|p1b: Gholdengo|Gholdengo, L50|90/100
+|turn|6
+|
+|t:|1797898531
+|move|p2a: Glimmora|Power Gem|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Stockvishy

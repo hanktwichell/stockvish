@@ -1,9 +1,10 @@
-# vgc-engine
+# Stockvish Dragonite
 
 A Pokémon Doubles VGC engine, in the spirit of Stockfish: a fast battle simulator in Rust, a simultaneous-move
 search on top of it, and tools to build teams for the current regulation.
 
-Target: **[Gen 9 Champions] VGC 2026 Reg M-D**. See `docs/ARCHITECTURE.md`.
+Target: **[Gen 9 Champions] VGC 2026 Reg M-D**. See `docs/ARCHITECTURE.md`. The model that plays is
+**Stockvish Dragonite v1.x** (`docs/ENGINE.md`, "Names").
 
 ## Data
 

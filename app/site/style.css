@@ -59,6 +59,7 @@ button.small { padding: 4px 10px; font-size: 14px; }
 .field-inline { display: flex; align-items: center; gap: 6px; color: var(--muted); }
 .field-inline select, .field-inline input { color: var(--text); }
 .radio, .checkbox { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+input[type=range] { padding: 0; border: 0; background: none; }
 input.tiny { width: 58px; padding: 3px 5px; }
 input.mini { width: 42px; padding: 2px 3px; text-align: center; }
 .progress { position: relative; height: 26px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 10px; }
@@ -66,6 +67,21 @@ input.mini { width: 42px; padding: 2px 3px; text-align: center; }
 .progress .label { position: relative; padding: 0 10px; line-height: 26px; font-size: 13px; }
 .error { color: var(--bad); }
 .team-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+/* Name pickers (Team Finder): chosen names are chips in front of the text field. */
+.picker { min-width: 260px; }
+.picker > label { display: block; margin-bottom: 4px; }
+.tokens { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 38px; padding: 3px 4px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--muted) 65%, var(--line)); border-radius: 4px; cursor: text; }
+.tokens:focus-within { outline: 2px solid var(--accent); }
+.tokens:has([aria-invalid=true]) { border-color: var(--bad); }
+.tokens input, .tokens input:focus { flex: 1; min-width: 110px; border: 0; outline: 0; background: none; padding: 3px 6px; }
+.token { display: inline-flex; align-items: center; gap: 2px; padding-left: 2px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; font-size: 14px; white-space: nowrap; }
+.token .sprite { width: 32px; height: 24px; }
+.token button { border: 0; background: none; padding: 2px 8px; line-height: 1.4; color: var(--muted); }
+.token button:hover { color: var(--bad); }
+.keep-row { margin: 12px 0; }
+.keep-row .team-strip { margin-top: 6px; }
+button.mon-chip.keep[aria-pressed=true], .mon-chip.fixed { background: var(--mark); border-color: var(--mark-line); font-weight: 600; }
+button.mon-chip.keep[aria-pressed=true]::after { content: "✓"; }
 .mon-chip { display: flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px 3px 3px; font-size: 14px; }
 .sprite { width: 40px; height: 30px; object-fit: contain; image-rendering: pixelated; flex: none; }
 /* A sprite that could not load: a faint ball instead of a blank gap. */
@@ -147,6 +163,7 @@ tr.best td { background: var(--mark); }
 .mon.compact select[data-k=status] { width: 92px; padding: 3px 4px; font-size: 13px; }
 kbd { font: 13px var(--mono); padding: 0 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--panel-2); color: var(--text); }
 .mon .mhead { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+.mon .mhead > span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
 .mon .name { font-weight: 600; font-size: 15px; }
 .mon .line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 .mon .boosts { display: flex; gap: 4px; align-items: center; }
@@ -158,6 +175,11 @@ kbd { font: 13px var(--mono); padding: 0 5px; border: 1px solid var(--line); bor
 .result-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
 @media (max-width: 1000px) { .result-grid { grid-template-columns: 1fr; } }
 .play-line { display: block; }
+/* A share or a cost under its number: zero on the left, full scale on the right. */
+.bar-cell { min-width: 74px; }
+.bar-track { display: block; height: 4px; margin-top: 3px; border-radius: 2px; background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden; }
+.bar-track span { display: block; height: 100%; background: var(--accent); border-radius: 0 2px 2px 0; }
+.bar-cell.cost .bar-track span { background: var(--bad); }
 .score-bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
 details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .recommend { font-size: 15px; }
