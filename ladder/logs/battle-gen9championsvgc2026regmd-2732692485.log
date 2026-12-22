@@ -1,0 +1,149 @@
+|t:|1797914124
+|gametype|doubles
+|player|p1|Opponent|265|1563
+|player|p2|Stockvishy|266|1678
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797914154
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797914181
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Rillaboom|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|101/137
+|cant|p2b: Raichu|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Rillaboom|53/100
+|-damage|p1b: Heatran|92/100
+|move|p1b: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|59/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|98/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797914184
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1797914198
+|move|p1a: Rillaboom|Grassy Glide|p2b: Glimmora
+|-damage|p2b: Glimmora|100/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Rillaboom|9/100
+|-damage|p1b: Heatran|90/100
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|31/100
+|move|p1b: Heatran|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|14/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797914199
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|3
+|
+|t:|1797914201
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Heatran|29/100
+|faint|p1a: Rillaboom
+|move|p2b: Ceruledge|Bitter Blade|p1b: Heatran
+|-start|p1b: Heatran|ability: Flash Fire
+|move|p1b: Heatran|Earth Power|p2a: Ninetales
+|-damage|p2a: Ninetales|95/150
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|104/150|[from] Grassy Terrain
+|-heal|p1b: Heatran|35/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797914202
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|-status|p1a: Primarina|psn
+|turn|4
+|
+|t:|1797914205
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Primarina
+|-damage|p1a: Primarina|77/100 psn
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|18/100 psn
+|move|p1b: Heatran|Earth Power|p2a: Ninetales
+|-damage|p2a: Ninetales|51/150
+|move|p1a: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|60/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|97/150|[from] item: Sitrus Berry
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ceruledge|106/150|[from] Grassy Terrain
+|-heal|p1b: Heatran|42/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|24/100 psn|[from] Grassy Terrain
+|-heal|p1a: Primarina|30/100 psn|[from] item: Leftovers
+|-damage|p1a: Primarina|18/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797914207
+|move|p2b: Ceruledge|Bitter Blade|p1b: Heatran
+|-immune|p1b: Heatran|[from] ability: Flash Fire
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|8/150
+|move|p1a: Primarina|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent
