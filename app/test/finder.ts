@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { findTeams, testTeam } from '../src/engine/teamfinder.ts';
 import { race } from '../src/engine/race.ts';
-import { importTeam } from '../src/data/sets.ts';
+import { exportTeam, importTeam } from '../src/data/sets.ts';
+import { loadFastGames } from '../src/engine/games-file.ts';
+import { rateResults, ratingBonus, type Standing } from '../src/data/results.ts';
 import { Dex, toID } from '../src/ps.ts';
 
 const F = 'gen9championsvgc2026regmc';
@@ -37,7 +39,35 @@ const dex = Dex.mod(Dex.formats.get(F).mod || 'gen9'), stones = (paste: string) 
 const open = await findTeams(F, { quality: 'fast' });
 assert.ok(open.teams.length >= 4, `several different teams, got ${open.teams.length}`);
 for (const t of open.teams) assert.ok(stones(t.paste) <= 2, `${stones(t.paste)} Mega Stones: ${t.species}`);
-assert.deepEqual(open.teams.map(t => t.winRate), open.teams.map(t => t.winRate).sort((a, b) => b - a), 'best first');
+assert.deepEqual(open.teams.map(t => t.expected), open.teams.map(t => t.expected).sort((a, b) => b! - a!), 'best first, by games and tournament records');
+assert.ok(open.quick, 'played with the quick games');
+assert.ok(open.teams.every(t => t.expected! > 40 && t.expected! < 65), `real matches are never this one-sided: ${open.teams.map(t => t.expected)}`);
+
+// The quick games: the same seed is the same luck, and a stronger team wins more.
+const fast = await loadFastGames(), paste = (s: typeof mine) => exportTeam(s);
+const weak = mine.map(s => ({ ...s, moves: ['Protect'] }));
+assert.ok(fast.team(paste(mine)) >= 0 && fast.team('Notamon @ Leftovers\n- Tackle') < 0, 'reads real teams only');
+const one = [{ a: paste(mine), b: open.teams[0].paste, seed: 7, lo: 0, hi: 60, scout: 0 }];
+assert.deepEqual([...fast.play(one)], [...fast.play(one)], 'repeatable');
+assert.deepEqual([...fast.play([{ ...one[0], lo: 20, hi: 40 }])], [...fast.play(one)].slice(20, 40), 'game numbers, not order, set the luck');
+assert.ok(fast.play([{ ...one[0], b: paste(weak) }]).reduce((a, b) => a + b, 0) > 50, 'beats a team that only protects');
+
+// Tournament ratings: found through luck, pulled toward the last regulation's, and capped for a team.
+const standings: Standing[] = [], filler = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+for (let i = 0; i < 400; i++) { const good = i % 2 === 0; standings.push({ event: `e${i % 3}`, species: [good ? 'Good-Mega' : 'Bad', ...filler.filter((_, k) => ((i >> 1) + k) % 8 < 5)], wins: good ? 5 : 3, losses: good ? 3 : 5 }); }
+const rated = rateResults(standings)!;
+assert.equal(rated.matches, 3200);
+assert.ok(rated.ratings.goodmega.rating > 0.2 && rated.ratings.bad.rating < -0.2 && Math.abs(rated.ratings.a.rating) < 0.05, JSON.stringify(rated.ratings));
+assert.equal(rated.ratings.goodmega.won, 0.625);
+const next = rateResults([], rated)!;
+assert.ok(next.ratings.goodmega.rating > 0.1 && next.ratings.goodmega.rating < rated.ratings.goodmega.rating, 'a new regulation starts from the last one');
+assert.equal(ratingBonus(null, ['Good-Mega']), 0);
+assert.ok(ratingBonus(rated, ['Good-Mega', 'A']) > ratingBonus(rated, ['Bad', 'A']));
+assert.equal(ratingBonus(rated, ['Good-Mega', 'Good-Mega', 'Good-Mega']), ratingBonus(rated, ['Good-Mega', 'Good-Mega']), 'no credit for stacking beyond the best real teams');
+
+// Scarlet/Violet formats aren't in the quick games: the app's own simulator plays them.
+const sv = await findTeams('gen9vgc2025regi', { quality: 'fast' });
+assert.ok(!sv.quick && sv.teams.length >= 3 && sv.teams[0].expected === undefined, 'SV formats use the app\'s own simulator');
 for (const [i, t] of open.teams.entries()) for (const u of open.teams.slice(0, i)) assert.ok(t.species.filter(x => u.species.includes(x)).length < 4, 'no near copies');
 
 // Test my team: swaps come with how sure they are, also for a team over the finder's own Mega limit.
