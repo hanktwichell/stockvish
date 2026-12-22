@@ -1,0 +1,119 @@
+|t:|1797980714
+|gametype|doubles
+|player|p1|Opponent|1|1630
+|player|p2|Stockvishy|266|1763
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797980724
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|1
+|
+|t:|1797980731
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Salamence|Double-Edge|p2a: Floette
+|-damage|p2a: Floette|68/173
+|-damage|p1b: Salamence|79/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Primarina|71/100
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2b: Incineroar|Parting Shot|p1a: Primarina
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1a: Primarina|spa|1
+|
+|t:|1797980733
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Primarina|Hydro Cannon|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|167/204
+|-mustrecharge|p1a: Primarina
+|
+|-heal|p2a: Floette|78/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|179/204|[from] Grassy Terrain
+|-heal|p1a: Primarina|77/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797980737
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1797980740
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|80/100
+|cant|p1b: Sneasler|flinch
+|move|p2a: Floette|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p1a: Primarina|recharge
+|
+|-heal|p2a: Floette|88/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|191/204|[from] Grassy Terrain
+|-heal|p1a: Primarina|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797980743
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1797980747
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Primarina|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-damage|p1a: Primarina|51/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Rillaboom|159/204|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1797980749
+|move|p2a: Floette|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|20/100y
+|move|p2b: Rillaboom|Wood Hammer|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Rillaboom|125/204|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2b: Rillaboom|113/204|[from] Recoil
+|
+|win|Stockvishy
