@@ -1,0 +1,132 @@
+|t:|1797924847
+|gametype|doubles
+|player|p1|Stockvishy|266|1719
+|player|p2|Opponent|265|1792
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Archaludon, L50, F|
+|teampreview|4
+|
+|t:|1797924852
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regieleki|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797924867
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|move|p1a: Regieleki|Electroweb|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Salamence|80/100
+|-damage|p2b: Kingambit|82/100
+|-unboost|p2a: Salamence|spe|1
+|-unboost|p2b: Kingambit|spe|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Kingambit|72/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797924870
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797924878
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Kingambit|Sucker Punch|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|-damage|p2b: Kingambit|63/100|[from] item: Life Orb
+|move|p2a: Salamence|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|74/227
+|-unboost|p2a: Salamence|spa|2
+|move|p1b: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Basculegion|31/227|[from] Recoil
+|-damage|p1b: Basculegion|9/227|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797924878
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1797924883
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Primarina|Hyper Voice|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Froslass|93/147
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Froslass|Blizzard|p2b: Primarina|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|78/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|85/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797924887
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Primarina|Moonblast|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|91/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797924889
+|move|p1a: Froslass|Blizzard|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Archaludon|59/100
+|-damage|p2b: Primarina|71/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Snarl|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|15/147
+|-unboost|p1a: Froslass|spa|1
+|move|p2b: Primarina|Moonblast|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|Opponent
