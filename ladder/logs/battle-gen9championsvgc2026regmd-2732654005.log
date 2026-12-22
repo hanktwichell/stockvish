@@ -1,0 +1,150 @@
+|t:|1797907172
+|gametype|doubles
+|player|p1|Opponent|265|1468
+|player|p2|Stockvishy|266|1543
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797907187
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797907208
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|7/207
+|move|p2a: Glimmora|Power Gem|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|86/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|58/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797907227
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Swampert
+|-damage|p1a: Swampert|54/100
+|move|p1a: Swampert|High Horsepower|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Swampert|41/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1b: Archaludon|Snarl|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797907229
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1797907252
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p1a: Swampert|Wave Crash|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1a: Swampert|13/100|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Swampert
+|-resisted|p1a: Swampert|1
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797907253
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|switch|p1a: Archaludon|Archaludon, L50, F|58/100
+|turn|4
+|
+|t:|1797907266
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2a: Glimmora|Power Gem|p1b: Pelipper
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797907266
+|switch|p1a: Venusaur|Venusaur, L50, F|100/100
+|turn|5
+|
+|t:|1797907273
+|move|p1a: Venusaur|Protect|p1a: Venusaur
+|-singleturn|p1a: Venusaur|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Venusaur
+|-activate|p1a: Venusaur|move: Protect
+|move|p2a: Glimmora|Power Gem|p1a: Venusaur
+|-activate|p1a: Venusaur|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797907281
+|move|p2b: Raichu|Zap Cannon|p1a: Venusaur
+|-resisted|p1a: Venusaur|1
+|-damage|p1a: Venusaur|56/100
+|-status|p1a: Venusaur|par
+|move|p2a: Glimmora|Sludge Bomb|p1a: Venusaur
+|-damage|p1a: Venusaur|1/100 par
+|move|p1a: Venusaur|Sleep Powder|p2b: Raichu
+|-status|p2b: Raichu|slp|[from] move: Sleep Powder
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797907286
+|cant|p2b: Raichu|slp
+|move|p2a: Glimmora|Power Gem|p1a: Venusaur
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|
+|win|Stockvishy

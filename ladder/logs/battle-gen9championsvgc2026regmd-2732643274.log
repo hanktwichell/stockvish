@@ -1,0 +1,124 @@
+|t:|1797905328
+|gametype|doubles
+|player|p1|Opponent|266|1543
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Terrakion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797905372
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797905397
+|move|p1b: Rillaboom|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|147/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|cant|p2a: Glimmora|flinch
+|move|p1a: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|4/100
+|
+|-heal|p1b: Rillaboom|10/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797905399
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1797905425
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1797905449
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-status|p1a: Froslass|psn
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797905459
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|28/150
+|-unboost|p2b: Ceruledge|spd|1
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|65/150|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|-heal|p2b: Ceruledge|139/150|[from] drain|[of] p1a: Froslass
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ceruledge|148/150|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797905465
+|move|p1b: Sneasler|Acrobatics|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|101/189
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|6/100
+|-damage|p2a: Staraptor|44/189|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

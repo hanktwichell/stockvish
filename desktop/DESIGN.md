@@ -44,6 +44,8 @@ The page is served on `stockvish://app/`, which the main process forwards to the
 
 ## The engine
 
+The engine is Stockvish; the model it runs today is Stockvish Dragonite (v1.x). "Native" and "WebAssembly" below are two builds of it.
+
 **Why a sidecar program of our own.** The page needs a win chance for each play. The engine's text protocol (`engine/docs/ENGINE.md`) gives the choice and its mix, not those values. The WebAssembly build does, through `vgc::advise::best`. `sidecar/` is about 60 lines of Rust that depend on `engine/` by path and call that same function with threads. It has no engine code of its own, so it follows `engine/` at each build.
 
 **How it takes the WebAssembly worker's place.** `app/` asks the engine by sending messages to `engine/worker.js`. The desktop app gives the server a different file under that name (`VGC_ENGINE_DIST`), `bridge-worker.js`, which passes the messages to the engine service. The page and the server's game reviews both load it, so both get the native engine.

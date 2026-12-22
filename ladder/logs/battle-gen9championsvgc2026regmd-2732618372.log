@@ -1,0 +1,143 @@
+|t:|1797901066
+|gametype|doubles
+|player|p1|Opponent|265|1668
+|player|p2|Stockvishy|266|1785
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797901085
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797901111
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Volcarona|1
+|-damage|p1a: Raichu|46/100
+|-damage|p1b: Volcarona|84/100
+|-status|p1a: Raichu|frz
+|move|p1b: Volcarona|Heat Wave|p2b: Glimmora|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|34/150
+|-status|p2a: Ninetales|brn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Volcarona|91/100|[from] item: Leftovers
+|-damage|p2a: Ninetales|25/150 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797901128
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Incineroar|[spread] p1a
+|-activate|p1b: Volcarona|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|85/100
+|-status|p1a: Incineroar|frz
+|move|p2b: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|15/100 frz
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|40/100 frz|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Volcarona|97/100|[from] item: Leftovers
+|-damage|p2a: Ninetales|16/150 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797901150
+|cant|p1a: Incineroar|frz
+|move|p2a: Ninetales|Blizzard|p1b: Volcarona|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Volcarona|1
+|-damage|p1a: Incineroar|25/100 frz
+|-damage|p1b: Volcarona|80/100
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2b: Glimmora|Power Gem|p1b: Volcarona
+|-supereffective|p1b: Volcarona|2
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|7/150 brn|[from] brn
+|upkeep
+|
+|t:|1797901151
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797901157
+|move|p1b: Basculegion|Flip Turn|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|t:|1797901158
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|46/100 frz|[from] Flip Turn
+|move|p2b: Glimmora|Power Gem|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|cant|p1a: Incineroar|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797901160
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1797901162
+|move|p1b: Basculegion|Aqua Jet|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|76/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Glimmora|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

@@ -1,0 +1,275 @@
+|t:|1797904890
+|gametype|doubles
+|player|p1|Stockvishy|266|1693
+|player|p2|Opponent|1|1654
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1797904894
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1797904898
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Politoed|Muddy Water|p1b: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Raichu|49/137
+|-damage|p1b: Ceruledge|18/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|55/150|[from] item: Sitrus Berry
+|move|p1a: Raichu|Zap Cannon|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|move|p2b: Annihilape|Drain Punch|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797904899
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1797904902
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|58/100
+|move|p2a: Golisopod|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Annihilape|Rage Fist|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797904904
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|3
+|
+|t:|1797904906
+|move|p1b: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1b: Staraptor|147/189|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|60/100
+|move|p2a: Golisopod|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|45/189
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797904907
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1797904910
+|move|p2a: Golisopod|Sucker Punch|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Kingambit
+|-damage|p1a: Kingambit|93/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|21/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797904912
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Golisopod|Iron Head|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797904914
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|upkeep
+|turn|7
+|
+|t:|1797904916
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Archaludon|Electro Shot|p1a: Kingambit|[from] lockedmove
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797904918
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-damage|p2b: Archaludon|59/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p2b: Archaludon|65/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797904921
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Archaludon|Electro Shot|p1a: Kingambit|[from] lockedmove
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Archaludon|72/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797904926
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-heal|p2b: Archaludon|78/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1797904929
+|move|p2b: Archaludon|Flash Cannon|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|15/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-damage|p2b: Archaludon|50/100g
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p2b: Archaludon|56/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1797904933
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2b: Archaludon|62/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1797904935
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Archaludon|Flash Cannon|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Archaludon|68/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1797904937
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-heal|p2b: Archaludon|74/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1797904939
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2b: Archaludon|80/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1797904942
+|move|p2b: Archaludon|Protect||[still]
+|-fail|p2b: Archaludon
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2b: Archaludon|86/100|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1797904944
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-heal|p2b: Archaludon|92/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1797904946
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|-heal|p2b: Archaludon|98/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|t:|1797904949
+|move|p2b: Archaludon|Electro Shot|p1a: Kingambit|[from] lockedmove
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

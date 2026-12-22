@@ -16,13 +16,19 @@ export async function launch(settings = {}, { args = [], dir = mkdtempSync(path.
   const flags = [`--user-data-dir=${userData}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : []), ...args];
   const packaged = process.env.STOCKVISH_APP;
   const app = await _electron.launch({ executablePath: packaged || electron, args: packaged ? flags : [DESKTOP, ...flags], timeout: 60_000 });
-  const page = await app.firstWindow();
-  const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') errors.push(`${m.text()} ${m.location().url}`); });
-  await page.waitForURL('stockvish://app/', { timeout: 60_000 });
-  await page.waitForFunction(() => document.querySelectorAll('#species-list option').length > 0, null, { timeout: 60_000 });
-  return { app, page, errors, dir, userData, library, downloads };
+  try {
+    const page = await app.firstWindow();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(`${m.text()} ${m.location().url}`); });
+    await page.waitForURL('stockvish://app/', { timeout: 60_000 });
+    await page.waitForFunction(() => document.querySelectorAll('#species-list option').length > 0, null, { timeout: 60_000 });
+    return { app, page, errors, dir, userData, library, downloads };
+  } catch (e) {
+    // Or the test process would wait for the app forever.
+    app.process().kill('SIGKILL');
+    throw e;
+  }
 }
 
 /** Clicks a menu item by its labels. */

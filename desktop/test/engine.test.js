@@ -35,7 +35,7 @@ test('the app on both engines', { timeout: 240_000 }, async t => {
       await page.evaluate(() => { document.querySelector('#move-results').innerHTML = ''; });
       await page.click('#best-move');
       await page.waitForSelector('#move-results .recommend', { timeout: 60_000 });
-      assert.match(await page.locator('#move-results h2').innerText(), /Rust engine/);
+      assert.match(await page.locator('#move-results h2').innerText(), /Rust engine|Dragonite/);
       assert.ok(await page.locator('#move-results h3:has-text("Opponent") + table tr').count() > 1, "the opponent's likely plays are there");
       return page.locator('#move-results .recommend').innerText();
     };
@@ -45,7 +45,7 @@ test('the app on both engines', { timeout: 240_000 }, async t => {
       await page.click('#analyse-preview');
       await page.waitForSelector('#preview-results .callout-main', { timeout: 60_000 });
       assert.equal(await page.locator('#preview-results .callout-pick .pk').count(), 4);
-      assert.match(await status(), /native engine is running on 2 threads\. Last search/);
+      assert.match(await status(), /Dragonite is running natively on 2 threads\. Last search/);
       await shot(page, 'preview');
       await page.click('[data-lead="0"]');
     });
@@ -63,7 +63,7 @@ test('the app on both engines', { timeout: 240_000 }, async t => {
       await page.waitForSelector('#replay-review');
       await page.click('#replay-review');
       await page.waitForSelector('#review-box .review table', { timeout: 120_000 });
-      assert.match(await page.locator('#review-box .review-head').innerText(), /Rust engine/);
+      assert.match(await page.locator('#review-box .review-head').innerText(), /Rust engine|Dragonite/);
       assert.ok(await page.locator('#review-box .review td .grade').count() >= 3);
       await shot(page, 'review');
     });
@@ -98,7 +98,7 @@ test('the app on both engines', { timeout: 240_000 }, async t => {
       await settings.locator('[data-key=native]').uncheck();
       assert.ok((await bestMove()).trim());
       const s = await status();
-      assert.match(s, /WebAssembly engine is running/);
+      assert.match(s, /running as WebAssembly/);
       console.log(`  simulations in 1.5 s: native on 2 threads ${native}, WebAssembly ${sims(s)}`);
       assert.ok(native > sims(s), `native (${native}) searches more than WebAssembly (${sims(s)})`);
     });
@@ -107,7 +107,7 @@ test('the app on both engines', { timeout: 240_000 }, async t => {
       await page.evaluate(() => { document.querySelector('#move-results').innerHTML = ''; });
       await page.click('#best-move');
       await page.waitForSelector('#move-results .recommend', { timeout: 60_000 });
-      assert.doesNotMatch(await page.locator('#move-results h2').innerText(), /Rust engine/);
+      assert.doesNotMatch(await page.locator('#move-results h2').innerText(), /Rust engine|Dragonite/);
       await page.click('text=Team Finder');
       await page.click('#find-teams');
       await page.waitForSelector('#finder-results .team-card', { timeout: 90_000 });

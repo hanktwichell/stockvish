@@ -1,0 +1,160 @@
+|t:|1797909045
+|gametype|doubles
+|player|p1|Stockvishy|266|1648
+|player|p2|Opponent|266|1758
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1797909050
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797909055
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|85/100
+|move|p2b: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Raichu
+|cant|p2a: Sneasler|flinch
+|move|p1a: Ninetales|Blizzard|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Sneasler|33/100
+|-damage|p2b: Regidrago|10/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797909057
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1797909059
+|move|p2b: Regidrago|Draco Meteor|p1b: Glimmora
+|-damage|p1b: Glimmora|55/160
+|-unboost|p2b: Regidrago|spa|2
+|move|p2a: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|12/150
+|move|p1a: Ninetales|Blizzard|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Regidrago
+|move|p1b: Glimmora|Sludge Bomb|p2: Sneasler|[notarget]
+|-fail|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797909060
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1797909062
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|45/100
+|move|p1b: Glimmora|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Golisopod|Swords Dance|p2a: Golisopod
+|-boost|p2a: Golisopod|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797909064
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2a: Golisopod|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Ninetales|Blizzard|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|78/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797909065
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|5
+|
+|t:|1797909067
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Golisopod|Leech Life|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797909069
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Golisopod
+|-damage|p2a: Golisopod|62/100
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1a: Ninetales|Blizzard|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|40/100
+|
+|upkeep
+|turn|7
+|
+|t:|1797909072
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Golisopod
+|-damage|p2a: Golisopod|23/100
+|move|p1a: Ninetales|Blizzard|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|1/100
+|move|p2a: Golisopod|Leech Life|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|-heal|p2a: Golisopod|5/100|[from] drain|[of] p1a: Ninetales
+|faint|p1a: Ninetales
+|
+|upkeep
+|turn|8
+|
+|t:|1797909075
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|win|Stockvishy

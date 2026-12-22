@@ -1,0 +1,156 @@
+|t:|1797903543
+|gametype|doubles
+|player|p1|Stockvishy|266|1672
+|player|p2|Opponent|1|1743
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1797903547
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1797903552
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|28/100
+|-status|p2b: Indeedee|par
+|-enditem|p2b: Indeedee|Lum Berry|[eat]
+|-curestatus|p2b: Indeedee|par|[msg]
+|move|p1a: Glimmora|Sludge Bomb|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p2a: Pelipper|Muddy Water|p1a: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|20/160
+|-damage|p1b: Raichu|59/137
+|-unboost|p1a: Glimmora|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797903553
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1797903558
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|21/189
+|-damage|p2b: Basculegion|72/100|[from] Recoil
+|move|p1a: Glimmora|Power Gem|p2a: Pelipper
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|14/100
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797903560
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2b: Basculegion|59/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797903563
+|move|p2b: Basculegion|Wave Crash|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|-damage|p2b: Basculegion|56/100|[from] Recoil
+|move|p2a: Archaludon|Aura Sphere|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797903566
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|59/137
+|turn|5
+|
+|t:|1797903568
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797903571
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Raichu|Focus Blast|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|upkeep
+|
+|t:|1797903571
+|switch|p2a: Pelipper|Pelipper, L50, M|14/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|7
+|
+|t:|1797903574
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|win|Stockvishy

@@ -12,8 +12,8 @@ function show({ settings: s, engine: e, version, commit, updates }) {
   $('#threads').disabled = e.engine !== 'native';
   $('#watch-field').hidden = !s.watch;
   const last = e.last ? ` Last search: ${e.last.sims.toLocaleString()} simulations in ${(e.last.ms / 1000).toFixed(1)} s.` : '';
-  $('#engine-status').textContent = (e.engine === 'native' ? `The native engine is running on ${e.threads} ${e.threads === 1 ? 'thread' : 'threads'}.`
-    : s.native ? `The WebAssembly engine is running, because the native one is unavailable (${e.nativeError}).` : 'The WebAssembly engine is running on 1 thread.') + last;
+  $('#engine-status').textContent = (e.engine === 'native' ? `Stockvish Dragonite is running natively on ${e.threads} ${e.threads === 1 ? 'thread' : 'threads'}.`
+    : s.native ? `Stockvish Dragonite is running as WebAssembly, because the native version is unavailable (${e.nativeError}).` : 'Stockvish Dragonite is running as WebAssembly on 1 thread.') + last;
   $('[data-key=autoUpdate]').disabled = !updates.possible;
   $('#version').textContent = `Version ${version} (${commit}). ${updates.status}`;
 }

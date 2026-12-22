@@ -70,8 +70,18 @@
   .measured tr { border-bottom: 1px solid var(--line); }
   .measured tr:first-child { border-top: 1px solid var(--line); }
 
+  /* The desktop app */
+  .desktop { padding-block: clamp(56px, 8vw, 104px) 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); }
+  .desktop > div > p { margin-top: 16px; color: var(--muted); }
+  .desktop dl { margin: 0; border-top: 1px solid var(--line); }
+  .desktop dl > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .desktop dt { font: 600 23px/1.25 var(--display); }
+  .desktop dd { margin: 0; }
+  .desktop dd a { font-weight: 600; margin-right: 22px; display: inline-block; }
+  .desktop dd p { color: var(--muted); font-size: 16px; margin-top: 4px; }
+
   /* The source, and running it */
-  .source { padding-block: 0 clamp(48px, 6vw, 88px); }
+  .source { padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 88px); }
   .source .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); margin-top: 32px; }
   .source h3 { font: 600 20px/1.3 var(--display); margin-bottom: 6px; }
   .source .two p { max-width: 34em; }
@@ -87,13 +97,15 @@
   @media (max-width: 900px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .when dl > div { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
-    .ladder .wrap, .measured, .source .two { grid-template-columns: minmax(0, 1fr); }
+    .ladder .wrap, .measured, .desktop, .source .two { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 480px) {
     .measured th, .measured td { display: block; width: auto; text-align: left; padding: 14px 0 0; }
     .measured td { padding: 2px 0 14px; }
     .mon span { font-size: 12px; padding: 3px 5px; }
     .go a { padding-block: 10px; }
+    .desktop dl > div { grid-template-columns: minmax(0, 1fr); }
+    .desktop dd a { padding-block: 8px; }
   }
 </style>
 </head>
@@ -117,7 +129,7 @@
       <div>
         <h1>A chess engine that plays Pokémon doubles</h1>
         <p class="lede">Stockvish reads a VGC turn the way Stockfish reads a chess position, except that here both players move at once. It gives you the best play and the four to bring, and shows where your last game got away.</p>
-        <p class="go"><a class="main" href="app/">Open the app</a><a href="review/">Review a game you played</a></p>
+        <p class="go"><a class="main" href="app/">Open the app</a><a href="review/">Review a game you played</a><a href="#desktop">Get the desktop app</a></p>
       </div>
       <figure class="diagram">
         <div class="position">
@@ -164,7 +176,7 @@
     <div class="wrap">
       <h2 id="ladder-h"><span id="wins">2,091</span> wins and <span id="losses">1,983</span> losses on the Showdown ladder</h2>
       <div>
-        <p>That is Stockvish against real opponents, under the names Stockvish 1.0 and Stockvishy. The count includes the experiments that went badly.</p>
+        <p>That is Stockvish Dragonite, our current model, against real opponents. It plays under the names Stockvish 1.0 and Stockvishy. The count includes the experiments that went badly.</p>
         <p>Every game is saved with its replay, so you can check any of them. <a href="ladder/">Look through the games</a></p>
       </div>
     </div>
@@ -181,6 +193,35 @@
       <tr><th scope="row">~70,000</th><td>public Showdown games studied to learn what people really click</td></tr>
       <tr><th scope="row">~9,000</th><td>games a second when the engine practises against itself</td></tr>
     </table>
+  </section>
+
+  <section class="desktop wrap" id="desktop" aria-labelledby="desktop-h">
+    <div>
+      <h2 id="desktop-h">Stockvish on your desktop</h2>
+      <p>The same app, with the engine running at full speed on your own machine. Your teams, notes and replays are kept as files, and it works offline.</p>
+      <p><a href="https://github.com/hanktwichell/stockvish/releases/tag/desktop-latest">All downloads</a></p>
+    </div>
+    <dl>
+      <div>
+        <dt>Mac</dt>
+        <dd><a data-file="mac-arm64.dmg" href="https://github.com/hanktwichell/stockvish/releases/tag/desktop-latest">Apple silicon</a><a data-file="mac-x64.dmg" href="https://github.com/hanktwichell/stockvish/releases/tag/desktop-latest">Intel</a>
+          <p>If macOS blocks it, open System Settings, then Privacy &amp; Security, and choose Open Anyway.</p></dd>
+      </div>
+      <div>
+        <dt>Windows</dt>
+        <dd><a data-file="win-x64.exe" href="https://github.com/hanktwichell/stockvish/releases/tag/desktop-latest">Installer</a>
+          <p>If Windows warns you, choose More info, then Run anyway.</p></dd>
+      </div>
+      <div>
+        <dt>Linux</dt>
+        <dd><a data-file="linux-x86_64.AppImage" href="https://github.com/hanktwichell/stockvish/releases/tag/desktop-latest">AppImage</a><a data-file="linux-amd64.deb" href="https://github.com/hanktwichell/stockvish/releases/tag/desktop-latest">deb package</a>
+          <p>For 64-bit Intel and AMD processors.</p></dd>
+      </div>
+      <div>
+        <dt>First run</dt>
+        <dd>This is an early version and it isn’t signed yet, so Mac and Windows may warn you the first time you open it.</dd>
+      </div>
+    </dl>
   </section>
 
   <section class="source wrap" id="run" aria-labelledby="run-h">
@@ -201,6 +242,7 @@ npm start   <span># then open http://localhost:3000</span></pre>
 <pre tabindex="0">cd stockvish/engine
 cargo build --release
 ./target/release/engine</pre>
+        <p>There are two models of Stockvish. Dragonite is the one you get today, and Tyranitar is a rebuild we’re working on.</p>
         <p>All of it is <a href="https://github.com/hanktwichell/stockvish">on GitHub</a>: <a href="https://github.com/hanktwichell/stockvish/tree/main/engine">the engine</a>, <a href="https://github.com/hanktwichell/stockvish/tree/main/app">the app</a> and <a href="https://github.com/hanktwichell/stockvish/tree/main/teambuilder">the team lab</a>.</p>
       </div>
     </div>
@@ -231,6 +273,16 @@ fetch('ladder/RESULTS.md').then(async r => {
   document.getElementById('wins').textContent = (+m[1]).toLocaleString('en-US');
   document.getElementById('losses').textContent = (+m[2]).toLocaleString('en-US');
 }).catch(() => { /* the numbers in the page stay */ });
+
+// Point each desktop link at its file. File names carry the version, so ask GitHub; without an answer they open the release page.
+fetch('https://api.github.com/repos/hanktwichell/stockvish/releases/tags/desktop-latest').then(async r => {
+  if (!r.ok) return;
+  const { assets } = await r.json();
+  for (const a of document.querySelectorAll('[data-file]')) {
+    const file = assets.find(f => f.name.endsWith('-' + a.dataset.file));
+    if (file) a.href = file.browser_download_url;
+  }
+}).catch(() => { /* the links keep opening the release page */ });
 </script>
 </body>
 </html>

@@ -23,6 +23,9 @@ const S = {
   board: null,
 };
 
+/** The engines' names for people. The owner names the models; the ids stay 'rust' and 'ts'. In full in sentences: Dragonite is also a Pokémon on people's teams. */
+const DRAGONITE = 'Stockvish Dragonite', BUILT_IN = 'built-in search';
+
 const STATUSES = [['', 'Healthy'], ['brn', 'Burned'], ['par', 'Paralyzed'], ['slp', 'Asleep'], ['psn', 'Poisoned'], ['tox', 'Badly poisoned'], ['frz', 'Frozen']];
 const WEATHERS = [['', 'None'], ['sunnyday', 'Sun'], ['raindance', 'Rain'], ['sandstorm', 'Sand'], ['snowscape', 'Snow'], ['desolateland', 'Harsh sun'], ['primordialsea', 'Heavy rain'], ['deltastream', 'Strong winds']];
 const TERRAINS = [['', 'None'], ['electricterrain', 'Electric'], ['grassyterrain', 'Grassy'], ['psychicterrain', 'Psychic'], ['mistyterrain', 'Misty']];
@@ -732,14 +735,14 @@ async function reviewReplay() {
       <td><button class="small" data-review-turn="${t.turn}">Board</button></td></tr>`).join('');
   box.innerHTML = `<div class="review">
     <div class="review-head">
-      <div><div class="muted small">Stockvish analysis${r.engine === 'rust' ? ' · Rust engine' : ''}</div><b>${esc(r.player)}</b></div>
+      <div><div class="muted small">Stockvish analysis${r.engine === 'rust' ? ' · Dragonite' : ''}</div><b>${esc(r.player)}</b></div>
       <div class="accuracy"><span class="big-num">${r.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
       <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${r.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
     </div>
     ${evalGraph(r)}
     <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
     <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. ${r.engine === 'rust'
-      ? "Cost = win-chance points the Rust engine's search thinks the play gave up against its best. A play its search didn't explore isn't graded. An Inaccuracy costs 3 points or more, a Mistake 7, a Blunder 15."
+      ? "Cost = win-chance points Stockvish Dragonite's search thinks the play gave up against its best. A play its search didn't explore isn't graded. An Inaccuracy costs 3 points or more, a Mistake 7, a Blunder 15."
       : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
   </div>`;
   const pick = turn => {
@@ -1275,7 +1278,7 @@ async function analysePreview() {
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0])));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0]));
   out.scrollIntoView({ behavior: 'smooth' });
-  wirePlan(out, { picks: r.mine, oppPicks: r.opponent, table: r.table, engine: 'Stockvish search', win: best.winChance });
+  wirePlan(out, { picks: r.mine, oppPicks: r.opponent, table: r.table, engine: BUILT_IN, win: best.winChance });
 }
 
 /** A table cell with a share (0-100) and a bar for it, so a mix reads at a glance. */
@@ -1560,13 +1563,13 @@ async function engineReply(P) {
         const labels = pos.wordsOpp[actionWords(words || '')];
         if (labels) plays.push({ labels, p });
       }
-      source = 'a model of how people play (the Engine project’s)';
+      source = 'Stockvish Dragonite’s model of how people play';
     } catch { /* fall back to the search */ }
   }
   if (!plays.length) {
     const r = await runJob('/api/jobs/move', { board: engineBoard(), quality: 'fast', policy: await humanPolicy() }, $('#move-progress'), $('#play-go'));
     for (const o of r.opponent || []) plays.push({ labels: o.labels, p: o.prob });
-    source = 'Stockvish’s search (its mix of replies)';
+    source = 'the built-in search (its mix of replies)';
   }
   const options = plays.map(x => ({ ...x, i: P.opts.opp.findIndex(o => optLabel(o) === x.labels.join(' / ')) })).filter(x => x.i >= 0);
   if (!options.length) return { i: 0, p: null, source: 'the first legal play (the model had none that matched)' };
@@ -1642,9 +1645,9 @@ function coachGrade(ranking, mine) {
   if (!ranking?.rows?.length) return '<p class="muted small">No grade: the engine couldn\'t rank this board.</p>';
   const rows = ranking.rows;
   const rank = rows.findIndex(x => x.labels.join(' / ') === optLabel(mine));
-  if (rank < 0) return `<p class="muted small">No grade: the ${esc(ranking.engine)} didn't rank this play. Its pick: ${esc(rows[0].labels.join(' / '))}.</p>`;
+  if (rank < 0) return `<p class="muted small">No grade: ${ranking.engine === DRAGONITE ? DRAGONITE : `the ${BUILT_IN}`} didn't rank this play. Its pick: ${esc(rows[0].labels.join(' / '))}.</p>`;
   const regret = Math.max(0, Math.round((rows[0].value - rows[rank].value) * 10) / 10);
-  const rust = ranking.engine === 'Rust engine';
+  const rust = ranking.engine === DRAGONITE;
   const grade = rank === 0 || regret <= 0.05 ? 'best' : (rust ? COACH_LIMITS_RUST : COACH_LIMITS).find(([, lim]) => regret <= lim)[0];
   (S.coachTally ||= []).push(COACH_CREDIT[grade]);
   const acc = Math.round(S.coachTally.reduce((a, b) => a + b, 0) / S.coachTally.length * 100);
@@ -1953,7 +1956,7 @@ function askRust(msg, slot = 0) {
     const worker = new Worker(new URL('engine/worker.js', document.baseURI));
     w = rustSlots[slot] = { worker, busy: false };
     worker.onmessage = e => { const r = rustSlots[slot]; if (!r || r.worker !== worker || !r.busy) return; r.busy = false; r.resolve(e.data); };
-    worker.onerror = e => { const r = rustSlots[slot]; if (r?.worker === worker) rustSlots[slot] = null; worker.terminate(); r?.reject(new Error(e.message || 'The Rust engine failed to load.')); };
+    worker.onerror = e => { const r = rustSlots[slot]; if (r?.worker === worker) rustSlots[slot] = null; worker.terminate(); r?.reject(new Error(e.message || 'Stockvish Dragonite failed to load.')); };
   }
   return new Promise((resolve, reject) => {
     Object.assign(w, { busy: true, resolve, reject });
@@ -2007,7 +2010,7 @@ async function withRustProgress(progress, button, ms, fn, searches = 1) {
   const tick = setInterval(() => {
     const frac = Math.min(0.97, (performance.now() - t0) / ((ms + 800) * searches));
     bar.style.width = `${Math.round(frac * 100)}%`;
-    label.textContent = `Rust engine searching (${Math.round(frac * 100)}%)`;
+    label.textContent = `Dragonite searching (${Math.round(frac * 100)}%)`;
   }, 150);
   try {
     const r = await fn();
@@ -2061,7 +2064,7 @@ async function rustPreview() {
   const hist = historyForPreview();
   out.innerHTML = `
   <div class="card">
-    <h2>Team preview <span class="tag la">Rust engine</span></h2>
+    <h2>Team preview <span class="tag la">${DRAGONITE}</span></h2>
     ${previewCallout(best, pct(r.value ?? r.p1_win))}
     ${hist.html}
     <div class="result-grid">
@@ -2070,7 +2073,7 @@ async function rustPreview() {
         <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
         ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
-        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
+        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
       </div>
       <div>
         <h3>Opponent's likely picks</h3>
@@ -2086,7 +2089,7 @@ async function rustPreview() {
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0]));
   out.scrollIntoView({ behavior: 'smooth' });
-  wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: 'Rust engine', win: Math.round((r.value ?? r.p1_win) * 1000) / 10 });
+  wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win: Math.round((r.value ?? r.p1_win) * 1000) / 10 });
 }
 
 async function rustBestMove() {
@@ -2127,7 +2130,7 @@ async function rustBestMove() {
   const why = await whyLines(top);
   const pct = v => `${Math.round(v * 1000) / 10}%`;
   out.innerHTML = `<div class="card">
-    <h2>Best move — turn ${S.board.turn} <span class="tag la">Rust engine</span></h2>
+    <h2>Best move — turn ${S.board.turn} <span class="tag la">${DRAGONITE}</span></h2>
     <div class="callout callout-move">
       <div class="callout-main">
         <div class="callout-label">Play</div>
@@ -2143,14 +2146,14 @@ async function rustBestMove() {
         <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${winCell(a.win, bestWin)}${shareCell(a.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 3 an Inaccuracy, 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 3 an Inaccuracy, 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
       </div>
       ${oppTop.length ? `<div>
         <h3>Opponent's likely plays</h3>
         <table><tr><th>Play</th><th class="num">Likelihood</th></tr>
         ${oppTop.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${shareCell(Math.round(o.p / oppTotal * 1000) / 10)}</tr>`).join('')}
         </table>
-        <p class="muted small">How people tend to play here, from the Engine project's model of human play (no search).</p>
+        <p class="muted small">How people tend to play here, from Stockvish Dragonite's model of human play (no search).</p>
       </div>` : ''}
     </div>
   </div>`;
@@ -2182,10 +2185,10 @@ async function rankBoard(button) {
       const labels = labelsOf(c);
       if (!rows.some(x => x.labels.join(' / ') === labels.join(' / '))) rows.push({ labels, value: Math.round(v * 1000) / 10 });
     }
-    return { rows, unit: '% to win', engine: 'Rust engine' };
+    return { rows, unit: '% to win', engine: DRAGONITE };
   }
   const r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value }, $('#move-progress'), button);
-  return { rows: r.best.map(a => ({ labels: a.labels, value: a.score })), unit: 'position', engine: 'Stockvish TS' };
+  return { rows: r.best.map(a => ({ labels: a.labels, value: a.score })), unit: 'position', engine: BUILT_IN };
 }
 
 /* The daily puzzle: a game and turn picked from the UTC date and the regulation, so everyone who
@@ -2454,28 +2457,28 @@ async function compareEngines() {
   // Per Pokémon: do the two picks give it the same action?
   const sameMon = rTop.labels.filter(l => tTop.labels.includes(l)).length;
   const lines = labels => labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('');
-  const where = (rank, name) => rank === undefined ? `not in ${name}'s top ${name === 'Rust' ? rRows.length : tRows.length}` : `#${rank + 1} for ${name}`;
+  const where = (rank, name) => rank === undefined ? `not in ${name}'s top ${name === DRAGONITE ? rRows.length : tRows.length}` : `#${rank + 1} for ${name}`;
   const both = (labels, other) => other.has(key(labels)) ? ` <span class="tag both" title="Also in the other engine's list (#${other.get(key(labels)) + 1})">both #${other.get(key(labels)) + 1}</span>` : '';
   out.innerHTML = `<div class="card">
     <h2>Engines compared — turn ${S.board.turn}</h2>
     ${agree
       ? `<p class="recommend">Both engines pick ${rTop.labels.map(l => `<b>${esc(l)}</b>`).join(' + ')}</p>`
-      : `<p class="recommend">The engines disagree${sameMon ? ` on ${rTop.labels.length - sameMon} of ${rTop.labels.length} Pokémon` : ''}. Rust's pick is ${where(tRank.get(key(rTop.labels)), 'Stockvish')}; Stockvish's is ${where(rRank.get(key(tTop.labels)), 'Rust')}.</p>`}
+      : `<p class="recommend">The engines disagree${sameMon ? ` on ${rTop.labels.length - sameMon} of ${rTop.labels.length} Pokémon` : ''}. ${DRAGONITE}'s pick is ${where(tRank.get(key(rTop.labels)), `the ${BUILT_IN}`)}; the ${BUILT_IN}'s is ${where(rRank.get(key(tTop.labels)), DRAGONITE)}.</p>`}
     <div class="result-grid">
       <div>
-        <h3>Rust engine <span class="muted small">win chance ${Math.round(rust.value * 1000) / 10}%</span></h3>
+        <h3>${DRAGONITE} <span class="muted small">win chance ${Math.round(rust.value * 1000) / 10}%</span></h3>
         <table><tr><th>Play</th><th class="num">Win chance</th></tr>
         ${rRows.slice(0, 6).map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${lines(a.labels)}${both(a.labels, tRank)}</td><td class="num">${a.win}%</td></tr>`).join('')}
         </table>
       </div>
       <div>
-        <h3>Stockvish TS <span class="muted small">position ${tTop.score}</span></h3>
+        <h3>Built-in search <span class="muted small">position ${tTop.score}</span></h3>
         <table><tr><th>Play</th><th class="num">Position</th><th class="num">Mix</th></tr>
         ${tRows.slice(0, 6).map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${lines(a.labels)}${both(a.labels, rRank)}</td><td class="num">${a.score}</td><td class="num">${a.mix}%</td></tr>`).join('')}
         </table>
       </div>
     </div>
-    <p class="muted small">Rust = the Engine project's simulator (${(rust.sims || 0).toLocaleString()} simulations, ${(ms / 1000).toFixed(1)}s); its win chance is against the opponent's predicted play. Stockvish TS = this app's own search (${ts.sims.toLocaleString()} simulations, ${(ts.ms / 1000).toFixed(1)}s); position is the expected board score after the turn (50 = even). The scales differ, so compare the orderings, not the numbers. On the benchmark the Rust engine agrees with top players more often; when the two disagree, it's a close or tricky turn. “Find best move” gives either engine's full card.</p>
+    <p class="muted small">${DRAGONITE} (${(rust.sims || 0).toLocaleString()} simulations, ${(ms / 1000).toFixed(1)}s): its win chance is against the opponent's predicted play. Built-in search, the app's original one (${ts.sims.toLocaleString()} simulations, ${(ts.ms / 1000).toFixed(1)}s): position is the expected board score after the turn (50 = even). The scales differ, so compare the orderings, not the numbers. On the benchmark Dragonite agrees with top players more often; when the two disagree, it's a close or tricky turn. “Find best move” gives either engine's full card.</p>
   </div>`;
   out.scrollIntoView({ behavior: 'smooth' });
 }

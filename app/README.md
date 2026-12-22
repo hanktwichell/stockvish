@@ -21,7 +21,7 @@ Stockvish also runs entirely in the browser, from the project site's [`/app/`](h
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
-- **Two engines.** For Champions regulations, **Best move**, **Team preview** and the **game and player reviews** use the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for its full analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick. When the Rust build has it, Stockvish's search also uses the Engine project's model of how people play to predict the opponent.
+- **Two engines.** For Champions regulations, **Best move**, **Team preview** and the **game and player reviews** use **Stockvish Dragonite**, the Engine project's simulator (Rust, compiled to WebAssembly, running in your tab) by default. On the shared Reg M-D benchmark it agrees with top players more often than Stockvish's own search (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). The **Engine** menu in the top bar switches to Stockvish's search for its full analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick. When the Rust build has it, Stockvish's search also uses the Engine project's model of how people play to predict the opponent.
 
 ## Install and run
 
@@ -34,7 +34,7 @@ npm install      # first time only: downloads and builds the Showdown simulator 
 npm start        # opens http://localhost:3000 in your browser
 ```
 
-The **Engine** menu (the Engine project's Rust simulator) also appears in the desktop app once that project is built next door: `cd ../engine/web && npm install && node build.js` (needs Rust with the `wasm32-unknown-unknown` target).
+The **Engine** menu (Stockvish Dragonite or the built-in search) also appears in the desktop app once that project is built next door: `cd ../engine/web && npm install && node build.js` (needs Rust with the `wasm32-unknown-unknown` target).
 
 Stop the app with `Ctrl+C`. In Chrome or Edge you can also install it as a desktop app (address bar → **Install Stockvish**). It still needs `npm start` running. To use another port, run `PORT=4000 npm start` (on Windows PowerShell: `$env:PORT=4000; npm start`).
 
@@ -124,7 +124,7 @@ Each result shows:
    - A **Crits** toggle redoes every calc as a critical hit.
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
-   - **Compare engines** (Champions regulations, when the Rust engine is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
+   - **Compare engines** (Champions regulations, when Stockvish Dragonite is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
    - **Play a turn ▸** picks your play and their reply from every legal option. It starts on the engine's pick and likeliest reply after **Find best move**. The simulator plays the turn and the board moves to the result: HP, boosts, field, effects, KOs. It asks you who comes in after a KO or a U-turn. **◂ Back** undoes the turn, and **Same plays, other luck** replays it with other damage rolls, accuracy and speed ties. It's an analysis board for exploring lines. Choose **Engine picks (hidden until played)** as their reply to practice against the engine. It draws a human-like reply, picks its own switch-ins, and tells you what it played after each turn. Tick **Grade my play** and each of your plays is graded against the engine's ranking (Best … Blunder, as in the game review), with your accuracy for the game so far.
    - **Copy link to this turn** (on an imported Showdown replay) copies a short link that opens that replay at that turn, from that side.
    - **Share position** copies a link that opens this board and both teams in anyone's Stockvish. Everything travels inside the link; nothing is uploaded. Links from the web version work anywhere; links from the desktop app open that computer's app.

@@ -1,0 +1,53 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 500,
+ "seed": 11,
+ "against": [
+  "ladder-repeat"
+ ],
+ "candidates": [
+  "forge-floette-kingambit"
+ ],
+ "seconds": 714,
+ "engineStdout": [
+  "0.522 ±0.044  forge-floette-kingambit  Floette-Eternal / Incineroar / Rillaboom / Sneasler / Basculegion / Kingambit"
+ ],
+ "rows": [
+  {
+   "id": "forge-floette-kingambit",
+   "wr": 52.2,
+   "sd": 2.2,
+   "games": 500,
+   "bySet": {
+    "ladder-repeat": 52.2
+   },
+   "per": {
+    "r01-excadril-gholdeng-milotic": "8/22",
+    "r02-froslass-heatran-primarin": "6/10",
+    "r03-archalud-charizar-garchomp": "10/14",
+    "r04-archalud-charizar-grimmsna": "19/28",
+    "r05-gengar-incinero-kommoo": "8/16",
+    "r06-basculeg-floettee-incinero": "14/18",
+    "r07-charizar-indeedee-metagros": "15/24",
+    "r08-dragapul-excadril-primarin": "19/26",
+    "r09-archalud-basculeg-froslass": "14/20",
+    "r10-golisopo-heatran-primarin": "4/14",
+    "r11-archalud-basculeg-charizar": "8/22",
+    "r12-basculeg-froslass-heatran": "3/8",
+    "r13-basculeg-delphox-kingambi": "22/36",
+    "r14-basculeg-froslass-heatran": "9/16",
+    "r15-basculeg-farigira-heatran": "10/26",
+    "r16-basculeg-heatran-kingambi": "8/14",
+    "r17-gholdeng-incinero-milotic": "3/10",
+    "r18-basculeg-farigira-heatran": "18/30",
+    "r19-gholdeng-heatran-primarin": "5/30",
+    "r20-gholdeng-incinero-raichu": "9/24",
+    "r21-basculeg-froslass-kingambi": "13/24",
+    "r22-froslass-garchomp-heatran": "6/18",
+    "r23-basculeg-chandelu-kingambi": "6/12",
+    "r24-basculeg-floettee-incinero": "17/24",
+    "r25-froslass-heatran-latias": "7/14"
+   }
+  }
+ ]
+}
