@@ -72,6 +72,7 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Done: games on Tyranitar's battles, and real tournament records in every comparison.
    - Propose changes by the tournament ratings and the games so far, instead of drawing newcomers by usage alone.
    - After new events: `npx tsx scripts/fetch-lists.ts`, `npx tsx scripts/tune-sets.ts` (about 15 minutes a regulation), then rebuild the site.
+   - Try the Engine project's set data (`engine/data/usage.json`, with 9,452 real Reg M-D teams blended in) for guessing opponents' sets. On 4,737 of our ladder games it reports a better average log-probability than our lists alone: -0.322 against -0.379 for moves, -0.660 against -0.801 for items. Those are its figures, with its own games and scoring: check them with ours first, and against the lists blended with borrowed stats, which is what the app uses.
    - Ratings by set: the lists make it possible, but few sets have enough teams yet.
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
