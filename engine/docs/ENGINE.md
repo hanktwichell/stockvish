@@ -1068,6 +1068,14 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **the preview for v1.3.2 is settled: `pv=8000:t1=0.6/0.8:mw=0.9/4`.** A last run on 571 fresh previews, scored
+  as before (what the opponent really brought, then played out):
+  - 8 s with the turn-1 look and the weighted memory against v1.3.1's preview: +4.8 points [+1.5, +8.0]; with the 500
+    previews of the run before, **+5.8 [+3.5, +8.2]**.
+  - Weighted against flat memory, both with the look: -0.3 [-3.0, +2.4] here, +6.0 [+3.1, +9.0] before, +2.7
+    [+0.7, +4.7] together. The first run overstated it; it stays in, as the likelier of the two.
+  - Most of these opponents are regulars (463 of 571 previews had their six met 10 times or more). Of the 62 with a six
+    met twice or less the gain can't be told: -0.8 [-11, +9].
 - Dec 22, **a closed team's sets guessed from whole real teams** (`tp`, `harness/team_prior.js`, `data/teams_md.json`;
   off by default). The App project's finding: a set depends on its teammates, so a team counts e^2.5 times as much for
   each Pokémon more it shares with the one we face (their 10,671 Reg M-D teams, the newest of Dec 20). `infer.js` starts
