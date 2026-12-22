@@ -251,3 +251,22 @@ Run: `results/forge/staraptor-chandelure/`, 25,104 search games. **Nothing was a
 - **Tournament records and the simulator hardly agree** about these 50 teams (correlation 0.07). All of them did well for real, so the range of records is narrow, but it is a reason not to pick by either one alone.
 - **The top of a 50-team screen is flattered by luck.** The order needs fresh games.
 - **Next:** the best ten and `t01` play 192 games each at the strong setting on `ladder-fit`, with the same two references (seed 9301).
+
+**Strong test** (`results/engine/top-cuts-strong.md`): 192 games each on `ladder-fit`, ±3.6. `t09` 69.3, `t16` 64.1, `t43` 59.4, `r35` 57.3, `t18` and `t12` 54.2, `garchomp-z-floette` 53.6, `t11` 52.6, `t01` 52.1, the three sand teams 48 to 51, `t24` 46.9.
+
+- `t09` leads `r35` by 12.0 ± 4.9 and `t16` leads it by 6.8 ± 5.0. As the best of eleven, `t09`'s number is a little flattering. The held-out lists decide.
+- Both share six species with ladder opponents our bot has trouble with: `r15` (our bot 29-31) and `r14` (26-37). Those two were also among the hardest lists in this test: they beat the 13 teams 67% and 64% of the time (`r40` 65%).
+- Running: `t09`, `t16` and `r35` on `ladder-hold` and `holdout-dec` (440 games each, seed 9401), then `r15`, `r14`, `r40`, `r13` and `r32` on the same lists (264 games each).
+
+**Held-out test** (`results/engine/top-cuts-heldout.md`): 440 games each at the strong setting. Mirror lists `r26` and `r35` are left out for every team (424 games, ±2.3).
+
+| Team | All held-out | Ladder opponents (±3.2) | December lists (±3.4) | Strong test before it |
+|---|---|---|---|---|
+| **`t16` Froslass / Staraptor / Heatran / Rillaboom / Basculegion / Kingambit** | **65.3** | **61.4** | 70.2 | 65.4 |
+| `t09` Salamence / Heatran / Sneasler / Kingambit / Rillaboom / Basculegion | 63.0 | 55.5 | 72.3 | 70.7 |
+| `r35` Chandelure | 57.1 | 55.5 | 59.0 | 57.3 |
+
+- **`t16` beats `r35` by 8.2 ± 3.3** and `t09` beats it by 5.9 ± 3.3. The two are a tie with each other here (2.3 ± 3.3).
+- **`t16` is the pick for a ladder trial.** It came first in the fast screen, second in the strong test and first on lists not used to choose it. It is the better of the two against ladder opponents. It won its event, and ladder opponents with these six have beaten our bot 37-26.
+- **`t09` is weak to Trick Room in these games:** 6-14 against `r16`, 4-12 against `r41`, 5-11 against `r33`. `t16` went 10-10, 12-4 and 4-12.
+- **Limit:** the ladder has disagreed with the simulator before (the Salamence / Kingambit / Arcanine team).
