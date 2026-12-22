@@ -1,0 +1,256 @@
+|t:|1797964000
+|gametype|doubles
+|player|p1|Opponent|1|1624
+|player|p2|Stockvishy|266|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797964003
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797964005
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Arcanine|Head Smash|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|72/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Milotic|Hypnosis|p1a: Archaludon|[miss]
+|-miss|p2b: Milotic|p1a: Archaludon
+|move|p1b: Golisopod|Iron Head|p2a: Arcanine
+|-damage|p2a: Arcanine|112/172
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797964008
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Archaludon|Aura Sphere|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|12/172
+|move|p2b: Milotic|Muddy Water|p1a: Archaludon|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|58/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797964010
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Arcanine|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|31/100
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|76/202
+|move|p2b: Milotic|Hypnosis|p1b: Golisopod
+|-status|p1b: Golisopod|slp|[from] move: Hypnosis
+|cant|p1b: Golisopod|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Milotic|88/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797964012
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|cant|p1b: Golisopod|slp
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Raichu
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797964015
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|-curestatus|p1b: Golisopod|slp|[msg]
+|move|p1b: Golisopod|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|33/137
+|move|p2b: Raichu|Focus Blast|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797964015
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|6
+|
+|t:|1797964018
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Gholdengo|[spread] 
+|-activate|p2a: Gholdengo|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797964021
+|switch|p2b: Milotic|Milotic, L50, M|88/202
+|move|p1b: Basculegion|Muddy Water|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Gholdengo|45/164
+|-damage|p2b: Milotic|61/202
+|-unboost|p2b: Milotic|accuracy|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|move|p2a: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-damage|p2a: Gholdengo|29/164|[from] item: Life Orb
+|move|p1a: Archaludon|Dragon Pulse|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Milotic|73/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797964023
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|33/137
+|turn|8
+|
+|t:|1797964026
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Ice Beam|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|none
+|-heal|p2b: Milotic|85/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797964028
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Basculegion|Shadow Ball|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Milotic|Muddy Water|p1a: Pelipper|[spread] p1b
+|-miss|p2b: Milotic|p1a: Pelipper
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Milotic|97/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797964029
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|12/172
+|switch|p1b: Archaludon|Archaludon, L50, M|58/100
+|turn|10
+|
+|t:|1797964031
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p2a: Arcanine|Head Smash|p1a: Pelipper|[miss]
+|-miss|p2a: Arcanine|p1a: Pelipper
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1797964033
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p1a: Pelipper|Hurricane|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1797964035
+|move|p2a: Arcanine|Extreme Speed|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|47/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|72/100|[from] item: Sitrus Berry
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent
