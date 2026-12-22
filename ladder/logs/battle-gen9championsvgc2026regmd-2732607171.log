@@ -1,0 +1,139 @@
+|t:|1797899170
+|gametype|doubles
+|player|p1|Opponent|169|1528
+|player|p2|Stockvishy|266|1637
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Baxcalibur, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797899263
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Baxcalibur|Baxcalibur, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797899318
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Ninetales|Blizzard|p1b: Raichu|[spread] p1a,p1b
+|-damage|p1a: Baxcalibur|65/100
+|-damage|p1b: Raichu|52/100
+|move|p1b: Raichu|Zap Cannon|p2a: Ceruledge
+|-damage|p2a: Ceruledge|92/150
+|-status|p2a: Ceruledge|par
+|move|p1a: Baxcalibur|Glaive Rush|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|-singlemove|p1a: Baxcalibur|Glaive Rush|[silent]
+|faint|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Baxcalibur|71/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797899320
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1797899375
+|move|p2b: Ninetales|Blizzard|p1b: Raichu|[spread] p1a,p1b
+|-damage|p1a: Baxcalibur|7/100
+|-damage|p1b: Raichu|6/100
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora|[miss]
+|-miss|p1b: Raichu|p2a: Glimmora
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Baxcalibur|Glaive Rush|p2b: Ninetales
+|-immune|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Baxcalibur|13/100|[from] ability: Ice Body
+|upkeep
+|player|p1|
+|player|p1|Opponent|169|
+|
+|t:|1797899427
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|turn|3
+|
+|t:|1797899437
+|move|p1a: Baxcalibur|Protect|p1a: Baxcalibur
+|-singleturn|p1a: Baxcalibur|Protect
+|move|p2b: Ninetales|Freeze-Dry|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|64/100
+|move|p2a: Glimmora|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|36/100
+|move|p1b: Milotic|Muddy Water|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|70/160
+|-damage|p2b: Ninetales|107/150
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Baxcalibur|19/100|[from] ability: Ice Body
+|-heal|p1b: Milotic|42/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797899448
+|move|p1a: Baxcalibur|Ice Shard|p2a: Glimmora
+|-damage|p2a: Glimmora|25/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Ninetales|Blizzard|p1a: Baxcalibur|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Baxcalibur|0 fnt
+|-damage|p1b: Milotic|30/100
+|faint|p1a: Baxcalibur
+|move|p2a: Glimmora|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|2/100
+|move|p1b: Milotic|Hypnosis|p2b: Ninetales|[miss]
+|-miss|p1b: Milotic|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|8/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797899448
+|switch|p1a: Volcarona|Volcarona, L50, F|100/100
+|-status|p1a: Volcarona|psn
+|turn|5
+|
+|t:|1797899459
+|move|p2b: Ninetales|Freeze-Dry|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p1a: Volcarona|Heat Wave|p2b: Ninetales|[spread] p2b
+|-miss|p1a: Volcarona|p2a: Glimmora
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Glimmora|Power Gem|p1a: Volcarona
+|-supereffective|p1a: Volcarona|2
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|
+|win|Stockvishy
