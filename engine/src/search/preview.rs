@@ -292,6 +292,14 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
     if t1w > 0.0 {
         let play: Vec<f32> = (0..n).map(|i| if cnt[i] > 0 { (sum[i] / cnt[i] as f64) as f32 } else { 0.5 }).collect();
         let mut looks = vec![f32::NAN; n];
+        // against leads this opponent has opened with before, turn 1 is played as it did then (`human::OPENINGS`), as
+        // far as those games go: 0.9 n / (n + 1) of the time, its best otherwise
+        let openings = super::human::OPENINGS.with(|o| o.borrow().clone()).filter(|o| o.0 == 1 - side && human > 0.0);
+        let habit = |t: &Battle| -> Option<(f32, Vec<f32>)> {
+            let (o, hm) = (openings.as_ref()?, super::human::model()?);
+            let n = o.1.seen(t, 1 - side) as f32;
+            (n > 0.0).then(|| (0.9 * n / (n + 1.0), hm.joint_probs(t, 1 - side, &super::reduced_candidates(t, 1 - side))))
+        };
         let mut round = 0u64;
         // at least two rounds, however short the time
         while round < 2 || (t0.elapsed().as_millis() as u64) < time_ms {
@@ -317,7 +325,8 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
                         let picks = if side == 0 { [mine[i], theirs[j]] } else { [theirs[j], mine[i]] };
                         let mut t = *b;
                         t.team_preview(&mut Ctx::new(&mut rng), picks);
-                        (idx, super::player::quick_value(&t, side, 1, &mut rng))
+                        let h = habit(&t);
+                        (idx, super::player::quick_value_with(&t, side, 1, &mut rng, h.as_ref().map(|h| (h.0, &h.1[..]))))
                     })
                     .collect()
             };
@@ -325,7 +334,17 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
                 look(0, &work)
             } else {
                 std::thread::scope(|s| {
-                    let hs: Vec<_> = work.chunks(k.div_ceil(threads)).enumerate().map(|(ti, w)| s.spawn({ let look = &look; move || look(ti, w) })).collect();
+                    let hs: Vec<_> = work
+                        .chunks(k.div_ceil(threads))
+                        .enumerate()
+                        .map(|(ti, w)| {
+                            let (look, op) = (&look, openings.clone());
+                            s.spawn(move || {
+                                super::human::OPENINGS.with(|o| *o.borrow_mut() = op);
+                                look(ti, w)
+                            })
+                        })
+                        .collect();
                     hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
                 })
             };

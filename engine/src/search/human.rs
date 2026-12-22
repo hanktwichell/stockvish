@@ -516,6 +516,7 @@ impl HumanModel {
         let z: f32 = e.iter().sum();
         let mut q: Vec<f32> = e.iter().map(|x| x / z).collect();
         stall_shrink(b, p, opts, &mut q);
+        with_openings(b, p, opts, &mut q);
         (q, f)
     }
 
@@ -604,6 +605,139 @@ impl HumanModel {
         }
         out
     }
+}
+
+/// What this opponent did on turn 1 of earlier games with this team (the client's per-opponent memory, `oppOpenings` in
+/// the state): regulars open the same way again and again. On our ladder games the model alone names their turn-1
+/// choice 38% of the time, with this 53% (docs/ENGINE.md, Dec 22).
+#[derive(Clone, Debug, Default)]
+pub struct Openings {
+    pub games: Vec<Opening>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Opening {
+    /// their leads and ours, base species
+    pub leads: [SpeciesId; 2],
+    pub ours: [SpeciesId; 2],
+    pub acts: Vec<(SpeciesId, OpeningAct)>,
+}
+
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub enum OpeningAct {
+    /// The move, whom it was aimed at if the log says (one of ours, or their own side), and whether it Mega Evolved.
+    Move { mv: MoveId, at: Option<OpeningTarget>, mega: bool },
+    Switch(SpeciesId),
+}
+
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub enum OpeningTarget {
+    Foe(SpeciesId),
+    Own,
+}
+
+thread_local! {
+    /// The opponent's side and its earlier openings, for this thread's searches.
+    pub static OPENINGS: std::cell::RefCell<Option<(usize, Openings)>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Games' weight against the model at each level: those with these leads of theirs, then those with these leads of
+/// ours too.
+const OPENING_PRIOR: [f32; 2] = [8.0, 1.5];
+
+fn lead_pair(b: &Battle, side: usize) -> Option<[SpeciesId; 2]> {
+    let a = b.sides[side].active;
+    if a[0] as usize >= 6 || a[1] as usize >= 6 {
+        return None;
+    }
+    Some([b.sides[side].mons[a[0] as usize].base_species, b.sides[side].mons[a[1] as usize].base_species])
+}
+
+fn same_pair(x: &[SpeciesId; 2], y: &[SpeciesId; 2]) -> bool {
+    x == y || (x[0] == y[1] && x[1] == y[0])
+}
+
+impl Openings {
+    /// `[{"l":[their leads],"b":[our leads],"a":[[species, move id | "switch:SPECIES", target species | "own" | "", mega]]}]`
+    /// (`harness/opp_memory.js`, `openings`); what can't be read is left out.
+    pub fn from_json(v: &serde_json::Value) -> Openings {
+        let sp = |x: &serde_json::Value| dex().species_id(x.as_str()?);
+        let pair = |x: &serde_json::Value| Some([sp(x.get(0)?)?, sp(x.get(1)?)?]);
+        let act = |x: &serde_json::Value| {
+            let what = x.get(1)?.as_str()?;
+            let a = match what.strip_prefix("switch:") {
+                Some(s) => OpeningAct::Switch(dex().species_id(s)?),
+                None => OpeningAct::Move {
+                    mv: dex().move_id(what)?,
+                    at: match x.get(2).and_then(|t| t.as_str()).unwrap_or("") {
+                        "" => None,
+                        "own" => Some(OpeningTarget::Own),
+                        t => Some(OpeningTarget::Foe(dex().species_id(t)?)),
+                    },
+                    mega: x.get(3).is_some_and(|m| m.as_bool() == Some(true) || m.as_i64() == Some(1)),
+                },
+            };
+            Some((sp(x.get(0)?)?, a))
+        };
+        let game = |g: &serde_json::Value| {
+            Some(Opening { leads: pair(g.get("l")?)?, ours: pair(g.get("b")?)?, acts: g.get("a")?.as_array()?.iter().filter_map(act).collect() })
+        };
+        Openings { games: v.as_array().into_iter().flatten().filter_map(game).collect() }
+    }
+
+    /// How many of the earlier games had `side`'s leads as they stand in `b`.
+    pub fn seen(&self, b: &Battle, side: usize) -> usize {
+        let Some(them) = lead_pair(b, side) else { return 0 };
+        self.games.iter().filter(|g| same_pair(&g.leads, &them)).count()
+    }
+
+    /// `q`, the model's probabilities of the options of the Pokémon at `p` on turn 1, moved toward what it did in the
+    /// earlier games with these leads.
+    pub fn apply(&self, b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32]) {
+        let (Some(them), Some(us)) = (lead_pair(b, p.side as usize), lead_pair(b, 1 - p.side as usize)) else { return };
+        let m = b.m(p);
+        let hit = |a: &OpeningAct, o: &SlotChoice| match (*a, *o) {
+            (OpeningAct::Switch(s), SlotChoice::Switch(i)) => b.sides[p.side as usize].mons[i as usize].base_species == s,
+            (OpeningAct::Move { mv, at, mega }, SlotChoice::Move { slot, target, mega: om }) if slot < 4 => {
+                m.moves[slot as usize] == mv
+                    && mega == om
+                    && match target {
+                        0 => true,
+                        t if t < 0 => at == Some(OpeningTarget::Own),
+                        t => at == us.get(t as usize - 1).map(|&s| OpeningTarget::Foe(s)),
+                    }
+            }
+            _ => false,
+        };
+        for (level, a) in OPENING_PRIOR.iter().enumerate() {
+            let mut cnt = vec![0f32; opts.len()];
+            for g in self.games.iter().filter(|g| same_pair(&g.leads, &them) && (level == 0 || same_pair(&g.ours, &us))) {
+                for (_, act) in g.acts.iter().filter(|x| x.0 == m.base_species) {
+                    if let Some(i) = opts.iter().position(|o| hit(act, o)) {
+                        cnt[i] += 1.0;
+                    }
+                }
+            }
+            let n: f32 = cnt.iter().sum();
+            if n > 0.0 {
+                q.iter_mut().zip(&cnt).for_each(|(x, c)| *x = (a * *x + c) / (a + n));
+            }
+        }
+    }
+}
+
+/// The opponent's openings applied to one slot's probabilities, if there are any and this is their turn 1.
+fn with_openings(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32]) {
+    if b.turn != 1 || b.request != RequestKind::Move {
+        return;
+    }
+    OPENINGS.with(|o| {
+        if let Some((side, op)) = o.borrow().as_ref() {
+            if *side == p.side as usize {
+                op.apply(b, p, opts, q);
+            }
+        }
+    });
 }
 
 fn is_protect(mid: MoveId) -> bool {
