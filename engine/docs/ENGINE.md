@@ -1047,14 +1047,55 @@ See the log at the end of this file.
 
     So knowing the reply better is worth nothing while the pairings' values are the greedy playouts', and the third run
     of the 8 s look is the third to gain (+4.5, +4.2, +7.0 points; the two halves of this one +3.6 and +10.4, each
-    ±4.8). The time matters: 8 s beats 3.5 s by 4.6 ±2.6. Queued on the same previews: 8 s without the look, the look
-    with the flat memory, and the look with 16 s.
+    ±4.8). The time matters: 8 s beats 3.5 s by 4.6 ±2.6.
+    Three more settings on the same 500 previews:
+
+    | Setting | Value | Against `mw=0.9/4`, look, 8 s (0.5805) |
+    |---|---|---|
+    | `mw=0.9/4`, 8 s, no look | 0.5215 | -5.9 points [-9.5, -2.3] |
+    | flat memory, look for 80% of 8 s | 0.5200 | -6.0 [-9.0, -3.1] |
+    | `mw=0.9/4`, look for 80% of 16 s | 0.5510 | -2.9 [-5.4, -0.5] |
+
+    So the gain is the look's, not only the time's (+2.9 and +5.9 in the two runs that compared them, about +4 pooled).
+    16 s is no better, so 8 s it is. That twice the time should do *worse* is hard to believe, which says the 0.5805 is
+    partly luck: it is also the best of seven settings on one sample. Take +4 to +5 as the size of the change, not +7.
+    The look with the flat memory gained only +0.9 [-2.0, +3.9] over v1.3's preview, and every other look test used the
+    recent-games history, so the look goes with `mw=0.9/4`. That rests on this one lucky sample, so it is queued again
+    on fresh previews: v1.3.1's preview against the 8 s look with each memory.
   - The look in full games, against v1.3.1 (600 in Showdown's sim, 600 ms a move, closed sheets, no opponent memory):
     305-295, 50.8% [46.8, 54.8]. So no harm, and no gain where the opponent is the engine itself with no history: the
     gain above is against people's real picks. 38 decisions there ran past 5.6 s, 33 of them v1.3.1's (which side got
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **the turn-1 memory stays out of the preview (`op`, not `op=2`).** Over all 2,968 first turns, does preview's
+  turn-1 look at the leads really played know what they were worth against the real replies (judged by playouts)?
+  Correlation without the openings 0.523, with them 0.513 (difference -0.010 [-0.022, +0.003]); against a six met five
+  times or more 0.505 and 0.492 (-0.014 [-0.031, +0.003]), one to four times 0.508 and 0.518. The openings do set the
+  *level* right (against regulars the look says 0.442 without them, 0.546 with, and it was worth 0.540), but they lift
+  every pairing about alike, and preview needs to tell pairings apart.
+- Dec 22, **other people's openings with the same leads: nothing to add.** Pooling what everyone else did on turn 1 with the
+  same Pokémon (alone, with its lead partner, or against our leads), under the opponent's own games, on 6,796 choices:
+  log loss 1.354 without the pool, 1.345 with the best of eleven poolings (against our leads, weight 10), and for a six
+  not met before 1.700 to 1.681-1.698 with no more choices named right. The human model already knows what people in
+  general do; only a player's own games add to it.
+- Dec 22, **published tournament lists as set priors: not adopted.** The App agent's file of 1,322 Reg M-D tournament
+  teams guesses our opponents' sets better than Reg M-C stats, which the App used before. The engine's priors
+  (`data/usage.json`) already blend in 9,452 real Reg M-D teams, so they gain almost nothing. Log-probability of what
+  opponents revealed in 4,737 of our ladder games (each species' moves scaled to four, items to one, Megas counted
+  with their base):
+
+  | Priors | Moves, all games | Moves, a six not met before | Items, all | Items, not met before |
+  |---|---|---|---|---|
+  | `data/usage.json` (live) | -0.322 | -0.509 | **-0.660** | -0.857 |
+  | tournament lists alone | -0.379 | -0.693 | -0.801 | -1.137 |
+  | live with up to 30% lists | -0.312 | -0.501 | -0.661 | **-0.855** |
+  | live with up to 60% lists | **-0.307** | **-0.500** | -0.669 | -0.862 |
+  | `usage_md.json` (no Reg M-C where there is Reg M-D) | -0.324 | -0.516 | -0.696 | -0.881 |
+
+  The best blend gains 0.015 on moves and loses 0.008 on items, and most of the move gain is against sixes met before,
+  whose sets the opponent memory often knows anyway. Keeping part of Reg M-C in the priors is right: without it
+  (`usage_md.json`) both get worse.
 - Dec 22, **regulars open the same way** (`op`, `human::Openings`, `opp_memory.js`'s `openings`; off by default). 74% of
   v1.3's games were against a name and six met ten times or more, and the engine predicted their moves as a stranger's.
   Now the memory keeps what each of their leads did on turn 1, with both lead pairs, for the last 60 games; on turn 1 the
@@ -1069,12 +1110,20 @@ See the log at the end of this file.
   | the whole first turn right | 13.1% | **34.2%** |
 
   - It chooses better too. Our turn 1 against their real one (`offeval`, `op=1`, 300 ms, judged by playing on with the
-    quick player), so far 1,549 positions in two separate quarters: **+2.5 points [+1.3, +3.8]** and **+2.0 [+0.7,
-    +3.2]**, with fewer attacks into Protects (22.9% to 19.4%, 20.2% to 16.1%). That is a turn's gain in win chance per
-    game. The refit human model, the last thing to predict moves better, was flat in this test.
-  - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68). Later turns
-    repeat less: the same idea lifts turn 2 from 42.9% to 46.7% at best and later ones from 42.2% to 43.5%, by the
-    choices' counts against the model's expected ones. Not built yet.
+    quick player), 2,968 positions): **+2.5 points of win chance [+1.9,
+    +3.2]**, by quarters of the games +2.5, +2.0, +2.7 and +3.1, each beyond its error, with fewer attacks into Protects
+    (17.7% against 21.5%). That is one turn's gain, once a game. The refit human model, the last thing to predict moves
+    better, gained nothing in the same test over all turns.
+  - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68).
+  - **Turn 2** repeats less, and later turns hardly (`hb`, `human::Habits`, `opp_memory.js`'s `habits`; off by default). The memory keeps what
+    each Pokémon chose from turn 2 on, and turn 2's acts with the leads. A move's probability is multiplied by how much
+    more often than its usual rate this opponent chose it (4 expected choices of doubt, at most 4 times either way; not
+    Fake Out or First Impression, whose chances the count can't know), then turn 2 moves toward what they did on it with
+    these leads (40 games of doubt, 12 with ours too). On the same games turn 2 goes from 42.2% to 46.1% right (log loss
+    1.599 to 1.503) and later turns from 42.6% to 43.2% (1.489 to 1.468). Our choices follow
+    (`offeval`, as for turn 1): on turn 2 **+0.6 points [+0.2, +1.1]** over 2,936 positions, with fewer attacks into
+    Protects (14.8% against 15.5%); from turn 3 on +0.1 [-0.4, +0.6] over 2,275, nothing we can see. So `hb` now means
+    turn 2 only; `hb=all` keeps every later turn, for tests.
   - `op=2` also gives preview's turn-1 look those openings: against leads seen n times, their usual turn 1 with weight
     0.9 n / (n + 1) and best play otherwise. Being checked: whether the look then knows better what leads are worth.
   - An older memory file works but holds no openings: `node harness/opp_memory.js build` makes them from the game files.

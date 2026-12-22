@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -45,8 +45,7 @@ test('an entry from before the latest games were kept still counts, as older gam
   assert.ok(Math.abs(x.leads['gardevoir+pikachu'] - 0.9 * w.leads['gardevoir+pikachu']) < 1e-9);
 });
 
-test('what each of their leads did on turn 1 is kept for the next game with them', () => {
-  const log = `|player|p1|Us|1|1500
+const LOG = `|player|p1|Us|1|1500
 |player|p2|someone|2|1500
 |poke|p1|Rillaboom, L50, M|
 |poke|p1|Sneasler, L50, M|
@@ -68,6 +67,9 @@ test('what each of their leads did on turn 1 is kept for the next game with them
 |upkeep
 |turn|2
 |move|p2a: Bird|Protect|p2a: Bird`.split('\n');
+
+test('what each of their leads did on turn 1 is kept for the next game with them', () => {
+  const log = LOG;
   const m = new OppMemory(null);
   const f = factsFromLog(log, 'p2');
   m.record('someone', f, factsFromLog(log, 'p1'), true);
@@ -76,4 +78,38 @@ test('what each of their leads did on turn 1 is kept for the next game with them
     a: [['indeedeef', 'switch:gardevoir', '', 0], ['talonflame', 'bravebird', 'sneasler', 1]]}]);
   // an entry from before turn 1s were kept has none
   assert.deepEqual(openings({n: 1, recent: [{l: 'a+b', b: [], us: ''}]}), []);
+});
+
+test('a memory built from game files can take the beliefs of an earlier one', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oppmem-'));
+  const f = n => path.join(dir, n);
+  fs.writeFileSync(f('g.json'), JSON.stringify({opponent: 'someone', side: 'p1', result: 'win', log: LOG}));
+  const key = Object.keys((() => { const m = new OppMemory(null); m.record('someone', factsFromLog(LOG, 'p2'), null, true); return m.data; })())[0];
+  fs.writeFileSync(f('old.json'), JSON.stringify({[key]: {n: 3, belief: 0.4}, other: {n: 1, belief: 0.9}}));
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'opp_memory.js'), 'build', f('out.json'), `--belief=${f('old.json')}`, f('g.json')], {stdio: 'ignore'});
+  const out = JSON.parse(fs.readFileSync(f('out.json'), 'utf8'));
+  assert.deepEqual(Object.keys(out), [key]);
+  assert.equal(out[key].belief, 0.4);
+  assert.equal(out[key].n, 1);
+  assert.equal(openings(out[key]).length, 1);
+});
+
+test('later turns: what each Pokémon chose, turn 2 by the leads, and no replacements or Choice repeats', () => {
+  const log = LOG.concat(['|-item|p2a: Bird|Choice Band', '|move|p1a: Rilla|Fake Out|p2b: Gardevoir', '|upkeep', '|switch|p2b: Pika|Pikachu, L50, M|100/100',
+    '|turn|3', '|move|p2a: Bird|Protect|p2a: Bird', '|switch|p1b: Chomp|Garchomp, L50, M|100/100', '|upkeep', '|turn|4',
+    '|move|p2b: Pika|Nuzzle|p1a: Rilla', '|move|p2a: Bird|Brave Bird|p1a: Rilla']);
+  const m = new OppMemory(null);
+  const f = factsFromLog(log, 'p2');
+  assert.deepEqual(f.habits, {talonflame: {protect: 1, bravebird: 1}, pikachu: {nuzzle: 1}});
+  m.record('someone', f, factsFromLog(log, 'p1'), true);
+  m.record('someone', f, factsFromLog(log, 'p1'), true);
+  const e = m.lookup('someone', f.preview);
+  const h = habits(e, 2, ['indeedeef', 'talonflame'], ['rillaboom', 'garchomp']);
+  assert.deepEqual(h.moves.talonflame, {protect: 2, bravebird: 2});
+  assert.deepEqual(h.t2, [{s: 0, a: [['talonflame', 'protect', 'own', 0]]}, {s: 0, a: [['talonflame', 'protect', 'own', 0]]}]);
+  assert.equal(habits(e, 2, ['indeedeef', 'talonflame'], ['sneasler', 'rillaboom']).t2[0].s, 1);
+  // other leads, or a later turn: only the counts
+  assert.deepEqual(habits(e, 2, ['pikachu', 'talonflame'], []).t2, []);
+  assert.deepEqual(habits(e, 3, ['indeedeef', 'talonflame'], []).t2, []);
+  assert.equal(habits({n: 1, recent: [{l: 'a+b', b: [], us: ''}]}, 2, [], []), null);
 });
