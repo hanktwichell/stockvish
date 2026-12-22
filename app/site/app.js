@@ -976,7 +976,7 @@ function compareTeamsHtml(a, b, nameB) {
 }
 
 /** What closed sheets' sets are guessed from, in words. */
-const guessedFrom = () => { const t = S.source?.teams; return t ? `the teams most like it, of ${(t.lists + t.ladder).toLocaleString()} played in this regulation` : 'usage stats'; };
+const guessedFrom = () => { const t = S.source?.teams; return t ? `the teams most like theirs, of ${(t.lists + t.ladder).toLocaleString()} played in this regulation` : 'usage stats'; };
 
 /** Where usage and sets come from, in words. */
 const usageText = src => (src.lists
