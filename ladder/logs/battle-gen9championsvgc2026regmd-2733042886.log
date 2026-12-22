@@ -1,0 +1,150 @@
+|t:|1797976023
+|gametype|doubles
+|player|p1|Opponent|169|1526
+|player|p2|Stockvishy|266|1762
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797976032
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1797976034
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Sneasler|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|156/168
+|cant|p2b: Dragonite|flinch
+|move|p1a: Charizard|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|132/210
+|-damage|p2b: Dragonite|102/168
+|-status|p2a: Basculegion|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Basculegion|119/210 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797976036
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|50/168
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|71/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Basculegion|106/210 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797976038
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|7/100
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Basculegion|93/210 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797976040
+|move|p1a: Kingambit|Sucker Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-damage|p1a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|15/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Basculegion|80/210 brn|[from] brn
+|upkeep
+|
+|t:|1797976042
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|turn|5
+|
+|t:|1797976044
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-damage|p1b: Regidrago|70/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797976046
+|move|p1b: Regidrago|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Sneasler
+|move|p1a: Charizard|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1797976049
+|switch|p2a: Basculegion|Basculegion, L50, M|80/210 brn
+|turn|7
+|
+|t:|1797976051
+|move|p1b: Regidrago|Draco Meteor|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Basculegion
+|
+|win|Opponent

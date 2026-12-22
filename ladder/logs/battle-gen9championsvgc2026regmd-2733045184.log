@@ -1,0 +1,117 @@
+|t:|1797976347
+|gametype|doubles
+|player|p1|Opponent|169|1521
+|player|p2|Stockvishy|266|1700
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Registeel, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797976355
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Registeel|Registeel, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1797976378
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Salamence|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|78/168
+|-unboost|p1a: Salamence|spa|2
+|move|p2b: Dragonite|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|move|p2a: Kingambit|Low Kick|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|61/100
+|
+|-heal|p1b: Registeel|67/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797976380
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|2
+|
+|t:|1797976402
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Low Kick|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|move|p1a: Floette|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-heal|p1b: Registeel|73/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797976405
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1797976425
+|move|p2b: Sneasler|Close Combat|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|22/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Kingambit|Low Kick|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|0 fnt
+|faint|p1b: Registeel
+|move|p1a: Floette|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797976426
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797976440
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Stockvishy

@@ -1,0 +1,179 @@
+|t:|1797976357
+|gametype|doubles
+|player|p1|Opponent|265|1791
+|player|p2|Stockvishy|266|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797976365
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797976368
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Regidrago|Dragon Energy|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|56/100
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Golisopod|Leech Life|p2b: Regidrago
+|-damage|p2b: Regidrago|119/275
+|-heal|p1a: Golisopod|92/100|[from] drain|[of] p2b: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797976368
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1797976370
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p1b: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Golisopod|Leech Life|p2a: Gardevoir
+|-damage|p2a: Gardevoir|86/171
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Gardevoir
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797976372
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|turn|3
+|
+|t:|1797976375
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|112/172
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797976377
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|move|p2b: Indeedee|Helping Hand|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797976379
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Indeedee|Helping Hand|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|19/100
+|-damage|p2a: Incineroar|70/172|[from] Recoil
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|113/172|[from] item: Sitrus Berry
+|move|p1b: Basculegion|Muddy Water|p2a: Incineroar|[spread] p2a
+|-miss|p1b: Basculegion|p2b: Indeedee
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797976380
+|switch|p2a: Gardevoir|Gardevoir, L50, M|86/171
+|-ability|p2a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p1a: Sneasler
+|turn|6
+|
+|t:|1797976383
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|79/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797976385
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Golisopod|Leech Life|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|move|p2a: Gardevoir|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|59/100
+|-damage|p1b: Basculegion|47/100
+|move|p1b: Basculegion|Shadow Ball|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1797976388
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Basculegion|Muddy Water|p2b: Indeedee
+|-damage|p2b: Indeedee|63/154
+|move|p1a: Golisopod|Iron Head|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Golisopod|43/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|win|Opponent
