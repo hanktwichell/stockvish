@@ -1,0 +1,114 @@
+|t:|1797950542
+|gametype|doubles
+|player|p1|Opponent|emmet|1402
+|player|p2|Stockvishy|266|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797950608
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1797950613
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|49/100
+|-damage|p1b: Farigiraf|66/100
+|move|p1b: Farigiraf|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|64/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797950628
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2a: Ninetales|Blizzard|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797950633
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1797950641
+|move|p2b: Raichu|Focus Blast|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Freeze-Dry|p1a: Raichu
+|-damage|p1a: Raichu|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797950643
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1797950650
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Garchomp|Rock Slide|p2b: Ceruledge|[spread] p2b
+|-miss|p1b: Garchomp|p2a: Ninetales
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|52/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|89/150|[from] item: Sitrus Berry
+|move|p2a: Ninetales|Freeze-Dry|p1b: Garchomp
+|-supereffective|p1b: Garchomp|2
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
