@@ -476,8 +476,9 @@ mod t1_tests {
 }
 
 thread_local! {
-    /// The race (`$VGC_PREVIEW_RACE=TURNS[/PLAYER]`, the player's `rc=`): `preview_race` instead of the matrix, its
-    /// games TURNS long before the evaluation scores them, played by PLAYER (`human`, the default, or `greedy`).
+    /// The race (`$VGC_PREVIEW_RACE=TURNS[/PLAYER[/LOOK]]`, the player's `rc=`): `preview_race` instead of the matrix,
+    /// its games TURNS long before the evaluation scores them, played by PLAYER (`human`, the default, or `greedy`).
+    /// LOOK: that share of the time compares the race's eight best by the turn-1 look (`PREVIEW_T1`), 0 by default.
     /// None: the environment's; 0 turns (the default there): off.
     pub static PREVIEW_RACE: std::cell::Cell<Option<Race>> = const { std::cell::Cell::new(None) };
 }
@@ -486,17 +487,21 @@ thread_local! {
 pub struct Race {
     pub turns: u16,
     pub human: bool,
+    pub look: f32,
 }
 
 pub fn parse_race(s: &str) -> Option<Race> {
     let mut it = s.split('/');
-    Some(Race { turns: it.next()?.parse().ok()?, human: it.next() != Some("greedy") })
+    let turns = it.next()?.parse().ok()?;
+    let human = it.next() != Some("greedy");
+    let look: f32 = it.next().map_or(Some(0.0), |x| x.parse().ok())?;
+    Some(Race { turns, human, look: look.clamp(0.0, 0.95) })
 }
 
 fn race_setting() -> Race {
     static ENV: std::sync::OnceLock<Race> = std::sync::OnceLock::new();
     PREVIEW_RACE.with(|c| c.get()).unwrap_or_else(|| {
-        *ENV.get_or_init(|| std::env::var("VGC_PREVIEW_RACE").ok().and_then(|v| parse_race(&v)).unwrap_or(Race { turns: 0, human: true }))
+        *ENV.get_or_init(|| std::env::var("VGC_PREVIEW_RACE").ok().and_then(|v| parse_race(&v)).unwrap_or(Race { turns: 0, human: true, look: 0.0 }))
     })
 }
 
@@ -560,6 +565,7 @@ fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64
     let mut rate = vec![0.5f64; mine.len()];
     let (mut games, mut col) = (0u64, 0u64);
     let threads = threads.max(1);
+    let race_ms = (time_ms as f32 * (1.0 - race.look)) as u64;
     // the opposing plans, spread over the draws as their chances are (a low-discrepancy sequence)
     let tot: f32 = theirs_q.iter().sum();
     let start = Xoshiro::new(seed).next_u64() as f64 / u64::MAX as f64;
@@ -578,7 +584,7 @@ fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64
             alive.sort_by(|&x, &y| rate[y].partial_cmp(&rate[x]).unwrap());
             alive.truncate(keep);
         }
-        let end = time_ms * (stage as u64 + 1) / 4;
+        let end = race_ms * (stage as u64 + 1) / 4;
         loop {
             let play = |k: u64| -> Vec<f32> {
                 let (them, sd) = (draw(k), seed ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
@@ -605,6 +611,43 @@ fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64
             }
         }
         rate = smooth(&mine, &sum, &cnt, 24.0);
+    }
+    if race.look > 0.0 {
+        // the eight best over the same opposing plans by the turn-1 look, 0.6 of it and 0.4 of the race
+        alive = (0..mine.len()).collect();
+        alive.sort_by(|&x, &y| rate[y].partial_cmp(&rate[x]).unwrap());
+        alive.truncate(8);
+        let look = |k: u64| -> Vec<f32> {
+            let (them, sd) = (draw(k), seed ^ 0x71 ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+            alive
+                .iter()
+                .map(|&i| {
+                    let mut rng = Xoshiro::new(sd);
+                    let mut t = *b;
+                    t.team_preview(&mut Ctx::new(&mut rng), if side == 0 { [mine[i], them] } else { [them, mine[i]] });
+                    super::player::quick_value_with(&t, side, 1, &mut rng, None)
+                })
+                .collect()
+        };
+        let (mut tot, mut k) = (vec![0f64; alive.len()], 0u64);
+        while k == 0 || (t0.elapsed().as_millis() as u64) < time_ms {
+            let res: Vec<Vec<f32>> = if threads == 1 {
+                vec![look(k)]
+            } else {
+                std::thread::scope(|s| {
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let look = &look; s.spawn(move || look(k + t)) }).collect();
+                    hs.into_iter().map(|h| h.join().unwrap()).collect()
+                })
+            };
+            k += res.len() as u64;
+            res.iter().for_each(|r| tot.iter_mut().zip(r).for_each(|(a, &x)| *a += x as f64));
+        }
+        for (&i, t) in alive.iter().zip(&tot) {
+            rate[i] = 0.4 * rate[i] + 0.6 * t / k as f64;
+        }
+        if std::env::var_os("VGC_RACE_DEBUG").is_some() {
+            eprintln!("race: {games} games, {k} opposing plans looked at");
+        }
     }
     // the mix: nearly all on the best, some on those within its noise
     let best = alive.iter().map(|&i| rate[i]).fold(f64::MIN, f64::max);

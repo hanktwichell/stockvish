@@ -55,6 +55,20 @@ fn main() {
         });
     }
     time("linear features", &mut |b| (vgc::search::features::side_pair(b).0[0] > 0.5) as usize);
+    if let Some(hm) = vgc::search::human::model() {
+        // the sum of each probability times its place says whether two builds agree
+        let mut sum = 0f64;
+        time("human joint_probs", &mut |b| {
+            let c = b.legal_choices(0, false);
+            let q = hm.joint_probs(b, 0, &c);
+            sum += q.iter().enumerate().map(|(i, x)| *x as f64 * i as f64).sum::<f64>();
+            c.len()
+        });
+        println!("{:<22} {sum:.4}", "  its checksum");
+        time("human option_features", &mut |b| {
+            (0..2).map(|k| vgc::search::human::option_features(b, Pos::new(0, k), &b.slot_options(0, k, false), hm.dmg).len()).sum()
+        });
+    }
     let mut r = Xoshiro::new(9);
     time("one turn (random)", &mut |b| {
         let c0 = b.legal_choices(0, false);

@@ -87,13 +87,45 @@ pub struct OptionEmb {
     /// More tables (since Dec 22), read with `option_ids`: the species aimed at, the ally's, the foes' (summed), the
     /// user's item; after the species' embedding in `w`'s inputs.
     pub more: Option<[Vec<f32>; 4]>,
+    /// The moves' and the aimed species' embeddings already through `w` (rows of the hidden layer's width): with the
+    /// features they are all that differs between a slot's options.
+    pub moves_w: Vec<f32>,
+    pub aimed_w: Vec<f32>,
+}
+
+/// tanh within 1e-4, in a form the compiler can vectorize (the library's is most of a score's time).
+#[inline]
+fn tanh(x: f32) -> f32 {
+    let x = x.clamp(-4.97, 4.97);
+    let q = x * x;
+    x * (135135.0 + q * (17325.0 + q * (378.0 + q))) / (135135.0 + q * (62370.0 + q * (3150.0 + q * 28.0)))
+}
+
+/// `t` (rows of `dim`) times the `dim` rows of `w` (width `h`) from input `at` on.
+fn through(t: &[f32], dim: usize, w: &[f32], at: usize, h: usize) -> Vec<f32> {
+    let mut out = vec![0f32; t.len() / dim * h];
+    for (e, o) in t.chunks_exact(dim).zip(out.chunks_exact_mut(h)) {
+        for (k, &x) in e.iter().enumerate().filter(|(_, x)| **x != 0.0) {
+            add(o, &w[(at + k) * h..(at + k + 1) * h], x);
+        }
+    }
+    out
+}
+
+#[inline]
+fn add(o: &mut [f32], row: &[f32], x: f32) {
+    for (a, r) in o.iter_mut().zip(row) {
+        *a += r * x;
+    }
 }
 
 impl OptionEmb {
     fn from_json(v: &serde_json::Value) -> Option<OptionEmb> {
         let dim = v.get("dim")?.as_u64()? as usize;
         let hid = v.get("b")?.as_array()?.len();
-        let m = OptionEmb {
+        let mut m = OptionEmb {
+            moves_w: vec![],
+            aimed_w: vec![],
             mean: widen(fvec(v.get("mean")?)?, N_V1 + 1, 1, 0.0),
             std: widen(fvec(v.get("std")?)?, N_V1 + 1, 1, 1.0),
             u: widen(fvec(v.get("u")?)?, N_V1 + 1, 1, 0.0),
@@ -111,60 +143,81 @@ impl OptionEmb {
         };
         let d = N + 1;
         let h = m.b.len();
-        (m.mean.len() == d && m.std.len() == d && m.u.len() == d && m.w.len() == (d + if m.more.is_some() { 6 } else { 2 } * dim) * h && m.v.len() == h)
-            .then_some(m)
+        if !(m.mean.len() == d && m.std.len() == d && m.u.len() == d && m.w.len() == (d + if m.more.is_some() { 6 } else { 2 } * dim) * h && m.v.len() == h) {
+            return None;
+        }
+        m.moves_w = through(&m.moves, dim, &m.w, d, h);
+        if let Some(t) = &m.more {
+            m.aimed_w = through(&t[0], dim, &m.w, d + 2 * dim, h);
+        }
+        Some(m)
     }
 
     fn row<'a>(t: &'a [f32], i: usize, dim: usize) -> Option<&'a [f32]> {
         t.get(i * dim..(i + 1) * dim)
     }
 
-    fn score(&self, x: &[f32; N], rate: f32, sp: SpeciesId, mv: i32, ex: &[usize; 5]) -> f32 {
+    /// The scores of a slot's options: their features, move rates, moves, and `option_ids`. What they share goes
+    /// through the first layer once.
+    fn scores(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]]) -> Vec<f32> {
         let h = self.b.len();
         let d = N + 1;
-        let mut z = vec![0f32; d + if self.more.is_some() { 6 } else { 2 } * self.dim];
-        for i in 0..N {
-            z[i] = (x[i] - self.mean[i]) / self.std[i];
+        let dim = self.dim;
+        let z = |j: usize, i: usize| (if i < N { xs[j][i] } else { rates[j] } - self.mean[i]) / self.std[i];
+        let row = |i: usize| &self.w[i * h..(i + 1) * h];
+        let mut base = self.b.clone();
+        let es = Self::row(&self.species, sp as usize, dim);
+        for (k, &x) in es.into_iter().flatten().enumerate() {
+            add(&mut base, row(d + dim + k), x);
         }
-        z[N] = (rate - self.mean[N]) / self.std[N];
-        let mi = (mv + 8).max(0) as usize;
-        let em = Self::row(&self.moves, mi, self.dim);
-        let es = Self::row(&self.species, sp as usize, self.dim);
-        if let Some(e) = em {
-            z[d..d + self.dim].copy_from_slice(e);
-        }
-        if let Some(e) = es {
-            z[d + self.dim..d + 2 * self.dim].copy_from_slice(e);
-        }
-        if let Some(t) = &self.more {
-            for (k, table) in [(0, 0), (1, 1), (2, 2), (3, 2), (4, 3)] {
-                if let Some(e) = Self::row(&t[table], ex[k], self.dim) {
-                    let at = d + (2 + table) * self.dim;
-                    for (o, x) in z[at..at + self.dim].iter_mut().zip(e) {
-                        *o += x;
-                    }
+        // the ally, the two foes and the item are the slot's, not the option's
+        if let (Some(t), Some(ex)) = (&self.more, exs.first()) {
+            for (k, table) in [(1, 1), (2, 2), (3, 2), (4, 3)] {
+                for (i, &x) in Self::row(&t[table], ex[k], dim).into_iter().flatten().enumerate() {
+                    add(&mut base, row(d + (2 + table) * dim + i), x);
                 }
             }
         }
-        let mut acc = self.b.clone();
+        // features every option has alike
         let mut lin = 0f32;
-        for (i, &zi) in z.iter().enumerate() {
-            if zi == 0.0 {
-                continue;
-            }
-            if i < d {
-                lin += self.u[i] * zi;
-            }
-            let row = &self.w[i * h..(i + 1) * h];
-            for k in 0..h {
-                acc[k] += row[k] * zi;
+        let mut own: Vec<usize> = vec![];
+        for i in 0..d {
+            let at = |j: usize| if i < N { xs[j][i] } else { rates[j] };
+            if (1..xs.len()).all(|j| at(j) == at(0)) {
+                let v = z(0, i);
+                lin += self.u[i] * v;
+                add(&mut base, row(i), v);
+            } else {
+                own.push(i);
             }
         }
-        let mut out = lin + acc.iter().zip(&self.v).map(|(a, v)| a.tanh() * v).sum::<f32>();
-        if let (Some(es), Some(e2)) = (es, Self::row(&self.moves2, mi, self.dim)) {
-            out += es.iter().zip(e2).map(|(a, b)| a * b).sum::<f32>();
-        }
-        out
+        let mut acc = vec![0f32; h];
+        (0..xs.len())
+            .map(|j| {
+                acc.copy_from_slice(&base);
+                let mut out = lin;
+                for &i in &own {
+                    let v = z(j, i);
+                    out += self.u[i] * v;
+                    add(&mut acc, row(i), v);
+                }
+                let mi = (mvs[j] + 8).max(0) as usize;
+                for t in [Self::row(&self.moves_w, mi, h), Self::row(&self.aimed_w, exs[j][0], h)].into_iter().flatten() {
+                    add(&mut acc, t, 1.0);
+                }
+                let mut sum = [0f32; 8];
+                for (a, v) in acc.chunks(8).zip(self.v.chunks(8)) {
+                    for (s, (a, v)) in sum.iter_mut().zip(a.iter().zip(v)) {
+                        *s += tanh(*a) * v;
+                    }
+                }
+                out += sum.iter().sum::<f32>();
+                if let (Some(es), Some(e2)) = (es, Self::row(&self.moves2, mi, dim)) {
+                    out += es.iter().zip(e2).map(|(a, b)| a * b).sum::<f32>();
+                }
+                out
+            })
+            .collect()
     }
 }
 
@@ -536,26 +589,28 @@ impl HumanModel {
     pub fn probs_and_features(&self, b: &Battle, p: Pos, opts: &[SlotChoice]) -> (Vec<f32>, Vec<[f32; N]>) {
         let f = option_features(b, p, opts, self.dmg);
         let m = b.m(p);
-        let s: Vec<f32> = f
+        let mvs: Vec<i32> = opts
             .iter()
-            .zip(opts)
-            .map(|(x, o)| {
-                let mv = match *o {
-                    SlotChoice::Move { slot, .. } if slot < 4 => m.moves[slot as usize] as i32,
-                    SlotChoice::Move { .. } => -3,
-                    SlotChoice::Switch(_) => -1,
-                    SlotChoice::Pass => -2,
-                };
-                let rate = self.rate(m.base_species, mv);
-                if let Some(e) = self.emb.as_ref().filter(|_| !EMB_OFF.with(|f| f.get())) {
-                    return e.score(x, rate, m.base_species, mv, &option_ids(b, p, o));
-                }
-                match &self.mlp {
-                    Some(n) => n.score(x, rate),
-                    None => x.iter().zip(self.w.iter()).map(|(a, b)| a * b).sum::<f32>() + self.w_rate * rate,
-                }
+            .map(|o| match *o {
+                SlotChoice::Move { slot, .. } if slot < 4 => m.moves[slot as usize] as i32,
+                SlotChoice::Move { .. } => -3,
+                SlotChoice::Switch(_) => -1,
+                SlotChoice::Pass => -2,
             })
             .collect();
+        let rates: Vec<f32> = mvs.iter().map(|&mv| self.rate(m.base_species, mv)).collect();
+        let s: Vec<f32> = if let Some(e) = self.emb.as_ref().filter(|_| !EMB_OFF.with(|f| f.get())) {
+            let ids: Vec<[usize; 5]> = opts.iter().map(|o| option_ids(b, p, o)).collect();
+            e.scores(&f, &rates, m.base_species, &mvs, &ids)
+        } else {
+            f.iter()
+                .zip(&rates)
+                .map(|(x, &rate)| match &self.mlp {
+                    Some(n) => n.score(x, rate),
+                    None => x.iter().zip(self.w.iter()).map(|(a, b)| a * b).sum::<f32>() + self.w_rate * rate,
+                })
+                .collect()
+        };
         let mx = s.iter().cloned().fold(f32::MIN, f32::max);
         let e: Vec<f32> = s.iter().map(|x| (x - mx).exp()).collect();
         let z: f32 = e.iter().sum();
