@@ -1,0 +1,212 @@
+|t:|1797934095
+|gametype|doubles
+|player|p1|Opponent|265|1735
+|player|p2|Stockvishy|266|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797934116
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797934136
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p2a: Milotic|Icy Wind|p1b: Sinistcha|[spread] p1b
+|-miss|p2a: Milotic|p1a: Pelipper
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|74/100
+|-unboost|p1b: Sinistcha|spe|1
+|move|p1a: Pelipper|Hurricane|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797934138
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|2
+|
+|t:|1797934159
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Sinistcha
+|-damage|p1b: Sinistcha|18/100
+|move|p2a: Milotic|Icy Wind|p1b: Sinistcha|[spread] p1a,p1b
+|-crit|p1a: Pelipper
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1a: Pelipper|76/100
+|-damage|p1b: Sinistcha|0 fnt
+|-unboost|p1a: Pelipper|spe|1
+|faint|p1b: Sinistcha
+|move|p1a: Pelipper|Hurricane|p2b: Dragonite
+|-damage|p2b: Dragonite|138/168
+|-start|p2b: Dragonite|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797934160
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|3
+|
+|t:|1797934185
+|-activate|p2b: Dragonite|confusion
+|move|p2b: Dragonite|Dragon Pulse|p1b: Archaludon
+|-damage|p1b: Archaludon|68/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|26/202
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|76/202|[from] item: Sitrus Berry
+|move|p2a: Milotic|Scald|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|51/100
+|-status|p1b: Archaludon|brn
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Archaludon|45/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797934192
+|move|p1b: Archaludon|Draco Meteor|p2b: Dragonite|[miss]
+|-miss|p1b: Archaludon|p2b: Dragonite
+|-activate|p2b: Dragonite|confusion
+|-damage|p2b: Dragonite|121/168|[from] confusion
+|move|p1a: Pelipper|Hurricane|p2a: Milotic
+|-damage|p2a: Milotic|18/202
+|-start|p2a: Milotic|confusion
+|-activate|p2a: Milotic|confusion
+|move|p2a: Milotic|Icy Wind|p1a: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Pelipper|62/100
+|-damage|p1b: Archaludon|37/100 brn
+|-unboost|p1a: Pelipper|spe|1
+|-unboost|p1b: Archaludon|spe|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Archaludon|30/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797934197
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|move|p1b: Archaludon|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|23/210
+|-unboost|p1b: Archaludon|spa|2
+|-activate|p2a: Milotic|confusion
+|move|p2a: Milotic|Scald|p1a: Swampert
+|-damage|p1a: Swampert|44/100
+|
+|-weather|none
+|-damage|p1b: Archaludon|24/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797934204
+|switch|p1b: Pelipper|Pelipper, L50, F|62/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|121/168
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797934209
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Ice Punch|p2a: Dragonite
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Basculegion|Last Respects|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797934210
+|switch|p2a: Milotic|Milotic, L50, F|18/202
+|switch|p1a: Archaludon|Archaludon, L50, F|24/100 brn
+|turn|8
+|
+|t:|1797934212
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Pelipper|Weather Ball|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Archaludon|18/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797934215
+|move|p2b: Basculegion|Aqua Jet|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|3/100 brn
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent
