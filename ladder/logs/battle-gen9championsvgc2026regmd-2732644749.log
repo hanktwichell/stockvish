@@ -1,0 +1,156 @@
+|t:|1797905583
+|gametype|doubles
+|player|p1|Opponent|102|1413
+|player|p2|Stockvishy|266|1535
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797905620
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1797905634
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Heatran|Flash Cannon|p2b: Staraptor
+|-damage|p2b: Staraptor|96/189
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|28/100
+|-damage|p2b: Staraptor|54/189|[from] Recoil
+|move|p2a: Ceruledge|Bitter Blade|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1797905638
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1797905647
+|move|p1b: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|52/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|89/150|[from] item: Sitrus Berry
+|move|p1a: Rillaboom|Wood Hammer|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|5/150
+|-damage|p1a: Rillaboom|85/100|[from] Recoil
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|13/100
+|-heal|p2a: Ceruledge|77/150|[from] drain|[of] p1a: Rillaboom
+|
+|-heal|p1a: Rillaboom|19/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|86/150|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797905655
+|move|p1a: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|23/189
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Rillaboom
+|-damage|p1a: Rillaboom|4/100
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|move|p1b: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1797905657
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797905665
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Heatran|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797905672
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|21/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797905676
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|65/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Sneasler|Gunk Shot|p2b: Staraptor|[miss]
+|-miss|p1a: Sneasler|p2b: Staraptor
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

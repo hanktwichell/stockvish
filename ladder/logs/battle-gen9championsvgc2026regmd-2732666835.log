@@ -1,0 +1,163 @@
+|t:|1797909368
+|gametype|doubles
+|player|p1|Opponent|1|1546
+|player|p2|Stockvishy|266|1657
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797909371
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797909374
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797909376
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Metagross|Stomping Tantrum|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Raichu|Zap Cannon|p1b: Metagross
+|-damage|p1b: Metagross|31/100
+|-status|p1b: Metagross|par
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1797909377
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Glimmora
+|turn|3
+|
+|t:|1797909379
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Glimmora|Earth Power|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Metagross|Psychic Fangs|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1797909383
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1797909387
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/100
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|
+|upkeep
+|
+|t:|1797909389
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Metagross|atk|1
+|turn|5
+|
+|t:|1797909392
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Metagross|Bullet Punch|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Glimmora|Power Gem|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797909392
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1797909396
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797909398
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-damage|p2b: Staraptor|67/189
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

@@ -1,0 +1,106 @@
+|t:|1797909618
+|gametype|doubles
+|player|p1|Stockvishy|266|1590
+|player|p2|Opponent|265|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797909622
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797909625
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Raichu|Fake Out|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Raichu
+|-damage|p1b: Raichu|65/137
+|move|p1a: Ninetales|Blizzard|p2b: Charizard|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797909627
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Heat Wave|p1b: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Ninetales
+|faint|p1b: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797909629
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|3
+|
+|t:|1797909631
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Charizard|Weather Ball|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|56/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797909634
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Garchomp|Earthquake|p1a: Staraptor|[spread] p1b
+|-immune|p2b: Charizard
+|-immune|p1a: Staraptor
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p2b: Charizard|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Opponent

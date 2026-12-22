@@ -1,0 +1,151 @@
+|t:|1797907843
+|gametype|doubles
+|player|p1|Opponent|2|1411
+|player|p2|Stockvishy|266|1548
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F, shiny|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kommo-o, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797907846
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797907849
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|88/100
+|cant|p1a: Raichu|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Kommo-o|[spread] p1a,p1b
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1a: Raichu|29/100
+|-damage|p1b: Kommo-o|15/100
+|move|p1b: Kommo-o|Clangorous Soul||[still]
+|-fail|p1b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kommo-o|21/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797907851
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1b: Kommo-o
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797907851
+|switch|p1b: Gengar|Gengar, L50, F, shiny|100/100
+|turn|3
+|
+|t:|1797907853
+|switch|p1a: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F, shiny
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p2b: Raichu|Focus Blast|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|12/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|37/100|[from] item: Sitrus Berry
+|move|p2a: Ninetales|Blizzard|p1b: Gengar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|20/100y
+|-damage|p1b: Gengar|60/100
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-start|p1a: Incineroar|perish3|[silent]
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Ninetales|perish3|[silent]
+|-start|p2b: Raichu|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-weather|Snowscape|[upkeep]
+|-start|p2b: Raichu|perish3
+|-start|p2a: Ninetales|perish3
+|-start|p1b: Gengar|perish3
+|-start|p1a: Incineroar|perish3
+|upkeep
+|turn|4
+|
+|t:|1797907855
+|move|p1a: Incineroar|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|134/150
+|move|p2b: Raichu|Focus Blast|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|cant|p2a: Ninetales|flinch
+|move|p1b: Gengar|Shadow Ball|p2b: Raichu
+|-damage|p2b: Raichu|34/137
+|
+|-weather|Snowscape|[upkeep]
+|-start|p2b: Raichu|perish2
+|-start|p2a: Ninetales|perish2
+|-start|p1b: Gengar|perish2
+|upkeep
+|
+|t:|1797907856
+|switch|p1a: Raichu|Raichu, L50, F|29/100
+|turn|5
+|
+|t:|1797907858
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Ninetales|Blizzard|p1b: Gengar
+|-damage|p1b: Gengar|9/100
+|move|p1b: Gengar|Sludge Bomb|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|none
+|-start|p2b: Raichu|perish1
+|-start|p1b: Gengar|perish1
+|upkeep
+|
+|t:|1797907860
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1b: Gengar|atk|1
+|turn|6
+|
+|t:|1797907862
+|move|p2b: Raichu|Zap Cannon|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|win|Stockvishy

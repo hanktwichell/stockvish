@@ -1,0 +1,171 @@
+|t:|1797906389
+|gametype|doubles
+|player|p1|Stockvishy|266|1541
+|player|p2|Opponent|265|1392
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797906426
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1797906440
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|move|p1a: Ninetales|Blizzard|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Heatran|90/100
+|-damage|p2b: Primarina|83/100
+|move|p2b: Primarina|Hyper Voice|p1b: Raichu|[spread] p1a,p1b
+|-damage|p1a: Ninetales|93/150
+|-damage|p1b: Raichu|70/137
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|90/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797906453
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p1a: Ninetales|Blizzard|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|69/100
+|move|p2b: Primarina|Moonblast|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|75/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797906456
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797906465
+|move|p2a: Rillaboom|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|149/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Ninetales|Blizzard|p2b: Primarina|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Rillaboom|44/100
+|-damage|p2b: Primarina|59/100
+|cant|p1b: Glimmora|flinch
+|move|p2b: Primarina|Hyper Voice|p1b: Glimmora|[spread] p1a,p1b
+|-supereffective|p1b: Glimmora|1
+|-damage|p1a: Ninetales|26/150
+|-damage|p1b: Glimmora|17/160
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|35/150|[from] Grassy Terrain
+|-heal|p1b: Glimmora|27/160|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|50/100g|[from] Grassy Terrain
+|-heal|p2b: Primarina|65/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|71/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797906469
+|move|p2a: Rillaboom|Grassy Glide|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Ninetales|Blizzard|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Primarina|54/100
+|-status|p2b: Primarina|frz
+|faint|p2a: Rillaboom
+|cant|p2b: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|44/150|[from] Grassy Terrain
+|-heal|p2b: Primarina|60/100 frz|[from] Grassy Terrain
+|-heal|p2b: Primarina|66/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1797906471
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|5
+|
+|t:|1797906480
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Primarina
+|-damage|p2b: Primarina|46/100 frz
+|move|p1a: Ninetales|Blizzard|p2b: Primarina|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|30/100 frz
+|-curestatus|p2b: Primarina|frz|[msg]
+|move|p2b: Primarina|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Ceruledge|46/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|83/150|[from] item: Sitrus Berry
+|faint|p1a: Ninetales
+|
+|-weather|none
+|-heal|p1b: Ceruledge|92/150|[from] Grassy Terrain
+|-heal|p2b: Primarina|37/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|43/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797906489
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Primarina|Hyper Voice|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

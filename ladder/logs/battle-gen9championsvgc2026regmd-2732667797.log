@@ -1,0 +1,150 @@
+|t:|1797909539
+|gametype|doubles
+|player|p1|Stockvishy|266|1632
+|player|p2|Opponent|265|1603
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Venusaur, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1797909547
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Venusaur|Venusaur, L50, F|100/100
+|turn|1
+|
+|t:|1797909579
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Venusaur|Sleep Powder|p1a: Raichu
+|-status|p1a: Raichu|slp|[from] move: Sleep Powder
+|cant|p1a: Raichu|slp
+|move|p2a: Charizard|Weather Ball|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2b: Venusaur
+|-supereffective|p2b: Venusaur|1
+|-enditem|p2b: Venusaur|Focus Sash
+|-damage|p2b: Venusaur|1/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797909582
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|2
+|
+|t:|1797909598
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Charizard
+|-damage|p2a: Charizard|75/100
+|move|p1a: Ninetales|Blizzard|p2b: Pelipper|[spread] p2a
+|-miss|p1a: Ninetales|p2b: Pelipper
+|-damage|p2a: Charizard|38/100
+|move|p2a: Charizard|Weather Ball|p1a: Ninetales
+|-damage|p1a: Ninetales|52/150
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797909616
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Charizard
+|-damage|p2a: Charizard|10/100
+|move|p1a: Ninetales|Freeze-Dry|p2b: Pelipper
+|-supereffective|p2b: Pelipper|2
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p2a: Charizard|Weather Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797909617
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1797909631
+|move|p1a: Ninetales|Blizzard|p2a: Charizard|[spread] p2a,p2b
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Archaludon|73/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Charizard
+|move|p1b: Glimmora|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|27/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797909632
+|switch|p2a: Venusaur|Venusaur, L50, F|1/100
+|turn|5
+|
+|t:|1797909639
+|move|p2a: Venusaur|Protect|p2a: Venusaur
+|-singleturn|p2a: Venusaur|Protect
+|move|p1b: Glimmora|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797909643
+|move|p2a: Venusaur|Protect|p2a: Venusaur
+|-singleturn|p2a: Venusaur|Protect
+|move|p1b: Glimmora|Power Gem|p2a: Venusaur
+|-activate|p2a: Venusaur|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797909647
+|move|p2a: Venusaur|Protect||[still]
+|-fail|p2a: Venusaur
+|move|p1b: Glimmora|Sludge Bomb|p2a: Venusaur
+|-damage|p2a: Venusaur|0 fnt
+|faint|p2a: Venusaur
+|
+|win|Stockvishy

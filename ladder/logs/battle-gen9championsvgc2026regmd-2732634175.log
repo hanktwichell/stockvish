@@ -1,0 +1,140 @@
+|t:|1797903774
+|gametype|doubles
+|player|p1|Stockvishy|266|1730
+|player|p2|Opponent|265|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797903793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Volcarona|Volcarona, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797903821
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|move|p2a: Volcarona|Heat Wave|p1b: Glimmora|[spread] 
+|-activate|p1b: Glimmora|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797903824
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Raichu
+|-damage|p2b: Raichu|65/100
+|move|p2b: Raichu|Zap Cannon|p1a: Ceruledge
+|-damage|p1a: Ceruledge|51/150
+|-status|p1a: Ceruledge|par
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|88/150 par|[from] item: Sitrus Berry
+|move|p2a: Volcarona|Heat Wave|p1b: Glimmora|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|127/160
+|move|p1b: Glimmora|Power Gem|p2a: Volcarona
+|-supereffective|p2a: Volcarona|2
+|-damage|p2a: Volcarona|0 fnt
+|faint|p2a: Volcarona
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797903825
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|turn|3
+|
+|t:|1797903828
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|move|p2a: Floette|Dazzling Gleam|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|57/150 par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797903831
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|4
+|
+|t:|1797903834
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|20/100y
+|move|p2b: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|45/150
+|-status|p1a: Ninetales|par
+|move|p2a: Floette|Dazzling Gleam|p1a: Ninetales|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Ceruledge|34/150 par
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797903834
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797903838
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Floette|Dazzling Gleam|p1a: Kingambit|[spread] p1a,p1b
+|-crit|p1a: Kingambit
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|123/207
+|-damage|p1b: Ceruledge|14/150 par
+|move|p1a: Kingambit|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-weather|none
+|upkeep
+|
+|t:|1797903838
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1797903841
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvishy

@@ -1,0 +1,179 @@
+|t:|1797905186
+|gametype|doubles
+|player|p1|Opponent|1|1647
+|player|p2|Stockvishy|266|1658
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797905190
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797905194
+|move|p2a: Ninetales|Blizzard|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Arcanine|75/100
+|-damage|p1b: Milotic|87/100
+|move|p1a: Arcanine|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Glimmora|Power Gem|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797905196
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|turn|2
+|
+|t:|1797905199
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Raichu|Zap Cannon|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2b: Glimmora|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|57/100
+|move|p1b: Milotic|Muddy Water|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Raichu|88/137
+|-damage|p2b: Glimmora|62/160
+|-unboost|p2b: Glimmora|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797905199
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|3
+|
+|t:|1797905202
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Glimmora|Earth Power|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797905204
+|move|p2a: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|40/100
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|31/137
+|move|p2b: Glimmora|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Milotic|Hypnosis|p2a: Raichu
+|-status|p2a: Raichu|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797905207
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Milotic|Muddy Water|p2b: Glimmora|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p2a: Kingambit|158/207
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797905209
+|move|p2b: Glimmora|Sludge Bomb|p1b: Milotic|[miss]
+|-miss|p2b: Glimmora|p1b: Milotic
+|move|p1b: Milotic|Muddy Water|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Kingambit|106/207
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|22/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|47/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797905210
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|31/137 slp
+|turn|7
+|
+|t:|1797905213
+|cant|p2b: Raichu|slp
+|move|p1b: Milotic|Muddy Water|p2b: Raichu|[spread] p2a,p2b
+|-crit|p2b: Raichu
+|-damage|p2a: Kingambit|54/207
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|10/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797905215
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|9
+|
+|t:|1797905217
+|cant|p2a: Kingambit|slp
+|move|p1b: Milotic|Muddy Water|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent
