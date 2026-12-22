@@ -1,0 +1,148 @@
+|t:|1797919614
+|gametype|doubles
+|player|p1|Opponent|170|1375
+|player|p2|Stockvishy|266|1452
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Liepard, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797919619
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Liepard|Liepard, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797919628
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Liepard|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|170/192
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|162/207
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1797919650
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Liepard|Encore|p2b: Kingambit
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Liepard
+|-damage|p1b: Liepard|16/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797919656
+|move|p1b: Liepard|Screech|p2a: Staraptor
+|-unboost|p2a: Staraptor|def|2
+|move|p1a: Kingambit|Sucker Punch|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Kingambit|81/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|55/100
+|
+|upkeep
+|
+|t:|1797919659
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|4
+|
+|t:|1797919667
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Liepard|Screech|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|29/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797919677
+|move|p1b: Liepard|Screech|p2a: Froslass
+|-unboost|p2a: Froslass|def|2
+|move|p1a: Kingambit|Sucker Punch|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Kingambit|19/100|[from] item: Life Orb
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919678
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|6
+|
+|t:|1797919687
+|move|p1b: Liepard|Screech|p2a: Regieleki
+|-unboost|p2a: Regieleki|def|2
+|move|p1a: Kingambit|Sucker Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|-damage|p1a: Kingambit|10/100|[from] item: Life Orb
+|move|p2b: Kingambit|Iron Head|p1b: Liepard
+|-damage|p1b: Liepard|0 fnt
+|faint|p1b: Liepard
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919690
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|7
+|player|p1|
+|player|p1|Opponent|170|
+|
+|t:|1797919745
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|107/207
+|-damage|p1a: Kingambit|1/100|[from] item: Life Orb
+|move|p1b: Dondozo|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|20/207
+|-damage|p1b: Dondozo|87/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|44/100
+|-damage|p2b: Kingambit|0 fnt|[from] item: Rocky Helmet|[of] p1b: Dondozo
+|faint|p2b: Kingambit
+|
+|win|Opponent
