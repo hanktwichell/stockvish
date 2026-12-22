@@ -100,6 +100,7 @@ const webPlugin: Plugin = {
       [/(^|\/)pool\.ts$/, 'pool-web.ts'],
       [/(^|\/)usage\.ts$/, 'usage-web.ts'],
       [/(^|\/)curated\.ts$/, 'curated-web.ts'],
+      [/(^|\/)games-file\.ts$/, 'games-file-web.ts'],
     ];
     b.onResolve({ filter: /\.ts$/ }, a => {
       if (a.importer.startsWith(WEB_SRC) || a.kind === 'entry-point') return undefined;

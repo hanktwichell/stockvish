@@ -18,9 +18,12 @@ import { calcBattle, pairCalc, heuristicMatrix, matchupTable, type PickOption } 
 import { solveZeroSum } from './nash.ts';
 import { race, pulled } from './race.ts';
 import { getPool } from './pool.ts';
+import { loadFastGames } from './games-file.ts';
+import type { MatchItem } from './fast-games.ts';
 import type { ConcreteBoard } from './state.ts';
 import type { GameItem } from './sim.ts';
 import { loadCurated, type EventTop } from '../data/curated.ts';
+import { expectedWinRate, ratingBonus, type Results } from '../data/results.ts';
 
 export interface FinderOptions {
   quality?: 'fast' | 'normal' | 'deep';
@@ -44,7 +47,7 @@ export interface FinderOptions {
    */
   target?: PokemonSet[];
   /** For measurement scripts: finalists, and games per finalist and metagame team (all of them, no race). */
-  tune?: { seed?: number; top?: number; games?: number; q?: Record<string, unknown>; onGames?: (g: { t: number; o: number; g: number; v: number; model: number }[]) => void };
+  tune?: { seed?: number; slow?: boolean; noResults?: boolean; top?: number; games?: number; q?: Record<string, unknown>; onGames?: (g: { t: number; o: number; g: number; v: number; model: number }[]) => void };
 }
 export interface Swap {
   out: string;
@@ -58,6 +61,8 @@ export interface Swap {
   margin: number;
   /** Which of the listed threats the newcomer beats one-on-one. */
   answers: string[];
+  /** With tournament records: the change in `expected` (see FoundTeam), in points. Swaps are ranked by it. */
+  gain?: number;
 }
 /** One change to one of your sets: another item, or one attack swapped for another. */
 export interface Tweak {
@@ -85,6 +90,10 @@ export interface FoundTeam {
   paste: string;
   /** Simulated win rate against the metagame teams (0-100). */
   winRate: number;
+  /** With tournament records: how often it should beat an average tournament team, by its games and those records (0-100). Teams are ranked by it. */
+  expected?: number;
+  /** Part of that from the records of its six, in points. */
+  records?: number;
   /** Games it played, and how far luck could move the win rate either way (95%, in points). */
   games?: number;
   margin?: number;
@@ -121,6 +130,10 @@ export interface FinderResult {
   locked?: number;
   /** The team the search was asked to beat (its species), when there was one. */
   target?: string[];
+  /** Played by Tyranitar's quick pilots (fast-games.ts), not the app's own simulator. */
+  quick?: boolean;
+  /** The tournament records behind `expected`. */
+  results?: { events: number; teams: number; matches: number };
   games: number;
   ms: number;
 }
@@ -151,6 +164,8 @@ interface Traits {
   weak: string[];
 }
 
+/** Against one team, this many quick games per block first learn what each side should bring: that predicted ladder results best, but costs too much against a whole metagame. */
+const AIM_SCOUT = 48;
 /** How many games the matchup model counts for next to the played ones, in single matchups. */
 const MODEL_GAMES = 2;
 const SPEED_CONTROL = ['tailwind', 'trickroom', 'icywind', 'electroweb', 'thunderwave'];
@@ -343,13 +358,22 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   const format = getFormat(formatId);
   restrictedLimit = format.restrictedLimit;
   const quality = opts.quality || 'normal';
-  const Q = { ...{
-    // `field`: teams that start. `generations` times the best `parents` get `changes` one-member changes each. The best `last` then race: `finals` games per metagame team in each round.
-    // `top`: teams shown. `test`: games per metagame team for a tested team, `variants`: for its variants. `swaps`: how many to try.
-    fast: { pool: 36, meta: 16, field: 20, generations: 3, parents: 2, changes: 3, last: 8, finals: [1, 1, 2], top: 8, test: 8, variants: 4, swaps: 10 },
-    normal: { pool: 48, meta: 24, field: 32, generations: 5, parents: 3, changes: 3, last: 10, finals: [1, 1, 2], top: 8, test: 16, variants: 8, swaps: 18 },
-    deep: { pool: 64, meta: 36, field: 64, generations: 6, parents: 4, changes: 5, last: 14, finals: [1, 2, 4], top: 12, test: 32, variants: 16, swaps: 30 },
-  }[quality], ...opts.tune?.q };
+  // `field`: teams that start. `generations` times the best `parents` get `changes` one-member changes each; these
+  // steps play `per` games per metagame team. The best `last` then race: `finals` is the same for each round.
+  // `top`: teams shown. `test`: games per metagame team for a tested team, `variants`: for its variants. `swaps`: how many to try.
+  const slowQ = {
+    fast: { pool: 36, meta: 16, field: 20, generations: 3, parents: 2, changes: 3, per: 1, last: 8, finals: [1, 1, 2], top: 8, test: 8, variants: 4, swaps: 10, scout: 0 },
+    normal: { pool: 48, meta: 24, field: 32, generations: 5, parents: 3, changes: 3, per: 1, last: 10, finals: [1, 1, 2], top: 8, test: 16, variants: 8, swaps: 18, scout: 0 },
+    deep: { pool: 64, meta: 36, field: 64, generations: 6, parents: 4, changes: 5, per: 1, last: 14, finals: [1, 2, 4], top: 12, test: 32, variants: 16, swaps: 30, scout: 0 },
+  }[quality];
+  // With Tyranitar's games (fast-games.ts), about 15 times as many fit in the same time. `scout`: see MatchItem.
+  const fastQ: typeof slowQ = {
+    fast: { pool: 36, meta: 30, field: 40, generations: 4, parents: 3, changes: 5, per: 2, last: 14, finals: [2, 4, 8], top: 8, test: 48, variants: 32, swaps: 16, scout: 0 },
+    normal: { pool: 48, meta: 40, field: 64, generations: 8, parents: 4, changes: 6, per: 2, last: 16, finals: [2, 6, 16], top: 8, test: 96, variants: 64, swaps: 24, scout: 0 },
+    deep: { pool: 64, meta: 64, field: 128, generations: 20, parents: 6, changes: 8, per: 2, last: 24, finals: [4, 8, 16, 32], top: 12, test: 256, variants: 192, swaps: 80, scout: 0 },
+  }[quality];
+  const fastGames = format.champions && !opts.tune?.slow ? await loadFastGames().catch(() => null) : null;
+  const Q = { ...(fastGames ? fastQ : slowQ), ...opts.tune?.q };
   onProgress?.('Loading usage statistics', 0.02);
   const usage = await loadUsage(format.id);
   if (!usage) throw new Error(`No usage statistics are available for ${format.name}.`);
@@ -369,8 +393,9 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     }
   }
   // Recent tournament top cuts: their Pokémon join the pool (as Megas when they Mega Evolved).
-  let events: EventTop[] = [];
-  try { events = (await loadCurated(format.id))?.events || []; } catch { /* no teambuilder data */ }
+  let events: EventTop[] = [], results: Results | null = null;
+  try { const c = await loadCurated(format.id); events = c?.events || []; results = c?.results || null; } catch { /* no teambuilder data */ }
+  if (opts.tune?.noResults) results = null;
   const eventTeams: { species: string[]; source: string; short: string }[] = [];
   const addToPool = (name: string): boolean => {
     const sp = factory.dex.species.get(name);
@@ -399,6 +424,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       }
     }
   }
+  // And everyone who did better than average in this regulation's tournaments.
+  for (const [id, r] of Object.entries(results?.ratings || {})) if (r.rating > 0) addToPool(id);
   pool = pool.filter((p, i) => pool.findIndex(q => q.key === p.key) === i);
   const includeIdx = (opts.include || []).map(name => {
     const sp = factory.dex.species.get(name);
@@ -467,6 +494,9 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     targetIdx.push(pool.length - 1);
   }
   const aiming = targetIdx.length > 0;
+  /** What the tournament records of a team's Pokémon add to its win rate (nothing when it only has to beat one team). */
+  const megaOf = (p: PoolMon): string => { const stone = p.set.item && factory.dex.items.get(p.set.item).megaStone; return stone ? stone[factory.dex.species.get(p.species).name] || Object.values(stone)[0] : p.species; };
+  const bonusOf = (team: number[]) => (aiming ? 0 : ratingBonus(results, team.map(i => megaOf(pool[i]))));
   /** Pool entries a found team may use (not the tested or targeted teams' own sets). */
   const usable = (i: number) => !/^(mine|target|tweak):/.test(pool[i].key);
 
@@ -638,17 +668,36 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     const board: ConcreteBoard = { formatId: format.id, leadTurn: true, turn: 1, field: {}, sides: [side(finalistSets[ti], mo), side(metaSets[oi], po)] };
     return { board, seed: (oi * 4096 + g + 1) * 104729 };
   };
-  const index: { t: number; o: number; g: number }[] = [];
-  const results: number[] = [];
-  const playOnly = (games: { t: number; o: number; g: number }[], from: number, to: number) =>
-    getPool().run({ type: 'games', key: 'finder' }, games.map(x => gameItem(x.t, x.o, x.g)), (d, n) => onProgress?.('Playing test games against the metagame', 0.12 + 0.86 * (from + (to - from) * d / n)));
-  const play = async (games: { t: number; o: number; g: number }[], from: number, to: number) => {
-    const values = await playOnly(games, from, to);
-    index.push(...games);
-    results.push(...values);
+  /** Games lo..hi-1 of a finalist against a metagame team. */
+  interface Block { t: number; o: number; lo: number; hi: number }
+  // Tyranitar can't read a set or two of some rarer team: then everything is played in the slower simulator.
+  const readable = !!fastGames && pool.every(p => fastGames.team(exportTeam([p.set])) >= 0);
+  const pastes = new Map<PokemonSet[], string>();
+  const pasteOf = (sets: PokemonSet[]) => { let x = pastes.get(sets); if (!x) pastes.set(sets, x = exportTeam(sets)); return x; };
+  /** The results of each block's games. */
+  const playOnly = async (blocks: Block[], from: number, to: number): Promise<number[][]> => {
+    const progress = (d: number, n: number) => onProgress?.('Playing test games against the metagame', 0.12 + 0.86 * (from + (to - from) * d / n));
+    const flat = readable
+      ? await getPool().run<MatchItem>({ type: 'matches', key: 'finder' }, blocks.map(x => ({ a: pasteOf(finalistSets[x.t]), b: pasteOf(metaSets[x.o]), seed: x.o + 1, lo: x.lo, hi: x.hi, scout: aiming ? AIM_SCOUT : Q.scout })), progress)
+      : await getPool().run<GameItem>({ type: 'games', key: 'finder' }, blocks.flatMap(x => Array.from({ length: x.hi - x.lo }, (_, k) => gameItem(x.t, x.o, x.lo + k))), progress);
+    let at = 0;
+    return blocks.map(x => flat.slice(at, at += x.hi - x.lo));
+  };
+  /** Every counted game, by finalist and metagame team: its number and result. */
+  const record: { g: number; v: number }[][][] = [];
+  let gamesPlayed = 0;
+  const play = async (blocks: Block[], from: number, to: number): Promise<number[][]> => {
+    const values = await playOnly(blocks, from, to);
+    blocks.forEach(({ t, o, lo }, i) => {
+      const r = (record[t] ||= simMeta.map(() => []))[o];
+      values[i].forEach((v, k) => { gamesPlayed++; if (!Number.isNaN(v)) r.push({ g: lo + k, v }); });
+    });
+    return values;
   };
   /** Games lo..hi-1 of a finalist against every metagame team. */
-  const block = (t: number, lo: number, hi: number) => simMeta.flatMap((_, o) => Array.from({ length: hi - lo }, (__, k) => ({ t, o, g: lo + k })));
+  const block = (t: number, lo: number, hi: number): Block[] => simMeta.map((_, o) => ({ t, o, lo, hi }));
+  /** The values of `block`s played for several teams, by team. */
+  const byTeam = (n: number, values: number[][]) => Array.from({ length: n }, (_, i) => values.slice(i * simMeta.length, (i + 1) * simMeta.length).flat());
   // Against one team there's one matchup per game, so each step plays as many games as against the metagame.
   const each = aiming ? meta.length : 1;
   /** How likely each team is to win, and the first game number that counts: the last race starts afresh, as the games before it chose who's in it and flatter them. */
@@ -658,12 +707,12 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   const goodSwaps: number[] = [];
   if (testing) {
     // A short race chooses the swaps. Its games don't count: the chosen ones play your team's games next.
-    const contest = race(swapPlans.length, [1, 1, 2]);
+    const contest = race(swapPlans.length, Q.finals, swapPlans.map(x => bonusOf(x.team)));
     let next = contest.next();
     for (let k = 0; !next.done; k++) {
-      const { teams: ids, lo, hi } = next.value, games = ids.flatMap(i => block(1 + i, 2048 + lo, 2048 + hi));
-      const values = await playOnly(games, k * 0.12, (k + 1) * 0.12);
-      next = contest.next(ids.map((_, i) => values.slice(i * games.length / ids.length, (i + 1) * games.length / ids.length)));
+      const { teams: ids, lo, hi } = next.value;
+      const values = await playOnly(ids.flatMap(i => block(1 + i, 2048 + lo, 2048 + hi)), k * 0.12, (k + 1) * 0.12);
+      next = contest.next(byTeam(ids.length, values));
     }
     for (const { i } of next.value) {
       const x = swapPlans[i];
@@ -676,62 +725,61 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   } else {
     const work = Q.field + (free ? Q.generations * Q.parents * (Q.changes + 1) : 0) + Q.last * (Q.finals.length + 1) / 2;
     let done = 0, game = 0;
-    const step = async (ids: number[], lo: number, hi: number, cost = ids.length) => {
-      await play(ids.flatMap(t => block(t, lo * each, hi * each)), done / work, Math.min(1, (done + cost) / work));
-      done += cost;
-    };
     const sum: number[] = [], count: number[] = [];
-    const tally = (start: number) => {
-      for (let q = start; q < results.length; q++) {
-        const { t } = index[q];
-        sum[t] ??= 0; count[t] ??= 0;
-        if (!Number.isNaN(results[q])) { sum[t] += results[q]; count[t]++; }
-      }
-      pulled(sum, count).forEach((rate, t) => rates.set(t, { rate, from: 0 }));
-      order = finalists.map((_, t) => t).sort((a, b) => rates.get(b)!.rate - rates.get(a)!.rate);
+    const step = async (ids: number[], lo: number, hi: number, cost = ids.length): Promise<number[][]> => {
+      const values = byTeam(ids.length, await play(ids.flatMap(t => block(t, lo * each, hi * each)), done / work, Math.min(1, (done + cost) / work)));
+      done += cost;
+      return values;
     };
-    await step(order, 0, ++game);
-    tally(0);
+    const tally = (ids: number[], values: number[][]) => {
+      ids.forEach((t, i) => {
+        sum[t] ??= 0; count[t] ??= 0;
+        for (const v of values[i]) if (!Number.isNaN(v)) { sum[t] += v; count[t]++; }
+      });
+      pulled(sum, count).forEach((rate, t) => rates.set(t, { rate, from: 0 }));
+      const value = finalists.map((t, i) => rates.get(i)!.rate + bonusOf(t));
+      order = finalists.map((_, t) => t).sort((a, b) => value[b] - value[a]);
+    };
+    tally(order, await step(order, game, game += Q.per));
     // Better teams from the best ones: again and again, change one member of each (for someone seen
-    // with the other five) and play one more game per metagame team, parents and changes alike.
+    // with the other five) and play new games against the metagame, parents and changes alike.
     for (let gen = 0; gen < Q.generations && free > 0; gen++) {
       const parents: number[] = [];
       for (const t of order) if (parents.length < Q.parents && !parents.some(p => alike(finalists[p], finalists[t]))) parents.push(t);
-      const first = finalists.length, start = results.length;
+      const first = finalists.length;
       for (const p of parents) {
         const want = finalists.length + Q.changes;
         for (let tries = 0; tries < Q.changes * 4 && finalists.length < want; tries++) {
           const gone = finalists[p][locked.length + Math.floor(rng() * free)];
           const [team] = sampleTeams(pool, 1, rng, finalists[p].filter(i => i !== gone), i => usable(i) && i !== gone);
-          if (team) enter(team);
+          // In the same place, so it's brought whenever the one it replaces was.
+          if (team) enter(finalists[p].map(i => (i === gone ? team[5] : i)));
         }
       }
       for (let t = first; t < finalists.length; t++) finalistSets.push(itemsFixed(finalists[t]));
-      await step([...parents, ...finalists.map((_, t) => t).slice(first)], game, ++game);
-      tally(start);
+      const ids = [...parents, ...finalists.map((_, t) => t).slice(first)];
+      tally(ids, await step(ids, game, game += Q.per));
     }
     // The last race, with at most two versions of a team.
     const last: number[] = [];
     for (const t of order) if (last.length < Q.last && last.filter(x => alike(finalists[x], finalists[t])).length < 2) last.push(t);
-    const contest = race(last.length, Q.finals);
+    const contest = race(last.length, Q.finals, last.map(t => bonusOf(finalists[t])));
     let next = contest.next();
     while (!next.done) {
-      const ids = next.value.teams.map(i => last[i]), start = results.length;
-      await step(ids, game + next.value.lo, game + next.value.hi, Q.last / 2);
-      const values = new Map(ids.map(t => [t, [] as number[]]));
-      for (let q = start; q < results.length; q++) values.get(index[q].t)!.push(results[q]);
-      next = contest.next(ids.map(t => values.get(t)!));
+      const ids = next.value.teams.map(i => last[i]);
+      next = contest.next(await step(ids, game + next.value.lo, game + next.value.hi, Q.last / 2));
     }
     next.value.forEach(r => rates.set(last[r.i], { rate: r.rate, from: game * each }));
     // Only these are shown: a team left out could look better on its few games.
     order = next.value.map(r => last[r.i]);
   }
-  opts.tune?.onGames?.(index.map((x, k) => ({ ...x, v: results[k], model: mixFor(x.t, x.o).model })));
+  if (opts.tune?.onGames) opts.tune.onGames(record.flatMap((r, t) => r.flatMap((games, o) => games.map(x => ({ t, o, ...x, model: mixFor(t, o).model })))));
+  const points = (x: number) => Math.round(x * 1000) / 10;
   const report = (t: number[], ti: number): FoundTeam => {
     const rated = rates.get(ti);
     const per = simMeta.map((o, oi) => {
-      const r = results.filter((_, k) => index[k].t === ti && index[k].o === oi && index[k].g >= (rated?.from || 0) && !Number.isNaN(results[k]));
-      const sum = r.reduce((a, b) => a + b, 0);
+      const r = record[ti][oi].filter(x => x.g >= (rated?.from || 0));
+      const sum = r.reduce((a, x) => a + x.v, 0);
       // `est` leans on the matchup model as if it were two games: a few games alone say 0% or 100%.
       return { o, n: r.length, w: r.length ? sum / r.length : 0.5, est: (sum + MODEL_GAMES * mixFor(ti, oi).model) / (r.length + MODEL_GAMES) };
     });
@@ -745,6 +793,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       species: t.map(i => pool[i].species),
       paste: exportTeam(finalistSets[ti]),
       winRate: Math.round(winRate * 1000) / 10,
+      ...(results && !aiming ? { expected: points(expectedWinRate(winRate, bonusOf(t))), records: points(expectedWinRate(winRate, bonusOf(t)) - expectedWinRate(winRate, 0)) } : {}),
       games,
       margin: games ? Math.round(196 * Math.sqrt(spread * (1 - spread) / games)) : 50,
       fitness: Math.round(fitness(t) * 1000) / 1000,
@@ -769,10 +818,9 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   // A version against your team over the same games (seeds) only.
   const paired = (ti: number) => {
     const d: number[] = [];
-    results.forEach((v, k) => {
-      if (index[k].t !== ti || Number.isNaN(v)) return;
-      const mk = results.findIndex((w, q) => index[q].t === 0 && index[q].o === index[k].o && index[q].g === index[k].g);
-      if (mk >= 0 && !Number.isNaN(results[mk])) d.push(v - results[mk]);
+    record[ti].forEach((games, o) => {
+      const mine = new Map(record[0][o].map(x => [x.g, x.v]));
+      for (const { g, v } of games) { const w = mine.get(g); if (w !== undefined) d.push(v - w); }
     });
     if (d.length < 2) return { delta: 0, margin: 50 };
     const mean = d.reduce((a, b) => a + b, 0) / d.length, sd = Math.sqrt(d.reduce((a, b) => a + (b - mean) ** 2, 0) / (d.length - 1));
@@ -782,14 +830,15 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     const ti = 1 + swapPlans.length + i;
     return { species: pool[mineIdx[x.k]].species, what: x.what, paste: exportTeam([finalistSets[ti][x.k]]), winRate: report(finalists[ti], ti).winRate, ...paired(ti) };
   }).sort((a, b) => b.delta - a.delta);
-  const swaps: Swap[] = goodSwaps.map(i => ({ x: swapPlans[i], i })).map(({ x, i }) => ({
+  const swaps: Swap[] = goodSwaps.map(i => ({ x: swapPlans[i], i, d: paired(i + 1) })).map(({ x, i, d }) => ({
     out: pool[mineIdx[x.k]].species,
     in: pool[x.j].species,
     paste: exportTeam([finalistSets[i + 1][x.k]]),
     winRate: report(finalists[i + 1], i + 1).winRate,
-    ...paired(i + 1),
+    ...d,
+    ...(results ? { gain: points(expectedWinRate(out[0].winRate / 100 + d.delta / 100, bonusOf(x.team)) - expectedWinRate(out[0].winRate / 100, bonusOf(mineIdx))) } : {}),
     answers: threats.filter(t => { const ti = threatIdx(t.species); return ti >= 0 && m[x.j][ti] > 0.3; }).map(t => t.species),
-  })).sort((a, b) => b.delta - a.delta);
+  })).sort((a, b) => (b.gain ?? b.delta) - (a.gain ?? a.delta));
   return {
     format: format.name,
     source: { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom },
@@ -799,7 +848,9 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     ...(testing ? { threats, swaps, tweaks, swapsTried: swapPlans.length } : {}),
     ...(locked.length ? { locked: locked.length } : {}),
     ...(aiming ? { target: targetIdx.map(i => pool[i].species) } : {}),
-    games: index.length,
+    ...(results && !aiming ? { results: { events: results.events, teams: results.teams, matches: results.matches } } : {}),
+    ...(readable ? { quick: true } : {}),
+    games: gamesPlayed,
     ms: Date.now() - t0,
   };
 }
