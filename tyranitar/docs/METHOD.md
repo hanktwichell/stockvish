@@ -47,5 +47,6 @@ Both pilots see the whole board, spreads included. A spread is judged by what it
 - **Candidates**: the original, spreads seen in the metagame, the usual shapes, then in each round new ones found by
   climbing along exchange rates drawn from the posterior (Thompson sampling). Each round drops the weaker ones.
 - **Confirmation**: the best candidate of each member meets its original in new games against another draw of the field.
-  Nothing from the search is reused, so the winner's luck in the search doesn't count. Errors are clustered by
-  opponent. A change that isn't clearly better is not made.
+  The gain Tyranitar prints comes from these games alone, so luck in the search doesn't inflate it. Errors are clustered by
+  opponent. A change is made if it gained there and the search and the confirmation together put it more than one standard
+  error above zero. The search scores a game half by its result and half by its margin; the confirmation counts wins only.

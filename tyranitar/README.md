@@ -1,4 +1,4 @@
-# Tyranitar
+# Stockvish Tyranitar
 
 A second engine, written from scratch, with one job: **put a team's stat points where they win the most games in the
 metagame as it is this week.** (Champions shows stat points, 66 a Pokémon and 32 a stat, on the `EVs:` line of a paste.)
@@ -6,6 +6,14 @@ metagame as it is this week.** (Champions shows stat points, 66 a Pokémon and 3
 The first engine (`engine/`) plays games. It has a spread calculator, `spreadopt`, which picks spreads by 1v1 races;
 its proposals didn't win more games. Tyranitar plays full 4v4 doubles games with every candidate instead, hundreds of
 times faster than the first engine's search player, against a field built from dated tournament results.
+
+In held-out tests judged by the first engine's simulator, its spreads won 1.2% ± 0.3 more games than the tournament
+players' own over 38 teams, and 0.9% ± 0.3 more than `spreadopt`'s. Tuning for the current metagame has not yet proved
+better than tuning for the last one. [Results and limits](docs/RESULTS.md) · [How it works](docs/METHOD.md)
+
+The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
+Pokémon at a time against 17 fixed lists. Tyranitar searches any split of points on all six at once, against a field that follows
+the events.
 
 ## Use
 
@@ -17,7 +25,7 @@ cargo build --release --manifest-path tyranitar/Cargo.toml
 tyranitar/target/release/tyranitar optimize my-team.txt out=tuned.txt
 ```
 
-`my-team.txt` is a Showdown paste, one or more teams. Each takes about a minute and a half on four cores. For every
+`my-team.txt` is a Showdown paste, one or more teams. Each takes about two minutes on four cores. For every
 Pokémon it prints the old and new spread, the win chance the change adds with its error, and what the change buys against
 the field ("outspeeds Sneasler (40%)" means Sneasler is on 40% of the teams to expect). A spread that isn't clearly
 better is left as it was.
