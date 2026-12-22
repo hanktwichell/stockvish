@@ -46,6 +46,14 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## Dragonite v1.3.1 (on the ladder) and v1.3.2 (proposed, Dec 22)
+
+- **v1.3.1**, frozen at d26eae8d, plays the qualifier: 16 team and style combos at 100 games each, the best six go on.
+  Results: docs/LADDER.md.
+- **v1.3.2** is ready and waits for the owner's yes: a longer team preview (8 s) that plays out turn 1, memory of how
+  regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves Imprison seals. It
+  beat v1.3.1 219-181 (54.75% [49.9, 59.6]). Spec and measurements: docs/ENGINE.md, Dec 22.
+
 ## Engine v1.3 (frozen at b91ef07; in testing from Dec 21)
 
 **Versions (the owner, Dec 21): v1.3 is being tested now. Any change to its engine or weights from here on is

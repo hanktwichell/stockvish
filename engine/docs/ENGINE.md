@@ -1068,6 +1068,15 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **v1.3.2 against v1.3.1: 219-181 over 400 games, 54.75% [49.9, 59.6], about +33 Elo [-1, +67].** Both exactly
+  as they run on the ladder (closed sheets, 2 s a move, `greedy`, each learning the other in its own memory), our own 11
+  teams, sides and teams swapped in pairs, our teams taken out of v1.3.2's team file. Two independent halves: 112-88 and
+  107-93. No fallback, rejection, timeout or crash in 7,499 decisions. The number of games was set at 400 before the
+  start. The interval just touches even, so this alone doesn't prove it; each part was also measured better on real
+  ladder replies. What the match can't show: the opponent here is another engine with 11 teams, not the ladder.
+  - **Spec**: `eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5:op:hb:tp`,
+    models as in v1.3.1. The memory must be rebuilt with the current `opp_memory.js` (`op` and `hb` read what it adds).
+    Preview takes 8 s instead of 2.4; every other decision 2 s as before. **Waiting for the owner's yes, not frozen.**
 - Dec 22, **the preview for v1.3.2 is settled: `pv=8000:t1=0.6/0.8:mw=0.9/4`.** A last run on 571 fresh previews, scored
   as before (what the opponent really brought, then played out):
   - 8 s with the turn-1 look and the weighted memory against v1.3.1's preview: +4.8 points [+1.5, +8.0]; with the 500
