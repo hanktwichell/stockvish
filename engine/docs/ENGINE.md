@@ -924,8 +924,8 @@ See the log at the end of this file.
   [-0.3, +0.9] for us, -0.0 [-0.5, +0.5] for them, and the same for switches. Next: the value net and the human model
   (whose `repeat_move` input was always 0 in training) refit on re-ingested records, then judged against real replies.
 - Dec 21, **team preview can't see Tailwind, but showing it doesn't win games (yet)** (a lead from the Teams agent). The two-Mega team is 1-12 against Mega
-  Gardevoir + Talonflame leads, nearly all from the same six, which led that pair in all 14 v1.3 games. (This entry
-  first said one repeat opponent; the committed logs hide the names, so that isn't known.) Gale Wings Tailwind,
+  Gardevoir + Talonflame leads, nearly all from the same six, which led that pair in all 14 v1.3 games (one player,
+  by the integrator's records). Gale Wings Tailwind,
   then Hyper Voice takes Dragapult and Mega Garchomp-Z before they move; the engine led those two into it six times.
   The search isn't at fault: in five of those games it has the opponent at 93-99% at turn 1. Preview is. It scores
   each pairing with greedy playouts of 3 turns, and the greedy player gives every status move 0.05, so there is no
@@ -984,7 +984,13 @@ See the log at the end of this file.
     | the same, plus what it led against this team of ours | 1.617 | 54.0% |
 
     On v1.3's games: 2.671 and 11.8% against 1.413 and 59.7%.
-  - The live memory (`mem=`) has this only by player name and six, and with every game counting the same. How much of
-    it v1.3 already had can't be told here, as the logs hide the names; asked the integrator.
+  - **The live memory already had most of it** (the integrator's counts over v1.3's 2,878 games, from the unredacted
+    records). v1.3 met only 139 players, with 300 name-and-six pairs. When a game started, the memory held 0 games of
+    that pair in 6.7%, 1-2 in 6.8%, 3-9 in 12.5% and 10 or more in 73.9%; by the six alone, any name, 5.0, 5.3, 9.6
+    and 80.1%. A book keyed by the six would lift only 2.9% of games to 3 or more. So the room is in how preview uses
+    what it knows: every past game counts the same there (for sixes seen ten times or more, log loss 1.64 with nearly
+    equal weights against 1.48 with 0.9 a game and 1.38 with our team counted too), and the pairings' values are the
+    greedy playouts'. The Gardevoir + Talonflame six is one player, met 18 times in v1.3: the engine knew the lead.
+  - It also means our ladder record is against a few people who know the bot, not against the ladder at large.
   - `previeweval` (new) scores preview settings against what opponents really brought: real previews from the ladder,
     each setting's pick played out against their real four. Running.
