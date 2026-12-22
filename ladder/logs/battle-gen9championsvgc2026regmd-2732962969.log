@@ -1,0 +1,112 @@
+|t:|1797964877
+|gametype|doubles
+|player|p1|Stockvishy|266|1637
+|player|p2|Opponent|1|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797964881
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797964886
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|77/100
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Rillaboom|[miss]
+|-miss|p2a: Dragapult|p1b: Rillaboom
+|cant|p2b: Raichu|flinch
+|move|p1a: Arcanine|Head Smash|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797964886
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-enditem|p2b: Farigiraf|Grassy Seed
+|-boost|p2b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797964888
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Rillaboom|[miss]
+|-miss|p2a: Dragapult|p1b: Rillaboom
+|move|p1a: Arcanine|Head Smash|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p1b: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|49/100
+|-damage|p1b: Rillaboom|169/207|[from] Recoil
+|move|p2b: Farigiraf|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|79/207
+|-unboost|p1b: Rillaboom|spd|1
+|
+|-heal|p1b: Rillaboom|91/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964888
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1797964890
+|move|p1a: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Rillaboom|90/207|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2b: Farigiraf|61/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|102/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797964892
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|move|p1a: Arcanine|Flare Blitz|p2b: Farigiraf
+|-damage|p2b: Farigiraf|29/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-heal|p2b: Farigiraf|35/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797964895
+|move|p1a: Arcanine|Flare Blitz|p2b: Farigiraf
+|-damage|p2b: Farigiraf|5/100
+|move|p1b: Milotic|Muddy Water|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Stockvishy
