@@ -48,3 +48,10 @@ python3 -m http.server -d OUTDIR 8000
 
 The bars are Dragonite's own opinion, not a neutral one. The sprites come from Pokémon Showdown and are not kept in the repository.
 Recording changes nothing in the games: 225 games against `greedy` were identical with and without it.
+
+## The match of December 22, 2026
+
+`results/` holds it: `teams.txt` (the 15 teams on `main` that day), `run.sh` (the exact settings), `games.jsonl` (one line a game).
+Dragonite is v1.3.1 (`d26eae8d`), Tyranitar `3b5b5abc` with the setting its own session measured as its best (`width=12:200:0`,
+5,000 preview games). 225 pairings, 10 games each, same spreads on both sides. Tyranitar is built to tune spreads; its pilot
+looks one turn ahead and takes about 10 ms a move against Dragonite's 2 s, so this measures the two pilots, not Tyranitar's spreads.
