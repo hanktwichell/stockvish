@@ -1036,8 +1036,20 @@ See the log at the end of this file.
     each entry's last 60 games for it (older files work, their games counting as old ones). Through the preview
     search's own mix, on the leads of 1,994 v1.3 games (by the six alone, each from the games before it): every game
     equal, as v1.3 and v1.3.1 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
-    59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. Whether that picks better fours is the next
-    `previeweval` run.
+    59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. **It doesn't by itself pick better
+    fours**: on another 500 fresh previews, same judge, against v1.3's preview exactly (flat memory, 2.4 s, 0.5105):
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | `mw=0.9/4`, 2.4 s | 0.4960 | -0.0145 [-0.0464, +0.0174] |
+    | `mw=0.9/4`, turn-1 look for 70% of 3.5 s | 0.5345 | +0.0240 [-0.0095, +0.0575] |
+    | `mw=0.9/4`, turn-1 look for 80% of 8 s | **0.5805** | **+0.0700 [+0.0360, +0.1040]** |
+
+    So knowing the reply better is worth nothing while the pairings' values are the greedy playouts', and the third run
+    of the 8 s look is the third to gain (+4.5, +4.2, +7.0 points; the two halves of this one +3.6 and +10.4, each
+    ±4.8). The time matters: 8 s beats 3.5 s by 4.6 ±2.6. Queued on the same previews: 8 s without the look, the look
+    with the flat memory, and the look with 16 s. And, in full games, the look with 8 s against v1.3.1 (600 in
+    Showdown's sim, no history there).
 - Dec 22, **the next turn's game with only the pairs it needs** (`nash::solve_lazy`, double oracle: solve among a few
   choices, add each side's best reply to the other's mix, stop when neither gains more than 0.005). Both the turn-1
   look and the search's two-turn lookahead solve a one-sample matrix of ~28 by 28 reduced choices, and nearly all their
