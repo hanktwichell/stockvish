@@ -980,7 +980,8 @@ See the log at the end of this file.
     changed: freeze them together. Preview's turn-1 look is in the code and off. The matches above were played by
     e229b653's code; since then only that switch and the id line. 20 games of the final build with the ladder's player
     (1 s a move, a fresh memory file): no fallbacks, errors or timeouts. It fixes real bugs, leans ahead in both
-    matches and isn't proven stronger; the owner decides whether it plays.
+    matches and isn't proven stronger. The owner's decision (Dec 22): "yes, start v1.3.1 after The Martyrs". Frozen
+    at d26eae8d, it replaces v1.3 from the qualifier after that team's runs.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
 - Dec 22, **the opponent's six is an opening book** (4,128 ladder games of v1.1 to v1.3, each predicted only from the
@@ -1007,4 +1008,15 @@ See the log at the end of this file.
     greedy playouts'. The Gardevoir + Talonflame six is one player, met 18 times in v1.3: the engine knew the lead.
   - It also means our ladder record is against a few people who know the bot, not against the ladder at large.
   - `previeweval` (new) scores preview settings against what opponents really brought: real previews from the ladder,
-    each setting's pick played out against their real four. Running.
+    each setting's pick played out against their real four. 400 of v1.3's previews, `--judge quick --k 12`, against
+    preview with no history (`h=0`, 0.4850):
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | history (`h=1`, as live) | 0.4962 | +0.0112 [-0.0096, +0.0321] |
+    | history, turn-1 look, the same 2.4 s | 0.4800 | -0.0050 [-0.0299, +0.0199] |
+    | history, turn-1 look for 80% of 8 s | **0.5302** | **+0.0452 [+0.0222, +0.0682]** |
+
+    To be confirmed before it means anything: the judge plays turn 1 by the same small matrix game the look uses, and
+    the last setting also has more time. Running on 500 fresh previews with the search as judge and 8 s without the look
+    as a control.
