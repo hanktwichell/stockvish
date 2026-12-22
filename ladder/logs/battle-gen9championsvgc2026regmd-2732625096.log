@@ -1,0 +1,169 @@
+|t:|1797902232
+|gametype|doubles
+|player|p1|Opponent|170|1609
+|player|p2|Stockvishy|266|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797902237
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-item|p1b: Heatran|Air Balloon
+|turn|1
+|
+|t:|1797902258
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Glimmora|123/160
+|-damage|p2b: Kingambit|55/207
+|-status|p2b: Kingambit|brn
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|63/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Kingambit|43/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797902280
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|84/100
+|-enditem|p1b: Heatran|Air Balloon
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|4/207 brn
+|move|p1b: Heatran|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Kingambit|0 fnt|[from] brn
+|faint|p2b: Kingambit
+|upkeep
+|
+|t:|1797902282
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1797902308
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|3/100
+|-status|p1a: Froslass|par
+|move|p2a: Glimmora|Earth Power|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|81/100
+|move|p1a: Froslass|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Glimmora|44/160
+|-damage|p2b: Raichu|50/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797902328
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2a: Glimmora|Sludge Bomb|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797902330
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1797902349
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Ninetales|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-immune|p2b: Ninetales
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1797902368
+|switch|p1b: Heatran|Heatran, L50, M|84/100
+|move|p1a: Regidrago|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p2b: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a
+|-miss|p2b: Ninetales|p1b: Heatran
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|14/100
+|
+|upkeep
+|
+|t:|1797902369
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|50/137
+|turn|7
+|
+|t:|1797902382
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1a: Regidrago|Earth Power|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797902397
+|move|p1b: Heatran|Heat Wave|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Ninetales|24/150
+|faint|p2a: Raichu
+|move|p1a: Regidrago|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent
