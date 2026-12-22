@@ -65,13 +65,20 @@ This is a living plan. Move items between sections as they land or get repriorit
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
    - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
-5. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
-6. **Player review follow-ups.**
+5. **Closed-sheet follow-ups.**
+   - Refresh the teams as the regulation moves: the Engine project's `tools/logs/refresh_meta.sh`, then `npx tsx scripts/fetch-teams.ts` and rebuild the site.
+   - Team preview with the engine still uses its own guesses. Try the four drawn teams there too.
+   - Collect teams for Reg M-C (its lists are here; its open-sheet ladder battles aren't).
+   - Stat points aren't on any sheet. Damage and turn order during the game say something about them; the Engine's ladder player already infers them.
+6. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
+7. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
-7. **Team Finder follow-ups.**
+8. **Team Finder follow-ups.**
    - Done: games on Tyranitar's battles, and real tournament records in every comparison.
    - Propose changes by the tournament ratings and the games so far, instead of drawing newcomers by usage alone.
    - After new events: `npx tsx scripts/fetch-lists.ts`, `npx tsx scripts/tune-sets.ts` (about 15 minutes a regulation), then rebuild the site.
+   - Done: the Engine project's set data. Its usage file wasn't better than the app's, but the ladder teams behind it are, weighted by how many Pokémon they share with the opponent (see [BENCHMARKS.md](BENCHMARKS.md#guessing-a-closed-teams-sets)).
+   - Use the ladder teams in the finder too: for what's most common (then re-run `tune-sets.ts`) and for the metagame it tests against.
    - Ratings by set: the lists make it possible, but few sets have enough teams yet.
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.

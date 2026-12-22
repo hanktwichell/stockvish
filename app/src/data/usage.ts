@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { listVgcFormats, getFormat } from './formats.ts';
 import { withLists, type Lists, type ListedSet } from './lists.ts';
 import type { TunedSets } from './tuned-sets.ts';
+import type { TeamsFile } from './teams.ts';
 
 const STATS_URL = 'https://www.smogon.com/stats/';
 export const CACHE_DIR = process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache');
@@ -40,6 +41,8 @@ export interface UsageData {
   lists?: { events: number; teams: number; latest: string };
   /** How much each Pokémon gains with its other sets (tuned-sets.ts). */
   tuned?: TunedSets['pokemon'];
+  /** Whole teams people played, to guess a closed team's sets (teams.ts). */
+  teams?: TeamsFile;
   entries: UsageEntry[];
 }
 
@@ -182,8 +185,8 @@ export function loadUsage(formatId: string, lists = true): Promise<UsageData | n
   if (!p) {
     p = loadUsageUncached(formatId).then(u => {
       if (!u || !lists) return u;
-      const l = u.borrowedFrom ? loadLists(formatId) : null, tuned: TunedSets | null = readData('sets', formatId);
-      return { ...(l ? withLists(u, l) : u), ...(tuned ? { tuned: tuned.pokemon } : {}) };
+      const l = u.borrowedFrom ? loadLists(formatId) : null, tuned: TunedSets | null = readData('sets', formatId), teams: TeamsFile | null = readData('teams', formatId);
+      return { ...(l ? withLists(u, l) : u), ...(tuned ? { tuned: tuned.pokemon } : {}), ...(teams ? { teams } : {}) };
     });
     p.catch(() => memo.delete(key));
     memo.set(key, p);
