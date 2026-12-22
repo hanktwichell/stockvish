@@ -1,0 +1,151 @@
+|t:|1797951940
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1501
+|player|p2|Stockvishy|266|1505
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797951959
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797951981
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Rillaboom|Fake Out|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|156/172
+|cant|p2b: Arcanine|flinch
+|
+|-heal|p2b: Arcanine|166/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797952005
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Basculegion|Wave Crash|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Rillaboom|77/100|[from] Recoil
+|
+|-heal|p2b: Arcanine|172/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797952017
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|3
+|
+|t:|1797952040
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Staraptor|Brave Bird|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|79/100
+|-damage|p2a: Staraptor|148/162|[from] Recoil
+|move|p1b: Charizard|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Arcanine|135/172
+|faint|p2a: Staraptor
+|move|p2b: Arcanine|Head Smash|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Arcanine|145/172|[from] Grassy Terrain
+|-heal|p1a: Kingambit|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797952041
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Rillaboom|Rillaboom, L50, M|83/100
+|turn|4
+|
+|t:|1797952064
+|move|p1b: Rillaboom|Fake Out|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|131/172
+|move|p2a: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|67/100
+|cant|p2b: Arcanine|flinch
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Arcanine
+|-crit|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|73/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|90/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797952087
+|move|p1b: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|127/207
+|-damage|p1b: Rillaboom|60/100|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|12/100
+|-damage|p2a: Rillaboom|96/207|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|9/207
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|18/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|21/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797952100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Rillaboom|15/100|[from] Recoil
+|
+|win|Opponent
