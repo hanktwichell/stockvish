@@ -270,3 +270,21 @@ Run: `results/forge/staraptor-chandelure/`, 25,104 search games. **Nothing was a
 - **`t16` is the pick for a ladder trial.** It came first in the fast screen, second in the strong test and first on lists not used to choose it. It is the better of the two against ladder opponents. It won its event, and ladder opponents with these six have beaten our bot 37-26.
 - **`t09` is weak to Trick Room in these games:** 6-14 against `r16`, 4-12 against `r41`, 5-11 against `r33`. `t16` went 10-10, 12-4 and 4-12.
 - **Limit:** the ladder has disagreed with the simulator before (the Salamence / Kingambit / Arcanine team).
+
+**The five hardest ladder opponents as seeds** (`results/engine/hard-opps-heldout.md`): 264 games each, same lists, setting and seed. Everything below uses the same 39 lists (without the `r26`/`r35` mirrors and three lists that got no games in this shorter run).
+
+| Team | All held-out | Ladder opponents | December lists |
+|---|---|---|---|
+| `r15`, ladder version of `t09` (Chople Kingambit, White Herb Sneasler, offensive Heatran) | 66.5 ± 3.0 | 56.9 | 76.6 |
+| `t16` | 65.8 ± 2.3 | 61.5 | 71.2 |
+| `t09` | 62.9 ± 2.4 | 56.0 | 71.7 |
+| `r40` Salamence / Archaludon / Primarina / Kingambit / Sneasler / Basculegion | 60.6 ± 3.1 | 56.2 | 65.3 |
+| `r35` | 56.9 ± 2.4 | 56.0 | 58.2 |
+| `r13` | 54.7 ± 3.1 | 53.1 | 56.5 |
+| `r14`, ladder version of `t16` | 54.3 ± 3.1 | 47.7 | 61.3 |
+| `r32` | 49.6 ± 3.1 | 40.0 | 59.7 |
+
+- **None beats `t16`.** `r15` ties it, so the Salamence / Heatran six is as good in its ladder version.
+- **The same six can be 11 points apart** (`t16` against `r14`, ± 3.9). They differ in items (`t16`: Miracle Seed Rillaboom and Assault Vest Kingambit; `r14`: Assault Vest Rillaboom and Life Orb Kingambit) and in guessed stat points: `t16` has the faster Froslass and Heatran. So sets and spreads matter here, and all spreads in both are guesses.
+
+**Fourth run:** from `t16`, `--records 1 --lists 1`, 300 strong games per team in each confirm, seed base 840. Started Dec 22, 17:55 UTC.
