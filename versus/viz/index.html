@@ -124,7 +124,7 @@ $('run').onclick=()=>{on=!on;$('run').textContent=on?'Pause':'Play'};$('end').on
 
 /* ---------- one battle ---------- */
 const cache={};let R=null; // the battle being shown
-const load=i=>cache[i]??=fetch(`replays/${i}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[i];return[]});
+const load=i=>cache[i]??=fetch(`replays/${i}.json${M.gz?'.gz':''}`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(async b=>{const h=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(h[0]===31&&h[1]===139?b.stream().pipeThrough(new DecompressionStream('gzip')):b).json()}).catch(()=>{delete cache[i];return[]});
 const POS=[[[29,78],[60,82]],[[83.5,56],[57,54]]]; // near side (Dragonite) a, b; far side a, b, in % of the field
 const HUD=[[[2,45],[70,61]],[[69,3],[32,3]]];
 const NICE={sunnyday:'Harsh sun',raindance:'Rain',sandstorm:'Sandstorm',snowscape:'Snow',electricterrain:'Electric Terrain',grassyterrain:'Grassy Terrain',mistyterrain:'Misty Terrain',psychicterrain:'Psychic Terrain',trickroom:'Trick Room'};
