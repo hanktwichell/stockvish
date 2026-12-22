@@ -1,0 +1,199 @@
+|t:|1797978175
+|gametype|doubles
+|player|p1|Opponent|lucas|1432
+|player|p2|Stockvishy|266|1617
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797978234
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797978245
+|switch|p1a: Tatsugiri|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1b: Dondozo
+|-damage|p1b: Dondozo|86/100
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Dondozo
+|-status|p1b: Dondozo|brn
+|move|p1b: Dondozo|Order Up|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|69/165
+|-boost|p1b: Dondozo|spe|1
+|
+|-heal|p1b: Dondozo|92/100 brn|[from] item: Leftovers
+|-damage|p1b: Dondozo|86/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797978285
+|move|p2b: Garchomp|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|66/100 brn
+|move|p1b: Dondozo|Order Up|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|-boost|p1b: Dondozo|spe|1
+|
+|-heal|p1b: Dondozo|72/100 brn|[from] item: Leftovers
+|-damage|p1b: Dondozo|66/100 brn|[from] brn
+|upkeep
+|
+|t:|1797978288
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797978291
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|72/100 brn|[from] Grassy Terrain
+|-heal|p1b: Dondozo|78/100 brn|[from] item: Leftovers
+|-damage|p1b: Dondozo|72/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797978298
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Dondozo|Order Up|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|14/100 brn
+|-damage|p2a: Rillaboom|160/204|[from] Recoil
+|
+|-heal|p1b: Dondozo|20/100y brn|[from] Grassy Terrain
+|-heal|p1b: Dondozo|26/100 brn|[from] item: Leftovers
+|-heal|p2a: Rillaboom|172/204|[from] Grassy Terrain
+|-damage|p1b: Dondozo|20/100y brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797978302
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Garchomp|Power Gem|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|26/100 brn|[from] Grassy Terrain
+|-heal|p1b: Dondozo|32/100 brn|[from] item: Leftovers
+|-heal|p2a: Rillaboom|184/204|[from] Grassy Terrain
+|-damage|p1b: Dondozo|26/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797978308
+|move|p2a: Rillaboom|Grassy Glide|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2b: Garchomp|Dragon Pulse|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|1
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|-heal|p2a: Rillaboom|196/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797978313
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|turn|7
+|
+|t:|1797978320
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|152/183
+|cant|p2b: Garchomp|flinch
+|move|p1b: Delphox|Nasty Plot|p1b: Delphox
+|-boost|p1b: Delphox|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|
+|-heal|p1a: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797978346
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Delphox|atk|1
+|move|p2b: Garchomp|Power Gem|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Delphox|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Incineroar|85/172
+|-damage|p2b: Garchomp|61/183
+|
+|upkeep
+|turn|9
+|
+|t:|1797978354
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Delphox
+|-activate|p1b: Delphox|move: Protect
+|
+|-heal|p2a: Incineroar|95/172|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797978357
+|move|p2b: Rillaboom|Fake Out|p1b: Delphox
+|-damage|p1b: Delphox|77/100
+|cant|p1b: Delphox|flinch
+|move|p2a: Incineroar|Throat Chop|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|win|Stockvishy
