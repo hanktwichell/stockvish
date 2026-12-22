@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""export.py GAMES.jsonl OUTDIR [--planned N] [--note TEXT]
+"""export.py GAMES.jsonl OUTDIR [--planned N] [--note TEXT] [--site]
 
 Builds the match viewer in OUTDIR: index.html, match.json, games.json, replays/<Dragonite team>.json and the sprites
 (fetched from Pokémon Showdown once, then kept). Run it again to add newer games. Look at it with
-`python3 -m http.server -d OUTDIR`."""
-import json, os, re, shutil, struct, subprocess, sys, time
+`python3 -m http.server -d OUTDIR`. --site is for the project's website: sprites load from Showdown instead of being copied,
+and the page links back to the overview."""
+import json, os, re, struct, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 a = sys.argv[1:]
 opt = {k: a[a.index(k) + 1] if k in a else d for k, d in (('--planned', '0'), ('--note', ''))}
 src, out = a[0], a[1]
+site = '--site' in a
+SD = 'https://play.pokemonshowdown.com/sprites'
 here = os.path.dirname(os.path.abspath(__file__))
-os.makedirs(out + '/replays', exist_ok=True); os.makedirs(out + '/sprites', exist_ok=True)
+os.makedirs(out + '/replays', exist_ok=True); keep = os.path.join(os.environ.get('XDG_CACHE_HOME', os.path.expanduser('~/.cache')), 'versus') if site else out; os.makedirs(keep + '/sprites', exist_ok=True)
 
 SHORT = {'Team S (ladder Snow)': 'Team S', 'Team A (run5 built-02)': 'Team A', 'Team B (run3 built-02)': 'Team B', 'Team A-Volcarona (run6 built-04)': 'A-Volcarona', 'Mega Floette Goodstuff': 'Floette',
          'Mega Froslass + Regieleki Aurora Veil': 'Froslass Veil', 'Mega Gardevoir + Indeedee Trick Room': 'Gardevoir TR', 'Mega Raichu-Y + Mega Salamence Offense': 'Raichu Salamence', 'Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)': 'Raichu Staraptor',
@@ -43,19 +46,21 @@ def size(b): return struct.unpack('<HH', b[6:10]) if b[:3] == b'GIF' else struct
 def get(id, back):
     for d, e in (('ani', 'gif'), ('gen5', 'png')):
         p = f'sprites/{id}{"-back" if back else ""}.{e}'
-        if not os.path.exists(f'{out}/{p}'):
+        if not os.path.exists(f'{keep}/{p}'):
             # curl: Showdown's server turns Python's own client away
-            c = subprocess.run(['curl', '-sS', '-f', '-m', '20', f'https://play.pokemonshowdown.com/sprites/{d}{"-back" if back else ""}/{id}.{e}'], capture_output=True)
+            c = subprocess.run(['curl', '-sS', '-f', '-m', '20', f'{SD}/{d}{"-back" if back else ""}/{id}.{e}'], capture_output=True)
             if c.returncode:
                 if b'404' not in c.stderr: sys.exit(f'{id}: {c.stderr.decode().strip()}')
                 continue
-            open(f'{out}/{p}', 'wb').write(c.stdout)
-        return [p, *size(open(f'{out}/{p}', 'rb').read())]
+            open(f'{keep}/{p}', 'wb').write(c.stdout)
+        return [f'{SD}/{d}{"-back" if back else ""}/{id}.{e}' if site else p, *size(open(f'{keep}/{p}', 'rb').read())]
     if not back: print('no sprite:', id)
 with ThreadPoolExecutor(8) as ex:
     species = sorted({'Dragonite', 'Tyranitar'} | {m[0] for r in reps.values() for s in r['steps'] for x in s['state']['sides'] for m in x['mons']})
     front, back = [list(ex.map(lambda n: get(sid(n), b), species)) for b in (False, True)]
 json.dump({'planned': int(opt['--planned']) or len(games), 'note': opt['--note'], 'updated': int(time.time()), 'teams': {i: {'name': n, 'short': SHORT.get(n, n)} for i, n in sorted(names.items())},
            'sprites': {n: {'front': f, 'back': b} for n, f, b in zip(species, front, back)}}, open(out + '/match.json', 'w'), ensure_ascii=False)
-shutil.copy(here + '/index.html', out + '/index.html')
+page = open(here + '/index.html').read()
+if site: page = page.replace('src="sprites/', f'src="{SD}/ani/').replace('<p id="state">', '<p><a href="../../">Stockvish</a></p><p id="state">')
+open(out + '/index.html', 'w').write(page)
 print(len(games), 'games,', sum(k in games for k in reps), 'replays,', len(species), 'sprites,', sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs) // 1000, 'KB')
