@@ -1,0 +1,166 @@
+|t:|1797921551
+|gametype|doubles
+|player|p1|Opponent|169|1353
+|player|p2|Stockvishy|266|1294
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797921582
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797921593
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Regieleki|Volt Switch|p1a: Kingambit
+|-damage|p1a: Kingambit|71/100
+|
+|t:|1797921595
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227|[from] Volt Switch
+|move|p1b: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Basculegion|187/227
+|-damage|p2b: Kingambit|147/207
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921598
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797921609
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|move|p2a: Basculegion|Aqua Jet|p1b: Froslass
+|-damage|p1b: Froslass|63/100
+|-damage|p2a: Basculegion|165/227|[from] item: Life Orb
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Froslass|Shadow Ball|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|4/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797921619
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2a: Basculegion|143/227|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921620
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|4
+|
+|t:|1797921631
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Froslass|Blizzard|p1b: Whimsicott|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Kingambit|58/100
+|-damage|p1b: Whimsicott|9/100
+|move|p1b: Whimsicott|Moonblast|p2b: Froslass
+|-damage|p2b: Froslass|84/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797921641
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Regieleki|Electroweb|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Kingambit|46/100
+|-damage|p1b: Whimsicott|0 fnt
+|-unboost|p1a: Kingambit|spe|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|faint|p1b: Whimsicott
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-activate|p2b: Froslass|move: Destiny Bond
+|faint|p1a: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1797921642
+|switch|p2b: Basculegion|Basculegion, L50, M|143/227
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|turn|6
+|
+|t:|1797921653
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Garchomp|Earthquake|p2a: Regieleki|[spread] 
+|-activate|p2a: Regieleki|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1797921663
+|move|p1b: Garchomp|Earthquake|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|-damage|p2b: Basculegion|25/227
+|faint|p2a: Regieleki
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-damage|p2b: Basculegion|3/227|[from] item: Life Orb
+|
+|win|Stockvishy

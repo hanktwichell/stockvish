@@ -1,0 +1,65 @@
+|t:|1797921541
+|gametype|doubles
+|player|p1|Opponent|266|1261
+|player|p2|Stockvishy|266|1294
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Araquanid, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797921577
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797921602
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Farigiraf|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Whimsicott|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|71/100
+|move|p1a: Metagross|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|61/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|4/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797921617
+|switch|p1a: Araquanid|Araquanid, L50, M|100/100
+|move|p2a: Whimsicott|Moonblast|p1a: Araquanid
+|-damage|p1a: Araquanid|76/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-heal|p1a: Araquanid|81/100|[from] item: Leftovers
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
