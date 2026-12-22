@@ -1,0 +1,109 @@
+|t:|1797913493
+|gametype|doubles
+|player|p1|Opponent|265|1524
+|player|p2|Stockvishy|266|1619
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797913498
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1797913500
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Metagross
+|-damage|p1a: Metagross|10/100
+|-status|p1a: Metagross|par
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Raichu
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Metagross|Stomping Tantrum|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|26/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|63/150|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797913502
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|2
+|
+|t:|1797913504
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|76/100
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Metagross|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Metagross
+|faint|p1b: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797913506
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|3
+|
+|t:|1797913561
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Ninetales|Blizzard|p1a: Indeedee
+|-damage|p1a: Indeedee|51/100
+|move|p1a: Indeedee|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797913561
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1797913563
+|move|p2b: Ninetales|Freeze-Dry|p1a: Indeedee
+|-damage|p1a: Indeedee|19/100
+|move|p1a: Indeedee|Psychic|p2b: Ninetales
+|-damage|p2b: Ninetales|81/150
+|-unboost|p2b: Ninetales|spd|1
+|move|p2a: Kingambit|Iron Head|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|win|Stockvishy

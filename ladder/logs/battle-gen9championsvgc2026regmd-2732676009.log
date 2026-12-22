@@ -1,0 +1,126 @@
+|t:|1797910988
+|gametype|doubles
+|player|p1|Opponent|170|1647
+|player|p2|Stockvishy|266|1650
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797910995
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797911021
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|16/100
+|move|p2a: Glimmora|Power Gem|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Primarina|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|38/160
+|-damage|p2b: Raichu|67/137
+|
+|upkeep
+|
+|t:|1797911023
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|2
+|
+|t:|1797911043
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|23/100
+|-status|p1a: Froslass|par
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797911046
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|3
+|
+|t:|1797911060
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|48/150
+|-damage|p2b: Kingambit|147/207
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|85/150|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|51/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|57/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797911062
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797911073
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|49/207
+|-unboost|p2b: Kingambit|def|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p1b: Primarina|Hyper Voice|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|63/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797911078
+|move|p1a: Basculegion|Aqua Jet|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent
