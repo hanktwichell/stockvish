@@ -1,0 +1,199 @@
+|t:|1797905895
+|gametype|doubles
+|player|p1|Opponent|265|1431
+|player|p2|Stockvishy|266|1506
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797905936
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1797905964
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Swampert
+|-damage|p1a: Swampert|80/100
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Glimmora|Earth Power|p1a: Swampert
+|-damage|p1a: Swampert|61/100
+|move|p1a: Swampert|High Horsepower|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1797905966
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|2
+|
+|t:|1797905987
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Ninetales
+|-unboost|p2b: Ninetales|atk|1
+|-unboost|p2b: Ninetales|spa|1
+|
+|t:|1797905987
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100|[from] Parting Shot
+|move|p2b: Ninetales|Freeze-Dry|p1a: Swampert
+|-supereffective|p1a: Swampert|2
+|-damage|p1a: Swampert|7/100
+|move|p2a: Glimmora|Sludge Bomb|p1b: Archaludon
+|-immune|p1b: Archaludon
+|move|p1a: Swampert|Wave Crash|p2b: Ninetales
+|-damage|p2b: Ninetales|26/150
+|-damage|p1a: Swampert|0 fnt|[from] Recoil
+|faint|p1a: Swampert
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797905988
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|3
+|
+|t:|1797906005
+|move|p1a: Grimmsnarl|Parting Shot|p2a: Glimmora
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2a: Glimmora|spa|1
+|
+|t:|1797906006
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Ninetales|Blizzard|p1b: Archaludon|[spread] p1b
+|-miss|p2b: Ninetales|p1a: Pelipper
+|-damage|p1b: Archaludon|88/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Glimmora|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|68/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Flash Cannon|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|20/160
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797906027
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|move|p2b: Ninetales|Freeze-Dry|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|30/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|55/100|[from] item: Sitrus Berry
+|move|p1b: Archaludon|Snarl|p2a: Raichu|[spread] p2a
+|-miss|p1b: Archaludon|p2b: Ninetales
+|-damage|p2a: Raichu|112/137
+|-unboost|p2a: Raichu|spa|1
+|move|p1a: Pelipper|Weather Ball|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797906027
+|switch|p2b: Glimmora|Glimmora, L50, M|20/160
+|turn|5
+|
+|t:|1797906039
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|66/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Glimmora|Power Gem|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|cant|p1b: Archaludon|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797906040
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|6
+|
+|t:|1797906052
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|36/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Snarl|p2a: Raichu|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p2a: Raichu|88/137
+|-unboost|p2a: Raichu|spa|1
+|move|p1a: Grimmsnarl|Spirit Break|p2a: Raichu
+|-damage|p2a: Raichu|6/137
+|-unboost|p2a: Raichu|spa|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797906061
+|move|p2a: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|17/100
+|-unboost|p1b: Archaludon|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Glimmora|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Grimmsnarl|Spirit Break|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797906065
+|move|p2a: Raichu|Zap Cannon|p1a: Grimmsnarl
+|-damage|p1a: Grimmsnarl|81/100
+|-status|p1a: Grimmsnarl|par
+|move|p1a: Grimmsnarl|Spirit Break|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Opponent
