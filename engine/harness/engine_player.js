@@ -39,13 +39,13 @@
 // with a single legal option (locked move, recharge, pass) is filled with it (`corrected`); any other illegal
 // slot, an error, a timeout or a crash falls back to the fallback player's choice (counted in `stats`).
 // A choice Showdown rejects anyway is not re-asked of the engine (it would answer the same): the fallback decides,
-// except a switch rejected for a hidden trap, which the next request shows (`stats.trapped`).
+// except one rejected for something hidden, a trap or an Imprison, which the next request shows (`stats.trapped`).
 const {spawn} = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const {StateBuilder} = require('./state');
-const {perSlot, jointOk} = require('./lib/choices');
+const {perSlot, jointOk, hiddenRejection} = require('./lib/choices');
 
 const REPO = path.join(__dirname, '..');
 
@@ -359,10 +359,10 @@ function enginePlayer(o = {}) {
     stats.decisions++;
     let why = '';
     let answer = null;
-    // A switch rejected because of a trap nobody had seen (an unrevealed trapping ability) is not the engine's
-    // fault, and the new request says the Pokemon is trapped: ask the engine again. Other rejections go to the
-    // fallback (the engine would answer the same).
-    const trapped = !!ctx.error && /trapped/i.test(ctx.error);
+    // A choice rejected for a trap nobody had seen (an unrevealed trapping ability) or a move Imprison seals is not
+    // the engine's fault, and the new request says so: ask the engine again. Other rejections go to the fallback
+    // (the engine would answer the same).
+    const trapped = hiddenRejection(ctx.error);
     if (trapped) stats.trapped = (stats.trapped || 0) + 1;
     if (ctx.error && !trapped) {
       why = 'rejected by Showdown: ' + ctx.error;

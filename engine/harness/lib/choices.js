@@ -173,7 +173,15 @@ function randomChoice(request, rand, opts = {}) {
   return all.length ? all[rand.int(all.length)] : 'default';
 }
 
+/**
+ * Whether Showdown rejected a legal-looking choice for something the request had hidden: a trap nobody had seen, or a
+ * move Imprison seals. The request it sends next shows it. (A move shown as disabled never gets this far: see legalize.)
+ */
+function hiddenRejection(error) {
+  return /trapped|'s [^|]+ is disabled/i.test(error || '');
+}
+
 module.exports = {
   NEEDS_TARGET, isFainted, moveTargets, slotOptions, switchSlotOptions, benchIndices, perSlot, jointChoices,
-  teamPreviewChoices, randomChoice, combinable, jointOk,
+  teamPreviewChoices, randomChoice, combinable, jointOk, hiddenRejection,
 };

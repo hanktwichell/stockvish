@@ -1068,6 +1068,10 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **a move sealed by Imprison is asked of the engine again** (`hiddenRejection`, `harness/lib/choices.js`). On our
+  right-hand Pokémon Showdown only shows the seal by rejecting the choice, as with a hidden trap; the player took that
+  for a fault and let the fallback choose. It also made the harness's fault test fail about once in 50 runs. It never
+  came up in 6,746 ladder games (four hidden traps did), so no result is affected. In v1.3.2.
 - Dec 22, **the turn-1 memory stays out of the preview (`op`, not `op=2`).** Over all 2,968 first turns, does preview's
   turn-1 look at the leads really played know what they were worth against the real replies (judged by playouts)?
   Correlation without the openings 0.523, with them 0.513 (difference -0.010 [-0.022, +0.003]); against a six met five
