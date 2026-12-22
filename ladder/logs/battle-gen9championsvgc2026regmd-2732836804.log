@@ -1,0 +1,182 @@
+|t:|1797946693
+|gametype|doubles
+|player|p1|Opponent|2|1693
+|player|p2|Stockvishy|266|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797946699
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Politoed|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1797946719
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|39/197
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Regidrago|Dragon Energy|p2a: Politoed|[spread] p2b
+|-activate|p2a: Politoed|move: Protect
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797946722
+|switch|p2b: Swampert|Swampert, L50, M|177/177
+|turn|2
+|
+|t:|1797946737
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|detailschange|p2b: Swampert|Swampert-Mega, L50, M
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p1a: Staraptor|Close Combat|p2b: Swampert
+|-damage|p2b: Swampert|80/177
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Swampert|Ice Punch|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|86/100
+|move|p2a: Politoed|Hypnosis|p1a: Staraptor
+|-status|p1a: Staraptor|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797946792
+|cant|p1a: Staraptor|slp
+|move|p1b: Ninetales|Freeze-Dry|p2b: Swampert
+|-supereffective|p2b: Swampert|2
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|move|p2a: Politoed|Weather Ball|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|75/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797946792
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1797946800
+|-curestatus|p1a: Staraptor|slp|[msg]
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Ninetales
+|-damage|p1b: Ninetales|65/100
+|cant|p1b: Ninetales|flinch
+|move|p2a: Politoed|Hypnosis|p1b: Ninetales|[miss]
+|-miss|p2a: Politoed|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|71/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797946811
+|move|p2b: Rillaboom|Protect|p2b: Rillaboom
+|-singleturn|p2b: Rillaboom|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Politoed
+|-damage|p2a: Politoed|113/197
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Ninetales|Freeze-Dry|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|39/197
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|88/197|[from] item: Sitrus Berry
+|move|p2a: Politoed|Hypnosis|p1a: Staraptor|[miss]
+|-miss|p2a: Politoed|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|77/100|[from] Grassy Terrain
+|-heal|p2a: Politoed|100/197|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797946817
+|move|p2b: Rillaboom|Grassy Glide|p1b: Ninetales
+|-crit|p1b: Ninetales
+|-damage|p1b: Ninetales|37/100
+|move|p1a: Staraptor|Close Combat|p2a: Politoed
+|-damage|p2a: Politoed|21/197
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Ninetales|Blizzard|p2a: Politoed|[spread] p2a,p2b
+|-resisted|p2a: Politoed|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Politoed|0 fnt
+|-damage|p2b: Rillaboom|97/207
+|faint|p2a: Politoed
+|
+|-weather|none
+|-heal|p1b: Ninetales|43/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|109/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797946820
+|move|p2b: Rillaboom|Protect|p2b: Rillaboom
+|-singleturn|p2b: Rillaboom|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Rillaboom
+|-activate|p2b: Rillaboom|move: Protect
+|move|p1b: Ninetales|Freeze-Dry|p2b: Rillaboom
+|-activate|p2b: Rillaboom|move: Protect
+|
+|-heal|p1b: Ninetales|49/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|121/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797946823
+|move|p2b: Rillaboom|Grassy Glide|p1b: Ninetales
+|-damage|p1b: Ninetales|9/100
+|move|p1a: Staraptor|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|48/207
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Ninetales|Freeze-Dry|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

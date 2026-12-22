@@ -1,0 +1,137 @@
+|t:|1797946508
+|gametype|doubles
+|player|p1|Stockvishy|266|1669
+|player|p2|Opponent|2|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797946514
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1797946541
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Staraptor|Brave Bird|p1b: Dragonite
+|-damage|p1b: Dragonite|124/168
+|-damage|p2b: Staraptor|91/100|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Farigiraf|172/226
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797946544
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1797946558
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Farigiraf|Psychic|p2a: Ninetales
+|-damage|p2a: Ninetales|66/100
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797946559
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797946569
+|move|p1a: Farigiraf|Psychic|p2a: Regidrago
+|-damage|p2a: Regidrago|61/100
+|move|p2b: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|84/226
+|-damage|p1b: Sneasler|68/155
+|-status|p1b: Sneasler|brn
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|140/226|[from] item: Sitrus Berry
+|move|p2a: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|8/226
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797946569
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1797946573
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|91/100
+|move|p1a: Farigiraf|Thunderbolt|p2b: Heatran
+|-damage|p2b: Heatran|85/100
+|move|p2b: Heatran|Heat Wave|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Basculegion|165/210
+|faint|p1a: Farigiraf
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797946573
+|switch|p2a: Regidrago|Regidrago, L50|61/100
+|turn|5
+|
+|t:|1797946575
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Heatran|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|82/210
+|move|p1b: Basculegion|Last Respects|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797946577
+|move|p2a: Regidrago|Dragon Energy|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Opponent

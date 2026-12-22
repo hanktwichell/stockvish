@@ -1,0 +1,171 @@
+|t:|1797946645
+|gametype|doubles
+|player|p1|Opponent|2|1736
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797946664
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|1
+|
+|t:|1797946679
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Basculegion|Flip Turn|p1a: Farigiraf
+|-damage|p1a: Farigiraf|67/100
+|
+|t:|1797946681
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187|[from] Flip Turn
+|move|p2a: Floette|Dazzling Gleam|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Farigiraf|24/100
+|-damage|p1b: Heatran|88/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|49/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1797946695
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Heatran|Heatran-Mega, L50, F
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Heatran|Earth Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|31/100
+|
+|-heal|p1b: Heatran|94/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|37/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797946707
+|move|p1b: Heatran|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|21/187
+|move|p1a: Rillaboom|Wood Hammer|p2a: Floette
+|-damage|p2a: Floette|17/173
+|-damage|p1a: Rillaboom|13/100|[from] Recoil
+|move|p2a: Floette|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|
+|-heal|p2a: Floette|27/173|[from] Grassy Terrain
+|-heal|p2b: Sneasler|32/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797946707
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Farigiraf|Farigiraf, L50, M|49/100
+|turn|4
+|
+|t:|1797946711
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Farigiraf|55/100|[from] Grassy Terrain
+|-heal|p2a: Floette|37/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797946713
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|5
+|
+|t:|1797946715
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Farigiraf|61/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797946717
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|6
+|
+|t:|1797946719
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|67/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797946722
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|126/205
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|
+|upkeep
+|turn|8
+|
+|t:|1797946726
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|50/205
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|
+|upkeep
+|turn|9
+|
+|t:|1797946728
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent
