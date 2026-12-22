@@ -1,0 +1,165 @@
+|t:|1797917423
+|gametype|doubles
+|player|p1|Opponent|170|1473
+|player|p2|Stockvishy|266|1494
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Pawmot, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797917430
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regice|Regice, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797917456
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Regieleki|Electroweb|p1b: Froslass|[spread] p1a,p1b
+|-damage|p1a: Regice|90/100
+|-damage|p1b: Froslass|83/100
+|-unboost|p1a: Regice|spe|1
+|-unboost|p1b: Froslass|spe|1
+|move|p1b: Froslass|Shadow Ball|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|172/207
+|move|p1a: Regice|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Regieleki|3/157
+|-damage|p2b: Kingambit|97/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|96/100|[from] ability: Ice Body
+|upkeep
+|turn|2
+|
+|t:|1797917480
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Regieleki|Volt Switch|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797917510
+|switch|p1b: Regice|Regice, L50|96/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Regieleki|Volt Switch|p1b: Regice
+|-damage|p1b: Regice|81/100
+|
+|t:|1797917514
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227|[from] Volt Switch
+|move|p1a: Heatran|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|87/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797917517
+|switch|p2b: Regieleki|Regieleki, L50|3/157
+|turn|4
+|
+|t:|1797917550
+|move|p2b: Regieleki|Explosion|p1a: Heatran|[spread] p1a,p1b
+|-immune|p2a: Basculegion
+|-enditem|p2b: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|72/100
+|-damage|p1b: Regice|49/100
+|faint|p2b: Regieleki
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|169/227
+|move|p2a: Basculegion|Last Respects|p1b: Regice
+|-damage|p1b: Regice|0 fnt
+|faint|p1b: Regice
+|-damage|p2a: Basculegion|147/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917552
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Froslass|Froslass-Mega, L50, F|83/100
+|turn|5
+|
+|t:|1797917568
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|17/100
+|-damage|p2a: Basculegion|125/227|[from] item: Life Orb
+|move|p2b: Froslass|Shadow Ball|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Basculegion|85/227
+|-damage|p2b: Froslass|13/147
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797917583
+|move|p2a: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Basculegion|63/227|[from] item: Life Orb
+|move|p1b: Froslass|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Froslass|Shadow Ball|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|1/100
+|
+|upkeep
+|
+|t:|1797917584
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1797917588
+|move|p1b: Froslass|Shadow Ball|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|win|Opponent
