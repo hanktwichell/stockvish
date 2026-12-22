@@ -1,0 +1,110 @@
+|t:|1797947070
+|gametype|doubles
+|player|p1|Opponent|170|1609
+|player|p2|Stockvishy|266|1726
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797947072
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797947078
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2b: Gengar|Shadow Ball|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p1b: Regidrago|Dragon Energy|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|28/154
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|
+|t:|1797947080
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2b: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p1b: Regidrago
+|turn|2
+|
+|t:|1797947085
+|move|p2a: Indeedee|Helping Hand|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Gardevoir|Expanding Force|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-damage|p1b: Regidrago|1/100
+|move|p1b: Regidrago|Draco Meteor|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Indeedee
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1797947086
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797947090
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Whimsicott|2/100
+|move|p2a: Regidrago|Earth Power|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1797947093
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Gardevoir|Expanding Force|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

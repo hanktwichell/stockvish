@@ -1,0 +1,202 @@
+|t:|1797947131
+|gametype|doubles
+|player|p1|Opponent|2|1596
+|player|p2|Stockvishy|266|1723
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797947153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|1
+|
+|t:|1797947178
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Excadrill|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Babiri Berry|[eat]
+|-enditem|p1b: Whimsicott|Babiri Berry|[weaken]
+|-damage|p1b: Whimsicott|62/100
+|move|p1a: Incineroar|Flare Blitz|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|-damage|p1a: Incineroar|69/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|56/100|[from] Sandstorm
+|-damage|p1a: Incineroar|63/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797947200
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|135/172
+|-damage|p1a: Incineroar|57/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|50/100y|[from] Sandstorm
+|-damage|p1a: Incineroar|51/100|[from] Sandstorm
+|-damage|p2a: Salamence|125/172|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797947215
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Whimsicott|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|23/172
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Incineroar|Darkest Lariat|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|43/100|[from] Sandstorm
+|-damage|p1a: Incineroar|46/100|[from] Sandstorm
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|70/100|[from] item: Sitrus Berry
+|upkeep
+|
+|t:|1797947219
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|turn|4
+|
+|t:|1797947226
+|move|p1b: Whimsicott|Moonblast|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|157/183
+|move|p2a: Tyranitar|Rock Slide|p1a: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|14/100
+|-damage|p1b: Whimsicott|9/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|cant|p1a: Incineroar|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Incineroar|8/100|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797947227
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|5
+|
+|t:|1797947231
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Tyranitar|Rock Slide|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-crit|p1b: Staraptor
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Staraptor|55/100
+|faint|p1a: Incineroar
+|move|p2b: Gholdengo|Shadow Ball|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1797947232
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797947235
+|switch|p2a: Excadrill|Excadrill, L50, F|1/187
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797947240
+|move|p1a: Regidrago|Dragon Energy|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Excadrill|0 fnt
+|-damage|p2b: Gholdengo|60/183
+|faint|p2a: Excadrill
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Gholdengo|Shadow Ball|p1a: Regidrago
+|-damage|p1a: Regidrago|9/100
+|
+|upkeep
+|
+|t:|1797947243
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|8
+|
+|t:|1797947245
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p2b: Gholdengo|Shadow Ball|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|2/100|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1797947247
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Regidrago|Draco Meteor|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy
