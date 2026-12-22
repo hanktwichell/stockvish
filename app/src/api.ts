@@ -11,6 +11,7 @@ import { findTeams, testTeam } from './engine/teamfinder.ts';
 import { speedTiers } from './engine/speed.ts';
 import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
+import { quickPreview } from './engine/quick-preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
@@ -31,6 +32,8 @@ export { loadUsage, listVgcFormats };
  */
 let rustProvider: (() => Promise<RustEngine | null>) | null = null;
 export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
+/** Team preview: how many quick games, as a multiple of quick-preview.ts's rounds (2,350). */
+const QUICK_SCALE: Record<string, number> = { fast: 1, normal: 2, deep: 6 };
 const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
@@ -216,6 +219,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     }
     const job = startJob('preview', prog => analysePreview(body.format, mine, theirs, body.quality, prog));
     return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/quick-preview') {
+    // Your picks ranked by quick games. body.policy: how people bring their team (the Engine's `policy` answer from their chair).
+    // Null when those games can't play one of the teams.
+    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: QUICK_SCALE[body.quality] }));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;

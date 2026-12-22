@@ -13,6 +13,7 @@ parentPort!.on('message', async (msg: any) => {
     else if (msg.type === 'rollouts') out = rolloutPairs(msg.json, msg.items);
     else if (msg.type === 'lookahead') out = lookaheadPairs(msg.json, msg.items, msg.k || 4);
     else if (msg.type === 'matches') out = (await loadFastGames()).play(msg.items);
+    else if (msg.type === 'picks') out = (await loadFastGames()).picks(msg.items);
     else if (msg.type === 'games') out = playGames(msg.items);
     else throw new Error('unknown task ' + msg.type);
     parentPort!.postMessage({ id: msg.id, out });

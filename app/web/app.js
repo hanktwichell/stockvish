@@ -2088,17 +2088,28 @@ function teamPick(choice, team) {
   return { lead: names.slice(0, 2), back: names.slice(2, 4) };
 }
 
-/** Team preview with the Engine project's simulator: its pick, its mix over picks, and our matchup table. */
+/**
+ * Team preview for the Rust engines: your picks from quick games (/api/quick-preview) against what people tend to bring
+ * with their team, by Dragonite's model of human play. Dragonite's own preview search answers when those games can't
+ * play a team, or when its build has no such model.
+ */
 async function rustPreview() {
   const out = $('#preview-results');
   out.innerHTML = '';
   const ms = rustMs();
-  let pos, theirs;
-  const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms, async () => {
-    pos = await api('/api/engine-preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team });
+  let pos, theirs, quick;
+  const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms * 0.7, async () => {
+    const teams = { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team };
+    pos = await api('/api/engine-preview', teams);
+    const t = pos.theirs;
+    if ((S.rustOps || []).includes('policy')) {
+      // They're asked with both teams known, as if they had guessed your sets.
+      theirs = await askRust({ op: 'policy', who: 'self', id: Date.now(), log: t.log, request: t.request, sheets: 'open', teams: [t.teams[0], pos.teams[0]], top: 90 }, 1).catch(() => null);
+      if (theirs?.policy?.length) quick = await api('/api/quick-preview', { ...teams, policy: theirs.policy, quality: $('#quality').value });
+      if (quick) return quick;
+    }
     // The same preview from the opponent's chair, in a second worker at the same time: their likely
     // picks, and the lead the board starts with.
-    const t = pos.theirs;
     const [mine, opp] = await Promise.all([
       askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 }, 0),
       askRust({ op: 'best', id: Date.now() + 1, log: t.log, request: t.request, ms, sheets: t.sheets, teams: t.teams, top: 10 }, 1).catch(e => ({ error: e.message })),
@@ -2109,31 +2120,34 @@ async function rustPreview() {
   if (!r) return;
   const pickList = (res, team) => (res.policy && res.policy.length ? res.policy : [[res.choice, 1]])
     .map(([c, p]) => ({ ...teamPick(c, team), mix: Math.round(p * 1000) / 10 }))
-    .sort((a, b) => b.mix - a.mix);
-  const picks = pickList(r, pos.team);
-  const oppPicks = theirs && !theirs.error ? pickList(theirs, pos.theirs.team) : [];
-  const best = teamPick(r.choice, pos.team);
-  const pct = v => `${Math.round(v * 1000) / 10}%`;
+    .sort((a, b) => b.mix - a.mix).slice(0, 10);
+  const picks = quick ? quick.picks : pickList(r, pos.team);
+  const oppPicks = theirs && !theirs.error ? pickList(theirs, pos.theirs.team).slice(0, quick ? 6 : 10) : [];
+  const best = quick ? picks[0] : teamPick(r.choice, pos.team);
+  const win = quick ? best.winChance : Math.round((r.value ?? r.p1_win) * 1000) / 10;
+  const closed = pos.sheets === 'closed';
   const hist = historyForPreview();
   out.innerHTML = `
   <div class="card">
     <h2>Team preview <span class="tag la">${DRAGONITE}</span></h2>
-    ${previewCallout(best, pct(r.value ?? r.p1_win))}
+    ${previewCallout(best, `${win}%`)}
     ${hist.html}
     <div class="result-grid">
       <div>
         <h3>Your options</h3>
-        <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
-        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
+        <table><tr><th>Lead</th><th>Back</th><th class="num">${quick ? 'Win chance' : 'Mix'}</th><th></th></tr>
+        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${quick ? winCell(p.winChance, win) : shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
-        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
+        <p class="muted small">${quick
+          ? `From ${quick.games.toLocaleString()} quick games in ${(quick.ms / 1000).toFixed(1)}s: all 90 ways to bring and lead your team, against what people tend to bring with theirs. Win chance = scaled to how such games compared with 893 real battles; picks a point or two apart are about level. ${closed ? `Closed sheets: played against ${quick.guesses} guesses at their sets, from ${guessedFrom()}.` : ''}`
+          : `From ${DRAGONITE} (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${closed ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}`}</p>
       </div>
       <div>
         <h3>Opponent's likely picks</h3>
         ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
         ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
+        <p class="muted small">${quick ? `How people tend to pick here, from ${DRAGONITE}'s model of human play${closed ? ', with their likeliest sets' : ''}.` : `The same search from their side of the table${closed ? ', with their likeliest sets' : ''}.`} The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
       </div>
     </div>
     ${matchupDetails(pos.table)}
@@ -2142,7 +2156,7 @@ async function rustPreview() {
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0]));
   out.scrollIntoView({ behavior: 'smooth' });
-  wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win: Math.round((r.value ?? r.p1_win) * 1000) / 10 });
+  wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win });
 }
 
 async function rustBestMove() {
