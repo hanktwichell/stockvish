@@ -1,5 +1,5 @@
 {
   "slug": "4987b06d-3094-41e1-8a82-bcf9403c2b51",
   "title": "Champions Reg M-D team ratings",
-  "note": "Republish site/index.html to this artifact after each tournament (base_version from get_artifact)."
+  "note": "Republish after each tournament or team change: `node scripts/site.mjs --artifact FILE`, then send FILE as index.html (base_version from get_artifact). site/index.html itself links to the website's fonts and pages, so it does not work there."
 }
