@@ -170,7 +170,7 @@ function versTable() {
 }
 
 function pilotTable() {
-  $('pilot-cards').innerHTML = versions.filter(v => v.kind === 'pilots' || v.pilots).map(pv => {
+  $('pilot-cards').innerHTML = versions.filter(v => v.circuit).map(pv => { // the current circuit only: v1.2's and the pilot campaign's grids were retired
     const pg = games.filter(g => g.version === pv.version && (!state.bot || g.bot === state.bot));
     if (!pg.length && !pv.circuit) return '';
     const played = [...new Set(pg.map(g => g.team))].sort();
