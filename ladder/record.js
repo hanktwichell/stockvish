@@ -159,8 +159,8 @@ function main() {
     };
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
-    // v1.3 and later by the player that played it (its value net), so a game running at a switch keeps its own version; earlier ones by start time
-    rec.version = /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
+    // v1.3 and later by the player that played it (its value net, and `tp` for v1.3.2, which has v1.3.1's nets), so a game running at a switch keeps its own version; earlier ones by start time
+    rec.version = /vnet_v131\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.3.2' : /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     const {p1, p2, ...data} = rec;
     fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
