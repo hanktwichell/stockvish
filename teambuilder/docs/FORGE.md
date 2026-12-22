@@ -288,3 +288,35 @@ Run: `results/forge/staraptor-chandelure/`, 25,104 search games. **Nothing was a
 - **The same six can be 11 points apart** (`t16` against `r14`, ± 3.9). They differ in items (`t16`: Miracle Seed Rillaboom and Assault Vest Kingambit; `r14`: Assault Vest Rillaboom and Life Orb Kingambit) and in guessed stat points: `t16` has the faster Froslass and Heatran. So sets and spreads matter here, and all spreads in both are guesses.
 
 **Fourth run:** from `t16`, `--records 1 --lists 1`, 300 strong games per team in each confirm, seed base 840. Started Dec 22, 17:55 UTC.
+
+**`t16` on the real ladder (Dec 22): 57-43, performance rating 1669 ± 36.** That ties for 10th of the 16 qualifier combos and is well short of what its simulator score promised.
+
+**Fourth run paused** after two rungs of round 1 (`forge-frostar` cache), until the check below is settled.
+
+## Does the simulator predict the ladder? (Dec 22)
+
+The qualifier gave 13 teams 100 ladder games each with the same engine version and pilot, and `t16` had its own 100. All 14 played 210 games each at the strong setting on `ladder-fit`, `ladder-hold` and `holdout-dec` (`results/engine/sim-vs-ladder.md`, seed 9501).
+
+| Team | Ladder rating (±35) | Simulator, lists equal | Simulator, weighted by how often we meet each team |
+|---|---|---|---|
+| Snow | 1801 | 55.7 | 57.1 |
+| Two-Mega Garchomp-Z | 1739 | 46.1 | 51.3 |
+| Team A | 1739 | 53.8 | 61.0 |
+| Gardevoir Trick Room | 1736 | 45.2 | 51.2 |
+| Tyranitar Sand | 1706 | 55.1 | 52.8 |
+| Team A-Volcarona | 1679 | 51.5 | 52.4 |
+| Raichu / Staraptor | 1669 | 56.5 | 58.6 |
+| Froslass / Staraptor (`t16`) | 1669 | 62.4 | 66.5 |
+| Perish trap | 1658 | 43.7 | 43.1 |
+| Salamence / Kingambit / Arcanine | 1650 | 50.8 | 46.5 |
+| Team B | 1641 | 46.4 | 43.8 |
+| Kingambit Floette | 1636 | 62.2 | 63.8 |
+| Raichu / Salamence | 1635 | 51.7 | 41.0 |
+| Froslass veil | 1632 | 52.9 | 52.9 |
+
+- **Averaged over our lists, the simulator says nothing about the ladder order:** correlation −0.09 (90% interval −0.51 to 0.34). Weighted by how often each opponent really appears it is 0.27 (−0.10 to 0.67). Noise hides part of it: with ±35 on the ladder and ±3.4 in the simulator, even a perfect simulator would show only about 0.6.
+- **Single matchups carry some signal.** In 726 qualifier and trial games with an opponent from our lists, the simulator's view of that matchup (beyond how hard the list is for everyone) predicts the result: coefficient 0.43 ± 0.13. Older games agree less: 0.28 ± 0.16 in v1.2 and 0.08 ± 0.09 in v1.3 (two teams each). Pooled, it is real but modest.
+- **Which lists are hard in the simulator does not match** which opponents are hard on the ladder (−0.28 ± 0.16). People play those teams, not our engine.
+- **The ladder is a small field.** 107 different sixes made up 1,881 games, and the 50 most common made up 92.6%.
+
+**What changes.** `scripts/ladder-opponents.py --field meta/ladder-field --since 2026-12-22T08:32 --top 50` rebuilds those 50 teams with a weight for each (`weights.json`). A ladder estimate should be the weighted average over this field, not an even average over tournament lists. Running now: the 14 teams, Floette Goodstuff and the Martyrs against it, 200 games each (seed 9601). Until that shows a useful correlation, a simulator score alone is not a reason to put a team on the ladder.
