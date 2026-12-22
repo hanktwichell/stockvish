@@ -1253,9 +1253,24 @@ See the log at the end of this file.
     +0.0021 [-0.0046, +0.0088]. An interval that wide is about ±5 points over a nine-turn game, so this test can't
     settle a gain of the size we expect; matches of whole games can, for the same time. Both models read Protect a
     little better (attacks into one: 21.1% to 19.0% with the new human model).
+  - **How far the value net's data goes** (log loss on 2,564 held-out positions of others' games / 10,122 of v1.3.1's
+    ladder games; v1.3.1's net 0.447 / 0.454). Two seeds of one recipe differ by up to 0.006, so one run proves little:
+
+    | trained on | log loss |
+    |---|---|
+    | 40,000 self-play games and the human records | 0.432 / 0.448 |
+    | 100,000 and the human records, three seeds | 0.434 / 0.442, 0.432 / 0.443, 0.438 / 0.448 |
+    | 220,000 and the human records | 0.444 / 0.448 |
+    | the same, twice the network (64 and 128) | 0.443 / 0.453 |
+    | the same, with ID embeddings | 0.435 / 0.451 |
+    | 220,000 self-play games alone | 0.450 / 0.457 |
+    | that one, then two epochs on the human records | **0.434 / 0.443** |
+
+    More games or a bigger network don't help past this. Mixed in, self-play drowns the human records once there is much
+    more of it; learned first, with the human records after, it doesn't. The last row is the candidate.
 - Dec 22, **how v1.3.3 will be judged.** The Teams agent found that a team's win rate in games between two engines says
   nearly nothing about its ladder rating (r = -0.09 over 14 teams; single matchups carry some signal, 0.43 ± 0.13).
   So the tests that count are the ones with people's play in them: real replies, real previews (`previeweval`), and
   matches against the human model's player (`human`); an engine-against-engine match only shows nothing got worse.
   The integrator also asked for proof that v1.3.2's models play the same on the new code: whole games with a fixed
-  number of simulated turns (no clock), every winner, length and final HP compared.
+  number of simulated turns (no clock), every winner, length and final HP compared. **Done: 156 of 156 games the same.**
