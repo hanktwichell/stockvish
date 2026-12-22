@@ -1,0 +1,138 @@
+|t:|1797926546
+|gametype|doubles
+|player|p1|Opponent|169|1526
+|player|p2|Stockvishy|266|1406
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797926572
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797926583
+|switch|p1a: Tsareena|Tsareena, L50, F|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Delphox|Heat Wave|p2a: Froslass|[spread] 
+|-miss|p1b: Delphox|p2a: Froslass
+|-miss|p1b: Delphox|p2b: Kingambit
+|move|p2a: Froslass|Blizzard|p1b: Delphox|[spread] p1a,p1b
+|-supereffective|p1a: Tsareena|1
+|-resisted|p1b: Delphox|1
+|-enditem|p1a: Tsareena|Focus Sash
+|-damage|p1a: Tsareena|1/100
+|-damage|p1b: Delphox|77/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797926593
+|move|p1a: Tsareena|Helping Hand|p1b: Delphox
+|-singleturn|p1b: Delphox|Helping Hand|[of] p1a: Tsareena
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Delphox|Heat Wave|p2a: Froslass|[spread] 
+|-activate|p2a: Froslass|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797926604
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|move|p1b: Delphox|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Regieleki|37/157
+|-damage|p2b: Staraptor|77/192
+|move|p1a: Tsareena|High Jump Kick|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797926606
+|switch|p2b: Froslass|Froslass-Mega, L50, F|147/147
+|turn|4
+|
+|t:|1797926617
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Delphox|Heat Wave|p2a: Regieleki|[spread] p2b
+|-activate|p2a: Regieleki|move: Protect
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797926617
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|5
+|
+|t:|1797926628
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|34/100
+|move|p2a: Regieleki|Explosion|p1a: Regidrago|[spread] p2b,p1a
+|-activate|p1b: Delphox|move: Protect
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|155/207
+|-damage|p1a: Regidrago|0 fnt
+|faint|p2a: Regieleki
+|faint|p1a: Regidrago
+|
+|-weather|none
+|upkeep
+|
+|t:|1797926628
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|6
+|
+|t:|1797926639
+|switch|p1b: Tsareena|Tsareena, L50, F|1/100
+|move|p1a: Gholdengo|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-end|p2b: Kingambit|fallen2|[silent]
+|
+|win|Opponent

@@ -1,0 +1,119 @@
+|t:|1797923194
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1354
+|player|p2|Stockvishy|266|1414
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797923204
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797923227
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Basculegion|Aqua Jet|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-crit|p1b: Excadrill
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|6/100
+|-damage|p2a: Staraptor|135/192|[from] Recoil
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Excadrill|High Horsepower|p2b: Basculegion
+|-damage|p2b: Basculegion|85/227
+|
+|upkeep
+|
+|t:|1797923229
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1797923250
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-crit|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Basculegion|63/227|[from] item: Life Orb
+|move|p2a: Kingambit|Iron Head|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|upkeep
+|
+|t:|1797923251
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Excadrill|25/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|3
+|
+|t:|1797923274
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|57/207
+|move|p2b: Basculegion|Wave Crash|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|71/100
+|-damage|p2b: Basculegion|26/227|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|-damage|p2b: Basculegion|9/227|[from] Recoil
+|-damage|p2b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p2a: Kingambit|23/207|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p1a: Sinistcha
+|
+|upkeep
+|
+|t:|1797923274
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|4
+|
+|t:|1797923286
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Blizzard|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|win|Stockvishy

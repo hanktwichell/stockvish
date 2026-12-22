@@ -1,0 +1,139 @@
+|t:|1797925147
+|gametype|doubles
+|player|p1|Opponent|169|1597
+|player|p2|Stockvishy|266|1649
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797925154
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797925161
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Froslass|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|79/100
+|-damage|p1b: Floette|62/100
+|move|p1b: Floette|Dazzling Gleam|p2a: Froslass
+|-damage|p2a: Froslass|30/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925164
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1797925170
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|53/167
+|-damage|p2b: Kingambit|98/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|53/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797925174
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|19/100
+|move|p1b: Floette|Dazzling Gleam|p2a: Whimsicott|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Whimsicott
+|faint|p2b: Kingambit
+|-end|p2b: Kingambit|fallen1|[silent]
+|move|p1a: Kingambit|Kowtow Cleave|p2: Whimsicott|[notarget]
+|-fail|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925176
+|switch|p2a: Froslass|Froslass-Mega, L50, F|30/147
+|turn|4
+|
+|t:|1797925182
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|36/100
+|-damage|p1b: Rillaboom|41/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|39/147|[from] Grassy Terrain
+|-heal|p1a: Sneasler|42/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|46/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797925184
+|switch|p1b: Floette|Floette-Mega, L50, F|62/100
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2a: Froslass
+|-immune|p2a: Froslass
+|move|p2a: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Floette|26/100
+|faint|p1a: Sneasler
+|
+|-weather|none
+|-heal|p2a: Froslass|48/147|[from] Grassy Terrain
+|-heal|p1b: Floette|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797925189
+|switch|p1a: Kingambit|Kingambit, L50, F|19/100
+|turn|6
+|
+|t:|1797925193
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Opponent

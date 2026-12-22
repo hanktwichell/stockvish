@@ -1,0 +1,189 @@
+|t:|1797929835
+|gametype|doubles
+|player|p1|Opponent|266|1832
+|player|p2|Stockvishy|266|1698
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797929837
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|1
+|
+|t:|1797929841
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Regieleki|Volt Switch|p1b: Golisopod
+|-damage|p1b: Golisopod|64/100
+|
+|t:|1797929843
+|switch|p2b: Primarina|Primarina, L50, M|187/187|[from] Volt Switch
+|move|p1a: Regidrago|Draco Meteor|p2a: Froslass
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Froslass
+|move|p1b: Golisopod|Leech Life|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|111/187
+|-heal|p1b: Golisopod|89/100|[from] drain|[of] p2b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|122/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797929846
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|turn|2
+|
+|t:|1797929848
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Regidrago|Draco Meteor|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|156/198
+|-unboost|p1a: Regidrago|spa|2
+|move|p2a: Heatran|Heat Wave|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|76/100
+|move|p2b: Primarina|Moonblast|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|133/187|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797929851
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Heatran|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|46/100
+|-damage|p1b: Farigiraf|72/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|144/187|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797929854
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Heatran|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Farigiraf|Thunderbolt|p2a: Heatran
+|-damage|p2a: Heatran|115/198
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|155/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797929854
+|switch|p1a: Regidrago|Regidrago, L50|76/100
+|turn|5
+|
+|t:|1797929856
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Regidrago|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Primarina|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Thunderbolt|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|101/187
+|
+|-weather|none
+|-heal|p2b: Primarina|112/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797929857
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|89/100
+|turn|6
+|
+|t:|1797929859
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Heatran|Heat Wave|p1b: Farigiraf|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p2b: Primarina|Hyper Voice|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-heal|p2b: Primarina|123/187|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797929861
+|move|p2a: Heatran|Flash Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|40/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|64/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Thunderbolt|p2a: Heatran
+|-damage|p2a: Heatran|75/198
+|move|p2b: Primarina|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|6/100
+|
+|-heal|p2b: Primarina|134/187|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797929863
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Heatran|Earth Power|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2b: Primarina|145/187|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797929865
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p2b: Primarina|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Stockvishy

@@ -1,0 +1,150 @@
+|t:|1797932254
+|gametype|doubles
+|player|p1|Opponent|265|1679
+|player|p2|Stockvishy|266|1651
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797932273
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797932300
+|switch|p1a: Volcarona|Volcarona, L50, F|100/100
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797932327
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|32/100
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|40/160
+|-status|p2a: Glimmora|par
+|move|p1a: Volcarona|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Glimmora|7/160 par
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Power Gem|p1a: Volcarona
+|-supereffective|p1a: Volcarona|2
+|-crit|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|
+|upkeep
+|
+|t:|1797932330
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|3
+|
+|t:|1797932333
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|1/100
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1a: Floette|Dazzling Gleam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|123/150
+|
+|upkeep
+|
+|t:|1797932334
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|4
+|
+|t:|1797932336
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|91/189
+|-damage|p2b: Ceruledge|104/150
+|
+|upkeep
+|
+|t:|1797932337
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797932339
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|50/100g
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Staraptor|58/189|[from] Recoil
+|move|p1a: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Ceruledge|84/150
+|faint|p2a: Staraptor
+|
+|upkeep
+|turn|6
+|
+|t:|1797932342
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|40/100
+|-heal|p2b: Ceruledge|137/150|[from] drain|[of] p1a: Floette
+|move|p1a: Floette|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|104/150
+|
+|upkeep
+|turn|7
+|
+|t:|1797932345
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|-heal|p2b: Ceruledge|140/150|[from] drain|[of] p1a: Floette
+|faint|p1a: Floette
+|
+|win|Stockvishy

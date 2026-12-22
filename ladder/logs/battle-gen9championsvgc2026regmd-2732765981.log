@@ -1,0 +1,175 @@
+|t:|1797931698
+|gametype|doubles
+|player|p1|Opponent|1|1513
+|player|p2|Stockvishy|266|1687
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797931702
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797931706
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|19/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Sneasler|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Heatran
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Froslass|Blizzard|p2a: Sneasler
+|-damage|p2a: Sneasler|19/157
+|-status|p2a: Sneasler|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|28/157 frz|[from] Grassy Terrain
+|-heal|p1a: Sneasler|25/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797931708
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|2
+|
+|t:|1797931710
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|-curestatus|p2a: Sneasler|frz|[msg]
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Raichu|Zap Cannon|p1b: Froslass
+|-damage|p1b: Froslass|8/100
+|-status|p1b: Froslass|par
+|move|p1b: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Raichu|35/137
+|-status|p2b: Raichu|frz
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|43/137 frz|[from] Grassy Terrain
+|-heal|p1b: Froslass|14/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797931710
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797931713
+|cant|p2b: Raichu|frz
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Rillaboom|Wood Hammer|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2a: Rillaboom|200/207|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797931714
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|turn|4
+|
+|t:|1797931716
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Basculegion|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|125/207
+|-damage|p1a: Basculegion|86/100|[from] Recoil
+|move|p2a: Rillaboom|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|56/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|62/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|137/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797931718
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Salamence|Hyper Voice|p2a: Rillaboom
+|-damage|p2a: Rillaboom|88/207
+|
+|-weather|none
+|-heal|p2a: Rillaboom|100/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797931720
+|move|p1b: Salamence|Hyper Voice|p2a: Rillaboom
+|-damage|p2a: Rillaboom|55/207
+|move|p2a: Rillaboom|Grassy Glide|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|94/100
+|
+|upkeep
+|turn|7
+|
+|t:|1797931722
+|move|p1b: Salamence|Draco Meteor|p2a: Rillaboom|[miss]
+|-miss|p1b: Salamence|p2a: Rillaboom
+|move|p2a: Rillaboom|Grassy Glide|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|88/100
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797931724
+|move|p1b: Salamence|Draco Meteor|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Rillaboom
+|
+|win|Opponent

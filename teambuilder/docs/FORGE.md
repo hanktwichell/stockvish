@@ -47,7 +47,7 @@ Each round starts from the current team (the incumbent) and has four steps.
 **Finals** (lessons 2 and 3). Every team in the chain of adopted teams, the seed, and any `--compare` teams play the same fresh seeds:
 - the 47 fit lists at search:20 (940 games);
 - the 47 fit lists at the strong setting (235 games). An earlier team in the chain replaces the last one only if it beats it here by one sd;
-- held-out lists, reported and never used for selection: `holdout-dec` and `ladder-repeat` at search:20 (380 games each), and the ladder Indeedee-F rebuild (`ladder-indeedee-rep`) at the strong setting (120 games).
+- held-out lists, never used to choose between teams (since Dec 22 they can veto a result, see the second run below): `holdout-dec` and `ladder-repeat` at search:20 (380 games each), and the ladder Indeedee-F rebuild (`ladder-indeedee-rep`) at the strong setting (120 games).
 
 **Resume.** The run is deterministic given its Engine results. Every batch's matrix is written to `cache/` under its batch number, the teams, games, player and seed. A rerun of the same command replays every finished batch from disk in seconds and carries on from the first missing one. The floette run was killed and resumed twice this way.
 
@@ -74,6 +74,7 @@ ENGINE_BIN=/path/to/teameval ENGINE_DIR=/path/to/engine \
 - `--player` (default search:20) and `--strong`: the two players. The strong player also gets the v13 value net and human model through `VGC_EVAL_WEIGHTS` / `VGC_HUMAN`.
 - `--pool`: where real sets come from.
 - `--spreadopt 0`: turns off spreadopt's spread proposals.
+- `--records 1`: weigh member swaps by real tournament records (`results/records/ratings.json`, made by `scripts/record-rating.py`). A swap's prior grows by exp(5 × the gain in rating). It only decides which swaps are tried first; games still decide what is kept. Off by default.
 
 **Output** goes to `results/forge/<name>/`:
 - `progress.log`;
@@ -180,3 +181,30 @@ The gain over the seed is about 5 points on both kinds of list, not the 8 of the
 - **The ladder matchups are not in the fitness.** On the 47 lists Kingambit is clearly better than Mega Garchomp-Z. Against the ladder's Indeedee-F team it is clearly worse, and the 47 lists cannot see that. If ladder results matter, a ladder-weighted fit set (with `ladder-repeat` and its own held-out split) should be part of the fitness, at the strong setting.
 - **The member candidates are generic.** Usage teammates put Heatran, Kingambit, Raichu and Whimsicott at the top for almost any core. Dragapult, the manual search's best member, was never offered. A candidate source from real lists that share 3 or more members with the team would be more specific.
 - **An overlapping job spoiled one finals run.** The first finals run of the two ladder columns overlapped the ladder Gardevoir run, two Engine jobs on 4 cores. Those results were thrown away and both columns replayed on an idle machine; the numbers above are the clean ones. Don't run two Engine jobs at once.
+
+## Second run: from the ladder's Staraptor / Sylveon team (Dec 22)
+
+Run: `results/forge/staraptor-sylveon/`, the v2 tool, 36,768 search games. Seed: the rebuilt ladder team `meta/ladder-hold/r26` (Staraptor / Sylveon / Kingambit / Basculegion / Primarina / Dragalge). The fit is the 47 lists and the 26 lists of `ladder-fit`.
+
+Round 1 adopted two changes together: White Herb Sneasler for Dragalge and Black Glasses for Chople Berry on Kingambit (+6.6 ± 2.6 in the confirm). Round 2 confirmed nothing, so the search stopped.
+
+| Finals (fresh seeds) | Seed (Dragalge) | Search result (Sneasler) | `r35` (Chandelure) | `garchomp-z-floette` |
+|---|---|---|---|---|
+| Fit, search:20, ±1.5 | 66.7 | 69.6 | 71.5 | 71.5 |
+| Fit, strong, ±3.6 | 48.9 | 58.5 | 53.2 | 51.6 |
+| holdout-dec, search:20, ±2.4 | 64.7 | 65.3 | 66.1 | 72.4 |
+| ladder-hold, search:20, ±2.4 | 72.4 | 73.4 | 73.2 | 55.3 |
+| ladder-hold, strong, ±3.2 | 62.1 | 52.9 | 60.4 | 51.2 |
+| ladder Gardevoir, strong, ±3 | 68.3 | 73.3 | 55.4 | 12.1 |
+
+**Not adopted as a team.** On the lists the search used, the changes help (+2.9 fast, +9.6 strong). On lists it never saw they add about 1 point with the fast player and lose 9.2 ± 4.4 on ladder-hold with the strong one. That is what fitting to the test lists looks like, so the tool's "best" is not our pick. `ladder-hold` includes the seed and `r35` themselves (2 of 25 lists).
+
+**What it does show:** the core is strong against the teams we keep meeting on the ladder, with any of the three sixth members.
+
+**Now a rule in the tool.** A search result is only named "best" if the held-out lists agree with it. It fails if any held-out set of three or more lists has it worse than the seed by more than 1.5 standard errors, or if those sets have it worse on average. Then an earlier team in the chain is tried, and finally the seed. Replayed on this run, the rule rejects the Sneasler team (mean −2.5 ± 2.0) and keeps the seed. The cost is that the held-out lists now make one yes/no choice, so a winner's held-out numbers are slightly flattering. `holdout-dec` is now also played at the strong setting in the finals.
+
+## Choosing the next seed (Dec 22)
+
+Five teams played 360 games each at the strong setting against `ladder-hold` and `holdout-dec` (`results/engine/next-seed-strong.md`, table in [TEAMS.md](TEAMS.md)). `r35` (Chandelure) came first at 60.0 and `r26` (Dragalge) second at 58.3, which is a tie at ±2.6. The third run starts from `r35`, with `--records 1` and 300 strong games per team in each confirm.
+
+These games were on the held-out lists, so `r35`'s own held-out rating is a little flattering in that run. Differences between its variants are not affected.

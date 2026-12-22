@@ -35,7 +35,7 @@ const C = {
 	guard: (args.guard ?? 'ladder-fit').split(',').filter(x => x && x !== '0'),
 	guardGames: +(args['guard-games'] ?? 200),
 	holdout: (args.holdout ?? 'holdout-dec,ladder-hold').split(',').filter(Boolean),
-	holdoutStrong: (args['holdout-strong'] ?? 'ladder-hold,ladder-gardevoir').split(',').filter(Boolean),
+	holdoutStrong: (args['holdout-strong'] ?? 'ladder-hold,holdout-dec,ladder-gardevoir').split(',').filter(Boolean),
 	fast: args.player ?? 'search:20',
 	strong: args.strong ?? 'search:200:hp=0.9:max:p=480:te=5',
 	strongEnv: { VGC_EVAL_WEIGHTS: 'data/candidates/vnet_v13.json', VGC_HUMAN: 'data/candidates/human_policy_v13f.json' },
@@ -58,7 +58,9 @@ const C = {
 	compare: (args.compare ?? '').split(',').filter(Boolean),
 	pool: (args.pool ?? 'meta/gauntlet,meta/holdout,meta/holdout-official,meta/holdout-extra,meta/sets-extra.txt,teams,../engine/teams/real/lasvegas-regional-2026-12.txt').split(','),
 	spreadopt: args.spreadopt !== '0',
+	records: args.records ? (args.records === '1' ? 'results/records/ratings.json' : args.records) : null, // weigh member swaps by tournament records
 };
+const records = C.records ? JSON.parse(fs.readFileSync(path.resolve(ROOT, C.records), 'utf8')).ratings : null;
 for (const d of ['cache', 'teams']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'config.json'), JSON.stringify({ args, ...C }, null, 1) + '\n');
 const say = (...x) => { const line = `[${new Date().toISOString().slice(11, 19)}] ${x.join(' ')}`; console.log(line); fs.appendFileSync(path.join(OUT, 'progress.log'), line + '\n'); };
@@ -220,7 +222,7 @@ for (let round = 1; round <= C.rounds; round++) {
 		.filter(ch => { const r = tried.get(ch.sig) ?? 0; return r === 0 || (r >= 2 && r < 99); });
 	const singlesBudget = Math.floor(left * 0.6);
 	// fewer candidates rather than fewer games: drop the least likely ones until every rung fits (slack keeps some extra)
-	const singles = F.trimByPrior(all, F.entrantsFor(singlesBudget, C.rungs, Math.min(0.5, C.keep * (C.slack ? 1.25 : 1)), all.length));
+	const singles = F.trimByPrior(records ? F.weighByRecords(all, records) : all, F.entrantsFor(singlesBudget, C.rungs, Math.min(0.5, C.keep * (C.slack ? 1.25 : 1)), all.length));
 	if (singles.length < all.length) say(`round ${round}: ${all.length} changes trimmed to ${singles.length} by prior`);
 	const entrants = singles.map(ch => { const t = F.applyChanges(incTeam, [ch]); return { ch, id: remember(t, ch.label) }; });
 	const uniq = [...new Map(entrants.map(e => [e.id, e])).values()].filter(e => e.id !== inc);
@@ -285,7 +287,7 @@ const runFinal = (key, sets, games, player) => {
 	if (!sets.length || !games) return;
 	const res = play(`final-${key}`, fids, sets, games, player, { final: true });
 	const t = record(`final:${key}`, '', res, sets, player, inc);
-	finals[key] = { sets, games, player, seed: res.seed, rows: fids.map(id => ({ id, label: teamsById.get(id).label, ...F.rate(t[id]), bySet: Object.fromEntries(sets.map(s => [s, F.rate(t[id], setLists[s].map(f => path.basename(f, '.txt')))])), vsFinal: id === inc ? null : F.pairedDiff(t[id], t[inc]) })) };
+	finals[key] = { sets, games, player, seed: res.seed, rows: fids.map(id => ({ id, label: teamsById.get(id).label, ...F.rate(t[id]), bySet: Object.fromEntries(sets.map(s => [s, F.rate(t[id], setLists[s].map(f => path.basename(f, '.txt')))])), vsFinal: id === inc ? null : F.pairedDiff(t[id], t[inc]), vsSeed: id === state.seed ? null : F.pairedDiff(t[id], t[state.seed]) })) };
 	say(`final ${key}: ${finals[key].rows.map(r => `${r.label} ${pct(r.p)}±${pct(r.se)}`).join('; ')}`);
 };
 say(`finals: ${fids.map(id => teamsById.get(id).label).join(' | ')}`);
@@ -299,6 +301,16 @@ if (finals['fit-strong']) {
 }
 for (const s of C.holdout) runFinal(`holdout-${path.basename(s)}`, [s], C.holdoutGames, C.fast);
 for (const s of C.holdoutStrong) runFinal(`holdout-strong-${path.basename(s)}`, [s], C.holdoutStrongGames, C.strong);
+// the held-out lists can veto: a chain team is only `best` if they agree it is no worse than the seed. A set of one or
+// two lists is a single matchup, reported but not counted here. This uses the held-out lists for one yes/no choice per
+// chain team, so the winner's held-out numbers are slightly flattering.
+const heldKeys = Object.keys(finals).filter(k => k.startsWith('holdout-') && finals[k].sets.reduce((a, s) => a + setLists[s].length, 0) > 2);
+const agree = id => F.heldOutAgree(heldKeys.map(k => finals[k].rows.find(r => r.id === id)?.vsSeed));
+state.heldOut = {};
+for (const id of finalists) if (id !== state.seed) state.heldOut[id] = agree(id);
+const order = [best, ...finalists.filter(id => id !== best && id !== state.seed).reverse()].filter(id => id !== state.seed);
+for (const id of order) if (!state.heldOut[id].ok) say(`held-out lists disagree with ${teamsById.get(id).label} (mean ${pct(state.heldOut[id].mean.diff)} ± ${pct(state.heldOut[id].mean.se)} vs the seed)`);
+if (best !== state.seed) best = order.find(id => state.heldOut[id].ok) ?? state.seed;
 state.best = best;
 state.finalGames = finalGamesUsed;
 state.finals = finals;
@@ -315,6 +327,7 @@ const md = [`# Forge run: ${NAME}`, '', `Seed team: \`${args.seed ?? args.archet
 	`| Team | ${Object.keys(finals).map(k => `${k} (${finals[k].games}, ${finals[k].player === C.strong ? 'strong' : finals[k].player})`).join(' | ')} |`, `|---|${Object.keys(finals).map(() => '---').join('|')}|`,
 	...fids.map(id => `| ${teamsById.get(id).label}${id === best ? ' **(best)**' : ''} | ${Object.values(finals).map(f => { const r = f.rows.find(x => x.id === id); return `${pct(r.p)} ± ${pct(r.se)}`; }).join(' | ')} |`), '',
 	'Fit-list breakdown (search player): ' + (finals.fit ? finals.fit.rows.map(r => `${r.label}: ${Object.entries(r.bySet).map(([s, x]) => `${s} ${pct(x.p)}`).join(', ')}`).join('; ') : ''), '',
+	'## Do the held-out lists agree?', '', ...(Object.keys(state.heldOut).length ? Object.entries(state.heldOut).map(([id, a]) => `- ${teamsById.get(id).label}: ${a.ok ? 'yes' : '**no**, so it cannot be the best team'}${a.mean ? ` (mean of the held-out sets ${a.mean.diff >= 0 ? '+' : ''}${pct(a.mean.diff)} ± ${pct(a.mean.se)} vs the seed)` : ''}`) : ['Nothing was adopted, so there is nothing to check.']), '',
 	'## Best team', '', '```', F.exportTeam(teamsById.get(best).team).trim(), '```', ''];
 fs.writeFileSync(path.join(OUT, 'report.md'), md.join('\n'));
 say(`best: ${teamsById.get(best).label} -> ${path.join(OUT, 'best.txt')}`);

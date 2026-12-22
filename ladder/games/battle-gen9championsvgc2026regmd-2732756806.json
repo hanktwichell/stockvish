@@ -1,0 +1,302 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732756806",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T08:51:13.000Z",
+ "version": "1.3.1",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732756806",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1682,
+  "ratingAfter": 1696,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Sneasler",
+   "Dragonite"
+  ],
+  "leads": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Tailwind",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1583,
+  "preview": [
+   "Gengar",
+   "Incineroar",
+   "Rillaboom",
+   "Regidrago",
+   "Primarina",
+   "Kingambit"
+  ],
+  "brought": [
+   "Incineroar",
+   "Regidrago",
+   "Primarina",
+   "Kingambit"
+  ],
+  "leads": [
+   "Incineroar",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.1.json:pick=max:style=greedy:te=5",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1635",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.920",
+    "oppbring {\"mons\":[{\"name\":\"Gengar\",\"lead\":0.632,\"bring\":0.818},{\"name\":\"Incineroar\",\"lead\":0.286,\"bring\":0.550},{\"name\":\"Rillaboom\",\"lead\":0.285,\"bring\":0.598},{\"name\":\"Regidrago\",\"lead\":0.325,\"bring\":0.645},{\"name\":\"Primarina\",\"lead\":0.261,\"bring\":0.730},{\"name\":\"Kingambit\",\"lead\":0.212,\"bring\":0.660}],\"leads\":[{\"lead\":[\"Gengar\",\"Incineroar\"],\"p\":0.182},{\"lead\":[\"Gengar\",\"Regidrago\"],\"p\":0.146},{\"lead\":[\"Gengar\",\"Rillaboom\"],\"p\":0.119},{\"lead\":[\"Gengar\",\"Kingambit\"],\"p\":0.098},{\"lead\":[\"Gengar\",\"Primarina\"],\"p\":0.086}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 0.563
+    },
+    {
+     "choice": "team 1635",
+     "p": 0.38
+    },
+    {
+     "choice": "team 1536",
+     "p": 0.056
+    }
+   ],
+   "memory": 18
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 53669 rows 78 cols 78 dets 4 value 0.648 time 2076 human 0.833"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.506
+    },
+    {
+     "choice": "move 3 2, switch 4",
+     "p": 0.478
+    },
+    {
+     "choice": "move 3 2, move 3 2",
+     "p": 0.015
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.976",
+    "sims 54803 rows 78 cols 54 dets 4 value 0.709 time 2032 human 0.879"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 1",
+     "p": 0.43
+    },
+    {
+     "choice": "switch 4, move 3 1",
+     "p": 0.274
+    },
+    {
+     "choice": "move 2 1, move 2",
+     "p": 0.146
+    },
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.107
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.042
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.994",
+    "sims 77382 rows 78 cols 62 dets 4 value 0.952 time 2044 human 0.895"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 134480 rows 2 cols 1 dets 4 value 0.934 time 2027 human 0.895"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 2, move 3 mega",
+   "engine": true,
+   "info": [
+    "belief 0.994",
+    "sims 122522 rows 35 cols 48 dets 4 value 0.962 time 2009 human 0.895"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 mega",
+     "p": 0.405
+    },
+    {
+     "choice": "move 3 2, move 4 mega",
+     "p": 0.332
+    },
+    {
+     "choice": "move 3 1, move 3 mega",
+     "p": 0.262
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.988",
+    "sims 99941 rows 29 cols 25 dets 4 value 0.996 time 2006 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

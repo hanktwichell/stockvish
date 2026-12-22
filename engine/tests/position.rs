@@ -75,3 +75,50 @@ fn earlier_turns_carry_over() {
     let c = &b.sides[0].cond;
     assert_eq!((c.stealth_rock, c.spikes, c.toxic_spikes, c.sticky_web), (true, 2, 1, true));
 }
+
+/// What a regular did on turn 1 before moves the model toward it: only on turn 1, only with those leads, by whom the
+/// move was aimed at.
+#[test]
+fn openings_move_the_model() {
+    use vgc::search::human::{model, Openings, OPENINGS};
+    use vgc::state::Pos;
+    let mon = |sp: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": "", "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let state = |turn: u32| {
+        let side = || serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+            mon("incineroar", ["fakeout", "flareblitz", "partingshot", "protect"], Some(0)),
+            mon("whimsicott", ["encore", "moonblast", "tailwind", "protect"], Some(1)),
+            mon("garchomp", ["earthquake", "dragonclaw", "rockslide", "protect"], None),
+        ]});
+        serde_json::json!({"request": "move", "side": 0, "turn": turn, "field": {}, "sides": [side(), side()]})
+    };
+    let hm = model().unwrap();
+    let game = serde_json::json!({"l": ["whimsicott", "incineroar"], "b": ["incineroar", "whimsicott"],
+        "a": [["incineroar", "fakeout", "whimsicott", 0], ["whimsicott", "switch:garchomp", "", 0]]});
+    let probs = |turn: u32, slot: usize, games: Option<serde_json::Value>| {
+        let b = from_json(&state(turn)).unwrap().battle;
+        let p = Pos::new(1, slot);
+        let opts = b.slot_options(1, slot, false);
+        OPENINGS.with(|o| *o.borrow_mut() = games.map(|g| (1, Openings::from_json(&g))));
+        let q = hm.probs(&b, p, &opts);
+        OPENINGS.with(|o| *o.borrow_mut() = None);
+        (opts.iter().map(|x| format!("{x:?}")).collect::<Vec<_>>(), q)
+    };
+    let five = serde_json::json!([game, game, game, game, game]);
+    let at = |r: &(Vec<String>, Vec<f32>), o: &str| r.1[r.0.iter().position(|x| x == o).unwrap()];
+    let fo = |t: i8| format!("Move {{ slot: 0, target: {t}, mega: false }}");
+    let (base, with) = (probs(1, 0, None), probs(1, 0, Some(five.clone())));
+    assert!(at(&with, &fo(2)) > 0.75, "{:?}", with);
+    assert!(at(&with, &fo(1)) < at(&base, &fo(1)));
+    assert!((with.1.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+    assert!(at(&probs(1, 1, Some(five.clone())), "Switch(2)") > 0.75);
+    // another turn, or other leads: the model's own
+    assert_eq!(probs(2, 0, None).1, probs(2, 0, Some(five)).1);
+    let mut other = game.clone();
+    other["l"] = serde_json::json!(["garchomp", "incineroar"]);
+    assert_eq!(base.1, probs(1, 0, Some(serde_json::json!([other]))).1);
+    // unreadable entries are left out
+    assert!(Openings::from_json(&serde_json::json!([{"l": ["nobody", "incineroar"], "b": [], "a": []}, 3])).games.is_empty());
+}

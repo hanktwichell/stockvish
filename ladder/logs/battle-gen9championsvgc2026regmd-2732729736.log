@@ -1,0 +1,157 @@
+|t:|1797922648
+|gametype|doubles
+|player|p1|Opponent|1|1389
+|player|p2|Stockvishy|266|1437
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Scrafty, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797922651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797922659
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Heatran|Heat Wave|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-supereffective|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2a: Froslass|0 fnt
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/167
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922661
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797922669
+|switch|p1a: Regice|Regice, L50|100/100
+|switch|p1b: Scrafty|Scrafty, L50, F|100/100
+|-ability|p1b: Scrafty|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Moonblast|p1a: Regice
+|-damage|p1a: Regice|85/100
+|move|p2a: Basculegion|Last Respects|p1a: Regice
+|-damage|p1a: Regice|43/100
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|49/100|[from] ability: Ice Body
+|upkeep
+|turn|3
+|
+|t:|1797922678
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|move|p1b: Scrafty|Fake Out|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Regice|Blizzard|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|156/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|55/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797922679
+|switch|p2b: Basculegion|Basculegion, L50, M|205/227
+|turn|4
+|
+|t:|1797922685
+|move|p2b: Basculegion|Wave Crash|p1b: Scrafty
+|-damage|p1b: Scrafty|0 fnt
+|faint|p1b: Scrafty
+|-damage|p2b: Basculegion|158/227|[from] Recoil
+|-damage|p2b: Basculegion|136/227|[from] item: Life Orb
+|move|p2a: Kingambit|Iron Head|p1a: Regice
+|-supereffective|p1a: Regice|1
+|-damage|p1a: Regice|0 fnt
+|faint|p1a: Regice
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797922685
+|switch|p1b: Froslass|Froslass-Mega, L50, F|100/100
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1797922689
+|move|p2a: Kingambit|Sucker Punch|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|3/100
+|move|p1b: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Heatran|Heat Wave|p2a: Kingambit|[miss]
+|-miss|p1a: Heatran|p2a: Kingambit
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797922692
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Froslass|Shadow Ball|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797922694
+|move|p1b: Froslass|Shadow Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|122/207
+|-unboost|p2a: Kingambit|spd|1
+|move|p1a: Heatran|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen1|[silent]
+|
+|win|Opponent

@@ -1,0 +1,192 @@
+|t:|1797930385
+|gametype|doubles
+|player|p1|Opponent|265|1668
+|player|p2|Stockvishy|266|1636
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797930406
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1797930433
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Raichu|Focus Blast|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Farigiraf
+|-status|p1a: Farigiraf|slp|[from] move: Hypnosis
+|cant|p1a: Farigiraf|slp
+|
+|upkeep
+|turn|2
+|
+|t:|1797930460
+|move|p2a: Raichu|Focus Blast|p1b: Regidrago
+|-damage|p1b: Regidrago|50/100g
+|move|p1b: Regidrago|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Raichu
+|move|p2b: Milotic|Muddy Water|p1b: Regidrago|[spread] p1b
+|-miss|p2b: Milotic|p1a: Farigiraf
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|36/100
+|-curestatus|p1a: Farigiraf|slp|[msg]
+|move|p1a: Farigiraf|Psychic|p2b: Milotic
+|-damage|p2b: Milotic|162/202
+|
+|-heal|p2b: Milotic|174/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797930463
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|3
+|
+|t:|1797930485
+|move|p2a: Arcanine|Head Smash|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Milotic|Hypnosis|p1a: Farigiraf
+|-status|p1a: Farigiraf|slp|[from] move: Hypnosis
+|cant|p1a: Farigiraf|slp
+|
+|-heal|p2b: Milotic|186/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797930486
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|turn|4
+|
+|t:|1797930494
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|cant|p1a: Farigiraf|slp
+|move|p1b: Staraptor|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|59/202
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Milotic|Muddy Water|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|65/100 slp
+|-damage|p1b: Staraptor|70/100
+|-unboost|p1a: Farigiraf|accuracy|1
+|
+|-heal|p2b: Milotic|71/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797930504
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Staraptor|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Milotic
+|-curestatus|p1a: Farigiraf|slp|[msg]
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|71/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930504
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|6
+|
+|t:|1797930513
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Staraptor
+|-damage|p1b: Staraptor|40/100
+|move|p1b: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|7/207
+|-damage|p1b: Staraptor|1/100|[from] Recoil
+|
+|-heal|p1a: Farigiraf|77/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|19/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797930516
+|move|p1a: Farigiraf|Psychic|p2a: Rillaboom|[miss]
+|-miss|p1a: Farigiraf|p2a: Rillaboom
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Rillaboom|18/207|[from] Recoil
+|move|p2b: Arcanine|Head Smash|p1a: Farigiraf
+|-damage|p1a: Farigiraf|10/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|35/100|[from] item: Sitrus Berry
+|
+|-heal|p1a: Farigiraf|41/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|30/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930517
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|8
+|
+|t:|1797930520
+|move|p1a: Farigiraf|Psychic|p2b: Arcanine
+|-damage|p2b: Arcanine|103/172
+|move|p1b: Heatran|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p1a: Farigiraf|47/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|42/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797930522
+|move|p1a: Farigiraf|Psychic|p2a: Rillaboom|[miss]
+|-miss|p1a: Farigiraf|p2a: Rillaboom
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Rillaboom|7/207|[from] Recoil
+|
+|win|Stockvishy

@@ -188,6 +188,10 @@ fn main() {
                         pos = None;
                     }
                 }
+                // the client's memory of this opponent's earlier turn 1s (`oppOpenings`, `human::Openings`)
+                let op = parsed.as_ref().ok().and_then(|v| v.get("oppOpenings")).map(vgc::search::human::Openings::from_json);
+                let them = pos.as_ref().map(|p| 1 - p.side);
+                vgc::search::human::OPENINGS.with(|x| *x.borrow_mut() = them.zip(op.filter(|o| !o.games.is_empty())));
                 if let (true, Some(f), Some(p)) = (cmd == "teampreview", fixed.as_mut(), pos.as_ref()) {
                     let tc = f.team_preview(&p.battle, p.side);
                     writeln!(out, "bestmove {}", team_choice_string(p, &tc.0)).ok();

@@ -17,3 +17,5 @@ Built for fun. All legal in Reg M-D. Win rates are the Engine at search:20 on bo
 The `-kingambit` and `-floette` versions swap the weak members for ones from our Mega Floette teams (seed 22; the others are seed 21). They win more mostly when the engine chooses, so some of that is the Floette core winning without the gimmick; how often the trick was used was not measured.
 
 Three attempts to improve The Martyrs the same way scored 30-43 opening with the gimmick and 42-48 with the engine choosing, so the original stands. The owner put it on the ladder on Dec 22 (`teams/added/martyrs.txt`).
+
+**On the ladder The Martyrs went 294-299** (49.6%) over all six play styles on Dec 22. The performance ratings were 1573 cautious, 1493 lookahead, 1485 greedy, 1448 erratic, 1437 aggressive and 1310 minimax, each about ±35. Our serious teams rate about 1510-1700 on the same engine version, so it plays roughly 100 points below them. Greedy stopped at 93 games, after its 53rd loss.

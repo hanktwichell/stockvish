@@ -1,0 +1,151 @@
+|t:|1797923181
+|gametype|doubles
+|player|p1|Stockvishy|266|1395
+|player|p2|Opponent|170|1315
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797923185
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|1
+|
+|t:|1797923197
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1b: Whimsicott|Moonblast|p2b: Grimmsnarl
+|-supereffective|p2b: Grimmsnarl|1
+|-damage|p2b: Grimmsnarl|49/100
+|move|p1a: Staraptor|Brave Bird|p2b: Grimmsnarl
+|-crit|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|-damage|p1a: Staraptor|159/192|[from] Recoil
+|move|p2a: Archaludon|Flash Cannon|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|17/167
+|
+|upkeep
+|
+|t:|1797923205
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1797923214
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Whimsicott|Memento|p2a: Archaludon
+|-unboost|p2a: Archaludon|atk|2
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1b: Whimsicott
+|move|p1a: Staraptor|Brave Bird|p2b: Charizard
+|-damage|p2b: Charizard|24/100
+|-damage|p1a: Staraptor|120/192|[from] Recoil
+|move|p2b: Charizard|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Archaludon|Flash Cannon|p1: Staraptor|[notarget]
+|-fail|p2a: Archaludon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797923216
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797923224
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Froslass|Blizzard|p2a: Archaludon|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-damage|p2a: Archaludon|60/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Flash Cannon|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|87/147
+|move|p1a: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|15/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1a: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|21/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797923230
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1b: Froslass|Shadow Ball|p2b: Pelipper
+|-crit|p2b: Pelipper
+|-damage|p2b: Pelipper|8/100
+|-unboost|p2b: Pelipper|spd|1
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|32/100|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Last Respects|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|-damage|p1a: Basculegion|183/227|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|27/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797923232
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, M|24/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|turn|5
+|
+|t:|1797923239
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1b: Froslass|Shadow Ball|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797923243
+|move|p2b: Charizard|Protect||[still]
+|-fail|p2b: Charizard
+|move|p1b: Froslass|Shadow Ball|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|Stockvishy

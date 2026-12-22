@@ -1,0 +1,212 @@
+|t:|1797932547
+|gametype|doubles
+|player|p1|Opponent|102|1646
+|player|p2|Stockvishy|266|1674
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797932552
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797932556
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Froslass|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-damage|p1b: Rillaboom|77/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|83/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797932559
+|switch|p2b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|162/187
+|cant|p2a: Sneasler|flinch
+|move|p1a: Froslass|Aurora Veil||[still]
+|-fail|p1a: Froslass
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|151/187|[from] Sandstorm
+|-damage|p1a: Froslass|93/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|77/100|[from] Sandstorm
+|-heal|p2a: Sneasler|162/187|[from] Grassy Terrain
+|-heal|p1a: Froslass|100/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|83/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797932562
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Rillaboom|Grassy Glide|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|81/177
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Tyranitar|Rock Slide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|81/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|151/187|[from] Sandstorm
+|-heal|p2a: Sneasler|162/187|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|92/177|[from] Grassy Terrain
+|-heal|p1a: Kingambit|87/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797932562
+|switch|p1b: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|4
+|
+|t:|1797932564
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|65/187
+|-damage|p2b: Tyranitar|23/177
+|move|p2b: Tyranitar|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Basculegion|53/100
+|-damage|p1b: Froslass|22/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|76/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|60/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|28/100|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|34/177|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797932567
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Basculegion|34/100
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Basculegion|Flip Turn|p2a: Sneasler
+|-damage|p2a: Sneasler|2/187
+|
+|t:|1797932567
+|switch|p1a: Kingambit|Kingambit, L50, F|87/100|[from] Flip Turn
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|13/187|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|45/177|[from] Grassy Terrain
+|-heal|p1a: Kingambit|93/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797932568
+|switch|p1b: Basculegion|Basculegion, L50, M|34/100
+|turn|6
+|
+|t:|1797932571
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Basculegion|Flip Turn|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797932573
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Basculegion|Flip Turn|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|171/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|41/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|183/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|99/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797932576
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|turn|8
+|
+|t:|1797932578
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|84/187
+|move|p2a: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|16/100
+|
+|-weather|none
+|-heal|p2a: Excadrill|95/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|195/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|22/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797932581
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, F|45/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Rillaboom|179/207|[from] Recoil
+|
+|win|Stockvishy

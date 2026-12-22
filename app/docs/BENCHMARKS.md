@@ -198,7 +198,62 @@ Open questions for the next round:
   Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
 
+## What predicts real results?
+
+**The question.** The finder ranks teams, so its score should agree with how teams really do. The Teams project's event files hold every player's six and record for 11 online Reg M-D tournaments (1,641 entries, 9,042 match results) and 22 Reg M-C ones (4,043 entries, 23,726). Sets aren't in them, so each Pokémon got its common set, as in the finder. Every distinct team played a field of 60 of them, or 24 in Reg M-C (`scripts/finder-vs-tournaments.ts` and `.py`; the default field is 30).
+
+**What each score adds** in Reg M-D, as the gain in log-likelihood on players left out of the fit, allowing for the event:
+
+| Score | Gain | Effect per standard deviation |
+|---|---|---|
+| Tyranitar's quick games (240 a team) | +22.1 | +0.17 (0.12 to 0.22) |
+| The Rust engine's human-like player (180 a team) | +4.6 | +0.07 (0.02 to 0.12) |
+| Popularity of its Pokémon | +8.5 | +0.10 (0.06 to 0.17) |
+| Ratings of its Pokémon from the records | +26 | |
+| Quick games and ratings | +33 | |
+| Quick games, ratings and pairs of Pokémon | +13 to +24 | |
+
+- Next to the quick games, the human-like player adds nothing measurable (+0.02, -0.03 to +0.07).
+- **Ratings carry over.** Reg M-C's ratings alone, with the games, gave +28 in Reg M-D; Reg M-D's own gave +31 to +33. Starting from Reg M-C's gave +36.
+- **They hold over time.** Ratings from events before 13 December improved predictions for the five events after it (+7.6).
+- **They stop counting at the top.** Counting a team's ratings only up to the best tenth of real teams did as well or better: +43.8 against +41.6 in Reg M-C, +32.5 against +32.4 in Reg M-D.
+- **Weights that work in both:** with 0.8 for the win rate and 0.7 for the ratings, the gain is within 2 points of the best tried in each. Reg M-D alone would have trusted the games twice as much.
+
+**In plain numbers:** share of matches won by real teams, sorted by this score (players left out of the fit; the average is under 50% because players who drop out leave on a loss):
+
+| | Worst tenth | 10-25% | 25-50% | 50-75% | 75-90% | Best tenth |
+|---|---|---|---|---|---|---|
+| Reg M-D (average 47.5%) | 37.7% | 44.8% | 46.2% | 47.9% | 52.8% | **54.1%** |
+| Reg M-C (average 48.5%) | 39.8% | 45.5% | 47.8% | 51.7% | 49.9% | **51.2%** |
+
+It's best at telling bad teams from good ones. Among good teams, it says little: the player decides.
+
+**On the ladder,** the same quick games also beat the app's own simulator at predicting this repo's 4,971 Reg M-D games (977 matchups; gain on opponents left out of the fit, per 1,000 games):
+
+| Games per matchup | Gain |
+|---|---|
+| The app's own simulator, 16 | +2.3 |
+| The Rust engine's human-like player, about 24 | +1.2 |
+| Quick games, any four brought: 16 / 64 | +3.4 / +4.2 |
+| Quick games, brings learned from 64 more: 100 | **+5.9** |
+| The same with a wider-looking pilot: 80 | +2.8 |
+
+**The finder with both** (Reg M-D, first team of four searches each). All played the same 60 tournament teams, drawn from every entry:
+
+| First team of | Quick games | Wider pilot | Human-like player | Its Pokémon's ratings | Expected in real matches |
+|---|---|---|---|---|---|
+| The oldest finder | 54.3% | 51.7% | 59.0% | -0.03 | 50.3% |
+| The last one, Fast | 57.6% | 58.5% | 56.5% | +0.25 | 55.8% |
+| The last one, Normal | 55.0% | 55.9% | 61.5% | +0.06 | 52.0% |
+| Now, Fast | 61.8% | 61.9% | 59.3% | +0.27 | **57.0%** |
+| Now, Normal | 62.3% | 63.5% | 59.2% | +0.27 | **57.2%** |
+
+- "Expected" uses the weights above, and the finder now searches by that same score, so this isn't an independent test. The ratings also include every event so far. The human-like player is the only judge here that nothing was tuned on: it can't tell the new Normal from the last one (each team ±3).
+- Quick games alone weren't enough. A version that searched only by them reached 66.5% in its own games and 56.3% with the human-like player.
+
 ## Team Finder: does it find strong teams?
+
+*These are the measurements behind the finder before it used quick games and tournament records (previous section).*
 
 **The test.** Each version's first team plays 180 simulated games: two against each of 90 real opposing teams from the repo's Reg M-D ladder log (rated 1300+), which the finder never sees. Every team gets the same opponents and seeds. Four searches per version, so each average rests on 720 games (`scripts/finder-find.ts`, then `scripts/finder-judge.ts`).
 
@@ -227,7 +282,9 @@ Open questions for the next round:
 
 So the games carry real information, but not much per matchup: they're a guide to what to try, not a ladder forecast. This compares matchups of a bot's teams, not teams in people's hands. On opponents held out of the fit, the games helped most, and adding the model or popularity on top gained nothing.
 
-**Time** (4 cores, Reg M-D, one run each). In the browser build: Fast 13 s, Normal 25 s. On the local server: Fast 11-14 s, Normal 28-38 s over four runs, down from 71-81 s (two searches side by side) with half the games. The games themselves are 1.8 times as fast (`src/ps-fast.ts`), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup. The first release missed `ps-fast.ts` in the browser build, where Normal took 67 s.
+**Time now** (4 cores, Reg M-D): Fast 9.6 s and Normal 24 s in the browser build, 10-12 s and 24-29 s on the local server.
+
+**Time then** (4 cores, Reg M-D, one run each). In the browser build: Fast 13 s, Normal 25 s. On the local server: Fast 11-14 s, Normal 28-38 s over four runs, down from 71-81 s (two searches side by side) with half the games. The games themselves are 1.8 times as fast (`src/ps-fast.ts`), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup. The first release missed `ps-fast.ts` in the browser build, where Normal took 67 s.
 
 ## Team Finder ranking
 

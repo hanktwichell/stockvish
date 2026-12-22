@@ -498,7 +498,7 @@ Across all opponents with Indeedee-F the team is 19 points below what the rating
 
 ## Candidates, not ranked yet *(Dec 22)*
 
-These have good Engine results but no games on the ladder as ours, so they are not in the ranking above.
+These have good Engine results but little or no ladder record as our own teams, so they are not in the ranking above. The Kingambit Floette team is in the ladder qualifier that started on Dec 22 (100 games); the Staraptor / Sylveon teams have not been played by us.
 
 **Floette Goodstuff with Life Orb Kingambit for Mega Garchomp-Z** — `teams/forge-floette-kingambit.txt`. Built by the team-search tool ([FORGE.md](FORGE.md)). Only one member changes.
 
@@ -514,7 +514,19 @@ It matches the two-Mega team overall without that team's worst matchup. In one l
 **Mega Staraptor / Sylveon / Kingambit / Basculegion / Primarina** — `meta/ladder-hold/r35-*.txt` (Chandelure) and `r26-*.txt` (Dragalge). These are ladder opponents' teams, not ours. All their spreads are guesses and about a third of their items and moves come from usage data.
 - **Engine:** 76.6 ± 2.0 and 74.7 ± 2.0 on all 47 lists, against 74.7 for the two-Mega team in the same run (`results/engine/ladder-seeds-confirm.md`). They were picked from a 94-game screen of 65 teams (52 rebuilt ladder teams and 13 of ours), then re-tested on a new seed.
 - **Ladder, against our accounts:** the Dragalge version is 28-13, where the ratings predicted about 21 wins. The Chandelure version is 12-24, where they predicted about 14. So the ladder leans in favor of the first and says nothing special about the second.
-- The team-search tool is now looking for improvements, starting from the Dragalge version.
+- **First search for improvements (from the Dragalge version): nothing kept.** Its result, with Sneasler for Dragalge and Black Glasses on Kingambit, gained on the lists it practiced on and lost 9 points on unseen ladder teams at full strength. A second search now runs from the Chandelure version.
+
+**All of these at full strength** (360 games each, ±2.6, `results/engine/next-seed-strong.md`). The lists are the 25 held-out ladder opponents and the 19 fresh December lists. The two Staraptor / Sylveon teams are themselves among the 25, so their mirror matches are left out here for every team.
+
+| Team | Overall | Ladder opponents (23) | December lists (19) |
+|---|---|---|---|
+| Staraptor / Sylveon, Chandelure | **60.1** | 60.7 | 59.3 |
+| Staraptor / Sylveon, Dragalge | **57.8** | 56.1 | 60.0 |
+| Salamence / Kingambit / Arcanine | 55.2 | 54.1 | 56.7 |
+| Two-Mega Garchomp-Z | 52.9 | 54.1 | 51.3 |
+| Floette Goodstuff with Kingambit | 49.7 | 40.8 | 61.3 |
+
+The Chandelure team leads the two-Mega team by about 7 ± 4 points. The Kingambit Floette team is good against tournament lists and poor against these ladder teams, so expect less from it on the ladder than its 68.9 suggests.
 
 ---
 

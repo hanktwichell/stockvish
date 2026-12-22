@@ -1,0 +1,19 @@
+[package]
+name = "finder-games"
+version = "0.1.0"
+edition = "2021"
+description = "Tyranitar's battles for the app's Team Finder, as WebAssembly"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+tyranitar = { path = "../../tyranitar" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

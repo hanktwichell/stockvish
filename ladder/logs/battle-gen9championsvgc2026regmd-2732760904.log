@@ -1,0 +1,198 @@
+|t:|1797930456
+|gametype|doubles
+|player|p1|Opponent|169|1783
+|player|p2|Stockvishy|266|1699
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797930465
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Gardevoir|Snow Warning|Trace|[from] ability: Trace|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797930475
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2b: Raichu|[spread] 
+|-activate|p2a: Ninetales|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797930483
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Ninetales|Encore|p1b: Indeedee
+|-start|p1b: Indeedee|Encore
+|move|p1a: Gardevoir|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|57/150
+|-damage|p2b: Kingambit|111/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797930488
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|62/100
+|-damage|p1b: Indeedee|64/100
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797930492
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Talonflame|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|37/100
+|-damage|p1b: Talonflame|37/100
+|-status|p1a: Gardevoir|frz
+|cant|p1a: Gardevoir|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797930503
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1a: Gardevoir|frz
+|move|p2a: Ninetales|Encore|p1a: Gardevoir
+|-start|p1a: Gardevoir|Encore
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797930506
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|-curestatus|p1a: Gardevoir|frz|[msg]
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Gardevoir|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Gardevoir|21/100
+|-damage|p1b: Regidrago|16/100
+|-status|p1a: Gardevoir|frz
+|
+|upkeep
+|turn|7
+|
+|t:|1797930510
+|switch|p1b: Indeedee|Indeedee-F, L50, F|64/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-curestatus|p1a: Gardevoir|frz|[msg]
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1a: Gardevoir
+|-damage|p1a: Gardevoir|8/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1797930516
+|switch|p1a: Regidrago|Regidrago, L50|16/100
+|turn|8
+|
+|t:|1797930521
+|switch|p1b: Talonflame|Talonflame, L50, M|37/100
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Regidrago|Earth Power|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797930524
+|switch|p1a: Indeedee|Indeedee-F, L50, F|64/100
+|turn|9
+|
+|t:|1797930529
+|move|p1b: Talonflame|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Talonflame|13/100|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Indeedee|[spread] p1b
+|-miss|p2a: Ninetales|p1a: Indeedee
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|move|p1a: Indeedee|Psychic|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|upkeep
+|
+|t:|1797930532
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|10
+|
+|t:|1797930534
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Raichu|Focus Blast|p1a: Indeedee
+|-damage|p1a: Indeedee|16/100
+|move|p2b: Glimmora|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|win|Stockvishy

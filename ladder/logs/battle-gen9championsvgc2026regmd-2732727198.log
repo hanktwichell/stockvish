@@ -1,0 +1,170 @@
+|t:|1797922019
+|gametype|doubles
+|player|p1|Opponent|2|1232
+|player|p2|Stockvishy|266|1302
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797922022
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797922027
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Regieleki|Volt Switch|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|82/100
+|
+|t:|1797922030
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192|[from] Volt Switch
+|move|p2b: Whimsicott|Moonblast|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|50/100g
+|move|p1a: Archaludon|Flash Cannon|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|11/167
+|
+|upkeep
+|turn|2
+|
+|t:|1797922035
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Whimsicott|Moonblast|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|15/100
+|move|p2a: Staraptor|Brave Bird|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|-damage|p2a: Staraptor|182/192|[from] Recoil
+|move|p1a: Archaludon|Flash Cannon|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|upkeep
+|
+|t:|1797922038
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1797922045
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Froslass|Shadow Ball|p1b: Charizard
+|-damage|p1b: Charizard|71/100
+|move|p2a: Staraptor|Brave Bird|p1b: Charizard
+|-damage|p1b: Charizard|3/100
+|-damage|p2a: Staraptor|147/192|[from] Recoil
+|move|p1b: Charizard|Heat Wave|p2b: Froslass|[spread] p2a,p2b
+|-crit|p2a: Staraptor
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Froslass|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Froslass
+|move|p1a: Archaludon|Dragon Pulse|p2: Staraptor|[notarget]
+|-fail|p1a: Archaludon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797922048
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1797922051
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797922055
+|move|p2a: Regieleki|Electroweb|p1b: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-supereffective|p1b: Charizard|1
+|-damage|p1a: Archaludon|94/100
+|-damage|p1b: Charizard|0 fnt
+|-unboost|p1a: Archaludon|spe|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p1b: Charizard
+|move|p1a: Archaludon|Dragon Pulse|p2a: Regieleki
+|-damage|p2a: Regieleki|45/157
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797922056
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|6
+|
+|t:|1797922060
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797922067
+|move|p2a: Regieleki|Electroweb|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-supereffective|p1b: Pelipper|2
+|-damage|p1a: Archaludon|95/100
+|-damage|p1b: Pelipper|31/100
+|-unboost|p1a: Archaludon|spe|1
+|-unboost|p1b: Pelipper|spe|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|55/100|[from] item: Sitrus Berry
+|move|p1b: Pelipper|Hurricane|p2a: Regieleki
+|-resisted|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|win|Opponent

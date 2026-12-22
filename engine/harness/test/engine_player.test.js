@@ -75,11 +75,13 @@ async function match(a, b, games, seed) {
 }
 
 test('spec: the preview turn-1 look and the memory weights reach the engine player', () => {
-  const o = fromSpec('eng:500:cts:pv=8000:t1=0.6/0.8:te=5:mw=0.9/4').options;
+  const o = fromSpec('eng:500:cts:pv=8000:t1=0.6/0.8:te=5:mw=0.9/4:op').options;
   assert.strictEqual(o.previewTime, 8000);
   assert.strictEqual(o.env.VGC_PREVIEW_T1, '0.6/0.8');
   assert.strictEqual(o.env.VGC_TREE_END, '5');
   assert.deepStrictEqual(o.memWeights, {decay: 0.9, same: 4});
+  assert.strictEqual(o.openings, 1);
+  assert.strictEqual(fromSpec('eng:500:cts:op=2').options.openings, 2);
   assert.strictEqual((fromSpec('eng:500:cts').options.env || {}).VGC_PREVIEW_T1, undefined);
   assert.throws(() => fromSpec('eng:500:t1=x'), /unknown option/);
 });

@@ -1,17 +1,19 @@
 // How strong are the finder's teams against opponents it never saw? Every team in the given files (finder-find.ts)
 // plays the same games against real opposing teams from the ladder log, with common sets:
-// finder-judge.ts <opponents> <games each> <teams per run> <file...>
+// finder-judge.ts <app|engine: whose simulator and players> <opponents> <games each> <teams per run> <file...>
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { loadUsage } from '../src/data/usage.ts';
-import { SetFactory, importTeam, makeRng } from '../src/data/sets.ts';
+import { SetFactory, exportTeam, importTeam, makeRng } from '../src/data/sets.ts';
 import { matchupTable, heuristicMatrix, type PickOption } from '../src/engine/preview.ts';
 import { solveZeroSum } from '../src/engine/nash.ts';
 import { getPool } from '../src/engine/pool.ts';
 import { toID, type PokemonSet } from '../src/ps.ts';
 import type { GameItem } from '../src/engine/sim.ts';
 
-const [nOpp, nGames, nTop, ...files] = process.argv.slice(2), F = 'gen9championsvgc2026regmd';
+const [judge, nOpp, nGames, nTop, ...files] = process.argv.slice(2), F = 'gen9championsvgc2026regmd';
 const log = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../ladder/games.json'), 'utf8')).games;
 const factory = new SetFactory(F, (await loadUsage(F))!);
 const seen = new Set<string>(), opponents: PokemonSet[][] = [], rnd = makeRng(4242);
@@ -29,6 +31,20 @@ for (const g of log.filter((g: any) => g.oppTeam.length === 6 && g.oppRating >= 
   } catch { /* a Pokémon this app doesn't know */ }
 }
 const teams = files.flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).flatMap((r: any) => r.teams.slice(0, +nTop).map((t: any, rank: number) => ({ f: path.basename(f, '.json'), seed: r.seed, rank, said: t.winRate, species: t.species, sets: importTeam(t.paste) as PokemonSet[] }))));
+const win = teams.map(() => 0);
+let per = opponents.length * +nGames;
+if (judge === 'engine') {
+  // The main engine's simulator and its player modelled on human games: nothing the finder uses.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-')), file = (name: string, list: PokemonSet[][]) => {
+    const f = path.join(dir, name);
+    fs.writeFileSync(f, list.map((t, i) => `=== [${F}] T${i} ===\n\n${exportTeam(t)}\n`).join('\n'));
+    return f;
+  };
+  const out = execFileSync(path.join(import.meta.dirname, '../../engine/target/release/teameval'), [file('teams', teams.map(t => t.sets)), file('gauntlet', opponents), `games=${per}`, 'player=human', 'opp=human'], { cwd: path.join(import.meta.dirname, '../../engine'), encoding: 'utf8' });
+  if (process.env.DEBUG) console.log(out);
+  for (const m of out.matchAll(/([\d.]+)%?[^\n]*\bT(\d+)\b/g)) win[+m[2]] = 100 * +m[1];
+  fs.rmSync(dir, { recursive: true });
+} else {
 const speed = (s: PokemonSet) => factory.dex.species.get(s.species).baseStats.spe;
 const items: GameItem[] = [], owner: number[] = [];
 const side = (sets: PokemonSet[], o: PickOption) => ({ mons: [...o.lead, ...o.back].map((i, q) => ({ set: sets[i], board: { species: sets[i].species, hp: 100, slot: q < 2 ? q as 0 | 1 : null } })), conditions: { mons: [] } });
@@ -41,8 +57,8 @@ teams.forEach((t, ti) => opponents.forEach((o, oi) => {
   }
 }));
 const values = await getPool().run({ type: 'games', key: 'finder' }, items);
-const per = opponents.length * +nGames, win = teams.map(() => 0);
 values.forEach((v, i) => { win[owner[i]] += (Number.isNaN(v) ? 0.5 : v) / per * 100; });
+}
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
 console.log(`${opponents.length} ladder teams, ${per} games per team (each ±${(98 / Math.sqrt(per)).toFixed(0)})`);
 for (const f of [...new Set(teams.map(t => t.f))]) {

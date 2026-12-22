@@ -1,0 +1,119 @@
+|t:|1797926842
+|gametype|doubles
+|player|p1|Opponent|volkner|1359
+|player|p2|Stockvishy|266|1473
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sceptile, L50, M, shiny|
+|poke|p1|Jolteon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797926847
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sceptile|Sceptile, L50, M, shiny|100/100
+|switch|p1b: Jolteon|Jolteon, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797926856
+|detailschange|p1a: Sceptile|Sceptile-Mega, L50, M, shiny
+|-mega|p1a: Sceptile|Sceptile|Sceptilite
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1a: Sceptile|Detect|p1a: Sceptile
+|-singleturn|p1a: Sceptile|Protect
+|move|p1b: Jolteon|Detect|p1b: Jolteon
+|-singleturn|p1b: Jolteon|Protect
+|move|p2a: Regieleki|Explosion|p1b: Jolteon|[spread] 
+|-activate|p1a: Sceptile|move: Protect
+|-activate|p1b: Jolteon|move: Protect
+|-immune|p2b: Froslass
+|faint|p2a: Regieleki
+|move|p2b: Froslass|Blizzard|p1b: Jolteon|[spread] 
+|-activate|p1a: Sceptile|move: Protect
+|-activate|p1b: Jolteon|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-status|p1b: Jolteon|brn|[from] item: Flame Orb
+|upkeep
+|
+|t:|1797926858
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797926865
+|move|p2a: Basculegion|Aqua Jet|p1b: Jolteon
+|-damage|p1b: Jolteon|36/100 brn
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|move|p1b: Jolteon|Discharge|p2b: Froslass|[spread] p2a,p2b
+|-ability|p1a: Sceptile|Lightning Rod|boost
+|-boost|p1a: Sceptile|spa|1
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|67/227
+|-damage|p2b: Froslass|99/147
+|-status|p2b: Froslass|par
+|move|p1a: Sceptile|Energy Ball|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Jolteon|30/100 brn|[from] brn
+|upkeep
+|
+|t:|1797926865
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|turn|3
+|
+|t:|1797926886
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Jolteon|Thunderbolt|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Basculegion|Last Respects|p1a: Indeedee
+|-immune|p1a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Jolteon|25/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797926898
+|move|p1b: Jolteon|Detect|p1b: Jolteon
+|-singleturn|p1b: Jolteon|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Indeedee|Psychic|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Jolteon|19/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797926903
+|move|p1b: Jolteon|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent
