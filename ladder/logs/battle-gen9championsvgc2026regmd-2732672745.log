@@ -1,0 +1,119 @@
+|t:|1797910401
+|gametype|doubles
+|player|p1|Opponent|265|1720
+|player|p2|Stockvishy|266|1591
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797910404
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797910406
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|126/150
+|move|p1b: Regidrago|Dragon Energy|p2a: Ninetales|[spread] 
+|-activate|p2b: Raichu|move: Protect
+|-immune|p2a: Ninetales
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797910408
+|move|p1b: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Sneasler|48/100
+|-damage|p1b: Regidrago|21/100
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797910411
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1797910413
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Garchomp
+|-damage|p1b: Garchomp|78/100
+|-damage|p2b: Ceruledge|132/150|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|33/160
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Glimmora|Earth Power|p1b: Garchomp
+|-damage|p1b: Garchomp|55/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797910415
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Garchomp|Earthquake|p2b: Ceruledge|[spread] p2b
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p2a: Glimmora|move: Protect
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797910418
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|win|Opponent

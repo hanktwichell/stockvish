@@ -924,7 +924,8 @@ See the log at the end of this file.
   [-0.3, +0.9] for us, -0.0 [-0.5, +0.5] for them, and the same for switches. Next: the value net and the human model
   (whose `repeat_move` input was always 0 in training) refit on re-ingested records, then judged against real replies.
 - Dec 21, **team preview can't see Tailwind, but showing it doesn't win games (yet)** (a lead from the Teams agent). The two-Mega team is 1-12 against Mega
-  Gardevoir + Talonflame leads, all one repeat opponent, who led that pair in all 14 v1.3 games. Gale Wings Tailwind,
+  Gardevoir + Talonflame leads, nearly all from the same six, which led that pair in all 14 v1.3 games (one player,
+  by the integrator's records). Gale Wings Tailwind,
   then Hyper Voice takes Dragapult and Mega Garchomp-Z before they move; the engine led those two into it six times.
   The search isn't at fault: in five of those games it has the opponent at 93-99% at turn 1. Preview is. It scores
   each pairing with greedy playouts of 3 turns, and the greedy player gives every status move 0.05, so there is no
@@ -966,5 +967,124 @@ See the log at the end of this file.
   [48.2, 56.1], +15 Elo [-13, +43], no fallbacks, errors or timeouts. Not proven stronger. The opponent is our own
   engine, so this can't show what a better model of people is worth: next, Team S (whose Encore v1.3 can't click)
   with either engine, and both versions' choices against real opponents' replies on 401 held-out ladder games.
+  - Team S with either engine against v1.3 playing the pool (300 games each, the same teams and seeds): v1.3.1 177-123
+    (59.0%), v1.3 163-137 (54.3%); paired, +4.7 points [-2.4, +11.7]. Its Ninetales used Encore 71 times in 644
+    moves, against 4 in 551. Both tests lean v1.3.1's way (z 1.1 and 1.3); together they still aren't proof.
+  - Both versions' models on our 1,923 positions in 401 held-out v1.3 ladder games, judged against the opponents'
+    real replies (`offeval`, 300 ms, `--judge play:quick --k 16`; both on the fixed code and records, so this is the
+    refits alone): v1.3's 0.4825; the new human model with v1.3's value net 0.4804 (-0.0021 [-0.0061, +0.0019]); both
+    new models 0.4838 (+0.0014 [-0.0041, +0.0068]). Flat: predicting people four points better doesn't choose better
+    moves. What v1.3.1 gains, if anything, is the fixes'.
+  - **v1.3.1 as proposed**: this code with `eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:`
+    `h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5`. The engine and harness both
+    changed: freeze them together. Preview's turn-1 look is in the code and off. The matches above were played by
+    e229b653's code; since then only that switch and the id line. 20 games of the final build with the ladder's player
+    (1 s a move, a fresh memory file): no fallbacks, errors or timeouts. It fixes real bugs, leans ahead in both
+    matches and isn't proven stronger. The owner's decision (Dec 22): "yes, start v1.3.1 after The Martyrs". Frozen
+    at d26eae8d, it replaces v1.3 from the qualifier after that team's runs.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
+- Dec 22, **the opponent's six is an opening book** (4,128 ladder games of v1.1 to v1.3, each predicted only from the
+  games before it).
+  - We have met only 361 different sixes; in 72% of v1.2's and v1.3's games the six had been met ten times or more. A
+    six met again is the same sheet: items match 99.7% of the time (5,305) and moves 99.8% (19,349). One game against
+    a six is worth its open team sheet.
+  - The opponent's lead pair, over 3,321 games (chance: log loss 2.71, 6.7% right):
+
+    | Predicted by | Log loss | Right |
+    |---|---|---|
+    | the human model's rates (what preview uses) | 2.681 | 11.6% |
+    | its preview network | 2.648 | 11.7% |
+    | the six's past leads, recent games counting more (0.9 a game) | 1.707 | 49.9% |
+    | the same, plus what it led against this team of ours | 1.617 | 54.0% |
+
+    On v1.3's games: 2.671 and 11.8% against 1.413 and 59.7%.
+  - **The live memory already had most of it** (the integrator's counts over v1.3's 2,878 games, from the unredacted
+    records). v1.3 met only 139 players, with 300 name-and-six pairs. When a game started, the memory held 0 games of
+    that pair in 6.7%, 1-2 in 6.8%, 3-9 in 12.5% and 10 or more in 73.9%; by the six alone, any name, 5.0, 5.3, 9.6
+    and 80.1%. A book keyed by the six would lift only 2.9% of games to 3 or more. So the room is in how preview uses
+    what it knows: every past game counts the same there (for sixes seen ten times or more, log loss 1.64 with nearly
+    equal weights against 1.48 with 0.9 a game and 1.38 with our team counted too), and the pairings' values are the
+    greedy playouts'. The Gardevoir + Talonflame six is one player, met 18 times in v1.3: the engine knew the lead.
+  - It also means our ladder record is against a few people who know the bot, not against the ladder at large.
+  - `previeweval` (new) scores preview settings against what opponents really brought: real previews from the ladder,
+    each setting's pick played out against their real four. 400 of v1.3's previews, `--judge quick --k 12`, against
+    preview with no history (`h=0`, 0.4850):
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | history (`h=1`; recent games counting more, which the live memory doesn't do) | 0.4962 | +0.0112 [-0.0096, +0.0321] |
+    | history, turn-1 look, the same 2.4 s | 0.4800 | -0.0050 [-0.0299, +0.0199] |
+    | history, turn-1 look for 80% of 8 s | **0.5302** | **+0.0452 [+0.0222, +0.0682]** |
+
+    The judge there plays turn 1 by the same small matrix game the look uses, and the last setting also has more time.
+    **Confirmed** on 500 fresh previews with the search as judge (`search:20:hp=0.9:max`, `--k 4`), all with the
+    recent-games history:
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | 2.4 s, no look | 0.5055 | |
+    | 8 s, no look | 0.5185 | +0.0130 [-0.0141, +0.0401] |
+    | 8 s, turn-1 look for 80% of it | **0.5475** | **+0.0420 [+0.0117, +0.0723]** |
+
+    The whole change is worth about 4 points of win chance in both runs. How much of it is the look rather than the time
+    isn't settled: look against 8 s without it, +0.0290 [-0.0022, +0.0602]. What this can't show: the opponents' picks
+    are fixed, so it doesn't count them adapting to better leads of ours, and both sheets are known, as they are for a
+    six met before (by the integrator's counts, 90% of v1.3's games met a six seen at least three times).
+  - The memory's weights: **`mw=D/S`** in the harness player's spec (off by default; `opp_memory.js`'s `weighted`). An
+    earlier game counts D for each game since, and S times as much if we had the team we have now; the memory now keeps
+    each entry's last 60 games for it (older files work, their games counting as old ones). Through the preview
+    search's own mix, on the leads of 1,994 v1.3 games (by the six alone, each from the games before it): every game
+    equal, as v1.3 and v1.3.1 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
+    59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. **It doesn't by itself pick better
+    fours**: on another 500 fresh previews, same judge, against v1.3's preview exactly (flat memory, 2.4 s, 0.5105):
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | `mw=0.9/4`, 2.4 s | 0.4960 | -0.0145 [-0.0464, +0.0174] |
+    | `mw=0.9/4`, turn-1 look for 70% of 3.5 s | 0.5345 | +0.0240 [-0.0095, +0.0575] |
+    | `mw=0.9/4`, turn-1 look for 80% of 8 s | **0.5805** | **+0.0700 [+0.0360, +0.1040]** |
+
+    So knowing the reply better is worth nothing while the pairings' values are the greedy playouts', and the third run
+    of the 8 s look is the third to gain (+4.5, +4.2, +7.0 points; the two halves of this one +3.6 and +10.4, each
+    ±4.8). The time matters: 8 s beats 3.5 s by 4.6 ±2.6. Queued on the same previews: 8 s without the look, the look
+    with the flat memory, and the look with 16 s.
+  - The look in full games, against v1.3.1 (600 in Showdown's sim, 600 ms a move, closed sheets, no opponent memory):
+    305-295, 50.8% [46.8, 54.8]. So no harm, and no gain where the opponent is the engine itself with no history: the
+    gain above is against people's real picks. 38 decisions there ran past 5.6 s, 33 of them v1.3.1's (which side got
+    them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
+    it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
+    least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **regulars open the same way** (`op`, `human::Openings`, `opp_memory.js`'s `openings`; off by default). 74% of
+  v1.3's games were against a name and six met ten times or more, and the engine predicted their moves as a stranger's.
+  Now the memory keeps what each of their leads did on turn 1, with both lead pairs, for the last 60 games; on turn 1 the
+  human model's probabilities move toward that, first by the games with these leads of theirs (the model weighs 8
+  games), then by those with these leads of ours too (1.5). On 3,883 ladder games, each from the games before it, by the
+  six alone (the logs hold no names):
+
+  | | model alone | with the openings |
+  |---|---|---|
+  | each Pokémon's choice right | 37.6% | **52.8%** |
+  | its log loss | 1.721 | **1.368** |
+  | the whole first turn right | 13.1% | **34.2%** |
+
+  - It chooses better too. Our turn 1 against their real one (`offeval`, `op=1`, 300 ms, judged by playing on with the
+    quick player), so far 1,549 positions in two separate quarters: **+2.5 points [+1.3, +3.8]** and **+2.0 [+0.7,
+    +3.2]**, with fewer attacks into Protects (22.9% to 19.4%, 20.2% to 16.1%). That is a turn's gain in win chance per
+    game. The refit human model, the last thing to predict moves better, was flat in this test.
+  - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68). Later turns
+    repeat less: the same idea lifts turn 2 from 42.9% to 46.7% at best and later ones from 42.2% to 43.5%, by the
+    choices' counts against the model's expected ones. Not built yet.
+  - `op=2` also gives preview's turn-1 look those openings: against leads seen n times, their usual turn 1 with weight
+    0.9 n / (n + 1) and best play otherwise. Being checked: whether the look then knows better what leads are worth.
+  - An older memory file works but holds no openings: `node harness/opp_memory.js build` makes them from the game files.
+- Dec 22, **the next turn's game with only the pairs it needs** (`nash::solve_lazy`, double oracle: solve among a few
+  choices, add each side's best reply to the other's mix, stop when neither gains more than 0.005). Both the turn-1
+  look and the search's two-turn lookahead solve a one-sample matrix of ~28 by 28 reduced choices, and nearly all their
+  time is its simulations. At turn 1 (120 pairings) it simulates 222 of 782 pairs and gives the whole matrix's value to
+  0.0004 on average, 0.0037 at worst; a look costs 12.5 ms against about 31. On 60 logged positions the lookahead's
+  game costs 7.1 ms against 16.8 (2.4 times faster; mean value 0.5522 against 0.5531), measured beside a running test.
+  The turn-1 look uses it; the search only with `$VGC_LAZY=1` (player spec `lz=1`), off: 1,000 games
+  against the full matrix at 300 ms a move came out 493-507 (49.3% [46.2, 52.4]), so the time it saves buys no
+  strength there. It stays on for the turn-1 look, where it is what makes the look affordable. The harness takes the
+  look as `t1=W[/SHARE]` with a longer `pv=`.

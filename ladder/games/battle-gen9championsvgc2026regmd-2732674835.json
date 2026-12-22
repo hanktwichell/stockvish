@@ -1,0 +1,301 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732674835",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T03:39:35.000Z",
+ "version": "1.3",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732674835",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1593,
+  "ratingAfter": 1608,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu",
+   "Glimmora",
+   "Kingambit"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Focus Blast"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power",
+     "Sludge Bomb",
+     "Power Gem"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1513,
+  "preview": [
+   "Sneasler",
+   "Salamence",
+   "Tyranitar",
+   "Excadrill",
+   "Sinistcha",
+   "Milotic"
+  ],
+  "brought": [
+   "Sneasler",
+   "Tyranitar",
+   "Excadrill",
+   "Sinistcha"
+  ],
+  "leads": [
+   "Sneasler",
+   "Tyranitar"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tyranitar",
+    "moves": [],
+    "item": "Tyranitarite",
+    "ability": null,
+    "mega": "Tyranitar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Excadrill",
+    "moves": [
+     "Rock Slide",
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sinistcha",
+    "moves": [
+     "Rage Powder",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=cautious:te=5",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1324",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.773",
+    "oppbring {\"mons\":[{\"name\":\"Sneasler\",\"lead\":0.470,\"bring\":0.699},{\"name\":\"Salamence\",\"lead\":0.320,\"bring\":0.610},{\"name\":\"Tyranitar\",\"lead\":0.431,\"bring\":0.888},{\"name\":\"Excadrill\",\"lead\":0.374,\"bring\":0.740},{\"name\":\"Sinistcha\",\"lead\":0.130,\"bring\":0.540},{\"name\":\"Milotic\",\"lead\":0.275,\"bring\":0.522}],\"leads\":[{\"lead\":[\"Tyranitar\",\"Excadrill\"],\"p\":0.220},{\"lead\":[\"Sneasler\",\"Salamence\"],\"p\":0.135},{\"lead\":[\"Sneasler\",\"Milotic\"],\"p\":0.126},{\"lead\":[\"Sneasler\",\"Tyranitar\"],\"p\":0.116},{\"lead\":[\"Salamence\",\"Milotic\"],\"p\":0.058}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1324",
+     "p": 0.932
+    },
+    {
+     "choice": "team 2314",
+     "p": 0.037
+    },
+    {
+     "choice": "team 1345",
+     "p": 0.03
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 2 2 mega",
+   "engine": true,
+   "info": [
+    "sims 45929 rows 61 cols 61 dets 4 value 0.517 time 2043 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1 mega",
+     "p": 0.683
+    },
+    {
+     "choice": "switch 4, move 1 1 mega",
+     "p": 0.182
+    },
+    {
+     "choice": "move 1, move 2 2 mega",
+     "p": 0.135
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 147854 rows 2 cols 2 dets 4 value 0.531 time 2011 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.959",
+    "sims 92466 rows 41 cols 55 dets 4 value 0.465 time 2016 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.936
+    },
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.062
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.988",
+    "sims 62768 rows 41 cols 36 dets 4 value 0.837 time 2004 human 0.889"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "switch 4, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.997",
+    "sims 102591 rows 41 cols 36 dets 4 value 0.947 time 2004 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 2 1",
+     "p": 0.64
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.359
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.994",
+    "sims 104826 rows 55 cols 30 dets 4 value 0.979 time 2015 human 0.895"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

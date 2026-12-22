@@ -1,0 +1,154 @@
+|t:|1797914886
+|gametype|doubles
+|player|p1|Stockvishy|266|1663
+|player|p2|Opponent|266|1721
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1797914889
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797914894
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Raichu|Zap Cannon|p2a: Metagross
+|-damage|p2a: Metagross|29/100
+|-status|p2a: Metagross|par
+|move|p2b: Whimsicott|Moonblast|p1b: Raichu
+|-damage|p1b: Raichu|64/137
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Metagross|9/100 par
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|move|p2a: Metagross|Iron Head|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797914896
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|2
+|
+|t:|1797914900
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Raichu|Zap Cannon|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797914901
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797914906
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Staraptor|Brave Bird|p2a: Indeedee
+|-damage|p2a: Indeedee|50/100g
+|-damage|p1a: Staraptor|158/189|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1a: Staraptor|129/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797914906
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797914910
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|77/189|[from] Recoil
+|move|p2a: Indeedee|Psychic|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797914911
+|switch|p2b: Metagross|Metagross-Mega, L50|9/100 par
+|turn|5
+|
+|t:|1797914914
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Ceruledge|Bitter Blade|p2a: Indeedee
+|-damage|p2a: Indeedee|3/100
+|-damage|p1a: Ceruledge|125/150|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|cant|p2b: Metagross|par
+|
+|-weather|none
+|-sideend|p1: Stockvishy|move: Tailwind
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797914916
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Ceruledge|Bitter Blade|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-heal|p1a: Ceruledge|128/150|[from] drain|[of] p2a: Indeedee
+|-damage|p1a: Ceruledge|103/150|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p2b: Metagross|Stomping Tantrum|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|win|Opponent

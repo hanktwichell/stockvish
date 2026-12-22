@@ -1,0 +1,121 @@
+|t:|1797918696
+|gametype|doubles
+|player|p1|Opponent|169|1389
+|player|p2|Stockvishy|266|1480
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797918700
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797918723
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Regieleki|Explosion|p1a: Heatran|[spread] p1a,p1b
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p1a: Heatran|1
+|-crit|p1b: Raichu
+|-damage|p1a: Heatran|70/100
+|-damage|p1b: Raichu|0 fnt
+|faint|p2a: Regieleki
+|faint|p1b: Raichu
+|move|p1a: Heatran|Heat Wave|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|166/227
+|-status|p2b: Basculegion|brn
+|
+|-damage|p2b: Basculegion|152/227 brn|[from] brn
+|upkeep
+|
+|t:|1797918731
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1797918746
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|34/100
+|-damage|p2b: Basculegion|130/227 brn|[from] item: Life Orb
+|move|p2a: Froslass|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Primarina|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|24/227 brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|10/227 brn|[from] brn
+|upkeep
+|
+|t:|1797918747
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797918757
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Froslass|Blizzard|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|80/100
+|-status|p1b: Primarina|frz
+|cant|p1b: Primarina|frz
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|2/100 frz
+|-damage|p2b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|9/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1797918757
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|4
+|
+|t:|1797918763
+|move|p2b: Kingambit|Sucker Punch|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Froslass|Blizzard|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

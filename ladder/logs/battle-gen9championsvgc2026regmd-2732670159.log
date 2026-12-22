@@ -1,0 +1,133 @@
+|t:|1797909949
+|gametype|doubles
+|player|p1|Stockvishy|266|1602
+|player|p2|Opponent|169|1518
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1797910039
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797910050
+|detailschange|p2a: Heatran|Heatran-Mega, L50, M
+|-mega|p2a: Heatran|Heatran|Heatranite
+|move|p2b: Basculegion|Wave Crash|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-damage|p2b: Basculegion|73/100|[from] Recoil
+|move|p1a: Ninetales|Freeze-Dry|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|2/100
+|move|p1b: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|15/100
+|move|p2a: Heatran|Heat Wave|p1b: Glimmora|[spread] p1a
+|-miss|p2a: Heatran|p1b: Glimmora
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797910054
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|turn|2
+|
+|t:|1797910065
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|move|p1b: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797910067
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|-status|p2a: Ninetales|psn
+|-status|p2b: Garchomp|psn
+|turn|3
+|
+|t:|1797910077
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Garchomp|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|49/207
+|move|p1a: Kingambit|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|87/100 psn|[from] psn
+|-damage|p2b: Garchomp|87/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797910088
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Glimmora|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p2b: Garchomp|Earth Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|75/100 psn|[from] psn
+|-damage|p2b: Garchomp|75/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797910093
+|move|p2a: Ninetales|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Garchomp|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

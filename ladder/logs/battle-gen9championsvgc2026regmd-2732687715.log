@@ -1,0 +1,171 @@
+|t:|1797913169
+|gametype|doubles
+|player|p1|Opponent|265|1642
+|player|p2|Stockvishy|266|1587
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797913174
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1797913191
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|64/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797913206
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|53/137
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|18/100
+|
+|upkeep
+|
+|t:|1797913209
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1797913221
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|45/100
+|-status|p1b: Farigiraf|par
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|70/100 par|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Earth Power|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Farigiraf|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|28/160
+|
+|upkeep
+|turn|4
+|
+|t:|1797913226
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|167/207
+|move|p2a: Glimmora|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1797913227
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1797913231
+|move|p1b: Farigiraf|Helping Hand|p1a: Heatran
+|-singleturn|p1a: Heatran|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797913233
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|53/137
+|turn|6
+|
+|t:|1797913236
+|move|p2b: Raichu|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|95/100
+|cant|p1a: Heatran|flinch
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|15/100
+|
+|upkeep
+|turn|7
+|
+|t:|1797913241
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Heatran|Heat Wave|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|10/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797913243
+|move|p1a: Heatran|Heat Wave|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797913245
+|switch|p2a: Glimmora|Glimmora, L50, M|28/160
+|turn|9
+|
+|t:|1797913248
+|move|p2a: Glimmora|Power Gem|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy

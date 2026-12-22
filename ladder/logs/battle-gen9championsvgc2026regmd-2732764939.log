@@ -1,0 +1,237 @@
+|t:|1797931450
+|gametype|doubles
+|player|p1|Stockvishy|266|1672
+|player|p2|Opponent|169|1706
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1797931458
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1797931467
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|91/100
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|cant|p2a: Regidrago|flinch
+|
+|-heal|p2a: Regidrago|97/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797931470
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|-heal|p2a: Regidrago|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797931473
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|44/100
+|-damage|p1b: Rillaboom|174/204|[from] Recoil
+|
+|-heal|p2b: Sneasler|50/100g|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|186/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797931475
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|64/100
+|-status|p2a: Regidrago|par
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Raichu
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler|[miss]
+|-miss|p1b: Rillaboom|p2b: Sneasler
+|move|p2a: Regidrago|Dragon Energy|p1b: Rillaboom
+|-damage|p1b: Rillaboom|60/204
+|
+|-heal|p2b: Sneasler|56/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|72/204|[from] Grassy Terrain
+|-heal|p2a: Regidrago|70/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797931478
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|5
+|
+|t:|1797931480
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|49/100 par
+|move|p1a: Arcanine|Head Smash|p2a: Regidrago|[miss]
+|-miss|p1a: Arcanine|p2a: Regidrago
+|move|p2a: Regidrago|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|
+|-heal|p2b: Sneasler|62/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|84/204|[from] Grassy Terrain
+|-heal|p2a: Regidrago|56/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797931484
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|22/100 par
+|move|p2a: Regidrago|Dragon Energy|p1a: Arcanine|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-damage|p1b: Rillaboom|51/204
+|
+|upkeep
+|turn|7
+|
+|t:|1797931488
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Sneasler|Dire Claw|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|34/100
+|
+|upkeep
+|
+|t:|1797931489
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1797931493
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|upkeep
+|turn|9
+|
+|t:|1797931497
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1a: Kingambit|153/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797931501
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|turn|10
+|
+|t:|1797931506
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Primarina|Aqua Jet|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Psychic Terrain
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797931508
+|move|p2b: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p2a: Primarina|Moonblast|p1a: Kingambit
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|21/207
+|-unboost|p1a: Kingambit|spa|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|41/100
+|-damage|p1a: Kingambit|1/207|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|12
+|
+|t:|1797931510
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Primarina|Aqua Jet|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Sneasler|Throat Chop|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1797931512
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Primarina|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

@@ -39,6 +39,6 @@ for (const f of files) {
     const r = race(n, rounds);
     let next = r.next(); let games = 0;
     while (!next.done) { const { teams, lo, hi } = next.value; games += teams.length * (hi - lo) * t.O; next = r.next(teams.map(i => play(i, lo, hi))); }
-    return { order: next.value, games };
+    return { order: next.value.map(x => x.i), games };
   });
 }

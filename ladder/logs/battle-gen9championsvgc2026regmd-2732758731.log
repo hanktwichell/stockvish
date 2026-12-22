@@ -1,0 +1,173 @@
+|t:|1797929933
+|gametype|doubles
+|player|p1|Opponent|102|1673
+|player|p2|Stockvishy|266|1685
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797929937
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797929940
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Froslass|Blizzard|p2a: Indeedee|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|2
+|-damage|p2a: Indeedee|96/177
+|-damage|p2b: Dragonite|22/168
+|-status|p2b: Dragonite|frz
+|cant|p2b: Dragonite|frz
+|move|p2a: Indeedee|Psychic|p1a: Froslass
+|-damage|p1a: Froslass|52/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|player|p2|
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1797929990
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1797929993
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|cant|p2b: Dragonite|frz
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|37/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|42/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p1b: Kingambit|89/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797929996
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|105/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|48/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|117/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|95/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797929996
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|22/168 frz
+|turn|4
+|
+|t:|1797930000
+|move|p2b: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|89/100
+|-curestatus|p2a: Dragonite|frz|[msg]
+|move|p2a: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|9/100
+|-damage|p1b: Kingambit|26/100
+|-status|p1b: Kingambit|brn
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dragonite
+|-resisted|p2a: Dragonite|2
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1a: Rillaboom|5/100|[from] Recoil
+|cant|p1b: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|11/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|129/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|32/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|26/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797930002
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-weather|none
+|-heal|p2b: Rillaboom|141/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|32/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|26/100 brn|[from] brn
+|upkeep
+|
+|t:|1797930002
+|switch|p1a: Froslass|Froslass-Mega, L50, F|52/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|6
+|
+|t:|1797930004
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|58/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|153/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|32/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|26/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797930007
+|move|p1b: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|116/207
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

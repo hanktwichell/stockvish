@@ -1,0 +1,161 @@
+|t:|1797913968
+|gametype|doubles
+|player|p1|Opponent|169|1570
+|player|p2|Stockvishy|266|1680
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797913995
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797914006
+|detailschange|p1a: Heatran|Heatran-Mega, L50, M
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p1b: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|84/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|60/100
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1797914006
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|-status|p1a: Garchomp|psn
+|turn|2
+|
+|t:|1797914017
+|move|p1b: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Garchomp|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|57/207
+|
+|-damage|p1a: Garchomp|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1797914019
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797914030
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-status|p1b: Ninetales|tox
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Garchomp|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Ninetales|93/100 tox|[from] psn
+|-damage|p1a: Garchomp|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1797914030
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797914040
+|move|p2a: Staraptor|Brave Bird|p1a: Garchomp
+|-damage|p1a: Garchomp|20/100r psn
+|-damage|p2a: Staraptor|166/189|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2a: Staraptor|132/189|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|10/100 tox
+|move|p1b: Ninetales|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|46/189
+|-damage|p2b: Ceruledge|132/150
+|-status|p2b: Ceruledge|frz
+|move|p1a: Garchomp|Power Gem|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Ninetales|0 fnt|[from] psn
+|faint|p1b: Ninetales
+|-damage|p1a: Garchomp|7/100 psn|[from] psn
+|upkeep
+|
+|t:|1797914041
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|-status|p1b: Basculegion|tox
+|turn|5
+|
+|t:|1797914043
+|-curestatus|p2b: Ceruledge|frz|[msg]
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Basculegion|93/100 tox|[from] psn
+|-damage|p1a: Garchomp|0 fnt|[from] psn
+|faint|p1a: Garchomp
+|upkeep
+|turn|6
+|
+|t:|1797914046
+|move|p2b: Ceruledge|Bitter Blade|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|65/100 tox
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Basculegion
+|move|p1b: Basculegion|Last Respects|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

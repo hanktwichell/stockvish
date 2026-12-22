@@ -1,0 +1,143 @@
+|t:|1797921342
+|gametype|doubles
+|player|p1|Opponent|101|1274
+|player|p2|Stockvishy|266|1349
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797921345
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797921349
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797921353
+|move|p2a: Regieleki|Volt Switch|p1b: Sneasler
+|-damage|p1b: Sneasler|61/100
+|
+|t:|1797921358
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227|[from] Volt Switch
+|move|p1a: Raichu|Zap Cannon|p2b: Froslass
+|-damage|p2b: Froslass|33/147
+|-status|p2b: Froslass|par
+|move|p1b: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Froslass|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|42/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921358
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797921360
+|move|p2a: Basculegion|Aqua Jet|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|cant|p2b: Froslass|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921364
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1797921367
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Regieleki|[spread] 
+|-activate|p2a: Regieleki|move: Protect
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797921370
+|move|p2a: Regieleki|Electroweb|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Heatran|83/100
+|-damage|p1b: Basculegion|63/100
+|-unboost|p1a: Heatran|spe|1
+|-unboost|p1b: Basculegion|spe|1
+|move|p1b: Basculegion|Last Respects|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p1a: Heatran|Heat Wave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-activate|p2b: Froslass|move: Destiny Bond
+|faint|p1a: Heatran
+|
+|-weather|none
+|upkeep
+|
+|t:|1797921372
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|turn|6
+|
+|t:|1797921374
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Staraptor|151/192|[from] Recoil
+|
+|win|Stockvishy

@@ -1,7 +1,9 @@
 //! Scores the human preview model (`search::human`, `preview_net` or the per-species rates) on preview_data.py's
 //! rows: `previewcheck DATA.jsonl [POLICY.json]` prints the mean log loss of the actual bring and leads, and given
 //! the actual leads, the log loss and top-1 of the back pair (against a uniform guess over the six pairs: what the
-//! engine assumes at turn 1 with closed sheets).
+//! engine assumes at turn 1 with closed sheets). With `--leads`, instead one JSON line a row: its `g`, and the odds of
+//! each lead pair ([i, j, p]) as the engine's preview search has them (`rates`, its default) and by the network
+//! (`net`); such rows need no `back`.
 use std::io::BufRead;
 use vgc::dex::{dex, NO_ITEM};
 use vgc::search::human::HumanModel;
@@ -48,6 +50,21 @@ fn main() {
         let tb: Option<Vec<PokemonSet>> = opp.iter().map(|s| set(s, "")).collect();
         let (Some(ta), Some(tb)) = (ta, tb) else { continue };
         let b = Battle::new([&ta, &tb]);
+        if a.iter().any(|x| x == "--leads") {
+            let leads = |p: &[f32]| {
+                let mut o: Vec<(u8, u8, f32)> = vec![];
+                for (t, &q) in opts.iter().zip(p) {
+                    match o.iter_mut().find(|x| (x.0, x.1) == (t.0[0], t.0[1])) {
+                        Some(x) => x.2 += q,
+                        None => o.push((t.0[0], t.0[1], q)),
+                    }
+                }
+                o
+            };
+            let rates = leads(&m.preview_probs_search(&b, 0, &opts));
+            println!("{}", serde_json::json!({"g": v["g"], "rates": rates, "net": leads(&m.preview_probs(&b, 0, &opts))}));
+            continue;
+        }
         let p = m.preview_probs(&b, 0, &opts);
         let lead: Vec<u8> = v["lead"].as_array().unwrap().iter().map(|x| x.as_u64().unwrap() as u8).collect();
         let back: Vec<u8> = v["back"].as_array().unwrap().iter().map(|x| x.as_u64().unwrap() as u8).collect();
@@ -60,6 +77,9 @@ fn main() {
         bl += -((p[k] as f64 / z.max(1e-12)).max(1e-9)).ln();
         let best = *same.iter().max_by(|&&x, &&y| p[x].partial_cmp(&p[y]).unwrap()).unwrap();
         btop += (best == k) as usize;
+    }
+    if n == 0 {
+        return;
     }
     println!("{n} previews, log loss {:.4}", tot / n as f64);
     println!("back pair given the leads: log loss {:.4} (uniform {:.4}), top-1 {:.1}% (uniform 16.7%)", bl / n as f64,

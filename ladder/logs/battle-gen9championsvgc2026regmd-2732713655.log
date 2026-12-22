@@ -1,0 +1,131 @@
+|t:|1797918698
+|gametype|doubles
+|player|p1|Opponent|102|1513
+|player|p2|Stockvishy|266|1480
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797918702
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797918705
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|20/100y
+|-damage|p2b: Basculegion|173/227|[from] Recoil
+|-damage|p2b: Basculegion|151/227|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918707
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|turn|2
+|
+|t:|1797918711
+|move|p2a: Froslass|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|57/100
+|-unboost|p1a: Heatran|spd|1
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Staraptor
+|-damage|p2b: Staraptor|29/192
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918711
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797918714
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918714
+|switch|p2b: Whimsicott|Whimsicott, L50, F|167/167
+|turn|4
+|
+|t:|1797918716
+|move|p1b: Kingambit|Sucker Punch|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|19/147
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797918718
+|move|p1a: Basculegion|Last Respects|p2b: Whimsicott
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/167
+|move|p2b: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|68/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797918720
+|move|p2b: Whimsicott|Memento|p1a: Basculegion
+|-unboost|p1a: Basculegion|atk|2
+|-unboost|p1a: Basculegion|spa|2
+|faint|p2b: Whimsicott
+|
+|win|Opponent

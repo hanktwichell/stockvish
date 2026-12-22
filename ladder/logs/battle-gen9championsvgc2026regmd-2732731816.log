@@ -1,0 +1,171 @@
+|t:|1797923172
+|gametype|doubles
+|player|p1|Stockvishy|266|1395
+|player|p2|Opponent|169|1378
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regirock, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797923197
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regieleki|atk|1
+|-unboost|p1b: Froslass|atk|1
+|turn|1
+|
+|t:|1797923208
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Raichu|Fake Out|p1a: Regieleki
+|-damage|p1a: Regieleki|133/157
+|cant|p1a: Regieleki|flinch
+|move|p1b: Froslass|Blizzard|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|81/100
+|-damage|p2b: Raichu|44/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|3/147
+|-damage|p2a: Incineroar|57/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797923219
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Regieleki|Electroweb|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|37/100
+|-unboost|p2a: Incineroar|spe|1
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|62/100|[from] item: Sitrus Berry
+|move|p1b: Froslass|Blizzard|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|45/100
+|move|p2a: Incineroar|Throat Chop|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-crit|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797923221
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|turn|3
+|
+|t:|1797923232
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Regieleki|Volt Switch|p2a: Incineroar
+|-damage|p2a: Incineroar|23/100
+|
+|t:|1797923232
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192|[from] Volt Switch
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|51/207
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797923232
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Regirock|Regirock, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Regirock|Grassy Seed
+|-boost|p2a: Regirock|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797923243
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|160/192
+|cant|p1a: Staraptor|flinch
+|move|p2a: Regirock|Body Press|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kingambit|63/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797923254
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Staraptor|92/192|[from] Recoil
+|move|p2a: Regirock|Body Press|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Iron Head|p2a: Regirock
+|-supereffective|p2a: Regirock|1
+|-damage|p2a: Regirock|68/100
+|
+|-weather|none
+|-heal|p2a: Regirock|75/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|75/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797923254
+|switch|p1a: Regieleki|Regieleki, L50|133/157
+|turn|6
+|
+|t:|1797923265
+|move|p1a: Regieleki|Volt Switch|p2a: Regirock
+|-damage|p2a: Regirock|49/100
+|move|p2a: Regirock|Body Press|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|move|p1b: Kingambit|Iron Head|p2a: Regirock
+|-supereffective|p2a: Regirock|1
+|-damage|p2a: Regirock|15/100
+|
+|-heal|p2a: Regirock|21/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|87/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797923275
+|move|p2a: Regirock|Body Press|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen1|[silent]
+|
+|win|Opponent

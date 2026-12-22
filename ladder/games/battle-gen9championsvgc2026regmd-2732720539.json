@@ -1,0 +1,105 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732720539",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T06:19:11.000Z",
+ "version": "1.3",
+ "arm": "minimax",
+ "result": "win",
+ "turns": 0,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732720539",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "The Martyrs",
+  "ratingBefore": 1308,
+  "ratingAfter": 1331,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1363,
+  "preview": [
+   "Dondozo",
+   "Tatsugiri",
+   "Staraptor",
+   "Liepard",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=minimax:te=5",
+  "decisions": 1,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4536",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.291",
+    "oppbring {\"mons\":[{\"name\":\"Dondozo\",\"lead\":0.238,\"bring\":0.583},{\"name\":\"Tatsugiri\",\"lead\":0.238,\"bring\":0.583},{\"name\":\"Staraptor\",\"lead\":0.566,\"bring\":0.834},{\"name\":\"Liepard\",\"lead\":0.618,\"bring\":0.725},{\"name\":\"Kingambit\",\"lead\":0.103,\"bring\":0.691},{\"name\":\"Rillaboom\",\"lead\":0.238,\"bring\":0.583}],\"leads\":[{\"lead\":[\"Staraptor\",\"Liepard\"],\"p\":0.362},{\"lead\":[\"Tatsugiri\",\"Liepard\"],\"p\":0.072},{\"lead\":[\"Dondozo\",\"Liepard\"],\"p\":0.072},{\"lead\":[\"Liepard\",\"Rillaboom\"],\"p\":0.072},{\"lead\":[\"Dondozo\",\"Staraptor\"],\"p\":0.063}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4625",
+     "p": 0.201
+    },
+    {
+     "choice": "team 4536",
+     "p": 0.152
+    },
+    {
+     "choice": "team 2435",
+     "p": 0.143
+    },
+    {
+     "choice": "team 1536",
+     "p": 0.118
+    },
+    {
+     "choice": "team 4623",
+     "p": 0.11
+    },
+    {
+     "choice": "team 2436",
+     "p": 0.082
+    },
+    {
+     "choice": "team 3426",
+     "p": 0.075
+    },
+    {
+     "choice": "team 4526",
+     "p": 0.073
+    },
+    {
+     "choice": "team 4523",
+     "p": 0.019
+    },
+    {
+     "choice": "team 2635",
+     "p": 0.012
+    }
+   ],
+   "memory": 2
+  }
+ ]
+}

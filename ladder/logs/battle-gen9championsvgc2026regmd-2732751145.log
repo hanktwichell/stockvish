@@ -1,0 +1,139 @@
+|t:|1797928101
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1454
+|player|p2|Stockvishy|266|1528
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797928104
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797928106
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Regieleki|Explosion|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|71/100
+|faint|p2a: Regieleki
+|move|p1b: Heatran|Flash Cannon|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|176/227
+|
+|upkeep
+|
+|t:|1797928108
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797928110
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Froslass|Blizzard|p1a: Raichu|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-damage|p1a: Raichu|27/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797928111
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|3
+|
+|t:|1797928113
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Froslass|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Heatran|61/100
+|faint|p1a: Raichu
+|move|p1b: Heatran|Heat Wave|p2b: Whimsicott|[spread] p2b
+|-miss|p1b: Heatran|p2a: Froslass
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/167
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797928114
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|4
+|
+|t:|1797928116
+|move|p2a: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Golisopod|74/100
+|-damage|p1b: Heatran|52/100
+|move|p2b: Whimsicott|Moonblast|p1a: Golisopod
+|-damage|p1a: Golisopod|47/100
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1797928117
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Heatran|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Froslass|9/147
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|18/147|[from] Grassy Terrain
+|-heal|p1b: Heatran|58/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797928119
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Froslass|Blizzard|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|25/100
+|move|p1a: Rillaboom|High Horsepower|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Opponent

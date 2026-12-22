@@ -52,6 +52,8 @@ export interface KnownInfo {
   teraType?: string;
   nature?: string;
   evs?: Partial<StatsTable>;
+  /** The Pokémon isn't the team's Mega: a base species' name then means its non-Mega sets only. */
+  noMega?: boolean;
 }
 
 export class SetFactory {
@@ -229,6 +231,7 @@ export class SetFactory {
       if (megaEntry) return megaEntry;
       entries = entries.filter(e => !this.dex.species.get(e.species).isMega);
     }
+    if (known.noMega) entries = entries.filter(e => !this.dex.species.get(e.species).isMega);
     // Exact species match preferred for non-mega formes (e.g. "Basculegion-F" vs "Basculegion").
     const exactNonMega = entries.filter(e => toID(e.species) === sp.id || this.dex.species.get(e.species).isMega);
     if (exactNonMega.length) entries = exactNonMega;

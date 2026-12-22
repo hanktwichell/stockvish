@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-22",
+  "text": "A new team-search tool (the forge) now builds teams on its own: it tries single changes to a starting team, drops the losers, combines the winners and re-tests them on fresh games. Its first result takes Floette Goodstuff and swaps Mega Garchomp-Z for Life Orb Kingambit. Over 1,880 fresh Engine games it wins 68.9% against all 47 lists, level with the two-Mega Garchomp-Z team (69.2%) and about 5 points above Floette Goodstuff (63.6%). It is also much better into the ladder's Mega Gardevoir + Talonflame team: 63% at full Engine strength, where the two-Mega team wins 6%. It is much worse than the two-Mega team into the Indeedee-F team in the simulator (38% against 68%), though the ladder doesn't back that 68%. It has not played on the ladder yet."
+ },
+ {
+  "date": "2026-12-22",
+  "text": "The strongest starting point we have found for a new team came from our ladder opponents: Mega Staraptor / Sylveon / Kingambit / Basculegion / Primarina, with Chandelure or Dragalge in the last slot. Rebuilt from what they showed in our games, they win 76.6% and 74.7% against all 47 lists (470 Engine games each, about ±4), as good as our best team in the same run (74.7%). The Dragalge version is 28-13 against our ladder accounts; the Chandelure version is only 12-24. The forge is now searching for improvements to it."
+ },
+ {
   "date": "2026-12-21",
   "text": "Correction from the ladder: earlier today we said the two-Mega Garchomp-Z team wins about 73% against the toughest Indeedee-F opponent. That was a simulator result, and in real ladder games the team is 1-5 against that exact six. The ladder also shows its worst matchup: 1-14 when the opponent leads Mega Gardevoir + Talonflame. Talonflame sets Tailwind first, then Gardevoir's Hyper Voice knocks out Dragapult and Garchomp together. If you play this team, don't lead those two into Gardevoir. Overall the team is 540-446 on the ladder against opponents rated about 1550, a little ahead of Floette Goodstuff (612-588 against 1560), but that gap is within noise."
  },

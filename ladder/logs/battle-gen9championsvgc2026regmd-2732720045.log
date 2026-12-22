@@ -1,0 +1,139 @@
+|t:|1797920227
+|gametype|doubles
+|player|p1|Opponent|265|1306
+|player|p2|Stockvishy|266|1323
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797920256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797920280
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Regieleki|Volt Switch|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|64/100
+|
+|t:|1797920283
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207|[from] Volt Switch
+|move|p2b: Staraptor|Brave Bird|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2b: Staraptor|149/192|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|137/192|[from] Sandstorm
+|upkeep
+|
+|t:|1797920283
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|turn|2
+|
+|t:|1797920295
+|move|p2b: Staraptor|Brave Bird|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2b: Staraptor|105/192|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|-damage|p2b: Staraptor|47/192|[from] Recoil
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|1/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|35/192|[from] Sandstorm
+|upkeep
+|
+|t:|1797920296
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|turn|3
+|
+|t:|1797920311
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2a: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|15/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|23/192|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797920326
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Gholdengo|Protect||[still]
+|-fail|p1a: Gholdengo
+|move|p1b: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|169/207
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Kingambit|Iron Head|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797920329
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|5
+|
+|t:|1797920335
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797920340
+|move|p2a: Kingambit|Sucker Punch|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|Stockvishy

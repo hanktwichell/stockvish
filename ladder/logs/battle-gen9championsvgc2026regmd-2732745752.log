@@ -1,0 +1,147 @@
+|t:|1797926706
+|gametype|doubles
+|player|p1|Stockvishy|266|1415
+|player|p2|Opponent|cynthia-gen4|1358
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797926711
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1797926715
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Heatran|Flash Cannon|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/167
+|-unboost|p1b: Whimsicott|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797926719
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Regieleki|Explosion|p2a: Raichu|[spread] p1b,p2a,p2b
+|-enditem|p1a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p2b: Heatran|1
+|-damage|p1b: Whimsicott|0 fnt
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Heatran|68/100
+|faint|p1a: Regieleki
+|faint|p1b: Whimsicott
+|faint|p2a: Raichu
+|move|p2b: Heatran|Heat Wave|p1: Regieleki|[notarget]
+|-fail|p2b: Heatran
+|
+|upkeep
+|
+|t:|1797926721
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797926724
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|33/227
+|move|p1a: Froslass|Blizzard|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Heatran|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|34/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|47/227|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|40/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|75/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797926727
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Froslass|Blizzard|p2b: Golisopod|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Golisopod|76/100
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Golisopod|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797926728
+|switch|p2a: Heatran|Heatran, L50, M|75/100
+|turn|5
+|
+|t:|1797926730
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Golisopod|Iron Head|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|81/100|[from] Grassy Terrain
+|-heal|p2b: Golisopod|89/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797926732
+|move|p1a: Froslass|Blizzard|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Heatran|71/100
+|-damage|p2b: Golisopod|68/100
+|move|p2a: Heatran|Heat Wave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|Opponent

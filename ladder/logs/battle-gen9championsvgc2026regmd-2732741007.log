@@ -1,0 +1,181 @@
+|t:|1797925491
+|gametype|doubles
+|player|p1|Stockvishy|266|1541
+|player|p2|Opponent|266|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797925495
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|turn|1
+|
+|t:|1797925499
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Regieleki|Volt Switch|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p2a: Sneasler|Close Combat|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Regieleki
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Froslass|Blizzard|p2b: Dondozo|[spread] p2a
+|-activate|p2b: Dondozo|move: Protect
+|-damage|p2a: Sneasler|35/100
+|-status|p2a: Sneasler|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925501
+|switch|p1a: Whimsicott|Whimsicott, L50, M|167/167
+|turn|2
+|
+|t:|1797925503
+|-curestatus|p2a: Sneasler|frz|[msg]
+|move|p2a: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/167
+|move|p1b: Froslass|Blizzard|p2b: Dondozo|[spread] p2a,p2b
+|-resisted|p2b: Dondozo|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Dondozo|75/100
+|faint|p2a: Sneasler
+|move|p1a: Whimsicott|Moonblast|p2b: Dondozo
+|-damage|p2b: Dondozo|43/100
+|move|p2b: Dondozo|Wave Crash|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2b: Dondozo|42/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797925503
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797925506
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p2a: Golisopod|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|25/227
+|move|p1b: Froslass|Shadow Ball|p2a: Golisopod
+|-damage|p2a: Golisopod|54/100
+|-unboost|p2a: Golisopod|spd|1
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1a: Basculegion|3/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797925507
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|turn|4
+|
+|t:|1797925509
+|move|p2b: Dondozo|Protect||[still]
+|-fail|p2b: Dondozo
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Froslass|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|29/100
+|-unboost|p2b: Dondozo|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|35/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797925511
+|move|p1a: Basculegion|Aqua Jet|p2b: Dondozo
+|-resisted|p2b: Dondozo|1
+|-damage|p2b: Dondozo|29/100
+|-damage|p1a: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p1a: Basculegion
+|move|p1b: Froslass|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797925513
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Froslass|Shadow Ball|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797925515
+|move|p1b: Froslass|Shadow Ball|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|55/100
+|-unboost|p2a: Tatsugiri|spd|1
+|move|p2a: Tatsugiri|Hydro Pump|p1b: Froslass
+|-damage|p1b: Froslass|66/147
+|
+|upkeep
+|turn|8
+|
+|t:|1797925517
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Froslass|Shadow Ball|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797925519
+|move|p1b: Froslass|Shadow Ball|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|
+|win|Stockvishy

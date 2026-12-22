@@ -7,6 +7,10 @@ import { Battle as PSBattleClass } from 'pokemon-showdown/dist/sim/battle.js';
 // @ts-expect-error see above
 import { Dex as PSDex } from 'pokemon-showdown/dist/sim/dex.js';
 // @ts-expect-error see above
+import { Pokemon as PSPokemonClass } from 'pokemon-showdown/dist/sim/pokemon.js';
+// @ts-expect-error see above
+import { Side as PSSideClass } from 'pokemon-showdown/dist/sim/side.js';
+// @ts-expect-error see above
 import { Teams as PSTeams } from 'pokemon-showdown/dist/sim/teams.js';
 // @ts-expect-error see above
 import { TeamValidator as PSValidator } from 'pokemon-showdown/dist/sim/team-validator.js';
@@ -18,6 +22,8 @@ import type { StatID } from '../src/ps.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const Battle: any = PSBattleClass;
+export const Pokemon: any = PSPokemonClass;
+export const Side: any = PSSideClass;
 export const Dex: any = PSDex;
 export const Teams: any = PSTeams;
 export const TeamValidator: any = PSValidator;

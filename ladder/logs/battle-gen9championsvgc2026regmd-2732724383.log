@@ -1,0 +1,137 @@
+|t:|1797921300
+|gametype|doubles
+|player|p1|Opponent|265|1250
+|player|p2|Stockvishy|266|1383
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797921304
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797921312
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Staraptor|Final Gambit|p1a: Archaludon
+|-damage|p1a: Archaludon|2/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p2a: Staraptor
+|move|p1a: Archaludon|Flash Cannon|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|17/167
+|
+|-heal|p1a: Archaludon|8/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797921316
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797921323
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Whimsicott|Moonblast|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-heal|p1a: Archaludon|14/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797921329
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|upkeep
+|
+|t:|1797921336
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1797921342
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Basculegion|176/227|[from] Recoil
+|-damage|p2a: Basculegion|154/227|[from] item: Life Orb
+|move|p1b: Grimmsnarl|Spirit Break|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797921344
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|5
+|
+|t:|1797921351
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Blizzard|p1b: Grimmsnarl|[spread] p1a,p1b
+|-damage|p1a: Pelipper|58/100
+|-damage|p1b: Grimmsnarl|74/100
+|move|p2a: Basculegion|Last Respects|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2a: Basculegion|132/227|[from] item: Life Orb
+|move|p1b: Grimmsnarl|Spirit Break|p2a: Basculegion
+|-damage|p2a: Basculegion|62/227
+|-unboost|p2a: Basculegion|spa|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797921355
+|move|p2b: Froslass|Blizzard|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|37/100
+|move|p2a: Basculegion|Wave Crash|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|-damage|p2a: Basculegion|37/227|[from] Recoil
+|-damage|p2a: Basculegion|15/227|[from] item: Life Orb
+|
+|win|Stockvishy

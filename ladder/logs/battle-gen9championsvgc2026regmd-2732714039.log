@@ -1,0 +1,125 @@
+|t:|1797918788
+|gametype|doubles
+|player|p1|Opponent|169|1632
+|player|p2|Stockvishy|266|1524
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797918791
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797918795
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Final Gambit|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p2a: Staraptor
+|faint|p1a: Golisopod
+|move|p1b: Raichu|Volt Switch|p2b: Kingambit
+|-damage|p2b: Kingambit|164/207
+|
+|t:|1797918796
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100|[from] Volt Switch
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|23/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797918798
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|turn|2
+|
+|t:|1797918800
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Froslass|Blizzard|p1a: Archaludon|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-damage|p1b: Raichu|31/100
+|-status|p1b: Raichu|frz
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918800
+|switch|p1b: Pelipper|Pelipper, L50, F|23/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|3
+|
+|t:|1797918802
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Froslass|Shadow Ball|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Froslass
+|-damage|p2a: Froslass|45/147
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|51/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|58/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797918805
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Froslass|Shadow Ball|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|64/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797918807
+|move|p2b: Kingambit|Sucker Punch|p1a: Archaludon
+|-damage|p1a: Archaludon|38/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Froslass|Shadow Ball|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|Stockvishy

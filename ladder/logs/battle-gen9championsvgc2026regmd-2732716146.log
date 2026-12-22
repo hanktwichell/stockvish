@@ -1,0 +1,189 @@
+|t:|1797919268
+|gametype|doubles
+|player|p1|Opponent|265|1699
+|player|p2|Stockvishy|266|1559
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797919288
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797919309
+|switch|p1b: Swampert|Swampert, L50, M|100/100
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Regieleki|Volt Switch|p1b: Swampert
+|-immune|p1b: Swampert
+|move|p2b: Froslass|Blizzard|p1b: Swampert|[spread] p1a,p1b
+|-damage|p1a: Archaludon|73/100
+|-damage|p1b: Swampert|53/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Draco Meteor|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2a: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919314
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797919325
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p1b: Swampert|Swampert-Mega, L50, M
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p1b: Swampert|Earthquake|p2a: Basculegion|[spread] p2a
+|-immune|p1a: Pelipper
+|-immune|p2b: Staraptor
+|-damage|p2a: Basculegion|101/227
+|move|p2a: Basculegion|Last Respects|p1a: Pelipper
+|-damage|p1a: Pelipper|14/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|38/100|[from] item: Sitrus Berry
+|-damage|p2a: Basculegion|79/227|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797919332
+|switch|p2a: Froslass|Froslass-Mega, L50, F|147/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Staraptor|Brave Bird|p1b: Swampert
+|-damage|p1b: Swampert|0 fnt
+|faint|p1b: Swampert
+|-damage|p2b: Staraptor|159/192|[from] Recoil
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919333
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1797919336
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Staraptor|138/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919336
+|switch|p1a: Archaludon|Archaludon, L50, F|73/100
+|turn|5
+|
+|t:|1797919339
+|switch|p2a: Basculegion|Basculegion, L50, M|79/227
+|move|p1b: Gholdengo|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p1a: Archaludon|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919341
+|switch|p2a: Froslass|Froslass-Mega, L50, F|147/147
+|turn|6
+|
+|t:|1797919343
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Archaludon|Flash Cannon|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797919345
+|move|p2a: Froslass|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Archaludon|Flash Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|81/147
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797919348
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Archaludon|Snarl|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797919350
+|move|p2a: Froslass|Blizzard|p1a: Archaludon
+|-damage|p1a: Archaludon|37/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Snarl|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|53/147
+|-unboost|p2a: Froslass|spa|1
+|
+|upkeep
+|turn|10
+|
+|t:|1797919352
+|move|p2a: Froslass|Blizzard|p1a: Archaludon|[miss]
+|-miss|p2a: Froslass|p1a: Archaludon
+|move|p1a: Archaludon|Flash Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Opponent

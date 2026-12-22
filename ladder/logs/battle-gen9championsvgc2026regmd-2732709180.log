@@ -1,0 +1,175 @@
+|t:|1797917688
+|gametype|doubles
+|player|p1|Opponent|265|1420
+|player|p2|Stockvishy|266|1451
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797917730
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797917747
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|move|p2a: Staraptor|Brave Bird|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2a: Staraptor|160/192|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|-damage|p2a: Staraptor|102/192|[from] Recoil
+|move|p1a: Milotic|Ice Beam|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1797917749
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|2
+|
+|t:|1797917763
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p1b: Tyranitar|Knock Off|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|168/207
+|-enditem|p2a: Kingambit|Black Glasses|[from] move: Knock Off|[of] p1b: Tyranitar
+|move|p1a: Milotic|Scald|p2b: Froslass
+|-damage|p2b: Froslass|92/147
+|-status|p2b: Froslass|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Froslass|83/147 brn|[from] Sandstorm
+|-damage|p1a: Milotic|94/100|[from] Sandstorm
+|-damage|p2b: Froslass|74/147 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797917776
+|move|p2b: Froslass|Destiny Bond||[still]
+|-fail|p2b: Froslass
+|move|p1b: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Kingambit|142/207
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|79/207
+|move|p2a: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|25/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Milotic|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797917776
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|4
+|
+|t:|1797917790
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p1a: Milotic|Icy Wind|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|194/227
+|-unboost|p2b: Basculegion|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Milotic|82/100|[from] Sandstorm
+|-damage|p2b: Basculegion|180/227|[from] Sandstorm
+|upkeep
+|
+|t:|1797917791
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1797917805
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen1|[silent]
+|move|p1a: Milotic|Scald|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|144/227
+|move|p2b: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Basculegion|82/227|[from] Recoil
+|-damage|p2b: Basculegion|60/227|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Milotic|76/100|[from] Sandstorm
+|-damage|p2b: Basculegion|46/227|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1797917809
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797917814
+|move|p1a: Milotic|Scald|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|11/227
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

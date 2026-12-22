@@ -1,0 +1,140 @@
+|t:|1797918094
+|gametype|doubles
+|player|p1|Opponent|170|1358
+|player|p2|Stockvishy|266|1460
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797918101
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797918106
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Regieleki|Electroweb|p1a: Whimsicott|[spread] p1a,p1b
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|89/100
+|-damage|p1b: Heatran|90/100
+|-unboost|p1a: Whimsicott|spe|1
+|-unboost|p1b: Heatran|spe|1
+|move|p2b: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Heatran|84/100
+|faint|p1a: Whimsicott
+|move|p1b: Heatran|Heat Wave|p2b: Froslass|[spread] p2a,p2b
+|-crit|p2a: Regieleki
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Regieleki|0 fnt
+|-damage|p2b: Froslass|13/147
+|faint|p2a: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918110
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1797918122
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Order Up|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|52/100
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918122
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|3
+|
+|t:|1797918136
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797918141
+|move|p1a: Dondozo|Earthquake|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|72/227
+|-damage|p2b: Kingambit|41/207
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|4/100
+|-damage|p2a: Basculegion|50/227|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-damage|p2b: Kingambit|7/207|[from] item: Rocky Helmet|[of] p1a: Dondozo
+|faint|p1a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797918144
+|switch|p1a: Heatran|Heatran, L50, M|84/100
+|turn|5
+|
+|t:|1797918153
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Kingambit|Sucker Punch|p1b: Tatsugiri
+|-crit|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|move|p2a: Basculegion|Last Respects|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Basculegion|28/227|[from] item: Life Orb
+|
+|win|Stockvishy

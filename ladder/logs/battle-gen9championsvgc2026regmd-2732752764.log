@@ -1,0 +1,191 @@
+|t:|1797928495
+|gametype|doubles
+|player|p1|Opponent|1|1555
+|player|p2|Stockvishy|266|1459
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797928499
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797928501
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Rillaboom|104/207
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|49/100
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-heal|p1a: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|116/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|55/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797928503
+|move|p1b: Kingambit|Sucker Punch|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1a: Gholdengo|Make It Rain|p2b: Rillaboom
+|-damage|p2b: Rillaboom|48/207
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|86/100|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|6/100
+|
+|-heal|p1a: Gholdengo|92/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|60/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|12/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797928505
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797928508
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Grassy Glide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|1/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|82/187
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|-heal|p2a: Sneasler|93/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|72/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797928508
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|4
+|
+|t:|1797928511
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Arcanine|Extreme Speed|p2a: Sneasler
+|-damage|p2a: Sneasler|18/187
+|move|p2a: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|69/100
+|-status|p1a: Staraptor|slp
+|cant|p1a: Staraptor|slp
+|move|p2b: Rillaboom|High Horsepower|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/100
+|
+|-heal|p2a: Sneasler|29/187|[from] Grassy Terrain
+|-heal|p1b: Arcanine|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|84/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797928513
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|move|p1b: Arcanine|Extreme Speed|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-curestatus|p1a: Staraptor|slp|[msg]
+|move|p1a: Staraptor|Brave Bird|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|109/187
+|-damage|p1a: Staraptor|56/100|[from] Recoil
+|
+|-heal|p1b: Arcanine|12/100|[from] Grassy Terrain
+|-heal|p2b: Excadrill|120/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797928514
+|switch|p2a: Rillaboom|Rillaboom, L50, M|84/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797928516
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|-heal|p1b: Arcanine|18/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|96/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797928518
+|move|p1b: Arcanine|Extreme Speed|p2a: Rillaboom
+|-damage|p2a: Rillaboom|45/207
+|move|p2a: Rillaboom|Grassy Glide|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Staraptor|Brave Bird|p1: Arcanine|[notarget]
+|-fail|p1a: Staraptor
+|
+|-heal|p2a: Rillaboom|57/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797928518
+|switch|p1b: Gholdengo|Gholdengo, L50|92/100
+|turn|8
+|
+|t:|1797928520
+|move|p1a: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Staraptor|46/100|[from] Recoil
+|
+|win|Opponent

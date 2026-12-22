@@ -1,0 +1,174 @@
+|t:|1797912769
+|gametype|doubles
+|player|p1|Opponent|169|1606
+|player|p2|Stockvishy|266|1620
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Baxcalibur, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797912795
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1797912806
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Raichu|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Raichu|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|5/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797912816
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Volcarona|Bug Buzz|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|91/160
+|move|p2a: Glimmora|Power Gem|p1b: Volcarona
+|-supereffective|p1b: Volcarona|2
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|upkeep
+|
+|t:|1797912817
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|3
+|
+|t:|1797912828
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Incineroar|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|83/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Rillaboom
+|-damage|p1a: Rillaboom|85/100
+|cant|p2a: Glimmora|flinch
+|
+|-heal|p2a: Glimmora|93/160|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|91/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797912839
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|5/100
+|-status|p1b: Raichu|psn
+|move|p1a: Rillaboom|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|85/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|cant|p2a: Glimmora|flinch
+|
+|-heal|p1b: Raichu|11/100 psn|[from] Grassy Terrain
+|-heal|p2a: Glimmora|95/160|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|-damage|p1b: Raichu|0 fnt|[from] psn
+|faint|p1b: Raichu
+|upkeep
+|
+|t:|1797912839
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-status|p1b: Incineroar|tox
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|5
+|
+|t:|1797912850
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Incineroar|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|87/160
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|33/100 tox
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|58/100 tox|[from] item: Sitrus Berry
+|cant|p2a: Glimmora|flinch
+|move|p1a: Rillaboom|High Horsepower|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|64/100 tox|[from] Grassy Terrain
+|-damage|p1b: Incineroar|58/100 tox|[from] psn
+|upkeep
+|
+|t:|1797912852
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1797912863
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Incineroar
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|131/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|47/100
+|
+|-heal|p1a: Rillaboom|53/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|143/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797912865
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|152/189|[from] Recoil
+|
+|win|Stockvishy

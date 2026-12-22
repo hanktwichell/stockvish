@@ -1,0 +1,139 @@
+|t:|1797922783
+|gametype|doubles
+|player|p1|Opponent|volkner|1304
+|player|p2|Stockvishy|266|1419
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sceptile, L50, M, shiny|
+|poke|p1|Jolteon, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Metagross, L50, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797922793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sceptile|Sceptile, L50, M, shiny|100/100
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1797922814
+|detailschange|p1a: Sceptile|Sceptile-Mega, L50, M, shiny
+|-mega|p1a: Sceptile|Sceptile|Sceptilite
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p1a: Sceptile|Energy Ball|p2a: Froslass
+|-damage|p2a: Froslass|54/147
+|move|p2a: Froslass|Blizzard|p1b: Pelipper|[spread] 
+|-activate|p1a: Sceptile|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|40/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|65/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797922832
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p1a: Sceptile|Energy Ball|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sceptile
+|-damage|p1a: Sceptile|11/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922834
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1797922848
+|move|p1a: Sceptile|Detect|p1a: Sceptile
+|-singleturn|p1a: Sceptile|Protect
+|move|p2a: Regieleki|Explosion|p1b: Pelipper|[spread] p2b,p1b
+|-activate|p1a: Sceptile|move: Protect
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|154/207
+|-damage|p1b: Pelipper|0 fnt
+|faint|p2a: Regieleki
+|faint|p1b: Pelipper
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sceptile
+|-activate|p1a: Sceptile|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922859
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|4
+|
+|t:|1797922863
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Sceptile|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|14/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|0 fnt|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922873
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797922878
+|move|p2a: Whimsicott|Moonblast|p1a: Sceptile
+|-supereffective|p1a: Sceptile|1
+|-damage|p1a: Sceptile|0 fnt
+|faint|p1a: Sceptile
+|move|p1b: Basculegion|Last Respects|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/167
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797922881
+|move|p2a: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|67/100
+|move|p1b: Basculegion|Last Respects|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent

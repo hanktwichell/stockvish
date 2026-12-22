@@ -1,0 +1,127 @@
+|t:|1797912323
+|gametype|doubles
+|player|p1|Opponent|1|1629
+|player|p2|Stockvishy|266|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797912327
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797912330
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Pelipper|Muddy Water|p2a: Kingambit|[spread] p2a
+|-miss|p1a: Pelipper|p2b: Ninetales
+|-damage|p2a: Kingambit|162/207
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|23/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|29/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797912332
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p2b: Ninetales|Freeze-Dry|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Pelipper
+|-enditem|p1a: Pelipper|Focus Sash
+|-damage|p1a: Pelipper|1/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|35/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797912334
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|move|p2b: Ninetales|Blizzard|p1b: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Pelipper|0 fnt
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1a: Pelipper
+|faint|p1b: Archaludon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797912334
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797912336
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Basculegion|Last Respects|p2b: Ninetales
+|-damage|p2b: Ninetales|18/150
+|move|p2a: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|50/100g
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ninetales|Freeze-Dry|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|28/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797912338
+|move|p1b: Indeedee|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|97/189
+|move|p2b: Ninetales|Freeze-Dry|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Staraptor|Brave Bird|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-damage|p2a: Staraptor|68/189|[from] Recoil
+|
+|win|Stockvishy

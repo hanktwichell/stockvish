@@ -1,0 +1,87 @@
+|t:|1797917921
+|gametype|doubles
+|player|p1|Stockvishy|266|1452
+|player|p2|Opponent|102|1340
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Aerodactyl, L50, F|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1797917935
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1797917944
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1797917949
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|turn|2
+|
+|t:|1797917954
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|move|p1a: Whimsicott|Moonblast|p2a: Sylveon
+|-damage|p2a: Sylveon|79/100
+|move|p1b: Staraptor|Brave Bird|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|-damage|p1b: Staraptor|145/192|[from] Recoil
+|
+|upkeep
+|
+|t:|1797917958
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1797917963
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-damage|p1b: Staraptor|49/192
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|71/100
+|move|p1b: Staraptor|Brave Bird|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1797917964
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

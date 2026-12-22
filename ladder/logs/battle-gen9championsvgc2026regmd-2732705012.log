@@ -1,0 +1,124 @@
+|t:|1797916769
+|gametype|doubles
+|player|p1|Opponent|265|1785
+|player|p2|Stockvishy|266|1576
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797916774
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797916784
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2a: Regieleki|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797916787
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797916796
+|move|p1b: Whimsicott|Encore|p2b: Froslass
+|-start|p2b: Froslass|Encore
+|move|p2b: Froslass|Protect||[still]
+|-fail|p2b: Froslass
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|27/227
+|move|p2a: Basculegion|Wave Crash|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|59/100
+|-damage|p2a: Basculegion|9/227|[from] Recoil
+|-damage|p2a: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p2a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797916796
+|switch|p2a: Whimsicott|Whimsicott, L50, M|167/167
+|turn|3
+|
+|t:|1797916801
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Whimsicott|Moonblast|p2a: Whimsicott
+|-damage|p2a: Whimsicott|89/167
+|-unboost|p2a: Whimsicott|spa|1
+|move|p1a: Charizard|Weather Ball|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797916801
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p1a: Charizard|Weather Ball|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2b: Froslass|Encore
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797916804
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Froslass|Blizzard|p1a: Charizard|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Charizard|61/100
+|move|p1a: Charizard|Weather Ball|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|win|Opponent

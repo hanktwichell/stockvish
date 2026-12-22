@@ -1,0 +1,121 @@
+|t:|1797916321
+|gametype|doubles
+|player|p1|Opponent|1|1680
+|player|p2|Stockvishy|266|1577
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797916326
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|turn|1
+|
+|t:|1797916329
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Sneasler|Fake Out|p2a: Regieleki
+|-damage|p2a: Regieleki|113/157
+|cant|p2a: Regieleki|flinch
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|65/100
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797916331
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p2a: Regieleki|Explosion|p1a: Sneasler|[spread] p1a,p1b
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-damage|p1b: Farigiraf|13/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|38/100|[from] item: Sitrus Berry
+|faint|p2a: Regieleki
+|move|p1a: Sneasler|Poison Jab|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|173/227
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1797916333
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|3
+|
+|t:|1797916336
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|77/227
+|move|p2b: Basculegion|Wave Crash|p1a: Kingambit
+|-damage|p1a: Kingambit|24/100
+|-damage|p2b: Basculegion|26/227|[from] Recoil
+|-damage|p2b: Basculegion|4/227|[from] item: Life Orb
+|move|p2a: Froslass|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|2/100
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797916336
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|4
+|
+|t:|1797916338
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p2b: Basculegion
+|move|p1b: Torkoal|Eruption|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797916340
+|switch|p1a: Sneasler|Sneasler, L50, F|1/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|turn|5
+|
+|t:|1797916342
+|move|p1b: Torkoal|Eruption|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

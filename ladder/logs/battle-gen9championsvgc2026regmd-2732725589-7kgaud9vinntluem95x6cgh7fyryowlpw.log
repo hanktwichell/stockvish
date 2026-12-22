@@ -1,0 +1,91 @@
+|t:|1797921620
+|gametype|doubles
+|player|p1|Opponent|266|1440
+|player|p2|Stockvishy|266|1344
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797921695
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797921713
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Final Gambit|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p2a: Staraptor
+|faint|p1b: Golisopod
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797921721
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797921728
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Farigiraf|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2a,p2b
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921730
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1797921741
+|move|p1a: Farigiraf|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797921752
+|move|p1a: Farigiraf|Psychic|p2a: Regieleki
+|-damage|p2a: Regieleki|49/157
+|move|p1b: Regidrago|Dragon Energy|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|win|Opponent

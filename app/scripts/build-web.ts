@@ -100,6 +100,7 @@ const webPlugin: Plugin = {
       [/(^|\/)pool\.ts$/, 'pool-web.ts'],
       [/(^|\/)usage\.ts$/, 'usage-web.ts'],
       [/(^|\/)curated\.ts$/, 'curated-web.ts'],
+      [/(^|\/)games-file\.ts$/, 'games-file-web.ts'],
     ];
     b.onResolve({ filter: /\.ts$/ }, a => {
       if (a.importer.startsWith(WEB_SRC) || a.kind === 'entry-point') return undefined;
@@ -164,6 +165,9 @@ async function main() {
     logLevel: 'warning',
     metafile: true,
   });
+
+  // The browser build has its own ps.ts, so a change to the simulator can miss it: this one did, at half the speed.
+  if (!listFiles(OUT).some(f => f.endsWith('.js') && readFileSync(path.join(OUT, f), 'utf8').includes('slowFindEventHandlers'))) throw new Error('build-web: the faster event lookup (src/ps-fast.ts) is missing');
 
   // Usage stats, compacted (about 1 MB a regulation).
   mkdirSync(path.join(OUT, 'data/usage'), { recursive: true });

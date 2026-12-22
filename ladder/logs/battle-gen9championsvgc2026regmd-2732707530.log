@@ -1,0 +1,197 @@
+|t:|1797917320
+|gametype|doubles
+|player|p1|Stockvishy|266|1475
+|player|p2|Opponent|265|1518
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797917361
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|turn|1
+|
+|t:|1797917374
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p1a: Staraptor|Brave Bird|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|64/100
+|-damage|p1a: Staraptor|170/192|[from] Recoil
+|move|p2a: Milotic|Scald|p1a: Staraptor
+|-damage|p1a: Staraptor|91/192
+|-status|p1a: Staraptor|brn
+|
+|-damage|p1a: Staraptor|79/192 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797917388
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1a: Staraptor|Brave Bird|p2a: Milotic
+|-damage|p2a: Milotic|62/100
+|-damage|p1a: Staraptor|54/192 brn|[from] Recoil
+|move|p2a: Milotic|Icy Wind|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Froslass|137/147
+|-unboost|p1b: Froslass|spe|1
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917391
+|switch|p1a: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Milotic|87/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|3
+|
+|t:|1797917403
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Froslass|Blizzard|p2b: Sinistcha|[spread] p2a
+|-activate|p2b: Sinistcha|move: Protect
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|73/100
+|move|p2a: Milotic|Ice Beam|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|75/167
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797917419
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1b: Froslass|Blizzard|p2b: Sinistcha|[spread] p2a
+|-activate|p2b: Sinistcha|move: Protect
+|-resisted|p2a: Milotic|1
+|-crit|p2a: Milotic
+|-damage|p2a: Milotic|53/100
+|-status|p2a: Milotic|frz
+|-curestatus|p2a: Milotic|frz|[from] move: Scald
+|move|p2a: Milotic|Scald|p1b: Froslass
+|-damage|p1b: Froslass|80/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797917432
+|move|p1b: Froslass|Shadow Ball|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-crit|p2b: Sinistcha
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917433
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-unboost|p1b: Froslass|atk|1
+|turn|6
+|
+|t:|1797917441
+|switch|p1a: Whimsicott|Whimsicott, L50, F|75/167
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Froslass|Blizzard|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|none
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797917449
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|41/100
+|move|p2a: Staraptor|Brave Bird|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|165/207
+|-damage|p2a: Staraptor|34/100|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1797917454
+|switch|p1b: Froslass|Froslass-Mega, L50, F|80/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797917459
+|switch|p1a: Kingambit|Kingambit, L50, M|165/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Froslass|Shadow Ball|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1797917464
+|switch|p1a: Whimsicott|Whimsicott, L50, F|75/167
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1b: Froslass|Shadow Ball|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

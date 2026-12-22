@@ -1,0 +1,162 @@
+|t:|1797918749
+|gametype|doubles
+|player|p1|Opponent|265|1709
+|player|p2|Stockvishy|266|1482
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797918754
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Whimsicott|Whimsicott, L50, F|167/167
+|turn|1
+|
+|t:|1797918766
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regieleki|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p1a: Raichu|Fake Out|p2b: Whimsicott
+|-damage|p2b: Whimsicott|150/167
+|move|p2a: Regieleki|Electroweb|p1b: Incineroar|[spread] p1b
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|-damage|p1b: Incineroar|85/100
+|-unboost|p1b: Incineroar|spe|1
+|cant|p2b: Whimsicott|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797918775
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Regieleki|Explosion|p1a: Raichu|[spread] p2b,p1b
+|-activate|p1a: Raichu|move: Protect
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p2b: Whimsicott|51/167
+|-damage|p1b: Incineroar|40/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|65/100|[from] item: Sitrus Berry
+|faint|p2a: Regieleki
+|move|p1b: Incineroar|Parting Shot|p2b: Whimsicott
+|-unboost|p2b: Whimsicott|atk|1
+|-unboost|p2b: Whimsicott|spa|1
+|
+|t:|1797918776
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1797918778
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|3
+|
+|t:|1797918790
+|switch|p1a: Incineroar|Incineroar, L50, M|65/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|50/100y
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797918795
+|move|p2a: Froslass|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|23/100
+|move|p2b: Whimsicott|Moonblast|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|14/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Whimsicott|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Froslass
+|faint|p2b: Whimsicott
+|move|p1a: Incineroar|Darkest Lariat|p2: Froslass|[notarget]
+|-fail|p1a: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918797
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|5
+|
+|t:|1797918799
+|move|p2a: Basculegion|Last Respects|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797918799
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|turn|6
+|
+|t:|1797918802
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797918804
+|move|p2a: Basculegion|Aqua Jet|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|80/100
+|-damage|p2a: Basculegion|183/227|[from] item: Life Orb
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

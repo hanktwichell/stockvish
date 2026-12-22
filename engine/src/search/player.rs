@@ -273,6 +273,46 @@ pub struct QuickPlayer {
     pub samples: u32,
 }
 
+/// `side`'s value of the turn by the quick player's matrix game (reduced candidates, `samples` simulations a pair):
+/// a turn-1 look that knows Tailwind, Trick Room, Fake Out and Protect, for a hundredth of a search's time. Only the
+/// pairs the solution needs are simulated (`nash::solve_lazy`).
+///
+/// With `habit` = (weight, their probability of each choice, in `reduced_candidates`' order), the opponent plays that
+/// with that probability and its best otherwise (as in the turn search), and the value is what we make of it.
+pub fn quick_value_with(b: &Battle, side: usize, samples: u32, rng: &mut Xoshiro, habit: Option<(f32, &[f32])>) -> f32 {
+    let mine = super::reduced_candidates(b, side);
+    let theirs = super::reduced_candidates(b, 1 - side);
+    let seed = rng.next_u64();
+    let cols = theirs.len();
+    let mut seen = vec![f32::NAN; mine.len() * cols];
+    let mut pay = |i: usize, j: usize| {
+        let x = &mut seen[i * cols + j];
+        if x.is_nan() {
+            *x = super::value_pair(b, side, mine[i], theirs[j], samples, seed ^ ((i * cols + j) as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+        }
+        *x
+    };
+    // their likely choices; the ones under 3% aren't worth a simulation for each of our choices
+    let likely: Vec<(usize, f32)> = habit.iter().flat_map(|h| h.1.iter().copied().enumerate()).filter(|x| x.1 >= 0.03).collect();
+    let z: f32 = likely.iter().map(|x| x.1).sum();
+    let w = if z > 0.0 { habit.map_or(0.0, |h| h.0) } else { 0.0 };
+    let mut base = vec![f32::NAN; mine.len()];
+    super::nash::solve_lazy(mine.len(), cols, 300, 0.005, |i, j| {
+        if w <= 0.0 {
+            return pay(i, j);
+        }
+        if base[i].is_nan() {
+            base[i] = likely.iter().map(|&(k, q)| q / z * pay(i, k)).sum();
+        }
+        w * base[i] + (1.0 - w) * pay(i, j)
+    })
+    .0
+}
+
+pub fn quick_value(b: &Battle, side: usize, samples: u32, rng: &mut Xoshiro) -> f32 {
+    quick_value_with(b, side, samples, rng, None)
+}
+
 impl Player for QuickPlayer {
     fn name(&self) -> String {
         format!("quick{}", self.samples)
@@ -364,6 +404,10 @@ pub struct SearchPlayer {
     pub tree_prior: Option<f32>,
     /// The tree to the battle's end in endgames of this many Pokémon or fewer (spec `te=N`, `search::TREE_END`).
     pub tree_end: Option<u8>,
+    /// The lookahead's next-turn games solved with only the pairs they need (spec `lz=0|1`, `search::LAZY`).
+    pub lazy: Option<bool>,
+    /// Team preview's turn-1 look (spec `t1=W[/SHARE]`, `preview::PREVIEW_T1`).
+    pub preview_t1: Option<(f32, f32)>,
     /// Its own human model (spec `hm=PATH`, `human::MODEL_OVERRIDE`).
     pub human_model: Option<&'static super::human::HumanModel>,
 }
@@ -380,8 +424,10 @@ impl Player for SearchPlayer {
         }
         if self.preview_ms > 0 {
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(self.preview_net));
+            super::preview::PREVIEW_T1.with(|c| c.set(self.preview_t1));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(false));
+            super::preview::PREVIEW_T1.with(|c| c.set(None));
             return r.pick(&mut self.rng);
         }
         super::preview::heuristic_preview(b, side, &mut self.rng)
@@ -400,12 +446,14 @@ impl Player for SearchPlayer {
         super::human::EMB_OFF.with(|f| f.set(self.human_old));
         super::eval::MODEL.with(|m| m.set(self.model));
         super::STALL_BONUS.with(|c| c.set(self.stall));
+        super::LAZY.with(|c| c.set(self.lazy));
         super::TREE_PRIOR.with(|c| c.set(self.tree_prior));
         super::TREE_END.with(|c| c.set(self.tree_end));
         super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
         let r = search(b, side, &self.params);
         super::human::MODEL_OVERRIDE.with(|c| c.set(None));
         super::STALL_BONUS.with(|c| c.set(None));
+        super::LAZY.with(|c| c.set(None));
         super::TREE_PRIOR.with(|c| c.set(None));
         super::TREE_END.with(|c| c.set(None));
         super::eval::FORCE_HEURISTIC.with(|f| f.set(false));
@@ -626,6 +674,8 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 stall: parts.iter().find_map(|p| p.strip_prefix("sb=").and_then(|x| x.parse().ok())),
                 tree_prior: parts.iter().find_map(|p| p.strip_prefix("tp=").and_then(|x| x.parse().ok())),
                 tree_end: parts.iter().find_map(|p| p.strip_prefix("te=").and_then(|x| x.parse().ok())),
+                lazy: parts.iter().find_map(|p| p.strip_prefix("lz=")).map(|x| x == "1"),
+                preview_t1: parts.iter().find_map(|p| p.strip_prefix("t1=")).and_then(super::preview::parse_t1),
                 human_model: parts.iter().find_map(|p| p.strip_prefix("hm=")).map(|p| super::human::load_model(p).expect("human model file")),
             })
         }

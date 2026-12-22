@@ -1,0 +1,230 @@
+|t:|1797931164
+|gametype|doubles
+|player|p1|Opponent|266|1739
+|player|p2|Stockvishy|266|1707
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797931167
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797931170
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2b: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|52/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Indeedee|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1797931173
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2b: Sneasler|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2a: Indeedee|Psychic|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797931175
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2b: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|23/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Indeedee|Psychic|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|6/100
+|move|p1b: Golisopod|Leech Life|p2b: Sneasler
+|-resisted|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1b: Golisopod|48/100|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797931177
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1797931181
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2a: Indeedee
+|-damage|p2a: Indeedee|110/177
+|-damage|p1a: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p1a: Sneasler
+|move|p2b: Dragonite|Heat Wave|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|upkeep
+|
+|t:|1797931182
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|5
+|
+|t:|1797931184
+|move|p1b: Torkoal|Protect|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Torkoal
+|-activate|p1b: Torkoal|move: Protect
+|move|p2a: Indeedee|Psychic|p1b: Torkoal
+|-activate|p1b: Torkoal|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797931186
+|move|p2a: Indeedee|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Indeedee
+|move|p1b: Torkoal|Heat Wave|p2b: Dragonite|[spread] p2a
+|-miss|p1b: Torkoal|p2b: Dragonite
+|-damage|p2a: Indeedee|11/177
+|move|p1a: Farigiraf|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|144/168
+|move|p2b: Dragonite|Dragon Pulse|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797931188
+|move|p2a: Indeedee|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797931190
+|move|p2a: Indeedee|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Farigiraf|Protect||[still]
+|-fail|p1a: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|48/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|72/100|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797931192
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Indeedee|Psychic|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|10
+|
+|t:|1797931194
+|move|p2a: Indeedee|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797931196
+|move|p2b: Dragonite|Heat Wave|p1a: Farigiraf|[miss]
+|-miss|p2b: Dragonite|p1a: Farigiraf
+|move|p2a: Indeedee|Psychic|p1a: Farigiraf
+|-resisted|p1a: Farigiraf|1
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|56/100
+|-unboost|p1a: Farigiraf|spd|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|12
+|
+|t:|1797931199
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|13
+|
+|t:|1797931203
+|move|p2a: Indeedee|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Stockvishy

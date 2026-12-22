@@ -1,0 +1,153 @@
+|t:|1797920034
+|gametype|doubles
+|player|p1|Opponent|265|1357
+|player|p2|Stockvishy|266|1363
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797920043
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797920069
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Basculegion|Aqua Jet|p1b: Gholdengo
+|-damage|p1b: Gholdengo|67/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p2a: Froslass|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Excadrill|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|7/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920070
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|2
+|
+|t:|1797920099
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Basculegion|Aqua Jet|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|25/100
+|-damage|p2b: Basculegion|183/227|[from] item: Life Orb
+|move|p1a: Excadrill|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|125/227
+|faint|p2a: Froslass
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|111/227|[from] Sandstorm
+|upkeep
+|
+|t:|1797920101
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|3
+|
+|t:|1797920117
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Staraptor
+|-damage|p1a: Staraptor|45/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|39/100|[from] Sandstorm
+|-damage|p2b: Basculegion|97/227|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797920131
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|move|p1b: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|170/207
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Staraptor|def|1
+|-unboost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen1|[silent]
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|33/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797920134
+|switch|p2a: Basculegion|Basculegion, L50, M|97/227
+|turn|5
+|
+|t:|1797920141
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Tyranitar|Knock Off|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|28/100|[from] Sandstorm
+|-damage|p2a: Basculegion|83/227|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1797920148
+|move|p2a: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Basculegion|61/227|[from] item: Life Orb
+|move|p1b: Tyranitar|Knock Off|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-enditem|p2a: Basculegion|Life Orb|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2a: Basculegion
+|
+|win|Opponent

@@ -309,6 +309,10 @@ fn apply_volatile(m: &mut Mon, v: &str) {
             }
         }
         "commanded" => m.vol.commanded = Some(u8::MAX),
+        // lost its item since it came in: Unburden's doubled Speed (read only while the holder has Unburden)
+        "itemlost" => m.item_lost = true,
+        // Supreme Overlord's count, fixed as it switched in (Showdown: `|-start|...|fallen2|[silent]`)
+        k if k.starts_with("fallen") => m.vol.fallen = k[6..].parse::<u8>().unwrap_or(0).min(5),
         _ => {}
     }
 }
@@ -386,6 +390,19 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
         side_ref.cond.light_screen = n(&c, "lightscreen").clamp(0, 8) as u8;
         side_ref.cond.aurora_veil = n(&c, "auroraveil").clamp(0, 8) as u8;
         side_ref.cond.safeguard = n(&c, "safeguard").clamp(0, 5) as u8;
+        // entry hazards: layers for Spikes and Toxic Spikes
+        for (i, (key, max)) in [("stealthrock", 1), ("spikes", 3), ("toxicspikes", 2), ("stickyweb", 1)].into_iter().enumerate() {
+            let k = n(&c, key).clamp(0, max) as u8;
+            if k > 0 {
+                side_ref.cond.hazard_added(i);
+                match i {
+                    0 => side_ref.cond.stealth_rock = true,
+                    1 => side_ref.cond.spikes = k,
+                    2 => side_ref.cond.toxic_spikes = k,
+                    _ => side_ref.cond.sticky_web = true,
+                }
+            }
+        }
         side_ref.mega_used = sv.get("megaUsed").and_then(|x| x.as_bool()).unwrap_or(false);
         side_ref.active = [NONE, NONE];
         for (ti, &li) in src[si].iter().enumerate() {
@@ -494,6 +511,10 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                 if let Some(vs) = x.as_str() {
                     apply_volatile(m, vs);
                 }
+            }
+            // a Choice item the state's sender couldn't know of (a guess, or an open sheet's) locks the user all the same
+            if m.active && m.vol.choice_lock.is_none() && d.item(m.item).is_choice {
+                m.vol.choice_lock = m.last_move.filter(|&x| m.move_slot(x).is_some());
             }
         }
         side_ref.fainted_total = side_ref.mons[..side_ref.n as usize].iter().filter(|m| m.fainted).count() as u8;

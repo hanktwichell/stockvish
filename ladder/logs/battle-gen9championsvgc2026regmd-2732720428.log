@@ -1,0 +1,131 @@
+|t:|1797920324
+|gametype|doubles
+|player|p1|Stockvishy|266|1299
+|player|p2|Opponent|2|1351
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Gengar, L50, M, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, M, shiny|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1797920418
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p2a: Gengar|Gengar, L50, M, shiny|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|1
+|
+|t:|1797920473
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Regieleki|Electroweb|p2a: Gengar|[spread] p2a
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|-damage|p2a: Gengar|78/100
+|-unboost|p2a: Gengar|spe|1
+|move|p2b: Raichu|Zap Cannon|p1a: Regieleki
+|-resisted|p1a: Regieleki|1
+|-damage|p1a: Regieleki|73/157
+|move|p2a: Gengar|Sludge Bomb|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|
+|upkeep
+|
+|t:|1797920476
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797920531
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|63/100
+|move|p2b: Raichu|Zap Cannon|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Gengar|Sludge Bomb|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/167
+|
+|upkeep
+|turn|3
+|
+|t:|1797920587
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|move|p1a: Basculegion|Last Respects|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Basculegion|205/227|[from] item: Life Orb
+|move|p2a: Gengar|Sludge Bomb|p1b: Kingambit
+|-immune|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1797920642
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|turn|4
+|
+|t:|1797920697
+|move|p1b: Kingambit|Sucker Punch|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|-start|p1b: Kingambit|Disable|Sucker Punch|[from] ability: Cursed Body|[of] p2a: Gengar
+|faint|p2a: Gengar
+|move|p1a: Basculegion|Last Respects|p2b: Kommo-o
+|-damage|p2b: Kommo-o|13/100
+|-damage|p1a: Basculegion|183/227|[from] item: Life Orb
+|move|p2b: Kommo-o|Clanging Scales|p1a: Basculegion|[spread] p1a,p1b
+|-crit|p1a: Basculegion
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Basculegion|60/227
+|-damage|p1b: Kingambit|171/207
+|-unboost|p2b: Kommo-o|def|1
+|
+|-heal|p2b: Kommo-o|19/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797920752
+|switch|p2a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797920807
+|switch|p1b: Whimsicott|Whimsicott, L50, M|1/167
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kommo-o|Clanging Scales|p1b: Whimsicott|[spread] 
+|-activate|p1a: Basculegion|move: Protect
+|-immune|p1b: Whimsicott
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-heal|p1b: Whimsicott|11/167|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|25/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|31/100|[from] item: Leftovers
+|-heal|p1a: Basculegion|74/227|[from] Grassy Terrain
+|upkeep
+|turn|6
+|-message|Opponent lost due to inactivity.
+|
+|win|Stockvishy

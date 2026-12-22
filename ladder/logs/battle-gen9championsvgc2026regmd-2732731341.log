@@ -1,0 +1,143 @@
+|t:|1797923054
+|gametype|doubles
+|player|p1|Stockvishy|266|1380
+|player|p2|Opponent|scientist-gen4dp|1359
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1797923064
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797923086
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|9/100
+|-damage|p1a: Staraptor|136/192|[from] Recoil
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Basculegion|Wave Crash|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|70/100
+|-damage|p1b: Basculegion|190/227|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|-damage|p1b: Basculegion|173/227|[from] Recoil
+|-damage|p1b: Basculegion|151/227|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1797923109
+|move|p1b: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Basculegion|129/227|[from] item: Life Orb
+|move|p1a: Staraptor|Brave Bird|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1a: Staraptor|104/192|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|-damage|p1a: Staraptor|63/192|[from] Recoil
+|
+|upkeep
+|
+|t:|1797923121
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|3
+|
+|t:|1797923133
+|move|p1b: Basculegion|Aqua Jet|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|29/100
+|-damage|p1b: Basculegion|107/227|[from] item: Life Orb
+|move|p2b: Excadrill|High Horsepower|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Staraptor|Brave Bird|p2a: Primarina
+|-damage|p2a: Primarina|49/100
+|-damage|p1a: Staraptor|32/192|[from] Recoil
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p2a: Primarina|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797923135
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|turn|4
+|
+|t:|1797923147
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Brave Bird|p2a: Primarina
+|-damage|p2a: Primarina|2/100
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p2a: Primarina|Hyper Voice|p1b: Kingambit
+|-damage|p1b: Kingambit|68/207
+|
+|-heal|p2a: Primarina|8/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797923148
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|turn|5
+|
+|t:|1797923169
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1a: Froslass|Shadow Ball|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Primarina|13/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797923192
+|move|p1a: Froslass|Shadow Ball|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|win|Stockvishy

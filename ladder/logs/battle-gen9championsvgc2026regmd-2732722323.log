@@ -1,0 +1,188 @@
+|t:|1797920791
+|gametype|doubles
+|player|p1|Stockvishy|266|1176
+|player|p2|Opponent|1|1322
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797920793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|1
+|
+|t:|1797920801
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Regieleki|Volt Switch|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|82/100
+|
+|t:|1797920803
+|switch|p1a: Whimsicott|Whimsicott, L50, F|167/167|[from] Volt Switch
+|move|p1b: Froslass|Blizzard|p2b: Grimmsnarl|[spread] p2a,p2b
+|-damage|p2a: Archaludon|76/100
+|-damage|p2b: Grimmsnarl|53/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Flash Cannon|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|27/147
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|82/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797920810
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Whimsicott|Moonblast|p2a: Archaludon
+|-damage|p2a: Archaludon|65/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|71/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797920817
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|move|p2b: Grimmsnarl|Parting Shot|p1a: Whimsicott
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1a: Whimsicott|spa|1
+|
+|t:|1797920822
+|switch|p2b: Charizard|Charizard, L50, M|100/100|[from] Parting Shot
+|move|p1a: Whimsicott|Moonblast|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|91/100
+|move|p2a: Archaludon|Dragon Pulse|p1b: Regieleki
+|-damage|p1b: Regieleki|39/157
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|77/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797920828
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regieleki|Explosion|p2a: Archaludon|[spread] p1a,p2a
+|-activate|p2b: Charizard|move: Protect
+|-enditem|p1b: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p2a: Archaludon|1
+|-crit|p2a: Archaludon
+|-damage|p1a: Whimsicott|12/167
+|-damage|p2a: Archaludon|38/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|faint|p1b: Regieleki
+|move|p2a: Archaludon|Dragon Pulse|p1a: Whimsicott
+|-immune|p1a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Archaludon|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797920830
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|turn|5
+|
+|t:|1797920838
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1a: Whimsicott|Memento|p2a: Archaludon
+|-unboost|p2a: Archaludon|atk|2
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1a: Whimsicott
+|move|p1b: Basculegion|Last Respects|p2b: Pelipper
+|-crit|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|-damage|p1b: Basculegion|205/227|[from] item: Life Orb
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|89/227
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|50/100g|[from] item: Leftovers
+|upkeep
+|
+|t:|1797920840
+|switch|p1a: Froslass|Froslass-Mega, L50, F|27/147
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, M|91/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|turn|6
+|
+|t:|1797920847
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p2a: Archaludon|Flash Cannon|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Archaludon|56/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797920855
+|move|p1a: Froslass|Destiny Bond|p1a: Froslass
+|-singlemove|p1a: Froslass|Destiny Bond
+|move|p1b: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|31/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1b: Basculegion|67/227|[from] item: Life Orb
+|move|p2b: Charizard|Heat Wave|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Froslass
+|-activate|p1a: Froslass|move: Destiny Bond
+|faint|p1b: Basculegion
+|faint|p2b: Charizard
+|
+|win|Opponent

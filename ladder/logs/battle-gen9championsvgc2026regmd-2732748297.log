@@ -1,0 +1,117 @@
+|t:|1797927371
+|gametype|doubles
+|player|p1|Opponent|266|1371
+|player|p2|Stockvishy|266|1416
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797927389
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797927401
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|173/227
+|move|p2a: Froslass|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Indeedee|53/100
+|-damage|p1b: Sneasler|63/100
+|move|p1a: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|91/227
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797927419
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Rock Slide|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|55/147
+|-damage|p2b: Basculegion|44/227
+|cant|p2a: Froslass|flinch
+|move|p2b: Basculegion|Wave Crash|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Basculegion|7/227|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797927429
+|switch|p1a: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|-ability|p1a: Gardevoir|Snow Warning|Trace|[from] ability: Trace|[of] p2a: Froslass
+|turn|3
+|
+|t:|1797927437
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Regieleki|93/157
+|faint|p2a: Froslass
+|move|p2b: Regieleki|Explosion|p1a: Gardevoir|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-enditem|p2b: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1b: Sneasler|0 fnt
+|faint|p2b: Regieleki
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797927447
+|switch|p2a: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|turn|4
+|
+|t:|1797927451
+|move|p2a: Whimsicott|Moonblast|p1a: Gardevoir
+|-damage|p1a: Gardevoir|75/100
+|-unboost|p1a: Gardevoir|spa|1
+|move|p1a: Gardevoir|Expanding Force|p2a: Whimsicott
+|-damage|p2a: Whimsicott|29/167
+|move|p1b: Armarouge|Heat Wave|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent

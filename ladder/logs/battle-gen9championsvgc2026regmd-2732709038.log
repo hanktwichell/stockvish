@@ -1,0 +1,176 @@
+|t:|1797917659
+|gametype|doubles
+|player|p1|Opponent|alder|1524
+|player|p2|Stockvishy|266|1431
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Klefki, L50, M|
+|poke|p1|Sneasler, L50, F, shiny|
+|poke|p1|Armarouge, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797917732
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Lucci|Sneasler, L50, F, shiny|100/100
+|switch|p1b: Pudding|Indeedee-F, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Pudding
+|-enditem|p1a: Lucci|Psychic Seed
+|-boost|p1a: Lucci|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797917746
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|move|p1a: Lucci|Protect|p1a: Lucci
+|-singleturn|p1a: Lucci|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Lucci
+|-activate|p1a: Lucci|move: Protect
+|move|p1b: Pudding|Psyshock|p2a: Staraptor
+|-damage|p2a: Staraptor|114/192
+|
+|upkeep
+|turn|2
+|
+|t:|1797917759
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Pudding|Helping Hand|p1a: Lucci
+|-singleturn|p1a: Lucci|Helping Hand|[of] p1b: Pudding
+|move|p1a: Lucci|Rock Slide|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Froslass|49/147
+|faint|p2a: Staraptor
+|move|p2b: Froslass|Blizzard|p1a: Lucci|[spread] p1a,p1b
+|-damage|p1a: Lucci|58/100
+|-damage|p1b: Pudding|55/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917761
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|3
+|
+|t:|1797917781
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p1a: Lucci|Rock Slide|p2b: Froslass|[spread] p2a,p2b
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Basculegion|182/227
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917781
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|4
+|
+|t:|1797917798
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p1a: Lucci|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Basculegion|Last Respects|p1b: Pudding
+|-immune|p1b: Pudding
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797917805
+|move|p1b: Pudding|Helping Hand|p1a: Lucci
+|-singleturn|p1a: Lucci|Helping Hand|[of] p1b: Pudding
+|move|p1a: Lucci|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Lucci|def|1
+|-unboost|p1a: Lucci|spd|1
+|faint|p2b: Kingambit
+|-end|p2b: Kingambit|fallen2|[silent]
+|move|p2a: Basculegion|Last Respects|p1a: Lucci
+|-damage|p1a: Lucci|0 fnt
+|faint|p1a: Lucci
+|-damage|p2a: Basculegion|160/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797917810
+|switch|p1a: Dragonite|Dragonite, L50, F|100/100
+|turn|6
+|
+|t:|1797917816
+|move|p1b: Pudding|Helping Hand|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Helping Hand|[of] p1b: Pudding
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Dragonite|Thunder Punch|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797917834
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p2a: Basculegion|Last Respects|p1b: Pudding
+|-immune|p1b: Pudding
+|move|p1a: Dragonite|Thunder Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|6/227
+|
+|upkeep
+|turn|8
+|
+|t:|1797917844
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p1a: Dragonite|Thunder Punch|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797917850
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p2a: Basculegion|Last Respects|p1b: Pudding
+|-immune|p1b: Pudding
+|move|p1a: Dragonite|Thunder Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

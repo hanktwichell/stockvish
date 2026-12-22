@@ -1,0 +1,116 @@
+|t:|1797920443
+|gametype|doubles
+|player|p1|Opponent|1|1209
+|player|p2|Stockvishy|266|1308
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797920446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797920451
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Froslass|Blizzard|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|84/100
+|move|p2b: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2b: Basculegion|171/227|[from] Recoil
+|-damage|p2b: Basculegion|149/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920451
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1797920456
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Rillaboom|90/100|[from] item: Life Orb
+|move|p2a: Froslass|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Floette|62/100
+|-status|p1b: Floette|frz
+|faint|p1a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Floette|68/100 frz|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797920458
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|turn|3
+|
+|t:|1797920462
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|161/192
+|move|p2a: Froslass|Blizzard|p1b: Floette|[spread] p1a,p1b
+|-damage|p1a: Sneasler|50/100y
+|-damage|p1b: Floette|37/100 frz
+|cant|p2b: Staraptor|flinch
+|cant|p1b: Floette|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|56/100|[from] Grassy Terrain
+|-heal|p1b: Floette|44/100 frz|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797920467
+|cant|p1b: Floette|frz
+|move|p2a: Froslass|Blizzard|p1b: Floette|[spread] p1a,p1b
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Floette|13/100 frz
+|faint|p1a: Sneasler
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Staraptor|153/192|[from] Recoil
+|
+|win|Stockvishy

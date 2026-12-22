@@ -21,6 +21,63 @@ fn strategy_from(regret: &[f32], out: &mut [f32]) {
     }
 }
 
+/// The game's value with only the payoffs its solution needs computed (double oracle): solve among a few rows and
+/// columns, give each side its best reply to the other's mix out of all its choices, and go on until neither gains
+/// more than `eps`. Returns the value (within `eps` of the whole matrix's) and how many payoffs were computed.
+pub fn solve_lazy(rows: usize, cols: usize, iters: usize, eps: f32, mut pay: impl FnMut(usize, usize) -> f32) -> (f32, usize) {
+    if rows == 0 || cols == 0 {
+        return (0.5, 0);
+    }
+    let mut m = vec![f32::NAN; rows * cols];
+    let mut done = 0;
+    let mut at = |i: usize, j: usize| {
+        let x = &mut m[i * cols + j];
+        if x.is_nan() {
+            *x = pay(i, j);
+            done += 1;
+        }
+        *x
+    };
+    // the start: the column that hurts row 0 most, the row that answers it best
+    let arg = |n: usize, f: &mut dyn FnMut(usize) -> f32| {
+        let mut b = (0, f32::MIN);
+        for k in 0..n {
+            let v = f(k);
+            if v > b.1 {
+                b = (k, v);
+            }
+        }
+        b
+    };
+    let j0 = arg(cols, &mut |j| -at(0, j)).0;
+    let i0 = arg(rows, &mut |i| at(i, j0)).0;
+    let (mut rs, mut cs) = (vec![i0], vec![j0]);
+    loop {
+        let sub: Vec<f32> = rs.iter().flat_map(|&i| cs.iter().map(move |&j| (i, j))).map(|(i, j)| at(i, j)).collect();
+        let sol = solve(&sub, rs.len(), cs.len(), iters);
+        // choices played under 1% of the time don't pull a whole row or column of payoffs in
+        let mix = |ks: &[usize], p: &[f32]| -> Vec<(usize, f32)> {
+            let keep: Vec<(usize, f32)> = ks.iter().copied().zip(p.iter().copied()).filter(|x| x.1 >= 0.01).collect();
+            let z: f32 = keep.iter().map(|x| x.1).sum();
+            keep.into_iter().map(|(k, x)| (k, x / z)).collect()
+        };
+        let (x, y) = (mix(&rs, &sol.row), mix(&cs, &sol.col));
+        let (bi, up) = arg(rows, &mut |i| y.iter().map(|&(j, q)| q * at(i, j)).sum());
+        let (bj, lo) = arg(cols, &mut |j| -x.iter().map(|&(i, p)| p * at(i, j)).sum::<f32>());
+        let (up, lo) = (up, -lo);
+        let (new_i, new_j) = (!rs.contains(&bi), !cs.contains(&bj));
+        if up - lo <= 2.0 * eps || (!new_i && !new_j) {
+            return ((up + lo) / 2.0, done);
+        }
+        if new_i {
+            rs.push(bi);
+        }
+        if new_j {
+            cs.push(bj);
+        }
+    }
+}
+
 /// Solves the game with payoff matrix `m` (row-major, `rows` x `cols`, payoff to the row player).
 pub fn solve(m: &[f32], rows: usize, cols: usize, iters: usize) -> Solution {
     assert_eq!(m.len(), rows * cols);
@@ -215,5 +272,24 @@ mod tests {
         let m = [0.9, 0.8, 0.2, 0.1];
         let s = solve(&m, 2, 2, 500);
         assert!(s.row[0] > 0.95 && s.col[1] > 0.95);
+    }
+}
+
+#[cfg(test)]
+mod lazy_tests {
+    use super::*;
+    use crate::rng::{Rng, Xoshiro};
+
+    #[test]
+    fn lazy_value_is_the_matrix_game_s() {
+        let mut r = Xoshiro::new(11);
+        for t in 0..200 {
+            let (n, k) = (1 + t % 23, 1 + (t * 7) % 19);
+            let m: Vec<f32> = (0..n * k).map(|_| r.random(1000) as f32 / 1000.0).collect();
+            let full = solve(&m, n, k, 4000).value;
+            let (v, done) = solve_lazy(n, k, 2000, 0.005, |i, j| m[i * k + j]);
+            assert!((v - full).abs() < 0.012, "{n}x{k}: {v} against {full}");
+            assert!(done <= n * k);
+        }
     }
 }

@@ -1,0 +1,114 @@
+|t:|1797913543
+|gametype|doubles
+|player|p1|Stockvishy|266|1684
+|player|p2|Opponent|169|1852
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1797913554
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797913565
+|switch|p2a: Armarouge|Armarouge, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|35/100
+|-status|p2b: Indeedee|par
+|move|p1b: Staraptor|Brave Bird|p2a: Armarouge
+|-damage|p2a: Armarouge|46/100
+|-ability|p2a: Armarouge|Weak Armor|boost
+|-unboost|p2a: Armarouge|def|1
+|-boost|p2a: Armarouge|spe|2
+|-damage|p1b: Staraptor|160/189|[from] Recoil
+|cant|p2b: Indeedee|par
+|
+|upkeep
+|turn|2
+|
+|t:|1797913567
+|move|p2b: Indeedee|Helping Hand|p2a: Armarouge
+|-singleturn|p2a: Armarouge|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Armarouge|Expanding Force|p1a: Raichu|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1797913570
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797913572
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Armarouge|Expanding Force|p1a: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|1
+|-crit|p1b: Staraptor
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Glimmora|Sludge Bomb|p2a: Armarouge
+|-damage|p2a: Armarouge|0 fnt
+|faint|p2a: Armarouge
+|
+|upkeep
+|
+|t:|1797913575
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|4
+|
+|t:|1797913578
+|move|p1b: Ninetales|Blizzard|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|89/100
+|-damage|p2b: Sneasler|47/100
+|move|p2b: Sneasler|Dire Claw|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|28/150
+|move|p1a: Glimmora|Sludge Bomb|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|35/100
+|move|p2a: Primarina|Hyper Voice|p1b: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1a: Glimmora
+|faint|p1b: Ninetales
+|
+|win|Opponent

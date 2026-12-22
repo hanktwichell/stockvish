@@ -1,0 +1,113 @@
+|t:|1797919727
+|gametype|doubles
+|player|p1|Stockvishy|266|1407
+|player|p2|Opponent|102|1416
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Milotic, L50, F|
+|teampreview|4
+|
+|t:|1797919731
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797919735
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|move|p2b: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|155/192
+|move|p2a: Sneasler|Close Combat|p1a: Staraptor
+|-damage|p1a: Staraptor|1/192
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|cant|p1a: Staraptor|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797919740
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Sneasler|Close Combat|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Staraptor
+|move|p1b: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|14/100
+|-damage|p2b: Rillaboom|36/100
+|-status|p2b: Rillaboom|frz
+|-curestatus|p2b: Rillaboom|frz|[msg]
+|move|p2b: Rillaboom|Wood Hammer|p1b: Froslass
+|-damage|p1b: Froslass|6/147
+|-damage|p2b: Rillaboom|13/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|19/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|15/147|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|19/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919742
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|turn|3
+|
+|t:|1797919747
+|move|p2b: Rillaboom|Grassy Glide|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen1|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|25/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919750
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|turn|4
+|
+|t:|1797919752
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|win|Opponent

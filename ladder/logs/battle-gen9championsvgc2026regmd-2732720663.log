@@ -1,0 +1,120 @@
+|t:|1797920379
+|gametype|doubles
+|player|p1|Opponent|1|1203
+|player|p2|Stockvishy|266|1293
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Farigiraf, L50, F, shiny|
+|poke|p1|Delphox, L50, M, shiny|
+|poke|p1|Terrakion, L50, shiny|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797920394
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Terrakion|Terrakion, L50, shiny|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797920407
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Terrakion|Sacred Sword|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Froslass|Blizzard|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Terrakion|51/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920410
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797920429
+|move|p2b: Basculegion|Aqua Jet|p1b: Terrakion
+|-supereffective|p1b: Terrakion|1
+|-damage|p1b: Terrakion|0 fnt
+|faint|p1b: Terrakion
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p1a: Whimsicott|Beat Up|p1: Terrakion|[notarget]
+|-fail|p1a: Whimsicott
+|move|p2a: Froslass|Blizzard|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920441
+|switch|p1a: Venusaur|Venusaur, L50, F|100/100
+|switch|p1b: Delphox|Delphox, L50, M, shiny|100/100
+|turn|3
+|
+|t:|1797920451
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M, shiny
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Delphox|Heat Wave|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1a: Venusaur|Giga Drain|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920452
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1797920467
+|move|p2b: Basculegion|Aqua Jet|p1a: Venusaur
+|-resisted|p1a: Venusaur|1
+|-damage|p1a: Venusaur|77/100
+|-damage|p2b: Basculegion|183/227|[from] item: Life Orb
+|move|p1b: Delphox|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Regieleki|28/157
+|-damage|p2b: Basculegion|135/227
+|-status|p2a: Regieleki|brn
+|move|p1a: Venusaur|Giga Drain|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|-heal|p1a: Venusaur|100/100|[from] drain|[of] p2b: Basculegion
+|faint|p2b: Basculegion
+|move|p2a: Regieleki|Explosion|p1b: Delphox|[spread] p1a,p1b
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Venusaur|49/100
+|-damage|p1b: Delphox|47/100
+|faint|p2a: Regieleki
+|
+|win|Opponent

@@ -1,0 +1,132 @@
+|t:|1797927956
+|gametype|doubles
+|player|p1|Stockvishy|266|1552
+|player|p2|Opponent|cynthia-gen4|1438
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797927960
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1797927963
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Regieleki|Explosion|p2b: Heatran|[spread] p2a,p2b
+|-immune|p1b: Basculegion
+|-enditem|p1a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Heatran|68/100
+|faint|p1a: Regieleki
+|faint|p2a: Raichu
+|move|p2b: Heatran|Heat Wave|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|169/227
+|-status|p1b: Basculegion|brn
+|
+|-damage|p1b: Basculegion|155/227 brn|[from] brn
+|upkeep
+|
+|t:|1797927966
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1797927968
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Froslass|Blizzard|p2b: Heatran|[spread] p2a
+|-activate|p2b: Heatran|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|2/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Froslass|143/147
+|-damage|p1b: Basculegion|150/227 brn
+|-damage|p2a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2a: Regidrago
+|move|p1b: Basculegion|Wave Crash|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Basculegion|136/227 brn|[from] brn
+|upkeep
+|
+|t:|1797927969
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797927972
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Froslass|Destiny Bond|p1a: Froslass
+|-singlemove|p1a: Froslass|Destiny Bond
+|move|p2b: Heatran|Heat Wave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-activate|p1a: Froslass|move: Destiny Bond
+|faint|p2b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797927975
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen3|[silent]
+|turn|4
+|
+|t:|1797927977
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|49/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|29/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|35/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|61/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797927979
+|move|p1a: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy

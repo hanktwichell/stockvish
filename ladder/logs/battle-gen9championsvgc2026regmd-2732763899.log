@@ -1,0 +1,99 @@
+|t:|1797931198
+|gametype|doubles
+|player|p1|Opponent|1|1618
+|player|p2|Stockvishy|266|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797931202
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|turn|1
+|
+|t:|1797931205
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|move|p2a: Excadrill|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|61/100
+|move|p2b: Gholdengo|Make It Rain|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Kingambit|63/100
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Kingambit|53/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797931207
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|2
+|
+|t:|1797931209
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Tyranitar|Knock Off|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|6/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[from] move: Knock Off|[of] p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|0 fnt|[from] Sandstorm
+|faint|p1a: Farigiraf
+|upkeep
+|
+|t:|1797931209
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|turn|3
+|
+|t:|1797931212
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2a: Excadrill|Rock Slide|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|52/100
+|move|p1a: Delphox|Psychic|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|123/187
+|move|p2b: Tyranitar|Rock Slide|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|win|Stockvishy

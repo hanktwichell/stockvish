@@ -1,0 +1,124 @@
+|t:|1797923980
+|gametype|doubles
+|player|p1|Opponent|265|1581
+|player|p2|Stockvishy|266|1507
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797923983
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797923987
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Staraptor|27/192
+|-damage|p2b: Basculegion|157/227
+|move|p2a: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|14/100
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797923990
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|2
+|
+|t:|1797923993
+|move|p1a: Charizard|Heat Wave|p2a: Regieleki|[spread] p2b
+|-miss|p1a: Charizard|p2a: Regieleki
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|81/227
+|move|p2a: Regieleki|Volt Switch|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|t:|1797923994
+|switch|p2a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p1b: Whimsicott|Moonblast|p2a: Froslass
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|48/147
+|-start|p1b: Whimsicott|Disable|Moonblast|[from] ability: Cursed Body|[of] p2a: Froslass
+|move|p2b: Basculegion|Last Respects|p1b: Whimsicott
+|-damage|p1b: Whimsicott|8/100
+|-damage|p2b: Basculegion|59/227|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797923997
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797924000
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Whimsicott|Tailwind||[still]
+|-fail|p1b: Whimsicott
+|move|p1a: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2a,p2b
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797924002
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1797924007
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Whimsicott|Encore|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797924011
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|win|Opponent

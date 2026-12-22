@@ -432,6 +432,10 @@ fn nested_value_count(b: &Battle, rng: &mut Xoshiro) -> (f32, u32) {
     let c0 = reduced_candidates(b, 0);
     let c1 = reduced_candidates(b, 1);
     let (r, c) = (c0.len(), c1.len());
+    if lazy() {
+        let (v, n) = nash::solve_lazy(r, c, 200, 0.005, |i, j| sample_pair(b, c0[i], c1[j], rng, false).0);
+        return (v, n as u32);
+    }
     let mut m = vec![0f32; r * c];
     for i in 0..r {
         for j in 0..c {
@@ -439,6 +443,17 @@ fn nested_value_count(b: &Battle, rng: &mut Xoshiro) -> (f32, u32) {
         }
     }
     (nash::solve(&m, r, c, 200).value, (r * c) as u32)
+}
+
+thread_local! {
+    /// The lookahead's next-turn games solved with only the pairs they need (`nash::solve_lazy`): a player's own
+    /// (spec `lz=0|1`; one-thread searches only, as the others' threads don't see it), over $VGC_LAZY=1.
+    pub static LAZY: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
+}
+
+fn lazy() -> bool {
+    static ENV: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    LAZY.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_LAZY").map(|x| x == "1").unwrap_or(false)))
 }
 
 pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {
@@ -597,27 +612,35 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                 (idx, v)
             }).collect();
         }
-        let chunk = work.len().div_ceil(threads);
+        // threads take small blocks as they finish: lookahead samples differ widely in cost, and with fixed shares
+        // every round waited for the slowest
+        let block = if deep { 1 } else { 16 };
+        let next = std::sync::atomic::AtomicUsize::new(0);
         std::thread::scope(|s| {
-            let hs: Vec<_> = work
-                .chunks(chunk)
-                .enumerate()
-                .map(|(ti, w)| {
-                    let pair = &pair;
-                    let cost = &cost;
-                    let crn_rng = &crn_rng;
+            let hs: Vec<_> = (0..threads)
+                .map(|_| {
+                    let (pair, cost, crn_rng, next) = (&pair, &cost, &crn_rng, &next);
                     s.spawn(move || {
-                        let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((ti as u64 + 1) << 40));
-                        w.iter().map(|&(idx, k)| {
-                            let (d, a, c) = pair(idx);
-                            let (v, n) = if crn {
-                                sample_pair_r(d, a, c, &mut crn_rng(k, deep), deep, p.rollout)
-                            } else {
-                                sample_pair_r(d, a, c, &mut rng, deep, p.rollout)
-                            };
-                            cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
-                            (idx, v)
-                        }).collect::<Vec<_>>()
+                        let mut out = vec![];
+                        loop {
+                            let at = next.fetch_add(block, std::sync::atomic::Ordering::Relaxed);
+                            if at >= work.len() {
+                                return out;
+                            }
+                            // the stream follows the block, not the thread: a seed gives the same samples however
+                            // the threads share them out
+                            let mut rng = Xoshiro::new(p.seed ^ round.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ ((at as u64 + 1) << 32));
+                            for &(idx, k) in &work[at..(at + block).min(work.len())] {
+                                let (d, a, c) = pair(idx);
+                                let (v, n) = if crn {
+                                    sample_pair_r(d, a, c, &mut crn_rng(k, deep), deep, p.rollout)
+                                } else {
+                                    sample_pair_r(d, a, c, &mut rng, deep, p.rollout)
+                                };
+                                cost.fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
+                                out.push((idx, v));
+                            }
+                        }
                     })
                 })
                 .collect();
@@ -737,8 +760,11 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                 (threads * 64).min(n)
             } else if p.rollout > 0 {
                 (threads * 48).min(n)
+            } else if threads > 1 {
+                // several each, so that no thread waits long for the others before the next solve
+                (threads * 4).min(n)
             } else {
-                (threads * 2).min(n)
+                2.min(n)
             };
             pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
             let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
