@@ -13,6 +13,10 @@
 //! one turn, as that is what they measure; `play:` is the fair judge for deeper search. Settings that pick the same
 //! choice get the same judged value (one judgement per position and choice).
 //!
+//! With --looks FILE, also a JSON line per position: battle, the settings' judged values, and preview's turn-1 look at
+//! it (`player::quick_value`, mean of 4) without and with the opponent's earlier openings (`human::OPENINGS`), and how
+//! many of those games had these leads: whether the look knows what the leads were worth.
+//!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
@@ -157,6 +161,11 @@ fn judge_pair(judge: &str, b: &Battle, side: usize, ours: Choice, theirs: Choice
 
 fn main() {
     let mut a: Vec<String> = std::env::args().skip(1).collect();
+    let looks = a.iter().position(|x| x == "--looks").map(|i| {
+        let f = a[i + 1].clone();
+        a.drain(i..i + 2);
+        f
+    });
     let mut opt = |name: &str, def: u64| -> u64 {
         if let Some(i) = a.iter().position(|x| x == name) {
             let v = a[i + 1].parse().unwrap();
@@ -188,6 +197,7 @@ fn main() {
     let settings: Vec<Setting> = a[2..].iter().map(|s| parse(s)).collect();
     // the positions: (battle, our side, the opponent's real choice)
     let mut pos: Vec<(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>)> = vec![];
+    let mut names: Vec<String> = vec![];
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
         let g = v["g"].as_str().unwrap_or("").to_string();
@@ -223,6 +233,7 @@ fn main() {
             let legal = b.legal_choices(o, false);
             let Some(theirs) = legal.iter().find(|c| c.slots == slots).copied() else { continue };
             pos.push((b, s, theirs, op.clone()));
+            names.push(g.clone());
         }
     }
     pos.truncate(max);
@@ -284,6 +295,23 @@ fn main() {
             .collect();
         hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
     });
+    if let Some(f) = &looks {
+        use std::io::Write;
+        use vgc::search::player::quick_value_with;
+        let mut out = std::io::BufWriter::new(std::fs::File::create(f).unwrap());
+        for (i, ((b, s, _, op), r)) in pos.iter().zip(&res).enumerate() {
+            let o = 1 - *s;
+            let seen = op.as_ref().map_or(0, |x| x.1.seen(b, o));
+            vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone());
+            let q = vgc::search::human::model().unwrap().joint_probs(b, o, &vgc::search::reduced_candidates(b, o));
+            vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = None);
+            let w = 0.9 * seen as f32 / (seen as f32 + 1.0);
+            let look = |h: Option<(f32, &[f32])>| (0..4u64).map(|k| quick_value_with(b, *s, 1, &mut Xoshiro::new((i as u64) << 8 | k), h)).sum::<f32>() / 4.0;
+            let v: Vec<f32> = r.iter().map(|x| x.0).collect();
+            let row = serde_json::json!({"g": names[i], "v": v, "seen": seen, "eq": look(None), "habit": look(Some((w, &q)))});
+            writeln!(out, "{row}").unwrap();
+        }
+    }
     let n = res.len() as f64;
     for (j, st) in settings.iter().enumerate() {
         let mean = res.iter().map(|r| r[j].0 as f64).sum::<f64>() / n;
