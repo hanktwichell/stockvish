@@ -33,7 +33,7 @@ pub fn features(s: &Set, foes: &Foes) -> Feat {
     let m = Mon::new(s); let spe = speed_of(&m);
     let mut f = [0.0; FN];
     for (o, w) in &foes.mons {
-        let (x, y) = pair(&m, o); let (x, y) = (x as f64 / 0.92, y as f64 / 0.92);
+        let [(x, _), (y, _)] = pair(&m, o); let (x, y) = (x as f64 / 0.92, y as f64 / 0.92);
         let os = speed_of(o);
         // a member at three quarters, or a foe hit once by its partner, makes the thresholds matter more often
         f[0] += w * (0.6 * sure(x) + 0.4 * sure(x / 0.7)); f[1] += w * sure(2.0 * x);

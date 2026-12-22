@@ -10,6 +10,7 @@ use crate::rng::Rng;
 use std::time::{Duration, Instant};
 
 pub trait Judge { fn value(&self, b: &Battle, c: &Chart) -> f32; }
+impl<T: Judge + ?Sized> Judge for Box<T> { fn value(&self, b: &Battle, c: &Chart) -> f32 { (**self).value(b, c) } }
 /// The fitted linear evaluation
 pub struct Linear;
 impl Judge for Linear { fn value(&self, b: &Battle, c: &Chart) -> f32 { eval(b, c, &WEIGHTS) } }
@@ -135,7 +136,8 @@ pub fn replace<J: Judge>(judge: &J, c: &Chart, b: &Battle, open: [bool; 4], me: 
 /// opening position, then searched where both sides' mixes meet, until time is up
 pub fn preview<J: Judge>(judge: &J, a: &[Mon], b: &[Mon], lim: Limits, seed: u64) -> ([Vec<(crate::bring::Plan, f32)>; 2], f32) {
     use crate::bring::{pick, plans}; let t0 = Instant::now(); let (pa, pb) = (plans(a.len()), plans(b.len())); let big = chart6(a, b); let (n, m) = (pa.len(), pb.len()); let mut r = Rng::new(seed);
-    let open = |x: usize, y: usize, dice: Dice| { let c: Chart = [0, 1].map(|s| std::array::from_fn(|i| std::array::from_fn(|j| if s == 0 { big[0][pa[x][i] as usize][pb[y][j] as usize] } else { big[1][pb[y][i] as usize][pa[x][j] as usize] }))); let mut g = Battle::new(&pick(a, &pa[x]), &pick(b, &pb[y]), dice); g.start(&mut Sends { judge, c: &c }); (g, c) };
+    let open = |x: usize, y: usize, dice: Dice| { let mut c = Chart::default(); for i in 0..4 { for j in 0..4 { let [u, v] = big[pa[x][i] as usize][pb[y][j] as usize]; (c.best[0][i][j], c.more[0][i][j]) = u; (c.best[1][j][i], c.more[1][j][i]) = v; } }
+        let mut g = Battle::new(&pick(a, &pa[x]), &pick(b, &pb[y]), dice); g.start(&mut Sends { judge, c: &c }); (g, c) };
     let mut fixed = vec![0.0f32; n * m]; for x in 0..n { for y in 0..m { let (g, c) = open(x, y, Dice::Fixed(0.5)); fixed[x * m + y] = judge.value(&g, &c); } }
     let mut val = fixed.clone(); let mut sum = vec![(0.0f32, 0.0f32); n * m]; let (mut p, mut v) = nash(&val, n, m, 300); let mut k = 0;
     let l = Limits { nodes: 24, root: 12, time: Duration::from_millis(100), ..lim };
@@ -149,4 +151,4 @@ pub fn preview<J: Judge>(judge: &J, a: &[Mon], b: &[Mon], lim: Limits, seed: u64
     let mix = |s: usize, ps: &[crate::bring::Plan]| { let top = p[s].iter().cloned().fold(0.0, f32::max); let l: Vec<_> = ps.iter().zip(&p[s]).filter(|x| *x.1 >= 0.1 * top).map(|(a, &w)| (*a, w)).collect(); let t: f32 = l.iter().map(|x| x.1).sum(); l.into_iter().map(|(a, w)| (a, w / t)).collect() };
     ([mix(0, &pa), mix(1, &pb)], v)
 }
-fn chart6(a: &[Mon], b: &[Mon]) -> [Vec<Vec<f32>>; 2] { let mut c = [vec![vec![0.0; b.len()]; a.len()], vec![vec![0.0; a.len()]; b.len()]]; for i in 0..a.len() { for j in 0..b.len() { let (x, y) = pair(&a[i], &b[j]); c[0][i][j] = x; c[1][j][i] = y; } } c }
+fn chart6(a: &[Mon], b: &[Mon]) -> Vec<Vec<[(f32, [f32; 4]); 2]>> { a.iter().map(|x| b.iter().map(|y| pair(x, y)).collect()).collect() }

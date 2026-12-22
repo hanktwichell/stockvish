@@ -21,7 +21,10 @@ fn fixed(m: &Mon, sp: u16, st: &[u16; 6], f: &mut [f32; MF]) {
         else { if mv.fx == Fx::FakeOut { f[16] = 1.0; } else if mv.prio > 0 { f[17] = 1.0; } if matches!(mv.target, Target::Foes | Target::AllAdjacent) { f[18] = 1.0; } if mv.cat == Cat::Physical { f[19] = 1.0; } else { f[20] = 1.0; } if mv.acc > 0 && mv.acc < 90 { f[21] += 0.5; } if mv.boom { f[22] = 1.0; } } }
 }
 const TY: usize = 24;       // 18 types
-pub fn encode(b: &Battle, c: &Chart, x: &mut Input) {
+pub fn encode(b: &Battle, c: &Chart, x: &mut Input) { encode_more(b, c, x); }
+/// Also gives the speeds, the present damage shares between those on the field, and which input each Pokémon went to
+pub(crate) fn encode_more(b: &Battle, c: &Chart, x: &mut Input) -> ([i32; 4], [[f32; 4]; 4], [[usize; 4]; 2]) {
+    let mut place = [[NOWHERE; 4]; 2];
     *x = Input { mon: [[0.0; MF]; 8], there: [false; 8], side: [[0.0; SF]; 2], field: [0.0; GF] };
     let tr = b.tr > 0; let mut sp = [0i32; 4]; for p in 0..4 { if b.up(p) { sp[p] = b.speed(p); } }
     let mut hit = [[0.0f32; 4]; 4];      // share of its present HP that p takes off t
@@ -33,7 +36,7 @@ pub fn encode(b: &Battle, c: &Chart, x: &mut Input) {
             let m = &sd.mons[i]; if m.hp == 0 { continue; }
             let pos = sd.act.iter().position(|&a| a == i as u8);
             let at = s * 4 + match pos { Some(k) => k, None => { let k = back; back += 1; if k > 3 { continue; } k } };
-            x.there[at] = true; let f = &mut x.mon[at];
+            place[s][i] = at; x.there[at] = true; let f = &mut x.mon[at];
             fixed(m, m.sp, &m.stats, f); f[6] = 1.0;
             for &t in &m.v.types { if (t as usize) < 18 { f[TY + t as usize] = 1.0; } }
             let hp = m.hp as f32 / m.stats[0] as f32; f[42] = hp; f[43] = (hp >= 1.0) as u8 as f32; f[44] = (hp < 0.5) as u8 as f32;
@@ -64,19 +67,21 @@ pub fn encode(b: &Battle, c: &Chart, x: &mut Input) {
     }
     let g = &mut x.field; match b.weather { Weather::Sun => g[0] = 1.0, Weather::Rain => g[1] = 1.0, Weather::Sand => g[2] = 1.0, Weather::Snow => g[3] = 1.0, _ => {} } g[4] = b.wt as f32 / 5.0;
     match b.terrain { Terrain::Electric => g[5] = 1.0, Terrain::Grassy => g[6] = 1.0, Terrain::Misty => g[7] = 1.0, Terrain::Psychic => g[8] = 1.0, _ => {} } g[9] = b.tt as f32 / 5.0; g[10] = b.tr as f32 / 5.0; g[11] = tr as u8 as f32;
+    (sp, hit, place)
 }
+pub(crate) const NOWHERE: usize = 99;
 
 pub const E1: usize = 48; pub const H1: usize = 64; pub const H2: usize = 32;
 const IN: usize = 2 * (2 * E1 + SF) + GF;
 /// Weights by input, so that a zero input costs nothing. The first trunk layer's rows for a side hold its part as "us" and as
 /// "them" next to each other.
-#[repr(C, align(64))] #[derive(Clone, Copy)] struct Row<const N: usize>([f32; N]);
+#[repr(C, align(64))] #[derive(Clone, Copy)] pub(crate) struct Row<const N: usize>(pub [f32; N]);
 pub struct Net { w0: Vec<Row<E1>>, b0: Row<E1>, side: Vec<Row<{ 2 * H1 }>>, field: Vec<Row<H1>>, b1: Row<H1>, w2: Vec<Row<H2>>, b2: Row<H2>, w3: Row<H2> }
 /// Inputs that aren't zero
-struct Live { n: usize, i: [u32; 144], v: [f32; 144] }
+pub(crate) struct Live { pub n: usize, pub i: [u32; 160], pub v: [f32; 160] }
 impl Live {
-    #[inline(always)] fn new() -> Live { Live { n: 0, i: [0; 144], v: [0.0; 144] } }
-    #[inline(always)] fn take(&mut self, x: &[f32], base: usize) {
+    #[inline(always)] pub fn new() -> Live { Live { n: 0, i: [0; 160], v: [0.0; 160] } }
+    #[inline(always)] pub fn take(&mut self, x: &[f32], base: usize) {
         #[cfg(target_arch = "x86_64")] if std::is_x86_feature_detected!("avx512f") { return unsafe { self.take16(x, base) }; }
         for (k, &v) in x.iter().enumerate() { self.i[self.n] = (base + k) as u32; self.v[self.n] = v; self.n += (v != 0.0) as usize; }
     }
@@ -90,19 +95,19 @@ impl Live {
 #[inline(always)] fn plain<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) { for k in 0..x.n { let (r, v) = (&w[x.i[k] as usize].0, x.v[k]); for i in 0..N { o.0[i] += v * r[i]; } } }
 #[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx512f")] unsafe fn wide<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) { unsafe {
     use std::arch::x86_64::*; let mut at = 0;
-    while at < N { let k = ((N - at) / 16).min(8); let p = o.0.as_mut_ptr().add(at); let mut a = [_mm512_setzero_ps(); 8]; for q in 0..k { a[q] = _mm512_loadu_ps(p.add(16 * q)); }
+    while at < N { let k = match (N - at) / 16 { 0 => unreachable!(), z @ 1..=4 => z, 5..=7 => 4, _ => 8 }; let p = o.0.as_mut_ptr().add(at); let mut a = [_mm512_setzero_ps(); 8]; for q in 0..k { a[q] = _mm512_loadu_ps(p.add(16 * q)); }
         macro_rules! go { ($($q:literal)*) => { { for z in 0..x.n { let v = _mm512_set1_ps(*x.v.get_unchecked(z)); let r = w.get_unchecked(*x.i.get_unchecked(z) as usize).0.as_ptr().add(at); $( a[$q] = _mm512_fmadd_ps(v, _mm512_loadu_ps(r.add(16 * $q)), a[$q]); )* } } } }
-        match k { 8 => go!(0 1 2 3 4 5 6 7), 4 => go!(0 1 2 3), 3 => go!(0 1 2), 2 => go!(0 1), _ => unreachable!() }
+        match k { 8 => go!(0 1 2 3 4 5 6 7), 4 => go!(0 1 2 3), 3 => go!(0 1 2), 2 => go!(0 1), 1 => go!(0), _ => unreachable!() }
         for q in 0..k { _mm512_storeu_ps(p.add(16 * q), a[q]); } at += 16 * k; }
 } }
 #[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx2,fma")] unsafe fn mid<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) { unsafe {
     use std::arch::x86_64::*; let mut at = 0;
-    while at < N { let k = ((N - at) / 8).min(8); let p = o.0.as_mut_ptr().add(at); let mut a = [_mm256_setzero_ps(); 8]; for q in 0..k { a[q] = _mm256_loadu_ps(p.add(8 * q)); }
+    while at < N { let k = match (N - at) / 8 { z @ (2 | 4 | 6) => z, 0..=7 => 4, _ => 8 }; let p = o.0.as_mut_ptr().add(at); let mut a = [_mm256_setzero_ps(); 8]; for q in 0..k { a[q] = _mm256_loadu_ps(p.add(8 * q)); }
         macro_rules! go { ($($q:literal)*) => { for z in 0..x.n { let v = _mm256_set1_ps(*x.v.get_unchecked(z)); let r = w.get_unchecked(*x.i.get_unchecked(z) as usize).0.as_ptr().add(at); $( a[$q] = _mm256_fmadd_ps(v, _mm256_loadu_ps(r.add(8 * $q)), a[$q]); )* } } }
-        match k { 8 => go!(0 1 2 3 4 5 6 7), 6 => go!(0 1 2 3 4 5), 4 => go!(0 1 2 3), _ => unreachable!() }
+        match k { 8 => go!(0 1 2 3 4 5 6 7), 6 => go!(0 1 2 3 4 5), 4 => go!(0 1 2 3), 2 => go!(0 1), _ => unreachable!() }
         for q in 0..k { _mm256_storeu_ps(p.add(8 * q), a[q]); } at += 8 * k; }
 } }
-#[inline(always)] fn add<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) {
+#[inline(always)] pub(crate) fn add<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) {
     #[cfg(target_arch = "x86_64")] { if std::is_x86_feature_detected!("avx512f") { return unsafe { wide(o, w, x) }; } if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") { return unsafe { mid(o, w, x) }; } }
     plain(o, w, x)
 }

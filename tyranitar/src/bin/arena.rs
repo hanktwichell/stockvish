@@ -1,10 +1,10 @@
 //! `arena TEAMS GAMES A B [threads=4] [seed=1]`: two players on random pairings of the file's teams, fours scouted, each game twice with
 //! sides swapped. A player is `wide`, `full` (the tuner's pilots) or `ms=200,root=24,one=5,joint=8,trust=0.5,widen=0.6,explore=0.1`.
-use tyranitar::{battle::*, bring::*, net::*, pilot::*, rng::Rng, search::*, team::*};
-#[derive(Clone)] enum P { W(Width), S(Limits, Option<std::sync::Arc<Net>>) }
+use tyranitar::{battle::*, bring::*, pilot::*, rng::Rng, search::*, team::*};
+#[derive(Clone)] enum P { W(Width), S(Limits, Option<std::sync::Arc<Box<dyn Judge + Send + Sync>>>) }
 fn player(s: &str) -> P {
     match s { "wide" => P::W(WIDE), "full" => P::W(FULL), "best" => P::W(Width { one: 12, joint: 200, deep: false, rounds: 0 }),
-        _ => { let mut l = LIMITS; let mut net = None; for kv in s.split(',') { let (k, v) = kv.split_once('=').unwrap(); if k == "net" { net = Some(std::sync::Arc::new(Net::load(&std::fs::read(v).unwrap()))); continue; } let f: f32 = v.parse().unwrap(); match k { "ms" => l.time = std::time::Duration::from_micros((f * 1000.0) as u64), "nodes" => { l.nodes = f as usize; l.time = std::time::Duration::from_secs(1000) } "root" => l.root = f as usize, "one" => l.one = f as usize, "joint" => l.joint = f as usize, "trust" => l.trust = f, "widen" => l.widen = f, "explore" => l.explore = f, _ => panic!("{k}?") } } P::S(l, net) } }
+        _ => { let mut l = LIMITS; let mut net = None; for kv in s.split(',') { let (k, v) = kv.split_once('=').unwrap(); if k == "net" { net = Some(std::sync::Arc::new(tyranitar::value::judge(v))); continue; } let f: f32 = v.parse().unwrap(); match k { "ms" => l.time = std::time::Duration::from_micros((f * 1000.0) as u64), "nodes" => { l.nodes = f as usize; l.time = std::time::Duration::from_secs(1000) } "root" => l.root = f as usize, "one" => l.one = f as usize, "joint" => l.joint = f as usize, "trust" => l.trust = f, "widen" => l.widen = f, "explore" => l.explore = f, _ => panic!("{k}?") } } P::S(l, net) } }
 }
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let (teams, _) = parse_teams(&std::fs::read_to_string(&a[1]).unwrap(), "t"); let n: usize = a[2].parse().unwrap(); let ps = [player(&a[3]), player(&a[4])];
