@@ -1,0 +1,142 @@
+|t:|1797929351
+|gametype|doubles
+|player|p1|Opponent|265|1624
+|player|p2|Stockvishy|266|1626
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797929356
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797929375
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Ninetales
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797929379
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|turn|2
+|
+|t:|1797929397
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Raichu|Fake Out|p1a: Swampert
+|-damage|p1a: Swampert|92/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Raichu|1
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Raichu|108/137
+|-damage|p2b: Glimmora|35/160
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|81/100|[from] item: Life Orb
+|move|p2b: Glimmora|Earth Power|p1a: Swampert
+|-crit|p1a: Swampert
+|-damage|p1a: Swampert|47/100
+|cant|p1a: Swampert|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797929412
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Swampert|71/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p2a: Raichu|Zap Cannon|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|65/100
+|-status|p1b: Sinistcha|par
+|move|p2b: Glimmora|Earth Power|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|47/100 par
+|move|p1a: Swampert|Earthquake|p2a: Raichu|[spread] p1b,p2a,p2b
+|-resisted|p1b: Sinistcha|1
+|-supereffective|p2a: Raichu|1
+|-supereffective|p2b: Glimmora|2
+|-damage|p1b: Sinistcha|29/100 par
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Raichu
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797929415
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797929418
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p1a: Swampert|Earthquake|p2a: Kingambit|[spread] p1b,p2a
+|-resisted|p1b: Sinistcha|1
+|-supereffective|p2a: Kingambit|1
+|-damage|p1b: Sinistcha|11/100 par
+|-damage|p2a: Kingambit|57/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2a: Kingambit|23/207|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797929419
+|switch|p1b: Gholdengo|Gholdengo, L50|81/100
+|turn|5
+|
+|t:|1797929421
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Swampert|Earthquake|p2a: Kingambit|[spread] p2a
+|-activate|p1b: Gholdengo|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent
