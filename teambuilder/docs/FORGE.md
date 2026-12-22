@@ -213,3 +213,20 @@ Round 1 adopted two changes together: White Herb Sneasler for Dragalge and Black
 Five teams played 360 games each at the strong setting against `ladder-hold` and `holdout-dec` (`results/engine/next-seed-strong.md`, table in [TEAMS.md](TEAMS.md)). `r35` (Chandelure) came first at 60.0 and `r26` (Dragalge) second at 58.3, which is a tie at ±2.6. The third run starts from `r35`, with `--records 1` and 300 strong games per team in each confirm.
 
 These games were on the held-out lists, so `r35`'s own held-out rating is a little flattering in that run. Differences between its variants are not affected.
+
+## Third run: from the Chandelure version (Dec 22)
+
+Run: `results/forge/staraptor-chandelure/`, 25,104 search games. **Nothing was adopted.** The seed is still the best version of this team.
+
+| Round 1 confirm (fresh seeds) | Fast, 720 games on the 73 fit lists | Strong, 300 games on ladder-fit | Mean change |
+|---|---|---|---|
+| Seed | 77.5 | 49.0 | |
+| Haze for Calm Mind on Primarina | 74.9 | 48.7 | −1.5 ± 2.1 |
+| The same, Colbur Berry Chandelure and a new Primarina spread | 73.3 | 50.0 | −1.6 ± 2.1 |
+| Swords Dance for Protect on Kingambit | 73.9 | 44.0 | −4.3 ± 2.2 |
+
+- **Screen leads vanished.** The best four of 64 changes led by 12 to 15 points after 72 games. After 432 games the best of any change was +1.6.
+- **Staraptor is the team.** Replacing it lost 10 to 36 points in the first rung, except for one Mega Dragonite swap that did not last.
+- **Finals.** After the one-round search only the fast fit final was played (940 games: seed 70.9, `r26` 68.3, `garchomp-z-floette` 69.8, ±1.5). The strong and held-out finals were skipped, because there was no new team to judge.
+
+**What this says about the method.** Two runs from good teams have found no single change or small combination that survives fresh games. Where the seed starts matters more than the polishing. The next step is a wider choice of seeds: the real top-8 teams of ten Reg M-D events, ordered by tournament records and tested in games.
