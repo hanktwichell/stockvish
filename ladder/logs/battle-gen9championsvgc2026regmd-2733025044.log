@@ -1,0 +1,140 @@
+|t:|1797973506
+|gametype|doubles
+|player|p1|Opponent|265|1611
+|player|p2|Stockvishy|266|1718
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|player|p1|
+|player|p1|Opponent|265|
+|
+|t:|1797973515
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|turn|1
+|
+|t:|1797973520
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Basculegion
+|-status|p1b: Basculegion|brn
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|75/187
+|-damage|p1b: Basculegion|81/100 brn|[from] Recoil
+|
+|-damage|p1b: Basculegion|75/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797973524
+|move|p1b: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|35/187
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-status|p1a: Kingambit|brn
+|
+|-damage|p1b: Basculegion|69/100 brn|[from] brn
+|-damage|p1a: Kingambit|84/100 brn|[from] brn
+|upkeep
+|
+|t:|1797973527
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1797973532
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Floette
+|-damage|p2a: Floette|93/173
+|-damage|p1b: Basculegion|55/100 brn|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-damage|p1a: Kingambit|78/100 brn|[from] brn
+|upkeep
+|
+|t:|1797973533
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1797973537
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Sneasler
+|-status|p1b: Sneasler|brn
+|move|p1b: Sneasler|Dire Claw|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|138/165
+|move|p2a: Floette|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-damage|p1b: Sneasler|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797973538
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|5
+|
+|t:|1797973542
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Dragapult|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1b: Sneasler
+|-damage|p2b: Dragapult|122/165|[from] item: Life Orb
+|move|p2a: Floette|Moonblast|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797973544
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Salamence|Draco Meteor|p2b: Rillaboom|[miss]
+|-miss|p1a: Salamence|p2b: Rillaboom
+|move|p2a: Floette|Moonblast|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Stockvishy
