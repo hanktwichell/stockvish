@@ -45,26 +45,10 @@ The desktop app uses these ids and keys, and its tests check them:
 
 ### 8. Website redesign (done in a62cc4e)
 
-### 9. App: the engine menu cuts off its new name
+### 9. App: the engine menu cuts off its new name (done in 8b88f448)
 
-- **What:** a wider limit for `#engine` in `app/web/style.css`, patch below.
+- **What:** a wider limit for `#engine` in `app/web/style.css`.
 - **Why:** "Dragonite (recommended)" needs 204 px and the menu stops at 190, so it reads "Dragonite (recommende". Checked at 390, 900, 1100, 1280 and 1400 px wide: the bar stays the same height and nothing scrolls sideways.
-
-```diff
-diff --git a/app/web/style.css b/app/web/style.css
-index 1df3dffb..4c5b673f 100644
---- a/app/web/style.css
-+++ b/app/web/style.css
-@@ -33,7 +33,7 @@ a.brand { text-decoration: none; color: inherit; }
- .settings { margin-left: auto; display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; justify-content: flex-end; }
- .settings select { padding: 4px 8px; }
- #format { max-width: 260px; }
--#engine { max-width: 190px; }
-+#engine { max-width: 230px; }
- .source { max-width: 135px; line-height: 1.25; font-size: 13px; }
- main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 60px; }
- .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px; }
-```
 
 ## Engine
 From the benchmark work ([`BENCHMARKS.md`](BENCHMARKS.md) has the measurements). Both patches are against `main` at d32babe; apply them with `git apply` from the repository root. They touch different files. With both applied, `cargo test` passes and so do the harness tests (38 passed, 1 skipped).
