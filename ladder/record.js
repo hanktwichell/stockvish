@@ -159,7 +159,8 @@ function main() {
     };
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
-    rec.version = versionAt(rec.date);
+    // v1.3 and later by the player that played it (its value net), so a game running at a switch keeps its own version; earlier ones by start time
+    rec.version = /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     const {p1, p2, ...data} = rec;
     fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
@@ -238,9 +239,12 @@ function results(games) {
         `${pv.target.perCell} per team × style pair (${pv.target.perTeam} per team). Each cell is wins-losses.` +
         (pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before ${pv.target.perCell} is marked unviable and stops being played.` : '') +
         Object.entries(own).map(([t, x]) => ` ${t} plays ${x.perCell} per pair instead, unviable at ${x.unviableLosses} losses.`).join(''), '');
-      out.push(`| Team | ${styles.join(' | ')} | All |`, `|---|${styles.map(() => '---|').join('')}---|`);
-      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => own[t] ? wl(tg.filter(g => g.arm === s), own[t].perCell, own[t].unviableLosses) : wl(tg.filter(g => g.arm === s), pv.target.perCell)).join(' | ')} | ${wl(tg)} |`); }
-      out.push(`| **All** | ${styles.map(s => wl(pg.filter(g => g.arm === s))).join(' | ')} | **${wl(pg)}** |`, ''); } }
+      const also = (pv.also || []).map(n => ({n, gs: games.filter(g => g.version === n)})).filter(x => x.gs.length), tag = pv.kind === 'pilots' ? 'pilots' : 'v' + pv.version;   // later versions, on rows of their own
+      out.push(`| Team | Version | ${styles.join(' | ')} | All |`, `|---|---|${styles.map(() => '---|').join('')}---|`);
+      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${tag} | ${styles.map(s => own[t] ? wl(tg.filter(g => g.arm === s), own[t].perCell, own[t].unviableLosses) : wl(tg.filter(g => g.arm === s), pv.target.perCell)).join(' | ')} | ${wl(tg)} |`);
+        for (const x of also) { const y = x.gs.filter(g => g.us.team === t); if (y.length) out.push(`| ${t} | **v${x.n}** | ${styles.map(s => wl(y.filter(g => g.arm === s))).join(' | ')} | ${wl(y)} |`); } }
+      for (const x of also) out.push(`| **All** | **v${x.n}** | ${styles.map(s => wl(x.gs.filter(g => g.arm === s))).join(' | ')} | **${wl(x.gs)}** |`);
+      out.push(`| **All** | ${tag} | ${styles.map(s => wl(pg.filter(g => g.arm === s))).join(' | ')} | **${wl(pg)}** |`, ''); } }
   out.push(`## Our teams`, '', 'The engine\'s games with each team (the pilot campaign has its own table above).', '');
   { const by = new Map();
     for (const g of games.filter(g => g.version !== 'pilots')) { const t = g.us.team || team.name, x = by.get(t) || {w: 0, l: 0}; if (g.result === 'win') x.w++; else if (g.result === 'loss') x.l++; by.set(t, x); }
