@@ -18,7 +18,7 @@ Living plan for the app in `desktop/`. The reasoning is in [DESIGN.md](DESIGN.md
 
 ## Next
 
-1. **Try the installers on a real Mac and PC.** The released installers were built and tested by the workflow. As far as we know, nobody has installed one yet.
+1. **Try the installers on a real Mac and PC.** The released 0.1.0 `.deb` was installed on Ubuntu 24.04 and passed the app tests, and so did the unpacked AppImage. As far as we know, nobody has installed the Mac or Windows one yet.
 2. **Second release,** to check that an installed copy updates itself. An unsigned Mac app can't, and offers the download page.
 3. **Signing,** when Hank has the certificates (README.md, "Signing").
 4. **Progress for longer think times.** With a longer time in Settings, the page's bar waits at 97% until the engine answers. It needs a hook in the page.
