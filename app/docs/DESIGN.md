@@ -221,7 +221,7 @@ Choices:
     - Single matchups ("Best into", "Struggles into") count the matchup model as two extra games. One or two games alone say 0% or 100%.
   - **"Dragonite" means a Dragonite that doesn't Mega Evolve** (`usualSet`, `noMega` in `sets.ts`). It used to get the most common set, which holds the stone, without counting as a Mega, so found teams could carry four stones.
   - A team that is exactly a tournament team's six says so on its card.
-- **Faster games (`ps-fast.ts`).** Showdown asks every effect on the field for a handler at each event, and nearly all have none. Those failed lookups were nearly half of a simulated game. Each effect's handlers are now listed once, which makes games 1.8 times as fast, for the built-in search too. `test/ps-fast.ts` plays the same games both ways and compares every log line, so a Showdown update that changes this code fails the test.
+- **Faster games (`ps-fast.ts`).** Showdown asks every effect on the field for a handler at each event, and nearly all have none. Those failed lookups were nearly half of a simulated game. Each effect's handlers are now listed once, which makes games 1.8 times as fast, for the built-in search too. `test/ps-fast.ts` plays the same games both ways and compares every log line, so a Showdown update that changes this code fails the test. The browser build has its own `ps.ts`, so the module installs itself wherever battles are made, and `build-web.ts` fails if it's missing.
 - **Usage data (`usage.ts`).**
   - Uses the largest-sample month among the 6 most recent, at the highest rating cutoff whose file is at least min(1.5 MB, 50% of the largest).
   - New regulations with no stats yet borrow the previous regulation's stats.

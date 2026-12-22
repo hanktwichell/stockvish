@@ -6,6 +6,7 @@
  * over what the start-of-battle effects produced.
  */
 import { Battle, toID, BOOST_IDS, type PokemonSet, type PSBattle, type PSPokemon } from '../ps.ts';
+import '../ps-fast.ts';
 import type { Board, MonBoard, SideBoard } from './types.ts';
 
 export interface ConcreteMon {

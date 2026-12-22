@@ -227,7 +227,7 @@ Open questions for the next round:
 
 So the games carry real information, but not much per matchup: they're a guide to what to try, not a ladder forecast. This compares matchups of a bot's teams, not teams in people's hands. On opponents held out of the fit, the games helped most, and adding the model or popularity on top gained nothing.
 
-**Time** (4 cores, Reg M-D). Normal went from 71-81 s (two searches side by side) to 28-38 s with twice the games, and Fast takes 11-14 s. The games themselves are 1.8 times as fast (`src/ps-fast.ts`, 54 to 29 ms each), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup.
+**Time** (4 cores, Reg M-D, one run each). In the browser build: Fast 13 s, Normal 25 s. On the local server: Fast 11-14 s, Normal 28-38 s over four runs, down from 71-81 s (two searches side by side) with half the games. The games themselves are 1.8 times as fast (`src/ps-fast.ts`), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup. The first release missed `ps-fast.ts` in the browser build, where Normal took 67 s.
 
 ## Team Finder ranking
 
