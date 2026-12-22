@@ -980,7 +980,8 @@ See the log at the end of this file.
     changed: freeze them together. Preview's turn-1 look is in the code and off. The matches above were played by
     e229b653's code; since then only that switch and the id line. 20 games of the final build with the ladder's player
     (1 s a move, a fresh memory file): no fallbacks, errors or timeouts. It fixes real bugs, leans ahead in both
-    matches and isn't proven stronger; the owner decides whether it plays.
+    matches and isn't proven stronger. The owner's decision (Dec 22): "yes, start v1.3.1 after The Martyrs". Frozen
+    at d26eae8d, it replaces v1.3 from the qualifier after that team's runs.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
 - Dec 22, **the opponent's six is an opening book** (4,128 ladder games of v1.1 to v1.3, each predicted only from the
