@@ -1,0 +1,190 @@
+|t:|1797912573
+|gametype|doubles
+|player|p1|Stockvishy|266|1649
+|player|p2|Opponent|265|1539
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797912579
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797912600
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|87/100
+|cant|p2b: Raichu|flinch
+|move|p1a: Ninetales|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|83/100
+|-damage|p2b: Raichu|38/100
+|move|p2a: Gholdengo|Shadow Ball|p1b: Raichu
+|-damage|p1b: Raichu|41/137
+|-unboost|p1b: Raichu|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797912612
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Raichu|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-resisted|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797912614
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797912631
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Gholdengo|64/100
+|-damage|p2b: Incineroar|85/100
+|move|p2a: Gholdengo|Make It Rain|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Kingambit|180/207
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797912632
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797912636
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2b: Incineroar|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|150/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p1a: Glimmora|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797912642
+|move|p2a: Whimsicott|Moonblast|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|122/160
+|move|p1a: Glimmora|Sludge Bomb|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|24/207
+|-damage|p2b: Incineroar|59/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|16/100
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|41/100|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|
+|t:|1797912642
+|switch|p2a: Raichu|Raichu, L50, M|38/100
+|-status|p2a: Raichu|psn
+|turn|6
+|
+|t:|1797912645
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|115/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p1a: Glimmora|flinch
+|move|p2b: Incineroar|Parting Shot|p1a: Glimmora
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1a: Glimmora|spa|1
+|
+|t:|1797912646
+|switch|p2b: Gholdengo|Gholdengo, L50|64/100|[from] Parting Shot
+|
+|-damage|p2a: Raichu|26/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797912648
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-damage|p2a: Raichu|14/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797912650
+|move|p1b: Kingambit|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent
