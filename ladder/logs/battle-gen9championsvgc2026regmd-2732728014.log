@@ -1,0 +1,121 @@
+|t:|1797922215
+|gametype|doubles
+|player|p1|Stockvishy|266|1327
+|player|p2|Opponent|102|1385
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797922220
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|1
+|
+|t:|1797922226
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Regieleki|Volt Switch|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|82/100
+|
+|t:|1797922229
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207|[from] Volt Switch
+|move|p1b: Froslass|Blizzard|p2a: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Archaludon|73/100
+|-damage|p2b: Grimmsnarl|54/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Flash Cannon|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|33/147
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|79/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797922236
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1b: Froslass|Destiny Bond|p1b: Froslass
+|-singlemove|p1b: Froslass|Destiny Bond
+|move|p2a: Archaludon|Flash Cannon|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-activate|p1b: Froslass|move: Destiny Bond
+|faint|p2a: Archaludon
+|move|p1a: Kingambit|Iron Head|p2b: Grimmsnarl
+|-supereffective|p2b: Grimmsnarl|1
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922239
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|3
+|
+|t:|1797922245
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|54/100
+|move|p1b: Regieleki|Volt Switch|p2b: Pelipper
+|-supereffective|p2b: Pelipper|2
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|t:|1797922245
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227|[from] Volt Switch
+|move|p2a: Charizard|Weather Ball|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797922246
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1797922250
+|move|p1b: Basculegion|Aqua Jet|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|20/100y
+|-damage|p1b: Basculegion|205/227|[from] item: Life Orb
+|move|p1a: Regieleki|Volt Switch|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Stockvishy

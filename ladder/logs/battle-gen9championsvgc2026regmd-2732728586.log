@@ -1,0 +1,117 @@
+|t:|1797922358
+|gametype|doubles
+|player|p1|Opponent|102|1445
+|player|p2|Stockvishy|266|1395
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Toxapex, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797922389
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regieleki|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1797922421
+|switch|p1b: Venusaur|Venusaur, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Regieleki|Volt Switch|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|41/100
+|
+|t:|1797922425
+|switch|p2a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p2b: Whimsicott|Moonblast|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|29/100
+|move|p1a: Charizard|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Froslass|0 fnt
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/167
+|-start|p1a: Charizard|Disable|Heat Wave|[from] ability: Cursed Body|[of] p2a: Froslass
+|faint|p2a: Froslass
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797922427
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797922436
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Venusaur|Sludge Bomb|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|167/227
+|-status|p2a: Basculegion|psn
+|-damage|p1b: Venusaur|90/100|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: Venusaur
+|-damage|p1b: Venusaur|12/100
+|-damage|p2a: Basculegion|145/227 psn|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Basculegion|117/227 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797922447
+|move|p1a: Incineroar|Fake Out|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1b: Venusaur|Leaf Storm|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1b: Venusaur|spa|2
+|faint|p2a: Basculegion
+|-damage|p1b: Venusaur|3/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797922448
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1797922454
+|move|p2a: Regieleki|Volt Switch|p1b: Venusaur
+|-resisted|p1b: Venusaur|1
+|-damage|p1b: Venusaur|0 fnt
+|faint|p1b: Venusaur
+|move|p1a: Incineroar|Flare Blitz|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|-damage|p1a: Incineroar|74/100|[from] Recoil
+|
+|win|Opponent
