@@ -1,0 +1,160 @@
+|t:|1797925530
+|gametype|doubles
+|player|p1|Stockvishy|266|1583
+|player|p2|Opponent|265|1488
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797925556
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797925571
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|move|p1a: Whimsicott|Moonblast|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|81/100
+|move|p2b: Milotic|Ice Beam|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|63/167
+|-status|p1a: Whimsicott|frz
+|move|p1b: Kingambit|Iron Head|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|45/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|53/167 frz|[from] Sandstorm
+|-damage|p2b: Milotic|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797925584
+|cant|p1a: Whimsicott|frz
+|move|p1b: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p2b: Milotic|Scald|p1b: Kingambit
+|-damage|p1b: Kingambit|149/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|43/167 frz|[from] Sandstorm
+|-damage|p2b: Milotic|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797925584
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|turn|3
+|
+|t:|1797925601
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|cant|p1a: Whimsicott|frz
+|move|p2a: Staraptor|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Whimsicott
+|move|p2b: Milotic|Scald|p1b: Froslass
+|-damage|p1b: Froslass|72/147
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|-damage|p1b: Froslass|63/147|[from] Sandstorm
+|-damage|p2b: Milotic|82/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797925603
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|turn|4
+|
+|t:|1797925617
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Froslass|Blizzard|p2b: Milotic|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|67/100
+|move|p1a: Staraptor|Brave Bird|p2b: Milotic
+|-damage|p2b: Milotic|1/100
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|26/100|[from] item: Sitrus Berry
+|-damage|p1a: Staraptor|148/192|[from] Recoil
+|move|p2b: Milotic|Ice Beam|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|30/192
+|-status|p1a: Staraptor|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797925634
+|move|p1b: Froslass|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Staraptor|30/100
+|-damage|p2b: Milotic|12/100
+|cant|p1a: Staraptor|frz
+|move|p2a: Staraptor|Brave Bird|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2a: Staraptor|19/100|[from] Recoil
+|move|p2b: Milotic|Icy Wind|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925637
+|switch|p1a: Kingambit|Kingambit, L50, F|149/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen3|[silent]
+|turn|6
+|
+|t:|1797925645
+|move|p1a: Kingambit|Sucker Punch|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen3|[silent]
+|
+|win|Opponent
