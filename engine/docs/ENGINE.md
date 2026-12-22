@@ -955,3 +955,10 @@ See the log at the end of this file.
     0.02. Two things changed at once: `repeat_move` now has data, and there are 3,100 ladder games in the fit instead
     of 1,132. Better prediction hasn't always played better, so the match below decides.
   - Value net: 0.4459 against 0.4482 on the corrected Reg M-D test (2,564 positions): the same, within noise.
+- Dec 22, **v1.3.1's candidate against v1.3** (the record fixes, the desktop project's two patches and both refit
+  models; the ladder player, closed sheets, 600 ms a move, our 11 ladder teams, Showdown's sim): 313-287, 52.2%
+  [48.2, 56.1], +15 Elo [-13, +43], no fallbacks, errors or timeouts. Not proven stronger. The opponent is our own
+  engine, so this can't show what a better model of people is worth: next, Team S (whose Encore v1.3 can't click)
+  with either engine, and both versions' choices against real opponents' replies on 401 held-out ladder games.
+  - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
+    Pokémon). That kind of bug is used up in these records.
