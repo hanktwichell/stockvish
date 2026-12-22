@@ -1,0 +1,146 @@
+|t:|1797905136
+|gametype|doubles
+|player|p1|Opponent|170|1600
+|player|p2|Stockvishy|266|1703
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797905143
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797905169
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|128/150
+|move|p1b: Basculegion|Wave Crash|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|cant|p2a: Ninetales|flinch
+|move|p2b: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797905196
+|move|p1b: Basculegion|Wave Crash|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|-damage|p1b: Basculegion|72/100|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Basculegion|51/100
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797905198
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-status|p1a: Floette|tox
+|turn|3
+|
+|t:|1797905216
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|105/207
+|-damage|p1b: Basculegion|33/100|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Floette|93/100 tox|[from] psn
+|upkeep
+|
+|t:|1797905217
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-status|p1b: Incineroar|tox
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|4
+|
+|t:|1797905229
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|68/100 tox
+|-damage|p1b: Incineroar|85/100 tox
+|move|p1a: Floette|Dazzling Gleam|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Ninetales|44/150
+|move|p1b: Incineroar|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Incineroar|78/100 tox|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Floette|55/100 tox|[from] psn
+|-damage|p1b: Incineroar|72/100 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797905233
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|2/100 tox
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|27/100 tox|[from] item: Sitrus Berry
+|move|p1a: Floette|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent
