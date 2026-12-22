@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stockvish game review</title>
-<meta name="claude:search" content="A game review tool for Pokémon VGC doubles (Champions, Regulation M-D): paste a Pokémon Showdown battle log and an engine replays every turn, charts each player's chance to win, and marks blunders, mistakes and inaccuracies beside the move it would have made. Like a chess engine's game analysis, for Showdown replays with open team sheets. Part of Stockvish: a page with a paste box, a win-chance line chart and a turn-by-turn table.">
+<title>Dragonite game review - Stockvish</title>
+<meta name="claude:search" content="A game review tool for Pokémon VGC doubles (Champions, Regulation M-D): paste a Pokémon Showdown battle log and the engine, Dragonite, replays every turn, charts each player's chance to win, and marks blunders, mistakes and inaccuracies beside the move it would have made. Like a chess engine's game analysis, for Showdown replays with open team sheets. Part of Stockvish: a page with a paste box, a win-chance line chart and a turn-by-turn table.">
 <style>
 /* A copy of app/web/brand.css, because this page is also shared as a single file. Change that one first. */
 @font-face { font-family: "Besley"; src: url("../app/web/fonts/besley.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -122,7 +122,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <section class="band ask"><div class="wrap">
   <div>
     <h1>Find the turn that lost you the game</h1>
-    <p>Paste a Showdown battle log. The engine replays it, checks every choice both players made and shows what it would have done.</p>
+    <p>Paste a Showdown battle log. Dragonite, Stockvish's engine, replays it, checks every choice both players made and shows what it would have done.</p>
     <p class="note">It needs a game that shows both teams, which means Showdown’s Bo3 formats with open team sheets, in Champions VGC Regulation M-D. Everything runs in your browser and nothing is uploaded.</p>
   </div>
   <form id="f">
@@ -157,14 +157,14 @@ a{color:var(--accent);text-underline-offset:3px}
 <section class="band"><div class="wrap">
   <h2>Turn by turn</h2>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th>Turn</th><th>Player</th><th>P1 win</th><th>Played</th><th>Cost</th><th>Engine's choice</th></tr></thead>
+    <thead><tr><th>Turn</th><th>Player</th><th>P1 win</th><th>Played</th><th>Cost</th><th>Dragonite's choice</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <h2>How to read it</h2>
-  <p class="note">Win chance is player 1's, with both sides playing well from that turn on. Cost is how many points of win chance a choice gave up against the engine's best one, judged against the opponent's likely play (a model of ladder players' habits). Blunder: 15 points or more; mistake: 7; inaccuracy: 3; smaller differences are within the engine's noise. The review knows the four Pokémon each player brought, which neither player knew at the time, and takes HP from the log's percentages, so damage rolls can be off by a point.</p>
+  <p class="note">Win chance is player 1's, with both sides playing well from that turn on. Cost is how many points of win chance a choice gave up against Dragonite's best one, judged against the opponent's likely play (a model of ladder players' habits). Blunder: 15 points or more; mistake: 7; inaccuracy: 3; smaller differences are within the engine's noise. The review knows the four Pokémon each player brought, which neither player knew at the time, and takes HP from the log's percentages, so damage rolls can be off by a point.</p>
 </div></footer>
 
 <script src="app.js"></script>

@@ -1,6 +1,6 @@
-# vgc-engine
+# Dragonite
 
-A Pokémon Doubles VGC engine, in the spirit of Stockfish: a fast battle simulator in Rust, a simultaneous-move
+Dragonite (vgc-engine until Dec 22, 2026) is [Stockvish](../README.md)'s Pokémon Doubles VGC engine, in the spirit of Stockfish: a fast battle simulator in Rust, a simultaneous-move
 search on top of it, and tools to build teams for the current regulation.
 
 Target: **[Gen 9 Champions] VGC 2026 Reg M-D**. See `docs/ARCHITECTURE.md`.
