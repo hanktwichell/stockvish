@@ -1027,3 +1027,11 @@ See the log at the end of this file.
     equal, as v1.3 and v1.3.1 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
     59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. Whether that picks better fours is the next
     `previeweval` run.
+- Dec 22, **the next turn's game with only the pairs it needs** (`nash::solve_lazy`, double oracle: solve among a few
+  choices, add each side's best reply to the other's mix, stop when neither gains more than 0.005). Both the turn-1
+  look and the search's two-turn lookahead solve a one-sample matrix of ~28 by 28 reduced choices, and nearly all their
+  time is its simulations. At turn 1 (120 pairings) it simulates 222 of 782 pairs and gives the whole matrix's value to
+  0.0004 on average, 0.0037 at worst; a look costs 12.5 ms against about 31. On 60 logged positions the lookahead's
+  game costs 7.1 ms against 16.8 (2.4 times faster; mean value 0.5522 against 0.5531), measured beside a running test.
+  The turn-1 look uses it; the search only with `$VGC_LAZY=1` (player spec `lz=1`), off by default until it has won
+  games: 1,000 against the full matrix at 300 ms are queued.
