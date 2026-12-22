@@ -23,7 +23,9 @@ Change in score against the teams' own spreads, 60 s of tuning a team:
 Head to head over all 38, Tyranitar beats `spreadopt` by 0.9% ± 0.3 and the commonest spreads by 1.8% ± 0.4. On B alone
 the lead over `spreadopt` (0.4% ± 0.4) is within the noise.
 
-QUICKTABLE
+**A second judge.** The first engine's `quick` player, 400 games a team, gives Tyranitar's spreads +1.4% ± 1.0 on A,
++3.5% ± 1.5 on B and +2.4% ± 0.9 over both (22 up, 12 down). It is noisier but agrees that they gain. The other spreads
+were not run with it, and the search players were too slow for a useful sample.
 
 ## Does following the metagame help? Not measurably, so far
 
