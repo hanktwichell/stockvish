@@ -1036,8 +1036,48 @@ See the log at the end of this file.
     each entry's last 60 games for it (older files work, their games counting as old ones). Through the preview
     search's own mix, on the leads of 1,994 v1.3 games (by the six alone, each from the games before it): every game
     equal, as v1.3 and v1.3.1 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
-    59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. Whether that picks better fours is the next
-    `previeweval` run.
+    59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. **It doesn't by itself pick better
+    fours**: on another 500 fresh previews, same judge, against v1.3's preview exactly (flat memory, 2.4 s, 0.5105):
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | `mw=0.9/4`, 2.4 s | 0.4960 | -0.0145 [-0.0464, +0.0174] |
+    | `mw=0.9/4`, turn-1 look for 70% of 3.5 s | 0.5345 | +0.0240 [-0.0095, +0.0575] |
+    | `mw=0.9/4`, turn-1 look for 80% of 8 s | **0.5805** | **+0.0700 [+0.0360, +0.1040]** |
+
+    So knowing the reply better is worth nothing while the pairings' values are the greedy playouts', and the third run
+    of the 8 s look is the third to gain (+4.5, +4.2, +7.0 points; the two halves of this one +3.6 and +10.4, each
+    ±4.8). The time matters: 8 s beats 3.5 s by 4.6 ±2.6. Queued on the same previews: 8 s without the look, the look
+    with the flat memory, and the look with 16 s.
+  - The look in full games, against v1.3.1 (600 in Showdown's sim, 600 ms a move, closed sheets, no opponent memory):
+    305-295, 50.8% [46.8, 54.8]. So no harm, and no gain where the opponent is the engine itself with no history: the
+    gain above is against people's real picks. 38 decisions there ran past 5.6 s, 33 of them v1.3.1's (which side got
+    them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
+    it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
+    least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **regulars open the same way** (`op`, `human::Openings`, `opp_memory.js`'s `openings`; off by default). 74% of
+  v1.3's games were against a name and six met ten times or more, and the engine predicted their moves as a stranger's.
+  Now the memory keeps what each of their leads did on turn 1, with both lead pairs, for the last 60 games; on turn 1 the
+  human model's probabilities move toward that, first by the games with these leads of theirs (the model weighs 8
+  games), then by those with these leads of ours too (1.5). On 3,883 ladder games, each from the games before it, by the
+  six alone (the logs hold no names):
+
+  | | model alone | with the openings |
+  |---|---|---|
+  | each Pokémon's choice right | 37.6% | **52.8%** |
+  | its log loss | 1.721 | **1.368** |
+  | the whole first turn right | 13.1% | **34.2%** |
+
+  - It chooses better too. Our turn 1 against their real one (`offeval`, `op=1`, 300 ms, judged by playing on with the
+    quick player), so far 1,549 positions in two separate quarters: **+2.5 points [+1.3, +3.8]** and **+2.0 [+0.7,
+    +3.2]**, with fewer attacks into Protects (22.9% to 19.4%, 20.2% to 16.1%). That is a turn's gain in win chance per
+    game. The refit human model, the last thing to predict moves better, was flat in this test.
+  - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68). Later turns
+    repeat less: the same idea lifts turn 2 from 42.9% to 46.7% at best and later ones from 42.2% to 43.5%, by the
+    choices' counts against the model's expected ones. Not built yet.
+  - `op=2` also gives preview's turn-1 look those openings: against leads seen n times, their usual turn 1 with weight
+    0.9 n / (n + 1) and best play otherwise. Being checked: whether the look then knows better what leads are worth.
+  - An older memory file works but holds no openings: `node harness/opp_memory.js build` makes them from the game files.
 - Dec 22, **the next turn's game with only the pairs it needs** (`nash::solve_lazy`, double oracle: solve among a few
   choices, add each side's best reply to the other's mix, stop when neither gains more than 0.005). Both the turn-1
   look and the search's two-turn lookahead solve a one-sample matrix of ~28 by 28 reduced choices, and nearly all their

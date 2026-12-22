@@ -20,6 +20,8 @@
 //! in all and by the Pokémon's species.
 //! With LOGACTS_SIDES=FILE (lines "BATTLE_ID SIDE", SIDE 0 for p1), only those sides' choices: e.g. the ladder
 //! opponents' in our own games.
+//! With LOGACTS_DUMP=FILE, in --score mode also each choice as a JSON line: battle, turn, side, slot, species, the
+//! model's probability of each option, the options (move id or `switch:SPECIES`, target, Mega) and which was chosen.
 //! With --pairs, the data for the pair weights instead: for each side whose two Pokémon both chose, every legal
 //! pair of their options, as OUT_PREFIX.px (f32 rows: the log of the current model's (data/human_policy.json)
 //! probability of each, summed, then `human::PN` pair features) and OUT_PREFIX.pg (decision number, chosen).
@@ -92,6 +94,7 @@ fn main() {
     } else {
         (None, None)
     };
+    let mut dump = std::env::var("LOGACTS_DUMP").ok().map(|f| std::io::BufWriter::new(std::fs::File::create(f).unwrap()));
     let mut pair_decisions = 0i32;
     let (mut decisions, mut rows, mut unmatched, mut bad) = (0i32, 0u64, 0u64, 0u64);
     let mut miss: std::collections::BTreeMap<&'static str, u64> = Default::default();
@@ -126,6 +129,9 @@ fn main() {
         if b.ended {
             continue;
         }
+        // the player's earlier openings, where the record carries them (`oppOpenings`, with `oppOpeningsSide`)
+        let op = v.get("oppOpenings").map(vgc::search::human::Openings::from_json);
+        vgc::search::human::OPENINGS.with(|x| *x.borrow_mut() = v["oppOpeningsSide"].as_u64().map(|s| s as usize).zip(op));
         for s in 0..2usize {
             if let Some(so) = &sides_only {
                 if !so.contains(&(g.to_string(), s)) {
@@ -162,6 +168,25 @@ fn main() {
                 };
                 if score {
                     let q = hm.expect("data/human_policy.json").probs(b, p, &opts);
+                    if let Some(o) = dump.as_mut() {
+                        let names: Vec<serde_json::Value> = opts
+                            .iter()
+                            .map(|x| match *x {
+                                SlotChoice::Move { slot, target, mega, .. } => {
+                                    let id = if slot < 4 { dex().mv(m.moves[slot as usize]).id.clone() } else { "struggle".into() };
+                                    serde_json::json!([id, target, mega])
+                                }
+                                SlotChoice::Switch(i) => {
+                                    let sp = dex().sp(b.sides[s].mons[i as usize].base_species).id.clone();
+                                    serde_json::json!([format!("switch:{sp}"), 0, false])
+                                }
+                                SlotChoice::Pass => serde_json::json!(["pass", 0, false]),
+                            })
+                            .collect();
+                        let sp = &dex().sp(m.base_species).id;
+                        let row = serde_json::json!({"g": g, "turn": turn, "s": s, "k": k, "sp": sp, "q": q, "o": names, "c": c});
+                        writeln!(o, "{row}").unwrap();
+                    }
                     ll_sum -= (q[c].max(1e-12) as f64).ln();
                     ll_n += 1;
                     let am = (0..q.len()).max_by(|&x, &y| q[x].partial_cmp(&q[y]).unwrap()).unwrap();
