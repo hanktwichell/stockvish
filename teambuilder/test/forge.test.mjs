@@ -199,3 +199,20 @@ test('mean of two paired differences', () => {
 	const m = F.meanDiff([{ diff: 0.06, se: 0.03 }, { diff: 0.02, se: 0.04 }]);
 	assert.ok(Math.abs(m.diff - 0.04) < 1e-12 && Math.abs(m.se - 0.025) < 1e-12);
 });
+
+test('weighByRecords moves member swaps by the records and leaves other changes alone', () => {
+	const cs = [{ kind: 'member', from: 'Dragalge', to: 'Garchomp-Mega-Z', prior: 0.2, sig: 'a' }, { kind: 'member', from: 'Garchomp', to: 'Basculegion-F', prior: 0.2, sig: 'b' }, { kind: 'item', from: 'x', to: 'y', prior: 0.2, sig: 'c' }];
+	const w = F.weighByRecords(cs, { Garchomp: { rating: -0.1 }, Basculegion: { rating: 0.2 } }, 5);
+	assert.ok(Math.abs(w[0].prior - 0.2 * Math.exp(-0.5)) < 1e-12);
+	assert.ok(Math.abs(w[1].prior - 0.2 * Math.exp(1.5)) < 1e-12);
+	assert.equal(w[2].prior, 0.2);
+	assert.equal(cs[0].prior, 0.2);
+});
+
+test('held-out lists veto a team that is clearly worse on one set or worse on average', () => {
+	const d = (diff, se) => ({ n: 240, diff, se });
+	assert.equal(F.heldOutAgree([d(0.006, 0.033), d(0.01, 0.033), d(-0.092, 0.044)]).ok, false); // the Dec 22 Sneasler team
+	assert.equal(F.heldOutAgree([d(0.03, 0.033), d(-0.02, 0.033)]).ok, true);
+	assert.equal(F.heldOutAgree([d(0.01, 0.033), d(-0.02, 0.033)]).ok, false);
+	assert.equal(F.heldOutAgree([]).ok, true);
+});
