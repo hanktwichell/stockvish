@@ -1,0 +1,174 @@
+|t:|1797900009
+|gametype|doubles
+|player|p1|Stockvishy|266|1710
+|player|p2|Opponent|265|1696
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797900015
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797900032
+|detailschange|p2b: Heatran|Heatran-Mega, L50, F
+|-mega|p2b: Heatran|Heatran|Heatranite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Heat Wave|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|1
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Glimmora|109/160
+|faint|p1a: Ninetales
+|move|p1b: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|4/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797900035
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1797900047
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|102/207
+|move|p1b: Glimmora|Sludge Bomb|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-crit|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797900058
+|move|p1a: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|35/207
+|-unboost|p1a: Kingambit|spa|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p1b: Glimmora|Sludge Bomb|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797900059
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|4
+|
+|t:|1797900061
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|127/189
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797900065
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|17/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Glimmora|Power Gem|p2a: Basculegion
+|-damage|p2a: Basculegion|57/100
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Staraptor|87/189|[from] Recoil
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797900067
+|move|p2b: Farigiraf|Psychic|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p1a: Staraptor|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|49/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|74/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797900068
+|switch|p1b: Kingambit|Kingambit, L50, M|35/207
+|turn|7
+|
+|t:|1797900071
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1797900075
+|move|p2b: Farigiraf|Protect||[still]
+|-fail|p2b: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-crit|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Stockvishy
