@@ -51189,63 +51189,63 @@ Team preview: Arcanine-Hisui, Milotic, Raichu, Staraptor, Gholdengo, Kingambit
 
 The engine-backed play styles on the ladder with each of our teams: 964 games so far, aiming for about 250 per team × style pair (1500 per team). Each cell is wins-losses. A pair that loses 126 games before 250 is marked unviable and stops being played.
 
-| Team | greedy | lookahead | minimax | aggressive | cautious | erratic | All |
-|---|---|---|---|---|---|---|---|
-| Mega Floette Goodstuff | 1-3 | 3-1 | 3-1 | 3-0 | 0-3 | 3-0 | 13-8 |
-| Mega Froslass + Regieleki Aurora Veil | 1-2 | 3-1 | 3-0 | 2-2 | 2-1 | 2-0 | 13-6 |
-| Mega Gardevoir + Indeedee Trick Room | 3-1 | 3-1 | 2-0 | 5-1 | 2-0 | 2-2 | 17-5 |
-| Mega Gengar + Incineroar Perish Trap (Taoka) | 123-126 (unviable) | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 123-126 |
-| Mega Raichu-Y + Mega Salamence Offense | 5-0 | 6-0 | 4-1 | 3-1 | 1-1 | 0-3 | 19-6 |
-| Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 3-0 | 3-1 | 2-1 | 3-1 | 4-1 | 2-2 | 17-6 |
-| Mega Salamence + Kingambit + Arcanine-Hisui | 5-1 | 1-1 | 2-1 | 0-3 | 0-2 | 0-4 | 8-12 |
-| Mega Tyranitar Sand | 3-2 | 4-1 | 4-0 | 3-0 | 4-0 | 3-0 | 21-3 |
-| Recommended S (ladder Snow) | 130-120 | 120-94 | 3-3 | 5-0 | 1-4 | 3-0 | 262-221 |
-| Team A (run5 built-02) | 4-1 | 1-0 | 2-1 | 3-0 | 4-1 | 3-3 | 17-6 |
-| Team A-Volcarona (run6 built-04) | 4-2 | 3-2 | 7-1 | 4-1 | 2-0 | 2-3 | 22-9 |
-| Team B (run3 built-02) | 3-1 | 2-1 | 2-3 | 4-0 | 3-0 | 3-2 | 17-7 |
-| **All** | 285-259 | 149-103 | 34-12 | 35-9 | 23-13 | 23-19 | **549-415** |
+| Team | Version | greedy | lookahead | minimax | aggressive | cautious | erratic | All |
+|---|---|---|---|---|---|---|---|---|
+| Mega Floette Goodstuff | v1.2 | 1-3 | 3-1 | 3-1 | 3-0 | 0-3 | 3-0 | 13-8 |
+| Mega Froslass + Regieleki Aurora Veil | v1.2 | 1-2 | 3-1 | 3-0 | 2-2 | 2-1 | 2-0 | 13-6 |
+| Mega Gardevoir + Indeedee Trick Room | v1.2 | 3-1 | 3-1 | 2-0 | 5-1 | 2-0 | 2-2 | 17-5 |
+| Mega Gengar + Incineroar Perish Trap (Taoka) | v1.2 | 123-126 (unviable) | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 123-126 |
+| Mega Raichu-Y + Mega Salamence Offense | v1.2 | 5-0 | 6-0 | 4-1 | 3-1 | 1-1 | 0-3 | 19-6 |
+| Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | v1.2 | 3-0 | 3-1 | 2-1 | 3-1 | 4-1 | 2-2 | 17-6 |
+| Mega Salamence + Kingambit + Arcanine-Hisui | v1.2 | 5-1 | 1-1 | 2-1 | 0-3 | 0-2 | 0-4 | 8-12 |
+| Mega Tyranitar Sand | v1.2 | 3-2 | 4-1 | 4-0 | 3-0 | 4-0 | 3-0 | 21-3 |
+| Recommended S (ladder Snow) | v1.2 | 130-120 | 120-94 | 3-3 | 5-0 | 1-4 | 3-0 | 262-221 |
+| Team A (run5 built-02) | v1.2 | 4-1 | 1-0 | 2-1 | 3-0 | 4-1 | 3-3 | 17-6 |
+| Team A-Volcarona (run6 built-04) | v1.2 | 4-2 | 3-2 | 7-1 | 4-1 | 2-0 | 2-3 | 22-9 |
+| Team B (run3 built-02) | v1.2 | 3-1 | 2-1 | 2-3 | 4-0 | 3-0 | 3-2 | 17-7 |
+| **All** | v1.2 | 285-259 | 149-103 | 34-12 | 35-9 | 23-13 | 23-19 | **549-415** |
 
 ## Stockvish Dragonite v1.3: play styles
 
 The engine-backed play styles on the ladder with each of our teams: 3266 games so far, aiming for about 200 per team × style pair (1200 per team). Each cell is wins-losses. A pair that loses 101 games before 200 is marked unviable and stops being played. The Martyrs plays 100 per pair instead, unviable at 51 losses.
 
-| Team | greedy | lookahead | minimax | aggressive | cautious | erratic | All |
-|---|---|---|---|---|---|---|---|
-| Mega Floette Goodstuff | 102-98 | 97-103 | 104-96 | 109-91 | 98-102 | 102-98 | 612-588 |
-| Mega Floette + Mega Garchomp-Z (Dragapult) | 113-87 | 103-97 | 100-100 | 115-85 | 115-85 | 106-94 | 652-548 |
-| Recommended S (ladder Snow) | 104-96 | 93-102 (unviable) | 106-94 | 106-94 | 33-38 | 0-0 | 442-424 |
-| The Martyrs | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Team A (run5 built-02) | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Team B (run3 built-02) | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Team A-Volcarona (run6 built-04) | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Mega Froslass + Regieleki Aurora Veil | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Mega Gardevoir + Indeedee Trick Room | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Mega Raichu-Y + Mega Salamence Offense | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Mega Salamence + Kingambit + Arcanine-Hisui | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Mega Tyranitar Sand | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| Mega Gengar + Incineroar Perish Trap (Taoka) | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
-| **All** | 319-281 | 293-302 | 310-290 | 330-270 | 246-225 | 208-192 | **1706-1560** |
+| Team | Version | greedy | lookahead | minimax | aggressive | cautious | erratic | All |
+|---|---|---|---|---|---|---|---|---|
+| Mega Floette Goodstuff | v1.3 | 102-98 | 97-103 | 104-96 | 109-91 | 98-102 | 102-98 | 612-588 |
+| Mega Floette + Mega Garchomp-Z (Dragapult) | v1.3 | 113-87 | 103-97 | 100-100 | 115-85 | 115-85 | 106-94 | 652-548 |
+| Recommended S (ladder Snow) | v1.3 | 104-96 | 93-102 (unviable) | 106-94 | 106-94 | 33-38 | 0-0 | 442-424 |
+| The Martyrs | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Team A (run5 built-02) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Team B (run3 built-02) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Team A-Volcarona (run6 built-04) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Mega Froslass + Regieleki Aurora Veil | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Mega Gardevoir + Indeedee Trick Room | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Mega Raichu-Y + Mega Salamence Offense | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Mega Salamence + Kingambit + Arcanine-Hisui | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Mega Tyranitar Sand | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| Mega Gengar + Incineroar Perish Trap (Taoka) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
+| **All** | v1.3 | 319-281 | 293-302 | 310-290 | 330-270 | 246-225 | 208-192 | **1706-1560** |
 
 ## Pilot campaign
 
 The teambuilder's six play styles on the ladder with each of our teams: 567 games so far, aiming for about 250 per team × style pair (1500 per team). Each cell is wins-losses. A pair that loses 126 games before 250 is marked unviable and stops being played.
 
-| Team | greedy | lookahead | aggressive | cautious | minimax | erratic | All |
-|---|---|---|---|---|---|---|---|
-| Charizard-Y + Kingambit Psychic Terrain Tailwind | 0-0 | 0-1 | 0-1 | 1-0 | 0-1 | 0-0 | 1-3 |
-| Mega Floette Goodstuff | 1-3 | 0-4 | 1-4 | 1-5 | 1-3 | 3-5 | 7-24 |
-| Mega Froslass + Regieleki Aurora Veil | 2-4 | 5-2 | 2-4 | 0-2 | 3-2 | 2-3 | 14-17 |
-| Mega Gardevoir + Indeedee Trick Room | 1-3 | 2-4 | 3-4 | 1-2 | 2-3 | 2-4 | 11-20 |
-| Mega Raichu-Y + Mega Salamence Offense | 3-5 | 3-5 | 3-4 | 0-4 | 1-4 | 2-3 | 12-25 |
-| Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 0-3 | 2-2 | 0-5 | 0-4 | 4-5 | 2-3 | 8-22 |
-| Mega Salamence + Kingambit + Arcanine-Hisui | 2-3 | 2-1 | 1-5 | 1-3 | 2-5 | 1-8 | 9-25 |
-| Mega Tyranitar Sand | 4-6 | 4-1 | 0-4 | 1-4 | 2-2 | 5-4 | 16-21 |
-| Recommended S (ladder Snow) | 80-129 (unviable) | 1-4 | 2-3 | 1-5 | 2-3 | 2-5 | 88-149 |
-| Team A (run5 built-02) | 1-4 | 1-3 | 2-5 | 2-4 | 3-6 | 0-1 | 9-23 |
-| Team A-Volcarona (run6 built-04) | 5-2 | 3-0 | 5-1 | 2-4 | 1-4 | 2-3 | 18-14 |
-| Team B (run3 built-02) | 2-4 | 0-7 | 1-5 | 1-3 | 0-4 | 1-3 | 5-26 |
-| **All** | 101-166 | 23-34 | 20-45 | 11-40 | 21-42 | 22-42 | **198-369** |
+| Team | Version | greedy | lookahead | aggressive | cautious | minimax | erratic | All |
+|---|---|---|---|---|---|---|---|---|
+| Charizard-Y + Kingambit Psychic Terrain Tailwind | pilots | 0-0 | 0-1 | 0-1 | 1-0 | 0-1 | 0-0 | 1-3 |
+| Mega Floette Goodstuff | pilots | 1-3 | 0-4 | 1-4 | 1-5 | 1-3 | 3-5 | 7-24 |
+| Mega Froslass + Regieleki Aurora Veil | pilots | 2-4 | 5-2 | 2-4 | 0-2 | 3-2 | 2-3 | 14-17 |
+| Mega Gardevoir + Indeedee Trick Room | pilots | 1-3 | 2-4 | 3-4 | 1-2 | 2-3 | 2-4 | 11-20 |
+| Mega Raichu-Y + Mega Salamence Offense | pilots | 3-5 | 3-5 | 3-4 | 0-4 | 1-4 | 2-3 | 12-25 |
+| Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | pilots | 0-3 | 2-2 | 0-5 | 0-4 | 4-5 | 2-3 | 8-22 |
+| Mega Salamence + Kingambit + Arcanine-Hisui | pilots | 2-3 | 2-1 | 1-5 | 1-3 | 2-5 | 1-8 | 9-25 |
+| Mega Tyranitar Sand | pilots | 4-6 | 4-1 | 0-4 | 1-4 | 2-2 | 5-4 | 16-21 |
+| Recommended S (ladder Snow) | pilots | 80-129 (unviable) | 1-4 | 2-3 | 1-5 | 2-3 | 2-5 | 88-149 |
+| Team A (run5 built-02) | pilots | 1-4 | 1-3 | 2-5 | 2-4 | 3-6 | 0-1 | 9-23 |
+| Team A-Volcarona (run6 built-04) | pilots | 5-2 | 3-0 | 5-1 | 2-4 | 1-4 | 2-3 | 18-14 |
+| Team B (run3 built-02) | pilots | 2-4 | 0-7 | 1-5 | 1-3 | 0-4 | 1-3 | 5-26 |
+| **All** | pilots | 101-166 | 23-34 | 20-45 | 11-40 | 21-42 | 22-42 | **198-369** |
 
 ## Our teams
 
