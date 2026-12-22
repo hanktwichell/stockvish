@@ -1,0 +1,111 @@
+|t:|1797919305
+|gametype|doubles
+|player|p1|Opponent|dawn|1510
+|player|p2|Stockvishy|266|1542
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797919322
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797919329
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Sneasler|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p2a: Staraptor|Final Gambit|p1b: Metagross
+|-damage|p1b: Metagross|0 fnt
+|faint|p2a: Staraptor
+|faint|p1b: Metagross
+|
+|upkeep
+|
+|t:|1797919334
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797919346
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|41/100
+|-damage|p1b: Rillaboom|0 fnt
+|-status|p1a: Sneasler|frz
+|faint|p1b: Rillaboom
+|cant|p1a: Sneasler|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|47/100 frz|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919360
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1797919368
+|move|p2a: Froslass|Blizzard|p1b: Tyranitar|[spread] p1a
+|-miss|p2a: Froslass|p1b: Tyranitar
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Whimsicott|Moonblast|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|75/100
+|move|p1b: Tyranitar|Rock Slide|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|3/147
+|-damage|p2b: Whimsicott|97/167
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Froslass|0 fnt|[from] Sandstorm
+|-damage|p2b: Whimsicott|87/167|[from] Sandstorm
+|faint|p2a: Froslass
+|-heal|p2b: Whimsicott|97/167|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|81/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797919384
+|move|p2b: Whimsicott|Moonblast|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|58/100
+|move|p1b: Tyranitar|Ice Punch|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|Opponent
