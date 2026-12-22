@@ -137,6 +137,19 @@ All of the confirmed gain held on the 47 lists at both strengths, and most of it
 | Hand work | five rounds chosen by hand | none |
 | Starting point | 52 starting teams, including the Dragon Pulse line from the earlier single-Mega search | Floette Goodstuff only |
 
+## Independent re-test (Dec 22)
+
+Run after the merge, on seeds the search never used (`results/engine/forge-check-*`; the ladder row for the other two teams is `ladder-repeat-floettes`, same seed and games).
+
+| | forge (Kingambit) | `garchomp-z-floette` | Floette Goodstuff |
+|---|---|---|---|
+| 47 lists, search:20, seed 7301 (940) | 67.8 ± 1.5 | 69.6 ± 1.5 | 65.1 ± 1.6 |
+| Finals above, search:20 (940) | 69.9 ± 1.5 | 68.7 ± 1.5 | 62.1 ± 1.6 |
+| Both together (1880) | 68.9 ± 1.1 | 69.2 ± 1.1 | 63.6 ± 1.1 |
+| `ladder-repeat`, strong, seed 11 (500) | 52.2 ± 2.2 | 52.4 ± 2.2 | 46.4 ± 2.2 |
+
+The gain over the seed is about 5 points on both kinds of list, not the 8 of the first finals. The forge's team and the two-Mega team are level everywhere except in single matchups.
+
 ## Verdict
 
 **On the 47 fit lists, the forge did as well or better with about a third of the games.**
