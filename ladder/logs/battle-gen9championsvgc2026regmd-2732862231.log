@@ -1,0 +1,159 @@
+|t:|1797950755
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1471
+|player|p2|Stockvishy|266|1646
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797950767
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Charizard|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797950790
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Sneasler|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|182/202
+|move|p2a: Gengar|Sludge Bomb|p1b: Charizard
+|-damage|p1b: Charizard|37/100
+|-status|p1b: Charizard|psn
+|move|p1b: Charizard|Weather Ball|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|cant|p2b: Incineroar|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Charizard|24/100 psn|[from] psn
+|upkeep
+|
+|t:|1797950792
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|2
+|
+|t:|1797950813
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|98/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Charizard|Weather Ball|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Politoed|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|7/100
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Charizard|12/100 psn|[from] psn
+|upkeep
+|
+|t:|1797950813
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|turn|3
+|
+|t:|1797950836
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p2a: Politoed|Weather Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|14/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797950850
+|move|p1a: Sneasler|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|29/197
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|-damage|p1b: Rillaboom|67/100|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|73/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|41/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|53/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797950851
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|12/100 psn
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|5
+|
+|t:|1797950862
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Charizard|Weather Ball|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|79/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|65/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|77/197|[from] item: Leftovers
+|-damage|p1a: Charizard|0 fnt|[from] psn
+|faint|p1a: Charizard
+|upkeep
+|
+|t:|1797950863
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1797950875
+|move|p1a: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Opponent

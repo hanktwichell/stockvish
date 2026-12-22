@@ -1,0 +1,72 @@
+|t:|1797950892
+|gametype|doubles
+|player|p1|Opponent|266|1444
+|player|p2|Stockvishy|266|1563
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797950934
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|1
+|
+|t:|1797950952
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|82/100
+|cant|p1a: Raichu|flinch
+|move|p2b: Gholdengo|Make It Rain|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-supereffective|p1b: Glimmora|1
+|-damage|p1a: Raichu|33/100
+|-damage|p1b: Glimmora|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Glimmora
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797950956
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1797950968
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|79/137
+|move|p2b: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
