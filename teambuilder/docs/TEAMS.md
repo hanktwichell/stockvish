@@ -511,6 +511,18 @@ These have good Engine results but little or no ladder record as our own teams, 
 
 It matches the two-Mega team overall without that team's worst matchup. In one later run of 470 games it scored 68.7 against the two-Mega team's 74.7, so treat "level" as the most it has shown.
 
+**Mega Froslass / Mega Staraptor / Heatran / Rillaboom / Basculegion / Kingambit** — `meta/top-cuts/t16-froslass-heatran-rillaboo.txt`. **The best of the candidates, and approved by the owner for a ladder trial after the qualifier.** It won MetaVGC Arena 6 (Dec 5). It is the player's team, not ours; the stat points are filled in from usage because tournament lists don't show them.
+
+It came out of a test of 50 real top-8 teams ([FORGE.md](FORGE.md), "Real top-cut teams as seeds"). At full strength, against 44 lists not used to pick it (424 games each, ±2.3):
+
+| Team | Overall | Ladder opponents | December lists |
+|---|---|---|---|
+| **Froslass / Staraptor** (`t16`) | **65.3** | 61.4 | 70.2 |
+| Salamence / Heatran / Sneasler / Kingambit / Rillaboom / Basculegion (`t09`, 3rd at MetaVGC Arena 7) | 63.0 | 55.5 | 72.3 |
+| Staraptor / Sylveon, Chandelure | 57.1 | 55.5 | 59.0 |
+
+On the ladder, opponents with the Froslass / Staraptor six have beaten our bot 37-26. The simulator has overrated a team before, so the trial decides.
+
 **Mega Staraptor / Sylveon / Kingambit / Basculegion / Primarina** — `meta/ladder-hold/r35-*.txt` (Chandelure) and `r26-*.txt` (Dragalge). These are ladder opponents' teams, not ours. All their spreads are guesses and about a third of their items and moves come from usage data.
 - **Engine:** 76.6 ± 2.0 and 74.7 ± 2.0 on all 47 lists, against 74.7 for the two-Mega team in the same run (`results/engine/ladder-seeds-confirm.md`). They were picked from a 94-game screen of 65 teams (52 rebuilt ladder teams and 13 of ours), then re-tested on a new seed.
 - **Ladder, against our accounts:** the Dragalge version is 28-13, where the ratings predicted about 21 wins. The Chandelure version is 12-24, where they predicted about 14. So the ladder leans in favor of the first and says nothing special about the second.
