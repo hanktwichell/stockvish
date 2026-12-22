@@ -1,0 +1,164 @@
+|t:|1797947875
+|gametype|doubles
+|player|p1|Stockvishy|266|1676
+|player|p2|Opponent|2|1690
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797947880
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797947901
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1797947904
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|2
+|
+|t:|1797947923
+|move|p1b: Sneasler|Close Combat|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Raichu
+|move|p2a: Gholdengo|Make It Rain|p1a: Incineroar|[spread] p1b
+|-miss|p2a: Gholdengo|p1a: Incineroar
+|-damage|p1b: Sneasler|14/187
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|move|p1a: Incineroar|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1a: Incineroar|116/172|[from] Recoil
+|
+|-heal|p1b: Sneasler|25/187|[from] Grassy Terrain
+|-heal|p1a: Incineroar|126/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797947924
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1797947933
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|
+|t:|1797947934
+|switch|p1b: Incineroar|Incineroar, L50, F|126/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|4
+|
+|t:|1797947939
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|86/100
+|move|p2a: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|44/172
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|87/172|[from] item: Sitrus Berry
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Incineroar|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Incineroar|28/172|[from] Recoil
+|
+|-heal|p1b: Incineroar|38/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797947942
+|move|p2a: Staraptor|Brave Bird|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2a: Staraptor|93/100|[from] Recoil
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|8/100
+|-damage|p1a: Rillaboom|151/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|163/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797947944
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797947946
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|37/204
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|
+|win|Stockvishy
