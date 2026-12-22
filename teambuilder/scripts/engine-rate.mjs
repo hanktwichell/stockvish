@@ -6,6 +6,8 @@
 // Build the binary first: cd engine && cargo build --release (ENGINE_BIN defaults to
 // engine/target/release/teameval). `games` is per team; the Engine draws a random list for each pair of games, so
 // some lists can get none. Every team meets the same draw.
+//   --opp human                        the lists' pilot, when it is not --player
+//   --leads meta/ladder-field/previews.json   the lists pick their four as the real teams did (Engine's leads=)
 //   --weights meta/ladder-field/weights.json   give each list a fixed number of games by its share instead (at least
 //        one pair each, so the total can end a little above --games) and report the share-weighted win rate. Finished
 //        lists are kept in <out>.parts/, so the same command resumes a stopped run.
@@ -37,7 +39,8 @@ const OUT = path.resolve(ROOT, args.out);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const W = args.weights ? JSON.parse(fs.readFileSync(path.resolve(ROOT, args.weights), 'utf8')).weights : null;
 if (W) { for (const o of opp) if (!(W[o] > 0)) throw new Error(`no weight for list ${o}`); }
-const cmd = [path.join(tmp, 'teams.txt'), path.join(tmp, 'lists.txt'), `games=${GAMES}`, `threads=${THREADS}`, `player=${PLAYER}`, `seed=${SEED}`, `matrix=${OUT}.tsv`];
+const EXTRA = [...(args.opp ? [`opp=${args.opp}`] : []), ...(args.leads ? [`leads=${path.resolve(ROOT, args.leads)}`] : [])];
+const cmd = [path.join(tmp, 'teams.txt'), path.join(tmp, 'lists.txt'), `games=${GAMES}`, `threads=${THREADS}`, `player=${PLAYER}`, `seed=${SEED}`, `matrix=${OUT}.tsv`, ...EXTRA];
 const t0 = Date.now();
 let stdout = '';
 if (!W) {
@@ -48,7 +51,7 @@ if (!W) {
 	const total = opp.reduce((s, o) => s + W[o], 0), parts = `${OUT}.parts`;
 	fs.mkdirSync(parts, { recursive: true });
 	const oppFiles = sets.flatMap(s => files(`meta/${s}`));
-	const plan = fs.readFileSync(path.join(tmp, 'teams.txt'), 'utf8') + JSON.stringify({ PLAYER, SEED });
+	const plan = fs.readFileSync(path.join(tmp, 'teams.txt'), 'utf8') + JSON.stringify({ PLAYER, SEED, ...(EXTRA.length && { EXTRA }) });
 	const planFile = path.join(parts, 'plan.txt');
 	if (fs.existsSync(planFile) && fs.readFileSync(planFile, 'utf8') !== plan) throw new Error(`${parts} is from a run with other teams, player or seed`);
 	fs.writeFileSync(planFile, plan);
@@ -60,7 +63,7 @@ if (!W) {
 		for (let j; (j = queue.shift());) {
 			const list = path.join(tmp, `list-${j.i}.txt`), out = path.join(tmp, `part-${j.i}.tsv`);
 			bundle([oppFiles[j.i]], list);
-			await run(BIN, [path.join(tmp, 'teams.txt'), list, `games=${j.n}`, 'threads=1', `player=${PLAYER}`, `seed=${SEED * 1000 + j.i}`, `matrix=${out}`], { cwd: ENGINE_DIR, maxBuffer: 1 << 26 });
+			await run(BIN, [path.join(tmp, 'teams.txt'), list, `games=${j.n}`, 'threads=1', `player=${PLAYER}`, `seed=${SEED * 1000 + j.i}`, `matrix=${out}`, ...EXTRA], { cwd: ENGINE_DIR, maxBuffer: 1 << 26 });
 			fs.copyFileSync(out, `${partOf(j)}.tmp`);
 			fs.renameSync(`${partOf(j)}.tmp`, partOf(j));
 		}
@@ -82,9 +85,9 @@ const rows = L.slice(1).map(r => {
 	const bySet = Object.fromEntries(sets.map(s => { const ids = new Set(files(`meta/${s}`).map(f => path.basename(f, '.txt'))); const cc = c.filter((_, i) => ids.has(lists[i])); const ww = cc.reduce((a, x) => a + x[0], 0), nn = cc.reduce((a, x) => a + x[1], 0); return [s, +(100 * ww / nn).toFixed(1)]; }));
 	return { id: r[0], wr: +(100 * p).toFixed(1), sd: +(100 * se).toFixed(1), games: n, bySet, per: Object.fromEntries(lists.map((l, i) => [l, r[i + 1]])) };
 }).sort((a, b) => b.wr - a.wr);
-const meta = { player: PLAYER, games: GAMES, seed: SEED, ...(W && { weights: args.weights }), against: sets, candidates: cand, seconds: Math.round((Date.now() - t0) / 1000), engineStdout: stdout.trim().split('\n').slice(-20) };
+const meta = { player: PLAYER, games: GAMES, seed: SEED, ...(EXTRA.length && { extra: EXTRA.map(x => x.replace(`${ROOT}/`, '')) }), ...(W && { weights: args.weights }), against: sets, candidates: cand, seconds: Math.round((Date.now() - t0) / 1000), engineStdout: stdout.trim().split('\n').slice(-20) };
 fs.writeFileSync(`${OUT}.json`, JSON.stringify({ ...meta, rows }, null, 1) + '\n');
-const md = [`# Engine rating: ${path.basename(OUT)}`, '', `Engine simulator, \`player=${PLAYER}\` on both sides, closed sheets, ${rows[0].games} games per team over ${lists.length} lists (${sets.join(' + ')}), seed ${SEED}.${W ? ` Win rates are weighted by each list's share (${args.weights}); the per-set columns are not.` : ''}`, '',
+const md = [`# Engine rating: ${path.basename(OUT)}`, '', `Engine simulator, \`player=${PLAYER}\` ${args.opp ? `against \`${args.opp}\`` : 'on both sides'}${args.leads ? `, lists open as in ${args.leads}` : ''}, closed sheets, ${rows[0].games} games per team over ${lists.length} lists (${sets.join(' + ')}), seed ${SEED}.${W ? ` Win rates are weighted by each list's share (${args.weights}); the per-set columns are not.` : ''}`, '',
 	`| Team | Win rate | ± | ${sets.join(' | ')} |`, `|---|---|---|${sets.map(() => '---').join('|')}|`,
 	...rows.map(r => `| ${r.id} | ${r.wr} | ${r.sd} | ${sets.map(s => r.bySet[s]).join(' | ')} |`), ''];
 fs.writeFileSync(`${OUT}.md`, md.join('\n'));
