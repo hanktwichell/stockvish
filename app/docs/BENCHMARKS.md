@@ -304,6 +304,46 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 
 **In real matches it can't be seen yet.** Among real teams the measured gains of their own sets only spread by 1.9 points, and 3,337 matches are too few for that: +1.25 log-odds per unit (-4.2 to +7.8), where the games would predict about 3.
 
+## Guessing a closed team's sets
+
+**The idea.** A Pokémon's set depends on its team: Regidrago beside Dondozo isn't the Regidrago beside Charizard. The app counted every team the same. Now a team counts e^2.5 (about 12) times as much for each Pokémon more it shares with the one asked about (`src/data/teams.ts`). It guesses from 10,671 whole Reg M-D teams: 1,322 tournament lists and the Engine project's 9,349 open-sheet ladder teams, collected up to 20 December 08:38 (10,302 different; `scripts/fetch-teams.ts`).
+
+**Against whole real teams.** 812 different teams from 900 public Bo3 battles played after that, 370 of them with six Pokémon no collected team has. Share guessed right from the six Pokémon alone:
+
+| Guess | Moves | Item | Whole set | Nature |
+|---|---|---|---|---|
+| All teams: before | 78.5% | 64.4% | 37.2% | 58.9% |
+| All teams: by team (used) | **85.7%** | **77.2%** | **53.8%** | **75.2%** |
+| New sixes: before | 73.2% | 58.7% | 28.6% | 53.2% |
+| New sixes: by team (used) | **78.0%** | **65.5%** | **35.7%** | **62.8%** |
+
+It stays ahead once something was seen: with two moves and the item known, the whole set is right 77% of the time, 66% before (first 320 teams).
+
+**Against our own ladder games.** The average log-probability of what opposing Pokémon showed on 21-22 December, every opposing team counted once (415 sixes, 1,859 moves and 681 items). The weights were chosen on 20 December's games:
+
+| Guess from | Moves | Items | Moves, new sixes | Items, new sixes |
+|---|---|---|---|---|
+| Lists and borrowed stats (before) | -0.489 | -1.023 | -0.536 | -1.112 |
+| The Engine's `data/usage.json` | -0.508 | -0.978 | -0.563 | -1.043 |
+| Lists and ladder teams, all counted the same | -0.434 | -0.974 | -0.480 | -1.036 |
+| **Lists and ladder teams, by shared Pokémon (used)** | **-0.373** | **-0.786** | **-0.451** | **-0.940** |
+
+- The gain over before is 0.110 for moves (95%: 0.082 to 0.140) and 0.237 for items (0.179 to 0.297), leaving out whole teams at random. It's 0.115 and 0.244 against opponents rated 1300+.
+- So the Engine's usage file alone is no better than what the app had: a little better for items, worse for moves. The ladder teams it was made from are what helps, and knowing the teammates helps most.
+- What the opponent's *other* Pokémon showed adds nothing worth having once the six are known (+0.01 for items, none for moves).
+
+**With the Rust engine.** Its `best` op fills unseen sets by itself. The app now gives it four drawn teams as open sheets instead, a quarter of the time each, and averages the answers. Three checks:
+
+| Check | Its own guesses | Four drawn teams | Difference (95%) |
+|---|---|---|---|
+| Points given up a move, 191 positions from those battles | 1.80 | **1.08** | 0.73 fewer (0.15 to 1.41) |
+| The two played against each other, 414 games | 46.9% | **53.1%** | 53.1% is 49.3 to 57.2 |
+| Whole-turn agreement with the winners, 391 positions | **15.3%** | 14.3% | 1.0 less (1.5 more to 3.7 less) |
+
+- *Points given up* asks the same engine, knowing the real sets and which four came and with four times as long, what the chosen play was worth. Knowing the open sheet gives up 1.32, so drawn teams do about as well as the sheet. Teams drawn the old way gave up 1.41.
+- *The games* are Showdown's own simulator: closed sheets, 0.4 s a move, real teams from those battles, each matchup played from both sides, with the same team preview for both. No illegal choices. It was ahead 56.7% after 194 games and the planned number was played anyway: a small gain is likely, not certain.
+- *Agreement* is level within the noise. Most of these players are rated under 1450, and closed guesses always agreed a little more with people than open sheets do.
+
 ## Team Finder: does it find strong teams?
 
 *These are the measurements behind the finder before it used quick games and tournament records (previous section).*

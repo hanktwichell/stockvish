@@ -17,6 +17,9 @@ import { createBattle, type ConcreteMon } from './state.ts';
 import { jointActions, describeAction } from './choices.ts';
 import type { Board, MonBoard } from './types.ts';
 
+/** What the engine is asked: `best`'s and `policy`'s message without the op. */
+export type EngineQuestion = Pick<EnginePosition, 'log' | 'request' | 'teams' | 'sheets'>;
+
 export interface EnginePosition {
   /** Protocol lines as player 1 (you) saw them. */
   log: string;

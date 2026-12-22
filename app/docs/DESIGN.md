@@ -55,6 +55,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 - **Elements:** `#format`, `#my-paste`, `#my-saved`, `#opp-paste`, `#opp-team details pre`, `input[name=sheets]`, `[data-tab=battle]`, `#import-card`, `#replay-source`, `#replay-load`, `#turn`, `#board-card`, `#share-position`, `#share-status`.
 - **localStorage:** `vgc.savedTeams`, `vgc.oppNotes`, `vgc.format`. **Links:** `#pos=`, `#game=`.
 - **Engine replies** may carry `engine` (`native` or `wasm`), `threads` and `ms`; the line under a result names what answered. The browser's replies have none of them.
+- **`share`** on a `best` question (0.25) says it is one of several that make up one search, so `ms` is that share of the usual time.
 - **`VGC_THREADS`** (1 to 64) sets the worker threads of Stockvish's own search. The default is one fewer than the cores, at most 16.
 - **Data files** the server reads live under `src/` or `web/`, the folders its packager copies.
 - **Offline:** Smogon's file lists are refreshed daily. With no network the saved ones are used however old, months never saved are skipped, and the network isn't tried again for a minute.
@@ -106,6 +107,16 @@ The Team Finder shows the Teams project's work next to the engine's own (`src/da
 - **"Use as opponent" on an event team** sets closed sheets with those six species and passes each Mega's stone (the Mega forme's `requiredItem`) to set inference as a known item. Without it, a two-Mega team such as Tyranitar + Staraptor would get whatever item usage favours.
 - **Read-only, and optional.** The app reads `../teambuilder` (or `VGC_TEAMBUILDER_DIR`) when it exists and shows nothing otherwise. The web build bakes the data into `site/data/curated/` at build time, so rebuild the site when the Teams project adds events.
 
+## Guessing closed teams
+
+A closed opponent's sets come from whole teams people played (`src/data/teams/<format>.json`, `src/data/teams.ts`), not from each Pokémon's usage:
+
+- **Teams like theirs count most:** each Pokémon a team shares multiplies its weight by e^2.5. All teams together still count like 100 that share two others, so an unusual six falls back to what's common.
+- **Whole sets, never mixed ones.** The likeliest set is the real one with the most in common with the rest, and the search's other worlds draw real sets by weight. Averages of moves that nobody runs together are gone.
+- **What was seen stays**, and sets without it count 1/50 for each thing missing. No item is used twice.
+- `KnownInfo.team` turns it on: the closed-sheet search, preview, likely sets, replay import and reviews pass the six. The Team Finder doesn't; its metagame uses real lists already.
+- The file holds teams only, no players or ratings. It adds about 0.2 MB to the browser's download for Reg M-D. Regulations without a file guess from usage as before.
+
 ## Two engines: Stockvish and the Engine project's simulator
 
 For Champions regulations, an **Engine** selector in the top bar switches **Best move**, **Team preview** and the **game and player reviews** between the Engine project's simulator (the default, since it agrees with strong players more often: [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)) and Stockvish's own search. The Engine project's simulator is Rust compiled to WebAssembly (`engine/`). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
@@ -120,6 +131,8 @@ For Champions regulations, an **Engine** selector in the top bar switches **Best
 - **Labels.** The Engine answers with Showdown choice strings. The endpoint also returns our labels for every legal joint choice, keyed by a canonical spelling ("move 1 mega, move 1 2" = "move 1 2 mega"), so its answer is shown in the app's own words, with the "Why this play" lines.
 
 Its card ranks a replay's actual play the same way the TS card does. The benchmark runs the same worker in Node (`scripts/rust-host.cjs`, `src/engine/rust-host.ts`, `npm run benchmark -- --engine rust`), so both engines are scored on identical positions.
+
+**Closed sheets: several open guesses.** The engine has its own guesses for unseen sets, but takes each item and move apart and doesn't look at the teammates. So the app draws four whole teams for the opponent (`guessedBoards()`, from the teams most like theirs, keeping everything revealed), asks `best` about each as if it were their open sheet, with a quarter of the time each, and averages the mixes and win chances (`closedGuesses()`, `mergeAnswers()`; the page's `askBest()`). It gives up about as little as with the real sheet in hand, and won 53.1% of 414 games against the engine's own guesses ([BENCHMARKS.md](BENCHMARKS.md#guessing-a-closed-teams-sets)). Reviews and puzzles do the same. Each of those messages carries `share` (0.25), so the desktop app can tell it's part of one search. Team preview still uses the engine's own guesses.
 
 **Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). The two searches run at once in two workers (the page keeps worker slots for this), so preview takes about as long as one search.
 
@@ -410,6 +423,8 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 ## Testing
 
 - `npm test` runs four tests:
+  - `test/lists.ts`: tournament lists, tuned sets, and sets guessed from teams alike.
+  - `test/closed.ts`: drawn teams for closed sheets, and the engine's answers for them as one.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.

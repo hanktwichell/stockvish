@@ -15,7 +15,7 @@ import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
-import type { RustEngine } from './engine/rust-search.ts';
+import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
 import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
@@ -143,7 +143,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     }
     return send(200, {
       popular, all,
-      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom, lists: usage.lists } : null,
+      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom, lists: usage.lists, teams: usage.teams && { lists: usage.teams.lists, ladder: usage.teams.ladder, latest: usage.teams.latest } } : null,
     });
   }
   if (method === 'GET' && p === '/api/curated') {
@@ -173,7 +173,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
         const f = await factoryFor(body.format);
     const used = new Set<string>();
     const sets = (body.species as string[]).map((name, i) => {
-      const set = f.likelySet(name, body.known?.[i] || {}, used);
+      const set = f.likelySet(name, { ...body.known?.[i], team: body.species }, used);
       if (set.item) used.add(toID(set.item));
       return set;
     });
@@ -201,9 +201,9 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const mine: PokemonSet[] = body.myTeam;
     let theirs: PokemonSet[] = body.oppTeam;
     if (body.sheets === 'closed') {
-      const used = new Set<string>();
+      const used = new Set<string>(), team = theirs.map(s => s.species);
       theirs = theirs.map(s => {
-        const set = f.likelySet(s.species, {}, used);
+        const set = f.likelySet(s.species, { team }, used);
         if (set.item) used.add(toID(set.item));
         return set;
       });
@@ -278,8 +278,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/engine-position') {
     // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
     const board: Board = body.board;
-    return send(200, positionLog(board, await factoryFor(board.formatId)));
+    const f = await factoryFor(board.formatId);
+    return send(200, { ...positionLog(board, f), guesses: closedGuesses(board, f) });
   }
+  // The engine's answers for each guess at a closed team, as one.
+  if (method === 'POST' && p === '/api/engine-merge') return send(200, mergeAnswers(body.answers || []));
   if (method === 'POST' && p === '/api/turn-options') {
     // Every legal play for both sides (analysis board).
     const board: Board = body.board;
