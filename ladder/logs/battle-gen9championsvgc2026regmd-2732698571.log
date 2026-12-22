@@ -1,0 +1,138 @@
+|t:|1797915374
+|gametype|doubles
+|player|p1|Opponent|265|1647
+|player|p2|Stockvishy|266|1686
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797915380
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kommo-o|Kommo-o, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797915403
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|91/100
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|33/160
+|-status|p2a: Glimmora|par
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|5/100
+|
+|-heal|p1b: Raichu|11/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|43/160 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797915423
+|move|p1a: Rillaboom|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|98/137
+|cant|p2b: Raichu|flinch
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|-heal|p2b: Raichu|106/137|[from] Grassy Terrain
+|-heal|p1b: Raichu|18/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797915427
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|3
+|
+|t:|1797915431
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Raichu|Zap Cannon|p1b: Raichu
+|-resisted|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Rillaboom|Wood Hammer|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|66/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|103/150|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|86/100|[from] Recoil
+|
+|-heal|p2a: Raichu|114/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|92/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|112/150|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797915432
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797915434
+|move|p2a: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Rillaboom|73/100|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1797915434
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1a: Kommo-o|Kommo-o, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kommo-o|atk|1
+|turn|5
+|
+|t:|1797915438
+|move|p2a: Staraptor|Brave Bird|p1a: Kommo-o
+|-supereffective|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|1/100
+|-damage|p2a: Staraptor|137/189|[from] Recoil
+|move|p1a: Kommo-o|Clanging Scales|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Staraptor|40/189
+|-damage|p2b: Ceruledge|90/150
+|-unboost|p1a: Kommo-o|def|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kommo-o
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|0 fnt
+|-heal|p2b: Ceruledge|91/150|[from] drain|[of] p1a: Kommo-o
+|faint|p1a: Kommo-o
+|
+|win|Stockvishy

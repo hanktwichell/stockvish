@@ -1,0 +1,206 @@
+|t:|1797915635
+|gametype|doubles
+|player|p1|Opponent|265|1735
+|player|p2|Stockvishy|266|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797915641
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797915669
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|92/100
+|cant|p1a: Rillaboom|flinch
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|45/137
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|44/100
+|-damage|p1b: Raichu|56/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|53/137|[from] Grassy Terrain
+|-heal|p1b: Raichu|62/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797915690
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Rillaboom|Grassy Glide|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|182/207
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|44/150
+|-status|p2a: Ninetales|par
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|4/100
+|-damage|p1b: Raichu|17/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Raichu|23/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|10/100|[from] Grassy Terrain
+|-heal|p2a: Ninetales|53/150 par|[from] Grassy Terrain
+|-heal|p2b: Kingambit|194/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797915707
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|15/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|206/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797915709
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797915715
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|23/100
+|move|p2a: Glimmora|Power Gem|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|50/100y
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|56/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|62/100|[from] item: Leftovers
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797915716
+|switch|p1a: Rillaboom|Rillaboom, L50, F|15/100
+|turn|5
+|
+|t:|1797915720
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Rillaboom|3/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Kingambit|110/207
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|9/100
+|
+|-weather|none
+|-heal|p1a: Rillaboom|9/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|15/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|21/100|[from] item: Leftovers
+|-heal|p2b: Kingambit|122/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797915722
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|46/100
+|
+|upkeep
+|
+|t:|1797915723
+|switch|p1b: Rillaboom|Rillaboom, L50, F|9/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|7
+|
+|t:|1797915726
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Rillaboom|0 fnt|[from] Spiky Shield|[of] p2a: Glimmora
+|faint|p1b: Rillaboom
+|move|p1a: Heatran|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-heal|p1a: Heatran|53/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|134/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797915729
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|53/137
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2b: Raichu|61/137|[from] Grassy Terrain
+|-heal|p1a: Heatran|59/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797915732
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2b: Raichu|69/137|[from] Grassy Terrain
+|-heal|p1a: Heatran|65/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797915735
+|move|p2b: Raichu|Focus Blast|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy
