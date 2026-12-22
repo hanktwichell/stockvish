@@ -415,9 +415,11 @@ app.whenReady().then(async () => {
   engine = new EngineService({ binary: path.join(BIN, exe), wasmDir: path.join(PAYLOAD, 'engine-wasm'), wasmHost: path.join(PAYLOAD, 'app', 'scripts', 'rust-host.cjs') }, () => settings.value, log);
   openMain();
   applySettings();
-  win.loadURL(`${ORIGIN}/desktop/loading`);
+  const loading = win.loadURL(`${ORIGIN}/desktop/loading`).catch(e => log(e.message));
   const { url, token } = await engineEndpoint();
   await launchServer({ VGC_ENGINE_DIST: path.join(PAYLOAD, 'engine-bridge'), STOCKVISH_ENGINE_URL: url, STOCKVISH_ENGINE_TOKEN: token });
+  // Not before the loading page is done: Electron would report its interrupted load as a failure of this one.
+  await loading;
   if (!win) return;
   await win.loadURL(`${ORIGIN}/`);
   openArguments(process.argv);
