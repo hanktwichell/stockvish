@@ -1,0 +1,168 @@
+|t:|1797899870
+|gametype|doubles
+|player|p1|Stockvishy|266|1594
+|player|p2|Opponent|265|1750
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797899875
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1797899903
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Heatran|Earth Power|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|move|p1b: Glimmora|Sludge Bomb|p2b: Staraptor
+|-damage|p2b: Staraptor|50/100g
+|-status|p2b: Staraptor|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Staraptor|38/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797899913
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p2a: Heatran|Power Gem|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|52/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|89/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Staraptor|26/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797899915
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p2a: Heatran|Earth Power|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Staraptor|13/100 psn|[from] psn
+|upkeep
+|
+|t:|1797899917
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|4
+|
+|t:|1797899921
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Heatran|Heat Wave|p1a: Ceruledge|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-damage|p1b: Staraptor|114/189
+|move|p1b: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|9/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797899921
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797899924
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|10/100
+|move|p1b: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Heatran
+|move|p2b: Basculegion|Liquidation|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|-weather|none
+|upkeep
+|
+|t:|1797899926
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|6
+|
+|t:|1797899928
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Regidrago|14/100
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1b
+|-immune|p1a: Ninetales
+|-damage|p1b: Staraptor|101/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797899931
+|move|p1b: Staraptor|Brave Bird|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Staraptor|87/189|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,142 @@
+|t:|1797916401
+|gametype|doubles
+|player|p1|Opponent|volkner|1330
+|player|p2|Stockvishy|266|1549
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sceptile, L50, M, shiny|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Jolteon, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797916445
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sceptile|Sceptile, L50, M, shiny|100/100
+|switch|p1b: Jolteon|Jolteon, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Whimsicott|Whimsicott, L50, F|167/167
+|turn|1
+|
+|t:|1797916458
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Froslass|Blizzard|p1a: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Pelipper|50/100g
+|-damage|p1b: Jolteon|42/100
+|move|p1b: Jolteon|Shadow Ball|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|53/147
+|
+|-weather|Snowscape|[upkeep]
+|-status|p1b: Jolteon|brn|[from] item: Flame Orb
+|upkeep
+|turn|2
+|
+|t:|1797916472
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p2a: Froslass|Blizzard|p1a: Pelipper|[spread] 
+|-activate|p1a: Pelipper|move: Wide Guard
+|-activate|p1b: Jolteon|move: Wide Guard
+|move|p2b: Whimsicott|Moonblast|p1a: Pelipper
+|-crit|p1a: Pelipper
+|-damage|p1a: Pelipper|1/100
+|-unboost|p1a: Pelipper|spa|1
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|25/100|[from] item: Sitrus Berry
+|move|p1b: Jolteon|Shadow Ball|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Jolteon|37/100 brn|[from] brn
+|upkeep
+|
+|t:|1797916474
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1797916496
+|move|p1b: Jolteon|Detect|p1b: Jolteon
+|-singleturn|p1b: Jolteon|Protect
+|move|p2a: Regieleki|Electroweb|p1b: Jolteon|[spread] p1a
+|-activate|p1b: Jolteon|move: Protect
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p2b: Whimsicott|Moonblast|p1b: Jolteon
+|-activate|p1b: Jolteon|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Jolteon|31/100 brn|[from] brn
+|upkeep
+|
+|t:|1797916505
+|switch|p1a: Sceptile|Sceptile, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1797916513
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|detailschange|p1a: Sceptile|Sceptile-Mega, L50, M, shiny
+|-mega|p1a: Sceptile|Sceptile|Sceptilite
+|move|p1a: Sceptile|Detect|p1a: Sceptile
+|-singleturn|p1a: Sceptile|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Jolteon
+|-damage|p1b: Jolteon|0 fnt
+|faint|p1b: Jolteon
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797916523
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797916532
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Sceptile|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|61/207
+|move|p2b: Whimsicott|Moonblast|p1a: Sceptile
+|-supereffective|p1a: Sceptile|1
+|-damage|p1a: Sceptile|18/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797916535
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Sucker Punch|p1a: Sceptile
+|-damage|p1a: Sceptile|0 fnt
+|faint|p1a: Sceptile
+|
+|win|Stockvishy

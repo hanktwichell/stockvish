@@ -1,0 +1,71 @@
+# Engine rating: ladder-seeds-screen
+
+Engine simulator, `player=search:20` on both sides, closed sheets, 94 games per team over 47 lists (gauntlet + holdout + holdout-official + holdout-extra), seed 7401.
+
+| Team | Win rate | ± | gauntlet | holdout | holdout-official | holdout-extra |
+|---|---|---|---|---|---|---|
+| r26-basculeg-dragalge-kingambi | 77.7 | 4.3 | 66.7 | 78.6 | 79.2 | 95 |
+| garchomp-z-floette | 73.4 | 4.6 | 77.8 | 85.7 | 66.7 | 65 |
+| r10-archalud-basculeg-froslass | 70.2 | 4.7 | 80.6 | 64.3 | 62.5 | 65 |
+| tyranitar-sand | 70.2 | 4.7 | 75 | 85.7 | 50 | 75 |
+| r04-froslass-heatran-primarin | 68.1 | 4.8 | 72.2 | 78.6 | 70.8 | 50 |
+| r35-basculeg-chandelu-kingambi | 68.1 | 4.8 | 58.3 | 64.3 | 70.8 | 85 |
+| r43-arcanine-gholdeng-primarin | 68.1 | 4.8 | 86.1 | 64.3 | 41.7 | 70 |
+| forge-floette-kingambit | 68.1 | 4.8 | 86.1 | 85.7 | 45.8 | 50 |
+| r01-excadril-gholdeng-milotic | 66 | 4.9 | 72.2 | 64.3 | 66.7 | 55 |
+| floette-goodstuff | 64.9 | 4.9 | 69.4 | 78.6 | 62.5 | 50 |
+| raichu-salamence-offense | 64.9 | 4.9 | 66.7 | 57.1 | 66.7 | 65 |
+| r14-basculeg-froslass-heatran | 63.8 | 5 | 50 | 78.6 | 79.2 | 60 |
+| r16-basculeg-farigira-heatran | 63.8 | 5 | 50 | 71.4 | 58.3 | 90 |
+| raichu-staraptor-tailwind | 63.8 | 5 | 80.6 | 71.4 | 58.3 | 35 |
+| r13-basculeg-delphox-kingambi | 62.8 | 5 | 58.3 | 71.4 | 75 | 50 |
+| zard-aerodactyl-hybrid | 62.8 | 5 | 55.6 | 57.1 | 66.7 | 75 |
+| r20-armaroug-indeedee-kingambi | 61.7 | 5 | 69.4 | 42.9 | 66.7 | 55 |
+| garchomp-z-offense | 61.7 | 5 | 58.3 | 85.7 | 50 | 65 |
+| salamence-kingambit-arcanine | 61.7 | 5 | 52.8 | 64.3 | 83.3 | 50 |
+| r22-gholdeng-heatran-primarin | 59.6 | 5.1 | 50 | 50 | 66.7 | 75 |
+| r23-arcanine-gholdeng-kingambi | 59.6 | 5.1 | 63.9 | 50 | 87.5 | 25 |
+| r48-basculeg-floettee-kingambi | 58.5 | 5.1 | 63.9 | 78.6 | 33.3 | 65 |
+| r05-gengar-incinero-kommoo | 56.4 | 5.1 | 36.1 | 85.7 | 79.2 | 45 |
+| r28-delphox-farigira-kingambi | 56.4 | 5.1 | 61.1 | 78.6 | 62.5 | 25 |
+| r40-archalud-basculeg-kingambi | 55.3 | 5.1 | 55.6 | 78.6 | 50 | 45 |
+| r42-froslass-heatran-primarin | 55.3 | 5.1 | 66.7 | 35.7 | 62.5 | 40 |
+| r15-basculeg-heatran-kingambi | 54.3 | 5.1 | 52.8 | 50 | 83.3 | 25 |
+| r27-charizar-farigira-incinero | 53.2 | 5.1 | 55.6 | 42.9 | 58.3 | 50 |
+| r17-basculeg-floettee-incinero | 53.2 | 5.1 | 52.8 | 50 | 54.2 | 55 |
+| r38-archalud-basculeg-golisopo | 52.1 | 5.2 | 58.3 | 71.4 | 25 | 60 |
+| r45-archalud-basculeg-golisopo | 51.1 | 5.2 | 61.1 | 85.7 | 37.5 | 25 |
+| r19-gholdeng-incinero-raichu | 50 | 5.2 | 52.8 | 64.3 | 41.7 | 45 |
+| k01-gardevoir-talonflame-pikachu | 50 | 5.2 | 41.7 | 64.3 | 62.5 | 40 |
+| delphox-floette-balance | 50 | 5.2 | 36.1 | 85.7 | 54.2 | 45 |
+| froslass-eleki-veil | 50 | 5.2 | 27.8 | 64.3 | 58.3 | 70 |
+| r12-basculeg-froslass-heatran | 48.9 | 5.2 | 30.6 | 71.4 | 58.3 | 55 |
+| r29-charizar-garchomp-glimmora | 48.9 | 5.2 | 47.2 | 85.7 | 33.3 | 45 |
+| r08-dragapul-excadril-primarin | 47.9 | 5.2 | 52.8 | 28.6 | 50 | 50 |
+| r46-floettee-garchomp-incinero | 47.9 | 5.2 | 50 | 50 | 45.8 | 45 |
+| r30-archalud-basculeg-gardevoi | 46.8 | 5.1 | 55.6 | 85.7 | 25 | 30 |
+| r25-annihila-archalud-dragapul | 45.7 | 5.1 | 47.2 | 35.7 | 41.7 | 55 |
+| r36-basculeg-kingambi-latias | 45.7 | 5.1 | 33.3 | 85.7 | 29.2 | 60 |
+| r33-camerupt-dragapul-farigira | 45.7 | 5.1 | 38.9 | 42.9 | 58.3 | 45 |
+| r37-froslass-heatran-latias | 44.7 | 5.1 | 41.7 | 42.9 | 45.8 | 50 |
+| r49-heatran-indeedee-meowscar | 43.6 | 5.1 | 38.9 | 42.9 | 45.8 | 50 |
+| r31-basculeg-delphox-froslass | 43.6 | 5.1 | 38.9 | 64.3 | 41.7 | 40 |
+| r41-armaroug-indeedee-primarin | 42.6 | 5.1 | 52.8 | 50 | 41.7 | 20 |
+| r18-gholdeng-incinero-milotic | 40.4 | 5.1 | 41.7 | 50 | 29.2 | 45 |
+| r07-basculeg-floettee-incinero | 39.4 | 5 | 38.9 | 71.4 | 29.2 | 30 |
+| r32-basculeg-froslass-kingambi | 39.4 | 5 | 44.4 | 57.1 | 33.3 | 25 |
+| r47-archalud-farigira-garchomp | 39.4 | 5 | 44.4 | 71.4 | 20.8 | 30 |
+| r02-archalud-charizar-grimmsna | 38.3 | 5 | 50 | 14.3 | 41.7 | 30 |
+| gardevoir-trickroom | 38.3 | 5 | 36.1 | 28.6 | 29.2 | 60 |
+| r24-dondozo-flamigo-heatran | 37.2 | 5 | 38.9 | 42.9 | 37.5 | 30 |
+| r03-archalud-charizar-garchomp | 36.2 | 5 | 33.3 | 64.3 | 33.3 | 25 |
+| r44-basculeg-floettee-garchomp | 36.2 | 5 | 38.9 | 64.3 | 20.8 | 30 |
+| r50-basculeg-charizar-garchomp | 35.1 | 4.9 | 41.7 | 28.6 | 16.7 | 50 |
+| r51-charizar-garchomp-kingambi | 35.1 | 4.9 | 19.4 | 64.3 | 33.3 | 45 |
+| r11-archalud-basculeg-charizar | 34 | 4.9 | 44.4 | 21.4 | 29.2 | 30 |
+| r39-archalud-gholdeng-pelipper | 34 | 4.9 | 33.3 | 35.7 | 25 | 45 |
+| sun-psyterrain-tailwind | 33 | 4.8 | 50 | 35.7 | 16.7 | 20 |
+| r21-basculeg-farigira-heatran | 31.9 | 4.8 | 25 | 50 | 29.2 | 35 |
+| r06-golisopo-heatran-primarin | 31.9 | 4.8 | 38.9 | 50 | 16.7 | 25 |
+| r34-froslass-garchomp-heatran | 30.9 | 4.8 | 41.7 | 28.6 | 25 | 20 |
+| r09-charizar-indeedee-metagros | 25.5 | 4.5 | 33.3 | 14.3 | 25 | 20 |

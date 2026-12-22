@@ -4,6 +4,7 @@
  * crits disabled. Any state the formula touches (resist berries etc.) is restored afterwards.
  */
 import { toID, type PSBattle, type PSPokemon } from '../ps.ts';
+import '../ps-fast.ts';
 
 export interface DamageEstimate {
   /** Damage range in HP across the random roll (85%..100%), already multiplied for multi-hit moves. */

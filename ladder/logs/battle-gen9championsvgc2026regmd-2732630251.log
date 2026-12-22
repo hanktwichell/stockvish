@@ -1,0 +1,207 @@
+|t:|1797903105
+|gametype|doubles
+|player|p1|Opponent|1|1595
+|player|p2|Stockvishy|266|1691
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797903109
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797903114
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|88/100
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797903118
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Ninetales|Blizzard|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Milotic|77/100
+|-damage|p1b: Arcanine|75/100
+|-status|p1a: Milotic|frz
+|cant|p1a: Milotic|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797903121
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Arcanine
+|-damage|p1b: Arcanine|45/100
+|move|p2b: Ninetales|Freeze-Dry|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|26/100
+|move|p1b: Arcanine|Head Smash|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|cant|p1a: Milotic|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797903124
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|4
+|
+|t:|1797903128
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|21/100
+|move|p2b: Ninetales|Blizzard|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Milotic|64/100 frz
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-curestatus|p1a: Milotic|frz|[msg]
+|move|p1a: Milotic|Hypnosis|p2a: Raichu
+|-status|p2a: Raichu|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797903128
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|turn|5
+|
+|t:|1797903131
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|cant|p2a: Raichu|slp
+|move|p2b: Ninetales|Freeze-Dry|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Milotic|Hypnosis|p2b: Ninetales
+|-status|p2b: Ninetales|slp|[from] move: Hypnosis
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797903134
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|cant|p2a: Raichu|slp
+|move|p1b: Staraptor|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Raichu
+|cant|p2b: Ninetales|slp
+|
+|upkeep
+|
+|t:|1797903135
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1797903137
+|move|p1a: Raichu|Fake Out|p2b: Ninetales
+|-damage|p2b: Ninetales|131/150 slp
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|-curestatus|p2b: Ninetales|slp|[msg]
+|cant|p2b: Ninetales|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1797903140
+|switch|p1a: Milotic|Milotic, L50, M|64/100
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797903142
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p1b: Staraptor|Close Combat|p2b: Ninetales
+|-damage|p2b: Ninetales|13/150
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Ninetales|Blizzard|p1a: Raichu|[spread] p1b
+|-miss|p2b: Ninetales|p1a: Raichu
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|68/100
+|
+|upkeep
+|turn|10
+|
+|t:|1797903144
+|switch|p1a: Milotic|Milotic, L50, M|64/100
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797903146
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p1b: Staraptor|Close Combat|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Ninetales
+|
+|win|Opponent

@@ -1,0 +1,146 @@
+|t:|1797909018
+|gametype|doubles
+|player|p1|Opponent|169|1501
+|player|p2|Stockvishy|266|1631
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Baxcalibur, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797909044
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797909055
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|move|p1a: Raichu|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|154/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|25/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797909066
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Glimmora|Power Gem|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797909076
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-status|p1b: Incineroar|psn
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|1/100
+|move|p1a: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|18/160
+|-status|p2a: Glimmora|par
+|move|p2a: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|28/100 psn
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|53/100 psn|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Incineroar|40/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797909087
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Incineroar|Darkest Lariat|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797909089
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|-status|p1b: Volcarona|psn
+|turn|5
+|
+|t:|1797909100
+|move|p1a: Raichu|Zap Cannon|p2b: Ninetales
+|-damage|p2b: Ninetales|27/150
+|-status|p2b: Ninetales|par
+|move|p1b: Volcarona|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Ninetales
+|
+|-weather|none
+|-damage|p1b: Volcarona|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1797909102
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Volcarona|atk|1
+|turn|6
+|
+|t:|1797909113
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

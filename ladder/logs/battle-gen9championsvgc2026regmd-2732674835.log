@@ -1,0 +1,140 @@
+|t:|1797910775
+|gametype|doubles
+|player|p1|Stockvishy|266|1618
+|player|p2|Opponent|102|1513
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Milotic, L50, F|
+|teampreview|4
+|
+|t:|1797910792
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|1
+|
+|t:|1797910811
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Raichu|Focus Blast|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|2
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[miss]
+|-miss|p1a: Ninetales|p2a: Sneasler
+|move|p2a: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Raichu
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|94/100|[from] Sandstorm
+|-damage|p1a: Ninetales|141/150|[from] Sandstorm
+|upkeep
+|
+|t:|1797910817
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1797910821
+|move|p2a: Sneasler|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|43/160
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2b: Excadrill|Rock Slide|p1b: Glimmora|[spread] p1b
+|-miss|p2b: Excadrill|p1a: Ninetales
+|-damage|p1b: Glimmora|7/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Ninetales|Blizzard|p2b: Excadrill|[spread] p2a,p2b
+|-damage|p2a: Sneasler|15/100
+|-damage|p2b: Excadrill|51/100
+|move|p1b: Glimmora|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Ninetales|132/150|[from] Sandstorm
+|upkeep
+|
+|t:|1797910825
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-status|p2a: Sinistcha|tox
+|-heal|p2b: Excadrill|76/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|turn|3
+|
+|t:|1797910830
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Excadrill|High Horsepower|p1a: Ninetales|[miss]
+|-miss|p2b: Excadrill|p1a: Ninetales
+|move|p1a: Ninetales|Blizzard|p2b: Excadrill|[spread] p2b
+|-miss|p1a: Ninetales|p2a: Sinistcha
+|-damage|p2b: Excadrill|21/100
+|move|p1b: Glimmora|Earth Power|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|84/100 tox
+|-unboost|p2a: Sinistcha|spd|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Ninetales|123/150|[from] Sandstorm
+|-damage|p2a: Sinistcha|78/100 tox|[from] Sandstorm
+|-damage|p2a: Sinistcha|72/100 tox|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797910834
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|31/207
+|move|p1b: Glimmora|Sludge Bomb|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sinistcha|66/100 tox|[from] Sandstorm
+|-damage|p2a: Sinistcha|53/100 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797910839
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1b: Glimmora|Power Gem|p2a: Sinistcha
+|-damage|p2a: Sinistcha|0 fnt
+|faint|p2a: Sinistcha
+|
+|win|Stockvishy

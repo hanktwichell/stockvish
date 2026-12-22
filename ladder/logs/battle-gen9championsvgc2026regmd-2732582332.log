@@ -1,0 +1,204 @@
+|t:|1797895076
+|gametype|doubles
+|player|p1|Stockvishy|266|1602
+|player|p2|Opponent|1|1598
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Dragalge, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1797895080
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1797895082
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1b: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Raichu|53/137
+|-damage|p1b: Ninetales|78/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797895085
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|32/100
+|-status|p2a: Kingambit|par
+|move|p2b: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Ceruledge|123/150
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895087
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797895091
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sylveon
+|-damage|p2b: Sylveon|71/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|131/207
+|-damage|p1b: Ceruledge|94/150
+|move|p1a: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|15/100 par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797895093
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895094
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Ceruledge|atk|1
+|turn|5
+|
+|t:|1797895096
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Staraptor|Brave Bird|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|59/207
+|-damage|p2a: Staraptor|85/100|[from] Recoil
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|64/150
+|-damage|p1b: Kingambit|0 fnt
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|101/150|[from] item: Sitrus Berry
+|faint|p1b: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1797895097
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|78/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|6
+|
+|t:|1797895099
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Staraptor|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p1a: Ninetales|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|7/100
+|-damage|p2b: Sylveon|38/100
+|-enditem|p2b: Sylveon|Sitrus Berry|[eat]
+|-heal|p2b: Sylveon|63/100|[from] item: Sitrus Berry
+|move|p2b: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Ninetales|6/150
+|-damage|p1b: Ceruledge|70/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797895101
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Sylveon|Quick Attack|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-crit|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|-heal|p1b: Ceruledge|126/150|[from] drain|[of] p2b: Sylveon
+|faint|p2b: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895103
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1797895105
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|60/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797895108
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|27/100
+|move|p2a: Staraptor|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

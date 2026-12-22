@@ -43,6 +43,9 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
 - **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
 - **UI pass:** a one-row top bar, recommendation callouts, sprite chips in pick tables, a sticky board action bar, compact bench cards, HP-coloured sliders, board keyboard shortcuts, sprite strips for opposing teams in the finder and Test my team, and no sideways scrolling on phones ([DESIGN.md](DESIGN.md#layout-and-ui-conventions)).
+- **Finish my team:** the Team Finder keeps the Pokémon you pick from your pasted team, with your exact sets, and fills the other places. Any number of fixed Pokémon now gives several different teams (two or more used to give one), and the results say how far luck alone can move a win rate.
+- **Surer, faster team ranking:** finalists race, so the leading teams get most of the games, and each win rate shows its margin of luck.
+- **Bars in the options tables**, for mixes, likelihoods and win chance given up.
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
 
 ## Next up
@@ -62,9 +65,11 @@ This is a living plan. Move items between sections as they land or get repriorit
 5. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
 6. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
-7. **UI follow-ups.**
-   - Win-chance bars in the options tables, so the gaps between plays are visible at a glance.
-   - The active cards could fold the rarely used checkboxes (Item used up, Out 1+ turns) into the Effects drawer.
+7. **Team Finder follow-ups.**
+   - More strength per second: play the finder's games on the Rust engine, or learn each Pokémon's worth from the games as they come in and propose better changes.
+   - The set tweaks in Test my team are still picked by the fast score, which doesn't predict results. Their effects are small, so testing many needs far more games.
+   - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
+   - The finder's sets for newcomers are the most common ones; try the tweak search on the winner.
 
 ## Later
 
@@ -74,7 +79,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Deeper lookahead** in endgames (3+ turns when few Pokémon remain), for Perish Song endgames, Trick Room turn counts and Protect stalling.
 - **Closed sheets, information side:** model what the opponent knows about *your* sets, and value not revealing information.
 - **Better win chances:** calibrate the playout policy against replay outcomes, so the reported chances become closer to real odds.
-- **Team Finder:** show which tested team does best into each event's top cut, and weight event teams by recency and placing (today they fill up to half the metagame, newest first, equally weighted). Lock a core, then fill the rest. Export a ladder-ready Showdown paste with EV/SP explanations.
+- **Team Finder:** show which tested team does best into each event's top cut, and weight event teams by recency and placing (today they fill up to half the metagame, newest first, equally weighted). Export a ladder-ready Showdown paste with EV/SP explanations.
 - **Packaging:** a one-click desktop build (e.g. a single executable or an Electron/Tauri shell) for players without Node. The web build covers most of this need now; a desktop build would mainly add more threads.
 
 ## Ideas parking lot

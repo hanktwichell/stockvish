@@ -1,0 +1,189 @@
+|t:|1797895917
+|gametype|doubles
+|player|p1|Stockvishy|266|1632
+|player|p2|Opponent|265|1761
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1797895928
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|1
+|
+|t:|1797895940
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Raichu|Fake Out|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Ceruledge|Bitter Blade|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797895953
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Whimsicott|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p2a: Metagross|Stomping Tantrum|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|22/100
+|
+|upkeep
+|
+|t:|1797895956
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797895966
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797895970
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|47/100
+|move|p2b: Whimsicott|Moonblast|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|122/150
+|move|p2a: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|165/207
+|-damage|p1b: Ceruledge|58/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|95/150|[from] item: Sitrus Berry
+|-damage|p2a: Regidrago|37/100|[from] item: Life Orb
+|move|p1b: Ceruledge|Bitter Blade|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2b: Whimsicott
+|
+|-end|p1b: Ceruledge|Encore
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797895975
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1797895976
+|switch|p2b: Metagross|Metagross-Mega, L50|22/100
+|turn|6
+|
+|t:|1797895981
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1797895981
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|7
+|
+|t:|1797895983
+|move|p2b: Metagross|Protect||[still]
+|-fail|p2b: Metagross
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|upkeep
+|
+|t:|1797895984
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|8
+|
+|t:|1797895987
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797895989
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1797895991
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|48/100
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvishy

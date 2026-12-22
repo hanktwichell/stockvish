@@ -1,0 +1,139 @@
+|t:|1797915140
+|gametype|doubles
+|player|p1|Stockvishy|266|1649
+|player|p2|Opponent|266|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1797915143
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797915147
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|85/100
+|cant|p2a: Sneasler|flinch
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-crit|p2a: Sneasler
+|-resisted|p2b: Torkoal|1
+|-crit|p2b: Torkoal
+|-damage|p2a: Sneasler|7/100
+|-damage|p2b: Torkoal|57/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797915150
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p1b: Raichu|Zap Cannon|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|57/100
+|-status|p2b: Regidrago|par
+|move|p2a: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Raichu
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797915153
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Torkoal|Torkoal, L50, M|57/100
+|turn|3
+|
+|t:|1797915155
+|move|p2a: Torkoal|Protect|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Protect
+|move|p1a: Ninetales|Freeze-Dry|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Glimmora|Sludge Bomb|p2a: Torkoal
+|-activate|p2a: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797915156
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1797915158
+|move|p2a: Torkoal|Protect|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Protect
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|47/100
+|move|p1b: Glimmora|Power Gem|p2a: Torkoal
+|-activate|p2a: Torkoal|move: Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Glimmora|[spread] p1a,p1b
+|-supereffective|p1b: Glimmora|1
+|-damage|p1a: Ninetales|117/150
+|-damage|p1b: Glimmora|88/160
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Primarina|53/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797915161
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1b: Glimmora|Earth Power|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|-weather|none
+|-heal|p2b: Primarina|59/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797915164
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|1/100
+|move|p1b: Glimmora|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy

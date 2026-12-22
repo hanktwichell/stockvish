@@ -2,6 +2,7 @@
 """Rebuild the ladder's repeat opponents as team lists, from what they revealed in our ladder games.
 
 Usage: python3 -I scripts/ladder-opponents.py [--min-games 30] [--out meta/ladder-repeat]
+       python3 -I scripts/ladder-opponents.py --min-games 20 --split meta/ladder-fit,meta/ladder-hold
 
 An opponent is one exact team preview (six species) seen at least --min-games times in ladder/games.
 For each Pokémon it takes, over all those games:
@@ -12,6 +13,9 @@ The rest comes from the Engine's usage data (engine/data/usage.json): items not 
 (Item Clause), the top ability, the top moves, and the top spread. So spreads are always guessed.
 Each file's header gives the games, our record against it and how much was seen rather than filled.
 Files are named by archetype (the six species), never by player.
+
+--split A,B writes the lists to two folders instead: one a team search may use, one it must not. Opponents that
+share 5 or more species are one group and stay on the same side; groups go, biggest first, to the smaller side.
 """
 import argparse, collections, glob, json, os, re
 
@@ -20,6 +24,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--min-games', type=int, default=30)
 ap.add_argument('--out', default='meta/ladder-repeat')
 ap.add_argument('--games', default=os.path.join(ROOT, '..', 'ladder', 'games'))
+ap.add_argument('--split', default=None)
 args = ap.parse_args()
 
 load = lambda p: json.load(open(os.path.join(ROOT, p)))
@@ -65,8 +70,11 @@ def build(prev, games):
             item = None
         if not item:
             filled += 1
+            # no Choice item or Assault Vest on a set that showed a status move
+            status = any(MOVES[sid(m)].get('category') == 'Status' for m in s['moves'])
             item = next((item_name(i) for i, _ in u.get('items', []) if item_name(i) and item_name(i) not in used_items
-                         and not ITEMS.get(sid(i), {}).get('megaStone')), None)
+                         and not ITEMS.get(sid(i), {}).get('megaStone')
+                         and not (status and (sid(i).startswith('choice') or sid(i) == 'assaultvest'))), None)
         used_items.add(item)
         legal = set((base.get('abilities') or {}).values())
         ability = next((a for a, _ in s['ability'].most_common() if a in legal), None)
@@ -78,6 +86,7 @@ def build(prev, games):
         for m, _ in u.get('moves', []):
             if len(moves) >= 4: break
             n = move_name(m)
+            if MOVES.get(sid(m), {}).get('category') == 'Status' and (sid(item or '').startswith('choice') or sid(item or '') == 'assaultvest'): continue
             if n and n not in moves:
                 moves.append(n); filled += 1
         spread = (u.get('spreads') or [['Hardy:0/0/0/0/0/0']])[0][0]
@@ -86,13 +95,31 @@ def build(prev, games):
         sets.append(f"{sp} @ {item}\nAbility: {ability}\nLevel: 50\nEVs: {ev}\n{nature} Nature\n" + ''.join(f'- {m}\n' for m in moves))
     return sets, filled
 
-os.makedirs(os.path.join(ROOT, args.out), exist_ok=True)
-rows = sorted(((p, g) for p, g in teams.items() if len(g) >= args.min_games), key=lambda x: -len(x[1]))
+rows = sorted(((p, g) for p, g in teams.items() if len(g) >= args.min_games), key=lambda x: (-len(x[1]), x[0]))
+side = {}
+if args.split:
+    group = {p: p for p, _ in rows}
+    def root(p):
+        while group[p] != p: p = group[p]
+        return p
+    for i, (p, _) in enumerate(rows):
+        for q, _ in rows[:i]:
+            if len(set(p) & set(q)) >= 5: group[root(p)] = root(q)
+    groups = collections.defaultdict(list)
+    for p, _ in rows: groups[root(p)].append(p)
+    outs, count = args.split.split(','), collections.Counter()
+    for g in sorted(groups.values(), key=lambda g: (-len(g), g[0])):
+        o = min(outs, key=lambda o: (count[o], outs.index(o)))
+        count[o] += len(g)
+        for p in g: side[p] = o
+for o in (args.split.split(',') if args.split else [args.out]):
+    os.makedirs(os.path.join(ROOT, o), exist_ok=True)
 for i, (prev, games) in enumerate(rows, 1):
     sets, filled = build(prev, games)
     w = sum(d['result'] == 'win' for d in games)
     name = f"r{i:02d}-" + '-'.join(sid(s)[:8] for s in prev[:3])
     head = (f"# Ladder repeat opponent: {' / '.join(prev)}\n"
             f"# Rebuilt from {len(games)} ladder games (our record {w}-{len(games) - w}); {filled} of 30 item and move slots filled from usage data, all spreads guessed\n\n")
-    open(os.path.join(ROOT, args.out, name + '.txt'), 'w').write(head + '\n'.join(sets))
-    print(f"{name}  {len(games)} games, ours {w}-{len(games) - w}, filled {filled}")
+    out = side.get(prev, args.out)
+    open(os.path.join(ROOT, out, name + '.txt'), 'w').write(head + '\n'.join(sets))
+    print(f"{name}  {len(games)} games, ours {w}-{len(games) - w}, filled {filled}" + (f"  -> {out}" if side else ''))

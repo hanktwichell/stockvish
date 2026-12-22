@@ -1,0 +1,243 @@
+|t:|1797916403
+|gametype|doubles
+|player|p1|Stockvishy|266|1560
+|player|p2|Opponent|169|1765
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1797916415
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1797916425
+|move|p1a: Regieleki|Volt Switch|p2a: Kingambit
+|-damage|p2a: Kingambit|67/100
+|
+|t:|1797916427
+|switch|p1a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p2b: Sneasler|Close Combat|p1a: Froslass
+|-immune|p1a: Froslass
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1797916429
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|turn|2
+|
+|t:|1797916434
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|move|p1b: Regieleki|Volt Switch|p2b: Sneasler
+|-damage|p2b: Sneasler|63/100
+|
+|t:|1797916434
+|switch|p1b: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p2b: Sneasler|Close Combat|p1b: Froslass
+|-immune|p1b: Froslass
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|162/207
+|
+|upkeep
+|turn|3
+|
+|t:|1797916437
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797916440
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Delphox|Encore||[still]
+|-fail|p2b: Delphox
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797916441
+|switch|p1b: Froslass|Froslass-Mega, L50, F|147/147
+|turn|5
+|
+|t:|1797916444
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Delphox|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797916446
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Delphox|Encore|p1b: Froslass
+|-start|p1b: Froslass|Encore
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797916449
+|move|p1b: Froslass|Protect||[still]
+|-fail|p1b: Froslass
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Delphox|Encore||[still]
+|-fail|p2b: Delphox
+|move|p2a: Kingambit|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|3/147
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797916452
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Delphox|Encore||[still]
+|-fail|p2b: Delphox
+|
+|-end|p1b: Froslass|Encore
+|-end|p1a: Kingambit|Encore
+|upkeep
+|turn|9
+|
+|t:|1797916454
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Froslass|Destiny Bond|p1b: Froslass
+|-singlemove|p1b: Froslass|Destiny Bond
+|move|p2a: Kingambit|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-activate|p1b: Froslass|move: Destiny Bond
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1797916457
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|10
+|
+|t:|1797916460
+|move|p2b: Delphox|Protect||[still]
+|-fail|p2b: Delphox
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Delphox
+|-resisted|p2b: Delphox|1
+|-damage|p2b: Delphox|69/100
+|
+|upkeep
+|turn|11
+|
+|t:|1797916462
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|122/207
+|move|p1a: Kingambit|Iron Head|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|66/100
+|
+|upkeep
+|turn|12
+|
+|t:|1797916465
+|move|p2b: Delphox|Heat Wave|p1a: Kingambit|[miss]
+|-miss|p2b: Delphox|p1a: Kingambit
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|38/207
+|move|p1a: Kingambit|Iron Head|p2b: Delphox
+|-resisted|p2b: Delphox|1
+|-damage|p2b: Delphox|38/100
+|
+|upkeep
+|turn|13
+|
+|t:|1797916468
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Delphox|Encore|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1797916470
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Delphox|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen1|[silent]
+|
+|win|Opponent

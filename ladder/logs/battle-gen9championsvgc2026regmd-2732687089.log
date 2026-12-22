@@ -1,0 +1,115 @@
+|t:|1797913043
+|gametype|doubles
+|player|p1|Opponent|1|1634
+|player|p2|Stockvishy|266|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797913046
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797913049
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|31/100
+|-status|p1b: Indeedee|par
+|move|p2a: Glimmora|Earth Power|p1b: Indeedee
+|-damage|p1b: Indeedee|1/100 par
+|move|p1a: Armarouge|Expanding Force|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Raichu|8/137
+|
+|upkeep
+|turn|2
+|
+|t:|1797913052
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|move|p2b: Raichu|Zap Cannon|p1b: Raichu
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|move|p2a: Glimmora|Power Gem|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-enditem|p1a: Armarouge|Focus Sash
+|-damage|p1a: Armarouge|1/100
+|move|p1a: Armarouge|Expanding Force|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797913055
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|3
+|
+|t:|1797913057
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Armarouge|Expanding Force|p2b: Ceruledge
+|-damage|p2b: Ceruledge|8/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|45/150|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|20/100y
+|-heal|p2b: Ceruledge|112/150|[from] drain|[of] p1b: Raichu
+|
+|upkeep
+|turn|4
+|
+|t:|1797913060
+|switch|p1a: Indeedee|Indeedee-F, L50, F|1/100 par
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1797913062
+|switch|p1a: Armarouge|Armarouge, L50, M|1/100
+|move|p1b: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

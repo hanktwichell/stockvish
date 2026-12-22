@@ -1,0 +1,159 @@
+|t:|1797901701
+|gametype|doubles
+|player|p1|Opponent|265|1860
+|player|p2|Stockvishy|266|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797901704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797901707
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-damage|p2b: Ceruledge|48/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|85/150|[from] item: Sitrus Berry
+|move|p1b: Charizard|Heat Wave|p2a: Ninetales|[spread] 
+|-activate|p2a: Ninetales|move: Protect
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|33/100
+|-heal|p2b: Ceruledge|142/150|[from] drain|[of] p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797901710
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|75/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Ceruledge|63/150
+|move|p2a: Ninetales|Blizzard|p1b: Charizard|[spread] 
+|-miss|p2a: Ninetales|p1a: Regidrago
+|-miss|p2a: Ninetales|p1b: Charizard
+|move|p1b: Charizard|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-immune|p2b: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797901712
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|3
+|
+|t:|1797901714
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Charizard
+|-damage|p1b: Charizard|5/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Staraptor|75/189
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Staraptor|Close Combat|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797901714
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|4
+|
+|t:|1797901717
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797901719
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|11/189
+|-damage|p2b: Raichu|14/137
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|20/100r
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|35/100
+|-status|p1b: Sneasler|par
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797901721
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797901723
+|move|p1a: Regidrago|Dragon Energy|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|Opponent

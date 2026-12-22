@@ -1,0 +1,146 @@
+|t:|1797918642
+|gametype|doubles
+|player|p1|Opponent|169|1469
+|player|p2|Stockvishy|266|1538
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797918668
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797918679
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Delphox|Delphox-Mega, L50, F
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Froslass|6/147
+|-damage|p2b: Kingambit|120/207
+|move|p2a: Froslass|Blizzard|p1b: Delphox|[spread] p1a
+|-activate|p1b: Delphox|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|6/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797918690
+|switch|p1a: Tsareena|Tsareena, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Delphox|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918692
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797918703
+|move|p2a: Regieleki|Electroweb|p1b: Delphox|[spread] p1a,p1b
+|-resisted|p1a: Tsareena|1
+|-damage|p1a: Tsareena|90/100
+|-damage|p1b: Delphox|84/100
+|-unboost|p1a: Tsareena|spe|1
+|-unboost|p1b: Delphox|spe|1
+|move|p1b: Delphox|Heat Wave|p2a: Regieleki|[spread] p2b
+|-miss|p1b: Delphox|p2a: Regieleki
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|179/227
+|move|p2b: Basculegion|Last Respects|p1a: Tsareena
+|-damage|p1a: Tsareena|0 fnt
+|faint|p1a: Tsareena
+|-damage|p2b: Basculegion|157/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918703
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|4
+|
+|t:|1797918714
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Basculegion|Aqua Jet|p1b: Delphox
+|-activate|p1b: Delphox|move: Protect
+|move|p2a: Regieleki|Electroweb|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Delphox|move: Protect
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|88/100
+|-unboost|p1a: Whimsicott|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797918725
+|move|p1a: Whimsicott|Charm|p2b: Basculegion
+|-unboost|p2b: Basculegion|atk|2
+|move|p2a: Regieleki|Explosion|p1a: Whimsicott|[spread] p1a,p1b
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Delphox|0 fnt
+|faint|p2a: Regieleki
+|faint|p1a: Whimsicott
+|faint|p1b: Delphox
+|move|p2b: Basculegion|Last Respects|p1: Whimsicott|[notarget]
+|-fail|p2b: Basculegion
+|
+|-weather|none
+|upkeep
+|
+|t:|1797918725
+|switch|p1a: Regidrago|Regidrago, L50|6/100
+|turn|6
+|
+|t:|1797918728
+|move|p2b: Basculegion|Aqua Jet|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Basculegion|135/227|[from] item: Life Orb
+|
+|win|Stockvishy

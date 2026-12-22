@@ -1,0 +1,139 @@
+|t:|1797894046
+|gametype|doubles
+|player|p1|Opponent|170|1626
+|player|p2|Stockvishy|266|1592
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797894053
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1797894087
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Sneasler|Fake Out|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|82/137
+|cant|p2b: Raichu|flinch
+|move|p1b: Basculegion|Wave Crash|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797894110
+|move|p2b: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1797894112
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|-status|p1b: Dragapult|tox
+|turn|3
+|
+|t:|1797894136
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|41/100 tox
+|move|p2b: Raichu|Focus Blast|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|14/100
+|move|p1b: Dragapult|Dragon Darts|p2a: Ceruledge
+|-damage|p2a: Ceruledge|63/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|100/150|[from] item: Sitrus Berry
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-damage|p1b: Dragapult|35/100 tox|[from] psn
+|upkeep
+|
+|t:|1797894138
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797894154
+|switch|p1a: Sneasler|Sneasler, L50, M|1/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797894155
+|switch|p1b: Heatran|Heatran, L50, M|14/100
+|turn|5
+|
+|t:|1797894167
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|6
+|
+|t:|1797894171
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

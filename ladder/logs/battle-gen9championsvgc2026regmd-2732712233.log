@@ -1,0 +1,141 @@
+|t:|1797918377
+|gametype|doubles
+|player|p1|Opponent|265|1421
+|player|p2|Stockvishy|266|1518
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797918386
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|turn|1
+|
+|t:|1797918401
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Staraptor|130/192|[from] Recoil
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|151/207
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Staraptor
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|20/100y
+|
+|upkeep
+|
+|t:|1797918403
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797918416
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|56/100
+|move|p2a: Froslass|Blizzard|p1a: Excadrill|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Excadrill|0 fnt
+|-damage|p1b: Milotic|85/100
+|-status|p1b: Milotic|frz
+|faint|p1a: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918417
+|switch|p1a: Gholdengo|Gholdengo, L50|20/100y
+|turn|3
+|
+|t:|1797918430
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|-curestatus|p1b: Milotic|frz|[from] move: Scald
+|move|p1b: Milotic|Scald|p2a: Froslass
+|-damage|p2a: Froslass|93/147
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|46/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|71/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797918441
+|move|p2a: Froslass|Shadow Ball|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|90/207
+|-status|p2b: Kingambit|brn
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|53/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Kingambit|78/207 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797918448
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Froslass|Shadow Ball|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797918454
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Froslass|Shadow Ball|p1b: Milotic
+|-damage|p1b: Milotic|23/100
+|move|p2b: Basculegion|Wave Crash|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2b: Basculegion|211/227|[from] Recoil
+|-damage|p2b: Basculegion|189/227|[from] item: Life Orb
+|
+|win|Stockvishy

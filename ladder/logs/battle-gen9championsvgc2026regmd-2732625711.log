@@ -1,0 +1,139 @@
+|t:|1797902332
+|gametype|doubles
+|player|p1|Opponent|265|1594
+|player|p2|Stockvishy|266|1705
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797902354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Gengar|Gengar, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1797902357
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|86/100
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|28/100
+|cant|p1a: Raichu|flinch
+|move|p1b: Gengar|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|40/150
+|-unboost|p2b: Ceruledge|spd|1
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|77/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|2
+|
+|t:|1797902359
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|-start|p2b: Ceruledge|Disable|Shadow Sneak|[from] ability: Cursed Body|[of] p1b: Gengar
+|faint|p1b: Gengar
+|move|p2a: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|19/100
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1797902361
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|turn|3
+|
+|t:|1797902363
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797902366
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p2a: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Incineroar|Flare Blitz|p2a: Raichu
+|-damage|p2a: Raichu|46/137
+|-damage|p1b: Incineroar|85/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797902367
+|switch|p1a: Kommo-o|Kommo-o, L50, M|100/100
+|turn|5
+|
+|t:|1797902370
+|move|p2a: Raichu|Focus Blast|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2b: Staraptor|Brave Bird|p1a: Kommo-o
+|-supereffective|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|5/100
+|-damage|p2b: Staraptor|139/189|[from] Recoil
+|move|p1a: Kommo-o|Clanging Scales|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Staraptor|42/189
+|faint|p2a: Raichu
+|-unboost|p1a: Kommo-o|def|1
+|
+|-heal|p1a: Kommo-o|11/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797902372
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1797902375
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Kommo-o
+|-supereffective|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|0 fnt
+|faint|p1a: Kommo-o
+|-damage|p2b: Staraptor|36/189|[from] Recoil
+|
+|win|Stockvishy

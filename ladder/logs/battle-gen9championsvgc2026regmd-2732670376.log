@@ -1,0 +1,239 @@
+|t:|1797909987
+|gametype|doubles
+|player|p1|Stockvishy|266|1645
+|player|p2|Opponent|1|1697
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797909991
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797909994
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|81/100
+|move|p1b: Glimmora|Earth Power|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797909996
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Sneasler|50/100g
+|-status|p2a: Sneasler|frz
+|-curestatus|p2a: Sneasler|frz|[msg]
+|move|p2a: Sneasler|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|53/150
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Glimmora|Earth Power|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797909999
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|13/100
+|-unboost|p2b: Kingambit|spd|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797910002
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1797910005
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p2a: Sneasler|Rock Slide|p1a: Staraptor
+|-damage|p1a: Staraptor|151/189
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797910006
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797910009
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1797910009
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-status|p2b: Basculegion|tox
+|turn|6
+|
+|t:|1797910012
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|3/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|61/189
+|-damage|p2b: Basculegion|84/100 tox|[from] Recoil
+|
+|-damage|p2b: Basculegion|78/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797910015
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-damage|p2b: Basculegion|66/100 tox|[from] psn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797910018
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|27/189
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Sneasler
+|
+|-damage|p2b: Basculegion|48/100 tox|[from] psn
+|upkeep
+|
+|t:|1797910018
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|turn|9
+|
+|t:|1797910020
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|1/189
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|14/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2a: Archaludon|Sitrus Berry|[eat]
+|-heal|p2a: Archaludon|39/100|[from] item: Sitrus Berry
+|move|p2a: Archaludon|Aura Sphere|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|35/207
+|
+|-damage|p2b: Basculegion|23/100 tox|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1797910023
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Archaludon|Aura Sphere|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-damage|p2b: Basculegion|0 fnt|[from] psn
+|faint|p2b: Basculegion
+|upkeep
+|turn|11
+|
+|t:|1797910026
+|move|p1a: Staraptor|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Archaludon
+|
+|win|Stockvishy

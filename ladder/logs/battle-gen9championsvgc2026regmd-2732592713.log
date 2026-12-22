@@ -1,0 +1,191 @@
+|t:|1797896736
+|gametype|doubles
+|player|p1|Opponent|266|1535
+|player|p2|Stockvishy|266|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sableye, L50, M|
+|poke|p1|Zoroark-Hisui, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797896753
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Sableye|Sableye, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Sableye|atk|1
+|turn|1
+|
+|t:|1797896762
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p1b: Sableye|Memento|p2a: Glimmora
+|-unboost|p2a: Glimmora|atk|2
+|-unboost|p2a: Glimmora|spa|2
+|faint|p1b: Sableye
+|move|p2b: Staraptor|Brave Bird|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|
+|t:|1797896778
+|switch|p1b: Sableye|Sableye, L50, M|100/100
+|turn|2
+|
+|t:|1797896796
+|move|p1b: Sableye|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|175/189
+|move|p1a: Gengar|Disable|p2a: Glimmora
+|-start|p2a: Glimmora|Disable|Earth Power
+|cant|p2b: Staraptor|flinch
+|cant|p2a: Glimmora|Disable|Earth Power
+|
+|upkeep
+|turn|3
+|
+|t:|1797896810
+|move|p1b: Sableye|Encore|p2a: Glimmora
+|-start|p2a: Glimmora|Encore
+|move|p1a: Gengar|Disable|p2b: Staraptor
+|-start|p2b: Staraptor|Disable|Brave Bird
+|cant|p2b: Staraptor|Disable|Brave Bird
+|cant|p2a: Glimmora|Disable|Earth Power
+|
+|upkeep
+|turn|4
+|
+|t:|1797896823
+|move|p1b: Sableye|Encore|p2b: Staraptor
+|-start|p2b: Staraptor|Encore
+|move|p1a: Gengar|Shadow Ball|p2a: Glimmora
+|-damage|p2a: Glimmora|55/160
+|cant|p2b: Staraptor|Disable|Brave Bird
+|-activate|p2a: Glimmora|move: Struggle
+|move|p2a: Glimmora|Struggle|p1a: Gengar
+|-damage|p1a: Gengar|95/100
+|-damage|p2a: Glimmora|15/160|[from] recoil
+|
+|upkeep
+|turn|5
+|
+|t:|1797896839
+|move|p1b: Sableye|Encore||[still]
+|-fail|p1b: Sableye
+|move|p1a: Gengar|Sludge Bomb|p2b: Staraptor
+|-damage|p2b: Staraptor|69/189
+|-status|p2b: Staraptor|psn
+|-activate|p2b: Staraptor|move: Struggle
+|move|p2b: Staraptor|Struggle|p1b: Sableye
+|-damage|p1b: Sableye|82/100
+|-damage|p2b: Staraptor|22/189 psn|[from] recoil
+|-activate|p2a: Glimmora|move: Struggle
+|move|p2a: Glimmora|Struggle|p1b: Sableye
+|-damage|p1b: Sableye|77/100
+|-damage|p2a: Glimmora|0 fnt|[from] recoil
+|faint|p2a: Glimmora
+|
+|-damage|p2b: Staraptor|0 fnt|[from] psn
+|faint|p2b: Staraptor
+|upkeep
+|
+|t:|1797896842
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1797896854
+|move|p1b: Sableye|Protect|p1b: Sableye
+|-singleturn|p1b: Sableye|Protect
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797896875
+|move|p1b: Sableye|Encore|p2b: Ceruledge
+|-start|p2b: Ceruledge|Encore
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Gengar|Disable|p2b: Ceruledge
+|-start|p2b: Ceruledge|Disable|Bitter Blade
+|cant|p2b: Ceruledge|Disable|Bitter Blade
+|
+|upkeep
+|turn|8
+|
+|t:|1797896893
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|-activate|p2b: Ceruledge|move: Struggle
+|move|p2b: Ceruledge|Struggle|p1b: Sneasler
+|-damage|p1b: Sneasler|69/100
+|-damage|p2b: Ceruledge|112/150|[from] recoil
+|
+|upkeep
+|turn|9
+|
+|t:|1797896904
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Gengar|Disable|p2a: Kingambit
+|-start|p2a: Kingambit|Disable|Sucker Punch
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-activate|p2b: Ceruledge|move: Struggle
+|move|p2b: Ceruledge|Struggle|p1a: Gengar
+|-damage|p1a: Gengar|71/100
+|-damage|p2b: Ceruledge|74/150|[from] recoil
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|111/150|[from] item: Sitrus Berry
+|
+|-end|p2b: Ceruledge|Encore
+|upkeep
+|turn|10
+|
+|t:|1797896912
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|13/100
+|move|p1a: Gengar|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

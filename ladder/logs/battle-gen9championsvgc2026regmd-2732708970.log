@@ -1,0 +1,92 @@
+|t:|1797917644
+|gametype|doubles
+|player|p1|Opponent|170|1333
+|player|p2|Stockvishy|266|1445
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797917652
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797917658
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Heatran|94/100
+|-status|p1b: Heatran|frz
+|faint|p1a: Whimsicott
+|cant|p1b: Heatran|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917666
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1797917673
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p2a: Froslass|Shadow Ball|p1a: Dondozo
+|-damage|p1a: Dondozo|47/100
+|-curestatus|p1b: Heatran|frz|[msg]
+|move|p1b: Heatran|Heat Wave|p2b: Basculegion|[spread] p2a
+|-miss|p1b: Heatran|p2b: Basculegion
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|1/147
+|move|p1a: Dondozo|Wave Crash|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|165/227
+|-damage|p1a: Dondozo|38/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797917680
+|switch|p2a: Whimsicott|Whimsicott, L50, M|167/167
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Basculegion|105/227|[from] Recoil
+|-damage|p2b: Basculegion|83/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -106,10 +106,10 @@ function toast({ text, buttons = [], id, ms = 6000 }) {
     document.body.append(host);
     toasts = host.attachShadow({ mode: 'open' });
     const style = document.createElement('style');
-    style.textContent = `:host{position:fixed;right:20px;bottom:20px;z-index:1000;display:grid;gap:8px;width:min(360px,calc(100vw - 40px));font:14px/1.45 system-ui,sans-serif}
-      .t{background:#1e2731;color:#e6edf3;border:1px solid #2b3643;border-radius:8px;padding:12px 14px;box-shadow:0 6px 20px #0008;overflow-wrap:anywhere}
-      .b{display:flex;gap:8px;margin-top:10px} button{font:inherit;color:inherit;background:#171e26;border:1px solid #2b3643;border-radius:6px;padding:4px 12px;cursor:pointer}
-      button:first-child{background:#2f7be0;border-color:#2f7be0;color:#fff} button:focus-visible{outline:2px solid #fff;outline-offset:1px}`;
+    style.textContent = `:host{position:fixed;right:20px;bottom:20px;z-index:1000;display:grid;gap:8px;width:min(360px,calc(100vw - 40px));font:15px/1.45 var(--body)}
+      .t{background:var(--panel);color:var(--text);border:1px solid var(--muted);border-radius:4px;padding:12px 14px;box-shadow:0 6px 20px #0004;overflow-wrap:anywhere}
+      .b{display:flex;gap:8px;margin-top:10px} button{font:inherit;color:inherit;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:4px 12px;cursor:pointer}
+      button:first-child{background:var(--accent);border-color:var(--accent);color:var(--on-accent)} button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}`;
     toasts.append(style);
   }
   const box = Object.assign(document.createElement('div'), { className: 't' });

@@ -1,0 +1,142 @@
+|t:|1797918265
+|gametype|doubles
+|player|p1|Opponent|170|1342
+|player|p2|Stockvishy|266|1500
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797918269
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797918273
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|30/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p1b: Heatran|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Froslass|7/147
+|-damage|p2b: Basculegion|162/227
+|move|p2a: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Heatran|24/100
+|faint|p1a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918279
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1797918286
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Basculegion|Aqua Jet|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|92/100
+|-damage|p2b: Basculegion|125/227|[from] item: Rocky Helmet|[of] p1a: Dondozo
+|-damage|p2b: Basculegion|103/227|[from] item: Life Orb
+|move|p1a: Dondozo|Order Up|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Froslass|Destiny Bond|p2a: Froslass
+|-singlemove|p2a: Froslass|Destiny Bond
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797918289
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|turn|3
+|
+|t:|1797918305
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Staraptor|Final Gambit|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797918313
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|56/192
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Staraptor|Final Gambit|p1a: Dondozo
+|-damage|p1a: Dondozo|68/100
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797918314
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|5
+|
+|t:|1797918319
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Froslass|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797918371
+|move|p1a: Dondozo|Earthquake|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-end|p2b: Kingambit|fallen2|[silent]
+|
+|win|Opponent

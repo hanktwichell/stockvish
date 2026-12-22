@@ -1,0 +1,190 @@
+|t:|1797908963
+|gametype|doubles
+|player|p1|Stockvishy|266|1656
+|player|p2|Opponent|265|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797908982
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|1
+|
+|t:|1797909003
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|91/100
+|move|p2a: Gengar|Perish Song|p2a: Gengar
+|-start|p1a: Glimmora|perish3|[silent]
+|-start|p1b: Raichu|perish3|[silent]
+|-start|p2a: Gengar|perish3|[silent]
+|-start|p2b: Rillaboom|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p1a: Glimmora|Earth Power|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|42/100
+|
+|-heal|p2a: Gengar|48/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|97/100|[from] Grassy Terrain
+|-start|p1b: Raichu|perish3
+|-start|p2a: Gengar|perish3
+|-start|p1a: Glimmora|perish3
+|-start|p2b: Rillaboom|perish3
+|upkeep
+|turn|2
+|
+|t:|1797909019
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Gengar|Shadow Ball|p1a: Glimmora
+|-damage|p1a: Glimmora|60/160
+|move|p1a: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|27/100
+|-status|p2b: Rillaboom|psn
+|
+|-heal|p2a: Gengar|54/100|[from] Grassy Terrain
+|-heal|p1a: Glimmora|70/160|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|33/100 psn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|21/100 psn|[from] psn
+|-start|p1b: Raichu|perish2
+|-start|p2a: Gengar|perish2
+|-start|p1a: Glimmora|perish2
+|-start|p2b: Rillaboom|perish2
+|upkeep
+|turn|3
+|
+|t:|1797909027
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|move|p1b: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2a: Gengar|Shadow Ball|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-heal|p2a: Gengar|60/100|[from] Grassy Terrain
+|-start|p1b: Raichu|perish1
+|-start|p2a: Gengar|perish1
+|upkeep
+|
+|t:|1797909029
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797909034
+|switch|p2b: Kommo-o|Kommo-o, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Focus Blast|p2b: Kommo-o
+|-damage|p2b: Kommo-o|43/100
+|move|p2a: Gengar|Perish Song|p2a: Gengar
+|-start|p1a: Kingambit|perish3|[silent]
+|-immune|p2b: Kommo-o|[from] ability: Soundproof
+|-fieldactivate|move: Perish Song
+|
+|-heal|p2a: Gengar|66/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|49/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|55/100|[from] item: Leftovers
+|-start|p1b: Raichu|perish0
+|-start|p2a: Gengar|perish0
+|-start|p1a: Kingambit|perish3
+|faint|p1b: Raichu
+|faint|p2a: Gengar
+|upkeep
+|
+|t:|1797909034
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|5
+|
+|t:|1797909037
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Raichu|Focus Blast|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p2b: Kommo-o|Aura Sphere|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Kingambit|Iron Head|p2b: Kommo-o
+|-damage|p2b: Kommo-o|11/100
+|
+|-heal|p2b: Kommo-o|18/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|24/100|[from] item: Leftovers
+|-start|p1b: Kingambit|perish2
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797909041
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kommo-o|Aura Sphere|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Kommo-o
+|-resisted|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|
+|-start|p1b: Kingambit|perish1
+|upkeep
+|
+|t:|1797909041
+|switch|p2b: Rillaboom|Rillaboom, L50, F|21/100 psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1797909043
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|24/100
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|7/207
+|
+|-heal|p2a: Raichu|31/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|19/207|[from] Grassy Terrain
+|-start|p1b: Kingambit|perish0
+|faint|p1b: Kingambit
+|upkeep
+|turn|8
+|
+|t:|1797909047
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Stockvishy

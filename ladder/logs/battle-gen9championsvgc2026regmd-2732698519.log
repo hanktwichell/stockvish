@@ -1,0 +1,111 @@
+|t:|1797915360
+|gametype|doubles
+|player|p1|Opponent|169|1531
+|player|p2|Stockvishy|266|1667
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797915387
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797915397
+|switch|p1b: Tsareena|Tsareena, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Focus Blast|p1a: Regidrago
+|-damage|p1a: Regidrago|46/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|53/137
+|-damage|p2b: Kingambit|168/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Tsareena
+|-damage|p1b: Tsareena|27/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797915408
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2a: Raichu|Focus Blast|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Tsareena|High Jump Kick|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|-damage|p1b: Tsareena|0 fnt|[from] highjumpkick
+|faint|p1b: Tsareena
+|
+|upkeep
+|
+|t:|1797915409
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|turn|3
+|
+|t:|1797915419
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|38/100
+|move|p1a: Delphox|Heat Wave|p2a: Raichu|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Gholdengo|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1797915422
+|switch|p2a: Kingambit|Kingambit, L50, F|168/207
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|4
+|
+|t:|1797915432
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2b: Ninetales|Blizzard|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797915443
+|move|p2a: Kingambit|Sucker Punch|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|win|Stockvishy

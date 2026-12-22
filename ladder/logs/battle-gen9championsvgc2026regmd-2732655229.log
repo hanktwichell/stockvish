@@ -1,0 +1,184 @@
+|t:|1797907379
+|gametype|doubles
+|player|p1|Opponent|169|1740
+|player|p2|Stockvishy|266|1588
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797907385
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797907391
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|129/150
+|-status|p2a: Ninetales|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-status|p1a: Sneasler|par
+|cant|p2a: Ninetales|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|2/137
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|111/150 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797907394
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Heatran|92/100
+|-damage|p1b: Kingambit|81/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|98/100|[from] item: Leftovers
+|-damage|p2a: Ninetales|93/150 psn|[from] psn
+|upkeep
+|
+|t:|1797907396
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797907398
+|move|p1b: Kingambit|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|82/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Ninetales|Blizzard|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Heatran|90/100
+|-damage|p1b: Kingambit|63/100
+|move|p2b: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|75/150 psn|[from] psn
+|upkeep
+|
+|t:|1797907404
+|switch|p1a: Sneasler|Sneasler, L50, M|1/100 par
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|4
+|
+|t:|1797907409
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|55/150 psn
+|move|p1b: Kingambit|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|10/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|cant|p2a: Ninetales|flinch
+|move|p2b: Glimmora|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|37/150 psn|[from] psn
+|upkeep
+|
+|t:|1797907413
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|turn|5
+|
+|t:|1797907468
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Glimmora
+|
+|-weather|none
+|upkeep
+|
+|t:|1797907470
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|6
+|
+|t:|1797907472
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Salamence|Draco Meteor|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Sneasler|Poison Jab|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797907475
+|move|p1b: Salamence|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|42/189
+|-unboost|p1b: Salamence|spa|2
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|41/189|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1797907479
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797907481
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

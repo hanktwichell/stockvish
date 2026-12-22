@@ -159,7 +159,8 @@ function main() {
     };
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
-    rec.version = versionAt(rec.date);
+    // v1.3 and later by the player that played it (its value net), so a game running at a switch keeps its own version; earlier ones by start time
+    rec.version = /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     const {p1, p2, ...data} = rec;
     fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
@@ -183,7 +184,7 @@ function results(games) {
   const bots = [...new Set(['Stockvish 1.0', 'Stockvishy', ...games.map(bot)])];
   const out = [];
   out.push('# Ladder results', '');
-  out.push(`The engine plays the Pokémon Showdown ladder as two bots, ${bots.map(b => `**${b}**`).join(' and ')}: ` +
+  out.push(`Stockvish plays the Pokémon Showdown ladder as two bots, ${bots.map(b => `**${b}**`).join(' and ')}: ` +
     `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. ` +
     'Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, ' +
     'and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Showdown never pairs two players from the same address, ' +
@@ -193,13 +194,13 @@ function results(games) {
   for (const b of bots) out.push(`- ${b}: ${record(games.filter(g => bot(g) === b))}`);
   out.push('');
   out.push('## Version history', '');
-  out.push('Each version is the engine and settings that played; `ladder/versions.json` lists them.', '');
+  out.push('Stockvish is the engine. It has two models: Dragonite (v1.x), which plays these games, and Tyranitar, which tunes EV spreads and doesn\'t play here. Each version is the engine build and settings that played; `ladder/versions.json` lists them.', '');
   out.push('| Version | Played (UTC) | Accounts | Engine | Record | What it was |');
   out.push('|---|---|---|---|---|---|');
   for (const v of [...VERSIONS].reverse()) {
     const gs = games.filter(g => g.version === v.version);
     const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} – ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
-    out.push(`| **${v.label || v.version}** | ${when} | ${v.accounts.join(', ') || '–'} | ${v.engine ? '`' + v.engine + '`' : '–'} | ` +
+    out.push(`| **${v.label || 'Stockvish Dragonite v' + v.version}** | ${when} | ${v.accounts.join(', ') || '–'} | ${v.engine ? '`' + v.engine + '`' : '–'} | ` +
       `${gs.length ? record(gs) : '–'}${v.arms ? Object.keys(v.arms).map(a => { const x = gs.filter(g => g.arm === a);
         return `<br>${v.kind === 'pilots' ? '' : 'arm '}${a}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}`; }).join('') : ''} | ${v.player}; ${v.team}; ${v.settings}. ${v.notes} |`);
   }
@@ -228,18 +229,33 @@ function results(games) {
       out.push('');
     });
   }
-  for (const pv of VERSIONS.filter(v => v.kind === 'pilots' || v.pilots)) { const pg = games.filter(g => g.version === pv.version);
+  // a shuffled set of combos (the qualifier): ranked by performance rating, the rating at which the expected wins equal the actual ones
+  for (const v of VERSIONS.filter(v => v.combos)) {
+    const rows = v.combos.map(c => { const xs = games.filter(g => g.version === v.version && g.us.team === c.team && g.arm === c.arm), r = xs.filter(g => g.them.rating != null && (g.result === 'win' || g.result === 'loss'));
+      const w = r.filter(g => g.result === 'win').length, p = x => r.map(g => 1 / (1 + 10 ** ((g.them.rating - x) / 400)));
+      let lo = 0, hi = 4000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (p(m).reduce((a, x) => a + x, 0) < w) lo = m; else hi = m; }
+      const perf = w && w < r.length ? {r: Math.round(lo), se: Math.round(400 / Math.LN10 / Math.sqrt(p(lo).reduce((a, x) => a + x * (1 - x), 0)))} : null;
+      return {...c, perf, n: xs.length, w: xs.filter(g => g.result === 'win').length, l: xs.filter(g => g.result === 'loss').length}; }).sort((a, b) => (b.perf ? b.perf.r : -1) - (a.perf ? a.perf.r : -1));
+    out.push(`## ${v.label || 'Stockvish Dragonite v' + v.version}`, '', `${v.combos.length} team and play style pairs, shuffled together, ${v.target.perCell} games each.${v.keep ? ` The best ${v.keep} go on.` : ''} Performance is the rating at which a pair's expected wins against the opponents it met equal its actual wins; ± is one standard error.`, '');
+    out.push('| # | Team | Style | Version | Performance | Record | Games |', '|---|---|---|---|---|---|---|');
+    rows.forEach((c, i) => out.push(`| ${i + 1} | ${c.team} | ${c.arm} | v${v.version} | ${c.perf ? `${c.perf.r} ±${c.perf.se}` : '–'} | ${c.w}-${c.l} | ${c.n}/${v.target.perCell} |`));
+    out.push(''); }
+  for (const pv of VERSIONS.filter(v => (v.kind === 'pilots' || v.pilots) && !v.combos)) { const pg = games.filter(g => g.version === pv.version);
     if (pg.length || pv.circuit) {
       const played = [...new Set(pg.map(g => g.us.team))].sort();
       const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played;
-      const cap = pv.target.unviableLosses, wl = (gs, goal) => { const l = gs.filter(g => g.result === 'loss').length;
+      const own = pv.target.teams || {}, wl = (gs, goal, cap = pv.target.unviableLosses) => { const l = gs.filter(g => g.result === 'loss').length;
         return `${gs.filter(g => g.result === 'win').length}-${l}${goal && cap && l >= cap && gs.length < goal ? ' (unviable)' : ''}`; };
-      out.push(`## ${pv.kind === 'pilots' ? 'Pilot campaign' : 'Version ' + pv.version + ': play styles'}`, '', `${pv.kind === 'pilots' ? 'The teambuilder\'s six play styles' : 'The engine-backed play styles'} on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +
+      out.push(`## ${pv.kind === 'pilots' ? 'Pilot campaign' : 'Stockvish Dragonite v' + pv.version + ': play styles'}`, '', `${pv.kind === 'pilots' ? 'The teambuilder\'s six play styles' : 'The engine-backed play styles'} on the ladder with each of our teams: ${pg.length} games so far, aiming for about ` +
         `${pv.target.perCell} per team × style pair (${pv.target.perTeam} per team). Each cell is wins-losses.` +
-        (pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before ${pv.target.perCell} is marked unviable and stops being played.` : ''), '');
-      out.push(`| Team | ${styles.join(' | ')} | All |`, `|---|${styles.map(() => '---|').join('')}---|`);
-      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${styles.map(s => wl(tg.filter(g => g.arm === s), pv.target.perCell)).join(' | ')} | ${wl(tg)} |`); }
-      out.push(`| **All** | ${styles.map(s => wl(pg.filter(g => g.arm === s))).join(' | ')} | **${wl(pg)}** |`, ''); } }
+        (pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before ${pv.target.perCell} is marked unviable and stops being played.` : '') +
+        Object.entries(own).map(([t, x]) => ` ${t} plays ${x.perCell} per pair instead, unviable at ${x.unviableLosses} losses.`).join(''), '');
+      const also = (pv.also || []).map(n => ({n, gs: games.filter(g => g.version === n)})).filter(x => x.gs.length), tag = pv.kind === 'pilots' ? 'pilots' : 'v' + pv.version;   // later versions, on rows of their own
+      out.push(`| Team | Version | ${styles.join(' | ')} | All |`, `|---|---|${styles.map(() => '---|').join('')}---|`);
+      for (const t of teams) { const tg = pg.filter(g => g.us.team === t); out.push(`| ${t} | ${tag} | ${styles.map(s => own[t] ? wl(tg.filter(g => g.arm === s), own[t].perCell, own[t].unviableLosses) : wl(tg.filter(g => g.arm === s), pv.target.perCell)).join(' | ')} | ${wl(tg)} |`);
+        for (const x of also) { const y = x.gs.filter(g => g.us.team === t); if (y.length) out.push(`| ${t} | **v${x.n}** | ${styles.map(s => wl(y.filter(g => g.arm === s))).join(' | ')} | ${wl(y)} |`); } }
+      for (const x of also) out.push(`| **All** | **v${x.n}** | ${styles.map(s => wl(x.gs.filter(g => g.arm === s))).join(' | ')} | **${wl(x.gs)}** |`);
+      out.push(`| **All** | ${tag} | ${styles.map(s => wl(pg.filter(g => g.arm === s))).join(' | ')} | **${wl(pg)}** |`, ''); } }
   out.push(`## Our teams`, '', 'The engine\'s games with each team (the pilot campaign has its own table above).', '');
   { const by = new Map();
     for (const g of games.filter(g => g.version !== 'pilots')) { const t = g.us.team || team.name, x = by.get(t) || {w: 0, l: 0}; if (g.result === 'win') x.w++; else if (g.result === 'loss') x.l++; by.set(t, x); }

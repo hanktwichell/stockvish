@@ -35,7 +35,7 @@ export interface RustRanking {
 export async function rustRanking(engine: RustEngine, pos: EnginePosition, ms: number, top = 200): Promise<RustRanking> {
   const t0 = Date.now();
   const out = await engine.ask({ op: 'best', log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top });
-  if (!out || out.error || !Array.isArray(out.values)) throw new Error(out?.error || 'The Rust engine gave no answer.');
+  if (!out || out.error || !Array.isArray(out.values)) throw new Error(out?.error || 'Stockvish Dragonite gave no answer.');
   const mix = new Map<string, number>((out.policy || []).map(([c, p]: [string, number]) => [canonicalChoice(c), p]));
   const label = (c: string) => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [];
   const best = [...out.values as [string, number][]]

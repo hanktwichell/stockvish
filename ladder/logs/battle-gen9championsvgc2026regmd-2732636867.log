@@ -1,0 +1,180 @@
+|t:|1797904230
+|gametype|doubles
+|player|p1|Stockvishy|266|1710
+|player|p2|Opponent|265|1729
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Meganium, L50, M|
+|teampreview|4
+|
+|t:|1797904323
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Latias|Latias, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797904351
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Latias|Latias-Mega, L50, F
+|-mega|p2a: Latias|Latias|Latiasite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Latias|Mist Ball|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p2b: Kingambit|Iron Head|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797904378
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Latias|Mist Ball|p1a: Ninetales
+|-damage|p1a: Ninetales|69/150
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Latias|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Latias|41/100
+|-damage|p2b: Kingambit|88/100
+|-status|p2a: Latias|frz
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797904406
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|cant|p2a: Latias|frz
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Latias|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Latias|0 fnt
+|-damage|p2b: Kingambit|74/100
+|faint|p2a: Latias
+|move|p2b: Kingambit|Low Kick|p1b: Glimmora
+|-damage|p1b: Glimmora|118/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797904407
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-status|p2a: Basculegion|psn
+|turn|4
+|
+|t:|1797904413
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Ninetales|Blizzard|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|80/100 psn
+|-damage|p2b: Kingambit|63/100
+|move|p2a: Basculegion|Flip Turn|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2a: Basculegion|68/100 psn|[from] Spiky Shield|[of] p1b: Glimmora
+|move|p2b: Kingambit|Iron Head|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Basculegion|56/100 psn|[from] psn
+|upkeep
+|
+|t:|1797904416
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|turn|5
+|
+|t:|1797904421
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Glimmora|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|24/100 psn
+|move|p2a: Basculegion|Flip Turn|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|
+|t:|1797904421
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100|[from] Flip Turn
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|
+|-weather|none
+|upkeep
+|
+|t:|1797904424
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Basculegion|Basculegion, L50, M|24/100 psn
+|turn|6
+|
+|t:|1797904429
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-damage|p1a: Raichu|33/137
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|17/100
+|-status|p2a: Sneasler|par
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-damage|p2b: Basculegion|12/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797904431
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|cant|p2a: Sneasler|par
+|
+|-damage|p2b: Basculegion|1/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797904433
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|win|Opponent

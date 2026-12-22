@@ -93,7 +93,7 @@
 <main>
   <div class="opening">
     <h1><span id="t-rec">Loading the record</span></h1>
-    <p class="sub" id="sub">How the engine is doing on the Pokémon Showdown ladder. It plays as Stockvish 1.0 and Stockvishy, in [Gen 9 Champions] VGC 2026 Reg M-D.</p>
+    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. These games are played by Dragonite, its battling model. Its other model, Tyranitar, tunes EV spreads and doesn’t play here. The accounts are Stockvish 1.0 and Stockvishy, in [Gen 9 Champions] VGC 2026 Reg M-D.</p>
     <div class="filters">
       <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">Both bots</button></div>
       <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on">All versions</button></div>
@@ -140,6 +140,7 @@
     <div class="scroll"><table id="vers"><thead><tr><th>Version</th><th>Played (UTC)</th><th class="hide-m">Accounts</th><th class="num">Record</th><th class="num">Rating</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <div id="combo-cards"></div>
   <div id="pilot-cards"></div>
 </main>
 
@@ -162,30 +163,74 @@ function versTable() {
     const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
     const r = gs.find(g => g.ratingAfter != null);
     const when = v.start ? `${v.start.slice(0, 16).replace('T', ' ')} to ${v.end ? v.end.slice(11, 16) : 'now'}` : 'not started';
-    return `<tr><td><b>${esc(v.label || v.version)}</b></td><td class="num">${esc(when)}</td><td class="hide-m">${esc(v.accounts.join(', ') || '–')}</td>
+    return `<tr><td><b>${esc(v.label || 'Stockvish Dragonite v' + v.version)}</b></td><td class="num">${esc(when)}</td><td class="hide-m">${esc(v.accounts.join(', ') || '–')}</td>
       <td class="num">${gs.length ? `${w}-${l}` : '–'}${v.arms ? Object.keys(v.arms).map(a => { const x = gs.filter(g => g.arm === a);
         return `<div class="small">${v.kind === 'pilots' ? '' : 'arm '}${esc(a)}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}</div>`; }).join('') : ''}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
 </tr><tr><td colspan="5"><details><summary>What it was</summary><p>${esc(v.player)}; ${esc(v.team)}. ${esc(v.notes)}${v.engine ? ` Engine <code>${esc(v.engine)}</code>.` : ''}</p></details></td></tr>`;
   }).join('');
 }
 
+// Performance rating: the rating at which the expected wins against these opponents equal the actual ones, and its
+// standard error. Combos dealt in a shuffle share one account rating, so their average ratings can't tell them apart.
+function performance(gs) {
+  const xs = gs.filter(g => g.oppRating != null && (g.result === 'win' || g.result === 'loss')), w = xs.filter(g => g.result === 'win').length;
+  if (!w || w === xs.length) return null;
+  const p = r => xs.map(g => 1 / (1 + 10 ** ((g.oppRating - r) / 400)));
+  let lo = 0, hi = 4000;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (p(m).reduce((a, x) => a + x, 0) < w) lo = m; else hi = m; }
+  return {r: Math.round(lo), se: Math.round(400 / Math.LN10 / Math.sqrt(p(lo).reduce((a, x) => a + x * (1 - x), 0)))};
+}
+
+// A version with `combos` ([{team, arm}], dealt in a shuffle) gets one ranked row per combo; `keep` marks how many go on.
+function comboTable() {
+  $('combo-cards').innerHTML = versions.filter(v => v.combos).map(v => {
+    const goal = v.target ? v.target.perCell : 0;
+    const vg = games.filter(g => g.version === v.version && (!state.bot || g.bot === state.bot));
+    const rows = v.combos.map(c => { const gs = vg.filter(g => g.team === c.team && g.arm === c.arm); return {...c, gs, perf: performance(gs)}; })
+      .sort((a, b) => (b.perf ? b.perf.r : -1) - (a.perf ? a.perf.r : -1));
+    return `<section class="part"><h2>${esc(v.label || 'Stockvish Dragonite v' + v.version)}: team and play style, ranked</h2>
+      <p class="note">${v.combos.length} combos shuffled together, so each one plays at every time of day: ${vg.length} games so far${goal ? `, aiming for ${goal} each` : ''}.${v.keep ? ` The best ${v.keep} go on.` : ''} Performance is the rating at which a combo's expected wins against the opponents it met equal its actual wins. The ± is one standard error, so combos closer than that are level.</p>
+      <div class="scroll"><table><thead><tr><th class="num">#</th><th>Team</th><th>Style</th><th>Version</th><th class="num">Performance</th><th class="num">Record</th><th class="num">Win rate</th><th class="num">Opponents</th><th class="num">Games</th></tr></thead><tbody>` +
+      rows.map((c, i) => { const w = c.gs.filter(g => g.result === 'win').length, l = c.gs.filter(g => g.result === 'loss').length, o = c.gs.map(g => g.oppRating).filter(x => x != null);
+        return `<tr><td class="num">${i + 1}</td><td>${v.keep && i < v.keep && c.perf ? `<b>${esc(c.team)}</b>` : esc(c.team)}</td><td>${esc(c.arm)}</td><td>v${esc(v.version)}</td><td class="num">${c.perf ? `${c.perf.r} <span class="small">±${c.perf.se}</span>` : '–'}</td>
+          <td class="num">${w}-${l}</td><td class="num">${w + l ? pct(w, w + l) : '–'}</td><td class="num">${o.length ? Math.round(o.reduce((a, x) => a + x, 0) / o.length) : '–'}</td><td class="num">${c.gs.length}${goal ? `/${goal}` : ''}</td></tr>`; }).join('') +
+      `</tbody></table></div></section>`;
+  }).join('');
+}
+
 function pilotTable() {
-  $('pilot-cards').innerHTML = versions.filter(v => v.kind === 'pilots' || v.pilots).map(pv => {
+  $('pilot-cards').innerHTML = versions.filter(v => v.circuit).map(pv => { // the current circuit only: v1.2's and the pilot campaign's grids were retired
     const pg = games.filter(g => g.version === pv.version && (!state.bot || g.bot === state.bot));
     if (!pg.length && !pv.circuit) return '';
+    // `also`: later versions shown in this table too, each on rows of its own; the numbers are never added together
+    const also = (pv.also || []).map(n => versions.find(v => v.version === n)).filter(Boolean).map(v => ({v, gs: games.filter(g => g.version === v.version && (!state.bot || g.bot === state.bot))})).filter(x => x.gs.length);
+    const other = (gs, goal) => { if (!gs.length) return '–'; const p = performance(gs); return cell(gs, goal) + (p ? `<div class="small">Perf ${p.r} ±${p.se}</div>` : ''); };
     const played = [...new Set(pg.map(g => g.team))].sort();
     const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played, goal = pv.target ? pv.target.perCell : 0;
     const cap = pv.target && pv.target.unviableLosses;
+    const own = (pv.target && pv.target.teams) || {};   // teams with their own number of games
+    const mean = xs => xs.length ? Math.round(xs.reduce((a, x) => a + x, 0) / xs.length) : null;
+    // the first SETTLE games of each team × style pair still carry the rating the pair before it left on the account
+    const SETTLE = 50, order = new Map(), settled = new Set();
+    for (const g of [...pg].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)) {
+      const k = g.team + '|' + g.arm, n = (order.get(k) || 0) + 1; order.set(k, n); if (n > SETTLE) settled.add(g); }
+    const avgElo = gs => mean(gs.map(g => g.rating).filter(x => x != null));
+    const combo = (gs, g2) => { const e = avgElo(gs.filter(g => settled.has(g)));
+      return cell(gs, g2) + (gs.length ? `<div class="small">Elo ${e ?? 'settling'}</div>` : ''); };
     const cell = (gs, g2) => { const w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length;
-      const dead = g2 && cap && l >= cap && gs.length < g2;
+      const lim = gs.length && own[gs[0].team] ? own[gs[0].team].unviableLosses : cap, dead = g2 && lim && l >= lim && gs.length < g2;
       return `${w}-${l}<div class="small">${pct(w, w + l)}${g2 ? ` · ${gs.length}/${g2}` : ''}${dead ? ' · <b>unviable</b>' : ''}</div>`; };
     const eng = pv.kind !== 'pilots';
-    return `<section class="part"><h2>${eng ? 'v' + esc(pv.version) + ', engine-backed styles' : 'Pilot campaign, teambuilder styles'}: team × play style</h2>
-      <p class="note">${eng ? 'The six play styles backed by the engine search' : 'The teambuilder\'s six play styles'} playing ${pv.circuit ? `each of the ${pv.circuit.length} teams in its circuit, in the order they play,` : 'each of our teams'} on the ladder: ${pg.length} games so far${pv.target ? `, aiming for about ${pv.target.perCell} per pair (${pv.target.perTeam} per team)` : ''}. Each cell: wins-losses, win rate, games played of the goal.${pv.target && pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before its goal is marked unviable and stops being played.` : ''}</p>
-      <div class="scroll"><table><thead><tr><th>Team</th>${styles.map(x => `<th class="num">${esc(x)}</th>`).join('')}<th class="num">All</th></tr></thead><tbody>` +
+    const elo = all => { const gs = all.filter(g => settled.has(g)), us = avgElo(gs), opp = mean(gs.map(g => g.oppRating).filter(x => x != null));
+      return us == null ? '–' : `${us}${opp == null ? '' : `<div class="small">opp. ${opp}</div>`}`; };
+    return `<section class="part"><h2>${eng ? 'Stockvish Dragonite v' + [pv.version, ...also.map(x => x.v.version)].map(esc).join(' and v') + ', engine-backed styles' : 'Pilot campaign, teambuilder styles'}: team × play style</h2>
+      <p class="note">${eng ? 'The six play styles backed by the engine search' : 'The teambuilder\'s six play styles'} playing ${pv.circuit ? `each of the ${pv.circuit.length} teams in its circuit, in the order they play,` : 'each of our teams'} on the ladder: ${pg.length} games so far${pv.target ? `, aiming for about ${pv.target.perCell} per pair (${pv.target.perTeam} per team)` : ''}. ${Object.entries(own).map(([t, x]) => ` ${esc(t)} plays ${x.perCell} per pair instead, unviable at ${x.unviableLosses} losses.`).join('')} Each cell: wins-losses, win rate, games played of the goal, and our average ladder rating (Elo) after the pair's first ${SETTLE} games.${pv.target && pv.target.unviableLosses ? ` A pair that loses ${pv.target.unviableLosses} games before its goal is marked unviable and stops being played.` : ''} Those first ${SETTLE} are left out because every pair shares one account and starts from the rating the last one left. Avg Elo is the same average over the team's pairs, with the opponents' average under it. Over 150 games an average can still be off by about 30 points either way.${also.length ? ` ${also.map(x => 'v' + esc(x.v.version)).join(' and ')} has rows of its own, never added to v${esc(pv.version)}'s. Its combos are shuffled together, so its cells show a performance rating: the rating at which the expected wins against the opponents met equal the actual wins.` : ''}</p>
+      <div class="scroll"><table><thead><tr><th>Team</th><th>Version</th><th class="num">Avg Elo</th>${styles.map(x => `<th class="num">${esc(x)}</th>`).join('')}<th class="num">All</th></tr></thead><tbody>` +
       teams.map(t => { const tg = pg.filter(g => g.team === t);
-        return `<tr><td>${esc(t)}</td>${styles.map(x => `<td class="num">${cell(tg.filter(g => g.arm === x), goal)}</td>`).join('')}<td class="num">${cell(tg)}</td></tr>`; }).join('') +
-      `<tr><td><b>All</b></td>${styles.map(x => `<td class="num">${cell(pg.filter(g => g.arm === x))}</td>`).join('')}<td class="num"><b>${cell(pg)}</b></td></tr></tbody></table></div></section>`;
+        return `<tr><td>${esc(t)}</td><td>v${esc(pv.version)}</td><td class="num">${elo(tg)}</td>${styles.map(x => `<td class="num">${combo(tg.filter(g => g.arm === x), own[t] ? own[t].perCell : goal)}</td>`).join('')}<td class="num">${cell(tg)}</td></tr>` +
+          also.map(({v, gs}) => { const x2 = gs.filter(g => g.team === t); return x2.length ? `<tr class="later"><td>${esc(t)}</td><td><b>v${esc(v.version)}</b></td><td class="num">–</td>${styles.map(x => `<td class="num">${other(x2.filter(g => g.arm === x), v.target && v.target.perCell)}</td>`).join('')}<td class="num">${other(x2)}</td></tr>` : ''; }).join(''); }).join('') +
+      `<tr><td><b>All</b></td><td>v${esc(pv.version)}</td><td class="num">${elo(pg)}</td>${styles.map(x => `<td class="num">${combo(pg.filter(g => g.arm === x))}</td>`).join('')}<td class="num"><b>${cell(pg)}</b></td></tr>` +
+      also.map(({v, gs}) => `<tr class="later"><td><b>All</b></td><td><b>v${esc(v.version)}</b></td><td class="num">–</td>${styles.map(x => `<td class="num">${other(gs.filter(g => g.arm === x))}</td>`).join('')}<td class="num"><b>${other(gs)}</b></td></tr>`).join('') + `</tbody></table></div></section>`;
   }).join('');
 }
 
@@ -243,14 +288,14 @@ function gameTable() {
     <td class="num">${g.turns}</td>
     <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
     <td class="num hide-m">${g.oppRating ?? ''}</td>
-    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => v.version === g.version && v.pilots) ? ' · v' + esc(g.version) + ' ' + esc(g.arm) : (g.version ? ' · v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm) : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="small">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
   </tr>`).join('') || '<tr><td colspan="8">No games match these filters. Try clearing one.</td></tr>';
   for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
 }
 
-function render() { state.shown = 25; versTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
+function render() { state.shown = 25; versTable(); comboTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
 
 function setup() {
   const opts = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
@@ -258,7 +303,7 @@ function setup() {
   $('f-bot').insertAdjacentHTML('beforeend', bots.map(b => `<button data-v="${esc(b)}">${esc(b)}</button>`).join(''));
   $('f-bot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     state.bot = b.dataset.v; for (const x of $('f-bot').children) press(x, x === b); render(); });
-  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">${v.kind === 'pilots' ? 'Pilots' : 'v' + esc(v.version)}</button>`).join(''));
+  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">${v.kind === 'pilots' ? 'Pilots' : 'Dragonite v' + esc(v.version)}</button>`).join(''));
   $('f-ver').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     state.ver = b.dataset.v; for (const x of $('f-ver').children) press(x, x === b); render(); });
   opts($('f-team'), [...new Set(games.map(g => g.team))].sort());

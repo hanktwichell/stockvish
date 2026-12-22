@@ -1,0 +1,160 @@
+|t:|1797899917
+|gametype|doubles
+|player|p1|Opponent|1|1691
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797899920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797899924
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|82/100
+|-damage|p1b: Raichu|54/100
+|move|p1b: Raichu|Zap Cannon|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|move|p1a: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797899926
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1797899930
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|57/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Raichu|Zap Cannon|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Glimmora|Sludge Bomb|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797899930
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|-status|p1b: Farigiraf|psn
+|turn|3
+|
+|t:|1797899933
+|move|p1a: Kingambit|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|135/189
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2b: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|50/100g psn
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Farigiraf|38/100 psn|[from] psn
+|upkeep
+|
+|t:|1797899933
+|switch|p1a: Camerupt|Camerupt, L50, F|100/100
+|-status|p1a: Camerupt|psn
+|turn|4
+|
+|t:|1797899936
+|move|p1a: Camerupt|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Staraptor|93/189
+|-damage|p2b: Glimmora|21/160
+|-status|p2a: Staraptor|brn
+|-status|p2b: Glimmora|brn
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Camerupt|87/100 psn|[from] psn
+|-damage|p2b: Glimmora|11/160 brn|[from] brn
+|upkeep
+|
+|t:|1797899938
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1797899942
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Glimmora|Earth Power|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|
+|-weather|none
+|-damage|p1a: Camerupt|75/100 psn|[from] psn
+|-damage|p2b: Glimmora|1/160 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797899945
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Camerupt
+|-damage|p1a: Camerupt|11/100 psn
+|move|p1a: Camerupt|Ancient Power|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|-damage|p1a: Camerupt|0 fnt|[from] psn
+|faint|p1a: Camerupt
+|
+|win|Stockvishy

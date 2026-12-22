@@ -1,0 +1,137 @@
+|t:|1797918878
+|gametype|doubles
+|player|p1|Stockvishy|266|1540
+|player|p2|Opponent|265|1658
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Meganium, L50, M|
+|teampreview|4
+|
+|t:|1797918899
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1797918912
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|72/100
+|-unboost|p2a: Basculegion|spa|1
+|move|p2a: Basculegion|Flip Turn|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|105/167
+|
+|t:|1797918912
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100|[from] Flip Turn
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797918929
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|move|p2a: Sneasler|Close Combat|p1b: Froslass
+|-immune|p1b: Froslass
+|move|p1a: Whimsicott|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|69/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|upkeep
+|
+|t:|1797918931
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|turn|3
+|
+|t:|1797918941
+|switch|p2b: Basculegion|Basculegion, L50, M|72/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|152/192|[from] Recoil
+|
+|upkeep
+|
+|t:|1797918941
+|switch|p2a: Meganium|Meganium, L50, M|100/100
+|turn|4
+|
+|t:|1797918945
+|detailschange|p2a: Meganium|Meganium-Mega, L50, M
+|-mega|p2a: Meganium|Meganium|Meganiumite
+|move|p1a: Whimsicott|Encore|p1b: Staraptor
+|-start|p1b: Staraptor|Encore
+|move|p1b: Staraptor|Brave Bird|p2a: Meganium
+|-supereffective|p2a: Meganium|1
+|-damage|p2a: Meganium|0 fnt
+|faint|p2a: Meganium
+|-damage|p1b: Staraptor|94/192|[from] Recoil
+|move|p2b: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Basculegion|57/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797918946
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen2|[silent]
+|turn|5
+|
+|t:|1797918948
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|81/100
+|-unboost|p2a: Kingambit|spa|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2a: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen2|[silent]
+|
+|upkeep
+|turn|6
+|
+|t:|1797918952
+|move|p1a: Whimsicott|Tailwind||[still]
+|-fail|p1a: Whimsicott
+|move|p2a: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Opponent

@@ -1,0 +1,66 @@
+|t:|1797918781
+|gametype|doubles
+|player|p1|Opponent|lucas|1352
+|player|p2|Stockvishy|266|1497
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Mawile, L50, M|
+|poke|p1|Mudsdale, L50, M|
+|poke|p1|Sableye, L50, M|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797918787
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|switch|p1b: Sableye|Sableye, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797918812
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Sableye|Light Screen|p1b: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Froslass|Blizzard|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|43/100
+|-damage|p1b: Sableye|64/100
+|-status|p1b: Sableye|frz
+|-enditem|p1a: Sinistcha|Weakness Policy
+|-boost|p1a: Sinistcha|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Sinistcha|spa|2|[from] item: Weakness Policy
+|-enditem|p1b: Sableye|Eject Button
+|
+|t:|1797918816
+|switch|p1b: Mawile|Mawile, L50, M|100/100
+|-ability|p1b: Mawile|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Last Respects|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

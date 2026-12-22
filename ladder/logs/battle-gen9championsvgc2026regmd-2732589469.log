@@ -1,0 +1,170 @@
+|t:|1797896217
+|gametype|doubles
+|player|p1|Stockvishy|266|1685
+|player|p2|Opponent|265|1497
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Venusaur, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Archaludon, L50, F|
+|teampreview|4
+|
+|t:|1797896233
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1797896250
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|switch|p2a: Venusaur|Venusaur, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Venusaur
+|-resisted|p2a: Venusaur|1
+|-damage|p2a: Venusaur|61/100
+|-status|p2a: Venusaur|par
+|move|p2b: Archaludon|Snarl|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Ninetales|1
+|-damage|p1a: Raichu|111/137
+|-damage|p1b: Ninetales|140/150
+|-unboost|p1a: Raichu|spa|1
+|-unboost|p1b: Ninetales|spa|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797896269
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Ninetales|Blizzard|p2b: Archaludon|[spread] p2a,p2b
+|-supereffective|p2a: Venusaur|1
+|-damage|p2a: Venusaur|1/100 par
+|-damage|p2b: Archaludon|84/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Flash Cannon|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|cant|p2a: Venusaur|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797896271
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1797896286
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Venusaur
+|-damage|p2a: Venusaur|0 fnt
+|faint|p2a: Venusaur
+|move|p1b: Glimmora|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|39/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|112/150
+|-damage|p1b: Glimmora|137/160
+|-unboost|p1a: Ceruledge|spa|1
+|-unboost|p1b: Glimmora|spa|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797896286
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1797896304
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Pelipper
+|-damage|p2a: Pelipper|78/100
+|move|p1b: Glimmora|Power Gem|p2a: Pelipper
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|8/100
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|33/100|[from] item: Sitrus Berry
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Glimmora
+|-damage|p1b: Glimmora|31/160
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797896323
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Glimmora|Power Gem|p2a: Pelipper
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p2b: Archaludon|Dragon Pulse|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797896324
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|6
+|
+|t:|1797896339
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Charizard|Weather Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Glimmora|Power Gem|p2a: Charizard
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797896344
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|111/137
+|turn|7
+|
+|t:|1797896347
+|move|p1a: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-crit|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

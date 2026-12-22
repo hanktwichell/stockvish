@@ -1,0 +1,111 @@
+|t:|1797917008
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1437
+|player|p2|Stockvishy|266|1542
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797917012
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797917024
+|move|p2b: Basculegion|Aqua Jet|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p1b: Excadrill|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|87/192
+|move|p2a: Staraptor|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|75/192|[from] Sandstorm
+|-damage|p2b: Basculegion|191/227|[from] Sandstorm
+|upkeep
+|
+|t:|1797917024
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|turn|2
+|
+|t:|1797917036
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Basculegion|Aqua Jet|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|-damage|p2b: Basculegion|169/227|[from] item: Life Orb
+|move|p1a: Dragapult|Phantom Force||[still]
+|-prepare|p1a: Dragapult|Phantom Force
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|93/100|[from] Sandstorm
+|-damage|p2b: Basculegion|155/227|[from] Sandstorm
+|upkeep
+|
+|t:|1797917036
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797917048
+|switch|p2b: Staraptor|Staraptor, L50, F|75/192
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Dragapult|Phantom Force|p2b: Staraptor|[from] lockedmove
+|-immune|p2b: Staraptor
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|87/100|[from] Sandstorm
+|-damage|p2b: Staraptor|63/192|[from] Sandstorm
+|-damage|p1b: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797917060
+|move|p2a: Kingambit|Sucker Punch|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Staraptor|5/192|[from] Recoil
+|
+|win|Stockvishy

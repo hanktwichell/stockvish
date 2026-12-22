@@ -1,0 +1,160 @@
+|t:|1797892443
+|gametype|doubles
+|player|p1|Opponent|dawn|1271
+|player|p2|Stockvishy|266|1479
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Squawkabilly-Blue, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Mawile, L50, F|
+|poke|p1|Torterra, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797892451
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Squawkabilly|Squawkabilly-Blue, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p1b: Squawkabilly|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Squawkabilly|atk|1
+|turn|1
+|
+|t:|1797892455
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Squawkabilly|Final Gambit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p1b: Squawkabilly
+|faint|p2a: Incineroar
+|move|p2b: Garchomp|Power Gem|p1a: Farigiraf
+|-damage|p1a: Farigiraf|75/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797892461
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|2
+|
+|t:|1797892464
+|move|p1a: Farigiraf|Helping Hand|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Torkoal|Eruption|p2b: Garchomp|[spread] p2b
+|-activate|p2a: Dragapult|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|32/183
+|move|p2b: Garchomp|Earth Power|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|17/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797892472
+|switch|p1b: Mawile|Mawile, L50, F|100/100
+|move|p1a: Farigiraf|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Farigiraf
+|-status|p1a: Farigiraf|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Farigiraf|68/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892472
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1797892481
+|switch|p1a: Torkoal|Torkoal, L50, F|17/100
+|detailschange|p1b: Mawile|Mawile-Mega, L50, F
+|-mega|p1b: Mawile|Mawile|Mawilite
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Mawile|Play Rough|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Mawile
+|-supereffective|p1b: Mawile|1
+|-damage|p1b: Mawile|35/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Torkoal|23/100|[from] Grassy Terrain
+|-heal|p1b: Mawile|40/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797892488
+|move|p1a: Torkoal|Heat Wave|p2b: Rillaboom|[spread] p2a
+|-miss|p1a: Torkoal|p2b: Rillaboom
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|91/165
+|move|p1b: Mawile|Play Rough|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p2b: Rillaboom|High Horsepower|p1b: Mawile
+|-supereffective|p1b: Mawile|1
+|-damage|p1b: Mawile|0 fnt
+|faint|p1b: Mawile
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Torkoal|29/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797892492
+|switch|p1b: Farigiraf|Farigiraf, L50, M|68/100 brn
+|turn|6
+|
+|t:|1797892498
+|move|p2b: Rillaboom|Wood Hammer|p1a: Torkoal
+|-resisted|p1a: Torkoal|1
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|-damage|p2b: Rillaboom|187/204|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|none
+|-heal|p1b: Farigiraf|75/100 brn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|199/204|[from] Grassy Terrain
+|-damage|p1b: Farigiraf|68/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797892502
+|move|p1b: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|144/204
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Rillaboom|93/204|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,212 @@
+|t:|1797917573
+|gametype|doubles
+|player|p1|Stockvishy|266|1440
+|player|p2|Opponent|265|1449
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797917582
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1797917597
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|move|p1b: Whimsicott|Moonblast|p2a: Staraptor
+|-damage|p2a: Staraptor|61/100
+|move|p1a: Staraptor|Close Combat|p2a: Staraptor
+|-damage|p2a: Staraptor|24/100
+|-unboost|p1a: Staraptor|def|1
+|-unboost|p1a: Staraptor|spd|1
+|move|p2b: Gholdengo|Make It Rain|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Staraptor|0 fnt
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/167
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Staraptor
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797917599
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797917623
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|53/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797917640
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Tyranitar|Knock Off|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|167/207
+|-enditem|p1a: Kingambit|Black Glasses|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|0 fnt|[from] Sandstorm
+|faint|p1b: Whimsicott
+|upkeep
+|
+|t:|1797917640
+|switch|p1b: Froslass|Froslass-Mega, L50, F|147/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|4
+|
+|t:|1797917659
+|switch|p2a: Staraptor|Staraptor, L50, F|24/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-unboost|p1b: Froslass|atk|1
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Froslass|Blizzard|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917660
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, M|53/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|5
+|
+|t:|1797917671
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-crit|p2b: Excadrill
+|-damage|p2b: Excadrill|9/100
+|move|p1b: Froslass|Blizzard|p2b: Excadrill|[spread] p2b
+|-miss|p1b: Froslass|p2a: Tyranitar
+|-crit|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Tyranitar|Knock Off|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797917672
+|switch|p2b: Gholdengo|Gholdengo, L50|90/100
+|turn|6
+|
+|t:|1797917680
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|19/100
+|move|p2a: Tyranitar|Knock Off|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|138/207
+|move|p2b: Gholdengo|Make It Rain|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|64/207
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|10/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797917688
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797917696
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Tyranitar|Rock Slide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|29/207
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797917702
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Tyranitar|Rock Slide|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|10
+|
+|t:|1797917709
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Tyranitar|Rock Slide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen1|[silent]
+|
+|win|Opponent

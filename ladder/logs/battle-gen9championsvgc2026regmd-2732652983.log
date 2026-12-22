@@ -1,0 +1,148 @@
+|t:|1797907000
+|gametype|doubles
+|player|p1|Opponent|alder|1531
+|player|p2|Stockvishy|266|1445
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p1|Sceptile, L50, F|
+|poke|p1|Corviknight, L50, M, shiny|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797907022
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armament|Corviknight, L50, M, shiny|100/100
+|switch|p1b: Usopp|Sceptile, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797907036
+|switch|p1b: Pudding|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Pudding
+|move|p2a: Ninetales|Blizzard|p1a: Armament|[spread] p1a,p1b
+|-crit|p1a: Armament
+|-damage|p1a: Armament|59/100
+|-damage|p1b: Pudding|65/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Armament
+|-supereffective|p1a: Armament|1
+|-crit|p1a: Armament
+|-damage|p1a: Armament|0 fnt
+|faint|p1a: Armament
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797907046
+|switch|p1a: Ace|Armarouge, L50, F|100/100
+|turn|2
+|
+|t:|1797907073
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Ace|[spread] p1a,p1b
+|-resisted|p1a: Ace|1
+|-damage|p1a: Ace|75/100
+|-damage|p1b: Pudding|29/100
+|move|p1a: Ace|Armor Cannon|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|-unboost|p1a: Ace|def|1
+|-unboost|p1a: Ace|spd|1
+|faint|p2a: Ninetales
+|move|p1b: Pudding|Psyshock|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797907076
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797907090
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Pudding
+|-activate|p1b: Pudding|move: Psychic Terrain
+|move|p2a: Glimmora|Sludge Bomb|p1b: Pudding
+|-damage|p1b: Pudding|0 fnt
+|faint|p1b: Pudding
+|move|p1a: Ace|Expanding Force|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Ceruledge|45/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|82/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797907096
+|switch|p1b: Usopp|Sceptile, L50, F|100/100
+|turn|4
+|
+|t:|1797907106
+|detailschange|p1b: Usopp|Sceptile-Mega, L50, F
+|-mega|p1b: Usopp|Sceptile|Sceptilite
+|move|p1a: Ace|Protect|p1a: Ace
+|-singleturn|p1a: Ace|Protect
+|move|p1b: Usopp|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p2b: Ceruledge|Bitter Blade|p1b: Usopp
+|-damage|p1b: Usopp|19/100
+|-heal|p2b: Ceruledge|141/150|[from] drain|[of] p1b: Usopp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797907108
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1797907148
+|move|p1b: Usopp|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|21/150
+|move|p1a: Ace|Armor Cannon|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Ace|def|1
+|-unboost|p1a: Ace|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Usopp
+|-damage|p1b: Usopp|0 fnt
+|-heal|p2b: Ceruledge|36/150|[from] drain|[of] p1b: Usopp
+|faint|p1b: Usopp
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797907159
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Ace
+|-supereffective|p1a: Ace|1
+|-damage|p1a: Ace|0 fnt
+|faint|p1a: Ace
+|
+|win|Stockvishy

@@ -32,8 +32,8 @@
     </label>
     <label class="field-inline hidden" id="engine-field" title="Which engine answers Best move, team preview and reviews (Champions regulations)">Engine
       <select id="engine">
-        <option value="rust">Rust (recommended)</option>
-        <option value="ts">Stockvish TS (full analysis)</option>
+        <option value="rust">Dragonite (recommended)</option>
+        <option value="ts">Built-in search (full analysis)</option>
       </select>
     </label>
     <span id="source" class="muted small source"></span>
@@ -45,14 +45,17 @@
     <section id="tab-finder" class="tab-panel">
       <div class="card">
         <h2>Find the best teams for this regulation</h2>
-        <p class="muted">Builds teams from the most-used Pokémon and their most common sets, scores them against a model of the current metagame, then plays simulated games against metagame teams to rank them.</p>
+        <p class="muted">Starts from recent tournament teams and teams built from usage, with common sets. Simulated games against the metagame pick the best, change them one Pokémon at a time, and rank the results.</p>
         <div class="row wrap">
-          <label class="grow">Build around (optional)
-            <input id="include" list="species-list" placeholder="e.g. Sneasler, Kingambit">
-          </label>
-          <label class="grow">Leave out (optional)
-            <input id="exclude" list="species-list" placeholder="e.g. Incineroar">
-          </label>
+          <div class="grow picker"><label for="include">Build around (optional)</label>
+            <div class="tokens" data-picker="include"><input id="include" list="species-list" placeholder="e.g. Sneasler" autocomplete="off"></div>
+          </div>
+          <div class="grow picker"><label for="exclude">Leave out (optional)</label>
+            <div class="tokens" data-picker="exclude"><input id="exclude" list="species-list" placeholder="e.g. Incineroar" autocomplete="off"></div>
+          </div>
+        </div>
+        <div id="keep-row" class="keep-row"></div>
+        <div class="row wrap">
           <button id="find-teams" class="primary">Find best teams</button>
           <button id="test-team" title="Test the team pasted under “Your team” in the Battle Assistant against this metagame">Test my team</button>
           <select id="compare-with" title="Also test a saved team against the same metagame, side by side"></select>
@@ -150,7 +153,7 @@
         <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
         <div class="row board-actions">
           <button id="best-move" class="primary" title="The engine's best play for this board (shortcut: B)">Find best move</button>
-          <button id="compare-engines" class="hidden" title="Run the Rust engine and Stockvish's own search on this board, side by side">Compare engines</button>
+          <button id="compare-engines" class="hidden" title="Run Stockvish Dragonite and the built-in search on this board, side by side">Compare engines</button>
           <button id="play-turn" title="Pick your play and their reply, and the simulator plays the turn: the board moves on, and Back undoes it (shortcut: P)">Play a turn ▸</button>
           <button id="board-back" class="hidden" title="Undo the last played turn (shortcut: Z)">◂ Back</button>
           <button id="next-turn" title="Move to the next turn by hand: counts down durations; you update HP and the rest (shortcut: N)">Next turn ▸</button>

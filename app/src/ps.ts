@@ -34,6 +34,8 @@ export interface PokemonSet {
 }
 
 export const Battle: any = PS.Battle;
+export const Pokemon: any = PS.Pokemon;
+export const Side: any = PS.Side;
 export const Dex: any = PS.Dex;
 export const Teams: any = PS.Teams;
 export const TeamValidator: any = PS.TeamValidator;

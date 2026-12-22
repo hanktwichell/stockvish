@@ -1,0 +1,22 @@
+[package]
+name = "tyranitar"
+version = "0.1.0"
+edition = "2021"
+description = "Spread optimizer for Pokémon VGC doubles that follows the metagame"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[features]
+debug = []
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = 1
+
+[profile.dev]
+opt-level = 1

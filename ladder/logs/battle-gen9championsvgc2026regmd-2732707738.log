@@ -1,0 +1,164 @@
+|t:|1797917371
+|gametype|doubles
+|player|p1|Opponent|102|1324
+|player|p2|Stockvishy|266|1497
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797917387
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797917404
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Regieleki|Electroweb|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|77/100
+|-damage|p1b: Rillaboom|94/100
+|-unboost|p1a: Sneasler|spe|1
+|-unboost|p1b: Rillaboom|spe|1
+|move|p2b: Froslass|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|15/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Regieleki
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|21/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797917406
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1797917413
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Sneasler|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|195/207
+|move|p2b: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Heatran|89/100
+|faint|p1a: Sneasler
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|95/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797917417
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1797917422
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Heat Wave|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|51/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|6/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|12/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|63/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797917427
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p1a: Froslass|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|35/227
+|-unboost|p2a: Basculegion|spd|1
+|move|p2b: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Heatran|92/100
+|faint|p1a: Froslass
+|move|p1b: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Froslass|13/147
+|faint|p2a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|22/147|[from] Grassy Terrain
+|-heal|p1b: Heatran|98/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797917430
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|63/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen2|[silent]
+|turn|5
+|
+|t:|1797917433
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|75/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797917436
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen2|[silent]
+|
+|win|Opponent

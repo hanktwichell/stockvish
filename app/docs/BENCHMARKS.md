@@ -197,3 +197,51 @@ Open questions for the next round:
 
   Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
+
+## Team Finder: does it find strong teams?
+
+**The test.** Each version's first team plays 180 simulated games: two against each of 90 real opposing teams from the repo's Reg M-D ladder log (rated 1300+), which the finder never sees. Every team gets the same opponents and seeds. Four searches per version, so each average rests on 720 games (`scripts/finder-find.ts`, then `scripts/finder-judge.ts`).
+
+| First team of | Win rate on unseen ladder teams | What the finder said | The four searches |
+|---|---|---|---|
+| Before, Normal | 49.6% | 59.9% | 44, 55, 49, 50 |
+| Now, Normal | **65.4%** | 65.8% | 63, 66, 63, 69 |
+| Now, Fast | **60.2%** | 62.1% | 59, 66, 62, 54 |
+| The "before" teams with the best swap from Test my team | **60.5%** | 58.5% | 58, 56, 67, 61 |
+
+**Why the old finder did so badly.** It searched by a fast score (damage and speed table plus composition bonuses) and let games choose among the last dozen. A wide field was played out: 55 teams from the search and 60 drawn from usage, 96 games each.
+- Searched teams averaged 49.1% and topped out at 60%. Drawn teams averaged 50.9%, with the best at 75%.
+- The fast score's correlation with win rate was -0.17 among the searched teams and -0.02 among the drawn ones. The bring-and-lead model managed 0.53 and 0.03.
+- With the new method, leaving out the searched teams did no harm: 66.0% without them, 61.5% with 4 of the 32 starters from the search.
+- "Dragonite" and "Metagross" also came with their usual Mega Stones without counting as Megas, so some teams held four.
+
+**Do the simulated games mean anything on the real ladder?** 4,971 rated Reg M-D ladder games by this repo's engine, 12 of our teams against 479 opposing teams, with guessed sets for the opponents and 16 simulated games per matchup (`scripts/finder-vs-ladder.ts` and `.py`). Change in the log-odds of winning per standard deviation, allowing for our team, the engine version and the rating difference:
+
+| Estimate of the matchup | Effect | 95% range |
+|---|---|---|
+| Simulated games | +0.14 | above 0 |
+| Bring-and-lead model | +0.11 | above 0 |
+| Both together | +0.17 | 0.11 to 0.25 |
+| The old fast score | +0.06 | includes 0 |
+| Popularity of the opposing Pokémon | -0.13 (popular ones are harder) | below 0 |
+
+So the games carry real information, but not much per matchup: they're a guide to what to try, not a ladder forecast. This compares matchups of a bot's teams, not teams in people's hands. On opponents held out of the fit, the games helped most, and adding the model or popularity on top gained nothing.
+
+**Time** (4 cores, Reg M-D, one run each). In the browser build: Fast 13 s, Normal 25 s. On the local server: Fast 11-14 s, Normal 28-38 s over four runs, down from 71-81 s (two searches side by side) with half the games. The games themselves are 1.8 times as fast (`src/ps-fast.ts`), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup. The first release missed `ps-fast.ts` in the browser build, where Normal took 67 s.
+
+## Team Finder ranking
+
+How often does the finder's #1 deserve it? Four searches at Normal were recorded with 32 games for every finalist against every metagame team (`scripts/finder-games.ts`, 4,600 to 7,200 games each). Ways of spending fewer games were then replayed on those tables (`scripts/finder-ranking.ts`), 400 times each. **Loss** is how many points of win rate the chosen #1 gives up against the truly best finalist.
+
+| Search | Finalists | Even split, 4 each | Race 1+1+2+4 | Race 1+2+4+8 | Even split, 8 each |
+|---|---|---|---|---|---|
+| Reg M-C | 9 | 1.5 (576 games) | 0.7 (448) | 0.1 (752) | 0.3 (1,152) |
+| Reg M-D | 14 | 2.1 (896) | 1.8 (592) | 1.5 (960) | 1.6 (1,792) |
+| Reg M-C, Farigiraf + Torkoal fixed | 14 | 3.1 (896) | 2.7 (592) | 2.0 (960) | 2.4 (1,792) |
+| SV Reg I | 7 | 0.9 (672) | 0.7 (552) | 0.5 (936) | 0.7 (1,344) |
+
+- These races were used for a short while. The finder now improves its teams in generations before a shorter last race (next section).
+- "Truth" is the finder's own simulated games, so this measures how well it ranks by its own yardstick, not how the teams do against people.
+- **Single matchups:** a win rate from one game is off by 39 points on average, and by 23 with the matchup model counted as two games (Reg I table; the model alone is off by 31).
+- **Time** (4 cores, Reg M-C, one run each): Find best teams went from 13 s to 10 s at Fast and from 36 s to 21 s at Normal, with 2 to 3 times the games. The top team's margin at Normal went from about ±12 points to ±5.
+- The tables were recorded just before the finder stopped counting sun and rain setters as each other's weather core, so today's finalists differ a little.

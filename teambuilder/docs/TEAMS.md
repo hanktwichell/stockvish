@@ -486,12 +486,35 @@ It leads on every set of lists: gauntlet 68.9, online M-D 62.8, official 61.1 an
 **Worst matchup on the ladder: Mega Gardevoir + Talonflame** (usually with Indeedee-F). This team is **1-14** when the opponent leads that pair, where the ratings predicted about 6 wins. Talonflame's Gale Wings Tailwind goes up first, then Hyper Voice hits both of our Pokémon. It always OHKOs Dragapult (125–149%) and Mega Garchomp-Z (102–121%).
 - **Don't lead Dragapult + Garchomp into it.** Two Dragons are the reason this matchup is worse than it should be.
 - **Rillaboom, Incineroar and Sneasler each survive a Hyper Voice** (36–43%, 52–62% and 52–61%), and Wood Hammer, Flare Blitz and Dire Claw each OHKO Gardevoir.
-- **An untested plan:** Rillaboom + Sneasler. Fake Out flinches Talonflame before Tailwind, and Unburden Sneasler (280 Speed) outruns Gardevoir (167). Their answer is Protect on Gardevoir while Indeedee-F switches in for Talonflame, which blocks Fake Out; that happened in the one ladder game with this lead, and we lost it.
+- **A plan with little testing so far:** Rillaboom + Sneasler. Fake Out flinches Talonflame before Tailwind, and Unburden Sneasler (280 Speed) outruns Gardevoir (167). Their answer is Protect on Gardevoir while Indeedee-F switches in for Talonflame, which blocks Fake Out; that happened in the one ladder game with this lead, and we lost it.
+- **Part of this is the engine's play:** its team preview doesn't account for Tailwind, so it kept choosing the bad lead. In the Engine session's small test, Dragapult + Garchomp won 0 of 24 against this list and Rillaboom + Sneasler about 81% of 36.
 - The rebuilt list is in `meta/ladder-gardevoir/`.
 
 Across all opponents with Indeedee-F the team is 19 points below what the ratings predict (71 games, ±6). It is the worst of the opposing species we checked, so some of that is picking the extreme.
 
 **Watch out for:** Fairies and Steel types. Kingambit takes only 21–39% from the Dragon attacks. Farigiraf is immune to Shadow Ball and takes 45–82% from them.
+
+---
+
+## Candidates, not ranked yet *(Dec 22)*
+
+These have good Engine results but no games on the ladder as ours, so they are not in the ranking above.
+
+**Floette Goodstuff with Life Orb Kingambit for Mega Garchomp-Z** — `teams/forge-floette-kingambit.txt`. Built by the team-search tool ([FORGE.md](FORGE.md)). Only one member changes.
+
+| Engine test | This team | Two-Mega Garchomp-Z (section 12) | Floette Goodstuff (section 1) |
+|---|---|---|---|
+| All 47 lists, 1,880 fresh games, ±1.1 | 68.9 | 69.2 | 63.6 |
+| 25 ladder repeat opponents, full strength, 500 games, ±2.2 | 52.2 | 52.4 | 46.4 |
+| Mega Gardevoir + Talonflame (ladder rebuild), full strength | **62.7** | 6.0 | 48.7 |
+| Indeedee-F / Regidrago (ladder rebuild), full strength | 38.3 | 67.5 (the ladder does not back this) | 36.7 |
+
+It matches the two-Mega team overall without that team's worst matchup. In one later run of 470 games it scored 68.7 against the two-Mega team's 74.7, so treat "level" as the most it has shown.
+
+**Mega Staraptor / Sylveon / Kingambit / Basculegion / Primarina** — `meta/ladder-hold/r35-*.txt` (Chandelure) and `r26-*.txt` (Dragalge). These are ladder opponents' teams, not ours. All their spreads are guesses and about a third of their items and moves come from usage data.
+- **Engine:** 76.6 ± 2.0 and 74.7 ± 2.0 on all 47 lists, against 74.7 for the two-Mega team in the same run (`results/engine/ladder-seeds-confirm.md`). They were picked from a 94-game screen of 65 teams (52 rebuilt ladder teams and 13 of ours), then re-tested on a new seed.
+- **Ladder, against our accounts:** the Dragalge version is 28-13, where the ratings predicted about 21 wins. The Chandelure version is 12-24, where they predicted about 14. So the ladder leans in favor of the first and says nothing special about the second.
+- The team-search tool is now looking for improvements, starting from the Dragalge version.
 
 ---
 

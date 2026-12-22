@@ -1,0 +1,135 @@
+|t:|1797908834
+|gametype|doubles
+|player|p1|Opponent|265|1584
+|player|p2|Stockvishy|266|1742
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797908877
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797908891
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Raichu|Fake Out|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|106/160
+|-damage|p2b: Raichu|49/137
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Earth Power|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|41/137|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797908907
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Raichu|Focus Blast|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|move|p1b: Excadrill|High Horsepower|p2a: Ninetales
+|-damage|p2a: Ninetales|59/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797908907
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-status|p1a: Sinistcha|psn
+|turn|3
+|
+|t:|1797908922
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|-status|p1a: Milotic|psn
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|87/100 psn
+|-damage|p1b: Excadrill|50/100g
+|move|p1b: Excadrill|Rock Slide|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Milotic|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1797908926
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797908940
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797908941
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100 psn
+|-heal|p1b: Excadrill|74/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|5
+|
+|t:|1797908954
+|move|p2b: Raichu|Focus Blast|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Kingambit|[spread] p2b
+|-miss|p1a: Sinistcha|p2a: Kingambit
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|9/100 psn
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Sinistcha|0 fnt|[from] psn
+|faint|p1a: Sinistcha
+|
+|win|Stockvishy

@@ -1,0 +1,338 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732593371",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-21T23:47:21.000Z",
+ "version": "1.3",
+ "arm": "lookahead",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732593371",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1573,
+  "ratingAfter": 1561,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Staraptor",
+   "Glimmora"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head",
+     "Protect",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Spiky Shield",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1741,
+  "preview": [
+   "Staraptor",
+   "Dragalge",
+   "Basculegion",
+   "Kingambit",
+   "Primarina",
+   "Sylveon"
+  ],
+  "brought": [
+   "Staraptor",
+   "Sylveon",
+   "Kingambit"
+  ],
+  "leads": [
+   "Staraptor",
+   "Sylveon"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Protect",
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sylveon",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=lookahead:te=5",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3426",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.860",
+    "oppbring {\"mons\":[{\"name\":\"Staraptor\",\"lead\":0.437,\"bring\":0.628},{\"name\":\"Dragalge\",\"lead\":0.340,\"bring\":0.575},{\"name\":\"Basculegion\",\"lead\":0.287,\"bring\":0.748},{\"name\":\"Kingambit\",\"lead\":0.311,\"bring\":0.747},{\"name\":\"Primarina\",\"lead\":0.369,\"bring\":0.775},{\"name\":\"Sylveon\",\"lead\":0.255,\"bring\":0.526}],\"leads\":[{\"lead\":[\"Staraptor\",\"Kingambit\"],\"p\":0.119},{\"lead\":[\"Dragalge\",\"Primarina\"],\"p\":0.104},{\"lead\":[\"Staraptor\",\"Sylveon\"],\"p\":0.094},{\"lead\":[\"Staraptor\",\"Primarina\"],\"p\":0.083},{\"lead\":[\"Basculegion\",\"Primarina\"],\"p\":0.081}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3516",
+     "p": 0.381
+    },
+    {
+     "choice": "team 3416",
+     "p": 0.233
+    },
+    {
+     "choice": "team 3426",
+     "p": 0.201
+    },
+    {
+     "choice": "team 1326",
+     "p": 0.115
+    },
+    {
+     "choice": "team 3415",
+     "p": 0.071
+    }
+   ],
+   "memory": 37
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1 mega, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 78568 rows 79 cols 62 dets 4 value 0.699 time 2028 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1 mega, move 2 2",
+     "p": 0.995
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.516",
+    "sims 90886 rows 61 cols 47 dets 4 value 0.340 time 2019 human 0.464"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, switch 4",
+     "p": 0.97
+    },
+    {
+     "choice": "move 1 1, switch 3",
+     "p": 0.015
+    },
+    {
+     "choice": "switch 4, switch 3",
+     "p": 0.011
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 154704 rows 2 cols 1 dets 4 value 0.074 time 2021 human 0.464"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.516",
+    "sims 122802 rows 41 cols 55 dets 4 value 0.059 time 2016 human 0.464"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 4",
+     "p": 0.821
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.09
+    },
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.084
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.516",
+    "sims 99001 rows 28 cols 55 dets 4 value 0.007 time 2006 human 0.464"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.126",
+    "sims 120107 rows 30 cols 55 dets 4 value 0.000 time 2004 human 0.113"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.21
+    },
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.149
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.135
+    },
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.115
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.113
+    },
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.091
+    },
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.078
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.073
+    },
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.021
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
