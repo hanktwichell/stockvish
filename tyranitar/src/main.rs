@@ -31,12 +31,15 @@ fn optimize(m: &Meta, a: &[String], o: &HashMap<String, String>) {
     let asof = o.get("asof").map_or(day(&m.latest().date) + 1, |d| day(d)); let reg = o.get("reg").cloned().unwrap_or_else(|| m.latest().regulation.clone());
     let u = usage(&m.events, asof, &reg, PARAMS); let n: usize = num(o, "field", 400); let seed: u64 = num(o, "seed", 1);
     let ex = o.get("exclude").map(|f| read_teams(f)).unwrap_or_default();
-    let b = Budget::seconds(num(o, "seconds", 90.0), num(o, "threads", 4)); let list = |k: &str| -> Vec<String> { o.get(k).map_or(vec![], |s| s.split(',').map(tyranitar::dex::to_id).collect()) }; let (lock, only) = (list("lock"), list("only"));
+    // strict: only opponents made of Pokémon already seen in this regulation by then, as someone tuning that day would meet
+    let known: Option<std::collections::HashSet<String>> = o.get("strict").map(|_| m.events.iter().filter(|e| e.regulation == reg && day(&e.date) < asof).flat_map(|e| e.teams.iter().flat_map(|t| t.0.iter().cloned())).collect());
+    let mut b = Budget::seconds(num(o, "seconds", 90.0), num(o, "threads", 4)); if let Some(c) = o.get("confirm").and_then(|x| x.parse().ok()) { b.confirm = c; }
+    let list = |k: &str| -> Vec<String> { o.get(k).map_or(vec![], |s| s.split(',').map(tyranitar::dex::to_id).collect()) }; let (lock, only) = (list("lock"), list("only"));
     let (mut out, mut raw) = (String::new(), String::new()); let quiet = o.contains_key("out");
     for team in &teams {
         if team.sets.len() != 6 { eprintln!("{}: {} Pokémon, 6 needed", team.name, team.sets.len()); continue; }
         let mut team = team.clone(); let mut r = Rng::new(seed); let mut guessed = vec![]; for s in &mut team.sets { if !s.has_sp { s.spread = m.fill(s, &mut r); guessed.push(s.name().to_string()); } }
-        let keep = |t: &Team| !same(t, &team) && !ex.iter().any(|e| same(e, t));
+        let keep = |t: &Team| !same(t, &team) && !ex.iter().any(|e| same(e, t)) && known.as_ref().map_or(true, |k| t.sets.iter().all(|s| k.contains(&dex().species[s.species as usize].id)));
         let (f, h) = (m.field(&u, n, seed * 2 + 11, &keep), m.field(&u, n, seed * 2 + 12, &keep));
         let t0 = std::time::Instant::now();
         let rep = opt::optimize(&team, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| { let id = &dex().species[s.species as usize].id; lock.contains(id) || (!only.is_empty() && !only.contains(id)) }, b, seed, &mut |l| if !quiet { eprintln!("  {l}") });
@@ -90,7 +93,7 @@ fn duel(a: &[String], o: &HashMap<String, String>) {
 const HELP: &str = "Tyranitar: stat point spreads for the current metagame
 
   tyranitar optimize TEAMS [seconds=90] [out=FILE] [lock=A,B] [only=A,B] [asof=DATE] [reg=M-D] [exclude=TEAMS]
-                           [field=400] [seed=1] [threads=4]
+                           [field=400] [seed=1] [threads=4] [strict=1] [raw=FILE] [confirm=GAMES]
       tunes each team of a Showdown paste file; keeps what is not clearly beaten
   tyranitar meta [asof=DATE] [back=14] [reg=M-D] [top=24]
       what to expect on teams, and what is rising and falling
