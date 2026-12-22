@@ -517,6 +517,13 @@ impl HumanModel {
         let mut q: Vec<f32> = e.iter().map(|x| x / z).collect();
         stall_shrink(b, p, opts, &mut q);
         with_openings(b, p, opts, &mut q);
+        if b.turn >= 2 && b.request == RequestKind::Move {
+            HABITS.with(|h| {
+                if let Some((_, h)) = h.borrow().as_ref().filter(|h| h.0 == p.side as usize && h.1.turn == b.turn) {
+                    h.apply(self, b, p, opts, &mut q);
+                }
+            });
+        }
         (q, f)
     }
 
@@ -663,24 +670,8 @@ impl Openings {
     pub fn from_json(v: &serde_json::Value) -> Openings {
         let sp = |x: &serde_json::Value| dex().species_id(x.as_str()?);
         let pair = |x: &serde_json::Value| Some([sp(x.get(0)?)?, sp(x.get(1)?)?]);
-        let act = |x: &serde_json::Value| {
-            let what = x.get(1)?.as_str()?;
-            let a = match what.strip_prefix("switch:") {
-                Some(s) => OpeningAct::Switch(dex().species_id(s)?),
-                None => OpeningAct::Move {
-                    mv: dex().move_id(what)?,
-                    at: match x.get(2).and_then(|t| t.as_str()).unwrap_or("") {
-                        "" => None,
-                        "own" => Some(OpeningTarget::Own),
-                        t => Some(OpeningTarget::Foe(dex().species_id(t)?)),
-                    },
-                    mega: x.get(3).is_some_and(|m| m.as_bool() == Some(true) || m.as_i64() == Some(1)),
-                },
-            };
-            Some((sp(x.get(0)?)?, a))
-        };
         let game = |g: &serde_json::Value| {
-            Some(Opening { leads: pair(g.get("l")?)?, ours: pair(g.get("b")?)?, acts: g.get("a")?.as_array()?.iter().filter_map(act).collect() })
+            Some(Opening { leads: pair(g.get("l")?)?, ours: pair(g.get("b")?)?, acts: read_acts(g.get("a")?) })
         };
         Openings { games: v.as_array().into_iter().flatten().filter_map(game).collect() }
     }
@@ -695,33 +686,147 @@ impl Openings {
     /// earlier games with these leads.
     pub fn apply(&self, b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32]) {
         let (Some(them), Some(us)) = (lead_pair(b, p.side as usize), lead_pair(b, 1 - p.side as usize)) else { return };
-        let m = b.m(p);
-        let hit = |a: &OpeningAct, o: &SlotChoice| match (*a, *o) {
-            (OpeningAct::Switch(s), SlotChoice::Switch(i)) => b.sides[p.side as usize].mons[i as usize].base_species == s,
-            (OpeningAct::Move { mv, at, mega }, SlotChoice::Move { slot, target, mega: om }) if slot < 4 => {
-                m.moves[slot as usize] == mv
-                    && mega == om
-                    && match target {
-                        0 => true,
-                        t if t < 0 => at == Some(OpeningTarget::Own),
-                        t => at == us.get(t as usize - 1).map(|&s| OpeningTarget::Foe(s)),
-                    }
-            }
-            _ => false,
-        };
         for (level, a) in OPENING_PRIOR.iter().enumerate() {
-            let mut cnt = vec![0f32; opts.len()];
-            for g in self.games.iter().filter(|g| same_pair(&g.leads, &them) && (level == 0 || same_pair(&g.ours, &us))) {
-                for (_, act) in g.acts.iter().filter(|x| x.0 == m.base_species) {
-                    if let Some(i) = opts.iter().position(|o| hit(act, o)) {
-                        cnt[i] += 1.0;
-                    }
+            let games = self.games.iter().filter(|g| same_pair(&g.leads, &them) && (level == 0 || same_pair(&g.ours, &us)));
+            toward(b, p, opts, q, *a, games.map(|g| &g.acts[..]));
+        }
+    }
+}
+
+/// Moves `q` toward how often the Pokémon at `p` chose each of `opts` in `games` (each the acts of one turn), the model
+/// weighing `a` games.
+fn toward<'a>(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32], a: f32, games: impl Iterator<Item = &'a [(SpeciesId, OpeningAct)]>) {
+    let m = b.m(p);
+    let foes = b.sides[1 - p.side as usize].active;
+    let foe = |t: i8| foes.get(t as usize - 1).filter(|&&i| i < 6).map(|&i| b.sides[1 - p.side as usize].mons[i as usize].base_species);
+    let hit = |a: &OpeningAct, o: &SlotChoice| match (*a, *o) {
+        (OpeningAct::Switch(s), SlotChoice::Switch(i)) => b.sides[p.side as usize].mons[i as usize].base_species == s,
+        (OpeningAct::Move { mv, at, mega }, SlotChoice::Move { slot, target, mega: om }) if slot < 4 => {
+            m.moves[slot as usize] == mv
+                && mega == om
+                && match target {
+                    0 => true,
+                    t if t < 0 => at == Some(OpeningTarget::Own),
+                    t => at.is_some() && at == foe(t).map(OpeningTarget::Foe),
+                }
+        }
+        _ => false,
+    };
+    let mut cnt = vec![0f32; opts.len()];
+    for (_, act) in games.flatten().filter(|x| x.0 == m.base_species) {
+        if let Some(i) = opts.iter().position(|o| hit(act, o)) {
+            cnt[i] += 1.0;
+        }
+    }
+    let n: f32 = cnt.iter().sum();
+    if n > 0.0 {
+        q.iter_mut().zip(&cnt).for_each(|(x, c)| *x = (a * *x + c) / (a + n));
+    }
+}
+
+/// `[[species, move id | "switch:SPECIES", target species | "own" | "", mega], ...]`; what can't be read is left out.
+fn read_acts(v: &serde_json::Value) -> Vec<(SpeciesId, OpeningAct)> {
+    let act = |x: &serde_json::Value| {
+        let what = x.get(1)?.as_str()?;
+        let a = match what.strip_prefix("switch:") {
+            Some(s) => OpeningAct::Switch(dex().species_id(s)?),
+            None => OpeningAct::Move {
+                mv: dex().move_id(what)?,
+                at: match x.get(2).and_then(|t| t.as_str()).unwrap_or("") {
+                    "" => None,
+                    "own" => Some(OpeningTarget::Own),
+                    t => Some(OpeningTarget::Foe(dex().species_id(t)?)),
+                },
+                mega: x.get(3).is_some_and(|m| m.as_bool() == Some(true) || m.as_i64() == Some(1)),
+            },
+        };
+        Some((dex().species_id(x.get(0)?.as_str()?)?, a))
+    };
+    v.as_array().into_iter().flatten().filter_map(act).collect()
+}
+
+/// What this opponent chose from turn 2 on in earlier games (`oppHabits` in the state, `opp_memory.js`'s `habits`), for
+/// turn `turn`.
+#[derive(Clone, Debug, Default)]
+pub struct Habits {
+    pub turn: u16,
+    /// per species: its choices in all, and how often it chose each move (None: a switch)
+    pub moves: HashMap<SpeciesId, (f32, HashMap<Option<MoveId>, f32>)>,
+    /// turn 2 of the games with these leads of theirs: whether ours were these too, and what they did
+    pub second: Vec<(bool, Vec<(SpeciesId, OpeningAct)>)>,
+}
+
+thread_local! {
+    /// The opponent's side and its habits, for this thread's searches.
+    pub static HABITS: std::cell::RefCell<Option<(usize, Habits)>> = const { std::cell::RefCell::new(None) };
+}
+
+/// How many expected choices the model weighs against a move's own record, and the most the record moves it by; how many
+/// games it weighs against turn 2 with these leads of theirs, then with ours too.
+const HABIT_PRIOR: f32 = 4.0;
+const HABIT_CAP: f32 = 4.0;
+const SECOND_PRIOR: [f32; 2] = [40.0, 12.0];
+
+impl Habits {
+    /// `{"moves": {species: {move id | "sw": times}}, "t2": [{"s": 1 with the same leads of ours, "a": acts}]}`
+    pub fn from_json(v: &serde_json::Value, turn: u16) -> Habits {
+        let mut h = Habits { turn, ..Default::default() };
+        for (sp, c) in v.get("moves").and_then(|x| x.as_object()).into_iter().flatten() {
+            let (Some(sp), Some(c)) = (dex().species_id(sp), c.as_object()) else { continue };
+            let e = h.moves.entry(sp).or_default();
+            for (mv, n) in c {
+                let n = n.as_f64().unwrap_or(0.0) as f32;
+                let k = if mv == "sw" { None } else { Some(dex().move_id(mv)) };
+                e.0 += n;
+                match k {
+                    None => *e.1.entry(None).or_default() += n,
+                    Some(Some(id)) => *e.1.entry(Some(id)).or_default() += n,
+                    Some(None) => {}
                 }
             }
-            let n: f32 = cnt.iter().sum();
-            if n > 0.0 {
-                q.iter_mut().zip(&cnt).for_each(|(x, c)| *x = (a * *x + c) / (a + n));
+        }
+        if turn == 2 {
+            h.second = v
+                .get("t2")
+                .and_then(|x| x.as_array())
+                .into_iter()
+                .flatten()
+                .map(|g| (g.get("s").and_then(|s| s.as_i64()) == Some(1), read_acts(g.get("a").unwrap_or(&serde_json::Value::Null))))
+                .collect();
+        }
+        h
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.moves.is_empty() && self.second.is_empty()
+    }
+
+    /// `q`, the model's probabilities of the options of the Pokémon at `p`: each move times how much more often than
+    /// usual (`HumanModel::rates`) this opponent chose it, then, on turn 2, toward what it did then with these leads.
+    fn apply(&self, hm: &HumanModel, b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32]) {
+        let m = b.m(p);
+        let k = ids();
+        if let Some((n, c)) = self.moves.get(&m.base_species) {
+            for (x, o) in q.iter_mut().zip(opts) {
+                let mv = match *o {
+                    // only possible right after coming in: its count says nothing about its chances
+                    SlotChoice::Move { slot, .. } if slot < 4 && ![k.m_fakeout, k.m_firstimpression].contains(&m.moves[slot as usize]) => {
+                        Some(m.moves[slot as usize])
+                    }
+                    SlotChoice::Switch(_) => None,
+                    _ => continue,
+                };
+                let usual = n * hm.rate(m.base_species, mv.map_or(-1, |x| x as i32)).exp();
+                let f = (c.get(&mv).copied().unwrap_or(0.0) + HABIT_PRIOR) / (usual + HABIT_PRIOR);
+                *x *= f.clamp(1.0 / HABIT_CAP, HABIT_CAP);
             }
+            let z: f32 = q.iter().sum();
+            if z > 0.0 {
+                q.iter_mut().for_each(|x| *x /= z);
+            }
+        }
+        for (level, a) in SECOND_PRIOR.iter().enumerate() {
+            toward(b, p, opts, q, *a, self.second.iter().filter(|g| level == 0 || g.0).map(|g| &g.1[..]));
         }
     }
 }

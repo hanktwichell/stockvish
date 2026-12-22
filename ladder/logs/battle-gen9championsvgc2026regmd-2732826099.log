@@ -1,0 +1,114 @@
+|t:|1797944758
+|gametype|doubles
+|player|p1|Opponent|2|1701
+|player|p2|Stockvishy|266|1797
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797944762
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1797944768
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Arcanine|48/202
+|faint|p2a: Raichu
+|move|p2b: Arcanine|Head Smash|p1a: Regidrago
+|-damage|p1a: Regidrago|9/100
+|
+|upkeep
+|
+|t:|1797944771
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|2
+|
+|t:|1797944777
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p2a: Salamence|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-crit|p1b: Farigiraf
+|-damage|p1a: Primarina|82/100
+|-damage|p1b: Farigiraf|74/100
+|move|p2b: Arcanine|Flare Blitz|p1b: Farigiraf
+|-damage|p1b: Farigiraf|20/100y
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|45/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1797944779
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Primarina|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-damage|p1a: Primarina|73/100|[from] item: Life Orb
+|move|p1b: Farigiraf|Psyshock|p2b: Rillaboom
+|-damage|p2b: Rillaboom|144/204
+|
+|-heal|p1b: Farigiraf|52/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|79/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|156/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797944780
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|48/202
+|turn|4
+|
+|t:|1797944782
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Farigiraf|Psyshock|p2b: Rillaboom
+|-damage|p2b: Rillaboom|102/204
+|move|p1a: Primarina|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Primarina|69/100|[from] item: Life Orb
+|
+|-heal|p1b: Farigiraf|58/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|75/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|60/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797944784
+|move|p1a: Primarina|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|-damage|p1a: Primarina|65/100|[from] item: Life Orb
+|
+|win|Opponent

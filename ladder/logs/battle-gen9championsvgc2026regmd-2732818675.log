@@ -1,0 +1,165 @@
+|t:|1797943336
+|gametype|doubles
+|player|p1|Opponent|2|1627
+|player|p2|Stockvishy|266|1673
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797943339
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797943341
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Sneasler|Fake Out|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797943343
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Glimmora|58/160
+|-damage|p2b: Raichu|40/137
+|move|p2a: Glimmora|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797943346
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|33/100
+|-status|p1b: Kingambit|par
+|move|p1a: Froslass|Blizzard|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797943349
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|4
+|
+|t:|1797943352
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|cant|p1b: Kingambit|par
+|move|p2b: Ninetales|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Kingambit|16/100 par
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797943352
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1797943355
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Ninetales
+|-damage|p2b: Ninetales|126/150
+|cant|p2b: Ninetales|flinch
+|cant|p1b: Kingambit|par
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797943357
+|move|p2b: Ninetales|Encore|p1a: Sneasler
+|-start|p1a: Sneasler|Encore
+|move|p1a: Sneasler|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1a: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1797943358
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1797943360
+|move|p1b: Basculegion|Flip Turn|p2b: Ninetales
+|-damage|p2b: Ninetales|44/150
+|move|p2b: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|22/100
+|-activate|p1a: Sneasler|move: Struggle
+|move|p1a: Sneasler|Struggle|p2b: Ninetales
+|-damage|p2b: Ninetales|3/150
+|-damage|p1a: Sneasler|75/100|[from] recoil
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|turn|8
+|
+|t:|1797943362
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Basculegion|Flip Turn|p2a: Kingambit
+|-damage|p2a: Kingambit|149/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

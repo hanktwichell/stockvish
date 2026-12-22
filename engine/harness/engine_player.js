@@ -15,6 +15,8 @@
 //              had the team we have now (4); without it every game counts the same
 //   op         with mem=: on turn 1 the opponent is expected to do what it did on turn 1 of its earlier games with the
 //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
+//   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
+//              too (`oppHabits` in the state, src/search/human.rs `Habits`); hb=all on every later turn as well
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
@@ -292,6 +294,13 @@ function enginePlayer(o = {}) {
       const past = require('./opp_memory').openings(m.memEntry);
       if (past.length) state.oppOpenings = past;
     }
+    if (o.habits && m.memEntry && !request.teamPreview && (o.habits > 1 ? state.turn > 1 : state.turn === 2)) {
+      const {habits, factsFromLog} = require('./opp_memory');
+      m.leads ||= ['p1', 'p2'].map(s => (factsFromLog(ctx.log(), s) || {}).dexLeads);
+      const [us, them] = ctx.side === 'p1' ? m.leads : [m.leads[1], m.leads[0]];
+      const h = habits(m.memEntry, state.turn, them, us);
+      if (h) state.oppHabits = h;
+    }
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
@@ -492,6 +501,7 @@ function single(spec) {
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
+    else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);

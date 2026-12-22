@@ -1,0 +1,123 @@
+|t:|1797939548
+|gametype|doubles
+|player|p1|Opponent|169|1835
+|player|p2|Stockvishy|266|1700
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797939550
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p1a: Sneasler
+|turn|1
+|
+|t:|1797939552
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Regidrago|Dragon Energy|p2b: Indeedee|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Indeedee|57/154
+|move|p1a: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p2a: Gardevoir|Expanding Force|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Regidrago|15/100
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797939554
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|2
+|
+|t:|1797939557
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Sneasler|165/187
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797939559
+|move|p2a: Gardevoir|Expanding Force|p1b: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Charizard|36/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Sneasler|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|6/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Charizard|Weather Ball|p2a: Gardevoir
+|-damage|p2a: Gardevoir|41/171
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797939559
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1797939562
+|move|p2a: Gardevoir|Hyper Voice|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Garchomp|35/100
+|faint|p1a: Charizard
+|move|p1b: Garchomp|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Sneasler|13/187
+|faint|p2a: Gardevoir
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|0 fnt|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|faint|p2b: Sneasler
+|
+|win|Stockvishy

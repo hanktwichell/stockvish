@@ -1,0 +1,155 @@
+|t:|1797939282
+|gametype|doubles
+|player|p1|Opponent|2|1724
+|player|p2|Stockvishy|266|1736
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797939286
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797939288
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Rillaboom|Wood Hammer|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1b: Rillaboom|65/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797939290
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1797939293
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Last Respects|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797939295
+|move|p2b: Indeedee|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Froslass|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|159/210
+|-damage|p2b: Indeedee|98/177
+|move|p2a: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Kingambit|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797939296
+|switch|p1a: Rillaboom|Rillaboom, L50, F|65/100
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797939298
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|157/168
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p2b: Dragonite|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|71/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|172/210|[from] Grassy Terrain
+|-heal|p1b: Kingambit|89/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797939301
+|move|p2a: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|61/100
+|move|p2b: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|21/100
+|-damage|p1b: Kingambit|48/100
+|-enditem|p1a: Rillaboom|Sitrus Berry|[eat]
+|-heal|p1a: Rillaboom|46/100|[from] item: Sitrus Berry
+|move|p1a: Rillaboom|Wood Hammer|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Rillaboom|17/100|[from] Recoil
+|move|p1b: Kingambit|Iron Head|p2b: Dragonite
+|-damage|p2b: Dragonite|90/168
+|
+|-weather|none
+|-heal|p1a: Rillaboom|23/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|54/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1797939304
+|move|p1b: Kingambit|Sucker Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|23/168
+|move|p2b: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1b
+|-miss|p2b: Dragonite|p1a: Rillaboom
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|1/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dragonite
+|-resisted|p2b: Dragonite|2
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-damage|p1a: Rillaboom|19/100|[from] Recoil
+|
+|win|Opponent

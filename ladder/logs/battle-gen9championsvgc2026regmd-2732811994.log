@@ -1,0 +1,183 @@
+|t:|1797942035
+|gametype|doubles
+|player|p1|Opponent|169|1790
+|player|p2|Stockvishy|266|1850
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797942044
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797942049
+|switch|p2b: Gengar|Gengar, L50, F|137/137
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Swampert|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Gengar|0 fnt
+|-start|p1b: Regidrago|Disable|Dragon Energy|[from] ability: Cursed Body|[of] p2b: Gengar
+|faint|p2b: Gengar
+|move|p1a: Charizard|Heat Wave|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797942051
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|2
+|
+|t:|1797942053
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Swampert|Ice Punch|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|33/100
+|-activate|p1b: Regidrago|move: Struggle
+|move|p1b: Regidrago|Struggle|p2a: Swampert
+|-damage|p2a: Swampert|159/177
+|-damage|p1b: Regidrago|8/100|[from] recoil
+|move|p2b: Politoed|Weather Ball|p1a: Farigiraf
+|-damage|p1a: Farigiraf|60/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797942055
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p2a: Swampert|Wave Crash|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Swampert|151/177|[from] Recoil
+|move|p1a: Farigiraf|Psyshock|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|174/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|186/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797942058
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1797942061
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Swampert|High Horsepower|p1b: Primarina
+|-damage|p1b: Primarina|24/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1b: Primarina|Hyper Voice|p2a: Swampert|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Swampert|108/177
+|-damage|p2b: Archaludon|167/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Primarina|14/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|179/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797942063
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1a: Charizard|Weather Ball|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|134/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot|p1b: Primarina|[from] lockedmove
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|146/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797942065
+|switch|p1b: Farigiraf|Farigiraf, L50, F|60/100
+|turn|6
+|
+|t:|1797942069
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Politoed|1
+|-damage|p2a: Politoed|179/197
+|-damage|p2b: Archaludon|113/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p2a: Politoed|Weather Ball|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|20/100y
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|125/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797942075
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p1a: Charizard|Heat Wave|p2a: Politoed|[spread] p2a,p2b
+|-resisted|p2a: Politoed|1
+|-damage|p2a: Politoed|163/197
+|-damage|p2b: Archaludon|94/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2a: Politoed|Weather Ball|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|Stockvishy

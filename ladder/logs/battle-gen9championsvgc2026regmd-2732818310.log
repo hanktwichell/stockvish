@@ -1,0 +1,124 @@
+|t:|1797943264
+|gametype|doubles
+|player|p1|Opponent|2|1725
+|player|p2|Stockvishy|266|1608
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Meganium, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797943285
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797943303
+|switch|p1b: Meganium|Meganium, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Meganium
+|-resisted|p1b: Meganium|1
+|-damage|p1b: Meganium|57/100
+|-damage|p2b: Basculegion|181/205|[from] Recoil
+|
+|-heal|p2b: Basculegion|193/205|[from] Grassy Terrain
+|-heal|p1b: Meganium|63/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797943317
+|detailschange|p1b: Meganium|Meganium-Mega, L50, F
+|-mega|p1b: Meganium|Meganium|Meganiumite
+|move|p2b: Basculegion|Wave Crash|p1b: Meganium
+|-resisted|p1b: Meganium|1
+|-damage|p1b: Meganium|31/100
+|-damage|p2b: Basculegion|175/205|[from] Recoil
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Meganium|Weather Ball|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1b: Meganium|37/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|187/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797943321
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797943332
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1a: Latias|Mist Ball|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Meganium|Weather Ball|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|6/204
+|
+|-heal|p1b: Meganium|42/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|18/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797943332
+|switch|p2a: Basculegion|Basculegion, L50, M|187/205
+|turn|4
+|
+|t:|1797943335
+|move|p2b: Rillaboom|Fake Out|p1b: Meganium
+|-damage|p1b: Meganium|29/100
+|move|p1a: Latias|Mist Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|cant|p1b: Meganium|flinch
+|move|p2a: Basculegion|Last Respects|p1b: Meganium
+|-damage|p1b: Meganium|0 fnt
+|faint|p1b: Meganium
+|
+|-heal|p2a: Basculegion|199/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797943338
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1797943340
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|26/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

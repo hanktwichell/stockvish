@@ -1,0 +1,199 @@
+|t:|1797940680
+|gametype|doubles
+|player|p1|Stockvishy|266|1729
+|player|p2|Opponent|169|1808
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797940689
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797940695
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|92/100
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|37/202
+|
+|-heal|p2b: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|49/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|61/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797940698
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|-heal|p2b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797940700
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|3
+|
+|t:|1797940703
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|171/207
+|move|p1b: Arcanine|Flare Blitz|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|76/100
+|
+|-heal|p1a: Rillaboom|183/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797940706
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Arcanine|Head Smash|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Arcanine
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/172
+|-damage|p2b: Rillaboom|72/100|[from] Recoil
+|
+|-heal|p1b: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|195/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797940709
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|23/137
+|move|p2a: Salamence|Hyper Voice|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-heal|p1b: Arcanine|21/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|84/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797940709
+|switch|p1a: Rillaboom|Rillaboom, L50, M|195/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1797940711
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2b: Rillaboom|90/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797940714
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Rillaboom|High Horsepower|p1a: Rillaboom|[miss]
+|-miss|p2b: Rillaboom|p1a: Rillaboom
+|move|p1a: Rillaboom|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|73/100
+|
+|-heal|p2b: Rillaboom|79/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797940717
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|122/207
+|-damage|p2b: Rillaboom|66/100|[from] Recoil
+|move|p1a: Rillaboom|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|51/100
+|
+|-heal|p2b: Rillaboom|57/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|134/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797940721
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|95/207
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|12/100
+|-enditem|p2a: Basculegion|Sitrus Berry|[eat]
+|-heal|p2a: Basculegion|37/100|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Wave Crash|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|22/207
+|-damage|p2a: Basculegion|25/100|[from] Recoil
+|
+|-heal|p2a: Basculegion|31/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|62/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|34/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797940726
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

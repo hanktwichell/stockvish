@@ -1,0 +1,172 @@
+|t:|1797943831
+|gametype|doubles
+|player|p1|Stockvishy|266|1702
+|player|p2|Opponent|266|1813
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797943834
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797943836
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Basculegion|66/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|43/100|[from] Recoil
+|-enditem|p2b: Basculegion|Sitrus Berry|[eat]
+|-heal|p2b: Basculegion|68/100|[from] item: Sitrus Berry
+|move|p1a: Indeedee|Psychic|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1797943839
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|2
+|
+|t:|1797943841
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Indeedee|Psychic|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p2b: Basculegion|Wave Crash|p1a: Indeedee
+|-damage|p1a: Indeedee|45/177
+|-damage|p2b: Basculegion|51/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2b: Basculegion|29/100|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1797943843
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|158/168
+|move|p1b: Dragonite|Heat Wave|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|12/100
+|move|p1a: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1797943844
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1797943846
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|32/100
+|move|p1a: Indeedee|Psychic|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Kingambit|15/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797943847
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1797943849
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Sneasler|62/100
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797943849
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|6
+|
+|t:|1797943852
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Salamence|Draco Meteor|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1b: Dragonite
+|
+|upkeep
+|turn|7
+|
+|t:|1797943854
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion
+|-damage|p1a: Basculegion|146/210
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|19/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797943856
+|move|p2b: Salamence|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|70/210
+|-unboost|p2b: Salamence|spa|2
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Stockvishy

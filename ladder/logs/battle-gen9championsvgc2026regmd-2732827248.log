@@ -1,0 +1,175 @@
+|t:|1797944968
+|gametype|doubles
+|player|p1|Opponent|2|1635
+|player|p2|Stockvishy|266|1750
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Meganium, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797944988
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Meganium|Meganium, L50, F|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Meganium|atk|1
+|turn|1
+|
+|t:|1797945014
+|detailschange|p1b: Meganium|Meganium-Mega, L50, F
+|-mega|p1b: Meganium|Meganium|Meganiumite
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Ice Punch|p1b: Meganium
+|-supereffective|p1b: Meganium|1
+|-damage|p1b: Meganium|38/100
+|move|p1a: Basculegion|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Basculegion|66/100|[from] Recoil
+|move|p1b: Meganium|Solar Beam||[still]
+|-prepare|p1b: Meganium|Solar Beam
+|-activate|p1b: Meganium|ability: Mega Sol
+|-anim|p1b: Meganium|Solar Beam|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|
+|upkeep
+|
+|t:|1797945017
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1797945025
+|switch|p1a: Lycanroc|Lycanroc-Dusk, L50, F|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Meganium
+|-damage|p1b: Meganium|26/100
+|cant|p1b: Meganium|flinch
+|move|p2a: Archaludon|Snarl|p1b: Meganium|[spread] p1a,p1b
+|-resisted|p1b: Meganium|1
+|-damage|p1a: Lycanroc|81/100
+|-damage|p1b: Meganium|21/100
+|-unboost|p1a: Lycanroc|spa|1
+|-unboost|p1b: Meganium|spa|1
+|
+|-heal|p1a: Lycanroc|87/100|[from] Grassy Terrain
+|-heal|p1b: Meganium|27/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797945032
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|89/100
+|move|p1b: Meganium|Weather Ball|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-enditem|p2b: Rillaboom|Occa Berry|[eat]
+|-enditem|p2b: Rillaboom|Occa Berry|[weaken]
+|-damage|p2b: Rillaboom|114/207
+|move|p2a: Archaludon|Snarl|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Meganium|1
+|-damage|p1a: Kingambit|85/100
+|-damage|p1b: Meganium|22/100
+|-unboost|p1a: Kingambit|spa|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Meganium|spa|1
+|
+|-heal|p1b: Meganium|28/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|126/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|91/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797945037
+|move|p2b: Rillaboom|Protect|p2b: Rillaboom
+|-singleturn|p2b: Rillaboom|Protect
+|move|p1b: Meganium|Weather Ball|p2b: Rillaboom
+|-activate|p2b: Rillaboom|move: Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|move|p1a: Kingambit|Low Kick|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|17/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-heal|p1b: Meganium|34/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|29/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|41/197|[from] item: Leftovers
+|-heal|p2b: Rillaboom|138/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|97/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797945039
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|85/100
+|move|p1b: Meganium|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|5/207
+|
+|-heal|p1b: Meganium|40/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|17/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|91/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797945042
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2b: Rillaboom|Protect|p2b: Rillaboom
+|-singleturn|p2b: Rillaboom|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-activate|p2b: Rillaboom|move: Protect
+|
+|-heal|p1b: Meganium|45/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|29/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|97/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797945046
+|move|p1b: Meganium|Earth Power|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|7/207
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|88/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent
