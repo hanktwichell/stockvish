@@ -6,7 +6,12 @@
  * Nearly all have none, and looking for a property that isn't there is slow: it was nearly half the
  * time of a simulated game. Here each effect's handler names are listed once, and a Pokémon with
  * nothing for an event is passed over. test/ps-fast.ts plays the same games both ways.
+ *
+ * Importing this module turns it on. Whatever makes battles does (calc.ts, state.ts), so it's on in
+ * the browser build too, which has its own ps.ts (web-src/ps-web.ts).
  */
+import { Battle, Pokemon, Side } from './ps.ts';
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 interface Names { on: string; ally: string; any: string; foe: string; source: string; prefixed: boolean }
 const NAMES = new Map<string, Names>();
@@ -68,9 +73,8 @@ function askField(battle: any, handlers: any[], name: string): void {
   if (any) handlers.push(...battle.findFieldEventHandlers(field, name));
 }
 
-export function speedUp(Battle: any, Pokemon: any, Side: any): void {
-  const proto = Battle.prototype;
-  if (proto.slowFindEventHandlers) return;
+const proto = Battle.prototype;
+if (!proto.slowFindEventHandlers) {
   proto.slowFindEventHandlers = proto.findEventHandlers;
   proto.findEventHandlers = function (this: any, target: any, eventName: string, source: any): any[] {
     if (Array.isArray(target)) {

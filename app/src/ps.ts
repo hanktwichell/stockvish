@@ -4,12 +4,10 @@
  * shapes we rely on are described loosely here.
  */
 import { createRequire } from 'node:module';
-import { speedUp } from './ps-fast.ts';
 
 const require = createRequire(import.meta.url);
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const PS = require('pokemon-showdown');
-speedUp(PS.Battle, PS.Pokemon, PS.Side);
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type AnyObj = Record<string, any>;
@@ -36,6 +34,8 @@ export interface PokemonSet {
 }
 
 export const Battle: any = PS.Battle;
+export const Pokemon: any = PS.Pokemon;
+export const Side: any = PS.Side;
 export const Dex: any = PS.Dex;
 export const Teams: any = PS.Teams;
 export const TeamValidator: any = PS.TeamValidator;
