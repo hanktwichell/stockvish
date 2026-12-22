@@ -1,0 +1,183 @@
+|t:|1797903541
+|gametype|doubles
+|player|p1|Opponent|265|1803
+|player|p2|Stockvishy|266|1636
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797903544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1797903549
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Raichu|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|90/100
+|-damage|p2a: Raichu|120/137|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797903552
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Garchomp
+|-damage|p1b: Garchomp|71/100
+|-damage|p2b: Ceruledge|132/150|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1b: Garchomp|Earthquake|p2b: Ceruledge|[spread] p1a,p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p1a: Whimsicott|1
+|-supereffective|p2b: Ceruledge|1
+|-damage|p1a: Whimsicott|69/100
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1797903557
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1797903559
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Garchomp|Earthquake|p2b: Ninetales|[spread] p2a,p2b
+|-activate|p1a: Whimsicott|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|79/207
+|-damage|p2b: Ninetales|89/150
+|move|p2b: Ninetales|Blizzard|p1b: Garchomp|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-supereffective|p1b: Garchomp|2
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797903560
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1797903562
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Whimsicott|Tailwind||[still]
+|-fail|p1a: Whimsicott
+|move|p1b: Charizard|Heat Wave|p2b: Ninetales|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797903564
+|move|p2a: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|42/100
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|10/207
+|move|p1b: Charizard|Weather Ball|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797903565
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|120/137
+|turn|6
+|
+|t:|1797903568
+|move|p2a: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2b: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|12/100
+|-status|p1a: Whimsicott|par
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797903568
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|7
+|
+|t:|1797903570
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Whimsicott|Encore|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797903575
+|move|p1a: Whimsicott|Encore|p2b: Raichu
+|-start|p2b: Raichu|Encore
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1797903578
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1a: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|51/137
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|Opponent
