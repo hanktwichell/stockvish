@@ -67,6 +67,7 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
   - The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
   - On a phone the tabs are a full-width segmented control under the brand.
   - It is sticky except on a phone, so `app.js` keeps its height in `--bar` and `scroll-padding-top` uses it: a jump to a card lands below the bar, whatever height it has wrapped to.
+- **Engine names.** People see "Stockvish Dragonite" (the Engine project's Rust simulator; the owner names the models) and "built-in search" (this app's TypeScript search). "Dragonite" alone only appears where it can't be the Pokémon: the Engine menu, the progress bar, the review header. Ids and stored values stay `rust` and `ts`, which the desktop app relies on; these docs and the code say Rust and TS.
 - **Lead with the answer.** A result card opens with a **callout**: the recommendation, its number, and the actions that follow from it.
   - Team preview: the four to bring as sprite chips (lead, then back), the win chance, **Start with this** and **Game plan**. The plan opens at the foot of the card and scrolls into view.
   - Best move: the play, the "why" lines, and the win chance as a large number.
