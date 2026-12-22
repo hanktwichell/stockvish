@@ -7,7 +7,7 @@
 //! ROWS: {"g", "state": a `teampreview` state (both sixes, ours side 0), "their": [lead, lead, back, back] (indexes
 //! into the opponent's six), "hist": the opponent's earlier previews ({"n", "leads": [[i, j, count]...], "brought":
 //! [6 counts]}, `preview::PreviewHistory`), "seen"}, and optionally "hist2", another account
-//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `hp=X` (the prior's weight, default 0.9). The first
+//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `rc=TURNS[/greedy]` (`preview::PREVIEW_RACE`), `hp=X` (the prior's weight, default 0.9). The first
 //! is the baseline; the others as their mean difference from it with a 95% interval, in all and by how often the
 //! opponent's six had been seen. With `--save`, each preview's scores are appended to FILE as they finish, and a run
 //! with the same arguments goes on from there after a stop.
@@ -15,7 +15,7 @@ use std::io::{BufRead, Write};
 use vgc::position::from_json;
 use vgc::rng::Xoshiro;
 use vgc::search::player::from_spec;
-use vgc::search::preview::{parse_t1, preview_search, PreviewHistory, OPP_PREVIEW_HISTORY, PREVIEW_T1};
+use vgc::search::preview::{parse_race, parse_t1, preview_search, PreviewHistory, Race, OPP_PREVIEW_HISTORY, PREVIEW_RACE, PREVIEW_T1};
 use vgc::sim::choice::TeamChoice;
 use vgc::sim::Ctx;
 use vgc::state::*;
@@ -135,6 +135,7 @@ fn main() {
                                 let ms = get("ms=").map_or(2400, |x| x.parse().unwrap());
                                 let hp = get("hp=").map_or(0.9, |x| x.parse().unwrap());
                                 PREVIEW_T1.with(|c| c.set(Some(get("t1=").and_then(parse_t1).unwrap_or((0.0, 0.6)))));
+                                PREVIEW_RACE.with(|c| c.set(Some(get("rc=").and_then(parse_race).unwrap_or(Race { turns: 0, human: true }))));
                                 let h = match get("h=") {
                                     Some("0") => None,
                                     Some("2") => Some(hist[1].clone()),

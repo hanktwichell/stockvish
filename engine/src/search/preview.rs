@@ -203,6 +203,10 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
             };
         }
     }
+    let race = race_setting();
+    if race.turns > 0 && !q_human.is_empty() && b.sides[side].n == 6 {
+        return preview_race(b, side, time_ms, threads, seed, &q_human, race);
+    }
     let lam = if q_human.is_empty() { 0.0 } else { human.min(1.0) };
     let n = rows * cols;
     let mut sum = vec![0f64; n];
@@ -469,4 +473,146 @@ mod t1_tests {
         // its row and column fall with it, less than it does; the rest stay
         assert!(m[1] < 0.6 && m[1] > m[0] && m[3] < 0.6 && m[4] == 0.6);
     }
+}
+
+thread_local! {
+    /// The race (`$VGC_PREVIEW_RACE=TURNS[/PLAYER]`, the player's `rc=`): `preview_race` instead of the matrix, its
+    /// games TURNS long before the evaluation scores them, played by PLAYER (`human`, the default, or `greedy`).
+    /// None: the environment's; 0 turns (the default there): off.
+    pub static PREVIEW_RACE: std::cell::Cell<Option<Race>> = const { std::cell::Cell::new(None) };
+}
+
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub struct Race {
+    pub turns: u16,
+    pub human: bool,
+}
+
+pub fn parse_race(s: &str) -> Option<Race> {
+    let mut it = s.split('/');
+    Some(Race { turns: it.next()?.parse().ok()?, human: it.next() != Some("greedy") })
+}
+
+fn race_setting() -> Race {
+    static ENV: std::sync::OnceLock<Race> = std::sync::OnceLock::new();
+    PREVIEW_RACE.with(|c| c.get()).unwrap_or_else(|| {
+        *ENV.get_or_init(|| std::env::var("VGC_PREVIEW_RACE").ok().and_then(|v| parse_race(&v)).unwrap_or(Race { turns: 0, human: true }))
+    })
+}
+
+/// One game of the race; `side`'s result. The dice and both players' draws come from `seed` alone.
+fn race_game(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, seed: u64, race: Race) -> f32 {
+    let mut rng = Xoshiro::new(seed);
+    let mut p: [Box<dyn Player>; 2] = [1u64, 2].map(|k| -> Box<dyn Player> {
+        let rng = Xoshiro::new(seed ^ k << 40);
+        if race.human {
+            Box::new(super::player::HumanPlayer { rng, greedy_pick: false, old: false })
+        } else {
+            Box::new(GreedyPlayer { rng })
+        }
+    });
+    let mut cx = Ctx::new(&mut rng);
+    let mut t = *b;
+    t.team_preview(&mut cx, if side == 0 { [mine, theirs] } else { [theirs, mine] });
+    let mut steps = 0;
+    while !t.ended && t.turn <= race.turns && steps < 200 {
+        steps += 1;
+        let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
+        t.choose(&mut cx, c);
+    }
+    let v = match (t.ended, t.winner) {
+        (true, Some(w)) => (w == 0) as u8 as f32,
+        (true, None) => 0.5,
+        _ => super::eval::evaluate(&t),
+    };
+    if side == 0 { v } else { 1.0 - v }
+}
+
+/// What each Pokémon adds as a lead and from the back, fitted over all plans, and each plan's rate pulled toward
+/// that by `prior` games' worth (the app's preview does the same).
+fn smooth(opts: &[TeamChoice], sum: &[f64], cnt: &[u32], prior: f64) -> Vec<f64> {
+    let mean = sum.iter().sum::<f64>() / cnt.iter().sum::<u32>().max(1) as f64;
+    let parts: Vec<[usize; 4]> = opts.iter().map(|t| [t.0[0] as usize, t.0[1] as usize, 6 + t.0[2] as usize, 6 + t.0[3] as usize]).collect();
+    let mut w = [0f64; 12];
+    for _ in 0..60 {
+        for j in 0..12 {
+            let (mut a, mut b) = (0.0, 4.0);
+            for (i, x) in parts.iter().enumerate().filter(|(i, x)| cnt[*i] > 0 && x.contains(&j)) {
+                let others: f64 = x.iter().filter(|&&k| k != j).map(|&k| w[k]).sum();
+                a += sum[i] - cnt[i] as f64 * (mean + others);
+                b += cnt[i] as f64;
+            }
+            w[j] = a / b;
+        }
+    }
+    parts.iter().enumerate().map(|(i, x)| (sum[i] + prior * (mean + x.iter().map(|&k| w[k]).sum::<f64>())) / (cnt[i] as f64 + prior)).collect()
+}
+
+/// Our plans raced against each other: every plan still in plays the same games (the same opposing plan, drawn from
+/// `theirs_q`, and the same dice), and the better ones play on (all, then 40, 16 and 6 of them, a quarter of the time
+/// each).
+fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64, theirs_q: &[f32], race: Race) -> PreviewResult {
+    let t0 = Instant::now();
+    let mine = preview_options(b.sides[side].n as usize);
+    let theirs = preview_options(b.sides[1 - side].n as usize);
+    let (mut sum, mut cnt) = (vec![0f64; mine.len()], vec![0u32; mine.len()]);
+    let mut alive: Vec<usize> = (0..mine.len()).collect();
+    let mut rate = vec![0.5f64; mine.len()];
+    let (mut games, mut col) = (0u64, 0u64);
+    let threads = threads.max(1);
+    // the opposing plans, spread over the draws as their chances are (a low-discrepancy sequence)
+    let tot: f32 = theirs_q.iter().sum();
+    let start = Xoshiro::new(seed).next_u64() as f64 / u64::MAX as f64;
+    let draw = |k: u64| {
+        let mut r = ((start + k as f64 * 0.618_033_988_749_894_9).fract() as f32) * tot;
+        for (j, &q) in theirs_q.iter().enumerate() {
+            if r < q {
+                return theirs[j];
+            }
+            r -= q;
+        }
+        theirs[theirs.len() - 1]
+    };
+    for (stage, keep) in [usize::MAX, 40, 16, 6].into_iter().enumerate() {
+        if stage > 0 {
+            alive.sort_by(|&x, &y| rate[y].partial_cmp(&rate[x]).unwrap());
+            alive.truncate(keep);
+        }
+        let end = time_ms * (stage as u64 + 1) / 4;
+        loop {
+            let play = |k: u64| -> Vec<f32> {
+                let (them, sd) = (draw(k), seed ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+                alive.iter().map(|&i| race_game(b, side, mine[i], them, sd, race)).collect()
+            };
+            let res: Vec<Vec<f32>> = if threads == 1 {
+                vec![play(col)]
+            } else {
+                std::thread::scope(|s| {
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let play = &play; s.spawn(move || play(col + t)) }).collect();
+                    hs.into_iter().map(|h| h.join().unwrap()).collect()
+                })
+            };
+            col += res.len() as u64;
+            for r in &res {
+                for (&i, &v) in alive.iter().zip(r) {
+                    sum[i] += v as f64;
+                    cnt[i] += 1;
+                    games += 1;
+                }
+            }
+            if t0.elapsed().as_millis() as u64 >= end {
+                break;
+            }
+        }
+        rate = smooth(&mine, &sum, &cnt, 24.0);
+    }
+    // the mix: nearly all on the best, some on those within its noise
+    let best = alive.iter().map(|&i| rate[i]).fold(f64::MIN, f64::max);
+    let mut policy = vec![0f32; mine.len()];
+    for &i in &alive {
+        policy[i] = ((rate[i] - best) / 0.01).exp() as f32;
+    }
+    let z: f32 = policy.iter().sum();
+    policy.iter_mut().for_each(|p| *p /= z);
+    PreviewResult { options: mine, policy, value: best as f32, playouts: games }
 }
