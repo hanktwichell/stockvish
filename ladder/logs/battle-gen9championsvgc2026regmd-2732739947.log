@@ -1,0 +1,124 @@
+|t:|1797925231
+|gametype|doubles
+|player|p1|Opponent|266|1812
+|player|p2|Stockvishy|266|1614
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797925234
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797925236
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2b: Froslass|Blizzard|p1b: Golisopod|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Sneasler|42/100
+|move|p2a: Staraptor|Brave Bird|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797925238
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2a: Staraptor|Brave Bird|p1b: Golisopod
+|-damage|p1b: Golisopod|70/100
+|-damage|p2a: Staraptor|177/192|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|7/192
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797925240
+|move|p2b: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Golisopod|81/100
+|faint|p1a: Sneasler
+|move|p2a: Staraptor|Brave Bird|p1b: Golisopod
+|-damage|p1b: Golisopod|53/100
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p1b: Golisopod|Leech Life|p2b: Froslass
+|-resisted|p2b: Froslass|1
+|-damage|p2b: Froslass|42/147
+|-heal|p1b: Golisopod|88/100|[from] drain|[of] p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925242
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|4
+|
+|t:|1797925244
+|move|p1b: Golisopod|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p1a: Torkoal|Weather Ball|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen1|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797925246
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|5
+|
+|t:|1797925248
+|move|p1b: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

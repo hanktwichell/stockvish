@@ -1,0 +1,123 @@
+|t:|1797925019
+|gametype|doubles
+|player|p1|Opponent|170|1580
+|player|p2|Stockvishy|266|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797925026
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797925055
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1a: Sneasler|Rock Tomb|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|65/147
+|-unboost|p2b: Froslass|spe|1
+|move|p2a: Regieleki|Volt Switch|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|91/100
+|
+|t:|1797925058
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207|[from] Volt Switch
+|move|p2b: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|42/100
+|-damage|p1b: Rillaboom|39/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Rillaboom|28/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|48/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|34/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797925060
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|2
+|
+|t:|1797925097
+|move|p1b: Rillaboom|Grassy Glide|p2b: Regieleki
+|-damage|p2b: Regieleki|57/157
+|move|p1a: Sneasler|Dire Claw|p2b: Regieleki
+|-damage|p2b: Regieleki|0 fnt
+|faint|p2b: Regieleki
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|54/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797925099
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|turn|3
+|
+|t:|1797925124
+|move|p2b: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|18/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Regieleki|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Regieleki|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regieleki|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797925125
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1797925131
+|move|p2a: Kingambit|Sucker Punch|p1b: Regieleki
+|-damage|p1b: Regieleki|6/100
+|move|p1b: Regieleki|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|63/207
+|-damage|p1b: Regieleki|0 fnt|[from] item: Life Orb
+|faint|p1b: Regieleki
+|move|p1a: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,116 @@
+|t:|1797925458
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1353
+|player|p2|Stockvishy|266|1545
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, M, shiny|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797925484
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Trixie|Whimsicott, L50, M, shiny|100/100
+|switch|p1b: Burpy|Charizard, L50, F, shiny|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797925493
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|move|p1a: Trixie|Tailwind|p1a: Trixie
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Burpy|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|107/192
+|-damage|p2b: Regieleki|67/157
+|move|p2a: Staraptor|Brave Bird|p1b: Burpy
+|-damage|p1b: Burpy|10/100
+|-damage|p2a: Staraptor|52/192|[from] Recoil
+|
+|upkeep
+|turn|2
+|
+|t:|1797925508
+|switch|p1a: Longclaw|Sneasler, L50, M, shiny|100/100
+|detailschange|p1b: Burpy|Charizard-Mega-Y, L50, F, shiny
+|-mega|p1b: Burpy|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Burpy
+|move|p1b: Burpy|Heat Wave|p2a: Staraptor|[spread] 
+|-miss|p1b: Burpy|p2a: Staraptor
+|-miss|p1b: Burpy|p2b: Regieleki
+|move|p2b: Regieleki|Electroweb|p1a: Longclaw|[spread] p1a,p1b
+|-supereffective|p1b: Burpy|1
+|-damage|p1a: Longclaw|78/100
+|-damage|p1b: Burpy|0 fnt
+|-unboost|p1a: Longclaw|spe|1
+|faint|p1b: Burpy
+|move|p2a: Staraptor|Brave Bird|p1a: Longclaw
+|-supereffective|p1a: Longclaw|1
+|-damage|p1a: Longclaw|0 fnt
+|faint|p1a: Longclaw
+|-damage|p2a: Staraptor|11/192|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797925515
+|switch|p1a: Harambe|Rillaboom, L50, F|100/100
+|switch|p1b: Trixie|Whimsicott, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Harambe
+|turn|3
+|
+|t:|1797925520
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1a: Harambe|Grassy Glide|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p1b: Trixie|Moonblast|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Regieleki|76/157|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797925522
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|4
+|
+|t:|1797925528
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Trixie|Moonblast|p2a: Froslass
+|-damage|p2a: Froslass|86/147
+|move|p2b: Regieleki|Electroweb|p1a: Harambe|[spread] p1a,p1b
+|-resisted|p1a: Harambe|1
+|-resisted|p1b: Trixie|1
+|-damage|p1a: Harambe|90/100
+|-damage|p1b: Trixie|86/100
+|-unboost|p1a: Harambe|spe|1
+|-unboost|p1b: Trixie|spe|1
+|move|p2a: Froslass|Blizzard|p1a: Harambe|[spread] p1a,p1b
+|-supereffective|p1a: Harambe|1
+|-supereffective|p1b: Trixie|1
+|-damage|p1a: Harambe|0 fnt
+|-damage|p1b: Trixie|0 fnt
+|faint|p1a: Harambe
+|faint|p1b: Trixie
+|
+|win|Stockvishy

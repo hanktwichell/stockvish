@@ -1,0 +1,105 @@
+|t:|1797925133
+|gametype|doubles
+|player|p1|Opponent|266|1776
+|player|p2|Stockvishy|266|1674
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797925136
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797925138
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Heatran|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-resisted|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|163/227
+|faint|p2a: Froslass
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Basculegion|108/227|[from] Recoil
+|-damage|p2b: Basculegion|86/227|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797925140
+|switch|p2a: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|2
+|
+|t:|1797925142
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|75/100
+|-damage|p2b: Basculegion|64/227|[from] item: Life Orb
+|move|p1b: Salamence|Hyper Voice|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/167
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1797925143
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|turn|3
+|
+|t:|1797925145
+|move|p1a: Kingambit|Sucker Punch|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Staraptor|Brave Bird|p1b: Salamence
+|-damage|p1b: Salamence|33/100
+|-damage|p2b: Staraptor|154/192|[from] Recoil
+|move|p1b: Salamence|Hyper Voice|p2b: Staraptor
+|-damage|p2b: Staraptor|22/192
+|
+|upkeep
+|turn|4
+|
+|t:|1797925147
+|move|p1a: Kingambit|Sucker Punch|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent
