@@ -1,0 +1,121 @@
+|t:|1797890362
+|gametype|doubles
+|player|p1|Opponent|170|1559
+|player|p2|Stockvishy|266|1608
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797890370
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797890399
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Garchomp|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|54/100
+|move|p2a: Dragapult|Shadow Ball|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797890424
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Froslass|Blizzard|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Dragapult|1/165
+|-damage|p2b: Garchomp|19/183
+|move|p2b: Garchomp|Power Gem|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|44/100
+|move|p2a: Dragapult|Shadow Ball|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2a: Dragapult|0 fnt|[from] item: Life Orb
+|faint|p2a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797890426
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|-item|p1b: Heatran|Air Balloon
+|turn|3
+|
+|t:|1797890446
+|move|p1a: Whimsicott|Moonblast|p2a: Floette
+|-damage|p2a: Floette|122/173
+|move|p1b: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Garchomp|Dragon Pulse|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|76/100
+|-enditem|p1b: Heatran|Air Balloon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797890446
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|4
+|
+|t:|1797890462
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p1b: Heatran|Heat Wave|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Sneasler|105/187
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Sneasler|Dire Claw|p1a: Charizard
+|-damage|p1a: Charizard|49/100
+|-status|p1a: Charizard|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797890469
+|switch|p1a: Whimsicott|Whimsicott, L50, F|54/100
+|move|p1b: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

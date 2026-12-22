@@ -1,0 +1,194 @@
+|t:|1797891838
+|gametype|doubles
+|player|p1|Opponent|266|1552
+|player|p2|Stockvishy|266|1561
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797891881
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797891906
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|156/187
+|cant|p2b: Sneasler|flinch
+|
+|-heal|p2b: Sneasler|167/187|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797891932
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Rock Slide|p1b: Volcarona|[spread] p1b
+|-miss|p2b: Sneasler|p1a: Salamence
+|-supereffective|p1b: Volcarona|2
+|-damage|p1b: Volcarona|13/100
+|-enditem|p1b: Volcarona|Sitrus Berry|[eat]
+|-heal|p1b: Volcarona|38/100|[from] item: Sitrus Berry
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Volcarona|[miss]
+|-miss|p2a: Dragapult|p1b: Volcarona
+|move|p1a: Salamence|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|16/187
+|-unboost|p1a: Salamence|spa|2
+|
+|-heal|p2b: Sneasler|27/187|[from] Grassy Terrain
+|-heal|p1b: Volcarona|44/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797891959
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|move|p2a: Dragapult|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Salamence
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Volcarona|Fiery Dance|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|142/183
+|-boost|p1b: Volcarona|spa|1
+|
+|-heal|p2a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p2b: Garchomp|153/183|[from] Grassy Terrain
+|-heal|p1b: Volcarona|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797891978
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797891986
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|120/183
+|cant|p2b: Garchomp|flinch
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Sneasler
+|-status|p1a: Sneasler|brn
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|
+|-heal|p1b: Volcarona|56/100|[from] Grassy Terrain
+|-heal|p2a: Dragapult|165/165|[from] Grassy Terrain
+|-damage|p1a: Sneasler|94/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797892013
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Dragapult|Shadow Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p1b: Volcarona|62/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|100/100 brn|[from] Grassy Terrain
+|-damage|p1a: Sneasler|94/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797892019
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Volcarona|Fiery Dance|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|4/183
+|-boost|p1b: Volcarona|spa|1
+|move|p2b: Garchomp|Power Gem|p1b: Volcarona
+|-supereffective|p1b: Volcarona|2
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|move|p2a: Dragapult|Draco Meteor|p1a: Basculegion|[miss]
+|-miss|p2a: Dragapult|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1797892020
+|switch|p1b: Sneasler|Sneasler, L50, M|94/100 brn
+|turn|7
+|
+|t:|1797892028
+|switch|p2a: Sneasler|Sneasler, L50, M|27/187
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-damage|p1b: Sneasler|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1797892030
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|8
+|
+|t:|1797892057
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|4/100
+|move|p2b: Garchomp|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p1b: Sneasler|94/100 brn|[from] Grassy Terrain
+|-damage|p1b: Sneasler|88/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797892061
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|56/100 brn
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

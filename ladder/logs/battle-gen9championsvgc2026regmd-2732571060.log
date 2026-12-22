@@ -1,0 +1,234 @@
+|t:|1797893318
+|gametype|doubles
+|player|p1|Opponent|170|1722
+|player|p2|Stockvishy|266|1550
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797893325
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797893353
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|92/100
+|cant|p1a: Rillaboom|flinch
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Rillaboom|45/100
+|-damage|p1b: Regidrago|22/100
+|move|p1b: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regidrago|29/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|51/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797893357
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1797893377
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|move|p2a: Ninetales|Blizzard|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Charizard|57/100
+|-status|p1b: Charizard|frz
+|faint|p1a: Rillaboom
+|move|p2b: Glimmora|Earth Power|p1b: Charizard
+|-immune|p1b: Charizard
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797893379
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|-item|p1a: Heatran|Air Balloon
+|turn|3
+|
+|t:|1797893398
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|cant|p1b: Charizard|frz
+|move|p1a: Heatran|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|move|p2b: Glimmora|Power Gem|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-crit|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Glimmora|11/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797893400
+|switch|p1b: Regidrago|Regidrago, L50|29/100
+|turn|4
+|
+|t:|1797893416
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Ceruledge|[spread] 
+|-activate|p2b: Glimmora|move: Protect
+|-start|p2a: Ceruledge|ability: Flash Fire
+|move|p1b: Regidrago|Draco Meteor|p2a: Ceruledge|[miss]
+|-miss|p1b: Regidrago|p2a: Ceruledge
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Glimmora|21/160|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797893423
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|77/100
+|-enditem|p1a: Heatran|Air Balloon
+|move|p1a: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|22/150
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ninetales|31/150|[from] Grassy Terrain
+|-heal|p1a: Heatran|83/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797893430
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797893437
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|58/100
+|move|p2b: Ninetales|Blizzard|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|45/100
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|52/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|89/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797893443
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Ninetales|Blizzard|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797893449
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|32/100
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|10
+|
+|t:|1797893455
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|10/100
+|move|p2b: Ninetales|Blizzard|p1a: Heatran|[miss]
+|-miss|p2b: Ninetales|p1a: Heatran
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1797893456
+|switch|p2a: Glimmora|Glimmora, L50, M|21/160
+|turn|11
+|
+|t:|1797893461
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Glimmora|Power Gem|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797893465
+|move|p2b: Ninetales|Blizzard|p1a: Heatran|[miss]
+|-miss|p2b: Ninetales|p1a: Heatran
+|move|p1a: Heatran|Heat Wave|p2a: Glimmora|[spread] p2b
+|-miss|p1a: Heatran|p2a: Glimmora
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy

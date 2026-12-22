@@ -6,6 +6,14 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
+// The top bar covers whatever scrolls under it (it wraps on narrow windows, and is not sticky on a phone).
+{
+  const bar = $('.topbar');
+  const measure = () => document.documentElement.style.setProperty('--bar', getComputedStyle(bar).position === 'sticky' ? `${bar.offsetHeight}px` : '0px');
+  new ResizeObserver(measure).observe(bar);
+  addEventListener('resize', measure);
+}
+
 const S = {
   formats: [],
   format: null,

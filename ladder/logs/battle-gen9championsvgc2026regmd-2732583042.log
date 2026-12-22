@@ -1,0 +1,129 @@
+|t:|1797895191
+|gametype|doubles
+|player|p1|Stockvishy|266|1603
+|player|p2|Opponent|265|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797895196
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797895224
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2a: Basculegion|87/100|[from] Spiky Shield|[of] p1b: Glimmora
+|move|p1a: Ninetales|Blizzard|p2b: Floette|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|66/100
+|-damage|p2b: Floette|74/100
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797895245
+|move|p2a: Basculegion|Wave Crash|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-damage|p2a: Basculegion|40/100|[from] Recoil
+|move|p1a: Ninetales|Freeze-Dry|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Floette|Dazzling Gleam|p1b: Glimmora|[spread] p1a,p1b
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Ninetales|33/150
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895247
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Floette|atk|1
+|-status|p2a: Incineroar|psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|3
+|
+|t:|1797895259
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|21/150
+|cant|p1a: Ninetales|flinch
+|move|p2b: Floette|Dazzling Gleam|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Incineroar|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1797895260
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797895262
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Floette|Dazzling Gleam|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Kingambit|62/207
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Kingambit|Iron Head|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Incineroar|77/100 psn|[from] Recoil
+|
+|win|Opponent

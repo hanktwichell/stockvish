@@ -24,7 +24,7 @@ test('the app on both engines', { timeout: 240_000 }, async t => {
 
     // The settings window reports which engine answered last.
     const opened = app.waitForEvent('window');
-    await menu(app, 'File', 'Settings…');
+    await menu(app, process.platform === 'darwin' ? 'Stockvish' : 'File', 'Settings…');
     const settings = await opened;
     const status = async () => {
       await settings.evaluate(() => window.dispatchEvent(new Event('focus')));

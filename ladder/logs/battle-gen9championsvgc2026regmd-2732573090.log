@@ -1,0 +1,181 @@
+|t:|1797893624
+|gametype|doubles
+|player|p1|Stockvishy|266|1623
+|player|p2|Opponent|265|1693
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797893629
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797893658
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|87/100
+|cant|p2b: Raichu|flinch
+|move|p1a: Ninetales|Blizzard|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|73/100
+|-damage|p2b: Raichu|35/100
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797893713
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Raichu
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Ninetales|Blizzard|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797893713
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|3
+|
+|t:|1797893736
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Gholdengo|Shadow Ball|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Ninetales|Blizzard|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Gholdengo|58/100
+|-damage|p2b: Whimsicott|13/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797893738
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1797893747
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|84/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797893752
+|move|p2b: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|198/207
+|cant|p1b: Kingambit|flinch
+|move|p2a: Gholdengo|Make It Rain|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Kingambit|80/207
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Ninetales
+|
+|-weather|none
+|upkeep
+|
+|t:|1797893752
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1797893756
+|switch|p2a: Whimsicott|Whimsicott, L50, F|13/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Incineroar|71/100|[from] Recoil
+|move|p1a: Glimmora|Earth Power|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797893757
+|switch|p2a: Gholdengo|Gholdengo, L50|58/100
+|turn|7
+|
+|t:|1797893760
+|move|p1a: Glimmora|Power Gem|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|1/100
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|26/100|[from] item: Sitrus Berry
+|move|p2a: Gholdengo|Make It Rain|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-crit|p1a: Glimmora
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-unboost|p2a: Gholdengo|spa|2
+|move|p2b: Incineroar|Parting Shot|p1a: Glimmora
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1a: Glimmora|spa|1
+|
+|upkeep
+|turn|8
+|
+|t:|1797893763
+|move|p1a: Glimmora|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Gholdengo|Shadow Ball|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

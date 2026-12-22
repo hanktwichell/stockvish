@@ -1,4 +1,4 @@
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, protocol, session, shell } from 'electron';
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeTheme, net, protocol, session, shell } from 'electron';
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -252,10 +252,13 @@ const webOnly = contents => {
   });
 };
 
+/** app/web/brand.css's --bg, so that a window isn't white before its page has loaded. */
+const background = () => (nativeTheme.shouldUseDarkColors ? '#0f1a15' : '#f2f5f0');
+
 function openMain() {
   const w = settings.value.window || { width: 1440, height: 960 };
   win = new BrowserWindow({
-    ...w, minWidth: 480, minHeight: 500, title: 'Stockvish', backgroundColor: '#0f1419', alwaysOnTop: settings.value.onTop,
+    ...w, minWidth: 480, minHeight: 500, title: 'Stockvish', backgroundColor: background(), alwaysOnTop: settings.value.onTop,
     icon: process.platform === 'linux' ? path.join(PAYLOAD, 'app', 'web', 'img', 'icon-512.png') : undefined,
     webPreferences: { preload: path.join(HERE, 'preload.cjs'), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false },
   });
@@ -268,7 +271,7 @@ function openMain() {
 function openSettings() {
   if (settingsWin) return settingsWin.focus();
   settingsWin = new BrowserWindow({
-    parent: win || undefined, width: 620, height: 760, minWidth: 420, minHeight: 400, title: 'Settings', backgroundColor: '#0f1419', minimizable: false, fullscreenable: false,
+    parent: win || undefined, width: 620, height: 760, minWidth: 420, minHeight: 400, title: 'Settings', backgroundColor: background(), minimizable: false, fullscreenable: false,
     webPreferences: { preload: path.join(WINDOWS, 'settings-preload.cjs'), sandbox: true, contextIsolation: true },
   });
   settingsWin.setMenuBarVisibility(false);
@@ -281,7 +284,7 @@ function openSettings() {
 function askText(text, value) {
   return new Promise(resolve => {
     const w = new BrowserWindow({
-      parent: win, modal: true, width: 440, height: 150, useContentSize: true, resizable: false, minimizable: false, title: text, backgroundColor: '#171e26',
+      parent: win, modal: true, width: 440, height: 150, useContentSize: true, resizable: false, minimizable: false, title: text, backgroundColor: background(),
       webPreferences: { preload: path.join(WINDOWS, 'prompt-preload.cjs'), sandbox: true, contextIsolation: true },
     });
     w.setMenuBarVisibility(false);

@@ -1,0 +1,184 @@
+|t:|1797894248
+|gametype|doubles
+|player|p1|Stockvishy|266|1631
+|player|p2|Opponent|265|1609
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1797894255
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797894276
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Iron Head|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Ninetales|Blizzard|p2a: Metagross|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|80/100
+|-damage|p2b: Sneasler|55/100
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|28/150
+|move|p1b: Glimmora|Earth Power|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797894285
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Metagross|Psychic Fangs|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Staraptor
+|-damage|p1b: Staraptor|93/189
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797894299
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Metagross|Psychic Fangs|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797894301
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797894305
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-status|p2b: Indeedee|psn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Staraptor|Close Combat|p2b: Indeedee
+|-damage|p2b: Indeedee|48/100 psn
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-damage|p1b: Staraptor|62/189|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p1a: Ceruledge|Bitter Blade|p2b: Indeedee
+|-damage|p2b: Indeedee|2/100 psn
+|-damage|p1a: Ceruledge|125/150|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p2a: Metagross|Psychic Fangs|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Indeedee|0 fnt|[from] psn
+|faint|p2b: Indeedee
+|upkeep
+|
+|t:|1797894306
+|switch|p1b: Glimmora|Glimmora, L50, F|1/160
+|switch|p2b: Sneasler|Sneasler, L50, F|55/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2b: Sneasler
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1797894308
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Glimmora|Earth Power|p2a: Regidrago
+|-damage|p2a: Regidrago|64/100
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797894311
+|move|p2b: Sneasler|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|move|p2a: Regidrago|Dragon Energy|p1a: Ceruledge
+|-damage|p1a: Ceruledge|25/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|62/150|[from] item: Sitrus Berry
+|-damage|p2a: Regidrago|54/100|[from] item: Life Orb
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797894311
+|switch|p2b: Metagross|Metagross-Mega, L50|8/100
+|turn|7
+|
+|t:|1797894313
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Metagross|Stomping Tantrum|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797894315
+|move|p2b: Metagross|Iron Head|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|2/150
+|move|p2a: Regidrago|Dragon Energy|p1a: Ceruledge
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|-damage|p2a: Regidrago|45/100|[from] item: Life Orb
+|
+|win|Opponent

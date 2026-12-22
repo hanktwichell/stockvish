@@ -1,0 +1,184 @@
+|t:|1797889648
+|gametype|doubles
+|player|p1|Opponent|101|1615
+|player|p2|Stockvishy|266|1615
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797889651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797889657
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Rillaboom|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Rillaboom
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797889660
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1797889663
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Charizard
+|-resisted|p1a: Charizard|2
+|-damage|p1a: Charizard|75/100
+|-damage|p2a: Rillaboom|189/204|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p2a: Rillaboom|201/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797889666
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p1a: Charizard|Weather Ball|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|88/183
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797889669
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797889671
+|switch|p2a: Rillaboom|Rillaboom, L50, M|201/204
+|move|p1a: Farigiraf|Psyshock|p2b: Floette
+|-crit|p2b: Floette
+|-damage|p2b: Floette|79/173
+|move|p1b: Primarina|Moonblast|p2b: Floette
+|-damage|p2b: Floette|4/173
+|-damage|p1b: Primarina|90/100|[from] item: Life Orb
+|move|p2b: Floette|Dazzling Gleam|p1b: Primarina|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|50/100y
+|-damage|p1b: Primarina|51/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|75/100|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|57/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|81/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p2b: Floette|14/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797889676
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Primarina|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|47/204
+|-damage|p1b: Primarina|48/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psyshock|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797889678
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|7
+|
+|t:|1797889681
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Floette|Dazzling Gleam|p1b: Primarina|[spread] 
+|-activate|p1a: Farigiraf|move: Protect
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797889683
+|move|p2a: Sneasler|Dire Claw|p1a: Farigiraf
+|-damage|p1a: Farigiraf|41/100
+|move|p2b: Floette|Dazzling Gleam|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Primarina|9/100
+|faint|p1a: Farigiraf
+|move|p1b: Primarina|Hyper Voice|p2b: Floette|[spread] p2a,p2b
+|-damage|p2a: Sneasler|22/187
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1b: Primarina|0 fnt|[from] item: Life Orb
+|faint|p1b: Primarina
+|
+|upkeep
+|
+|t:|1797889689
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, F|88/183
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|75/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|9
+|
+|t:|1797889694
+|move|p2b: Garchomp|Power Gem|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|Stockvishy

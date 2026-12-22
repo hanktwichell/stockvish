@@ -1,0 +1,185 @@
+|t:|1797894966
+|gametype|doubles
+|player|p1|Opponent|265|1701
+|player|p2|Stockvishy|266|1587
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797894971
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797894990
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|82/100
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797895018
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Gholdengo
+|-damage|p1a: Gholdengo|8/100
+|-status|p1a: Gholdengo|par
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|36/150
+|-status|p2a: Ninetales|par
+|move|p2a: Ninetales|Blizzard|p1b: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|-damage|p1b: Raichu|47/100
+|faint|p1a: Gholdengo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895020
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|3
+|
+|t:|1797895031
+|move|p1a: Incineroar|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|103/137
+|cant|p2b: Raichu|flinch
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797895033
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|4
+|
+|t:|1797895039
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|60/100
+|-status|p1a: Whimsicott|par
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|22/160
+|-status|p2a: Glimmora|par
+|move|p2a: Glimmora|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|7/100 par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797895044
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Whimsicott|Light Screen|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797895050
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|16/100
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Whimsicott|Moonblast|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|129/150
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|
+|t:|1797895050
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|7
+|
+|t:|1797895055
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2b: Raichu|Zap Cannon|p1b: Incineroar
+|-damage|p1b: Incineroar|59/100
+|-status|p1b: Incineroar|par
+|move|p1b: Incineroar|Darkest Lariat|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797895055
+|switch|p2b: Glimmora|Glimmora, L50, M|22/160 par
+|turn|8
+|
+|t:|1797895057
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|43/100 par
+|-heal|p2a: Ceruledge|146/150|[from] drain|[of] p1b: Incineroar
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|67/100 par|[from] item: Sitrus Berry
+|move|p2b: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|14/100 par
+|cant|p1b: Incineroar|par
+|
+|upkeep
+|turn|9
+|
+|t:|1797895060
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|1/100 par
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1b: Incineroar
+|move|p2b: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

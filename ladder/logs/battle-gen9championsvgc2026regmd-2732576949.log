@@ -1,0 +1,204 @@
+|t:|1797894236
+|gametype|doubles
+|player|p1|Stockvishy|266|1631
+|player|p2|Opponent|265|1493
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Venusaur, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1797894278
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Swampert|Swampert, L50, M|100/100
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1797894303
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Glimmora|Power Gem|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|86/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Swampert|High Horsepower|p1b: Ninetales
+|-damage|p1b: Ninetales|54/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797894322
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p2a: Swampert|Wave Crash|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|-damage|p2a: Swampert|89/100|[from] Recoil
+|move|p1a: Glimmora|Earth Power|p2a: Swampert
+|-damage|p2a: Swampert|61/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797894327
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1797894341
+|switch|p2b: Archaludon|Archaludon, L50, M|86/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Swampert
+|-damage|p2a: Swampert|53/100
+|cant|p2a: Swampert|flinch
+|move|p1a: Glimmora|Earth Power|p2a: Swampert
+|-damage|p2a: Swampert|24/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797894355
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Swampert|High Horsepower|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Glimmora|Earth Power|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p2b: Archaludon|Flash Cannon|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|26/160
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797894356
+|switch|p2a: Venusaur|Venusaur, L50, F|100/100
+|turn|5
+|
+|t:|1797894373
+|move|p1b: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|25/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Venusaur|Sleep Powder|p1b: Raichu
+|-status|p1b: Raichu|slp|[from] move: Sleep Powder
+|move|p1a: Glimmora|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797894374
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|turn|6
+|
+|t:|1797894388
+|cant|p1b: Raichu|slp
+|move|p2a: Venusaur|Leaf Storm|p1a: Glimmora
+|-crit|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2a: Venusaur|spa|2
+|faint|p1a: Glimmora
+|move|p2b: Pelipper|Weather Ball|p1b: Raichu
+|-damage|p1b: Raichu|32/137 slp
+|
+|-weather|none
+|upkeep
+|
+|t:|1797894389
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|7
+|
+|t:|1797894399
+|cant|p1b: Raichu|slp
+|move|p2a: Venusaur|Sludge Bomb|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Ceruledge|Bitter Blade|p2a: Venusaur
+|-supereffective|p2a: Venusaur|1
+|-enditem|p2a: Venusaur|Focus Sash
+|-damage|p2a: Venusaur|1/100
+|move|p2b: Pelipper|Hurricane|p1a: Ceruledge
+|-damage|p1a: Ceruledge|89/150
+|
+|upkeep
+|turn|8
+|
+|t:|1797894406
+|move|p2a: Venusaur|Protect|p2a: Venusaur
+|-singleturn|p2a: Venusaur|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Venusaur
+|-activate|p2a: Venusaur|move: Protect
+|move|p2b: Pelipper|Hurricane|p1a: Ceruledge|[miss]
+|-miss|p2b: Pelipper|p1a: Ceruledge
+|
+|upkeep
+|turn|9
+|
+|t:|1797894413
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Venusaur
+|-damage|p2a: Venusaur|0 fnt
+|faint|p2a: Venusaur
+|move|p2b: Pelipper|Hurricane|p1a: Ceruledge
+|-damage|p1a: Ceruledge|28/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|65/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|10
+|
+|t:|1797894417
+|move|p1a: Ceruledge|Bitter Blade|p2b: Pelipper
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|72/100
+|-heal|p1a: Ceruledge|88/150|[from] drain|[of] p2b: Pelipper
+|move|p2b: Pelipper|Hurricane|p1a: Ceruledge
+|-damage|p1a: Ceruledge|27/150
+|-start|p1a: Ceruledge|confusion
+|
+|upkeep
+|turn|11
+|
+|t:|1797894421
+|-activate|p1a: Ceruledge|confusion
+|move|p1a: Ceruledge|Bitter Blade|p2b: Pelipper
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|49/100
+|-heal|p1a: Ceruledge|47/150|[from] drain|[of] p2b: Pelipper
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|74/100|[from] item: Sitrus Berry
+|move|p2b: Pelipper|Hurricane|p1a: Ceruledge
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|win|Opponent
