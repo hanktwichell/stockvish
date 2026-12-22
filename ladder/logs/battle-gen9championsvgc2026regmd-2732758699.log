@@ -1,0 +1,214 @@
+|t:|1797929922
+|gametype|doubles
+|player|p1|Opponent|169|1552
+|player|p2|Stockvishy|266|1706
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Baxcalibur, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|player|p2|
+|
+|t:|1797929948
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|1
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1797930003
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|137/150
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|cant|p2b: Ninetales|flinch
+|move|p1b: Incineroar|Flare Blitz|p2a: Ceruledge
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797930013
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|85/100
+|move|p2a: Ceruledge|Bitter Blade|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1b: Incineroar|62/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797930015
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|3
+|
+|t:|1797930026
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|57/150
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|94/150 par|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|8/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Incineroar|Parting Shot|p2a: Staraptor
+|-boost|p2a: Staraptor|atk|1
+|-boost|p2a: Staraptor|spa|1
+|
+|t:|1797930027
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Raichu|14/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|103/150 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797930037
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|171/189
+|cant|p2b: Ceruledge|par
+|cant|p2a: Staraptor|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Raichu|20/100y|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|112/150 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797930048
+|switch|p1b: Incineroar|Incineroar, L50, M|62/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Raichu|Zap Cannon|p2a: Ceruledge
+|-damage|p2a: Ceruledge|10/150 par
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Raichu
+|
+|-weather|none
+|-heal|p1b: Incineroar|68/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|19/150 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930048
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|turn|6
+|
+|t:|1797930059
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|move|p1b: Incineroar|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|161/189
+|cant|p2b: Staraptor|flinch
+|move|p1a: Milotic|Hypnosis|p2b: Staraptor|[miss]
+|-miss|p1a: Milotic|p2b: Staraptor
+|
+|-heal|p1b: Incineroar|74/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797930069
+|move|p2b: Staraptor|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Milotic
+|move|p2a: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|14/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|39/100|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Parting Shot|p2a: Glimmora
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2a: Glimmora|spa|1
+|
+|t:|1797930070
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100|[from] Parting Shot
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797930071
+|switch|p1a: Incineroar|Incineroar, L50, M|39/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|8
+|
+|t:|1797930081
+|move|p1a: Incineroar|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|154/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Rillaboom|High Horsepower|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|9
+|
+|t:|1797930083
+|switch|p2a: Ceruledge|Ceruledge, L50, F|19/150 par
+|move|p2b: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Staraptor|86/189|[from] Recoil
+|
+|win|Stockvishy

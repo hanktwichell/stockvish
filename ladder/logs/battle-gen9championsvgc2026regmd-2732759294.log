@@ -1,0 +1,196 @@
+|t:|1797930072
+|gametype|doubles
+|player|p1|Stockvishy|266|1630
+|player|p2|Opponent|266|1815
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797930076
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|turn|1
+|
+|t:|1797930131
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Dondozo|Order Up|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|72/168
+|-boost|p2a: Dondozo|atk|1
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|78/100
+|
+|-heal|p2a: Dondozo|84/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797930134
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2a: Dondozo|Order Up|p1a: Volcarona
+|-damage|p1a: Volcarona|43/192
+|-boost|p2a: Dondozo|atk|1
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|55/100
+|
+|-heal|p2a: Dondozo|61/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797930136
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p2a: Dondozo|67/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797930138
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|37/100
+|move|p2a: Dondozo|Earthquake|p1b: Dragonite|[spread] p1a
+|-immune|p1b: Dragonite
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|
+|-heal|p2a: Dondozo|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797930140
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1797930143
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|50/100g|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797930145
+|move|p2a: Dondozo|Protect||[still]
+|-fail|p2a: Dondozo
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|22/100
+|move|p1a: Basculegion|Last Respects|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797930146
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|7
+|
+|t:|1797930148
+|move|p1b: Dragonite|Heat Wave|p2b: Tatsugiri|[spread] p2a,p2b
+|-resisted|p2b: Tatsugiri|2
+|-damage|p2a: Golisopod|62/100
+|-damage|p2b: Tatsugiri|92/100
+|move|p2b: Tatsugiri|Dragon Pulse|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|upkeep
+|
+|t:|1797930148
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|8
+|
+|t:|1797930150
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|165/210
+|-status|p1a: Basculegion|par
+|move|p1b: Sneasler|Close Combat|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797930153
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|105/155
+|move|p1b: Sneasler|Close Combat|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|20/100y
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797930156
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Sneasler
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1a: Basculegion
+|
+|win|Opponent
