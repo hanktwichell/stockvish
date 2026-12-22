@@ -1,0 +1,140 @@
+|t:|1797965168
+|gametype|doubles
+|player|p1|Stockvishy|266|1698
+|player|p2|Opponent|265|1665
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797965211
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1797965225
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Excadrill|Rock Slide|p1b: Arcanine|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|1
+|-damage|p1a: Raichu|75/137
+|-damage|p1b: Arcanine|82/172
+|move|p1a: Raichu|Focus Blast|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|move|p1b: Arcanine|Flare Blitz|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|67/137|[from] Sandstorm
+|upkeep
+|
+|t:|1797965225
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|turn|2
+|
+|t:|1797965245
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|2
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|move|p1b: Arcanine|Flare Blitz|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|59/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797965245
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1797965258
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Arcanine|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Arcanine|46/172
+|-heal|p2a: Sinistcha|100/100|[from] drain|[of] p1b: Arcanine
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|51/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797965270
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|36/100
+|-status|p2b: Gholdengo|par
+|move|p1b: Arcanine|Flare Blitz|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|43/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|88/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1797965276
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797965284
+|move|p1a: Raichu|Zap Cannon|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|54/100
+|-status|p2a: Sinistcha|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1b: Arcanine|18/172|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|
+|win|Stockvishy
