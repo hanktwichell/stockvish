@@ -967,6 +967,9 @@ See the log at the end of this file.
   [48.2, 56.1], +15 Elo [-13, +43], no fallbacks, errors or timeouts. Not proven stronger. The opponent is our own
   engine, so this can't show what a better model of people is worth: next, Team S (whose Encore v1.3 can't click)
   with either engine, and both versions' choices against real opponents' replies on 401 held-out ladder games.
+  - Team S with either engine against v1.3 playing the pool (300 games each, the same teams and seeds): v1.3.1 177-123
+    (59.0%), v1.3 163-137 (54.3%); paired, +4.7 points [-2.4, +11.7]. Its Ninetales used Encore 71 times in 644
+    moves, against 4 in 551. Both tests lean v1.3.1's way (z 1.1 and 1.3); together they still aren't proof.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
 - Dec 22, **the opponent's six is an opening book** (4,128 ladder games of v1.1 to v1.3, each predicted only from the
