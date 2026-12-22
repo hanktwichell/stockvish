@@ -8,7 +8,8 @@
 //   belief   the adaptive prior's belief at the end of the last game (how much they play like the logged humans)
 //   ours     our brought four (leads first) and the result, per game
 //   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`; and for
-//            `openings` tl and ol: their leads and ours, t1: what each of their leads did on turn 1 (`openingFromLog`)
+//            `openings` tl and ol: their leads and ours, t1: what each of their leads did on turn 1
+//            (`turnFromLog`); for `habits` t2: turn 2's, h: what each Pokémon chose from turn 2 on (`habitsFrom`)
 // The file is a JSON object; it holds player names, so it belongs with the ladder's local logs, never in the repo.
 //
 //   node harness/opp_memory.js build OUT.json GAME.json...   builds a memory from the ladder client's game files
@@ -56,49 +57,81 @@ function factsFromLog(lines, foe) {
       moves: [...new Set(mon.moves)],
     };
   }
+  const acts = actsByTurn(lines, foe);
   return {preview, leads, brought: Object.keys(sets), sets, dexLeads: Object.keys(leadAt).sort().map(k => leadDex[k]).slice(0, 2),
-    opening: openingFromLog(lines, foe)};
+    opening: acts[1] || [], turn2: acts[2] || [], habits: habitsFrom(acts, sets)};
 }
 
 /** The species whose name or forme the engine's dex knows it by. */
 const dexId = s => require('./state').baseSpeciesOf(String(s || '').replace(/-\*$/, ''));
 
 /**
- * What each of `foe`'s leads did on turn 1: [[species, move id | "switch:SPECIES", whom the log says it was aimed at
- * (one of the other side's species, "own" for its own, "" unknown), 1 if it Mega Evolved], ...]. A Pokémon that didn't
- * act (flinched, KO'd first) isn't listed; moves another effect called don't count.
+ * What each of `foe`'s active Pokémon did on turn `want`: [[species, move id | "switch:SPECIES", whom the log says it was
+ * aimed at (one of the other side's species, "own" for its own, "" unknown), 1 if it Mega Evolved], ...]. A Pokémon that
+ * didn't act (flinched, KO'd first) isn't listed; moves another effect called don't count.
  */
-function openingFromLog(lines, foe) {
+function turnFromLog(lines, foe, want) {
+  return actsByTurn(lines, foe, want)[want] || [];
+}
+const openingFromLog = (lines, foe) => turnFromLog(lines, foe, 1);
+
+/** `turnFromLog` for every turn up to `last`: {turn: acts}. */
+function actsByTurn(lines, foe, last = Infinity) {
   const at = {};   // position -> species
-  const mega = {};
-  const out = [];
-  const done = new Set();
+  const all = {};
+  let mega = {};
+  let done = new Set();
   let turn = 0;
   let moved = false;
+  let over = true;   // between turns: replacements aren't choices
   for (const l of lines) {
     const p = l.split('|');
-    if (p[1] === 'turn') { turn = +p[2]; if (turn > 1) break; continue; }
-    if (p[1] === 'upkeep') break;
+    if (p[1] === 'turn') {
+      if (+p[2] === turn) continue;
+      turn = +p[2];
+      if (turn > last) break;
+      [mega, done, moved, over] = [{}, new Set(), false, false];
+      all[turn] = [];
+      continue;
+    }
+    if (p[1] === 'upkeep') { over = true; continue; }
     const m = /^(p[12])([ab]): /.exec(p[2] || '');
     if (!m) continue;
     const pos = m[1] + m[2];
     if (p[1] === 'switch' || p[1] === 'drag') {
       const sp = dexId(p[3].split(',')[0]);
-      if (turn === 1 && p[1] === 'switch' && !moved && m[1] === foe && !done.has(pos) && at[pos] && at[pos] !== sp) {
-        out.push([at[pos], `switch:${sp}`, '', 0]);
+      if (!over && p[1] === 'switch' && !moved && m[1] === foe && !done.has(pos) && at[pos] && at[pos] !== sp) {
+        all[turn].push([at[pos], `switch:${sp}`, '', 0]);
         done.add(pos);
       }
       at[pos] = sp;
-    } else if (turn === 1 && p[1] === '-mega') mega[pos] = 1;
-    else if (turn === 1 && (p[1] === 'move' || p[1] === 'cant')) {
+    } else if (!over && p[1] === '-mega') mega[pos] = 1;
+    else if (!over && (p[1] === 'move' || p[1] === 'cant')) {
       moved = true;
       if (m[1] !== foe || done.has(pos)) continue;
       if (p[1] === 'cant') { done.add(pos); continue; }
       if (p.slice(5).some(x => x.startsWith('[from]'))) continue;
       const t = /^(p[12])([ab]): /.exec(p[4] || '');
       const aim = !t ? '' : t[1] === foe ? 'own' : at[t[1] + t[2]] || '';
-      out.push([at[pos], toID(p[3]), aim, mega[pos] || 0]);
+      all[turn].push([at[pos], toID(p[3]), aim, mega[pos] || 0]);
       done.add(pos);
+    }
+  }
+  return all;
+}
+
+/** How often each Pokémon chose each move ("sw": a switch) from turn 2 on: {species: {move: times}}. A Choice item's
+ * repeats (`sets`' items) aren't choices. */
+function habitsFrom(acts, sets) {
+  const out = {};
+  const last = {};
+  for (const t of Object.keys(acts).map(Number).sort((a, b) => a - b)) {
+    for (const [sp, what] of acts[t]) {
+      const mv = what.startsWith('switch:') ? 'sw' : what;
+      const locked = last[sp] === `${t - 1}:${mv}` && /^choice/.test(((sets || {})[sp] || {}).item || '');
+      last[sp] = `${t}:${mv}`;
+      if (t < 2 || locked) continue;
+      (out[sp] ||= {})[mv] = (out[sp][mv] || 0) + 1;
     }
   }
   return out;
@@ -108,6 +141,25 @@ function openingFromLog(lines, foe) {
 function openings(entry) {
   return ((entry && entry.recent) || []).filter(g => g.t1 && g.t1.length && g.ol && g.tl)
     .map(g => ({l: g.tl, b: g.ol, a: g.t1}));
+}
+
+const samePair = (a, b) => !!a && !!b && a.length === 2 && b.length === 2 && a.every(x => b.includes(x)) && b.every(x => a.includes(x));
+
+/**
+ * What the entry's earlier games say about turn `turn` (2 on) of this one, for the engine (`oppHabits` in the state,
+ * `human::Habits`): moves: {species: {move | "sw": times chosen from turn 2 on}}, and on turn 2, t2: what they did on
+ * it in the games with these leads of theirs, [{s: 1 with these leads of ours too, a: acts}]. Null if nothing.
+ */
+function habits(entry, turn, theirLeads, ourLeads) {
+  const out = {moves: {}, t2: []};
+  for (const g of (entry && entry.recent) || []) {
+    for (const [sp, c] of Object.entries(g.h || {})) {
+      const o = out.moves[sp] ||= {};
+      for (const [mv, n] of Object.entries(c)) o[mv] = (o[mv] || 0) + n;
+    }
+    if (turn === 2 && g.t2 && g.t2.length && samePair(g.tl, theirLeads)) out.t2.push({s: samePair(g.ol, ourLeads) ? 1 : 0, a: g.t2});
+  }
+  return Object.keys(out.moves).length || out.t2.length ? out : null;
 }
 
 const RECENT = 60;
@@ -180,8 +232,9 @@ class OppMemory {
     const pair = facts.leads.length === 2 ? [...facts.leads].sort().join('+') : '';
     const g = {l: pair, b: [...facts.brought], us: ours && ours.preview ? sixKey(ours.preview) : ''};
     if (facts.opening && facts.opening.length && facts.dexLeads.length === 2 && ours && ours.dexLeads && ours.dexLeads.length === 2) {
-      Object.assign(g, {tl: facts.dexLeads, ol: ours.dexLeads, t1: facts.opening});
+      Object.assign(g, {tl: facts.dexLeads, ol: ours.dexLeads, t1: facts.opening, t2: facts.turn2});
     }
+    if (facts.habits && Object.keys(facts.habits).length) g.h = facts.habits;
     (e.recent ||= []).push(g);
     if (e.recent.length > RECENT) e.recent = e.recent.slice(-RECENT);
     if (pair) {
@@ -232,4 +285,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits};

@@ -122,3 +122,38 @@ fn openings_move_the_model() {
     // unreadable entries are left out
     assert!(Openings::from_json(&serde_json::json!([{"l": ["nobody", "incineroar"], "b": [], "a": []}, 3])).games.is_empty());
 }
+
+/// Habits from turn 2 on: a move chosen more than usual rises, one never chosen falls, and turn 2 follows its record.
+#[test]
+fn habits_move_the_model() {
+    use vgc::search::human::{model, Habits, HABITS};
+    use vgc::state::Pos;
+    let mon = |sp: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": "", "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let side = || serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+        mon("incineroar", ["fakeout", "flareblitz", "partingshot", "protect"], Some(0)),
+        mon("whimsicott", ["encore", "moonblast", "tailwind", "protect"], Some(1)),
+        mon("garchomp", ["earthquake", "dragonclaw", "rockslide", "protect"], None),
+    ]});
+    let probs = |turn: u16, of: u16, h: serde_json::Value| {
+        let b = from_json(&serde_json::json!({"request": "move", "side": 0, "turn": turn, "field": {}, "sides": [side(), side()]})).unwrap().battle;
+        let p = Pos::new(1, 0);
+        let opts = b.slot_options(1, 0, false);
+        HABITS.with(|o| *o.borrow_mut() = Some((1, Habits::from_json(&h, of))));
+        let q = model().unwrap().probs(&b, p, &opts);
+        HABITS.with(|o| *o.borrow_mut() = None);
+        assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+        let of = |s: u8| opts.iter().zip(&q).filter(|(o, _)| matches!(o, vgc::sim::choice::SlotChoice::Move { slot, .. } if *slot == s)).map(|x| x.1).sum::<f32>();
+        [of(0), of(1), of(2), of(3)]
+    };
+    let h = serde_json::json!({"moves": {"incineroar": {"protect": 40, "flareblitz": 10}},
+        "t2": [{"s": 1, "a": [["incineroar", "partingshot", "whimsicott", 0]]}]});
+    let base = probs(3, 3, serde_json::json!({}));
+    let with = probs(3, 3, h.clone());
+    assert!(with[3] > 1.3 * base[3] && with[2] < base[2], "{base:?} {with:?}");
+    // turn 2's record counts on turn 2 only, and habits for another turn not at all
+    assert!(probs(2, 2, h.clone())[2] > probs(2, 2, serde_json::json!({"moves": h["moves"]}))[2]);
+    assert_eq!(probs(3, 2, h), base);
+}

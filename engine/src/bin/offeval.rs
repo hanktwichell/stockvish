@@ -20,7 +20,7 @@
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
-//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `op=1` (with the opponent's earlier openings, the record's `oppOpenings` of side `oppOpeningsSide`). The first setting is the baseline; each
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
@@ -196,7 +196,7 @@ fn main() {
         .collect();
     let settings: Vec<Setting> = a[2..].iter().map(|s| parse(s)).collect();
     // the positions: (battle, our side, the opponent's real choice)
-    let mut pos: Vec<(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>)> = vec![];
+    let mut pos: Vec<(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>, Option<(usize, vgc::search::human::Habits)>)> = vec![];
     let mut names: Vec<String> = vec![];
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
@@ -206,6 +206,7 @@ fn main() {
         if b.ended {
             continue;
         }
+        let hb = v["oppOpeningsSide"].as_u64().map(|s| s as usize).zip(v.get("oppHabits").map(|h| vgc::search::human::Habits::from_json(h, b.turn)));
         let op = v["oppOpeningsSide"].as_u64().map(|s| s as usize).zip(v.get("oppOpenings").map(vgc::search::human::Openings::from_json));
         for s in 0..2usize {
             if !sides.contains(&(g.clone(), s)) || b.legal_choices(s, false).len() < 2 {
@@ -232,7 +233,7 @@ fn main() {
             }
             let legal = b.legal_choices(o, false);
             let Some(theirs) = legal.iter().find(|c| c.slots == slots).copied() else { continue };
-            pos.push((b, s, theirs, op.clone()));
+            pos.push((b, s, theirs, op.clone(), hb.clone()));
             names.push(g.clone());
         }
     }
@@ -250,7 +251,7 @@ fn main() {
                 sc.spawn(move || {
                     part.iter()
                         .enumerate()
-                        .map(|(i, (b, s, theirs, op))| {
+                        .map(|(i, (b, s, theirs, op, hb))| {
                             let seed = ((ti * 1_000_003 + i) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
                             let mut judged: Vec<(Choice, f32)> = vec![];
                             settings
@@ -266,7 +267,9 @@ fn main() {
                                         p.deep = d;
                                     }
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone().filter(|_| st.op));
+                                    vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
                                     let r = search(b, *s, &p);
+                                    vgc::search::human::HABITS.with(|c| *c.borrow_mut() = None);
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = None);
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));
@@ -299,7 +302,7 @@ fn main() {
         use std::io::Write;
         use vgc::search::player::quick_value_with;
         let mut out = std::io::BufWriter::new(std::fs::File::create(f).unwrap());
-        for (i, ((b, s, _, op), r)) in pos.iter().zip(&res).enumerate() {
+        for (i, ((b, s, _, op, _), r)) in pos.iter().zip(&res).enumerate() {
             let o = 1 - *s;
             let seen = op.as_ref().map_or(0, |x| x.1.seen(b, o));
             vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone());

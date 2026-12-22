@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -92,4 +92,24 @@ test('a memory built from game files can take the beliefs of an earlier one', ()
   assert.equal(out[key].belief, 0.4);
   assert.equal(out[key].n, 1);
   assert.equal(openings(out[key]).length, 1);
+});
+
+test('later turns: what each Pokémon chose, turn 2 by the leads, and no replacements or Choice repeats', () => {
+  const log = LOG.concat(['|-item|p2a: Bird|Choice Band', '|move|p1a: Rilla|Fake Out|p2b: Gardevoir', '|upkeep', '|switch|p2b: Pika|Pikachu, L50, M|100/100',
+    '|turn|3', '|move|p2a: Bird|Protect|p2a: Bird', '|switch|p1b: Chomp|Garchomp, L50, M|100/100', '|upkeep', '|turn|4',
+    '|move|p2b: Pika|Nuzzle|p1a: Rilla', '|move|p2a: Bird|Brave Bird|p1a: Rilla']);
+  const m = new OppMemory(null);
+  const f = factsFromLog(log, 'p2');
+  assert.deepEqual(f.habits, {talonflame: {protect: 1, bravebird: 1}, pikachu: {nuzzle: 1}});
+  m.record('someone', f, factsFromLog(log, 'p1'), true);
+  m.record('someone', f, factsFromLog(log, 'p1'), true);
+  const e = m.lookup('someone', f.preview);
+  const h = habits(e, 2, ['indeedeef', 'talonflame'], ['rillaboom', 'garchomp']);
+  assert.deepEqual(h.moves.talonflame, {protect: 2, bravebird: 2});
+  assert.deepEqual(h.t2, [{s: 0, a: [['talonflame', 'protect', 'own', 0]]}, {s: 0, a: [['talonflame', 'protect', 'own', 0]]}]);
+  assert.equal(habits(e, 2, ['indeedeef', 'talonflame'], ['sneasler', 'rillaboom']).t2[0].s, 1);
+  // other leads, or a later turn: only the counts
+  assert.deepEqual(habits(e, 2, ['pikachu', 'talonflame'], []).t2, []);
+  assert.deepEqual(habits(e, 3, ['indeedeef', 'talonflame'], []).t2, []);
+  assert.equal(habits({n: 1, recent: [{l: 'a+b', b: [], us: ''}]}, 2, [], []), null);
 });
