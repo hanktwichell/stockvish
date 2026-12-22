@@ -141,13 +141,13 @@ impl Fit {
     }
 }
 
-/// Natures worth trying on a set: no drop to what it attacks with
+/// Natures worth trying on a set: no drop to what it attacks with, or with attacks of both kinds, any one of the four
 fn natures(s: &Set) -> Vec<u8> {
     let d = dex(); let (mut ph, mut sp, mut fp) = (false, false, false);
     for &m in &s.moves { let m = &d.moves[m as usize]; match m.cat { Cat::Physical => if m.fx == Fx::BodyPress { fp = true } else if m.fx != Fx::FakeOut || s.moves.len() < 2 { ph = true }, Cat::Special => sp = true, _ => {} } }
     let slow = d.natures[s.spread.nature as usize].minus == SPE || s.moves.iter().any(|&m| matches!(d.moves[m as usize].fx, Fx::TrickRoom | Fx::GyroBall));
     (0..d.natures.len() as u8).filter(|&i| { let n = &d.natures[i as usize]; if i == s.spread.nature { return true; } if n.plus == n.minus { return false; }
-        let drop = match n.minus { ATK => !ph, SPA => !sp, SPE => slow, _ => false }; let raise = match n.plus { ATK => ph, SPA => sp, DEF => true, SPD => true, SPE => !slow, _ => false } || (fp && n.plus == DEF); drop && raise }).collect()
+        let both = ph && sp; let drop = match n.minus { ATK => !ph || both, SPA => !sp || both, SPE => slow, DEF | SPD => both, _ => false }; let raise = match n.plus { ATK => ph, SPA => sp, DEF => true, SPD => true, SPE => !slow, _ => false } || (fp && n.plus == DEF); drop && raise }).collect()
 }
 /// The attacking stat a set has no use for
 fn idle(s: &Set) -> Option<usize> {
