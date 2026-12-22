@@ -193,7 +193,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/teams') {
-        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, exclude: body.exclude, target: body.target }, prog));
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target }, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {
