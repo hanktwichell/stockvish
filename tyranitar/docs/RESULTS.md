@@ -46,6 +46,18 @@ ones off the ladder; players' own are harder to beat, and the 38-team test again
 met earlier. Tuning for exactly those (`tools/ladder_field.py`, `opponents=FILE`, games before Dec 21 18:00) and judging on the later
 games did not beat tuning for the metagame: -0.15% ± 0.19.
 
+**Our own teams** (`teams/ours.txt`: the 11 of `teams/showdown-teams.txt` and the 4 of `teams/added`), 110,000 search games each:
+
+| Tuned less original | Reg M-D teams | later ladder opponents |
+|---|---|---|
+| `human` player, 11 teams | +1.7% ± 0.5 (7 up, 2 down) | +1.6% ± 0.3 (11 up) |
+| `human` player, 4 added teams | +2.3% ± 0.5 (4 up) | +1.6% ± 0.5 (4 up) |
+| `quick` on both sides, all 15, 1,600 games | | +1.9% ± 1.0 (10 up, 4 down) |
+| `quick` against `human` opponents, 11 teams | | +0.5% ± 0.4 (the teams win 90% either way) |
+
+The Martyrs' row values are from a first tuning; the one in the file also tried natures that lower a defence, and scored +4.2% and
++3.4% with the `human` player instead of +2.8% and +1.0%. None of this was measured on the real ladder.
+
 ## Does following the metagame help? Not shown, in two tests
 
 **C.** B's 18 teams tuned instead for the metagame of Dec 3, before Reg M-D brought Heatran, Regidrago, Regieleki and
