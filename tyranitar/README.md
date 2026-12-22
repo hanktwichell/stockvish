@@ -8,8 +8,9 @@ its proposals didn't win more games. Tyranitar plays full 4v4 doubles games with
 times faster than the first engine's search player, against a field built from dated tournament results.
 
 In held-out tests judged by the first engine's simulator, its spreads won 1.2% ± 0.3 more games than the tournament
-players' own over 38 teams, and 0.9% ± 0.3 more than `spreadopt`'s. Tuning for the current metagame has not yet proved
-better than tuning for the last one. [Results and limits](docs/RESULTS.md) · [How it works](docs/METHOD.md)
+players' own over 38 teams, and 0.9% ± 0.3 more than `spreadopt`'s. That gain
+comes from tuning as such: over 120 teams, tuning for the current metagame was not shown to beat tuning for the last
+regulation's (+0.24% ± 0.14). [Results and limits](docs/RESULTS.md) · [How it works](docs/METHOD.md)
 
 The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
 Pokémon at a time against 17 fixed lists. Tyranitar searches any split of points on all six at once, against a field that follows
