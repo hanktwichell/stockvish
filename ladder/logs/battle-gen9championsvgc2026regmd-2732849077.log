@@ -1,0 +1,155 @@
+|t:|1797948741
+|gametype|doubles
+|player|p1|Stockvishy|266|1631
+|player|p2|Opponent|2|1602
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797948770
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1797948791
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|85/100
+|
+|upkeep
+|
+|t:|1797948794
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|2
+|
+|t:|1797948818
+|move|p1a: Staraptor|Brave Bird|p2b: Regidrago
+|-damage|p2b: Regidrago|31/100
+|-damage|p1a: Staraptor|100/162|[from] Recoil
+|move|p2b: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Staraptor|22/162
+|-damage|p1b: Milotic|171/202
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|123/202
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Basculegion|72/100
+|-damage|p2b: Regidrago|18/100
+|
+|-heal|p1b: Milotic|135/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797948830
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2b: Regidrago|Draco Meteor|p1b: Milotic
+|-damage|p1b: Milotic|17/202
+|-unboost|p2b: Regidrago|spa|2
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1797948831
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|turn|4
+|
+|t:|1797948835
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|move|p2a: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|5
+|
+|t:|1797948838
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Basculegion
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797948839
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1797948841
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p2a: Heatran|Heat Wave|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797948843
+|move|p2b: Staraptor|Brave Bird|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|95/164
+|-damage|p2b: Staraptor|90/100|[from] Recoil
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2a: Heatran|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Opponent

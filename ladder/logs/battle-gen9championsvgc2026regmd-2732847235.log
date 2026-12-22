@@ -1,0 +1,93 @@
+|t:|1797948443
+|gametype|doubles
+|player|p1|Opponent|1|1818
+|player|p2|Stockvishy|266|1729
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797948448
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|-ability|p1b: Gardevoir|Lightning Rod|Trace|[from] ability: Trace|[of] p2a: Raichu
+|turn|1
+|
+|t:|1797948458
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|29/100
+|-status|p1a: Indeedee|par
+|move|p1b: Gardevoir|Expanding Force|p2b: Arcanine|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Arcanine|60/202
+|faint|p2a: Raichu
+|move|p2b: Arcanine|Flare Blitz|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|upkeep
+|
+|t:|1797948485
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Talonflame|atk|1
+|turn|2
+|
+|t:|1797948489
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Arcanine|Flare Blitz|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Arcanine|27/202|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797948492
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797948497
+|move|p1b: Talonflame|Brave Bird|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Psychic Terrain
+|move|p2a: Salamence|Draco Meteor|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Regidrago
+|move|p2b: Arcanine|Head Smash|p1b: Talonflame
+|-supereffective|p1b: Talonflame|2
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|
+|win|Stockvishy
