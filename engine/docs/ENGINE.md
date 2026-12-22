@@ -1079,7 +1079,19 @@ See the log at the end of this file.
     this goes by the six alone; the ladder's memory also knows the name.) The final weights are slightly better still.
   - Is it worth anything in play? `offeval` has a new setting for it, `cl=NAME`: the engine searches what the player knew
     at the time (closed sheets, the memory of the games before) and is judged against the true four and the real reply.
-    Running on 2,500 of 5,328 positions of turns 1 to 3: today's guesses, `bk`, the true back, everything known.
+    2,500 positions of turns 1 to 3 (v1.2 and v1.3 games of Dec 21, 300 ms, `play:quick`, 12 samples):
+
+    | The engine knows | Value | Against today's guesses (95%) |
+    |---|---|---|
+    | today's guesses | 0.4861 | |
+    | `bk` | 0.4880 | +0.0019 [-0.0030, +0.0069] |
+    | the true back two, sets still guessed | 0.4908 | +0.0047 [-0.0006, +0.0100] |
+    | everything | 0.4960 | +0.0099 [+0.0032, +0.0166] |
+
+    **Everything hidden costs about 1 point of win chance a turn, the back two about half of it**, and `bk` recovers some
+    of that half: too little to measure on its own. It waits for the next version as a change that is likelier right
+    than wrong, not as a reason for one. Better guesses at hidden information have little left to give; what the
+    opponent will *do* (openings +2.5 points on turn 1) and preview (+5.8) are worth several times more.
 - Dec 22, **v1.3.2 against v1.3.1: 219-181 over 400 games, 54.75% [49.9, 59.6], about +33 Elo [-1, +67].** Both exactly
   as they run on the ladder (closed sheets, 2 s a move, `greedy`, each learning the other in its own memory), our own 11
   teams, sides and teams swapped in pairs, our teams taken out of v1.3.2's team file. Two independent halves: 112-88 and
