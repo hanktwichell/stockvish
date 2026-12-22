@@ -1,0 +1,159 @@
+|t:|1797949880
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1410
+|player|p2|Stockvishy|266|1547
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797949883
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|1
+|
+|t:|1797949885
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Arcanine|Head Smash|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Regidrago|18/100
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1797949887
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|51/100
+|-unboost|p1a: Raichu|spd|1
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797949889
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|turn|3
+|
+|t:|1797949891
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|38/202
+|-status|p2a: Milotic|par
+|move|p1b: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Regidrago|8/100|[from] item: Life Orb
+|move|p2a: Milotic|Muddy Water|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Regidrago
+|
+|-heal|p2a: Milotic|50/202 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1797949892
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797949894
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|145/162
+|cant|p2b: Staraptor|flinch
+|move|p1b: Heatran|Earth Power|p2a: Milotic
+|-damage|p2a: Milotic|11/202 par
+|cant|p2a: Milotic|par
+|
+|-heal|p2a: Milotic|23/202 par|[from] Grassy Terrain
+|-heal|p2a: Milotic|35/202 par|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797949896
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Milotic|47/202 par|[from] Grassy Terrain
+|-heal|p2a: Milotic|59/202 par|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797949898
+|move|p1a: Rillaboom|Grassy Glide|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Heatran
+|
+|upkeep
+|turn|7
+|
+|t:|1797949901
+|move|p1a: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|128/162
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|62/162|[from] Recoil
+|
+|win|Stockvishy

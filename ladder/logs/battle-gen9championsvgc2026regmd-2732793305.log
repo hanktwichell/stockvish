@@ -1,0 +1,163 @@
+|t:|1797938121
+|gametype|doubles
+|player|p1|Opponent|266|1485
+|player|p2|Stockvishy|266|1676
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797938164
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|1
+|
+|t:|1797938177
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Heatran|atk|1
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|93/100
+|cant|p1a: Regidrago|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797938188
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Primarina|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-immune|p2b: Primarina
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797938198
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|move|p1a: Regidrago|Dragon Energy|p2a: Heatran|[spread] p2a
+|-immune|p2b: Primarina
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|133/198
+|move|p1b: Salamence|Hyper Voice|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|97/198
+|-damage|p2b: Primarina|148/187
+|move|p2b: Primarina|Hyper Voice|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Regidrago|62/100
+|-damage|p1b: Salamence|66/100
+|
+|-heal|p2b: Primarina|159/187|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797938210
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Salamence|Hyper Voice|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|63/198
+|-damage|p2b: Primarina|117/187
+|move|p2a: Heatran|Heat Wave|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Sneasler|43/100
+|-damage|p1b: Salamence|43/100
+|move|p2b: Primarina|Hyper Voice|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Salamence|13/100
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Primarina|128/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797938231
+|switch|p1a: Regidrago|Regidrago, L50|62/100
+|turn|5
+|
+|t:|1797938245
+|move|p1a: Regidrago|Dragon Pulse|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|16/198
+|move|p1b: Salamence|Hyper Voice|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-damage|p2b: Primarina|85/187
+|faint|p2a: Heatran
+|move|p2b: Primarina|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Regidrago|34/100
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|-heal|p2b: Primarina|96/187|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797938247
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1797938253
+|move|p2a: Rillaboom|Fake Out|p1b: Regieleki
+|-damage|p1b: Regieleki|73/100
+|cant|p1b: Regieleki|flinch
+|move|p1a: Regidrago|Dragon Pulse|p2b: Primarina
+|-immune|p2b: Primarina
+|move|p2b: Primarina|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p1b: Regieleki|78/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|107/187|[from] Grassy Terrain
+|-heal|p2b: Primarina|118/187|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797938257
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Regieleki|Thunderbolt|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|-damage|p2a: Rillaboom|166/207|[from] Recoil
+|
+|win|Stockvishy

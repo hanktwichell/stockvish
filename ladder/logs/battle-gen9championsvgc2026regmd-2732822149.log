@@ -1,0 +1,185 @@
+|t:|1797944007
+|gametype|doubles
+|player|p1|Opponent|2|1738
+|player|p2|Stockvishy|266|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797944027
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797944046
+|switch|p2b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2b: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p1a: Regidrago
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Gardevoir|[spread] p2a
+|-immune|p2b: Gardevoir
+|-damage|p2a: Indeedee|29/154
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797944060
+|switch|p2a: Gengar|Gengar, L50, M|135/135
+|switch|p1b: Metagross|Metagross, L50|100/100
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Gardevoir|Hyper Voice|p1a: Regidrago|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|66/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797944074
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Gardevoir|Hyper Voice|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Gengar|Shadow Ball|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|upkeep
+|
+|t:|1797944074
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|4
+|
+|t:|1797944079
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Gardevoir|Hyper Voice|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Indeedee|50/100g
+|-damage|p1b: Metagross|41/100
+|move|p2a: Gengar|Shadow Ball|p1a: Indeedee
+|-immune|p1a: Indeedee
+|move|p1b: Metagross|Stomping Tantrum|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797944081
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|5
+|
+|t:|1797944084
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Metagross|[spread] 
+|-activate|p1a: Indeedee|move: Protect
+|-activate|p1b: Metagross|move: Protect
+|move|p2b: Gardevoir|Expanding Force|p1b: Metagross|[spread] 
+|-activate|p1a: Indeedee|move: Protect
+|-activate|p1b: Metagross|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797944089
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1b: Metagross|Iron Head|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Protect
+|move|p1a: Indeedee|Psychic|p2a: Regidrago
+|-damage|p2a: Regidrago|212/275
+|move|p2a: Regidrago|Dragon Energy|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Metagross|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Metagross
+|-damage|p2a: Regidrago|185/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797944090
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|7
+|
+|t:|1797944094
+|switch|p2a: Indeedee|Indeedee-F, L50, F|29/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1a: Whimsicott|Encore|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Psychic Terrain
+|move|p2b: Gardevoir|Hyper Voice|p1a: Whimsicott
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797944096
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Gardevoir|Hyper Voice|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|9
+|
+|t:|1797944098
+|switch|p2a: Regidrago|Regidrago, L50|185/275
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797944100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|29/154
+|move|p1a: Whimsicott|Protect||[still]
+|-fail|p1a: Whimsicott
+|move|p2b: Gardevoir|Expanding Force|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Stockvishy

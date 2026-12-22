@@ -216,3 +216,20 @@ test('held-out lists veto a team that is clearly worse on one set or worse on av
 	assert.equal(F.heldOutAgree([d(0.01, 0.033), d(-0.02, 0.033)]).ok, false);
 	assert.equal(F.heldOutAgree([]).ok, true);
 });
+
+const LISTS = new URL('../../app/src/data/lists/gen9championsvgc2026regmd.json', import.meta.url).pathname;
+test('published sets: new members get the most used set with a free item, and members get whole-set changes', { skip: !hasUsage || !fs.existsSync(LISTS) }, () => {
+	const listSets = F.loadListSets(LISTS), t0 = team();
+	assert.equal(F.setFor(usage, pool, 'Rillaboom', { listSets }).item, 'Assault Vest');
+	assert.notEqual(F.setFor(usage, pool, 'Rillaboom', { taken: new Set(['Assault Vest']), listSets }).item, 'Assault Vest');
+	assert.equal(F.setFor(usage, pool, 'Charizard', { mega: 'Charizard-Mega-Y', listSets }).item, 'Charizardite Y');
+	const base = F.neighborhood(t0, usage, pool).filter(c => c.kind === 'set');
+	assert.equal(base.length, 0);
+	const sets = F.neighborhood(t0, usage, pool, { listSets }).filter(c => c.kind === 'set');
+	assert.ok(sets.length > 3);
+	for (const c of sets) {
+		const t = F.applyChanges(t0, [c]);
+		assert.ok(t && F.teamHash(t) !== F.teamHash(t0));
+		assert.ok(F.conflicts(c, { kind: 'item', who: c.who }) && !F.conflicts(c, { kind: 'item', who: 'Nobody' }));
+	}
+});

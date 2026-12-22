@@ -1,0 +1,136 @@
+|t:|1797947729
+|gametype|doubles
+|player|p1|Opponent|2|1770
+|player|p2|Stockvishy|266|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797947736
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|1
+|
+|t:|1797947755
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1b: Indeedee|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Gengar|move: Protect
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797947757
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|turn|2
+|
+|t:|1797947773
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Gengar|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|33/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Archaludon|[spread] p2a,p2b
+|-crit|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|-damage|p2b: Archaludon|57/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Gengar
+|-damage|p1a: Regidrago|80/100|[from] item: Life Orb
+|move|p2b: Archaludon|Snarl|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Indeedee|1
+|-damage|p1a: Regidrago|68/100
+|-damage|p1b: Indeedee|12/100
+|-unboost|p1a: Regidrago|spa|1
+|-unboost|p1b: Indeedee|spa|1
+|
+|-heal|p2b: Archaludon|69/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797947774
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|3
+|
+|t:|1797947786
+|move|p1a: Regidrago|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|-damage|p1a: Regidrago|58/100|[from] item: Life Orb
+|move|p1b: Indeedee|Psychic|p2a: Politoed
+|-damage|p2a: Politoed|149/197
+|move|p2a: Politoed|Hypnosis|p1a: Regidrago|[miss]
+|-miss|p2a: Politoed|p1a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797947788
+|switch|p1a: Metagross|Metagross, L50|100/100
+|move|p1b: Indeedee|Psychic|p2a: Politoed
+|-damage|p2a: Politoed|104/197
+|-unboost|p2a: Politoed|spd|1
+|move|p2a: Politoed|Weather Ball|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797947788
+|switch|p1b: Regidrago|Regidrago, L50|58/100
+|turn|5
+|
+|t:|1797947791
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Politoed
+|-activate|p2a: Politoed|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797947793
+|move|p1b: Regidrago|Dragon Energy|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|-damage|p1b: Regidrago|48/100|[from] item: Life Orb
+|
+|win|Opponent

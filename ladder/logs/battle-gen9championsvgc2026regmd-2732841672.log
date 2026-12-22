@@ -1,0 +1,133 @@
+|t:|1797947519
+|gametype|doubles
+|player|p1|Opponent|266|1741
+|player|p2|Stockvishy|266|1667
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797947521
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|1
+|
+|t:|1797947524
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|83/168
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|69/100
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|45/100
+|
+|-heal|p1b: Dondozo|51/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797947527
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|28/100
+|
+|-heal|p1b: Dondozo|34/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797947529
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1797947531
+|move|p1b: Dondozo|Wave Crash|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|9/210
+|-damage|p1b: Dondozo|5/100|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797947532
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1797947534
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Leech Life|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|8/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|64/226|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Thunderbolt|p1b: Golisopod
+|-damage|p1b: Golisopod|80/100
+|move|p2b: Basculegion|Last Respects|p1b: Golisopod
+|-damage|p1b: Golisopod|30/100
+|move|p1a: Tatsugiri|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1797947534
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1797947537
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Golisopod|Leech Life|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1b: Golisopod|49/100|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|move|p1a: Tatsugiri|Dragon Pulse|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797947539
+|move|p1b: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

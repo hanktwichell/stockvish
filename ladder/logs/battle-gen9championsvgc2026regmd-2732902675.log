@@ -1,0 +1,123 @@
+|t:|1797956555
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1517
+|player|p2|Stockvishy|266|1741
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797956565
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797956588
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Heat Wave|p2a: Indeedee|[spread] p2a,p2b
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Indeedee|73/154
+|-damage|p2b: Regidrago|211/275
+|-status|p2a: Indeedee|brn
+|move|p1a: Rillaboom|High Horsepower|p2b: Regidrago
+|-damage|p2b: Regidrago|116/275
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|69/100
+|-damage|p1b: Charizard|58/100
+|-damage|p2b: Regidrago|89/275|[from] item: Life Orb
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Indeedee|64/154 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797956600
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Charizard|atk|1
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2b: Regidrago
+|-damage|p2b: Regidrago|20/275
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797956612
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Regidrago|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Rillaboom
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Incineroar|104/172|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797956614
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|58/100
+|switch|p2b: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|-ability|p2b: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p1a: Basculegion
+|turn|4
+|
+|t:|1797956627
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Gardevoir|Expanding Force|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Basculegion|19/100
+|move|p2a: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797956650
+|switch|p2a: Indeedee|Indeedee-F, L50, F|64/154 brn
+|move|p2b: Gardevoir|Expanding Force|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|Stockvishy

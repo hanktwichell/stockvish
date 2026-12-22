@@ -1,0 +1,187 @@
+|t:|1797952560
+|gametype|doubles
+|player|p1|Opponent|266|1708
+|player|p2|Stockvishy|266|1591
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797952563
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797952565
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|43/154
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Heatran|Flamethrower|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Heatran|55/100
+|faint|p1a: Sneasler
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797952567
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|2
+|
+|t:|1797952569
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Regidrago|Dragon Energy|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|upkeep
+|
+|t:|1797952570
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|3
+|
+|t:|1797952572
+|move|p2a: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|85/100
+|move|p1a: Dondozo|Earthquake|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|1/187
+|-damage|p2b: Regidrago|116/275
+|move|p2b: Regidrago|Draco Meteor|p1a: Dondozo
+|-damage|p1a: Dondozo|15/100
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|89/275|[from] item: Life Orb
+|
+|-heal|p1a: Dondozo|22/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797952574
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Regidrago|Earth Power|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|28/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797952576
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|6/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Dondozo|Order Up|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-boost|p1a: Dondozo|atk|1
+|
+|-heal|p1a: Dondozo|12/100|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797952576
+|switch|p2a: Gengar|Gengar, L50, M|135/135
+|turn|6
+|
+|t:|1797952578
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Gengar|Sludge Bomb|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|18/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797952581
+|move|p2a: Gengar|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2b: Regidrago|Dragon Energy|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|46/100
+|-damage|p2b: Regidrago|62/275|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1797952583
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Gengar|Shadow Ball|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|3/100
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Gengar
+|-crit|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|-unboost|p1b: Tatsugiri|spa|2
+|faint|p2a: Gengar
+|
+|upkeep
+|turn|9
+|
+|t:|1797952585
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|Opponent

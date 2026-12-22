@@ -1,0 +1,144 @@
+|t:|1797947767
+|gametype|doubles
+|player|p1|Stockvishy|266|1649
+|player|p2|Opponent|2|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797947772
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797947774
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Rock Slide|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Glimmora|123/160
+|-damage|p1b: Staraptor|148/189
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|cant|p1b: Staraptor|flinch
+|cant|p1a: Glimmora|flinch
+|move|p2a: Golisopod|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-crit|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1797947778
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1797947781
+|move|p2b: Sneasler|Rock Slide|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|48/150
+|-damage|p1b: Staraptor|108/189
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|85/150|[from] item: Sitrus Berry
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|56/189|[from] Recoil
+|move|p1a: Ceruledge|Bitter Blade|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2a: Golisopod
+|faint|p2a: Golisopod
+|
+|upkeep
+|
+|t:|1797947783
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-status|p2b: Basculegion|tox
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|3
+|
+|t:|1797947785
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|26/100 tox
+|-damage|p1b: Staraptor|8/189|[from] Recoil
+|move|p2b: Basculegion|Muddy Water|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Ninetales|92/150
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Pelipper|Weather Ball|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-damage|p1a: Ninetales|72/150
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|20/100r tox|[from] psn
+|upkeep
+|
+|t:|1797947785
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1797947787
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Ninetales|Freeze-Dry|p2a: Pelipper
+|-supereffective|p2a: Pelipper|2
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|7/100 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797947789
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Basculegion|Ice Beam|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|0 fnt|[from] psn
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

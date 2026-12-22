@@ -1,0 +1,161 @@
+|t:|1797954380
+|gametype|doubles
+|player|p1|Opponent|169|1593
+|player|p2|Stockvishy|266|1790
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sinistcha, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797954382
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797954384
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Raichu|Fake Out|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|94/100
+|cant|p1b: Excadrill|flinch
+|move|p2b: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|129/137|[from] Sandstorm
+|-damage|p2b: Staraptor|178/189|[from] Sandstorm
+|upkeep
+|
+|t:|1797954384
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|turn|2
+|
+|t:|1797954387
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2a: Raichu|Zap Cannon|p1b: Sinistcha|[miss]
+|-miss|p2a: Raichu|p1b: Sinistcha
+|move|p2b: Staraptor|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p1a: Tyranitar|Rock Slide|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|68/137
+|-damage|p2b: Staraptor|153/189
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|60/137|[from] Sandstorm
+|-damage|p2b: Staraptor|142/189|[from] Sandstorm
+|-damage|p1b: Sinistcha|93/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797954389
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|move|p2b: Staraptor|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Tyranitar
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Staraptor|1
+|-damage|p2a: Glimmora|124/160
+|-heal|p1b: Sinistcha|100/100|[from] drain|[of] p2a: Glimmora
+|-damage|p2b: Staraptor|131/189
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|120/189|[from] Sandstorm
+|-damage|p1b: Sinistcha|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797954389
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|4
+|
+|t:|1797954391
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Brave Bird|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2b: Staraptor|89/189|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|-damage|p2b: Staraptor|34/189|[from] Recoil
+|move|p1a: Staraptor|Brave Bird|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Staraptor|94/100|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1a: Staraptor
+|-damage|p1a: Staraptor|40/100
+|-status|p1a: Staraptor|psn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|34/100 psn|[from] Sandstorm
+|-damage|p1a: Staraptor|21/100 psn|[from] psn
+|upkeep
+|
+|t:|1797954393
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797954395
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Glimmora|Power Gem|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|none
+|-damage|p1a: Staraptor|9/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797954397
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-damage|p1a: Staraptor|0 fnt|[from] psn
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

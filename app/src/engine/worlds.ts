@@ -3,7 +3,7 @@
  * unknown) into concrete, fully specified worlds that can be simulated.
  */
 import { toID, STATS, type PokemonSet } from '../ps.ts';
-import { SetFactory, makeRng, type Rng } from '../data/sets.ts';
+import { SetFactory, makeRng, type KnownInfo, type Rng } from '../data/sets.ts';
 import type { Board, MonBoard } from './types.ts';
 import { orderForBattle, type ConcreteBoard, type ConcreteMon } from './state.ts';
 
@@ -43,6 +43,40 @@ function opponentRoster(mons: MonBoard[], size: number, rng: Rng | null, factory
   return out.slice(0, Math.max(size, sure.length));
 }
 
+/**
+ * One guess at the set of an opposing Pokémon on closed sheets: the likeliest (no `rng`) or a drawn one, with what was
+ * revealed or typed in kept (a full set stays as it is). `used`: items its teammates hold already.
+ */
+function guessSet(m: MonBoard, team: string[], factory: SetFactory, used: Set<string>, rng: Rng | null): PokemonSet {
+  if (m.set?.moves?.length && m.set.item !== undefined && hasSpread(m.set)) return completeSet(m.set, factory);
+  const info: KnownInfo = { ...(m.known || {}), team };
+  if (m.set) {
+    // Partial set typed by the user: treat as revealed info.
+    if (m.set.item) info.item = m.set.item;
+    if (m.set.ability) info.ability = m.set.ability;
+    if (m.set.moves?.length) info.moves = m.set.moves;
+  }
+  if (m.mega && !info.item) {
+    const megaEntry = factory.entriesFor(m.species).find(e => factory.dex.species.get(e.species).isMega);
+    if (megaEntry) info.item = factory.dex.species.get(megaEntry.species).requiredItem;
+  }
+  return rng ? factory.sampleSet(m.species, rng, info, used) : factory.likelySet(m.species, info, used);
+}
+
+/** The board with every opposing set drawn, as if their sheet were open: `count` different guesses. */
+export function guessedBoards(board: Board, factory: SetFactory, count: number, seed = 1): Board[] {
+  const team = board.opp.mons.map(m => m.species);
+  return Array.from({ length: count }, (_, i) => {
+    const rng = makeRng(seed * 1000 + i + 1), used = new Set<string>();
+    const mons = [...board.opp.mons].sort((a, b) => Number(!!b.known?.item) - Number(!!a.known?.item)).map(m => {
+      const set = guessSet(m, team, factory, used, rng);
+      if (set.item) used.add(toID(set.item));
+      return { m, set };
+    });
+    return { ...board, sheets: 'open', opp: { ...board.opp, mons: board.opp.mons.map(m => ({ ...m, set: mons.find(x => x.m === m)!.set })) } };
+  });
+}
+
 export function buildWorlds(board: Board, factory: SetFactory, count: number, seed = 1): ConcreteBoard[] {
   const pickedSize = 4;
   const myMons = board.mine.mons.filter(m => m.brought !== false);
@@ -56,29 +90,13 @@ export function buildWorlds(board: Board, factory: SetFactory, count: number, se
     return { board: m, set: completeSet(m.set, factory) };
   });
   const worlds: ConcreteBoard[] = [];
-  const known = board.sheets === 'open';
+  const known = board.sheets === 'open', oppTeam = board.opp.mons.map(m => m.species);
   for (let w = 0; w < count; w++) {
     const rng = w === 0 ? null : makeRng(seed * 1000 + w);
     const roster = opponentRoster(board.opp.mons, pickedSize, rng, factory);
     const used = new Set<string>();
     const opp: ConcreteMon[] = roster.map(m => {
-      let set: PokemonSet;
-      if (m.set && (known || m.set.moves?.length >= 1 && m.set.item !== undefined && hasSpread(m.set))) {
-        set = completeSet(m.set, factory);
-      } else {
-        const info = { ...(m.known || {}) };
-        if (m.set) {
-          // Partial set typed by the user: treat as revealed info.
-          if (m.set.item) info.item = m.set.item;
-          if (m.set.ability) info.ability = m.set.ability;
-          if (m.set.moves?.length) info.moves = m.set.moves;
-        }
-        if (m.mega && !info.item) {
-          const megaEntry = factory.entriesFor(m.species).find(e => factory.dex.species.get(e.species).isMega);
-          if (megaEntry) info.item = factory.dex.species.get(megaEntry.species).requiredItem;
-        }
-        set = rng ? factory.sampleSet(m.species, rng, info, used) : factory.likelySet(m.species, info, used);
-      }
+      const set = known && m.set ? completeSet(m.set, factory) : guessSet(m, oppTeam, factory, used, rng);
       if (set.item) used.add(toID(set.item));
       return { board: m, set };
     });

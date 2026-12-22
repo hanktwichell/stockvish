@@ -1,0 +1,101 @@
+|t:|1797950388
+|gametype|doubles
+|player|p1|Opponent|266|1787
+|player|p2|Stockvishy|266|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797950391
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1797950395
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Sneasler|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|158/168
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Volcarona|44/192
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Volcarona|Struggle Bug|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|2
+|-damage|p1a: Sneasler|93/100
+|-damage|p1b: Regidrago|79/100
+|-unboost|p1a: Sneasler|spa|1
+|-unboost|p1b: Regidrago|spa|1
+|
+|upkeep
+|
+|t:|1797950397
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|2
+|
+|t:|1797950399
+|move|p1b: Regidrago|Dragon Energy|p2a: Volcarona|[spread] p2a,p2b
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p2b: Sneasler|68/155
+|faint|p2a: Volcarona
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797950401
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1797950403
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion
+|-damage|p2a: Basculegion|96/210
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|15/210
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1797950404
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|4
+|
+|t:|1797950406
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

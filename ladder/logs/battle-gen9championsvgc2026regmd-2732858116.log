@@ -1,0 +1,159 @@
+|t:|1797950131
+|gametype|doubles
+|player|p1|Opponent|emmet|1395
+|player|p2|Stockvishy|266|1603
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797950187
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797950196
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|190/207
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|16/100
+|-unboost|p1a: Raichu|spd|1
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p1b: Sinistcha|Shadow Ball|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|32/164
+|-unboost|p2a: Gholdengo|spd|1
+|
+|-heal|p1a: Raichu|21/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|42/164|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|202/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797950206
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Rillaboom|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797950213
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|3
+|
+|t:|1797950220
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Garchomp|Poison Jab|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|131/207
+|-status|p2b: Rillaboom|psn
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|47/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|71/100|[from] item: Sitrus Berry
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Rillaboom|77/207 psn|[from] Recoil
+|
+|-heal|p2b: Rillaboom|89/207 psn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|64/207 psn|[from] psn
+|upkeep
+|
+|t:|1797950222
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|turn|4
+|
+|t:|1797950227
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|82/100
+|-damage|p2b: Rillaboom|30/207 psn|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|move|p1a: Garchomp|Poison Jab|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Staraptor|Brave Bird|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-crit|p1b: Sinistcha
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2a: Staraptor|135/162|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|-damage|p2a: Staraptor|86/162|[from] Recoil
+|
+|upkeep
+|
+|t:|1797950227
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|5
+|
+|t:|1797950231
+|move|p1a: Garchomp|Poison Jab|p2a: Staraptor
+|-damage|p2a: Staraptor|62/162
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|29/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|42/162|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1a: Garchomp|35/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797950234
+|move|p1a: Garchomp|Poison Jab|p2a: Staraptor
+|-damage|p2a: Staraptor|24/162
+|-status|p2a: Staraptor|psn
+|move|p2a: Staraptor|Brave Bird|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Staraptor|4/162 psn|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

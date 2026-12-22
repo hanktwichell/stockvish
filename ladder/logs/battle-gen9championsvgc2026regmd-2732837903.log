@@ -1,0 +1,160 @@
+|t:|1797946881
+|gametype|doubles
+|player|p1|Stockvishy|266|1635
+|player|p2|Opponent|2|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797946884
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797946887
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|179/207
+|cant|p1b: Rillaboom|flinch
+|move|p1a: Froslass|Shadow Ball|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|8/100
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|14/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|191/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797946889
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|turn|2
+|
+|t:|1797946891
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regieleki|Volt Switch|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|78/100
+|
+|t:|1797946892
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185|[from] Volt Switch
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|203/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797946894
+|move|p2a: Rillaboom|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|161/185
+|-damage|p2a: Rillaboom|71/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|29/207
+|-status|p1b: Rillaboom|par
+|cant|p1a: Garchomp|flinch
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Garchomp|172/185|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|41/207 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797946896
+|switch|p2b: Froslass|Froslass-Mega, L50, F|14/100
+|turn|4
+|
+|t:|1797946898
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|5/207 par
+|move|p1b: Rillaboom|Grassy Glide|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p1a: Garchomp|Dragon Claw|p2a: Rillaboom
+|-damage|p2a: Rillaboom|28/100
+|-enditem|p2a: Rillaboom|Sitrus Berry|[eat]
+|-heal|p2a: Rillaboom|53/100|[from] item: Sitrus Berry
+|-damage|p1a: Garchomp|154/185|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Garchomp|165/185|[from] Grassy Terrain
+|-heal|p2b: Froslass|20/100y|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|59/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|17/207 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797946901
+|move|p2a: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Garchomp|Rock Slide|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Rillaboom|36/100
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1a: Garchomp|147/185|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p1a: Garchomp|158/185|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|43/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797946901
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|turn|6
+|
+|t:|1797946903
+|move|p1b: Regieleki|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Garchomp|Dragon Claw|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Garchomp|140/185|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,222 @@
+|t:|1797961050
+|gametype|doubles
+|player|p1|Opponent|266|1799
+|player|p2|Stockvishy|266|1703
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797961053
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797961055
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Dondozo|Earthquake|p2a: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Tyranitar|1
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Tyranitar|121/177
+|-damage|p2b: Rillaboom|186/207
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dondozo|93/100|[from] Sandstorm
+|-damage|p1b: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|174/207|[from] Sandstorm
+|-heal|p2a: Tyranitar|132/177|[from] Grassy Terrain
+|-heal|p1a: Dondozo|100/100|[from] Grassy Terrain
+|-heal|p1b: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|186/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797961058
+|move|p2b: Rillaboom|Fake Out|p1a: Dondozo
+|-damage|p1a: Dondozo|95/100
+|move|p2a: Tyranitar|Knock Off|p1a: Dondozo
+|-damage|p1a: Dondozo|71/100
+|-enditem|p1a: Dondozo|Leftovers|[from] move: Knock Off|[of] p2a: Tyranitar
+|cant|p1a: Dondozo|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dondozo|65/100|[from] Sandstorm
+|-damage|p1b: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|174/207|[from] Sandstorm
+|-heal|p2a: Tyranitar|143/177|[from] Grassy Terrain
+|-heal|p1a: Dondozo|71/100|[from] Grassy Terrain
+|-heal|p1b: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|186/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797961061
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dondozo|65/100|[from] Sandstorm
+|-damage|p1b: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|174/207|[from] Sandstorm
+|-heal|p2a: Tyranitar|154/177|[from] Grassy Terrain
+|-heal|p1a: Dondozo|71/100|[from] Grassy Terrain
+|-heal|p1b: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|186/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797961063
+|move|p2b: Rillaboom|Grassy Glide|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|41/100
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1a: Dondozo|Wave Crash|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Dondozo|18/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dondozo|12/100|[from] Sandstorm
+|-damage|p1b: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|174/207|[from] Sandstorm
+|-heal|p1a: Dondozo|18/100|[from] Grassy Terrain
+|-heal|p1b: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|186/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797961066
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|turn|5
+|
+|t:|1797961068
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|none
+|-heal|p1a: Dondozo|25/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|198/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797961070
+|move|p1a: Dondozo|Wave Crash|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1a: Dondozo|0 fnt|[from] Recoil
+|faint|p1a: Dondozo
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|-damage|p2b: Rillaboom|140/207|[from] Recoil
+|
+|upkeep
+|
+|t:|1797961071
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Excadrill|Excadrill, L50, M|187/187
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|7
+|
+|t:|1797961075
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Excadrill|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|turn|8
+|
+|t:|1797961077
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Heatran|Flamethrower|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797961079
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Excadrill|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Golisopod|Iron Head|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|106/187
+|
+|upkeep
+|turn|10
+|
+|t:|1797961082
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Heatran|Flamethrower|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1797961084
+|move|p1a: Golisopod|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|win|Opponent

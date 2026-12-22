@@ -1,0 +1,239 @@
+|t:|1797947813
+|gametype|doubles
+|player|p1|Opponent|dancer|1470
+|player|p2|Stockvishy|266|1613
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sableye, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797947849
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sataint|Sableye, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|1
+|
+|t:|1797947860
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p1a: Heatran|Magma Storm|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|127/185
+|-activate|p2a: Garchomp|move: Magma Storm|[of] p1a: Heatran
+|move|p2b: Heatran|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|46/100
+|
+|-damage|p2a: Garchomp|104/185|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|2
+|
+|t:|1797947865
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Sataint|Disable|p2b: Heatran
+|-start|p2b: Heatran|Disable|Earth Power
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Heatran|Heat Wave|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-damage|p1b: Sataint|37/100
+|-enditem|p1b: Sataint|Sitrus Berry|[eat]
+|-heal|p1b: Sataint|62/100|[from] item: Sitrus Berry
+|
+|-damage|p2a: Garchomp|81/185|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|3
+|
+|t:|1797947873
+|move|p1b: Sataint|Disable|p2a: Garchomp
+|-start|p2a: Garchomp|Disable|Stomping Tantrum
+|cant|p2a: Garchomp|Disable|Stomping Tantrum
+|move|p2b: Heatran|Heat Wave|p1a: Heatran|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-damage|p1b: Sataint|2/100
+|move|p1a: Heatran|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|84/198
+|
+|-damage|p2a: Garchomp|58/185|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|4
+|
+|t:|1797947892
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|move|p1b: Sataint|Encore|p2a: Garchomp
+|-start|p2a: Garchomp|Encore
+|cant|p2a: Garchomp|Disable|Stomping Tantrum
+|move|p1a: Heatran|Earth Power|p2b: Primarina
+|-damage|p2b: Primarina|131/187
+|
+|-heal|p2b: Primarina|142/187|[from] item: Leftovers
+|-damage|p2a: Garchomp|35/185|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|5
+|
+|t:|1797947906
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|-activate|p2a: Garchomp|move: Struggle
+|move|p2a: Garchomp|Struggle|p1b: Sataint
+|-activate|p1b: Sataint|move: Protect
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2b: Primarina|153/187|[from] item: Leftovers
+|-damage|p2a: Garchomp|12/185|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|6
+|
+|t:|1797947928
+|move|p1b: Sataint|Encore|p2b: Primarina
+|-start|p2b: Primarina|Encore
+|-activate|p2a: Garchomp|move: Struggle
+|move|p2a: Garchomp|Struggle|p1b: Sataint
+|-crit|p1b: Sataint
+|-damage|p1b: Sataint|0 fnt
+|faint|p1b: Sataint
+|-damage|p2a: Garchomp|0 fnt|[from] recoil
+|faint|p2a: Garchomp
+|move|p1a: Heatran|Burning Jealousy|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|124/187
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2b: Primarina|135/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797947939
+|switch|p2a: Heatran|Heatran, L50, F|84/198
+|switch|p1b: Renée Fleming|Primarina, L50, F, shiny|100/100
+|turn|7
+|
+|t:|1797947965
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Heatran|Magma Storm|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|102/187
+|-activate|p2b: Primarina|move: Magma Storm|[of] p1a: Heatran
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|move|p1b: Renée Fleming|Hyper Voice|p2a: Heatran|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|91/187
+|
+|-heal|p2b: Primarina|102/187|[from] item: Leftovers
+|-damage|p2b: Primarina|79/187|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|8
+|
+|t:|1797947975
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Heatran|Flash Cannon|p1b: Renée Fleming
+|-damage|p1b: Renée Fleming|61/100
+|-unboost|p1b: Renée Fleming|spd|1
+|move|p1b: Renée Fleming|Haze|p1b: Renée Fleming
+|-clearallboost
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p1b: Renée Fleming|67/100|[from] item: Leftovers
+|-heal|p2b: Primarina|90/187|[from] item: Leftovers
+|-damage|p2b: Primarina|67/187|[from] move: Magma Storm|[partiallytrapped]
+|-end|p2b: Primarina|Encore
+|upkeep
+|turn|9
+|
+|t:|1797947986
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Heatran|Earth Power|p2b: Primarina
+|-damage|p2b: Primarina|31/187
+|move|p2b: Primarina|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Heatran|1
+|-resisted|p1b: Renée Fleming|1
+|-damage|p1a: Heatran|0 fnt
+|-damage|p1b: Renée Fleming|45/100
+|faint|p1a: Heatran
+|move|p1b: Renée Fleming|Hyper Voice|p2b: Primarina|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|13/187
+|
+|-heal|p1b: Renée Fleming|51/100|[from] item: Leftovers
+|-heal|p2b: Primarina|24/187|[from] item: Leftovers
+|-end|p2b: Primarina|Magma Storm|[partiallytrapped]|[silent]
+|upkeep
+|
+|t:|1797947988
+|switch|p1a: Golisopod|Golisopod, L50, M, shiny|100/100
+|turn|10
+|
+|t:|1797948004
+|move|p1a: Golisopod|Sucker Punch|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Heatran|Heat Wave|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Renée Fleming|1
+|-damage|p1a: Golisopod|56/100
+|-damage|p1b: Renée Fleming|35/100
+|move|p1b: Renée Fleming|Hyper Voice|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-heal|p1b: Renée Fleming|41/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797948007
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|11
+|
+|t:|1797948015
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M, shiny
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Opponent

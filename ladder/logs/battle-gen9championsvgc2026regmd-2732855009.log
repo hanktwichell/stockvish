@@ -1,0 +1,176 @@
+|t:|1797949655
+|gametype|doubles
+|player|p1|Stockvishy|266|1499
+|player|p2|Opponent|266|1421
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797949660
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Garchomp|Garchomp, L50, M|185/185
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regieleki|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797949663
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Regieleki|Electroweb|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Salamence|75/100
+|-damage|p2b: Rillaboom|91/100
+|-unboost|p2a: Salamence|spe|1
+|-unboost|p2b: Rillaboom|spe|1
+|move|p2a: Salamence|Draco Meteor|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|150/198
+|-unboost|p2a: Salamence|spa|2
+|move|p2b: Rillaboom|High Horsepower|p1a: Regieleki
+|-supereffective|p1a: Regieleki|1
+|-enditem|p1a: Regieleki|Focus Sash
+|-damage|p1a: Regieleki|1/157
+|
+|-heal|p1a: Regieleki|10/157|[from] Grassy Terrain
+|-heal|p1b: Heatran|162/198|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797949666
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|move|p1a: Regieleki|Volt Switch|p2a: Raichu
+|-activate|p2a: Raichu|ability: Lightning Rod
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|move|p1b: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Raichu|47/100
+|-damage|p2b: Rillaboom|30/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|60/198
+|
+|-heal|p1a: Regieleki|19/157|[from] Grassy Terrain
+|-heal|p2a: Raichu|53/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|72/198|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|36/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797949668
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|move|p2b: Rillaboom|Grassy Glide|p1a: Garchomp
+|-damage|p1a: Garchomp|118/185
+|-damage|p2b: Rillaboom|24/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2a: Raichu|Focus Blast|p1b: Heatran|[miss]
+|-miss|p2a: Raichu|p1b: Heatran
+|move|p1b: Heatran|Heat Wave|p2a: Raichu|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Raichu|4/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Raichu|10/100|[from] Grassy Terrain
+|-heal|p1a: Garchomp|129/185|[from] Grassy Terrain
+|-heal|p1b: Heatran|84/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797949668
+|switch|p2b: Salamence|Salamence-Mega, L50, M|75/100
+|turn|4
+|
+|t:|1797949670
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|move|p2b: Salamence|Draco Meteor|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1a: Garchomp
+|move|p2a: Raichu|Focus Blast|p1b: Froslass
+|-immune|p1b: Froslass
+|
+|-heal|p2a: Raichu|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797949673
+|switch|p1a: Regieleki|Regieleki, L50|19/157
+|turn|5
+|
+|t:|1797949675
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Regieleki|Electroweb|p2b: Salamence|[spread] p2b
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|-damage|p2b: Salamence|53/100
+|-unboost|p2b: Salamence|spe|1
+|move|p1b: Froslass|Blizzard|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|2
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Salamence|0 fnt
+|faint|p2a: Raichu
+|faint|p2b: Salamence
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regieleki|28/157|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797949675
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1797949678
+|move|p2a: Basculegion|Aqua Jet|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|move|p1b: Froslass|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797949678
+|switch|p1a: Heatran|Heatran, L50, F|84/198
+|turn|7
+|
+|t:|1797949680
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Froslass|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvishy

@@ -1,0 +1,126 @@
+|t:|1797947818
+|gametype|doubles
+|player|p1|Stockvishy|266|1623
+|player|p2|Opponent|2|1713
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Absol, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797947822
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-block|p2a: Rillaboom|ability: Flower Veil|[of] p2b: Floette
+|-unboost|p2b: Floette|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797947827
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Dragapult|[spread] p2a
+|-activate|p2b: Floette|move: Protect
+|-damage|p2a: Dragapult|43/100
+|
+|-heal|p2a: Dragapult|49/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797947830
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Dragapult|Draco Meteor|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|125/198
+|-unboost|p2a: Dragapult|spa|2
+|-damage|p2a: Dragapult|40/100|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|77/100
+|-status|p2b: Sneasler|slp
+|
+|-heal|p2b: Sneasler|83/100 slp|[from] Grassy Terrain
+|-heal|p2a: Dragapult|46/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|137/198|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797947833
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|cant|p2b: Sneasler|slp
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Heatran|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Heatran|149/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797947836
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|46/100
+|turn|4
+|
+|t:|1797947840
+|move|p2a: Dragapult|Thunderbolt|p1a: Sneasler
+|-damage|p1a: Sneasler|69/157
+|-damage|p2a: Dragapult|36/100|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|17/100
+|-status|p2b: Rillaboom|psn
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|41/198
+|move|p1b: Heatran|Flash Cannon|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-heal|p1a: Sneasler|78/157|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|22/100 psn|[from] Grassy Terrain
+|-heal|p1b: Heatran|53/198|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|10/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797947845
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Stockvishy

@@ -1,0 +1,184 @@
+|t:|1797942617
+|gametype|doubles
+|player|p1|Opponent|steven|1696
+|player|p2|Stockvishy|266|1667
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797942633
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797942649
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|74/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797942662
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Draco Meteor|p2b: Milotic
+|-damage|p2b: Milotic|138/202
+|-unboost|p1b: Salamence|spa|2
+|move|p2a: Arcanine|Head Smash|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|74/202
+|
+|-heal|p2b: Milotic|86/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|98/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797942672
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|3
+|
+|t:|1797942679
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Arcanine
+|-damage|p2a: Arcanine|96/172
+|move|p1a: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|12/172
+|move|p2a: Arcanine|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|27/100
+|
+|-heal|p2a: Arcanine|22/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|33/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|110/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|122/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797942688
+|move|p2a: Arcanine|Extreme Speed|p1b: Rillaboom
+|-damage|p1b: Rillaboom|15/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Rillaboom|Wood Hammer|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Arcanine|32/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797942694
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|turn|5
+|
+|t:|1797942703
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|144/162
+|cant|p2b: Staraptor|flinch
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|38/100
+|move|p1a: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|29/162
+|
+|-heal|p2a: Arcanine|42/172|[from] Grassy Terrain
+|-heal|p1a: Kingambit|43/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797942720
+|move|p1b: Sneasler|Poison Jab|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1797942720
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1797942728
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-heal|p2a: Arcanine|52/172|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797942733
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Arcanine
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/100
+|-damage|p2b: Rillaboom|156/207|[from] Recoil
+|
+|-heal|p1b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|168/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

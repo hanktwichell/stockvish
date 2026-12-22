@@ -31,6 +31,42 @@ const rng = makeRng(3), drawn = Array.from({ length: 60 }, () => factory.sampleS
 assert.ok(new Set(drawn.map(s => setKey(s.item, s.moves))).size > 5, 'drawn sets vary');
 assert.ok(drawn.every(s => s.moves.length === 4 && new Set(s.moves).size === 4));
 
+// A closed team's sets are guessed from the teams most like it.
+const book = usage.teams!, same = (s: PokemonSet, t: number) => { const [, i, , , ...m] = book.sets[t]; return setKey(s.item, s.moves) === setKey(book.items[i], m.map(x => book.moves[x])); };
+assert.ok(book.lists > 1000 && book.ladder > 5000 && book.sets.every(s => s.length > 4 && s.every(x => x >= 0)), 'whole teams');
+assert.ok(!JSON.stringify(Object.keys(book)).includes('player'), 'teams only');
+{
+  const nameOf = (t: number) => factory.dex.species.get(book.pokemon[book.sets[t][0]]).name;
+  const sixOf = (t: number[]) => t.slice(0, 6).map(i => book.pokemon[book.sets[i][0]]).sort().join();
+  const often = new Map<string, number>();
+  for (const t of book.teams) often.set(sixOf(t), (often.get(sixOf(t)) || 0) + t[6]);
+  const popular = book.teams.filter(t => t[6] >= 5).sort((a, b) => b[6] / often.get(sixOf(b))! - a[6] / often.get(sixOf(a))!).slice(0, 20);
+  let right = 0, before = 0;
+  for (const t of popular) {
+    const team = t.slice(0, 6).map(nameOf), used = new Set<string>(), usedOld = new Set<string>();
+    t.slice(0, 6).forEach((id, i) => {
+      const s = factory.likelySet(team[i], { team }, used), o = factory.likelySet(team[i], {}, usedOld);
+      used.add(item(s)); usedOld.add(item(o));
+      right += +same(s, id); before += +same(o, id);
+      assert.ok(s.moves.length === 4 && new Set(s.moves.map(toID)).size === 4, `${team[i]}: four moves`);
+    });
+    assert.equal(used.size, 6, 'no item twice');
+  }
+  const n = popular.length * 6;
+  assert.ok(right > 0.8 * n && right > before + n / 10, `a team many play is recognised: ${right} of ${n} sets, ${before} without its teammates`);
+  // What was seen always stays, even a move and an item nobody runs together.
+  const team = popular[0].slice(0, 6).map(nameOf), odd = factory.likelySet(team[0], { team, item: 'Leftovers', moves: ['Protect'], ability: undefined });
+  assert.equal(odd.item, 'Leftovers');
+  assert.ok(odd.moves.includes('Protect') && odd.moves.length === 4);
+  const rng = makeRng(5), draws = Array.from({ length: 40 }, () => factory.sampleSet(team[0], rng, { team, moves: ['Protect'] }));
+  assert.ok(draws.every(s => s.moves.includes('Protect') && new Set(s.moves).size === 4), 'drawn sets keep it too');
+  // A Mega that was seen keeps its stone; one ruled out has none.
+  assert.equal(factory.likelySet('Charizard-Mega-Y', { team: ['Charizard', ...team.slice(0, 5)] }).item, 'Charizardite Y');
+  assert.ok(!factory.dex.items.get(factory.likelySet('Charizard', { noMega: true, team: ['Charizard', ...team.slice(0, 5)] }).item).megaStone);
+  // Someone nobody plays, or teammates nobody has seen, still gets a set.
+  for (const name of ['Pikachu', 'Rillaboom']) assert.equal(factory.likelySet(name, { team: [name, 'Pikachu', 'Snorlax', 'Gengar'] }).moves.length, 4, name);
+}
+
 // Versions of a set: different, usable, and measured ones best first.
 const locks = (s: PokemonSet) => /^choice/i.test(s.item) || s.item === 'Assault Vest';
 let measured = 0;
@@ -65,4 +101,4 @@ for (const t of listed) {
   assert.deepEqual(team.map(s => factory.dex.species.get(s.species).num).sort(), t.pokemon.map(n => factory.dex.species.get(n).num).sort(), `${t.player}'s own six`);
   assert.equal(new Set(team.map(item)).size, 6, exportTeam(team));
 }
-console.log(`Lists: ${usage.lists?.teams} teams, ${listed.length} top-cut lists, ${measured} measured versions of 6 Pokémon`);
+console.log(`Lists: ${usage.lists?.teams} teams, ${listed.length} top-cut lists, ${usage.teams!.teams.length} whole teams, ${measured} measured versions of 6 Pokémon`);

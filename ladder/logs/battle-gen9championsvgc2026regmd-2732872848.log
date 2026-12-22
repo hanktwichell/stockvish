@@ -1,0 +1,158 @@
+|t:|1797952315
+|gametype|doubles
+|player|p1|Opponent|169|1671
+|player|p2|Stockvishy|266|1661
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797952318
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797952321
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|83/100
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|75/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|cant|p1b: Regidrago|flinch
+|
+|-heal|p1b: Regidrago|89/100|[from] Grassy Terrain
+|-heal|p1a: Golisopod|81/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797952324
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Golisopod|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1b: Regidrago|95/100|[from] Grassy Terrain
+|-heal|p1a: Golisopod|87/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797952326
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1797952329
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Heatran|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|38/100
+|
+|-heal|p1b: Heatran|44/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797952331
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Basculegion|Last Respects|p2a: Salamence
+|-damage|p2a: Salamence|124/172
+|move|p1b: Heatran|Flash Cannon|p2a: Salamence
+|-damage|p2a: Salamence|36/172
+|-unboost|p2a: Salamence|spd|1
+|
+|-heal|p1b: Heatran|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797952333
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|87/100
+|move|p2b: Heatran|Earth Power|p1b: Golisopod
+|-damage|p1b: Golisopod|60/100
+|move|p1a: Basculegion|Wave Crash|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Basculegion|67/100|[from] Recoil
+|
+|-heal|p1a: Basculegion|73/100|[from] Grassy Terrain
+|-heal|p1b: Golisopod|66/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797952334
+|switch|p2b: Salamence|Salamence-Mega, L50, F|36/172
+|turn|6
+|
+|t:|1797952336
+|move|p2a: Rillaboom|Fake Out|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|61/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|10/172
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|24/100
+|-damage|p1b: Golisopod|24/100
+|cant|p1b: Golisopod|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1797952338
+|move|p1a: Basculegion|Aqua Jet|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Rillaboom|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Golisopod|82/100|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|win|Opponent

@@ -1,0 +1,79 @@
+{
+ "args": {
+  "seed": "meta/ladder-hold/r35-basculeg-chandelu-kingambi.txt",
+  "name": "staraptor-chandelure",
+  "out": "SCRATCH/forge-chandelure",
+  "budget": "40000",
+  "rounds": "3",
+  "seed-base": "830",
+  "records": "1",
+  "guard-games": "300",
+  "compare": "teams/garchomp-z-floette.txt,meta/ladder-hold/r26-basculeg-dragalge-kingambi.txt",
+  "threads": "4",
+  "final-strong": "0",
+  "holdout": "none",
+  "holdout-strong": "none"
+ },
+ "budget": 40000,
+ "fit": [
+  "gauntlet",
+  "holdout",
+  "holdout-official",
+  "holdout-extra",
+  "ladder-fit"
+ ],
+ "guard": [
+  "ladder-fit"
+ ],
+ "guardGames": 300,
+ "holdout": [
+  "none"
+ ],
+ "holdoutStrong": [
+  "none"
+ ],
+ "fast": "search:20",
+ "strong": "search:200:hp=0.9:max:p=480:te=5",
+ "strongEnv": {
+  "VGC_EVAL_WEIGHTS": "data/candidates/vnet_v13.json",
+  "VGC_HUMAN": "data/candidates/human_policy_v13f.json"
+ },
+ "rungs": [
+  72,
+  144,
+  216
+ ],
+ "comboRungs": [
+  144,
+  288
+ ],
+ "keep": 0.3333333333333333,
+ "slack": 0.5,
+ "listMembers": 8,
+ "confirm": 720,
+ "finalists": 3,
+ "comboTop": 6,
+ "minZ": 1.5,
+ "rounds": 3,
+ "finalGames": 940,
+ "finalStrong": 0,
+ "holdoutGames": 380,
+ "holdoutStrongGames": 240,
+ "threads": 4,
+ "seedBase": 830,
+ "compare": [
+  "teams/garchomp-z-floette.txt",
+  "meta/ladder-hold/r26-basculeg-dragalge-kingambi.txt"
+ ],
+ "pool": [
+  "meta/gauntlet",
+  "meta/holdout",
+  "meta/holdout-official",
+  "meta/holdout-extra",
+  "meta/sets-extra.txt",
+  "teams",
+  "../engine/teams/real/lasvegas-regional-2026-12.txt"
+ ],
+ "spreadopt": true,
+ "records": "results/records/ratings.json"
+}

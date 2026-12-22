@@ -1,0 +1,147 @@
+|t:|1797949829
+|gametype|doubles
+|player|p1|Opponent|266|1401
+|player|p2|Stockvishy|266|1547
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Maushold-Four, L50|
+|poke|p1|Glimmora, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797949852
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|100/100
+|switch|p1b: Maushold|Maushold-Four, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797949861
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Maushold|Protect|p1b: Maushold
+|-singleturn|p1b: Maushold|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|57/100
+|-status|p1a: Glimmora|par
+|move|p2a: Ninetales|Blizzard|p1a: Glimmora|[spread] p1a
+|-activate|p1b: Maushold|move: Protect
+|-crit|p1a: Glimmora
+|-damage|p1a: Glimmora|22/100 par
+|move|p1a: Glimmora|Mortal Spin|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|126/150
+|-damage|p2b: Raichu|124/137
+|-status|p2a: Ninetales|psn
+|-status|p2b: Raichu|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Raichu|107/137 psn|[from] psn
+|-damage|p2a: Ninetales|108/150 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797949891
+|move|p1b: Maushold|Follow Me|p1b: Maushold
+|-singleturn|p1b: Maushold|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Maushold
+|-damage|p1b: Maushold|3/100
+|-status|p1b: Maushold|par
+|move|p2a: Ninetales|Blizzard|p1b: Maushold|[spread] p1a,p1b
+|-damage|p1a: Glimmora|1/100 par
+|-damage|p1b: Maushold|0 fnt
+|faint|p1b: Maushold
+|move|p1a: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|90/150 psn|[from] psn
+|upkeep
+|
+|t:|1797949893
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1797949898
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Ninetales|Blizzard|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|89/100
+|move|p2b: Glimmora|Sludge Bomb|p1b: Dondozo
+|-damage|p1b: Dondozo|69/100
+|move|p1b: Dondozo|Earthquake|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2b: Glimmora|2
+|-damage|p2a: Ninetales|15/150 psn
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|75/100|[from] item: Leftovers
+|-damage|p2a: Ninetales|0 fnt|[from] psn
+|faint|p2a: Ninetales
+|upkeep
+|
+|t:|1797949898
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1797949903
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Dondozo|Earthquake|p2b: Glimmora|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|81/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797949905
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-damage|p1b: Dondozo|73/100
+|move|p2b: Glimmora|Sludge Bomb|p1b: Dondozo
+|-damage|p1b: Dondozo|55/100
+|-status|p1b: Dondozo|psn
+|move|p1b: Dondozo|Earthquake|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-supereffective|p2b: Glimmora|2
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Ceruledge
+|faint|p2b: Glimmora
+|
+|win|Opponent

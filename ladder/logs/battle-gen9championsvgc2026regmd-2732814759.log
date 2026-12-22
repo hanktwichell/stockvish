@@ -1,0 +1,150 @@
+|t:|1797942575
+|gametype|doubles
+|player|p1|Opponent|102|1522
+|player|p2|Stockvishy|266|1736
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797942577
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797942582
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|13/137
+|move|p2a: Raichu|Zap Cannon|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|21/137|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797942584
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|59/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|65/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797942586
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|turn|3
+|
+|t:|1797942591
+|move|p2a: Sneasler|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|96/100
+|move|p1a: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|40/157
+|-damage|p2b: Rillaboom|55/207
+|move|p2b: Rillaboom|Wood Hammer|p1a: Froslass
+|-damage|p1a: Froslass|4/100
+|-damage|p2b: Rillaboom|25/207|[from] Recoil
+|cant|p1b: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|49/157|[from] Grassy Terrain
+|-heal|p1a: Froslass|10/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|37/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797942593
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|88/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|94/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|49/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797942594
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|turn|5
+|
+|t:|1797942596
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|81/100
+|move|p1a: Rillaboom|High Horsepower|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|84/198
+|move|p2a: Heatran|Heat Wave|p1b: Kingambit|[spread] p1b
+|-miss|p2a: Heatran|p1a: Rillaboom
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|51/100
+|move|p1b: Kingambit|Low Kick|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|none
+|-heal|p1a: Rillaboom|87/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|61/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|57/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797942598
+|move|p1a: Rillaboom|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|32/207
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|21/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent
