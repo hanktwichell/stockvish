@@ -5,6 +5,7 @@
 
 pub mod baselines;
 pub mod eval;
+pub mod matchup;
 pub mod mcts;
 pub mod features;
 pub mod human;

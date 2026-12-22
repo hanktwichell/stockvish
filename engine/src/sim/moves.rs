@@ -839,6 +839,69 @@ impl Battle {
         }
     }
 
+    /// `p`'s attack at `t` can't land as things stand: an ability absorbs it (the ally's too, where it draws the
+    /// move), or its priority is refused. For `search::human`'s features.
+    pub fn stopped(&self, p: Pos, t: Pos, id: MoveId) -> bool {
+        let k = ids();
+        let mut am = ActiveMove::new(id);
+        self.modify_type(p, &mut am);
+        let ally = Pos::new(t.side as usize, 1 - t.slot as usize);
+        let ally = (self.is_active_alive(ally) && ally != p).then_some(ally);
+        if !am.target.is_spread() && t.side != p.side {
+            let draws = match am.typ {
+                Type::Electric => Some(k.a_lightningrod),
+                Type::Water => Some(k.a_stormdrain),
+                _ => None,
+            };
+            if let (Some(a), Some(q)) = (draws, ally) {
+                if self.target_ability(q, p, id) == a {
+                    return true;
+                }
+            }
+        }
+        if t.side != p.side && (am.priority > 0 || (id == k.m_grassyglide && self.field.terrain == Terrain::Grassy && self.is_grounded(p))) {
+            let wall = |q: Pos| {
+                let a = self.target_ability(q, p, id);
+                a == k.a_armortail || a == k.a_queenlymajesty || a == k.a_dazzling
+            };
+            if (self.field.terrain == Terrain::Psychic && self.is_grounded(t)) || wall(t) || ally.map_or(false, wall) {
+                return true;
+            }
+        }
+        let a = self.target_ability(t, p, id);
+        (match am.typ {
+            Type::Electric => a == k.a_voltabsorb || a == k.a_lightningrod || a == k.a_motordrive,
+            Type::Water => a == k.a_waterabsorb || a == k.a_dryskin || a == k.a_stormdrain,
+            Type::Fire => a == k.a_flashfire || a == k.a_wellbakedbody,
+            Type::Grass => a == k.a_sapsipper,
+            Type::Ground => a == k.a_eartheater,
+            _ => false,
+        }) || (am.has(flags::WIND) && a == k.a_windrider)
+            || (am.has(flags::SOUND) && a == k.a_soundproof)
+            || (am.has(flags::BULLET) && a == k.a_bulletproof)
+            || (a == k.a_telepathy && t.side == p.side)
+    }
+
+    /// What `p`'s attack would do to `t` now, before Focus Sash and its like: one hit, without the abilities that
+    /// absorb a move. For checks (`tests/matchup.rs`); the search has its own quick estimates.
+    pub fn damage_of(&mut self, cx: &mut Ctx, p: Pos, t: Pos, id: MoveId) -> Option<u32> {
+        let k = ids();
+        let mut am = ActiveMove::new(id);
+        let sa = self.ability(p);
+        if sa == k.a_longreach {
+            am.flags &= !flags::CONTACT;
+        }
+        self.modify_type(p, &mut am);
+        am.sheer_force = sa == k.a_sheerforce && (!am.data().secondaries.is_empty() || am.data().has_sheer_force);
+        am.scrappy = sa == k.a_scrappy || sa == k.a_mindseye;
+        am.infiltrates = sa == k.a_infiltrator;
+        if id == k.m_expandingforce && self.field.terrain == Terrain::Psychic && self.is_grounded(p) {
+            am.target = Target::AllAdjacentFoes;
+        }
+        am.spread_hit = am.target.is_spread() && self.foes_alive(p).count() + (am.target == Target::AllAdjacent && self.ally_alive(p).is_some()) as usize > 1;
+        self.get_damage(cx, p, t, &am).map(|r| r.damage)
+    }
+
     fn modify_type(&self, p: Pos, am: &mut ActiveMove) {
         let k = ids();
         let sa = self.ability(p);

@@ -1215,3 +1215,35 @@ See the log at the end of this file.
   against the full matrix at 300 ms a move came out 493-507 (49.3% [46.2, 52.4]), so the time it saves buys no
   strength there. It stays on for the turn-1 look, where it is what makes the look affordable. The harness takes the
   look as `t1=W[/SHARE]` with a longer `pv=`.
+- Dec 22, **both models were reading the position wrong** (`search/matchup.rs`, `vnet::Enc::V2`, `human::Dmg::V2`; the
+  v1.3.2 models keep the old reading and evaluate exactly as before). Found by following the engine's blind spots
+  (Indeedee-F, rain) into what the networks are told:
+  - **The value network's Speed and damage inputs left out items, abilities, weather, terrain and screens.** 83% of
+    v1.3.1's 1,401 ladder games had a Pokémon whose Speed it could get wrong: Unburden in 67%, Choice Scarf in 35%,
+    Sand Rush in 11%. `matchup::estimate` now has all of these, moves of varying power, several hits, and a Mega
+    Evolution still to come (it happens before anyone moves). Against the simulator's own calculation over 16,495
+    attacks (`tests/matchup.rs`), the mean error falls from 6.3 points of the target's HP to 1.1, attacks off by more
+    than 15 points from 15% to 1%, and Speed is right every time. An encoding costs 8.7 us against 5.4.
+  - **The human model** missed the same kind of thing (Pixilate and kin, Weather Ball, several hits, absorbing
+    abilities) and, worse, was told almost nothing of the position: not who moves first, who is about to faint, the
+    field, or who it aims at. It now has 28 more inputs and embeddings of the target, ally, foes and own item.
+
+  Log loss of the human model on choices from games it wasn't fitted on (lower is better), and how often its first guess
+  is right:
+
+  | | v1.3.1 / v1.3.2 | new |
+  |---|---|---|
+  | ladder opponents, 804 games to v1.3 (8,503 choices) | 1.554, 41.2% | **1.342, 49.8%** |
+  | v1.3.1's ladder opponents, 294 games (3,183) | 1.567, 41.0% | **1.376, 48.5%** |
+  | other people's Reg M-D games (8,104) | 1.635, 38.2% | **1.442, 45.9%** |
+  | the same, both Pokémon's choices right | 19.1% | **25.5%** |
+
+  Step by step on the first row: right damage 1.534, the threat to a Pokémon switching in 1.531, v1.3.1's games as
+  data 1.523, the position's inputs 1.418, a network of 128 for 64 1.404, embeddings 1.361, a network of 256 1.342.
+  - **Self-play as people play.** `vgen` with the new human model on both sides (`human human`) makes 200 games a second
+    against 15 for `quick`. A network trained on 40,000 such games, and on no human result at all, predicts who wins
+    human games as well as v1.3.1's (log loss 0.447 against 0.447 on 2,564 held-out positions, 0.458 against 0.454 on
+    v1.3.1's ladder games). With the human records beside them: **0.432 and 0.448**.
+  - Embeddings of species, items, abilities and moves in the value network (`train_vnet.py --ids 1`) did worse on
+    human records alone: too few results to learn from. The data files carry the IDs (`XROW`) for a larger try.
+

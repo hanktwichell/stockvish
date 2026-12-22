@@ -11,15 +11,22 @@ use crate::state::*;
 
 use super::player::damage_frac;
 
-pub const NAMES: [&str; 40] = [
+pub const NAMES: [&str; 68] = [
     "switch", "mega", "protect", "protect_repeat", "protect_low_hp", "protect_threatened", "fakeout_ok", "fakeout_bad",
     "tailwind_set", "tailwind_up", "trickroom_good", "trickroom_bad", "speed_drop", "redirect", "helping_hand",
     "guard", "other_status", "setup", "heal", "damage", "ko", "best", "dmg_rel", "hits_ally", "spread",
     "no_effect", "target_hp", "target_faster", "priority", "status_redundant", "repeat_move", "switch_hp",
     "switch_low_user", "switch_threatened", "switch_resist", "switch_turn1", "struggle", "attack_threatened",
     "target_low", "turn1_protect",
+    // since Dec 22 (`Dmg::V2`), from `matchup::estimate`; the ctx_ ones are the same for all of the slot's options
+    "ctx_hit_first", "ctx_hit_sum", "ctx_hp", "ctx_deal", "ctx_trick_room", "ctx_tailwind", "ctx_foe_tailwind",
+    "ctx_alive_diff", "ctx_ally_hit", "target_danger", "target_protected", "ko_first", "switch_threat", "ally_covers",
+    "switch_deal", "ctx_turn", "ctx_just_in", "ctx_bench", "ctx_ko_first", "ctx_foe_fakeout", "ctx_ally_deal", "ctx_foes",
+    "target_faster_any", "target_physical", "target_last_status", "target_deal", "target_statused", "accuracy",
 ];
 pub const N: usize = NAMES.len();
+/// The features of the models fitted before (`Dmg::V1`), which come first.
+pub const N_V1: usize = 40;
 
 /// Features of a side's two options together (humans coordinate their two Pokémon).
 pub const PAIR_NAMES: [&str; 9] = [
@@ -77,26 +84,34 @@ pub struct OptionEmb {
     pub species: Vec<f32>,
     pub moves: Vec<f32>,
     pub moves2: Vec<f32>,
+    /// More tables (since Dec 22), read with `option_ids`: the species aimed at, the ally's, the foes' (summed), the
+    /// user's item; after the species' embedding in `w`'s inputs.
+    pub more: Option<[Vec<f32>; 4]>,
 }
 
 impl OptionEmb {
     fn from_json(v: &serde_json::Value) -> Option<OptionEmb> {
         let dim = v.get("dim")?.as_u64()? as usize;
+        let hid = v.get("b")?.as_array()?.len();
         let m = OptionEmb {
-            mean: fvec(v.get("mean")?)?,
-            std: fvec(v.get("std")?)?,
-            u: fvec(v.get("u")?)?,
-            w: fmat(v.get("W")?)?,
+            mean: widen(fvec(v.get("mean")?)?, N_V1 + 1, 1, 0.0),
+            std: widen(fvec(v.get("std")?)?, N_V1 + 1, 1, 1.0),
+            u: widen(fvec(v.get("u")?)?, N_V1 + 1, 1, 0.0),
+            w: widen(fmat(v.get("W")?)?, N_V1 + 1 + 2 * dim, hid, 0.0),
             b: fvec(v.get("b")?)?,
             v: fvec(v.get("v")?)?,
             dim,
             species: fmat(v.get("species")?)?,
             moves: fmat(v.get("moves")?)?,
             moves2: fmat(v.get("moves2")?)?,
+            more: match (v.get("aimed"), v.get("ally"), v.get("foes"), v.get("items")) {
+                (Some(a), Some(b), Some(c), Some(d)) => Some([fmat(a)?, fmat(b)?, fmat(c)?, fmat(d)?]),
+                _ => None,
+            },
         };
         let d = N + 1;
         let h = m.b.len();
-        (m.mean.len() == d && m.std.len() == d && m.u.len() == d && m.w.len() == (d + 2 * dim) * h && m.v.len() == h)
+        (m.mean.len() == d && m.std.len() == d && m.u.len() == d && m.w.len() == (d + if m.more.is_some() { 6 } else { 2 } * dim) * h && m.v.len() == h)
             .then_some(m)
     }
 
@@ -104,10 +119,10 @@ impl OptionEmb {
         t.get(i * dim..(i + 1) * dim)
     }
 
-    fn score(&self, x: &[f32; N], rate: f32, sp: SpeciesId, mv: i32) -> f32 {
+    fn score(&self, x: &[f32; N], rate: f32, sp: SpeciesId, mv: i32, ex: &[usize; 5]) -> f32 {
         let h = self.b.len();
         let d = N + 1;
-        let mut z = vec![0f32; d + 2 * self.dim];
+        let mut z = vec![0f32; d + if self.more.is_some() { 6 } else { 2 } * self.dim];
         for i in 0..N {
             z[i] = (x[i] - self.mean[i]) / self.std[i];
         }
@@ -119,7 +134,17 @@ impl OptionEmb {
             z[d..d + self.dim].copy_from_slice(e);
         }
         if let Some(e) = es {
-            z[d + self.dim..].copy_from_slice(e);
+            z[d + self.dim..d + 2 * self.dim].copy_from_slice(e);
+        }
+        if let Some(t) = &self.more {
+            for (k, table) in [(0, 0), (1, 1), (2, 2), (3, 2), (4, 3)] {
+                if let Some(e) = Self::row(&t[table], ex[k], self.dim) {
+                    let at = d + (2 + table) * self.dim;
+                    for (o, x) in z[at..at + self.dim].iter_mut().zip(e) {
+                        *o += x;
+                    }
+                }
+            }
         }
         let mut acc = self.b.clone();
         let mut lin = 0f32;
@@ -168,7 +193,15 @@ impl OptionMlp {
             }
             Some(out)
         };
-        let m = OptionMlp { mean: f("mean")?, std: f("std")?, u: f("u")?, w: f("W")?, b: f("b")?, v: f("v")? };
+        let hid = f("b")?.len();
+        let m = OptionMlp {
+            mean: widen(f("mean")?, N_V1 + 1, 1, 0.0),
+            std: widen(f("std")?, N_V1 + 1, 1, 1.0),
+            u: widen(f("u")?, N_V1 + 1, 1, 0.0),
+            w: widen(f("W")?, N_V1 + 1, hid, 0.0),
+            b: f("b")?,
+            v: f("v")?,
+        };
         let d = N + 1;
         (m.mean.len() == d && m.std.len() == d && m.u.len() == d && m.w.len() == d * m.b.len() && m.v.len() == m.b.len())
             .then_some(m)
@@ -233,6 +266,16 @@ fn log_species(sp: SpeciesId) -> SpeciesId {
     } else {
         d.species_id(b).unwrap_or(sp)
     }
+}
+
+/// A V1 model's table (`rows` rows of `width`) with rows of `pad` for the features added since, after its N_V1 first;
+/// a table of any other size as it is.
+fn widen(mut t: Vec<f32>, rows: usize, width: usize, pad: f32) -> Vec<f32> {
+    if t.len() == rows * width {
+        let at = N_V1 * width;
+        t.splice(at..at, std::iter::repeat(pad).take((N - N_V1) * width));
+    }
+    t
 }
 
 fn fvec(v: &serde_json::Value) -> Option<Vec<f32>> {
@@ -361,6 +404,7 @@ impl PreviewNet {
 }
 
 pub struct HumanModel {
+    pub dmg: Dmg,
     pub w: [f32; N],
     pub w_rate: f32,
     pub base_rate: f32,
@@ -422,7 +466,7 @@ impl HumanModel {
     pub fn from_str(text: &str) -> Option<HumanModel> {
         let v: serde_json::Value = serde_json::from_str(text).ok()?;
         let a = v.get("w")?.as_array()?;
-        if a.len() != N {
+        if a.len() != N && a.len() != N_V1 {
             return None;
         }
         let mut w = [0f32; N];
@@ -460,6 +504,7 @@ impl HumanModel {
             }
         }
         Some(HumanModel {
+            dmg: if v.get("dmg").and_then(|x| x.as_u64()) == Some(2) { Dmg::V2 } else { Dmg::V1 },
             mlp: v.get("mlp").and_then(OptionMlp::from_json),
             emb: v
                 .get("emb")
@@ -489,7 +534,7 @@ impl HumanModel {
     }
 
     pub fn probs_and_features(&self, b: &Battle, p: Pos, opts: &[SlotChoice]) -> (Vec<f32>, Vec<[f32; N]>) {
-        let f = option_features(b, p, opts);
+        let f = option_features(b, p, opts, self.dmg);
         let m = b.m(p);
         let s: Vec<f32> = f
             .iter()
@@ -503,7 +548,7 @@ impl HumanModel {
                 };
                 let rate = self.rate(m.base_species, mv);
                 if let Some(e) = self.emb.as_ref().filter(|_| !EMB_OFF.with(|f| f.get())) {
-                    return e.score(x, rate, m.base_species, mv);
+                    return e.score(x, rate, m.base_species, mv, &option_ids(b, p, o));
                 }
                 match &self.mlp {
                     Some(n) => n.score(x, rate),
@@ -900,13 +945,58 @@ fn stall_shrink(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32]) {
     }
 }
 
+/// How the option features measure an attack: V1 leaves out what changes a move's type (Pixilate and kin, Weather
+/// Ball), several hits, abilities that absorb it, and the Mega Evolution chosen with it; V2 has them. A model says
+/// which one it was fitted on (`"dmg": 2`; without it, V1).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Dmg {
+    V1,
+    V2,
+}
+
+/// `damage_frac` as V2 measures it.
+fn full_frac(b: &Battle, p: Pos, mid: MoveId, t: Pos, mega: bool) -> f32 {
+    if !b.is_active_alive(t) {
+        return 0.0;
+    }
+    let k = ids();
+    let mut c = *b;
+    if mega {
+        if let Some(forme) = c.m(p).can_mega {
+            let i = c.sides[p.side as usize].active[p.slot as usize] as usize;
+            c.set_species(p.side as usize, i, forme);
+            c.sides[p.side as usize].mons[i].ability = dex().sp(forme).abilities.first().copied().unwrap_or(c.m(p).ability);
+        }
+    }
+    let mv = dex().mv(mid);
+    if c.stopped(p, t, mid) {
+        return 0.0;
+    }
+    let hits = match mv.multihit {
+        Some(_) if mid == k.m_tripleaxel || mid == k.m_triplekick => 6.0,
+        Some((lo, hi)) if lo == hi || c.ability(p) == k.a_skilllink => hi as f32,
+        Some(_) => 3.1,
+        None => 1.0,
+    };
+    let mut r = crate::rng::FixedRng { f: 0.5 };
+    let mut cx = crate::sim::Ctx::new(&mut r);
+    match c.damage_of(&mut cx, p, t, mid) {
+        Some(d) => {
+            let x = d as f32 * hits;
+            let hp = b.m(t).hp.max(1) as f32;
+            (x / hp).min(1.0) + if x >= hp { 0.6 } else { 0.0 }
+        }
+        None => 0.0,
+    }
+}
+
 /// The most any one foe's attack takes of `p`'s HP (capped at 1): what the foes threaten on it.
 pub fn threatened(b: &Battle, p: Pos) -> f32 {
-    b.foes_alive(p).map(|q| best_threat(b, q, p)).fold(0f32, f32::max)
+    b.foes_alive(p).map(|q| best_threat(b, q, p, Dmg::V1)).fold(0f32, f32::max)
 }
 
 /// Best fraction of `t`'s HP (capped at 1) any of `q`'s attacks takes.
-fn best_threat(b: &Battle, q: Pos, t: Pos) -> f32 {
+fn best_threat(b: &Battle, q: Pos, t: Pos, how: Dmg) -> f32 {
     let d = dex();
     let m = b.m(q);
     let mut best = 0f32;
@@ -916,8 +1006,14 @@ fn best_threat(b: &Battle, q: Pos, t: Pos) -> f32 {
         if mv.is_status() {
             continue;
         }
-        let mut f = damage_frac(b, q, mid, t).min(1.0);
-        if mv.target.is_spread() {
+        let mut f = match how {
+            Dmg::V1 => damage_frac(b, q, mid, t),
+            Dmg::V2 if m.pp[i] == 0 || m.vol.choice_lock.map_or(false, |l| l != mid) || (mid == ids().m_fakeout && m.move_actions > 0) => 0.0,
+            Dmg::V2 => full_frac(b, q, mid, t, m.can_mega.is_some() && !b.sides[q.side as usize].mega_used),
+        }
+        .min(1.0);
+        // (V2's calculation has the spread share itself)
+        if mv.target.is_spread() && how == Dmg::V1 {
             f *= 0.75;
         }
         best = best.max(f);
@@ -959,7 +1055,7 @@ fn resist_score(b: &Battle, p: Pos, types: [Type; 2]) -> f32 {
 }
 
 /// Features of each of the slot's options `opts` for the Pokémon at `p`.
-pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<[f32; N]> {
+pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice], how: Dmg) -> Vec<[f32; N]> {
     let k = ids();
     let d = dex();
     let m = b.m(p);
@@ -967,7 +1063,7 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<[f32; N]>
     let hp = m.hp_fraction();
     let turn1 = b.turn <= 1;
     // what the foes threaten on this Pokémon
-    let threatened = b.foes_alive(p).map(|q| best_threat(b, q, p)).fold(0f32, f32::max);
+    let threatened = b.foes_alive(p).map(|q| best_threat(b, q, p, how)).fold(0f32, f32::max);
     let my_speed = b.action_speed(p);
     let avg_speed = |s: usize| {
         let v: Vec<f32> =
@@ -980,17 +1076,26 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<[f32; N]>
     };
     let tr_good = avg_speed(side) < avg_speed(1 - side);
 
+    let mu = (how == Dmg::V2).then(|| super::matchup::estimate(b));
+    let foes_on = |i: usize, mu: &super::matchup::Matchup| -> f32 {
+        let foe = &b.sides[1 - side];
+        (0..(foe.n as usize).min(4)).filter(|&j| foe.mons[j].active && foe.mons[j].alive() && i < 4).map(|j| mu.hit[1 - side][j][i]).sum()
+    };
+
     // damage of each (move slot, target location) once
     let mut dmg: Vec<(f32, f32, f32, f32)> = Vec::with_capacity(opts.len()); // damage, kos, ally hit, no effect
     for o in opts {
         let mut r = (0f32, 0f32, 0f32, 0f32);
-        if let SlotChoice::Move { slot, target, .. } = *o {
+        if let SlotChoice::Move { slot, target, mega } = *o {
             if slot < 4 {
                 let mid = m.moves[slot as usize];
                 let mv = d.mv(mid);
                 if !mv.is_status() {
                     let hit = |t: Pos, mult: f32, r: &mut (f32, f32, f32, f32)| {
-                        let f = damage_frac(b, p, mid, t);
+                        let (f, mult) = match how {
+                            Dmg::V1 => (damage_frac(b, p, mid, t), mult),
+                            Dmg::V2 => (full_frac(b, p, mid, t, mega), 1.0),
+                        };
                         let ko = f > 1.0;
                         let f = f.min(1.0) * mult;
                         if t.side == p.side {
@@ -1045,7 +1150,11 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<[f32; N]>
                 f[idx("switch_hp")] = s.hp_fraction();
                 f[idx("switch_low_user")] = 1.0 - hp;
                 f[idx("switch_threatened")] = threatened;
-                f[idx("switch_resist")] = resist_score(b, p, s.types) - resist_score(b, p, m.types);
+                f[idx("switch_resist")] = match &mu {
+                    None => resist_score(b, p, s.types) - resist_score(b, p, m.types),
+                    // V2: how much more the foes on the field take from the one coming in than from this one
+                    Some(mu) => foes_on(i as usize, mu) - foes_on(b.sides[side].active[p.slot as usize] as usize, mu),
+                };
                 f[idx("switch_turn1")] = turn1 as u8 as f32;
             }
             SlotChoice::Move { slot, target, mega } => {
@@ -1126,7 +1235,116 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<[f32; N]>
                 }
             }
         }
+        if let Some(mu) = &mu {
+            let ko = f[idx("ko")] > 0.0;
+            f[N_V1..].copy_from_slice(&more(b, p, o, mu, ko));
+        }
         out.push(f);
     }
     out
+}
+
+/// Who and what an option is about, for the embeddings beside the features (`OptionEmb::more`): the species aimed at
+/// (or coming in), the ally's, the foes', and the user's item; each plus one, 0 for none.
+pub fn option_ids(b: &Battle, p: Pos, o: &SlotChoice) -> [usize; 5] {
+    let sp = |q: Pos| if b.is_active_alive(q) { b.m(q).base_species as usize + 1 } else { 0 };
+    let t = 1 - p.side as usize;
+    let aimed = match *o {
+        SlotChoice::Move { slot, target, .. } if slot < 4 && !dex().mv(b.m(p).moves[slot as usize]).target.is_spread() => {
+            p.from_loc(target).filter(|q| *q != p).map_or(0, sp)
+        }
+        SlotChoice::Switch(i) => b.sides[p.side as usize].mons[i as usize].base_species as usize + 1,
+        _ => 0,
+    };
+    let item = b.m(p).item;
+    [
+        aimed,
+        b.ally_alive(p).map_or(0, sp),
+        sp(Pos::new(t, 0)),
+        sp(Pos::new(t, 1)),
+        if item == NO_ITEM { 0 } else { item as usize + 1 },
+    ]
+}
+
+/// V2's features past the first `N_V1`, for one option.
+fn more(b: &Battle, p: Pos, o: &SlotChoice, mu: &super::matchup::Matchup, ko: bool) -> [f32; N - N_V1] {
+    let (s, t) = (p.side as usize, 1 - p.side as usize);
+    let me = b.sides[s].active[p.slot as usize] as usize;
+    let foes = || (0..2).map(move |k| Pos::new(t, k)).filter(|&q| b.is_active_alive(q));
+    let at = |q: Pos| b.sides[q.side as usize].active[q.slot as usize] as usize;
+    let mut f = [0f32; N - N_V1];
+    if me >= 4 {
+        return f;
+    }
+    // what the foes on the field do to our Pokémon i: all of it, and what lands before it moves
+    let taken = |i: usize| -> (f32, f32) {
+        let (mut sum, mut first) = (0f32, 0f32);
+        for q in foes() {
+            let j = at(q);
+            if j < 4 {
+                sum += mu.hit[t][j][i];
+                first += if mu.speed[t][j] > mu.speed[s][i] { mu.hit[t][j][i] } else { mu.prio[t][j][i] };
+            }
+        }
+        (sum, first)
+    };
+    let deals = |i: usize| foes().filter(|&q| at(q) < 4).map(|q| mu.hit[s][i][at(q)]).fold(0f32, f32::max);
+    let (sum, first) = taken(me);
+    f[0] = first;
+    f[1] = sum;
+    f[2] = b.m(p).hp_fraction();
+    f[3] = deals(me);
+    f[4] = b.field.trick_room as f32 / 5.0;
+    f[5] = b.sides[s].cond.tailwind as f32 / 4.0;
+    f[6] = b.sides[t].cond.tailwind as f32 / 4.0;
+    let alive = |s: usize| b.sides[s].mons[..b.sides[s].n as usize].iter().filter(|m| m.alive()).count() as f32;
+    f[7] = (alive(s) - alive(t)) / 4.0;
+    let ally = b.ally_alive(p).map(at).filter(|&i| i < 4);
+    f[8] = ally.map_or(0.0, |i| taken(i).0.min(1.0));
+    f[15] = (b.turn as f32 / 10.0).min(1.5);
+    f[16] = (b.m(p).move_actions == 0) as u8 as f32;
+    f[17] = (alive(s) - 1.0 - ally.is_some() as u8 as f32) / 2.0;
+    f[18] = foes().any(|q| at(q) < 4 && ((mu.hit[s][me][at(q)] >= 1.0 && mu.speed[s][me] > mu.speed[t][at(q)]) || mu.prio[s][me][at(q)] >= 1.0)) as u8 as f32;
+    f[19] = foes().any(|q| b.m(q).move_actions == 0 && b.m(q).moves[..b.m(q).nmoves as usize].contains(&ids().m_fakeout)) as u8 as f32;
+    f[20] = ally.map_or(0.0, deals);
+    f[21] = foes().count() as f32 / 2.0;
+    match *o {
+        SlotChoice::Move { slot, target, .. } if slot < 4 => {
+            let mid = b.m(p).moves[slot as usize];
+            let mv = dex().mv(mid);
+            f[27] = mv.accuracy.map_or(1.0, |a| a as f32 / 100.0);
+            let aimed: Vec<Pos> = if mv.target.is_spread() {
+                foes().collect()
+            } else {
+                p.from_loc(target).filter(|q| q.side != p.side && b.is_active_alive(*q)).into_iter().collect()
+            };
+            let n = aimed.len().max(1) as f32;
+            for &q in &aimed {
+                let j = at(q);
+                if j >= 4 {
+                    continue;
+                }
+                f[9] = f[9].max(mu.hit[t][j][me]).max(ally.map_or(0.0, |i| mu.hit[t][j][i]));
+                f[10] += (b.m(q).vol.stall_counter > 1) as u8 as f32 / n;
+                if ko && (mu.speed[s][me] > mu.speed[t][j] || mv.priority > 0) {
+                    f[11] = 1.0;
+                }
+                let m = b.m(q);
+                f[22] += (mu.speed[t][j] > mu.speed[s][me]) as u8 as f32 / n;
+                f[23] += (m.stats[ATK] > m.stats[SPA]) as u8 as f32 / n;
+                f[24] += m.last_move.map_or(false, |x| dex().mv(x).is_status()) as u8 as f32 / n;
+                f[25] = f[25].max(mu.hit[s][me][j]);
+                f[26] += (m.status != Status::None) as u8 as f32 / n;
+                if ally.map_or(false, |i| mu.hit[s][i][j] >= 1.0) {
+                    f[13] += 1.0 / n;
+                }
+            }
+        }
+        SlotChoice::Switch(i) if (i as usize) < 4 => {
+            f[12] = taken(i as usize).0;
+            f[14] = deals(i as usize);
+        }
+        _ => {}
+    }
+    f
 }

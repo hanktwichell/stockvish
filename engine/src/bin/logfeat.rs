@@ -9,7 +9,9 @@ use vgc::search::features::side_pair;
 fn main() {
     let mut a: Vec<String> = std::env::args().collect();
     let vnet = a.iter().any(|x| x == "--vnet");
-    a.retain(|x| x != "--vnet");
+    // --v1: the first encoding (to compare)
+    let enc = if a.iter().any(|x| x == "--v1") { vgc::search::vnet::Enc::V1 } else { vgc::search::vnet::Enc::V2 };
+    a.retain(|x| x != "--vnet" && x != "--v1");
     let min_rating: Option<i64> = a.get(3).and_then(|s| s.parse().ok());
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
     let mut out = std::io::BufWriter::new(std::fs::File::create(&a[2]).unwrap());
@@ -45,13 +47,12 @@ fn main() {
             continue;
         }
         if vnet {
-            let mut x = [0f32; vgc::search::vnet::ROW];
-            vgc::search::vnet::encode(b, &mut x);
+            let mut x = [0f32; vgc::search::vnet::XROW];
+            vgc::search::vnet::encode_full(b, enc, &mut x);
             let y: f32 = if v["winner"].as_i64() == Some(0) { 1.0 } else { 0.0 };
             let t = v["turn"].as_i64().unwrap_or(0) as f32;
-            for f in [y, t].iter().chain(x.iter()) {
-                out.write_all(&f.to_le_bytes()).unwrap();
-            }
+            out.write_all(&vgc::search::vnet::row_bytes(&[y, t], a[2].ends_with(".f16"))).unwrap();
+            out.write_all(&vgc::search::vnet::row_bytes(&x, a[2].ends_with(".f16"))).unwrap();
             rows += 1;
             continue;
         }
