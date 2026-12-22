@@ -197,19 +197,34 @@ export function heuristicMatrix(m: number[][], mine: PokemonSet[], theirs: Pokem
   const myOpts = options(mine.length, size);
   const theirOpts = options(theirs.length, size);
   const myTraits = optionTraits(mine, myOpts, speedOf), theirTraits = optionTraits(theirs, theirOpts, speedOf);
-  const myBrings = myOpts.map(o => [...o.lead, ...o.back]), theirBrings = theirOpts.map(p => [...p.lead, ...p.back]);
-  const heur = myOpts.map((o, a) => theirOpts.map((p, c) => {
-    const myBring = myBrings[a], theirBring = theirBrings[c];
+  // Options share their leads and the Pokémon they bring (15 of each in 90 options), so each pairing is scored once.
+  const kinds = (sets: number[][]) => {
+    const seen = new Map<string, number>(), list: number[][] = [];
+    const of = sets.map(x => {
+      const key = [...x].sort((a, b) => a - b).join();
+      let k = seen.get(key);
+      if (k === undefined) { seen.set(key, k = list.length); list.push(x); }
+      return k;
+    });
+    return { of, list };
+  };
+  const myLeads = kinds(myOpts.map(o => o.lead)), theirLeads = kinds(theirOpts.map(p => p.lead));
+  const myBrings = kinds(myOpts.map(o => [...o.lead, ...o.back])), theirBrings = kinds(theirOpts.map(p => [...p.lead, ...p.back]));
+  const leads = myLeads.list.map(o => theirLeads.list.map(p => {
     let lead = 0;
-    for (const i of o.lead) for (const j of p.lead) lead += m[i][j];
-    lead /= o.lead.length * p.lead.length;
-    let answer = 0, exposed = 0;
-    for (const j of theirBring) { let b = -1; for (const i of myBring) if (m[i][j] > b) b = m[i][j]; answer += b; }
-    for (const i of myBring) { let w = 1; for (const j of theirBring) if (m[i][j] < w) w = m[i][j]; exposed += w; }
-    const whole = (answer / theirBring.length + exposed / myBring.length) / 2;
-    const sup = supportScore(myTraits[a], theirTraits[c]) - supportScore(theirTraits[c], myTraits[a]);
-    return 0.5 * lead + 0.5 * whole + sup;
+    for (const i of o) for (const j of p) lead += m[i][j];
+    return 0.5 * (lead / (o.length * p.length));
   }));
+  const wholes = myBrings.list.map(mine4 => theirBrings.list.map(their4 => {
+    let answer = 0, exposed = 0;
+    for (const j of their4) { let b = -1; for (const i of mine4) if (m[i][j] > b) b = m[i][j]; answer += b; }
+    for (const i of mine4) { let w = 1; for (const j of their4) if (m[i][j] < w) w = m[i][j]; exposed += w; }
+    return 0.5 * ((answer / their4.length + exposed / mine4.length) / 2);
+  }));
+  const heur = myOpts.map((_, a) => {
+    const lead = leads[myLeads.of[a]], whole = wholes[myBrings.of[a]], mt = myTraits[a];
+    return theirTraits.map((tt, c) => lead[theirLeads.of[c]] + whole[theirBrings.of[c]] + (supportScore(mt, tt) - supportScore(tt, mt)));
+  });
   return { myOpts, theirOpts, heur };
 }
 

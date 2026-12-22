@@ -154,7 +154,7 @@ What the numbers mean:
 | Player review | `src/engine/profile.ts` | Reviews a player's recent games and groups their mistakes into patterns. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
-| Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then beam-searches team space with a fast fitness. Finalists play simulated games against the metagame. |
+| Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame decide every step. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 

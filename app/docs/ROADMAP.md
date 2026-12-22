@@ -66,8 +66,9 @@ This is a living plan. Move items between sections as they land or get repriorit
 6. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 7. **Team Finder follow-ups.**
-   - The fast score that picks the finalists barely predicts which one wins (correlation with the true win rate: 0.58, 0.07, -0.23 and 0.13 over four searches). Games are cheap now, so try more finalists in the first round, or refit the score on recorded games.
-   - The composition score depends slightly on the order of the members (teammate rates aren't symmetric), so one team can score 0.40 or 0.41. Harmless, but worth making symmetric with the next retune.
+   - More strength per second: play the finder's games on the Rust engine, or learn each Pokémon's worth from the games as they come in and propose better changes.
+   - The set tweaks in Test my team are still picked by the fast score, which doesn't predict results. Their effects are small, so testing many needs far more games.
+   - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
    - The finder's sets for newcomers are the most common ones; try the tweak search on the winner.
 
 ## Later
