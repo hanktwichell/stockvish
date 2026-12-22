@@ -71,7 +71,7 @@ async function waitForServer() {
     await page.waitForSelector('#opp-team .mon-chip');
     await page.click('#analyse-preview');
     await page.waitForSelector('#preview-results .card', { timeout: 240000 });
-    const previewEngine = /Rust engine/.test(await page.locator('#preview-results h2').innerText()) ? 'Rust' : 'TS';
+    const previewEngine = /Dragonite/.test(await page.locator('#preview-results h2').innerText()) ? 'Rust' : 'TS';
     const lead = (await page.locator('#preview-results .callout-main').innerText()).replace(/\s+/g, ' ');
     assert.match(lead, /Bring .+ \+ .+ lead .+ back/i, `preview recommends a bring and a lead: ${lead}`);
     assert.equal(await page.locator('#preview-results .callout-pick .pk').count(), 4, 'the callout shows all four brought');
@@ -109,7 +109,7 @@ async function waitForServer() {
     await page.waitForFunction(() => { const y = document.querySelector('#move-results').getBoundingClientRect().top, bar = document.querySelector('.topbar').getBoundingClientRect().bottom; return y >= bar && y < bar + 60; }, null, { timeout: 5000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
     const mine = rec.find(l => l.startsWith(who.split('-')[0]));
-    const engineName = async () => /Rust engine/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
+    const engineName = async () => /Dragonite/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
     console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
 
@@ -191,7 +191,7 @@ async function waitForServer() {
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();
     assert.ok(grades >= 3, 'review grades several turns');
-    const reviewEngine = /Rust engine/.test(await page.locator('#review-box .review-head').innerText()) ? 'Rust' : 'TS';
+    const reviewEngine = /Dragonite/.test(await page.locator('#review-box .review-head').innerText()) ? 'Rust' : 'TS';
     console.log(`  review [${reviewEngine}]: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
     // Eval graph: a line across the turns, and hovering shows a tooltip with the score.
     assert.ok(await page.locator('#review-box .eval-graph .eg-line').count() === 1, 'eval graph drawn');
@@ -306,7 +306,7 @@ async function waitForServer() {
       assert.equal(await page.locator('#engine').inputValue(), 'rust', 'Rust is the default engine');
       await page.click('text=Battle Assistant');
       await page.click('#best-move');
-      await page.waitForSelector('#move-results h2:has-text("Rust engine")', { timeout: 120000 });
+      await page.waitForSelector('#move-results h2 .tag:has-text("Dragonite")', { timeout: 120000 });
       const rec = await page.locator('#move-results .recommend').innerText();
       assert.ok(rec.trim() && !/^move \d/.test(rec), `Rust engine's play has our labels: ${rec}`);
       assert.ok(await page.locator('#move-results .replay-compare').count(), 'Rust card ranks the replay play');
@@ -316,7 +316,7 @@ async function waitForServer() {
       await page.selectOption('#engine', 'ts');
       await page.click('#best-move');
       await page.waitForSelector('#move-results h3:has-text("Opponent")', { timeout: 240000 });
-      assert.ok(!/Rust engine/.test(await page.locator('#move-results h2').innerText()), 'TS engine on request');
+      assert.ok(!/Dragonite/.test(await page.locator('#move-results h2').innerText()), 'TS engine on request');
       const withPrior = await page.locator('#move-results p:has-text("model of how people play")').count();
       const risk = await page.locator('#move-results .risk').count() ? (await page.locator('#move-results .risk').innerText()) : '(no reply costs 3+ points)';
       console.log(`  ts worst case: ${risk}`);

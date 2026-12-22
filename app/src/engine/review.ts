@@ -97,7 +97,7 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
       entry.engine = best.labels;
       entry.engineScore = best.score;
       if (!gradable) { entry.skipped = "A Pokémon didn't get to act (fainted first, flinched, asleep...), so its choice isn't in the log."; continue; }
-      if (!mine) { entry.skipped = rust ? "The Rust engine's search didn't explore this play, so it can't grade it." : "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
+      if (!mine) { entry.skipped = rust ? "Stockvish Dragonite's search didn't explore this play, so it can't grade it." : "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
       entry.playedLabels = mine.labels;
       entry.playedScore = mine.score;
       entry.rank = mine.rank;

@@ -35,9 +35,9 @@ const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
   if (body.engine !== 'rust') return undefined;
-  if (!getFormat(formatId).champions) throw new Error('The Rust engine covers Pokémon Champions regulations only. Pick the Stockvish TS engine for this game.');
+  if (!getFormat(formatId).champions) throw new Error('Stockvish Dragonite covers Pokémon Champions regulations only. Pick the built-in search for this game.');
   const engine = await rustProvider?.();
-  if (!engine) throw new Error("The Rust engine isn't built here. Pick the Stockvish TS engine, or build it (cd engine/web && node build.js).");
+  if (!engine) throw new Error("Stockvish Dragonite isn't built here. Pick the built-in search, or build it (cd engine/web && node build.js).");
   return { engine, ms: Number(body.ms) || RUST_MS[body.quality] || RUST_MS.fast };
 }
 
