@@ -13,6 +13,8 @@
 //              the sets, Megas and picks it showed then; each finished game is added to FILE
 //   mw=D/S     with mem=: at team preview an earlier game counts D for each game since (0.9), and S times as much if we
 //              had the team we have now (4); without it every game counts the same
+//   op         with mem=: on turn 1 the opponent is expected to do what it did on turn 1 of its earlier games with the
+//              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
@@ -286,6 +288,10 @@ function enginePlayer(o = {}) {
       }
       if (opp && opp.pokemon) state.oppPreview = previewHistory(entry, opp.pokemon);
     }
+    if (o.openings && m.memEntry && (request.teamPreview ? o.openings > 1 : state.turn === 1)) {
+      const past = require('./opp_memory').openings(m.memEntry);
+      if (past.length) state.oppOpenings = past;
+    }
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
@@ -423,7 +429,7 @@ function enginePlayer(o = {}) {
       const mine = factsFromLog(lines, ctx.side);
       const won = result && result.winner !== undefined && result.winner !== '' &&
         (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
-      mem.record(opp.name, factsFromLog(lines, foe), mine && {leads: mine.leads, brought: mine.brought, preview: mine.preview}, won,
+      mem.record(opp.name, factsFromLog(lines, foe), mine, won,
         typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null);
     } catch (e) { stats.lastError = 'memory: ' + e.message; }
   }
@@ -485,6 +491,7 @@ function single(spec) {
     else if (p === 'noinfer') o.infer = false;
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
+    else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
