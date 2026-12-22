@@ -1068,6 +1068,23 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **published tournament lists as set priors: not adopted.** The App agent's file of 1,322 Reg M-D tournament
+  teams guesses our opponents' sets better than Reg M-C stats, which the App used before. The engine's priors
+  (`data/usage.json`) already blend in 9,452 real Reg M-D teams, so they gain almost nothing. Log-probability of what
+  opponents revealed in 4,737 of our ladder games (each species' moves scaled to four, items to one, Megas counted
+  with their base):
+
+  | Priors | Moves, all games | Moves, a six not met before | Items, all | Items, not met before |
+  |---|---|---|---|---|
+  | `data/usage.json` (live) | -0.322 | -0.509 | **-0.660** | -0.857 |
+  | tournament lists alone | -0.379 | -0.693 | -0.801 | -1.137 |
+  | live with up to 30% lists | -0.312 | -0.501 | -0.661 | **-0.855** |
+  | live with up to 60% lists | **-0.307** | **-0.500** | -0.669 | -0.862 |
+  | `usage_md.json` (no Reg M-C where there is Reg M-D) | -0.324 | -0.516 | -0.696 | -0.881 |
+
+  The best blend gains 0.015 on moves and loses 0.008 on items, and most of the move gain is against sixes met before,
+  whose sets the opponent memory often knows anyway. Keeping part of Reg M-C in the priors is right: without it
+  (`usage_md.json`) both get worse.
 - Dec 22, **regulars open the same way** (`op`, `human::Openings`, `opp_memory.js`'s `openings`; off by default). 74% of
   v1.3's games were against a name and six met ten times or more, and the engine predicted their moves as a stranger's.
   Now the memory keeps what each of their leads did on turn 1, with both lead pairs, for the last 60 games; on turn 1 the
