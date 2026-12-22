@@ -283,7 +283,7 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 | Race over 30 games per opponent, then a check | 6-7 s | +1.3 |
 | The first one again, on teams with measured sets | 2-3 s | -0.3 |
 
-**Measuring ahead of time does** (`scripts/tune-sets.ts`): 380 versions of 70 Reg M-D Pokémon, 1.63 million games in 17 minutes. An average alternative loses 0.9 points to the most common set; their true spread is 1.6. Players choose well: for half the Pokémon, nothing beat the most common set. Among the clearest gains:
+**Measuring ahead of time does** (`scripts/tune-sets.ts`): 380 versions of 70 Reg M-D Pokémon, 1.63 million games in 17 minutes. An average alternative loses 0.9 points to the most common set; their true spread is 1.6. Players choose well: for half the Pokémon, nothing beat the most common set. Reg M-C came out the same: 330 versions of 77 Pokémon, 0.9 points lost on average, a spread of 1.6. Among the clearest gains in Reg M-D:
 
 | Pokémon | Change | Gain (95%) |
 |---|---|---|
@@ -335,7 +335,7 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 
 So the games carry real information, but not much per matchup: they're a guide to what to try, not a ladder forecast. This compares matchups of a bot's teams, not teams in people's hands. On opponents held out of the fit, the games helped most, and adding the model or popularity on top gained nothing.
 
-**Time now** (4 cores, Reg M-D): Fast 9.6 s and Normal 24 s in the browser build, 10-12 s and 24-29 s on the local server.
+**Time now** (4 cores, Reg M-D): Fast 9.9 s and Normal 22 s in the browser build, 11-14 s and 26-30 s on the local server.
 
 **Time then** (4 cores, Reg M-D, one run each). In the browser build: Fast 13 s, Normal 25 s. On the local server: Fast 11-14 s, Normal 28-38 s over four runs, down from 71-81 s (two searches side by side) with half the games. The games themselves are 1.8 times as fast (`src/ps-fast.ts`), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup. The first release missed `ps-fast.ts` in the browser build, where Normal took 67 s.
 

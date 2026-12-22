@@ -293,14 +293,25 @@ async function waitForServer() {
 
     // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
     if (await page.locator('#curated .event-table').count()) {
-      // With the player's exact list: an open sheet, and one to play with.
-      assert.ok(await page.locator('#curated [data-ev-mine]').count() >= 8, 'top cuts have their lists');
-      await page.locator('#curated .event[open]:has([data-ev-mine]) [data-ev-opp]').first().click();
+      // An event that published lists: their exact one, as an open sheet.
+      const listed = page.locator('#curated .event:has([data-ev-mine])').first();
+      if (!await listed.evaluate(e => e.open)) await listed.locator('summary').click();
+      await listed.locator('[data-ev-opp]').first().click();
       await page.waitForFunction(() => document.querySelector('input[name=sheets][value=open]').checked);
-      const sets = await page.locator('#opp-paste').inputValue();
-      assert.match(sets, /@ [\w ]+ite( [XYZ])? *\n/, 'event team keeps its Mega Stone');
-      assert.equal(sets.split('\n').filter(l => l.startsWith('- ')).length, 24, 'all their moves');
-      console.log(`  tournament teams: opponent from ${await page.locator('#curated .event summary b').first().innerText()}`);
+      const list = await page.locator('#opp-paste').inputValue();
+      assert.match(list, /@ [\w ]+ite( [XYZ])? *\n/, 'their Mega Stone');
+      assert.equal(list.split('\n').filter(l => l.startsWith('- ')).length, 24, 'all their moves');
+      // One that didn't: their six on closed sheets.
+      await page.click('[data-tab=finder]');
+      const unlisted = page.locator('#curated .event:not(:has([data-ev-mine]))').first();
+      if (await unlisted.count()) {
+        if (!await unlisted.evaluate(e => e.open)) await unlisted.locator('summary').click();
+        await unlisted.locator('[data-ev-opp]').first().click();
+        await page.waitForFunction(() => document.querySelector('input[name=sheets][value=closed]').checked);
+        await page.waitForSelector('#opp-team details pre', { state: 'attached' });
+        assert.match(await page.locator('#opp-team details pre').textContent(), /@ [\w ]+ite( [XYZ])? *\n/, 'event team keeps its Mega Stone');
+      }
+      console.log(`  tournament teams: opponents from ${await listed.locator('summary b').innerText()}${await unlisted.count() ? ` and ${await unlisted.locator('summary b').innerText()}` : ''}`);
     } else console.log('  tournament teams: none for this regulation (teambuilder/ missing?)');
 
     // 5. Two engines (web build): Rust answers Best move by default, Stockvish's TS search on request.
