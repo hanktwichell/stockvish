@@ -1,0 +1,140 @@
+|t:|1797911321
+|gametype|doubles
+|player|p1|Opponent|102|1472
+|player|p2|Stockvishy|266|1575
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797911333
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1797911355
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Indeedee
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|2/100
+|-status|p1a: Indeedee|par
+|move|p2a: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|37/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|62/100|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Flare Blitz|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Incineroar|40/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797911358
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|2
+|
+|t:|1797911364
+|switch|p1b: Politoed|Politoed, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|move|p2a: Glimmora|Earth Power|p1b: Politoed
+|-damage|p1b: Politoed|75/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Politoed|81/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797911370
+|move|p2b: Staraptor|Brave Bird|p1b: Politoed
+|-damage|p1b: Politoed|35/100
+|-damage|p2b: Staraptor|159/189|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|move|p1a: Indeedee|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|4/160
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797911373
+|switch|p1b: Gengar|Gengar, L50, F|100/100
+|turn|4
+|
+|t:|1797911382
+|move|p1a: Indeedee|Helping Hand|p1b: Gengar
+|-singleturn|p1b: Gengar|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Gengar|Sludge Bomb|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797911385
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Incineroar|Incineroar, L50, M|40/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|5
+|
+|t:|1797911392
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Incineroar|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Psychic Terrain
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
