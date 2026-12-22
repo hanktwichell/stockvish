@@ -95,7 +95,7 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);bord
 {
 const $=i=>document.getElementById(i),q=(e,s)=>e.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fill=(e,v)=>e.style.transform=`scaleX(${v})`;
-let M,P=[],order=[],played=[],boards=[],on=true,ended=false,clock=0,last=0,view='home';
+let M,base='',tiles=[],P=[],order=[],played=[],boards=[],on=true,ended=false,clock=0,last=0,view='home';
 const T=i=>M.teams[i],rec=(p,n)=>{let w=0,l=0;for(const g of P[p].games.slice(0,n))g.w===1?w++:g.w===0&&l++;return[w,l]};
 const spr=(n,side)=>M.sprites[n]?.[side]||M.sprites[n]?.front||M.sprites[n]?.back;
 
@@ -107,24 +107,27 @@ function seat(o,p){o.p=p;o.e.hidden=p<0;if(p<0)return;const x=P[p];o.n[0].textCo
 function look(o,v,done){o.v=v;fill(o.i,v);o.l.classList.toggle('out',!!done&&v<.5);o.t.classList.toggle('out',!!done&&v>.5)}
 const free=()=>order.find(p=>played[p]<P[p].games.length&&!boards.some(b=>b.p===p))??-1;
 function step(o){const g=P[o.p].games[o.k];
-  if(!g){seat(o,free());o.at=clock+500;return}
+  if(!g){ended?rest(o):seat(o,free());o.at=clock+500;return}
   if(o.s<g.e.length){look(o,g.e[o.s++]/100);o.at=clock+520+Math.random()*320;return}
   if(o.s===g.e.length){o.s++;look(o,g.w===1?1:g.w===0?0:.5,g.w>=0);played[o.p]++;label(o);o.at=clock+1000;return}
   o.k++;o.s=0;if(P[o.p].games[o.k])look(o,.5);o.at=clock+250}
 function head(){let w=0,l=0,n=0;played.forEach((k,p)=>{const[a,b]=rec(p,k);w+=a;l+=b;n+=k});const live=boards.filter(b=>b.p>=0),v=ended||!live.length?(w+l?w/(w+l):.5):live.reduce((s,b)=>s+b.v,0)/live.length;
   q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?`${n?(100*w/(w+l)).toFixed(1):0}% to Dragonite`:`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
   $('what').textContent=ended?'Bars show the share of games Dragonite won with each pair of teams. Select one to watch its games.':`Orange is Dragonite's own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
-function finish(){ended=true;P.forEach((x,p)=>played[p]=x.games.length);$('wall').textContent='';boards=[];P.forEach((x,p)=>{const o=board();seat(o,p);const[w,l]=rec(p,played[p]);look(o,w+l?w/(w+l):.5);o.k=0;$('wall').append(o.e)});head()}
-function start(s){ended=false;$('wall').textContent='';boards=[];if(!s)played=P.map(()=>0);for(let n=0;n<+$('many').value;n++){const o=board();boards.push(o);const want=s?.on?.[n];seat(o,want!=null&&P[want]&&played[want]<P[want].games.length&&!boards.some(b=>b!==o&&b.p===want)?want:free());o.at=clock+Math.random()*900;$('wall').append(o.e)}head()}
+function rest(o){const[w,l]=rec(o.p,played[o.p]);look(o,w+l?w/(w+l):.5);o.k=0;o.idle=true}
+function finish(){ended=true;played=P.map(x=>x.games.length);boards=[];tiles=[];$('wall').textContent='';lay()}
+function lay(){for(const[x,p]of P.map((x,p)=>[x,p]).sort((a,b)=>a[0].i-b[0].i||a[0].j-b[0].j)){let o=tiles[p];if(!o){o=tiles[p]=board();seat(o,p);if(played[p])rest(o);else o.at=clock+Math.random()*900}
+    if(o.idle&&played[p]<x.games.length){o.idle=false;o.k=played[p];o.s=0;look(o,.5);o.at=clock+Math.random()*900}$('wall').append(o.e)}head()}
+function start(s){ended=false;tiles=[];$('wall').textContent='';boards=[];if(!s)played=P.map(()=>0);for(let n=0;n<+$('many').value;n++){const o=board();boards.push(o);const want=s?.on?.[n];seat(o,want!=null&&P[want]&&played[want]<P[want].games.length&&!boards.some(b=>b!==o&&b.p===want)?want:free());o.at=clock+Math.random()*900;$('wall').append(o.e)}head()}
 let shown=0;
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(view!=='home'||!on||ended)return;clock+=dt*+$('speed').value;let any=false;
-  for(const o of boards)if(o.p>=0){any=true;if(clock>=o.at)step(o)}
-  if(!any)return finish();if(t-shown>200){shown=t;head()}}
-$('run').onclick=()=>{on=!on;$('run').textContent=on?'Pause':'Play'};$('end').onclick=finish;$('again').onclick=()=>{on=true;$('run').textContent='Pause';start()};$('many').onchange=()=>ended||start({on:boards.map(b=>b.p)});
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(view!=='home'||!on)return;clock+=dt*+$('speed').value;let any=false;
+  for(const o of ended?tiles:boards)if(o&&o.p>=0&&!(ended&&o.idle)){any=true;if(clock>=o.at)step(o)}
+  if(!any){if(!ended)finish();return}if(t-shown>200){shown=t;head()}}
+$('run').onclick=()=>{on=!on;$('run').textContent=on?'Pause':'Play'};$('end').onclick=()=>{on=true;$('run').textContent='Pause';finish()};$('again').onclick=()=>{on=true;$('run').textContent='Pause';start()};$('many').onchange=()=>ended||start({on:boards.map(b=>b.p)});
 
 /* ---------- one battle ---------- */
 const cache={};let R=null; // the battle being shown
-const load=i=>cache[i]??=fetch(`replays/${i}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[i];return[]});
+const load=i=>cache[i]??=fetch(`${base}replays/${i}.json${M.gz?'.gz':''}`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(async b=>{const h=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(h[0]===31&&h[1]===139?b.stream().pipeThrough(new DecompressionStream('gzip')):b).json()}).catch(()=>{delete cache[i];return[]});
 const POS=[[[29,78],[60,82]],[[83.5,56],[57,54]]]; // near side (Dragonite) a, b; far side a, b, in % of the field
 const HUD=[[[2,45],[70,61]],[[69,3],[32,3]]];
 const NICE={sunnyday:'Harsh sun',raindance:'Rain',sandstorm:'Sandstorm',snowscape:'Snow',electricterrain:'Electric Terrain',grassyterrain:'Grassy Terrain',mistyterrain:'Misty Terrain',psychicterrain:'Psychic Terrain',trickroom:'Trick Room'};
@@ -155,7 +158,7 @@ const copy=s=>({turn:s.turn,field:[...s.field],sides:s.sides.map(x=>({up:[...x.u
 async function open(i,j,g){const p=P.find(x=>x.i===i&&x.j===j),game=p?.games.find(x=>x.g===g);if(!game){location.hash='';return}
   view='play';$('home').hidden=true;$('play').hidden=false;clearTimeout(R?.timer);R=null;$('title').textContent=`Game ${g+1}`;$('ti').value=i;$('tj').value=j;$('mons').textContent='';$('log').textContent='';$('say').textContent='Loading the battle';
   $('nums').replaceChildren(...p.games.map(x=>{const b=el('button',x.w===1?'w':x.w===0?'':'x',x.g+1);b.title=x.w===1?'Dragonite won':x.w===0?'Tyranitar won':'No winner';b.setAttribute('aria-label',`Game ${x.g+1}, ${b.title}`);b.setAttribute('aria-current',x.g===g);b.onclick=()=>location.hash=`g-${i}-${j}-${x.g}`;return b}));
-  const key=location.hash,all=await load(i);if(location.hash!==key||view!=='play')return;const r=all.find(x=>x.j===j&&x.game===g);if(!r){$('say').textContent='This battle has no replay';return}
+  const key=location.hash,all=await load(game.b??i);if(location.hash!==key||view!=='play')return;const r=all.find(x=>x.i===i&&x.j===j&&x.game===g);if(!r){$('say').textContent='This battle has no replay';return}
   const near=game.p,ev=[];r.steps.forEach((s,n)=>{s.log.forEach(l=>ev.push({n,l}));ev.push({n,sync:1})});
   R={r,near,ev,game,at:0,V:null,timer:0,go:!still};
   // the log, one line an event
@@ -207,14 +210,23 @@ for(const id of['ti','tj'])$(id).onchange=()=>{const p=P.find(x=>x.i===+$('ti').
 function route(){const m=/^#g-(\d+)-(\d+)-(\d+)$/.exec(location.hash);if(m)return open(+m[1],+m[2],+m[3]);view='home';if(R)clearTimeout(R.timer);R=null;$('play').hidden=true;$('home').hidden=false}
 addEventListener('hashchange',route);
 
-async function boot(s){try{const[m,g]=await Promise.all(['match.json','games.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()})));M=m;const by={};for(const x of g)(by[x.i+'-'+x.j]??=[]).push(x);P=Object.values(by).map(a=>({i:a[0].i,j:a[0].j,games:a.sort((x,y)=>x.g-y.g)})).sort((a,b)=>a.i-b.i||a.j-b.j);
+const json=u=>fetch(`${u}?v=${Math.floor(Date.now()/60000)}`).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+/* the page's own data, or the running match's while match.json names where that is */
+async function get(){let m=await json('match.json'),g;if(m.live)try{const l=await Promise.all(['match.json','games.json'].map(f=>json(m.live+f)));base=m.live;[m,g]=l}catch(e){if(base)throw e}
+  g??=await json('games.json');if(M&&M.updated===m.updated)return false;M=m;
+  const at=Object.fromEntries(P.map((x,p)=>[`${x.i}-${x.j}`,p])),by={};for(const x of g)(by[x.i+'-'+x.j]??=[]).push(x);const fresh=[];
+  for(const[k,a]of Object.entries(by)){a.sort((x,y)=>x.g-y.g);if(k in at)P[at[k]].games=a;else{fresh.push(P.length);P.push({i:a[0].i,j:a[0].j,games:a});played.push(0)}}
   // a fixed shuffle, so the first boards show a mix of teams
-  let z=7;order=P.map((_,p)=>[z=(z*48271)%2147483647,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  if(M.note){$('note').hidden=false;$('note').textContent=M.note}
-  $('state').textContent=`${g.length.toLocaleString('en')} of ${M.planned.toLocaleString('en')} games played, as of ${new Date(M.updated*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`;
-  for(const id of['ti','tj'])$(id).replaceChildren(...Object.entries(M.teams).map(([i,t])=>{const o=el('option','',t.name);o.value=i;return o}));
+  let z=7;order=[...order,...fresh.map(p=>[z=(z*48271)%2147483647,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])];
+  $('note').hidden=!M.note;$('note').textContent=M.note||'';const n=g.length;
+  $('state').textContent=`${n.toLocaleString('en')} of ${M.planned.toLocaleString('en')} games played, as of ${new Date(M.updated*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${n<M.planned&&base?'. New games every 5 minutes':''}`;
+  const ti=$('ti').value,tj=$('tj').value;
+  for(const id of['ti','tj'])$(id).replaceChildren(...Object.entries(M.teams).map(([i,t])=>{const o=el('option','',t.name);o.value=i;return o}));if(ti){$('ti').value=ti;$('tj').value=tj}
+  return true}
+async function boot(s){try{await get();
   if(s?.played){played=P.map(x=>Math.min(x.games.length,s.played[`${x.i}-${x.j}`]??0));if(s.many)$('many').value=s.many;if(s.speed)$('speed').value=s.speed;start({on:(s.seats||[]).map(k=>P.findIndex(x=>`${x.i}-${x.j}`===k))})}else{start();if(still)finish()}
   requestAnimationFrame(t=>{last=t;frame(t)});route();
+  if(base)setInterval(()=>get().then(x=>{if(!x)return;if(ended)lay();else{for(const o of boards)if(o.p<0)seat(o,free());head()}}).catch(()=>{}),60000);
   addEventListener('claude:export',e=>e.detail.setRows('#wall',P.map((x,p)=>{const[w,l]=rec(p,x.games.length);return{"Dragonite's team":T(x.i).name,"Tyranitar's team":T(x.j).name,'Dragonite won':w,'Tyranitar won':l}})));
   }catch(e){$('state').textContent="The games didn't load. Reload the page to try again.";console.error(e)}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>M?{played:Object.fromEntries(P.map((x,p)=>[`${x.i}-${x.j}`,played[p]])),seats:boards.map(b=>P[b.p]?`${P[b.p].i}-${P[b.p].j}`:''),many:$('many').value,speed:$('speed').value}:{});
