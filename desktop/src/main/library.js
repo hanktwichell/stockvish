@@ -35,6 +35,8 @@ export class Library {
         this.watchers.push(w);
       } catch { /* a file system without change events */ }
     }
+    // macOS can miss changes made just after it starts watching.
+    this.changedOutside();
   }
 
   scan() {
