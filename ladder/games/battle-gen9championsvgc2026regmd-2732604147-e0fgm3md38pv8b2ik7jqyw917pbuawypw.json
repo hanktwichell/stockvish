@@ -1,0 +1,320 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732604147-e0fgm3md38pv8b2ik7jqyw917pbuawypw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T00:17:36.000Z",
+ "version": "1.3",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1599,
+  "ratingAfter": 1611,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Ceruledge"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1443,
+  "preview": [
+   "Registeel",
+   "Grimmsnarl",
+   "Basculegion",
+   "Garchomp",
+   "Latias",
+   "Incineroar"
+  ],
+  "brought": [
+   "Registeel",
+   "Grimmsnarl",
+   "Incineroar"
+  ],
+  "leads": [
+   "Registeel",
+   "Grimmsnarl"
+  ],
+  "revealed": [
+   {
+    "species": "Registeel",
+    "moves": [
+     "Iron Defense",
+     "Amnesia",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Grimmsnarl",
+    "moves": [
+     "Reflect",
+     "Light Screen",
+     "Spirit Break"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Darkest Lariat",
+     "Flare Blitz"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=lookahead:te=5",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1546",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.925",
+    "oppbring {\"mons\":[{\"name\":\"Registeel\",\"lead\":0.406,\"bring\":0.761},{\"name\":\"Grimmsnarl\",\"lead\":0.486,\"bring\":0.592},{\"name\":\"Basculegion\",\"lead\":0.212,\"bring\":0.686},{\"name\":\"Garchomp\",\"lead\":0.274,\"bring\":0.771},{\"name\":\"Latias\",\"lead\":0.339,\"bring\":0.631},{\"name\":\"Incineroar\",\"lead\":0.284,\"bring\":0.560}],\"leads\":[{\"lead\":[\"Registeel\",\"Grimmsnarl\"],\"p\":0.145},{\"lead\":[\"Grimmsnarl\",\"Garchomp\"],\"p\":0.108},{\"lead\":[\"Grimmsnarl\",\"Latias\"],\"p\":0.088},{\"lead\":[\"Registeel\",\"Latias\"],\"p\":0.086},{\"lead\":[\"Grimmsnarl\",\"Incineroar\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1645",
+     "p": 0.343
+    },
+    {
+     "choice": "team 1546",
+     "p": 0.281
+    },
+    {
+     "choice": "team 1246",
+     "p": 0.234
+    },
+    {
+     "choice": "team 1456",
+     "p": 0.074
+    },
+    {
+     "choice": "team 1624",
+     "p": 0.068
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 49493 rows 54 cols 52 dets 4 value 0.826 time 2122 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.984",
+    "sims 61981 rows 54 cols 46 dets 4 value 0.604 time 2138 human 0.885"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.999",
+    "sims 63711 rows 54 cols 40 dets 4 value 0.864 time 2042 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.999",
+    "sims 63445 rows 54 cols 58 dets 4 value 0.839 time 2043 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 70060 rows 2 cols 1 dets 4 value 0.929 time 2060 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "belief 0.999",
+    "sims 74288 rows 41 cols 52 dets 4 value 0.956 time 2017 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1 mega",
+     "p": 0.976
+    },
+    {
+     "choice": "move 2 1, move 1 1 mega",
+     "p": 0.024
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.999",
+    "sims 86891 rows 41 cols 61 dets 4 value 0.888 time 2068 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "move 4, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.998",
+    "sims 125978 rows 41 cols 39 dets 4 value 0.995 time 2013 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.905
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.062
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.027
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

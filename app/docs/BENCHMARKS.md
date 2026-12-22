@@ -197,3 +197,20 @@ Open questions for the next round:
 
   Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
+
+## Team Finder ranking
+
+How often does the finder's #1 deserve it? Four searches at Normal were recorded with 32 games for every finalist against every metagame team (`scripts/finder-games.ts`, 4,600 to 7,200 games each). Ways of spending fewer games were then replayed on those tables (`scripts/finder-ranking.ts`), 400 times each. **Loss** is how many points of win rate the chosen #1 gives up against the truly best finalist.
+
+| Search | Finalists | Even split, 4 each | Race 1+1+2+4 | Race 1+2+4+8 | Even split, 8 each |
+|---|---|---|---|---|---|
+| Reg M-C | 9 | 1.5 (576 games) | 0.7 (448) | 0.1 (752) | 0.3 (1,152) |
+| Reg M-D | 14 | 2.1 (896) | 1.8 (592) | 1.5 (960) | 1.6 (1,792) |
+| Reg M-C, Farigiraf + Torkoal fixed | 14 | 3.1 (896) | 2.7 (592) | 2.0 (960) | 2.4 (1,792) |
+| SV Reg I | 7 | 0.9 (672) | 0.7 (552) | 0.5 (936) | 0.7 (1,344) |
+
+- Fast now races 1+1+2+4, Normal 1+2+4+8 and Deep 2+3+6+12 games per metagame team.
+- "Truth" is the finder's own simulated games, so this measures how well it ranks by its own yardstick, not how the teams do against people.
+- **Single matchups:** a win rate from one game is off by 39 points on average, and by 23 with the matchup model counted as two games (Reg I table; the model alone is off by 31).
+- **Time** (4 cores, Reg M-C, one run each): Find best teams went from 13 s to 10 s at Fast and from 36 s to 21 s at Normal, with 2 to 3 times the games. The top team's margin at Normal went from about ±12 points to ±5.
+- The tables were recorded just before the finder stopped counting sun and rain setters as each other's weather core, so today's finalists differ a little.

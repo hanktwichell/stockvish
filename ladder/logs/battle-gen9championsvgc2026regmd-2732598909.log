@@ -1,0 +1,383 @@
+|t:|1797897774
+|gametype|doubles
+|player|p1|Opponent|170|1545
+|player|p2|Stockvishy|266|1585
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Registeel, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797897781
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Registeel|Registeel, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1797897806
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2a: Glimmora|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|63/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797897841
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Basculegion|Wave Crash|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Glimmora|Power Gem|p1b: Basculegion
+|-damage|p1b: Basculegion|13/100
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|upkeep
+|turn|3
+|
+|t:|1797897865
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Glimmora|Earth Power|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|59/100
+|move|p1a: Registeel|Body Press|p2a: Glimmora
+|-crit|p2a: Glimmora
+|-damage|p2a: Glimmora|8/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-heal|p1a: Registeel|65/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797897867
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|-status|p1b: Froslass|psn
+|turn|4
+|
+|t:|1797897889
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Froslass|Blizzard|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|122/150
+|move|p2b: Ceruledge|Bitter Blade|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|10/100 psn
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Froslass
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Registeel|71/100|[from] item: Leftovers
+|-damage|p1b: Froslass|0 fnt|[from] psn
+|faint|p1b: Froslass
+|upkeep
+|
+|t:|1797897890
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|turn|5
+|
+|t:|1797897912
+|move|p1b: Sneasler|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-crit|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|37/100
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Registeel|77/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797897914
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Registeel|unboost|[from] ability: Clear Body|[of] p1a: Registeel
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|6
+|
+|t:|1797897933
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|59/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|45/100
+|move|p1a: Registeel|Body Press|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|116/189
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Registeel|51/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797897948
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|70/189
+|-status|p2a: Staraptor|par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|37/100
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Staraptor|47/189 par|[from] Recoil
+|move|p1a: Registeel|Body Press|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Registeel|43/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797897948
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1797897953
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|
+|-weather|none
+|-heal|p1a: Registeel|49/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797897958
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|35/100
+|move|p1a: Registeel|Body Press|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1a: Registeel|41/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797897960
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|
+|-heal|p1a: Registeel|47/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1797897962
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|33/100
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|128/150
+|
+|-heal|p1a: Registeel|39/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1797897965
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Registeel
+|-damage|p1a: Registeel|35/100
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|104/150
+|
+|-heal|p1a: Registeel|41/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1797897969
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|
+|-heal|p1a: Registeel|47/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1797898024
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge|move: Ally Switch
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|82/150
+|
+|-heal|p1a: Registeel|53/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1797898027
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|
+|-heal|p1a: Registeel|59/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1797898030
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|45/100
+|-heal|p2b: Ceruledge|95/150|[from] drain|[of] p1a: Registeel
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|71/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|108/150|[from] item: Sitrus Berry
+|
+|-heal|p1a: Registeel|51/100|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1797898034
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|
+|-heal|p1a: Registeel|57/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1797898036
+|move|p2b: Ceruledge|Bitter Blade|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|41/100
+|-heal|p2b: Ceruledge|123/150|[from] drain|[of] p1a: Registeel
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|100/150
+|
+|-heal|p1a: Registeel|47/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|t:|1797898039
+|move|p1a: Registeel|Protect|p1a: Registeel
+|-singleturn|p1a: Registeel|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Registeel
+|-activate|p1a: Registeel|move: Protect
+|
+|-heal|p1a: Registeel|52/100|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|t:|1797898041
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Registeel
+|-damage|p1a: Registeel|48/100
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|76/150
+|
+|-heal|p1a: Registeel|54/100|[from] item: Leftovers
+|upkeep
+|turn|21
+|
+|t:|1797898043
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Registeel
+|-damage|p1a: Registeel|50/100g
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|52/150
+|
+|-heal|p1a: Registeel|56/100|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|t:|1797898046
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge|move: Ally Switch
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|27/150
+|
+|-heal|p1a: Registeel|62/100|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|t:|1797898050
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|3/150
+|
+|-heal|p1a: Registeel|67/100|[from] item: Leftovers
+|upkeep
+|turn|24
+|
+|t:|1797898052
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-heal|p1a: Registeel|73/100|[from] item: Leftovers
+|upkeep
+|turn|25
+|
+|t:|1797898055
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Registeel
+|-damage|p1a: Registeel|70/100
+|move|p1a: Registeel|Heavy Slam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

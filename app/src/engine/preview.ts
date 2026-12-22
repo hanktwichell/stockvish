@@ -134,27 +134,45 @@ function hasMove(set: PokemonSet, ids: Set<string> | string) {
   return set.moves.some(m => typeof ids === 'string' ? toID(m) === ids : ids.has(toID(m)));
 }
 
-/** Team-composition bonuses for an option (speed control, Fake Out, Intimidate...). */
-function supportScore(sets: PokemonSet[], o: PickOption, foeSets: PokemonSet[], foe: PickOption, speedOf: (s: PokemonSet) => number): number {
-  const leads = o.lead.map(i => sets[i]);
-  const bring = [...o.lead, ...o.back].map(i => sets[i]);
-  const foeLeads = foe.lead.map(i => foeSets[i]);
-  const foeBring = [...foe.lead, ...foe.back].map(i => foeSets[i]);
-  let s = 0;
-  if (leads.some(x => hasMove(x, 'fakeout'))) s += 0.08;
-  const foePhysical = foeLeads.filter(x => {
+/** What the bonuses below need to know about one bring-and-lead option. */
+interface OptionTraits {
+  fakeOut: boolean; intimidate: boolean; trickRoom: boolean; speedControl: boolean; redirect: boolean;
+  /** Leads that hit harder physically. */
+  physical: number;
+  speed: number;
+  megas: number;
+}
+
+function optionTraits(sets: PokemonSet[], opts: PickOption[], speedOf: (s: PokemonSet) => number): OptionTraits[] {
+  const mons = sets.map(x => {
     const sp = Dex.species.get(x.species);
-    return sp.baseStats.atk > sp.baseStats.spa;
-  }).length;
-  if (leads.some(x => toID(x.ability) === 'intimidate')) s += 0.04 * foePhysical;
-  const avg = (arr: PokemonSet[]) => arr.reduce((a, x) => a + speedOf(x), 0) / arr.length;
-  const slower = avg(bring) < avg(foeBring);
-  if (leads.some(x => hasMove(x, 'trickroom'))) s += slower ? 0.18 : -0.05;
-  if (leads.some(x => hasMove(x, SPEED_CONTROL))) s += slower ? 0.1 : 0.04;
-  if (leads.some(x => hasMove(x, REDIRECT))) s += 0.04;
+    return {
+      fakeOut: hasMove(x, 'fakeout'), intimidate: toID(x.ability) === 'intimidate', trickRoom: hasMove(x, 'trickroom'),
+      speedControl: hasMove(x, SPEED_CONTROL), redirect: hasMove(x, REDIRECT),
+      physical: sp.baseStats.atk > sp.baseStats.spa, speed: speedOf(x), mega: !!(x.item && Dex.items.get(x.item).megaStone),
+    };
+  });
+  return opts.map(o => {
+    const leads = o.lead.map(i => mons[i]), bring = [...o.lead, ...o.back].map(i => mons[i]);
+    return {
+      fakeOut: leads.some(x => x.fakeOut), intimidate: leads.some(x => x.intimidate), trickRoom: leads.some(x => x.trickRoom),
+      speedControl: leads.some(x => x.speedControl), redirect: leads.some(x => x.redirect),
+      physical: leads.filter(x => x.physical).length, speed: bring.reduce((a, x) => a + x.speed, 0) / bring.length, megas: bring.filter(x => x.mega).length,
+    };
+  });
+}
+
+/** Team-composition bonuses for an option (speed control, Fake Out, Intimidate...) against one of theirs. */
+function supportScore(o: OptionTraits, foe: OptionTraits): number {
+  let s = 0;
+  if (o.fakeOut) s += 0.08;
+  if (o.intimidate) s += 0.04 * foe.physical;
+  const slower = o.speed < foe.speed;
+  if (o.trickRoom) s += slower ? 0.18 : -0.05;
+  if (o.speedControl) s += slower ? 0.1 : 0.04;
+  if (o.redirect) s += 0.04;
   // Two Mega Stones brought: only one can Mega Evolve.
-  const megas = bring.filter(x => x.item && Dex.items.get(x.item).megaStone).length;
-  if (megas > 1) s -= 0.05 * (megas - 1);
+  if (o.megas > 1) s -= 0.05 * (o.megas - 1);
   return s;
 }
 
@@ -178,9 +196,10 @@ export interface PreviewResult {
 export function heuristicMatrix(m: number[][], mine: PokemonSet[], theirs: PokemonSet[], speedOf: (s: PokemonSet) => number, size = 4) {
   const myOpts = options(mine.length, size);
   const theirOpts = options(theirs.length, size);
-  const mySupport = new Map<string, number>();
-  const heur = myOpts.map(o => theirOpts.map(p => {
-    const myBring = [...o.lead, ...o.back], theirBring = [...p.lead, ...p.back];
+  const myTraits = optionTraits(mine, myOpts, speedOf), theirTraits = optionTraits(theirs, theirOpts, speedOf);
+  const myBrings = myOpts.map(o => [...o.lead, ...o.back]), theirBrings = theirOpts.map(p => [...p.lead, ...p.back]);
+  const heur = myOpts.map((o, a) => theirOpts.map((p, c) => {
+    const myBring = myBrings[a], theirBring = theirBrings[c];
     let lead = 0;
     for (const i of o.lead) for (const j of p.lead) lead += m[i][j];
     lead /= o.lead.length * p.lead.length;
@@ -188,12 +207,7 @@ export function heuristicMatrix(m: number[][], mine: PokemonSet[], theirs: Pokem
     for (const j of theirBring) { let b = -1; for (const i of myBring) if (m[i][j] > b) b = m[i][j]; answer += b; }
     for (const i of myBring) { let w = 1; for (const j of theirBring) if (m[i][j] < w) w = m[i][j]; exposed += w; }
     const whole = (answer / theirBring.length + exposed / myBring.length) / 2;
-    const key = o.lead.join() + '|' + o.back.join() + '/' + p.lead.join() + '|' + p.back.join();
-    let sup = mySupport.get(key);
-    if (sup === undefined) {
-      sup = supportScore(mine, o, theirs, p, speedOf) - supportScore(theirs, p, mine, o, speedOf);
-      mySupport.set(key, sup);
-    }
+    const sup = supportScore(myTraits[a], theirTraits[c]) - supportScore(theirTraits[c], myTraits[a]);
     return 0.5 * lead + 0.5 * whole + sup;
   }));
   return { myOpts, theirOpts, heur };
