@@ -1115,13 +1115,15 @@ See the log at the end of this file.
     (17.7% against 21.5%). That is one turn's gain, once a game. The refit human model, the last thing to predict moves
     better, gained nothing in the same test over all turns.
   - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68).
-  - **Later turns** repeat less (`hb`, `human::Habits`, `opp_memory.js`'s `habits`; off by default). The memory keeps what
+  - **Turn 2** repeats less, and later turns hardly (`hb`, `human::Habits`, `opp_memory.js`'s `habits`; off by default). The memory keeps what
     each Pokémon chose from turn 2 on, and turn 2's acts with the leads. A move's probability is multiplied by how much
     more often than its usual rate this opponent chose it (4 expected choices of doubt, at most 4 times either way; not
     Fake Out or First Impression, whose chances the count can't know), then turn 2 moves toward what they did on it with
     these leads (40 games of doubt, 12 with ours too). On the same games turn 2 goes from 42.2% to 46.1% right (log loss
-    1.599 to 1.503) and later turns from 42.6% to 43.2% (1.489 to 1.468). Whether that chooses better is being tested,
-    turn 2 and later ones apart.
+    1.599 to 1.503) and later turns from 42.6% to 43.2% (1.489 to 1.468). Our choices follow
+    (`offeval`, as for turn 1): on turn 2 **+0.6 points [+0.2, +1.1]** over 2,936 positions, with fewer attacks into
+    Protects (14.8% against 15.5%); from turn 3 on +0.1 [-0.4, +0.6] over 2,275, nothing we can see. So `hb` now means
+    turn 2 only; `hb=all` keeps every later turn, for tests.
   - `op=2` also gives preview's turn-1 look those openings: against leads seen n times, their usual turn 1 with weight
     0.9 n / (n + 1) and best play otherwise. Being checked: whether the look then knows better what leads are worth.
   - An older memory file works but holds no openings: `node harness/opp_memory.js build` makes them from the game files.
