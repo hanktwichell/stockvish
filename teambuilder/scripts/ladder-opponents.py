@@ -16,6 +16,10 @@ Files are named by archetype (the six species), never by player.
 
 --split A,B writes the lists to two folders instead: one a team search may use, one it must not. Opponents that
 share 5 or more species are one group and stay on the same side; groups go, biggest first, to the smaller side.
+
+--field OUT --since ISO-DATE [--top 50] writes the "ladder field" instead: the teams met most often since that
+date, rebuilt from every game ever played against them, and OUT/weights.json with each one's share of those games.
+A win rate averaged with these weights estimates the ladder, where a few opponents make up most games.
 """
 import argparse, collections, glob, json, os, re
 
@@ -25,6 +29,9 @@ ap.add_argument('--min-games', type=int, default=30)
 ap.add_argument('--out', default='meta/ladder-repeat')
 ap.add_argument('--games', default=os.path.join(ROOT, '..', 'ladder', 'games'))
 ap.add_argument('--split', default=None)
+ap.add_argument('--field', default=None)
+ap.add_argument('--since', default=None)
+ap.add_argument('--top', type=int, default=50)
 args = ap.parse_args()
 
 load = lambda p: json.load(open(os.path.join(ROOT, p)))
@@ -96,6 +103,23 @@ def build(prev, games):
     return sets, filled
 
 rows = sorted(((p, g) for p, g in teams.items() if len(g) >= args.min_games), key=lambda x: (-len(x[1]), x[0]))
+if args.field:
+    if not args.since: ap.error('--field needs --since')
+    recent = {p: n for p, n in ((p, sum(d['date'] >= args.since for d in g)) for p, g in teams.items()) if n}
+    total = sum(recent.values())
+    os.makedirs(os.path.join(ROOT, args.field), exist_ok=True)
+    weights = {}
+    for i, p in enumerate(sorted(recent, key=lambda p: (-recent[p], p))[:args.top], 1):
+        sets, filled = build(p, teams[p])
+        name = f"f{i:02d}-" + '-'.join(sid(s)[:8] for s in p[:3])
+        head = (f"# Ladder field: {' / '.join(p)}\n# {recent[p]} of {total} games since {args.since}; rebuilt from {len(teams[p])} games; "
+                f"{filled} of 30 item and move slots filled from usage data, all spreads guessed\n\n")
+        open(os.path.join(ROOT, args.field, name + '.txt'), 'w').write(head + '\n'.join(sets))
+        weights[name] = round(recent[p] / total, 5)
+    json.dump({'since': args.since, 'games': total, 'teams': len(recent), 'covered': round(sum(weights.values()), 3), 'weights': weights},
+              open(os.path.join(ROOT, args.field, 'weights.json'), 'w'), indent=1)
+    print(f"{len(weights)} of {len(recent)} teams, {100 * sum(weights.values()):.1f}% of {total} games")
+    raise SystemExit
 side = {}
 if args.split:
     group = {p: p for p, _ in rows}
