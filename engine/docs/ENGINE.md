@@ -1068,6 +1068,17 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **the turn-1 memory stays out of the preview (`op`, not `op=2`).** Over all 2,968 first turns, does preview's
+  turn-1 look at the leads really played know what they were worth against the real replies (judged by playouts)?
+  Correlation without the openings 0.523, with them 0.513 (difference -0.010 [-0.022, +0.003]); against a six met five
+  times or more 0.505 and 0.492 (-0.014 [-0.031, +0.003]), one to four times 0.508 and 0.518. The openings do set the
+  *level* right (against regulars the look says 0.442 without them, 0.546 with, and it was worth 0.540), but they lift
+  every pairing about alike, and preview needs to tell pairings apart.
+- Dec 22, **other people's openings with the same leads: nothing to add.** Pooling what everyone else did on turn 1 with the
+  same Pokémon (alone, with its lead partner, or against our leads), under the opponent's own games, on 6,796 choices:
+  log loss 1.354 without the pool, 1.345 with the best of eleven poolings (against our leads, weight 10), and for a six
+  not met before 1.700 to 1.681-1.698 with no more choices named right. The human model already knows what people in
+  general do; only a player's own games add to it.
 - Dec 22, **published tournament lists as set priors: not adopted.** The App agent's file of 1,322 Reg M-D tournament
   teams guesses our opponents' sets better than Reg M-C stats, which the App used before. The engine's priors
   (`data/usage.json`) already blend in 9,452 real Reg M-D teams, so they gain almost nothing. Log-probability of what
