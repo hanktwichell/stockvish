@@ -907,8 +907,8 @@ async function findTeams(target = false) {
   } catch { return; }
   const src = r.source;
   const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
-  out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): scored mostly against that team, with a little of the wider metagame, then ${r.games} simulated games against it.</p>` : '') +
-    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>All the teams play a first round, then the better half plays on, so the top teams' win rates are the surest. ± is how far luck alone could move one.</p>` +
+  out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): chosen by ${r.games} simulated games against it.</p>` : '') +
+    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>Starts from tournament teams and teams built from usage, then keeps changing one Pokémon of the best and playing again. The top teams play the most games. ± is how far luck alone could move a win rate. These are simulated games: a guide to what to try, not a ladder forecast.</p>` +
     r.teams.map((t, i) => `
     <div class="team-card">
       <div class="head">
@@ -919,7 +919,7 @@ async function findTeams(target = false) {
         </div>
       </div>
       <div class="team-strip">${t.species.map((s, k) => `<span class="mon-chip${k < (r.locked || 0) ? ' fixed" title="You fixed this one' : ''}">${showdownSprite(s)}${esc(s)}</span>`).join('')}</div>
-      <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
+      <div style="margin-top:8px">${t.source ? `<span class="pill good" title="The same six Pokémon, with common sets">Same six as ${esc(t.source)}</span>` : ''}${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
       ${t.bestVs ? `<div class="vs-grid">
         <div><div class="vs-head">Best into</div>${t.bestVs.map(v => vsChip(v, 'good')).join('')}</div>
         <div><div class="vs-head">Struggles into</div>${t.worstVs.map(v => vsChip(v, 'bad')).join('')}</div>
@@ -968,6 +968,17 @@ function compareTeamsHtml(a, b, nameB) {
   </div>`;
 }
 
+/** The swaps or set tweaks that beat your team as it is, with a button to use each. */
+function changesTable(kind, changes, name) {
+  const better = changes.map((x, i) => ({ x, i })).filter(({ x }) => x.delta > 0);
+  if (!better.length) return '<p class="muted">None of the ones tried did better than your team as it is.</p>';
+  return `<table><tr><th>${kind === 'swap' ? 'Swap' : 'Change'}</th><th class="num">Change in win rate</th><th></th></tr>
+    ${better.map(({ x, i }) => `<tr><td>${name(x)}</td>
+      <td class="num"><span class="${x.delta > x.margin ? 'good-text' : ''}">+${x.delta}</span> <span class="muted" title="How far luck alone could move it">±${x.margin}</span></td>
+      <td><button class="small" data-${kind}="${i}" title="Put this version of the team under “Your team”">Use this version</button></td></tr>`).join('')}
+    </table>`;
+}
+
 /**
  * Test the team in "Your team" (Battle Assistant) against this regulation's metagame: its win rate
  * against every metagame team (recent tournament teams included), worst first, and the metagame
@@ -1004,27 +1015,19 @@ async function testMyTeam() {
         ${r.threats.map(x => `<tr><td><span class="pk">${showdownSprite(x.species)}${esc(x.species)}</span></td><td class="small">${x.beats.map(esc).join(', ')}</td><td class="small">${x.answers.map(esc).join(', ') || '<span class="bad-text">none</span>'}</td><td class="num">${x.share}%</td></tr>`).join('')}
         </table>
         <p class="muted small">From one-on-one damage and speed: “Beats” = your Pokémon that lose to it, “answers” = yours that win. Teams = share of the metagame teams that bring it.</p>` : '<p class="muted">Nothing in this metagame beats more of your team than it answers.</p>'}
-        ${r.swaps?.length ? `<h3>Swaps worth trying</h3>
-        <table><tr><th>Swap</th><th class="num">Win rate</th><th></th></tr>
-        ${r.swaps.map((x, i) => `<tr><td><span class="pk">${esc(x.out)} →&nbsp;${showdownSprite(x.in)}<b>${esc(x.in)}</b></span>${x.answers.length ? `<div class="muted small">answers ${x.answers.map(esc).join(', ')}</div>` : ''}</td>
-          <td class="num">${x.winRate}% <span class="${x.delta > 0 ? 'good-text' : x.delta < 0 ? 'bad-text' : 'muted'}">(${x.delta > 0 ? '+' : ''}${x.delta})</span></td>
-          <td><button class="small" data-swap="${i}" title="Put this version of the team under “Your team”">Use this version</button></td></tr>`).join('')}
-        </table>
-        <p class="muted small">The single swaps the team-building model likes best, each played against the same teams with the newcomer's most common set. Each matchup is only a few games, so a few points either way is noise; Normal or Deep plays more.</p>` : ''}
+        ${r.swaps ? `<h3>Swaps worth trying</h3>
+        ${changesTable('swap', r.swaps, x => `<span class="pk">${esc(x.out)} →&nbsp;${showdownSprite(x.in)}<b>${esc(x.in)}</b></span>${x.answers.length ? `<div class="muted small">answers ${x.answers.map(esc).join(', ')}</div>` : ''}`)}
+        <p class="muted small">${r.swapsTried} swaps for Pokémon often seen with the rest of your team played a short round. The best three then played new games against the same teams with the same luck as yours, with the newcomer's most common set. Only ones that did better are listed.</p>` : ''}
         ${r.tweaks?.length ? `<h3>Set tweaks worth trying</h3>
-        <table><tr><th>Change</th><th class="num">Win rate</th><th></th></tr>
-        ${r.tweaks.map((x, i) => `<tr><td><span class="pk">${showdownSprite(x.species)}<b>${esc(x.species)}</b>:&nbsp;</span>${esc(x.what)}</td>
-          <td class="num">${x.winRate}% <span class="${x.delta > 0 ? 'good-text' : x.delta < 0 ? 'bad-text' : 'muted'}">(${x.delta > 0 ? '+' : ''}${x.delta})</span></td>
-          <td><button class="small" data-tweak="${i}" title="Change this set under “Your team”">Use this version</button></td></tr>`).join('')}
-        </table>
-        <p class="muted small">Other common items, or one attack for another common one, picked by the damage and speed table and then played against the same teams with the same luck as your team, so the change is the difference. Only attacks and non-Mega items are tried: the table can't judge status moves.</p>` : ''}
+        ${changesTable('tweak', r.tweaks, x => `<span class="pk">${showdownSprite(x.species)}<b>${esc(x.species)}</b>:&nbsp;</span>${esc(x.what)}`)}
+        <p class="muted small">Other common items, or one attack for another common one: the damage and speed table picks up to three, which play the same games as your team. Status moves aren't tried, because the table can't judge them.</p>` : ''}
       </div>
       <div>
         <h3>Every matchup <span class="muted small">worst first</span></h3>
         <table><tr><th>Team</th><th class="num">You win</th></tr>
         ${t.matchups.map(x => `<tr><td><span class="vs-mons" title="${esc(x.species.join(', '))}">${x.species.map(sp => showdownSprite(sp)).join('')}</span><div class="muted small">${x.source ? esc(x.source) : 'sampled from usage'}</div></td><td class="num"><span class="pill ${pctClass(x.win)}">${x.win}%</span></td></tr>`).join('')}
         </table>
-        <p class="muted small">Win rates come from simulated games with both sides picking their bring and lead by the preview model; ${t.matchups.length ? Math.round(r.games / t.matchups.length) : 0} games per matchup, so treat single matchups as rough. Deeper search depth plays more.</p>
+        <p class="muted small">Win rates come from simulated games with both sides picking their bring and lead by the preview model; ${t.matchups.length ? Math.round(t.games / t.matchups.length) : 0} games per matchup, so treat single matchups as rough. Deeper search depth plays more.</p>
       </div>
     </div>
   </div>`;

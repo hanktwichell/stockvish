@@ -1,10 +1,10 @@
 // Team Finder with fixed members: npm run test (or npx tsx test/finder.ts).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { findTeams } from '../src/engine/teamfinder.ts';
+import { findTeams, testTeam } from '../src/engine/teamfinder.ts';
 import { race } from '../src/engine/race.ts';
 import { importTeam } from '../src/data/sets.ts';
-import { toID } from '../src/ps.ts';
+import { Dex, toID } from '../src/ps.ts';
 
 const F = 'gen9championsvgc2026regmc';
 const mine = importTeam(fs.readFileSync(new URL('./fixtures/team-mine.txt', import.meta.url), 'utf8'));
@@ -32,6 +32,21 @@ for (const t of r.teams) {
 }
 console.log(`Finder, 4 fixed: ${r.teams.length} teams in ${(r.ms / 1000).toFixed(1)}s; fills ${fills.join(' | ')}`);
 
+// At most two Mega Stones on a found team: "Dragonite" is one that doesn't Mega Evolve, whatever most Dragonite hold.
+const dex = Dex.mod(Dex.formats.get(F).mod || 'gen9'), stones = (paste: string) => importTeam(paste).filter(s => dex.items.get(s.item).megaStone).length;
+const open = await findTeams(F, { quality: 'fast' });
+assert.ok(open.teams.length >= 4, `several different teams, got ${open.teams.length}`);
+for (const t of open.teams) assert.ok(stones(t.paste) <= 2, `${stones(t.paste)} Mega Stones: ${t.species}`);
+assert.deepEqual(open.teams.map(t => t.winRate), open.teams.map(t => t.winRate).sort((a, b) => b - a), 'best first');
+for (const [i, t] of open.teams.entries()) for (const u of open.teams.slice(0, i)) assert.ok(t.species.filter(x => u.species.includes(x)).length < 4, 'no near copies');
+
+// Test my team: swaps come with how sure they are, also for a team over the finder's own Mega limit.
+const heavy = mine.map((s, i) => ({ ...s, ...(['Dragonite', 'Metagross', 'Gengar'][i] ? { species: ['Dragonite', 'Metagross', 'Gengar'][i], name: '', item: ['Dragoninite', 'Metagrossite', 'Gengarite'][i] } : {}) }));
+const tested = await testTeam(F, heavy.filter((s, i) => heavy.findIndex(x => x.species === s.species) === i), 'fast');
+assert.equal(tested.teams.length, 1);
+assert.ok(tested.swapsTried! >= 5 && tested.swaps!.length >= 2, `swaps for a three-Mega team: ${tested.swapsTried} tried, ${tested.swaps!.length} listed`);
+for (const x of tested.swaps!) { assert.ok(x.margin > 0 && x.margin < 40, `a margin on ${x.in}: ${x.margin}`); assert.ok(!tested.teams[0].species.includes(x.in), 'a newcomer'); }
+
 // Sun and rain setters that both carry Weather Ball are not each other's weather core.
 const both = await findTeams(F, { quality: 'fast', include: ['Charizard-Mega-Y', 'Politoed'] });
 for (const t of both.teams) for (const h of t.highlights) assert.ok(!(/ core: /.test(h) && /Charizard/.test(h) && /Politoed/.test(h)), h);
@@ -48,8 +63,8 @@ while (!step.done) {
   step = contest.next(teams.map(t => Array.from({ length: (hi - lo) * 10 }, (_, i) => (i % 20 < truth[t] * 20 ? 1 : 0))));
 }
 assert.deepEqual(fields, [8, 4, 2, 2]);
-assert.equal(step.value[0], 2, 'the best team wins the race');
-assert.equal(new Set(step.value).size, truth.length, 'every team is ranked');
+assert.equal(step.value[0].i, 2, 'the best team wins the race');
+assert.equal(new Set(step.value.map(x => x.i)).size, truth.length, 'every team is ranked');
 const games = r.teams.map(t => t.games!);
 assert.ok(games[0] > Math.min(...games), 'the top team played more than those out early');
 assert.ok(r.teams[0].margin! < 20, `the top win rate is reasonably sure, got ±${r.teams[0].margin}`);

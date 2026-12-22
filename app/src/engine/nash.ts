@@ -14,6 +14,7 @@ export function solveZeroSum(m: number[][], iterations = 4000): NashResult {
   const rReg = new Float64Array(R), cReg = new Float64Array(C);
   const rAvg = new Float64Array(R), cAvg = new Float64Array(C);
   const rS = new Float64Array(R), cS = new Float64Array(C);
+  const used = new Int32Array(C);
   const strat = (reg: Float64Array, out: Float64Array) => {
     let sum = 0;
     for (let i = 0; i < reg.length; i++) sum += reg[i] > 0 ? reg[i] : 0;
@@ -25,17 +26,18 @@ export function solveZeroSum(m: number[][], iterations = 4000): NashResult {
     // Row utilities vs column strategy, column utilities vs row strategy.
     let v = 0;
     const ru = new Float64Array(R), cu = new Float64Array(C);
+    // Most options drop out quickly: only the ones still played are summed.
+    let live = 0;
+    for (let j = 0; j < C; j++) if (cS[j] !== 0) used[live++] = j;
     for (let i = 0; i < R; i++) {
       let u = 0;
       const row = m[i];
-      for (let j = 0; j < C; j++) u += row[j] * cS[j];
+      for (let q = 0; q < live; q++) u += row[used[q]] * cS[used[q]];
       ru[i] = u;
-      v += rS[i] * u;
-    }
-    for (let j = 0; j < C; j++) {
-      let u = 0;
-      for (let i = 0; i < R; i++) u -= m[i][j] * rS[i];
-      cu[j] = u;
+      const p = rS[i];
+      if (p === 0) continue;
+      v += p * u;
+      for (let j = 0; j < C; j++) cu[j] -= row[j] * p;
     }
     for (let i = 0; i < R; i++) rReg[i] = Math.max(0, rReg[i] + ru[i] - v);
     for (let j = 0; j < C; j++) cReg[j] = Math.max(0, cReg[j] + cu[j] + v);
