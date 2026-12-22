@@ -4,7 +4,7 @@ Stockvish as an app for macOS, Windows and Linux: the same screens as [`app/`](.
 
 ## What it adds
 
-- **Native engine.** Best move, team preview and game reviews run on the compiled engine, on as many threads as you choose. If it can't run, the WebAssembly engine answers.
+- **Native engine.** Best move, team preview and game reviews run on Stockvish Dragonite, compiled for your computer, on as many threads as you choose. If it can't run, its WebAssembly version answers.
 - **Your work as files,** in `Documents/Stockvish` (Settings can move it):
   - `Teams/`: your saved teams, as Showdown exports. The page's **Save** button writes them. Drop a file in, or edit one, and the app picks it up.
   - `Notes/`: your notes and logged games on each opponent, as Markdown.
