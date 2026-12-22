@@ -13,7 +13,7 @@
 import { Dex, toID, type PokemonSet } from '../ps.ts';
 import { getFormat, isRestricted } from '../data/formats.ts';
 import { loadUsage, type UsageData, type UsageEntry } from '../data/usage.ts';
-import { SetFactory, makeRng, exportTeam, type Rng } from '../data/sets.ts';
+import { SetFactory, makeRng, exportTeam, importTeam, type Rng } from '../data/sets.ts';
 import { calcBattle, pairCalc, heuristicMatrix, matchupTable, type PickOption } from './preview.ts';
 import { solveZeroSum } from './nash.ts';
 import { race, pulled } from './race.ts';
@@ -23,6 +23,7 @@ import type { MatchItem } from './fast-games.ts';
 import type { ConcreteBoard } from './state.ts';
 import type { GameItem } from './sim.ts';
 import { loadCurated, type EventTop } from '../data/curated.ts';
+import { USUAL, setKey } from '../data/tuned-sets.ts';
 import { expectedWinRate, ratingBonus, type Results } from '../data/results.ts';
 
 export interface FinderOptions {
@@ -52,7 +53,7 @@ export interface FinderOptions {
 export interface Swap {
   out: string;
   in: string;
-  /** Its set (the most common one). */
+  /** Its set (the best measured one that fits). */
   paste: string;
   winRate: number;
   /** Win rate change against your team as it is, in points. */
@@ -99,6 +100,8 @@ export interface FoundTeam {
   margin?: number;
   /** The fast score from the damage and speed table. It picks which set tweaks to test; it says little about strength. */
   fitness: number;
+  /** Members with a better set than their most common one: what's different, and what that gained in games with real tournament teams (points, ± 95%). */
+  tuned?: { species: string; what: string; gain: number; margin: number }[];
   /** Set when it's exactly a recent tournament team's six: whose, and where. */
   source?: string;
   highlights: string[];
@@ -113,7 +116,7 @@ export interface FoundTeam {
 export interface VsTeam { win: number; species: string[]; label: string }
 export interface FinderResult {
   format: string;
-  source: { month: string; rating: number; battles: number; borrowedFrom?: string };
+  source: { month: string; rating: number; battles: number; borrowedFrom?: string; lists?: UsageData['lists'] };
   teams: FoundTeam[];
   meta: string[][];
   /** Where each metagame team came from: "Tzegu, 1st at METAVGC ARENA #8 (2026-12-19)", or "" if sampled from usage. */
@@ -164,6 +167,10 @@ interface Traits {
   weak: string[];
 }
 
+/** How much a set change's effect differs from team to team, and what's known of one nobody measured (the average of those measured): in win rate. */
+const TEAM_SPREAD = 0.015, UNMEASURED = { gain: -0.01, error: 0.016 };
+/** Test my team: how many set changes play, the likeliest first, before the best of them play on. */
+const TWEAKS = 8;
 /** Against one team, this many quick games per block first learn what each side should bring: that predicted ladder results best, but costs too much against a whole metagame. */
 const AIM_SCOUT = 48;
 /** How many games the matchup model counts for next to the played ones, in single matchups. */
@@ -396,7 +403,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   let events: EventTop[] = [], results: Results | null = null;
   try { const c = await loadCurated(format.id); events = c?.events || []; results = c?.results || null; } catch { /* no teambuilder data */ }
   if (opts.tune?.noResults) results = null;
-  const eventTeams: { species: string[]; source: string; short: string }[] = [];
+  const eventTeams: { species: string[]; source: string; short: string; paste?: string }[] = [];
   const addToPool = (name: string): boolean => {
     const sp = factory.dex.species.get(name);
     if (!sp.exists || !factory.isLegalSpecies(sp.name)) return false;
@@ -418,6 +425,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       if (species.length === 6 && species.every(addToPool)) {
         eventTeams.push({
           species,
+          paste: t.paste,
           source: `${t.player}${t.place ? `, ${ordinal(t.place)}` : ''} at ${ev.name.replace(/\s*\|.*$/, '').trim()} (${ev.date})`,
           short: `${t.player}'s team${t.place ? ` (${ordinal(t.place)})` : ''}`,
         });
@@ -436,6 +444,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   // Metagame: up to half recent tournament teams (newest first, no repeats), the rest sampled from
   // usage, interleaved so the test games (the first simMeta) cover both kinds.
   const real: number[][] = [], realSource: string[] = [], realShort: string[] = [];
+  /** Their exact lists, by team. */
+  const sheets = new Map<number[], PokemonSet[]>();
   const seenTeam = new Set<string>();
   for (const t of eventTeams) {
     if (real.length >= Math.floor(Q.meta / 2)) break;
@@ -444,10 +454,23 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     if (idx.some(i => i < 0) || !legalTeam(pool, idx) || seenTeam.has(key)) continue;
     seenTeam.add(key);
     real.push(idx);
+    if (t.paste) {
+      const sets = importTeam(t.paste), own = idx.map(i => sets.find(s => dexNum(s.species) === dexNum(pool[i].species))!);
+      if (own.every(Boolean)) sheets.set(idx, own.map(s => ({ ...s, name: s.species })));
+    }
     realSource.push(t.source);
     realShort.push(t.short);
   }
   const sampled = sampleTeams(pool, Q.meta - real.length, rng);
+  // With tournament lists, the drawn teams run sets drawn from them too.
+  if (usage.lists) for (const t of sampled) {
+    const used = new Set<string>();
+    sheets.set(t, t.map(i => {
+      const set = factory.sampleSet(pool[i].species, rng, pool[i].mega ? {} : { noMega: true }, used);
+      if (set.item) used.add(toID(set.item));
+      return { ...set, name: set.species };
+    }));
+  }
   const meta: number[][] = [], metaSource: string[] = [], metaShort: string[] = [];
   for (let i = 0; i < Math.max(real.length, sampled.length); i++) {
     if (i < real.length) { meta.push(real[i]); metaSource.push(realSource[i]); metaShort.push(realShort[i]); }
@@ -496,17 +519,49 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   const aiming = targetIdx.length > 0;
   /** What the tournament records of a team's Pokémon add to its win rate (nothing when it only has to beat one team). */
   const megaOf = (p: PoolMon): string => { const stone = p.set.item && factory.dex.items.get(p.set.item).megaStone; return stone ? stone[factory.dex.species.get(p.species).name] || Object.values(stone)[0] : p.species; };
-  const bonusOf = (team: number[]) => (aiming ? 0 : ratingBonus(results, team.map(i => megaOf(pool[i]))));
+  const recordsOf = (team: number[]) => (aiming ? 0 : ratingBonus(results, team.map(i => megaOf(pool[i]))));
+  /** Players with the usual moves win more than games say (docs/BENCHMARKS.md): what a member's unusual ones take off its team's win rate. */
+  const unusualOf = new Map<PokemonSet, number>();
+  const unusual = (i: number, set: PokemonSet): number => {
+    let x = unusualOf.get(set);
+    if (x === undefined) { const name = megaOf(pool[i]); unusualOf.set(set, x = USUAL / 6 * (factory.usualness(name, set) - factory.usualness(name, usualSet(factory, name)))); }
+    return x;
+  };
+  const bonusOf = (team: number[], sets: PokemonSet[]) => recordsOf(team) + (aiming ? 0 : team.reduce((a, i, k) => a + unusual(i, sets[k]), 0));
   /** Pool entries a found team may use (not the tested or targeted teams' own sets). */
   const usable = (i: number) => !/^(mine|target|tweak):/.test(pool[i].key);
+  /**
+   * The best sets for a team's members together: versions people run, by what they gained in thousands of games (tuned-sets.ts),
+   * no item twice. Your own sets stay as they are. Against one team the measurements, made against the whole metagame, don't count.
+   */
+  const bestSets = (team: number[]): PokemonSet[] => {
+    const own = team.map(i => pool[i].key.startsWith('keep:')), taken = new Set(team.filter((_, k) => own[k]).map(i => toID(pool[i].set.item)));
+    const versions = team.map((i, k) => (own[k] ? [{ set: pool[i].set, value: 0 }] : aiming ? [{ set: pool[i].set, value: 0 }] : factory.tunedSets(pool[i].species).slice(0, 5)));
+    let best: PokemonSet[] = [], top = -Infinity;
+    const place = (k: number, sets: PokemonSet[], used: Set<string>, value: number) => {
+      if (value <= top) return;
+      if (k === team.length) { best = sets; top = value; return; }
+      let any = false;
+      for (const { set, value: v } of versions[k]) {
+        const item = toID(set.item);
+        if (item && used.has(item) && !own[k]) continue;
+        any = true;
+        place(k + 1, [...sets, set], new Set(used).add(item), value + v);
+      }
+      // All its items are taken: its next most common one.
+      if (!any) { const set = usualSet(factory, pool[team[k]].species, used); place(k + 1, [...sets, set], new Set(used).add(toID(set.item)), value - 0.03); }
+    };
+    place(0, [], taken, 0);
+    return best.map(x => ({ ...x, name: x.species }));
+  };
 
   onProgress?.('Calculating matchups across the metagame', 0.06);
   const { m } = poolTable(format.id, pool);
 
   // Fast score: average advantage in the table against the metagame teams + composition.
-  const fitCache = new Map<number, number>();
-  /** The same number for the same members in any order (six pool indices below 448 fit in a double). */
-  const teamKey = (team: number[]): number => [...team].sort((a, b) => a - b).reduce((k, i) => k * 448 + i + 1, 0);
+  const fitCache = new Map<string, number>();
+  /** The same for the same members in any order. */
+  const teamKey = (team: number[]): string => [...team].sort((a, b) => a - b).join();
   const fitness = (team: number[], key = teamKey(team)): number => {
     const c = fitCache.get(key);
     if (c !== undefined) return c;
@@ -529,6 +584,28 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     return v;
   };
   const testing = mineIdx.length > 0;
+  // Tyranitar can't read a set or two of some rarer team: then everything is played in the slower simulator.
+  const readable = !!fastGames && pool.every(p => fastGames.team(exportTeam([p.set])) >= 0) && [...sheets.values()].every(s => fastGames.team(exportTeam(s)) >= 0);
+  /**
+   * Every set worth trying on the tested team, one change each: the other sets people run on its members, and theirs with
+   * another common item or attack. Their nature, points and ability stay. `gain`: what's known of it from other teams (less surely if those had another nature).
+   */
+  interface SetOption { k: number; set: PokemonSet; gain: number; error: number }
+  const setOptions = (team: number[], sets: PokemonSet[]): SetOption[] => team.flatMap((i, k) => {
+    const taken = new Set(sets.filter((_, q) => q !== k).map(x => toID(x.item)).filter(Boolean)), species = megaOf(pool[i]), own = setKey(sets[k].item, sets[k].moves);
+    const known = new Map(factory.tunedSets(species).map(x => [setKey(x.set.item, x.set.moves), x])), now = known.get(own) || UNMEASURED;
+    const all = new Map([...[...known.values()].map(x => x.set), ...factory.variants(species, sets[k])].map(x => [setKey(x.item, x.moves), x]));
+    all.delete(own);
+    return [...all].flatMap(([key, x]) => {
+      const set = { ...sets[k], item: x.item, moves: x.moves }, then = known.get(key) || UNMEASURED;
+      return taken.has(toID(x.item)) || fastGames!.team(exportTeam([set])) < 0 ? [] : [{ k, set, gain: then.gain - now.gain, error: Math.hypot(then.error, now.error, TEAM_SPREAD, x.nature === sets[k].nature ? 0 : UNMEASURED.error) }];
+    });
+  });
+  /** What one set does differently from another: "Life Orb instead of Assault Vest; U-turn instead of Protect". */
+  const setChange = (from: PokemonSet, to: PokemonSet): string => {
+    const name = (x: string) => factory.dex.moves.get(x).name, less = from.moves.filter(x => !to.moves.some(y => toID(y) === toID(x))).map(name), more = to.moves.filter(x => !from.moves.some(y => toID(y) === toID(x))).map(name);
+    return [...(toID(to.item) !== toID(from.item) ? [`${to.item || 'no item'} instead of ${from.item || 'no item'}`] : []), ...(more.length ? [`${more.join(', ')} instead of ${less.join(', ') || 'an empty slot'}`] : [])].join('; ');
+  };
   // Testing a team: also try single swaps, so the result can say what to change, not just what's
   // wrong. The newcomers are ones seen with the other members; test games choose among them.
   const swapPlans: { k: number; j: number; team: number[] }[] = [];
@@ -544,8 +621,9 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   // And the best single-set changes: another common item, or one of its attacks for another common
   // one. Only what the damage table can see changes (attacks for attacks, items other than Mega
   // Stones); status moves, Fake Out and speed-control attacks stay.
-  const tweakPlans: { k: number; v: number; what: string; team: number[] }[] = [];
-  if (testing) {
+  // With quick games, games choose instead (below).
+  const tweakPlans: { k: number; set: PokemonSet; what: string; team: number[]; before?: SetOption }[] = [];
+  if (testing && !readable) {
     const dex = factory.dex;
     const fixed = (id: string) => { const mv = dex.moves.get(id); return !mv.exists || mv.category === 'Status' || mv.id === 'fakeout' || SPEED_CONTROL.includes(mv.id); };
     const variants: { k: number; set: PokemonSet; what: string }[] = [];
@@ -594,7 +672,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     const base = fitness(mineIdx);
     const cands = variants.map((x, n) => {
       const team = [...mineIdx]; team[x.k] = first + n;
-      return { k: x.k, v: first + n, what: x.what, team, f: fitness(team) };
+      return { k: x.k, set: x.set, what: x.what, team, f: fitness(team) };
     }).filter(c => c.f > base + 1e-4).sort((a, b) => b.f - a.f);
     for (const c of cands) {
       if (tweakPlans.length >= 3) break;
@@ -609,8 +687,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   const tooMany = Math.max(1, Math.ceil(free * 0.6));
   /** No two of these share 4 of 6 members, or that share of the places left to fill. */
   const alike = (a: number[], b: number[]) => free > 0 && a.filter(x => b.includes(x) && !locked.includes(x)).length >= tooMany;
-  const eventKeys = new Map<number, string>();
-  const entered = new Set<number>();
+  const eventKeys = new Map<string, string>();
+  const entered = new Set<string>();
   const enter = (t: number[]) => { const k = teamKey(t); if (!entered.has(k)) { entered.add(k); finalists.push(t); } };
   if (!testing) {
     const size = opts.tune?.top || Q.field;
@@ -630,17 +708,16 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   const simMeta = aiming ? [targetIdx] : meta;
   const itemsFixed = (team: number[]) => fixItems(factory, pool, team);
   const mineSets = (opts.mine || []).map(x => ({ ...x, name: x.name || x.species }));
-  // A swap keeps your sets and brings the newcomer's most common set, with another item if yours clash.
+  // A swap keeps your sets and brings the newcomer's best set that doesn't hold an item of yours.
   const swapSet = (k: number, j: number): PokemonSet[] => {
     const used = new Set(mineSets.filter((_, i) => i !== k).map(x => toID(x.item)).filter(Boolean));
-    let set = pool[j].set;
-    if (set.item && used.has(toID(set.item))) set = usualSet(factory, pool[j].species, used);
+    const set = factory.tunedSets(pool[j].species).find(x => !x.set.item || !used.has(toID(x.set.item)))?.set || usualSet(factory, pool[j].species, used);
     return mineSets.map((x, i) => (i === k ? { ...set, name: set.species } : x));
   };
   const finalistSets: PokemonSet[][] = testing
-    ? [mineSets, ...swapPlans.map(x => swapSet(x.k, x.j)), ...tweakPlans.map(x => mineSets.map((y, i) => (i === x.k ? { ...pool[x.v].set, name: y.name } : y)))]
-    : finalists.map(itemsFixed);
-  const metaSets = simMeta.map(itemsFixed);
+    ? [mineSets, ...swapPlans.map(x => swapSet(x.k, x.j)), ...tweakPlans.map(x => mineSets.map((y, i) => (i === x.k ? { ...x.set, name: y.name } : y)))]
+    : finalists.map(bestSets);
+  const metaSets = simMeta.map(o => sheets.get(o) || itemsFixed(o));
   /** Both sides' bring-and-lead mixes for finalist ti against metagame team oi. */
   const mixes = new Map<string, { myOpts: PickOption[]; theirOpts: PickOption[]; row: number[]; col: number[]; model: number }>();
   const mixFor = (ti: number, oi: number) => {
@@ -670,8 +747,6 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   };
   /** Games lo..hi-1 of a finalist against a metagame team. */
   interface Block { t: number; o: number; lo: number; hi: number }
-  // Tyranitar can't read a set or two of some rarer team: then everything is played in the slower simulator.
-  const readable = !!fastGames && pool.every(p => fastGames.team(exportTeam([p.set])) >= 0);
   const pastes = new Map<PokemonSet[], string>();
   const pasteOf = (sets: PokemonSet[]) => { let x = pastes.get(sets); if (!x) pastes.set(sets, x = exportTeam(sets)); return x; };
   /** The results of each block's games. */
@@ -703,11 +778,21 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   /** How likely each team is to win, and the first game number that counts: the last race starts afresh, as the games before it chose who's in it and flatter them. */
   const rates = new Map<number, { rate: number; from: number }>();
   let order = finalists.map((_, t) => t);
+  /** The average difference between two versions' results in the same games, and its standard error. */
+  const difference = (a: number[], b: number[]) => {
+    const d = a.map((v, i) => v - b[i]).filter(x => !Number.isNaN(x)), mean = d.reduce((x, y) => x + y, 0) / (d.length || 1);
+    return { mean, error: d.length > 1 ? Math.sqrt(d.reduce((x, y) => x + (y - mean) ** 2, 0) / (d.length - 1) / d.length) : 1 };
+  };
+  /** What was known of a change and what new games say of it, each by how sure it is. */
+  const believed = (known: { gain: number; error: number }, games: { mean: number; error: number }) => {
+    const a = 1 / known.error ** 2, b = 1 / Math.max(1e-3, games.error) ** 2;
+    return { gain: (known.gain * a + games.mean * b) / (a + b), error: 1 / Math.sqrt(a + b) };
+  };
   /** The swaps worth reporting, by place in swapPlans. */
   const goodSwaps: number[] = [];
   if (testing) {
     // A short race chooses the swaps. Its games don't count: the chosen ones play your team's games next.
-    const contest = race(swapPlans.length, Q.finals, swapPlans.map(x => bonusOf(x.team)));
+    const contest = race(swapPlans.length, Q.finals, swapPlans.map((x, i) => bonusOf(x.team, finalistSets[1 + i])));
     let next = contest.next();
     for (let k = 0; !next.done; k++) {
       const { teams: ids, lo, hi } = next.value;
@@ -718,8 +803,21 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       const x = swapPlans[i];
       if (goodSwaps.length < 3 && !goodSwaps.some(q => pool[swapPlans[q].j].base === pool[x.j].base)) goodSwaps.push(i);
     }
+    // The same for your sets. Which changes play, and which of them are reported, also goes by what they were worth in other teams.
+    if (readable) {
+      const value = (o: SetOption) => o.gain + unusual(mineIdx[o.k], o.set) - unusual(mineIdx[o.k], mineSets[o.k]);
+      const options = setOptions(mineIdx, mineSets).sort((a, b) => value(b) - value(a)).slice(0, TWEAKS), at = finalists.length;
+      const enterAll = (xs: SetOption[]) => { finalists.push(...xs.map(() => mineIdx)); finalistSets.push(...xs.map(o => mineSets.map((s, k) => (k === o.k ? o.set : s)))); };
+      enterAll(options);
+      const values = byTeam(options.length + 1, await playOnly([0, ...options.map((_, i) => at + i)].flatMap(t => block(t, 4096, 4096 + Q.variants / 4)), 0.36, 0.5));
+      const played = options.map((o, i) => { const { gain, error } = believed(o, difference(values[i + 1], values[0])); return { ...o, gain, error }; }).sort((a, b) => value(b) - value(a));
+      for (const o of played) if (tweakPlans.length < 3 && value(o) > 0 && tweakPlans.filter(x => x.k === o.k).length < 2) tweakPlans.push({ ...o, what: setChange(mineSets[o.k], o.set), team: mineIdx, before: o });
+      finalists.length = finalistSets.length = at;
+      enterAll(tweakPlans.map(x => x.before!));
+      mixes.clear();
+    }
     const versions = [...goodSwaps.map(i => 1 + i), ...tweakPlans.map((_, i) => 1 + swapPlans.length + i)];
-    await play([...block(0, 0, Q.test), ...versions.flatMap(t => block(t, 0, Q.variants))], 0.36, 1);
+    await play([...block(0, 0, Q.test), ...versions.flatMap(t => block(t, 0, Q.variants))], readable ? 0.5 : 0.36, 1);
   } else if (opts.tune?.games) {
     await play(finalists.flatMap((_, t) => block(t, 0, opts.tune!.games!)), 0, 1);
   } else {
@@ -727,7 +825,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     let done = 0, game = 0;
     const sum: number[] = [], count: number[] = [];
     const step = async (ids: number[], lo: number, hi: number, cost = ids.length): Promise<number[][]> => {
-      const values = byTeam(ids.length, await play(ids.flatMap(t => block(t, lo * each, hi * each)), done / work, Math.min(1, (done + cost) / work)));
+      const values = byTeam(ids.length, await play(ids.flatMap(t => block(t, lo * each, hi * each)), done / work, (done + cost) / work));
       done += cost;
       return values;
     };
@@ -737,7 +835,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
         for (const v of values[i]) if (!Number.isNaN(v)) { sum[t] += v; count[t]++; }
       });
       pulled(sum, count).forEach((rate, t) => rates.set(t, { rate, from: 0 }));
-      const value = finalists.map((t, i) => rates.get(i)!.rate + bonusOf(t));
+      const value = finalists.map((t, i) => rates.get(i)!.rate + bonusOf(t, finalistSets[i]));
       order = finalists.map((_, t) => t).sort((a, b) => value[b] - value[a]);
     };
     tally(order, await step(order, game, game += Q.per));
@@ -756,14 +854,14 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
           if (team) enter(finalists[p].map(i => (i === gone ? team[5] : i)));
         }
       }
-      for (let t = first; t < finalists.length; t++) finalistSets.push(itemsFixed(finalists[t]));
+      for (let t = first; t < finalists.length; t++) finalistSets.push(bestSets(finalists[t]));
       const ids = [...parents, ...finalists.map((_, t) => t).slice(first)];
       tally(ids, await step(ids, game, game += Q.per));
     }
     // The last race, with at most two versions of a team.
     const last: number[] = [];
     for (const t of order) if (last.length < Q.last && last.filter(x => alike(finalists[x], finalists[t])).length < 2) last.push(t);
-    const contest = race(last.length, Q.finals, last.map(t => bonusOf(finalists[t])));
+    const contest = race(last.length, Q.finals, last.map(t => bonusOf(finalists[t], finalistSets[t])));
     let next = contest.next();
     while (!next.done) {
       const ids = next.value.teams.map(i => last[i]);
@@ -783,22 +881,30 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       // `est` leans on the matchup model as if it were two games: a few games alone say 0% or 100%.
       return { o, n: r.length, w: r.length ? sum / r.length : 0.5, est: (sum + MODEL_GAMES * mixFor(ti, oi).model) / (r.length + MODEL_GAMES) };
     });
+    const bonus = bonusOf(t, finalistSets[ti]);
     const winRate = rated ? rated.rate : per.reduce((a, x) => a + x.w, 0) / per.length;
     const games = per.reduce((a, x) => a + x.n, 0);
     const spread = Math.max(0.1, Math.min(0.9, winRate));
     const sorted = [...per].sort((a, b) => b.est - a.est);
     const name = (o: number[]) => (o === targetIdx ? 'their team' : metaShort[meta.indexOf(o)] || o.map(i => pool[i].species).join(', '));
+    // With the sets it has here, not the usual ones.
+    const asPlayed = t.map((i, k) => ({ ...pool[i], set: finalistSets[ti][k], traits: undefined, logLift: undefined }));
+    const changes = testing || aiming ? [] : t.flatMap((i, k) => {
+      const set = finalistSets[ti][k], known = factory.tunedSets(pool[i].species).find(x => x.gain > 0 && setKey(x.set.item, x.set.moves) === setKey(set.item, set.moves));
+      return known && !pool[i].key.startsWith('keep:') ? [{ species: pool[i].species, what: setChange(usualSet(factory, pool[i].species), set), gain: points(known.gain), margin: points(1.96 * known.error) }] : [];
+    });
     const vsTeam = (x: { o: number[]; est: number }): VsTeam => ({ win: Math.round(x.est * 100), species: x.o.map(i => pool[i].species), label: x.o === targetIdx ? 'their team' : metaShort[meta.indexOf(x.o)] || '' });
     return {
       species: t.map(i => pool[i].species),
       paste: exportTeam(finalistSets[ti]),
       winRate: Math.round(winRate * 1000) / 10,
-      ...(results && !aiming ? { expected: points(expectedWinRate(winRate, bonusOf(t))), records: points(expectedWinRate(winRate, bonusOf(t)) - expectedWinRate(winRate, 0)) } : {}),
+      ...(results && !aiming ? { expected: points(expectedWinRate(winRate, bonus)), records: points(expectedWinRate(winRate, bonus) - expectedWinRate(winRate, bonus - recordsOf(t))) } : {}),
       games,
       margin: games ? Math.round(196 * Math.sqrt(spread * (1 - spread) / games)) : 50,
       fitness: Math.round(fitness(t) * 1000) / 1000,
       ...(eventKeys.has(teamKey(t)) ? { source: eventKeys.get(teamKey(t)) } : {}),
-      highlights: composition(pool, t).notes,
+      ...(changes.length ? { tuned: changes } : {}),
+      highlights: composition(asPlayed, t.map((_, k) => k)).notes,
       bestMatchups: sorted.slice(0, 2).map(x => `${Math.round(x.est * 100)}% vs ${name(x.o)}`),
       worstMatchups: sorted.slice(-2).reverse().map(x => `${Math.round(x.est * 100)}% vs ${name(x.o)}`),
       bestVs: sorted.slice(0, 2).map(vsTeam),
@@ -816,19 +922,19 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   const threats = testing ? threatsTo(pool, m, mineIdx, meta) : [];
   const threatIdx = (name: string) => pool.findIndex((p, i) => p.species === name && usable(i));
   // A version against your team over the same games (seeds) only.
-  const paired = (ti: number) => {
-    const d: number[] = [];
+  const paired = (ti: number, known?: { gain: number; error: number }) => {
+    const mine: number[] = [], theirs: number[] = [];
     record[ti].forEach((games, o) => {
-      const mine = new Map(record[0][o].map(x => [x.g, x.v]));
-      for (const { g, v } of games) { const w = mine.get(g); if (w !== undefined) d.push(v - w); }
+      const own = new Map(record[0][o].map(x => [x.g, x.v]));
+      for (const { g, v } of games) { const w = own.get(g); if (w !== undefined) { theirs.push(v); mine.push(w); } }
     });
-    if (d.length < 2) return { delta: 0, margin: 50 };
-    const mean = d.reduce((a, b) => a + b, 0) / d.length, sd = Math.sqrt(d.reduce((a, b) => a + (b - mean) ** 2, 0) / (d.length - 1));
-    return { delta: Math.round(mean * 1000) / 10, margin: Math.round(196 * sd / Math.sqrt(d.length)) };
+    if (mine.length < 2) return { delta: 0, margin: 50 };
+    const games = difference(theirs, mine), { gain, error } = known ? believed(known, games) : { gain: games.mean, error: games.error };
+    return { delta: points(gain), margin: Math.round(196 * error) };
   };
   const tweaks: Tweak[] = tweakPlans.map((x, i) => {
     const ti = 1 + swapPlans.length + i;
-    return { species: pool[mineIdx[x.k]].species, what: x.what, paste: exportTeam([finalistSets[ti][x.k]]), winRate: report(finalists[ti], ti).winRate, ...paired(ti) };
+    return { species: pool[mineIdx[x.k]].species, what: x.what, paste: exportTeam([finalistSets[ti][x.k]]), winRate: report(finalists[ti], ti).winRate, ...paired(ti, x.before) };
   }).sort((a, b) => b.delta - a.delta);
   const swaps: Swap[] = goodSwaps.map(i => ({ x: swapPlans[i], i, d: paired(i + 1) })).map(({ x, i, d }) => ({
     out: pool[mineIdx[x.k]].species,
@@ -836,12 +942,12 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     paste: exportTeam([finalistSets[i + 1][x.k]]),
     winRate: report(finalists[i + 1], i + 1).winRate,
     ...d,
-    ...(results ? { gain: points(expectedWinRate(out[0].winRate / 100 + d.delta / 100, bonusOf(x.team)) - expectedWinRate(out[0].winRate / 100, bonusOf(mineIdx))) } : {}),
+    ...(results ? { gain: points(expectedWinRate(out[0].winRate / 100 + d.delta / 100, bonusOf(x.team, finalistSets[i + 1])) - expectedWinRate(out[0].winRate / 100, bonusOf(mineIdx, mineSets))) } : {}),
     answers: threats.filter(t => { const ti = threatIdx(t.species); return ti >= 0 && m[x.j][ti] > 0.3; }).map(t => t.species),
   })).sort((a, b) => (b.gain ?? b.delta) - (a.gain ?? a.delta));
   return {
     format: format.name,
-    source: { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom },
+    source: { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom, ...(usage.lists ? { lists: usage.lists } : {}) },
     teams: out,
     meta: meta.map(o => o.map(i => pool[i].species)),
     metaSource,

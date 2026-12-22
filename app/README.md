@@ -50,7 +50,7 @@ Pick a **Regulation** and a **Search depth** (Fast / Normal / Deep) in the top b
 
 Click **Find best teams**. You can optionally:
 
-- **Build around** Pokémon by name (their most common sets), or **leave out** others.
+- **Build around** Pokémon by name (the finder chooses their sets), or **leave out** others.
 - **Keep from your team:** paste one or more Pokémon under **Your team** in the Battle Assistant, then click the ones to keep. Their exact sets stay and the finder fills the other places.
 
 Each result shows:
@@ -59,6 +59,7 @@ Each result shows:
   - its win rate in simulated games against the metagame: recent tournament top-cut teams plus teams sampled from usage stats
   - how teams with each of its Pokémon really did, from every player's record in the regulation's online tournaments
 - just the simulated win rate where there are no tournament records (Reg M-B, Scarlet/Violet formats)
+- **tuned sets:** where another set people run did better than a Pokémon's most common one, what's different and what that won over thousands of games in real tournament teams
 - its speed control, Fake Out, Intimidate, redirection and weather cores
 - shared weaknesses
 - its best and worst matchups, naming the tournament teams (e.g. "Tzegu's team (1st)")
@@ -71,7 +72,7 @@ Each result shows:
 - **Biggest threats:** the metagame Pokémon that beat most of your team one-on-one, with your answers to each (or "none") and how many metagame teams bring them
 - **Every matchup**, worst first, naming each tournament team's player, placing and event
 - **Swaps worth trying:** the three single swaps the model likes best, each played against the same teams, with the win-rate change and which threats the newcomer answers. **Use this version** puts it under **Your team**.
-- **Set tweaks worth trying:** another common item, or one attack for another common one, on one of your Pokémon. Each is played with the same luck as your team, so the change in win rate is the change's. **Use this version** edits that set in your paste.
+- **Set tweaks worth trying:** other sets, items and moves people run on your Pokémon. Each is played with the same luck as your team, so the change in win rate is the change's. **Use this version** edits that set in your paste.
 - **Compare with a saved team:** pick one of your saved teams next to the button, and both play the same metagame teams. You get both win rates, both top threats, and every matchup with the change, biggest gains first.
 
 **Beat their team** searches for teams built to beat the opponent in the Battle Assistant, e.g. the event winner you expect to face (their open sheet, or their likeliest sets on closed sheets). Teams are scored mostly against that team, with a little of the wider metagame so they stay playable, then each plays 16+ simulated games against it.
@@ -79,7 +80,7 @@ Each result shows:
 **Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
 
 - **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
-- **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones; usage stats supply the rest of each set.
+- **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** loads that player's exact list as an open sheet, and **Use as my team** loads it as yours (stat points aren't published, so those are the usual ones). Where a list isn't available, **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones.
 
 ### Battle Assistant
 
@@ -144,7 +145,9 @@ What the numbers mean:
 | Piece | File | What it does |
 |---|---|---|
 | Formats | `src/data/formats.ts` | Lists VGC regulations from Showdown (rules, Mega/Tera, restricted limits). |
-| Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats. |
+| Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats, corrected by their own tournament lists. |
+| Tournament lists | `src/data/lists.ts`, `src/data/lists/` | What players really brought: items, moves, natures and whole sets from the full lists of online tournaments. `npx tsx scripts/fetch-lists.ts` collects them after new events. |
+| Tuned sets | `src/data/tuned-sets.ts`, `src/data/sets/` | What each common version of a set wins over the most common one. `npx tsx scripts/tune-sets.ts` measures them, about 15 minutes a regulation. |
 | Replay import | `src/data/replay.ts` | Replays a Showdown protocol log into per-turn board snapshots, plus what each side did each turn. |
 | Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |
 | Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility, volatile effects, and the move restrictions they cause. |

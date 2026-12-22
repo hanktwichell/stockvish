@@ -6,6 +6,8 @@
 import { Dex, Teams, TeamValidator, toID, type PokemonSet, type StatsTable, STATS } from '../ps.ts';
 import { getFormat, formatDex } from './formats.ts';
 import type { UsageData, UsageEntry, Dist } from './usage.ts';
+import { spreadFor } from './lists.ts';
+import { USUAL, setKey } from './tuned-sets.ts';
 
 export type Rng = () => number;
 
@@ -56,6 +58,9 @@ export interface KnownInfo {
   noMega?: boolean;
 }
 
+/** One version of a Pokémon's set, against its most common one: see SetFactory.tunedSets. */
+export interface TunedVersion { set: PokemonSet; gain: number; error: number; value: number }
+
 export class SetFactory {
   readonly formatId: string;
   readonly dex: any;
@@ -64,6 +69,7 @@ export class SetFactory {
   private validator: any;
   private bySpecies = new Map<string, UsageEntry[]>();
   private legalCache = new Map<string, boolean>();
+  private tunedCache = new Map<string, TunedVersion[]>();
 
   constructor(formatId: string, readonly usage: UsageData | null) {
     const f = getFormat(formatId);
@@ -250,6 +256,8 @@ export class SetFactory {
         : spAsked.exists ? this.baseSpeciesOf(spAsked.name) : species;
     const set = this.blankSet(baseName);
     const baseSp = this.dex.species.get(set.species);
+    const listed = entry?.sets ? this.listedSet(entry, isMega, known, forbiddenItems, rng) : undefined;
+    if (listed) known = { ...known, item: known.item ?? this.dex.items.get(listed.item).name, moves: [...(known.moves || []), ...listed.moves.filter(m => !(known.moves || []).some(x => toID(x) === m))].slice(0, 4), ability: known.ability || listed.ability, nature: known.nature || listed.nature };
     const top = (d: Dist, filter?: (k: string) => boolean) =>
       rng ? pick(d, rng, filter ? (k => !filter(k)) : undefined) : d.find(([k]) => !filter || filter(k))?.[0];
 
@@ -271,8 +279,11 @@ export class SetFactory {
     }
 
     // Spread.
+    if (entry?.natures && !known.nature) known = { ...known, nature: top(entry.natures) };
     const spreadStr = entry ? top(entry.spreads) : undefined;
-    const spread = spreadStr ? parseSpread(spreadStr, this.champions) : this.defaultSpread(baseSp.name);
+    const spread = entry?.natures && known.nature
+      ? { nature: known.nature, evs: spreadFor(known.nature, rng ? this.shuffled(entry.spreads.filter(([s]) => s.startsWith(`${known.nature}:`)), rng) : entry.spreads, (known.moves || []).map(m => this.dex.moves.get(m).category), this.dex.natures.get(known.nature)) }
+      : spreadStr ? parseSpread(spreadStr, this.champions) : this.defaultSpread(baseSp.name);
     set.nature = known.nature || spread.nature;
     set.evs = { ...spread.evs, ...(known.evs || {}) } as StatsTable;
 
@@ -301,6 +312,90 @@ export class SetFactory {
     }
     const backups = pool.map(([m]) => this.dex.moves.get(m).name).concat(this.generatedMoves(baseSp.name));
     return this.legalize(set, backups);
+  }
+
+  /**
+   * Other sets people run on it, next to `set`, the most common first: whole ones from tournament lists, or else `set` with
+   * another common item or attack. `single`: also (or only) such one-step changes, whatever the lists have.
+   */
+  otherSets(species: string, set: PokemonSet, limit: number, single = false): PokemonSet[] {
+    const mega = this.dex.species.get(species).isMega, entry = this.chooseEntry(species, mega ? {} : this.dex.items.get(set.item).megaStone ? { item: set.item } : { noMega: true }, null);
+    if (!entry) return [];
+    const stone = !!this.dex.items.get(set.item).megaStone, has = set.moves.map(toID), key = (s: PokemonSet) => `${toID(s.item)}|${s.moves.map(toID).sort()}`;
+    const out: PokemonSet[] = [], seen = new Set([key(set)]);
+    const add = (s: PokemonSet) => { if (!seen.has(key(s))) { seen.add(key(s)); out.push(s); } };
+    if (entry.sets && !single) {
+      for (const x of entry.sets) if (x.share >= 0.03 && x.n >= 3 && (!stone || x.item === toID(set.item))) add(this.likelySet(species, { item: this.dex.items.get(x.item).name, moves: x.moves, ability: x.ability, nature: x.nature }));
+      return out.slice(0, limit);
+    }
+    const share = new Map(entry.moves);
+    if (!stone) for (const [i, p] of entry.items) { const it = this.dex.items.get(i); if (p >= 0.08 && it.exists && !it.megaStone) add({ ...set, item: it.name }); }
+    const alternatives = entry.moves.filter(([m, p]) => p >= 0.1 && !has.includes(m) && this.dex.moves.get(m).exists).slice(0, 3);
+    const rare = [...set.moves].sort((a, b) => (share.get(toID(a)) || 0) - (share.get(toID(b)) || 0)).slice(0, 2);
+    for (const [m] of alternatives) for (const old of rare) add({ ...set, moves: set.moves.map(x => (x === old ? this.dex.moves.get(m).name : x)) });
+    return out.filter(s => !/^choice/i.test(s.item) && s.item !== 'Assault Vest' || s.moves.every(m => this.dex.moves.get(m).category !== 'Status')).slice(0, limit);
+  }
+
+  /** Every version worth trying of a set: the other sets people run on it, and it with another common item or attack. */
+  variants(species: string, set: PokemonSet): PokemonSet[] {
+    const seen = new Set<string>();
+    return [...this.otherSets(species, set, 4), ...this.otherSets(species, set, 6, true)].filter(x => {
+      const key = `${toID(x.item)} ${x.moves.map(toID).sort()}`, fresh = !seen.has(key);
+      seen.add(key);
+      return fresh;
+    });
+  }
+
+  /**
+   * Its most common set and the other versions of it, the best first: by what each wins over the most common one in
+   * quick games (`gain`, with its standard error) and how usual its moves are (`value`, both together).
+   */
+  tunedSets(species: string): TunedVersion[] {
+    let out = this.tunedCache.get(species);
+    if (out) return out;
+    const base = this.likelySet(species, this.dex.species.get(species).isMega ? {} : { noMega: true }), usual = this.usualness(species, base);
+    out = [{ set: base, gain: 0, error: 0, value: 0 }];
+    const known = this.usage?.tuned?.[toID(species)], key = setKey(base.item, base.moves);
+    // Measured before the most common set changed? Then its own measurement is the one to compare with.
+    const from = !known ? undefined : known.base === key ? 0 : known.sets.find(x => setKey(x.item, x.moves) === key)?.gain;
+    if (from !== undefined) for (const x of known!.sets) {
+      if (setKey(x.item, x.moves) === key) continue;
+      const set = this.likelySet(species, { item: this.dex.items.get(x.item).name, moves: x.moves, ability: x.ability, nature: x.nature }), gain = x.gain - from, habit = USUAL / 6 * (this.usualness(species, set) - usual);
+      // Usual moves alone are no reason to change a set.
+      out.push({ set, gain, error: x.error, value: gain + (gain > 0 ? habit : Math.min(0, habit)) });
+    }
+    this.tunedCache.set(species, out.sort((a, b) => b.value - a.value));
+    return out;
+  }
+
+  /** How usual its moves are: the average log of the share of its players who run each (0 if they all do). */
+  usualness(species: string, set: PokemonSet): number {
+    const entry = this.chooseEntry(species, this.dex.species.get(species).isMega ? {} : { item: set.item || undefined, noMega: !this.dex.items.get(set.item).megaStone }, null);
+    if (!entry || !set.moves.length) return 0;
+    const share = new Map(entry.moves);
+    return set.moves.reduce((a, m) => a + Math.log(Math.max(0.01, Math.min(1, share.get(toID(m)) || 0))), 0) / set.moves.length;
+  }
+
+  /** One spread drawn by its share, in front. */
+  private shuffled(spreads: Dist, rng: Rng): Dist {
+    const s = spreads.length ? pick(spreads, rng) : undefined;
+    return s ? [[s, 1]] : spreads;
+  }
+
+  /**
+   * A whole set from the tournament lists that fits what's known: the likeliest item's most common one, or one drawn by
+   * its share (nothing for the share of sets too rare to be listed). Item and moves go together, which separate averages miss.
+   */
+  private listedSet(entry: UsageEntry, isMega: boolean, known: KnownInfo, forbidden: Set<string>, rng: Rng | null) {
+    const moves = (known.moves || []).map(toID), item = known.item === undefined ? undefined : toID(known.item);
+    const fits = entry.sets!.filter(s => (isMega || (item === undefined ? !forbidden.has(s.item) : s.item === item)) && moves.every(m => s.moves.includes(m)) && (!known.ability || s.ability === toID(known.ability)));
+    if (!fits.length) return undefined;
+    if (rng) {
+      let x = rng() * (moves.length || item !== undefined ? fits.reduce((a, s) => a + s.share, 0) : 1);
+      return fits.find(s => (x -= s.share) < 0);
+    }
+    const best = entry.items.find(([i]) => fits.some(s => s.item === i))?.[0];
+    return fits.find(s => isMega || s.item === best) || fits[0];
   }
 
   /** Heuristic moveset for species with no usage data: strongest STAB attacks + Protect. */

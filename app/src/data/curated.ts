@@ -6,10 +6,16 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadLists } from './usage.ts';
+import type { Lists } from './lists.ts';
 import { rateResults, type Results, type Standing } from './results.ts';
 
 export interface CuratedTeam { id: string; name: string; blurb: string; rank: number | null; species: string[]; paste: string }
-export interface EventTeam { place: number | null; player: string; record: string; pokemon: string[]; megaForms: string[] }
+export interface EventTeam {
+  place: number | null; player: string; record: string; pokemon: string[]; megaForms: string[];
+  /** Their exact list (with usual stat points), where the event published it (scripts/fetch-lists.ts). */
+  paste?: string;
+}
 export interface EventTop { name: string; date: string; kind: string; players: number | null; source: string; teams: EventTeam[] }
 export interface Curated { regulation: string; teams: CuratedTeam[]; events: EventTop[]; results?: Results | null }
 
@@ -74,7 +80,7 @@ const withMegas = (pokemon: string[], megaForms: string[]): string[] => {
 /** "M-D" → "M-C" */
 const regulationBefore = (r: string): string | null => (/^M-[B-Z]$/.test(r) ? `M-${String.fromCharCode(r.charCodeAt(2) - 1)}` : null);
 
-function readEvents(regulation: string): { events: EventTop[]; results: Results | null } {
+function readEvents(regulation: string, lists: Lists | null = null): { events: EventTop[]; results: Results | null } {
   const dir = path.join(TEAMBUILDER_DIR, 'meta/events');
   if (!existsSync(dir)) return { events: [], results: null };
   const events: EventTop[] = [], standings: Standing[] = [];
@@ -89,7 +95,7 @@ function readEvents(regulation: string): { events: EventTop[]; results: Results 
     }
     const teams: EventTeam[] = e.teams.filter((t: any) => t.place && Array.isArray(t.pokemon) && t.pokemon.length >= 4)
       .sort((a: any, b: any) => a.place - b.place).slice(0, TOP)
-      .map((t: any) => ({ place: t.place, player: String(t.player || ''), record: String(t.record || ''), pokemon: t.pokemon, megaForms: t.megaForms || [] }));
+      .map((t: any) => ({ ...(lists?.top[f.slice(0, -5)]?.[t.place] ? { paste: lists.top[f.slice(0, -5)][t.place] } : {}), place: t.place, player: String(t.player || ''), record: String(t.record || ''), pokemon: t.pokemon, megaForms: t.megaForms || [] }));
     if (teams.length) events.push({ name: String(e.name).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}]/gu, '').replace(/\s+/g, ' ').trim(), date: String(e.date), kind: String(e.kind || ''), players: e.players ?? null, source: String(e.source || ''), teams });
   }
   const before = regulationBefore(regulation);
@@ -99,6 +105,6 @@ function readEvents(regulation: string): { events: EventTop[]; results: Results 
 export async function loadCurated(formatId: string): Promise<Curated | null> {
   const regulation = regulationOf(formatId);
   if (!regulation) return null;
-  const teams = readTeams(regulation), { events, results } = readEvents(regulation);
+  const teams = readTeams(regulation), { events, results } = readEvents(regulation, loadLists(formatId));
   return teams.length || events.length || results ? { regulation, teams, events, results } : null;
 }

@@ -184,9 +184,9 @@ async function loadSpecies() {
     S.speciesNames = new Map(names.map(n => [toID(n), n]));
     $('#species-list').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
     const src = data.source;
-    const full = src ? `Usage stats: ${src.month}, ${src.rating}+ rating${src.borrowedFrom ? ` (borrowed from ${src.borrowedFrom.replace(/^\[.*?\] /, '')})` : ''}` : 'No usage stats found for this regulation';
+    const full = src ? usageText(src) : 'No usage stats found for this regulation';
     // Short in the top bar; the full sentence on hover.
-    $('#source').textContent = src ? `Usage ${src.month} · ${src.rating}+${src.borrowedFrom ? ` · from ${src.borrowedFrom.replace(/^\[.*?\] /, '').replace(/^VGC \d{4} /, '').replace(/ \(.*\)$/, '')}` : ''}` : full;
+    $('#source').textContent = !src ? full : src.lists ? `Sets of ${src.lists.teams.toLocaleString()} teams` : `Usage ${src.month} · ${src.rating}+${src.borrowedFrom ? ` · from ${src.borrowedFrom.replace(/^\[.*?\] /, '').replace(/^VGC \d{4} /, '').replace(/ \(.*\)$/, '')}` : ''}`;
     $('#source').title = full;
   } catch (e) {
     $('#source').textContent = `Could not load usage stats: ${e.message}`;
@@ -914,7 +914,7 @@ async function findTeams(target = false) {
   const src = r.source;
   const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
   out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): chosen by ${r.games} simulated games against it.</p>` : '') +
-    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>Starts from tournament teams and teams built from usage, then keeps changing one Pokémon of the best and playing again. The top teams play the most games. ± is how far luck alone could move a win rate.${r.results ? ` ${recordsNote(r.results)}` : ' These are simulated games: a guide to what to try, not a ladder forecast.'}</p>` +
+    `<p class="muted small">${esc(r.format)} · ${esc(usageText(src))} · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>Starts from tournament teams and teams built from usage, then keeps changing one Pokémon of the best and playing again. The top teams play the most games. ± is how far luck alone could move a win rate.${r.results ? ` ${recordsNote(r.results)}` : ' These are simulated games: a guide to what to try, not a ladder forecast.'}</p>` +
     r.teams.map((t, i) => `
     <div class="team-card">
       <div class="head">
@@ -925,7 +925,8 @@ async function findTeams(target = false) {
         </div>
       </div>
       <div class="team-strip">${t.species.map((s, k) => `<span class="mon-chip${k < (r.locked || 0) ? ' fixed" title="You fixed this one' : ''}">${showdownSprite(s)}${esc(s)}</span>`).join('')}</div>
-      <div style="margin-top:8px">${t.source ? `<span class="pill good" title="The same six Pokémon, with common sets">Same six as ${esc(t.source)}</span>` : ''}${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
+      <div style="margin-top:8px">${t.source ? `<span class="pill good" title="The same six Pokémon; the sets here are the finder’s">Same six as ${esc(t.source)}</span>` : ''}${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
+      ${tunedHtml(t)}
       ${t.bestVs ? `<div class="vs-grid">
         <div><div class="vs-head">Best into</div>${t.bestVs.map(v => vsChip(v, 'good')).join('')}</div>
         <div><div class="vs-head">Struggles into</div>${t.worstVs.map(v => vsChip(v, 'bad')).join('')}</div>
@@ -973,6 +974,15 @@ function compareTeamsHtml(a, b, nameB) {
     <p class="muted small">Both teams played the same metagame teams. Change = ${esc(nameB)} minus yours, biggest gains first. Each matchup is a handful of games, so read the overall rate and the clear swings, not single points.</p>
   </div>`;
 }
+
+/** Where usage and sets come from, in words. */
+const usageText = src => (src.lists
+  ? `Usage and sets from ${src.lists.teams.toLocaleString()} teams in ${src.lists.events} online tournaments up to ${src.lists.latest}`
+  : `Usage stats: ${src.month}, ${src.rating}+ rating${src.borrowedFrom ? ` (borrowed from ${src.borrowedFrom.replace(/^\[.*?\] /, '')})` : ''}`);
+
+/** Where a found team's sets differ from the usual ones, and what that was worth in games. */
+const tunedHtml = t => (!t.tuned?.length ? '' : `<div class="tuned small"><div class="vs-head" title="Each version people run was measured over thousands of quick games in real tournament teams">Tuned sets</div>
+  ${t.tuned.map(x => `<div>${showdownSprite(x.species)}<span><b>${esc(x.species)}</b>: ${esc(x.what)} <span class="${x.gain > x.margin ? 'good-text' : 'muted'}" title="Win rate over its most common set in the same games, in points">+${x.gain}</span> <span class="muted" title="How far luck alone could move it">±${x.margin}</span></span></div>`).join('')}</div>`);
 
 /** The swaps or set tweaks that beat your team as it is, with a button to use each. */
 function changesTable(kind, changes, name) {
@@ -1024,10 +1034,10 @@ async function testMyTeam() {
         <p class="muted small">From one-on-one damage and speed: “Beats” = your Pokémon that lose to it, “answers” = yours that win. Teams = share of the metagame teams that bring it.</p>` : '<p class="muted">Nothing in this metagame beats more of your team than it answers.</p>'}
         ${r.swaps ? `<h3>Swaps worth trying</h3>
         ${changesTable('swap', r.swaps, x => `<span class="pk">${esc(x.out)} →&nbsp;${showdownSprite(x.in)}<b>${esc(x.in)}</b></span>${x.answers.length ? `<div class="muted small">answers ${x.answers.map(esc).join(', ')}</div>` : ''}`)}
-        <p class="muted small">${r.swapsTried} swaps for Pokémon often seen with the rest of your team played a short round. The best three then played new games against the same teams with the same luck as yours, with the newcomer's most common set. Only ones that did better are listed.</p>` : ''}
-        ${r.tweaks?.length ? `<h3>Set tweaks worth trying</h3>
+        <p class="muted small">${r.swapsTried} swaps for Pokémon often seen with the rest of your team played a short round. The best three then played new games against the same teams with the same luck as yours, in the set people run that did best for it. Only ones that did better are listed.</p>` : ''}
+        ${r.tweaks?.length || (r.quick && r.tweaks) ? `<h3>Set tweaks worth trying</h3>
         ${changesTable('tweak', r.tweaks, x => `<span class="pk">${showdownSprite(x.species)}<b>${esc(x.species)}</b>:&nbsp;</span>${esc(x.what)}`)}
-        <p class="muted small">Other common items, or one attack for another common one: the damage and speed table picks up to three, which play the same games as your team. Status moves aren't tried, because the table can't judge them.</p>` : ''}
+        <p class="muted small">${r.quick ? 'Other sets, items and moves people run: each played a short round, on top of what it was worth in other teams. Up to three then played new games with the same luck as your team.' : 'Other common items, or one attack for another common one: the damage and speed table picks up to three, which play the same games as your team. Status moves aren’t tried, because the table can’t judge them.'}</p>` : ''}
       </div>
       <div>
         <h3>Every matchup <span class="muted small">worst first</span></h3>
@@ -1094,7 +1104,7 @@ async function loadCurated() {
       <table class="event-table">${e.teams.map((t, ti) => `<tr>
         <td class="num">${t.place}</td><td class="nowrap">${esc(t.player)}<br><span class="muted small">${esc(t.record)}</span></td>
         <td class="team-strip">${strip(t.pokemon, t.megaForms)}</td>
-        <td><button class="small" data-ev-opp="${ei}:${ti}" title="Closed sheet: sets filled in from usage stats, with this player's Mega Stones">Use as opponent</button></td></tr>`).join('')}
+        <td><button class="small" data-ev-opp="${ei}:${ti}" title="${t.paste ? 'Their exact list, as an open sheet (stat points are the usual ones)' : 'Closed sheet: sets filled in from usage stats, with this player’s Mega Stones'}">Use as opponent</button>${t.paste ? ` <button class="small" data-ev-mine="${ei}:${ti}" title="Their exact list (stat points are the usual ones)">Use as my team</button>` : ''}</td></tr>`).join('')}
       </table>
       ${/^https?:/.test(e.source) ? `<p class="small"><a href="${esc(e.source)}" target="_blank" rel="noopener">Full standings</a></p>` : ''}
     </details>`).join('');
@@ -1124,7 +1134,14 @@ async function loadCurated() {
   $$('[data-ev-opp]', out).forEach(b => b.addEventListener('click', () => {
     const [ei, ti] = b.dataset.evOpp.split(':').map(Number);
     const t = c.events[ei].teams[ti];
-    setOpponent({ species: t.pokemon, items: t.items });
+    setOpponent(t.paste ? { paste: t.paste } : { species: t.pokemon, items: t.items });
+  }));
+  $$('[data-ev-mine]', out).forEach(b => b.addEventListener('click', () => {
+    const [ei, ti] = b.dataset.evMine.split(':').map(Number);
+    $('#my-paste').value = c.events[ei].teams[ti].paste;
+    localStorage.setItem('vgc.myPaste', $('#my-paste').value);
+    parseMine();
+    showTab('battle');
   }));
 }
 
