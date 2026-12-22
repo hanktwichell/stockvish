@@ -1,0 +1,150 @@
+|t:|1797918510
+|gametype|doubles
+|player|p1|Opponent|265|1675
+|player|p2|Stockvishy|266|1599
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797918516
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797918531
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Regieleki|Explosion|p1a: Primarina|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-immune|p2b: Froslass
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Primarina|49/100
+|faint|p2a: Regieleki
+|
+|-heal|p1a: Primarina|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797918533
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1797918549
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Froslass
+|-damage|p2b: Froslass|44/147
+|-status|p2b: Froslass|par
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797918549
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797918556
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|72/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|219/227|[from] Grassy Terrain
+|-heal|p1a: Primarina|68/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797918560
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|27/227
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Basculegion|5/227|[from] item: Life Orb
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|140/207
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|34/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|40/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|152/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797918560
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|100/100
+|turn|5
+|
+|t:|1797918562
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|46/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|164/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797918564
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen1|[silent]
+|
+|win|Opponent

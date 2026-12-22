@@ -1,0 +1,175 @@
+|t:|1797919022
+|gametype|doubles
+|player|p1|Opponent|169|1646
+|player|p2|Stockvishy|266|1597
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797919029
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797919037
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Froslass|Blizzard|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|79/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919039
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|turn|2
+|
+|t:|1797919041
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Froslass|Destiny Bond|p2a: Froslass
+|-singlemove|p2a: Froslass|Destiny Bond
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|140/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919049
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1797919052
+|move|p1b: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|110/192
+|move|p2a: Froslass|Destiny Bond||[still]
+|-fail|p2a: Froslass
+|cant|p2b: Staraptor|flinch
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Kingambit|85/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797919054
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Froslass|Destiny Bond|p2a: Froslass
+|-singlemove|p2a: Froslass|Destiny Bond
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Kingambit|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919055
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|5
+|
+|t:|1797919057
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Froslass|Destiny Bond||[still]
+|-fail|p2a: Froslass
+|move|p1b: Floette|Dazzling Gleam|p2a: Froslass|[spread] p2a,p2b
+|-damage|p2a: Froslass|51/147
+|-damage|p2b: Kingambit|98/207
+|move|p2b: Kingambit|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-weather|none
+|-heal|p2a: Froslass|60/147|[from] Grassy Terrain
+|-heal|p2b: Kingambit|110/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919060
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|6
+|
+|t:|1797919064
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|99/207
+|move|p1a: Kingambit|Sucker Punch|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1a: Kingambit|100/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|111/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797919067
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p2b: Kingambit|123/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797919070
+|move|p1b: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|76/207
+|-damage|p1b: Rillaboom|92/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|18/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-end|p2b: Kingambit|fallen2|[silent]
+|
+|win|Opponent

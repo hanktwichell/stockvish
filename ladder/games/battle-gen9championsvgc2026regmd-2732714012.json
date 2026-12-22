@@ -1,0 +1,163 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732714012",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T05:53:01.000Z",
+ "version": "1.3",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 1,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732714012",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "The Martyrs",
+  "ratingBefore": 1553,
+  "ratingAfter": 1563,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Froslass",
+   "Basculegion"
+  ],
+  "leads": [
+   "Froslass",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1352,
+  "preview": [
+   "Mawile",
+   "Mudsdale",
+   "Sableye",
+   "Sinistcha-Masterpiece",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "brought": [
+   "Sinistcha-Masterpiece",
+   "Sableye",
+   "Mawile"
+  ],
+  "leads": [
+   "Sinistcha-Masterpiece",
+   "Sableye"
+  ],
+  "revealed": [
+   {
+    "species": "Sinistcha-Masterpiece",
+    "moves": [],
+    "item": "Weakness Policy",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sableye",
+    "moves": [
+     "Light Screen"
+    ],
+    "item": "Eject Button",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Mawile",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=lookahead:te=5",
+  "decisions": 2,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3526",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.898",
+    "oppbring {\"mons\":[{\"name\":\"Mawile\",\"lead\":0.340,\"bring\":0.948},{\"name\":\"Mudsdale\",\"lead\":0.136,\"bring\":0.521},{\"name\":\"Sableye\",\"lead\":0.601,\"bring\":0.728},{\"name\":\"Sinistcha-Masterpiece\",\"lead\":0.227,\"bring\":0.603},{\"name\":\"Dondozo\",\"lead\":0.325,\"bring\":0.599},{\"name\":\"Tatsugiri\",\"lead\":0.371,\"bring\":0.601}],\"leads\":[{\"lead\":[\"Sableye\",\"Tatsugiri\"],\"p\":0.183},{\"lead\":[\"Sableye\",\"Dondozo\"],\"p\":0.165},{\"lead\":[\"Mawile\",\"Sableye\"],\"p\":0.142},{\"lead\":[\"Mawile\",\"Sinistcha-Masterpiece\"],\"p\":0.080},{\"lead\":[\"Dondozo\",\"Tatsugiri\"],\"p\":0.068}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3456",
+     "p": 0.613
+    },
+    {
+     "choice": "team 3526",
+     "p": 0.385
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 41498 rows 61 cols 34 dets 4 value 0.865 time 2049 human 0.508"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 mega, move 3 2",
+     "p": 0.799
+    },
+    {
+     "choice": "move 2 mega, move 1 1",
+     "p": 0.114
+    },
+    {
+     "choice": "move 3 1 mega, move 1 1",
+     "p": 0.087
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}
