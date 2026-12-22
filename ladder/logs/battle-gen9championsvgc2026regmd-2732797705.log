@@ -1,0 +1,147 @@
+|t:|1797939091
+|gametype|doubles
+|player|p1|Opponent|169|1855
+|player|p2|Stockvishy|266|1745
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797939094
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|1
+|
+|t:|1797939096
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Close Combat|p2a: Regieleki
+|-enditem|p2a: Regieleki|Focus Sash
+|-damage|p2a: Regieleki|1/157
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Regieleki|Electroweb|p1b: Whimsicott|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Sneasler|64/100
+|-damage|p1b: Whimsicott|81/100
+|-unboost|p1a: Sneasler|spe|1
+|-unboost|p1b: Whimsicott|spe|1
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797939097
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1797939099
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Garchomp|Rock Slide|p2a: Regieleki|[spread] p2b
+|-activate|p2a: Regieleki|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|148/185
+|move|p1b: Whimsicott|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1797939101
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|3
+|
+|t:|1797939103
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|move|p1a: Garchomp|Rock Slide|p2b: Primarina|[spread] p2a,p2b
+|-crit|p2b: Primarina
+|-damage|p2a: Heatran|163/198
+|-damage|p2b: Primarina|118/187
+|move|p1b: Whimsicott|Moonblast|p2b: Primarina
+|-damage|p2b: Primarina|60/187
+|move|p2b: Primarina|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|23/100
+|-unboost|p1a: Garchomp|spa|1
+|
+|-heal|p2b: Primarina|71/187|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797939105
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Garchomp|Earthquake|p2a: Heatran|[spread] p2a
+|-activate|p1b: Whimsicott|move: Protect
+|-activate|p2b: Primarina|move: Protect
+|-supereffective|p2a: Heatran|2
+|-crit|p2a: Heatran
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-heal|p2b: Primarina|82/187|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797939106
+|switch|p2a: Regieleki|Regieleki, L50|1/157
+|turn|5
+|
+|t:|1797939108
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Whimsicott|Encore|p2b: Primarina
+|-start|p2b: Primarina|Encore
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1a: Garchomp|Earthquake|p2b: Primarina|[spread] p1b,p2b
+|-activate|p2a: Regieleki|move: Protect
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|51/100
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|turn|6
+|
+|t:|1797939110
+|move|p1b: Whimsicott|Encore|p2a: Regieleki
+|-start|p2a: Regieleki|Encore
+|move|p2a: Regieleki|Protect||[still]
+|-fail|p2a: Regieleki
+|move|p1a: Garchomp|Dragon Claw|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|win|Opponent

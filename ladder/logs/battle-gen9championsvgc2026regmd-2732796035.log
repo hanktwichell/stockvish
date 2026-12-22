@@ -1,0 +1,213 @@
+|t:|1797938732
+|gametype|doubles
+|player|p1|Opponent|169|1663
+|player|p2|Stockvishy|266|1719
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797938735
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Garchomp|Garchomp, L50, M|185/185
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797938738
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Golisopod
+|-damage|p1a: Golisopod|67/100
+|-damage|p2a: Garchomp|167/185|[from] item: Life Orb
+|move|p1a: Golisopod|Iron Head|p2a: Garchomp
+|-damage|p2a: Garchomp|49/185
+|-damage|p1a: Golisopod|55/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|-heal|p2a: Garchomp|60/185|[from] Grassy Terrain
+|-heal|p1a: Golisopod|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797938738
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1797938740
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|28/100
+|-damage|p2b: Rillaboom|170/207|[from] Recoil
+|
+|-heal|p1b: Sneasler|33/100|[from] Grassy Terrain
+|-heal|p2a: Garchomp|71/185|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|182/207|[from] Grassy Terrain
+|-heal|p1a: Golisopod|67/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797938743
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|1/100
+|move|p1a: Golisopod|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Golisopod|55/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|move|p1b: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|49/207
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-heal|p1b: Sneasler|7/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|61/207|[from] Grassy Terrain
+|-heal|p1a: Golisopod|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797938745
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|turn|4
+|
+|t:|1797938747
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Heatran|Heat Wave|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|70/100
+|
+|-heal|p1a: Regidrago|76/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|73/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797938747
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|61/100
+|turn|5
+|
+|t:|1797938749
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-heal|p1a: Regidrago|82/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|85/207|[from] Grassy Terrain
+|-heal|p1b: Golisopod|67/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797938751
+|move|p1b: Golisopod|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|128/198
+|move|p1a: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1a: Regidrago|72/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|37/100
+|-damage|p2b: Rillaboom|53/207|[from] Recoil
+|
+|upkeep
+|
+|t:|1797938752
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|7
+|
+|t:|1797938754
+|move|p2a: Regieleki|Electroweb|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|24/100
+|-damage|p1b: Golisopod|47/100
+|-unboost|p1a: Regidrago|spe|1
+|-unboost|p1b: Golisopod|spe|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Rillaboom|31/207|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2a: Regieleki
+|-enditem|p2a: Regieleki|Focus Sash
+|-damage|p2a: Regieleki|1/157
+|-heal|p1b: Golisopod|90/100|[from] drain|[of] p2a: Regieleki
+|
+|upkeep
+|turn|8
+|
+|t:|1797938758
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Golisopod
+|-damage|p1b: Golisopod|66/100
+|move|p1b: Golisopod|Iron Head|p1: Regidrago|[notarget]
+|-fail|p1b: Golisopod
+|
+|upkeep
+|turn|9
+|
+|t:|1797938760
+|move|p1b: Golisopod|Sucker Punch|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Regieleki|Thunderbolt|p1b: Golisopod
+|-damage|p1b: Golisopod|23/100
+|-status|p1b: Golisopod|par
+|
+|upkeep
+|turn|10
+|
+|t:|1797938762
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|
+|upkeep
+|turn|11
+|
+|t:|1797938764
+|move|p1b: Golisopod|Sucker Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|win|Opponent
