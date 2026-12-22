@@ -314,7 +314,7 @@ The qualifier gave 13 teams 100 ladder games each with the same engine version a
 | Raichu / Salamence | 1635 | 51.7 | 41.0 |
 | Froslass veil | 1632 | 52.9 | 52.9 |
 
-- **Averaged over our lists, the simulator says nothing about the ladder order:** correlation −0.09 (90% interval −0.51 to 0.34). Weighted by how often each opponent really appears it is 0.27 (−0.10 to 0.67). Noise hides part of it: with ±35 on the ladder and ±3.4 in the simulator, even a perfect simulator would show only about 0.6.
+- **Averaged over our lists, we found no link between the simulator and the ladder order** (14 teams can't rule out a modest one): correlation −0.09 (90% interval −0.51 to 0.34). Weighted by how often each opponent really appears it is 0.27 (−0.10 to 0.67). Noise hides part of it: with ±35 on the ladder and ±3.4 in the simulator, even a perfect simulator would show only about 0.6.
 - **Single matchups carry some signal.** In 726 qualifier and trial games with an opponent from our lists, the simulator's view of that matchup (beyond how hard the list is for everyone) predicts the result: coefficient 0.43 ± 0.13. Older games agree less: 0.28 ± 0.16 in v1.2 and 0.08 ± 0.09 in v1.3 (two teams each). Pooled, it is real but modest.
 - **Which lists are hard in the simulator does not match** which opponents are hard on the ladder (−0.28 ± 0.16). People play those teams, not our engine.
 - **The ladder is a small field.** 107 different sixes made up 1,881 games, and the 50 most common made up 92.6%.
