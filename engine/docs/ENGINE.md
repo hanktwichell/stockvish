@@ -1118,6 +1118,8 @@ See the log at the end of this file.
     +3.2]**, by quarters of the games +2.5, +2.0, +2.7 and +3.1, each beyond its error, with fewer attacks into Protects
     (17.7% against 21.5%). That is one turn's gain, once a game. The refit human model, the last thing to predict moves
     better, gained nothing in the same test over all turns.
+  - With the openings in, how far turn 1 trusts the prediction hardly matters: human weight 0.72 (where `ad` starts it)
+    against 0.9 +0.0 points [-0.6, +0.6], 0.97 +0.1 [-0.3, +0.6]. The weight stays as it is.
   - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68).
   - **Turn 2** repeats less, and later turns hardly (`hb`, `human::Habits`, `opp_memory.js`'s `habits`; off by default). The memory keeps what
     each Pokémon chose from turn 2 on, and turn 2's acts with the leads. A move's probability is multiplied by how much
