@@ -1,0 +1,169 @@
+|t:|1797945076
+|gametype|doubles
+|player|p1|Opponent|266|1818
+|player|p2|Stockvishy|266|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797945079
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Garchomp|Garchomp, L50, M|185/185
+|turn|1
+|player|p2|
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1797945133
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Heatran|Flash Cannon|p2b: Garchomp
+|-damage|p2b: Garchomp|98/185
+|
+|upkeep
+|turn|2
+|
+|t:|1797945135
+|move|p2a: Regieleki|Thunderbolt|p1b: Sneasler
+|-damage|p1b: Sneasler|26/100
+|move|p1b: Sneasler|Dire Claw|p2a: Regieleki
+|-damage|p2a: Regieleki|52/157
+|-status|p2a: Regieleki|slp
+|move|p2b: Garchomp|Dragon Claw|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Garchomp|80/185|[from] item: Life Orb
+|move|p1a: Heatran|Earth Power|p2a: Regieleki
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|upkeep
+|
+|t:|1797945137
+|switch|p2a: Primarina|Primarina, L50, M|187/187
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1797945139
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797945141
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Dondozo
+|-damage|p1a: Dondozo|60/100
+|-damage|p2b: Garchomp|62/185|[from] item: Life Orb
+|move|p2a: Primarina|Hyper Voice|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|40/100
+|-damage|p1b: Golisopod|64/100
+|move|p1b: Golisopod|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|34/187
+|
+|-heal|p1a: Dondozo|46/100|[from] item: Leftovers
+|-heal|p2a: Primarina|45/187|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797945144
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|move|p1a: Dondozo|Wave Crash|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|-damage|p1a: Dondozo|40/100|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|168/198
+|-heal|p1b: Golisopod|73/100|[from] drain|[of] p2b: Heatran
+|
+|-heal|p1a: Dondozo|46/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797945145
+|switch|p2a: Garchomp|Garchomp, L50, M|62/185
+|turn|6
+|
+|t:|1797945147
+|move|p1b: Golisopod|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1b: Golisopod|61/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|move|p2b: Heatran|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Dondozo|1
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Dondozo|22/100
+|-damage|p1b: Golisopod|0 fnt
+|-status|p1a: Dondozo|brn
+|faint|p1b: Golisopod
+|move|p1a: Dondozo|Earthquake|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|114/198
+|
+|-heal|p1a: Dondozo|29/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|22/100 brn|[from] brn
+|upkeep
+|
+|t:|1797945148
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|7
+|
+|t:|1797945150
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Heatran|Earth Power|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1a: Dondozo|Wave Crash|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-heal|p1a: Dondozo|29/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|22/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797945152
+|move|p1b: Heatran|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|win|Opponent
