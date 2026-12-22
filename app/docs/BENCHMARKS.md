@@ -304,6 +304,83 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 
 **In real matches it can't be seen yet.** Among real teams the measured gains of their own sets only spread by 1.9 points, and 3,337 matches are too few for that: +1.25 log-odds per unit (-4.2 to +7.8), where the games would predict about 3.
 
+## Guessing a closed team's sets
+
+**The idea.** A Pokémon's set depends on its team: Regidrago beside Dondozo isn't the Regidrago beside Charizard. The app counted every team the same. Now a team counts e^2.5 (about 12) times as much for each Pokémon more it shares with the one asked about (`src/data/teams.ts`). It guesses from 10,671 whole Reg M-D teams: 1,322 tournament lists and the Engine project's 9,349 open-sheet ladder teams, collected up to 20 December 08:38 (10,302 different; `scripts/fetch-teams.ts`).
+
+**Against whole real teams.** 812 different teams from 900 public Bo3 battles played after that, 370 of them with six Pokémon no collected team has. Share guessed right from the six Pokémon alone:
+
+| Guess | Moves | Item | Whole set | Nature |
+|---|---|---|---|---|
+| All teams: before | 78.5% | 64.4% | 37.2% | 58.9% |
+| All teams: by team (used) | **85.7%** | **77.2%** | **53.8%** | **75.2%** |
+| New sixes: before | 73.2% | 58.7% | 28.6% | 53.2% |
+| New sixes: by team (used) | **78.0%** | **65.5%** | **35.7%** | **62.8%** |
+
+It stays ahead once something was seen: with two moves and the item known, the whole set is right 77% of the time, 66% before (first 320 teams).
+
+**Against our own ladder games.** The average log-probability of what opposing Pokémon showed on 21-22 December, every opposing team counted once (415 sixes, 1,859 moves and 681 items). The weights were chosen on 20 December's games:
+
+| Guess from | Moves | Items | Moves, new sixes | Items, new sixes |
+|---|---|---|---|---|
+| Lists and borrowed stats (before) | -0.489 | -1.023 | -0.536 | -1.112 |
+| The Engine's `data/usage.json` | -0.508 | -0.978 | -0.563 | -1.043 |
+| Lists and ladder teams, all counted the same | -0.434 | -0.974 | -0.480 | -1.036 |
+| **Lists and ladder teams, by shared Pokémon (used)** | **-0.373** | **-0.786** | **-0.451** | **-0.940** |
+
+- The gain over before is 0.110 for moves (95%: 0.082 to 0.140) and 0.237 for items (0.179 to 0.297), leaving out whole teams at random. It's 0.115 and 0.244 against opponents rated 1300+.
+- So the Engine's usage file alone is no better than what the app had: a little better for items, worse for moves. The ladder teams it was made from are what helps, and knowing the teammates helps most.
+- What the opponent's *other* Pokémon showed adds nothing worth having once the six are known (+0.01 for items, none for moves).
+
+**With the Rust engine.** Its `best` op fills unseen sets by itself. The app now gives it four drawn teams as open sheets instead, a quarter of the time each, and averages the answers. Three checks:
+
+| Check | Its own guesses | Four drawn teams | Difference (95%) |
+|---|---|---|---|
+| Points given up a move, 191 positions from those battles | 1.80 | **1.08** | 0.73 fewer (0.15 to 1.41) |
+| The two played against each other, 414 games | 46.9% | **53.1%** | 53.1% is 49.3 to 57.2 |
+| Whole-turn agreement with the winners, 391 positions | **15.3%** | 14.3% | 1.0 less (1.5 more to 3.7 less) |
+
+- *Points given up* asks the same engine, knowing the real sets and which four came and with four times as long, what the chosen play was worth. Knowing the open sheet gives up 1.32, so drawn teams do about as well as the sheet. Teams drawn the old way gave up 1.41.
+- *The games* are Showdown's own simulator: closed sheets, 0.4 s a move, real teams from those battles, each matchup played from both sides, with the same team preview for both. No illegal choices. It was ahead 56.7% after 194 games and the planned number was played anyway: a small gain is likely, not certain.
+- *Agreement* is level within the noise. Most of these players are rated under 1450, and closed guesses always agreed a little more with people than open sheets do.
+
+## Team preview: which four to bring
+
+**Four drawn teams don't help the engine's preview.** Giving `best` drawn teams as open sheets paid off for moves (above), so the same was tried at preview. 226 previews from public Reg M-D games played after 20 December, closed sheets. Each pick is judged by [Tyranitar](../../tyranitar)'s quick games with both real teams, against the 30 picks people are likeliest to make with the other one:
+
+| Preview | Judged win rate | Against the engine's own (95%) |
+|---|---|---|
+| The engine's own guess (before) | 58.5% | |
+| One likeliest team | 58.1% | 0.4 less (2.3 less to 1.5 more) |
+| Two drawn teams, half the time each | 59.2% | 0.7 more (1.1 less to 2.4 more) |
+| Four drawn teams, four times the time | 59.4% | 0.9 more (1.0 less to 2.8 more) |
+| One likeliest team, four times the time | 58.9% | 0.4 more (1.3 less to 2.1 more) |
+| The real open sheet | 58.8% | 0.3 more (1.6 less to 2.4 more) |
+
+Even the real sheet gains nothing, so unknown sets aren't what holds it back. It fills a table of 90 × 90 pairings with one short playout each, and that is too noisy to tell good picks from fair ones.
+
+**Quick games do.** The app now races all 90 ways to bring and lead over the same quick games (same dice, same opposing four), and the better ones play on: 90 plans × 8 games, 40 × 16, 16 × 32, 6 × 80. The opposing four are drawn from the Engine's model of how people pick. On closed sheets 16 drawn teams take turns.
+
+| Check | Engine's preview | Quick games | Difference (95%) |
+|---|---|---|---|
+| Showdown games, only the preview differs, 480 games | 41.9% | **58.1%** | 58.1% is 54.2 to 62.3 |
+| Judged by quick games, 48 previews | 60.3% | **72.2%** | 11.9 more (8.9 to 15.4) |
+
+- *The Showdown games* are the check that counts. Dragonite plays both sides (0.15 s a move, open sheets once the battle starts), 240 matchups of real teams, each played with the quick-games preview on one side and then on the other. The number of games was fixed beforehand. Two of the 240 matchups had choices refused (14 in all); without them it's 58.2%.
+- *The second row flatters the quick games*, since the same simulator picks and judges. It was used to choose the settings: half as many games did as well as the full number (72.2% and 71.8%), three times as many hardly better (72.5%). Drawn teams did no better than one likeliest team (72.0%); the real sheet did (75.5%). Without the model of how people pick, 68.7%.
+- People's own picks judged 13 points below the quick games' in the 45 of these where all four were seen.
+
+**Do quick games know who wins?** 893 public battles, with the four that were really brought and led. Quick games for a player's pick against the other side's likely ones, against how often that player won:
+
+| Quick games say | 22% | 36% | 45% | 55% | 65% | 79% |
+|---|---|---|---|---|---|---|
+| Really won | 36% | 39% | 42% | 46% | 56% | 64% |
+| Times seen | 171 | 201 | 279 | 360 | 341 | 434 |
+
+They get the order right and overstate the size. So the win chance the app shows is their log-odds times 0.44 (0.28 to 0.60).
+
+**The opponent's likely picks** now come from the same model of human play instead of a second search. In 236 previews the real lead was in its first three 32.6% of the time, against 20.3% for the search (12.3 more, 4.7 to 19.9), and it was the first 13.6% against 10.6% (within the noise).
+
 ## Team Finder: does it find strong teams?
 
 *These are the measurements behind the finder before it used quick games and tournament records (previous section).*

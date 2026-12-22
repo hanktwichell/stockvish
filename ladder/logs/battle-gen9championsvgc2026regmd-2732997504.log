@@ -1,0 +1,165 @@
+|t:|1797969620
+|gametype|doubles
+|player|p1|Stockvishy|266|1530
+|player|p2|Opponent|1|1681
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797969628
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797969632
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|62/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797969634
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|59/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2a: Sneasler|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797969636
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|3
+|
+|t:|1797969639
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|49/100
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|28/204
+|cant|p2b: Salamence|flinch
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|22/100
+|-status|p2b: Salamence|slp
+|
+|-heal|p2a: Sneasler|70/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|40/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797969641
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|34/100
+|cant|p2b: Salamence|slp
+|move|p2a: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Rillaboom
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Sneasler|Rock Slide|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Sneasler|22/100
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-heal|p2a: Sneasler|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797969642
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1797969645
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|76/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Sneasler|Rock Slide|p2a: Sneasler|[spread] p2a
+|-miss|p1b: Sneasler|p2b: Basculegion
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|9/100
+|move|p2b: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2b: Basculegion|87/100|[from] Recoil
+|
+|-heal|p2a: Sneasler|15/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|93/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797969648
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|127/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|73/100
+|-status|p2b: Basculegion|psn
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|52/100 psn|[from] Recoil
+|
+|win|Opponent

@@ -1,6 +1,31 @@
-# Versus: Dragonite against Tyranitar
+# Versus: matches between our engines
 
-Internal matches between the repository's two engines, for every pairing of our teams.
+Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
+
+- [Dragonite v1.3.2 against v1.3.1](#dragonite-v132-against-v131), under ladder conditions (`ladder/`, `results/v132/`, `v132/`)
+- [Dragonite against Tyranitar](#dragonite-against-tyranitar), open teams in one simulator (`src/`, `results/`, `site/`)
+
+`viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
+
+## Dragonite v1.3.2 against v1.3.1
+
+v1.3.2's gains are in how it handles what it can't see: a longer team preview, set guesses, and memory of opponents. So this
+match is played as on the ladder, unlike the one below.
+
+- **Referee:** Pokémon Showdown (`6b6a5c7b`), Regulation M-D, through `engine/harness/battle.js`.
+- **Players:** v1.3.2 at `059d7bc3` and v1.3.1 at `d26eae8d`, each from its own checkout with its own harness, network files
+  and ladder settings (`results/v132/run.sh`): 2 s a move for both, at team preview 8 s for v1.3.2 and 2.4 s for v1.3.1.
+- **Closed sheets:** neither sees the other's sets, spreads or picks. v1.3.2 guesses sets from a file of real teams; our own
+  15 are taken out of it, or it would look them up.
+- **Memory:** 10 blocks of 225 games, each every ordered pairing once in a shuffled order. Both start a block remembering
+  nothing and meet each team 15 times in it, on both sides equally often. v1.3.2 is player 1 in every other block.
+
+`ladder/match.js` plays a block and carries on after a stop, memories included. `results/v132/live.sh` updates the page every
+five minutes while the match runs.
+
+## Dragonite against Tyranitar
+
+Between the repository's two engines.
 
 - **Referee:** `engine/`'s simulator, the one tested game by game against Showdown.
 - **Dragonite:** the search player of `engine/` (`arena`'s player spec), with its ladder settings.
@@ -32,7 +57,7 @@ python3 report.py games.jsonl > RESULTS.md
 
 A stopped run carries on where it left off. `only=I,J log=1` plays one pairing (numbered from 0) and keeps every choice.
 
-## Watching the games
+### Watching the games
 
 The runner also saves each game's replay (the simulator's log and the full state after every step) next to the games file, as
 `GAMES.replays.jsonl`, and Dragonite's estimate of its result each turn (`eval`). `viz/` turns them into a page: dozens of
@@ -49,9 +74,9 @@ python3 -m http.server -d OUTDIR 8000
 The bars are Dragonite's own opinion, not a neutral one. The sprites come from Pokémon Showdown and are not kept in the repository.
 Recording changes nothing in the games: 225 games against `greedy` were identical with and without it.
 
-## The match of December 22, 2026
+### The match of December 22, 2026
 
 `results/` holds it: `teams.txt` (the 15 teams on `main` that day), `run.sh` (the exact settings), `games.jsonl` (one line a game).
 Dragonite is v1.3.1 (`d26eae8d`), Tyranitar `3b5b5abc` with the setting its own session measured as its best (`width=12:200:0`,
-5,000 preview games). 225 pairings, 10 games each, same spreads on both sides. Tyranitar is built to tune spreads; its pilot
+5,000 preview games). **Dragonite won 1,507-743 (67.0% ± 2.4)**; see `results/RESULTS.md`. 225 pairings, 10 games each, same spreads on both sides. Tyranitar is built to tune spreads; its pilot
 looks one turn ahead and takes about 10 ms a move against Dragonite's 2 s, so this measures the two pilots, not Tyranitar's spreads.

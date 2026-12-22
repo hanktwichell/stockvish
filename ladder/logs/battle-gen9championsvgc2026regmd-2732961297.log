@@ -1,0 +1,92 @@
+|t:|1797964646
+|gametype|doubles
+|player|p1|Stockvishy|266|1667
+|player|p2|Opponent|1|1675
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797964651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797964657
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|91/137
+|cant|p1a: Raichu|flinch
+|move|p2a: Floette|Dazzling Gleam|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Rillaboom|116/204
+|faint|p1a: Raichu
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Rillaboom|128/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964677
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1797964681
+|move|p2a: Floette|Dazzling Gleam|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|108/207
+|-damage|p1b: Rillaboom|43/204
+|move|p1b: Rillaboom|Wood Hammer|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|move|p1a: Kingambit|Brick Break|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Kingambit|88/207|[from] item: Life Orb
+|
+|-heal|p1a: Kingambit|100/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964684
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1797964687
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|80/207|[from] item: Life Orb
+|
+|win|Stockvishy

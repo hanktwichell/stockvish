@@ -15,6 +15,10 @@
 //              had the team we have now (4); without it every game counts the same
 //   op         with mem=: on turn 1 the opponent is expected to do what it did on turn 1 of its earlier games with the
 //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
+//   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
+//              too (`oppHabits` in the state, src/search/human.rs `Habits`); hb=all on every later turn as well
+//   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
+//              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
@@ -37,13 +41,13 @@
 // with a single legal option (locked move, recharge, pass) is filled with it (`corrected`); any other illegal
 // slot, an error, a timeout or a crash falls back to the fallback player's choice (counted in `stats`).
 // A choice Showdown rejects anyway is not re-asked of the engine (it would answer the same): the fallback decides,
-// except a switch rejected for a hidden trap, which the next request shows (`stats.trapped`).
+// except one rejected for something hidden, a trap or an Imprison, which the next request shows (`stats.trapped`).
 const {spawn} = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const {StateBuilder} = require('./state');
-const {perSlot, jointOk} = require('./lib/choices');
+const {perSlot, jointOk, hiddenRejection} = require('./lib/choices');
 
 const REPO = path.join(__dirname, '..');
 
@@ -292,6 +296,13 @@ function enginePlayer(o = {}) {
       const past = require('./opp_memory').openings(m.memEntry);
       if (past.length) state.oppOpenings = past;
     }
+    if (o.habits && m.memEntry && !request.teamPreview && (o.habits > 1 ? state.turn > 1 : state.turn === 2)) {
+      const {habits, factsFromLog} = require('./opp_memory');
+      m.leads ||= ['p1', 'p2'].map(s => (factsFromLog(ctx.log(), s) || {}).dexLeads);
+      const [us, them] = ctx.side === 'p1' ? m.leads : [m.leads[1], m.leads[0]];
+      const h = habits(m.memEntry, state.turn, them, us);
+      if (h) state.oppHabits = h;
+    }
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
@@ -337,23 +348,24 @@ function enginePlayer(o = {}) {
       m.sb = new StateBuilder(ctx, m.mode);
       if (m.mode === 'cts' && o.infer) {
         const {Inference} = require('./infer');
+        const {teamBook} = require('./team_prior');
         // per-opponent memory (mem=FILE): what this player showed with this team in earlier games
         const opp = mem && oppIdentity(ctx);
         const entry = opp && mem.lookup(opp.name, opp.preview);
         if (entry) m.memEntry = entry;
         // a reader of the engine stays one: the adaptive prior starts from where it ended last time
         if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
-        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null});
+        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
         m.infFed = 0;
       }
     }
     stats.decisions++;
     let why = '';
     let answer = null;
-    // A switch rejected because of a trap nobody had seen (an unrevealed trapping ability) is not the engine's
-    // fault, and the new request says the Pokemon is trapped: ask the engine again. Other rejections go to the
-    // fallback (the engine would answer the same).
-    const trapped = !!ctx.error && /trapped/i.test(ctx.error);
+    // A choice rejected for a trap nobody had seen (an unrevealed trapping ability) or a move Imprison seals is not
+    // the engine's fault, and the new request says so: ask the engine again. Other rejections go to the fallback
+    // (the engine would answer the same).
+    const trapped = hiddenRejection(ctx.error);
     if (trapped) stats.trapped = (stats.trapped || 0) + 1;
     if (ctx.error && !trapped) {
       why = 'rejected by Showdown: ' + ctx.error;
@@ -492,6 +504,8 @@ function single(spec) {
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
+    else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
+    else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);

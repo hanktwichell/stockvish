@@ -1,0 +1,295 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732794456",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T11:19:38.000Z",
+ "version": "1.3.1",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732794456",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1687,
+  "ratingAfter": 1671,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Salamence",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Annihilape"
+  ],
+  "leads": [
+   "Salamence",
+   "Arcanine-Hisui"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Annihilape",
+    "moves": [
+     "Bulk Up",
+     "Drain Punch",
+     "Protect"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1729,
+  "preview": [
+   "Garchomp",
+   "Kingambit",
+   "Charizard",
+   "Whimsicott",
+   "Regidrago",
+   "Sneasler"
+  ],
+  "brought": [
+   "Sneasler",
+   "Regidrago",
+   "Charizard"
+  ],
+  "leads": [
+   "Sneasler",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Weather Ball"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.1.json:pick=max:style=greedy:te=5",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1425",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.580",
+    "oppbring {\"mons\":[{\"name\":\"Garchomp\",\"lead\":0.396,\"bring\":0.836},{\"name\":\"Kingambit\",\"lead\":0.142,\"bring\":0.514},{\"name\":\"Charizard\",\"lead\":0.285,\"bring\":0.731},{\"name\":\"Whimsicott\",\"lead\":0.527,\"bring\":0.690},{\"name\":\"Regidrago\",\"lead\":0.267,\"bring\":0.573},{\"name\":\"Sneasler\",\"lead\":0.383,\"bring\":0.656}],\"leads\":[{\"lead\":[\"Garchomp\",\"Whimsicott\"],\"p\":0.169},{\"lead\":[\"Whimsicott\",\"Sneasler\"],\"p\":0.114},{\"lead\":[\"Charizard\",\"Whimsicott\"],\"p\":0.108},{\"lead\":[\"Whimsicott\",\"Regidrago\"],\"p\":0.104},{\"lead\":[\"Garchomp\",\"Sneasler\"],\"p\":0.094}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1425",
+     "p": 1
+    }
+   ],
+   "memory": 167
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4 mega, move 4",
+   "engine": true,
+   "info": [
+    "sims 65666 rows 61 cols 70 dets 4 value 0.574 time 2025 human 0.449"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 mega, move 4",
+     "p": 0.846
+    },
+    {
+     "choice": "move 2 2 mega, move 1 1",
+     "p": 0.132
+    },
+    {
+     "choice": "move 1 mega, move 4",
+     "p": 0.02
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.933",
+    "sims 73589 rows 46 cols 54 dets 4 value 0.795 time 2014 human 0.840"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [
+    "sims 140022 rows 2 cols 1 dets 4 value 0.031 time 2003 human 0.840"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.933",
+    "sims 99627 rows 42 cols 43 dets 4 value 0.025 time 2004 human 0.840"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.912",
+    "sims 114878 rows 6 cols 10 dets 4 value 0.028 time 2001 human 0.821"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.895",
+    "sims 205231 rows 6 cols 11 dets 4 value 0.014 time 2001 human 0.806"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 0.747
+    },
+    {
+     "choice": "move 3",
+     "p": 0.252
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "pass, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.895",
+    "sims 184519 rows 5 cols 11 dets 4 value 0.038 time 2000 human 0.806"
+   ],
+   "policy": [
+    {
+     "choice": "move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+|t:|1797950939
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1424
+|player|p2|Stockvishy|266|1563
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797950942
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797950944
+|move|p1a: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|189/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Dragapult|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|29/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Primarina|Moonblast|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|-heal|p1a: Raichu|35/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|201/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797950946
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797950948
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Primarina|[spread] p1a
+|-activate|p1b: Primarina|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Rillaboom|Wood Hammer|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797950949
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797950951
+|move|p2b: Sneasler|Dire Claw|p1a: Regidrago
+|-damage|p1a: Regidrago|47/100
+|-status|p1a: Regidrago|par
+|move|p2a: Rillaboom|Wood Hammer|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2a: Rillaboom|143/204|[from] Recoil
+|move|p1a: Regidrago|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|28/187
+|-damage|p1a: Regidrago|37/100 par|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|39/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|155/204|[from] Grassy Terrain
+|-heal|p1a: Regidrago|44/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797950952
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1797950954
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|11/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-heal|p2b: Sneasler|22/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|167/204|[from] Grassy Terrain
+|-heal|p1a: Regidrago|50/100g par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797950957
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|1/100 par
+|-damage|p2a: Rillaboom|122/204|[from] Recoil
+|move|p1a: Regidrago|Earth Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|33/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|134/204|[from] Grassy Terrain
+|-heal|p1a: Regidrago|7/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797950959
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|6/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Rillaboom|130/204|[from] Recoil
+|
+|upkeep
+|
+|t:|1797950961
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|7
+|
+|t:|1797950963
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Power Gem|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

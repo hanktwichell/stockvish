@@ -132,6 +132,8 @@ fn main() {
         // the player's earlier openings, where the record carries them (`oppOpenings`, with `oppOpeningsSide`)
         let op = v.get("oppOpenings").map(vgc::search::human::Openings::from_json);
         vgc::search::human::OPENINGS.with(|x| *x.borrow_mut() = v["oppOpeningsSide"].as_u64().map(|s| s as usize).zip(op));
+        let hb = v.get("oppHabits").map(|h| vgc::search::human::Habits::from_json(h, b.turn));
+        vgc::search::human::HABITS.with(|x| *x.borrow_mut() = v["oppOpeningsSide"].as_u64().map(|s| s as usize).zip(hb));
         for s in 0..2usize {
             if let Some(so) = &sides_only {
                 if !so.contains(&(g.to_string(), s)) {

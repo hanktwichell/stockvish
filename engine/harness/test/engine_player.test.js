@@ -5,7 +5,8 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const {runMatch} = require('../battle');
+const {runMatch, runBattle} = require('../battle');
+const {randomChoice, hiddenRejection} = require('../lib/choices');
 const {makePlayer} = require('../players');
 const {legalize, parseResponse, defaultEnginePath, fromSpec} = require('../engine_player');
 const {loadTeams} = require('../lib/teams');
@@ -116,6 +117,35 @@ test('engine faults fall back to the heuristic and the engine is restarted', asy
     assert.strictEqual(s.errors, s.trapped || 0, `${fault}: Showdown rejected a choice (other than a hidden trap)`);
     assert.ok(st.fallbacks > 0 && st.engine > 0 && ok(st), `${fault}: ${JSON.stringify(st)}`);
   }
+});
+
+test('a move Imprison seals is asked of the engine again, not left to the fallback', async () => {
+  const sets = teams.flatMap(t => t.sets);
+  const user = sets.find(s => s.moves.includes('Imprison'));
+  const rest = teams.find(t => !t.sets.some(s => s.species === user.species)).sets.slice(0, 5);
+  const shared = user.moves.filter(m => m !== 'Imprison').slice(0, 2);
+  const ours = {...user, moves: [...shared, 'Trick Room', 'Psychic'].filter((m, i, a) => a.indexOf(m) === i)};
+  const imprison = (request, ctx) => {
+    if (request.teamPreview) return 'team 1234';
+    const c = randomChoice(request, ctx.rng);
+    const act = request.active && request.active[0];
+    return act && !act.trapped && act.moves.some(m => m.id === 'imprison' && !m.disabled) && !ctx.memo.used &&
+      request.side.pokemon[0].ident.includes(user.species) ? (ctx.memo.used = true, c.replace(/^[^,]+/, 'move imprison')) : c;
+  };
+  const A = makePlayer('stub:20:ots');
+  // on the right: Showdown shows a sealed move as disabled on the left, and hides it on the last active Pokemon
+  const lead = {...A, stats: A.stats, choose: (request, ctx) => request.teamPreview ? 'team 2134' : A.choose(request, ctx)};
+  let sealed = 0;
+  for (let g = 0; g < 12; g++) {
+    const res = await runBattle({seed: 'imprison' + g, p1: {name: 'A', team: [ours, ...rest], player: lead},
+      p2: {name: 'B', team: [user, ...rest], player: imprison}});
+    for (const e of res.errors) assert.ok(hiddenRejection(e.error), e.error);
+    sealed += res.errors.filter(e => e.side === 'p1' && /is disabled/.test(e.error)).length;
+  }
+  const st = A.stats;
+  if (A.close) await A.close();
+  assert.ok(sealed > 0, 'no sealed move came up');
+  assert.strictEqual(st.rejected + st.fallbacks, 0, JSON.stringify(st));
 });
 
 const enginePath = defaultEnginePath();

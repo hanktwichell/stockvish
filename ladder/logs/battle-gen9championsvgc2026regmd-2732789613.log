@@ -1,0 +1,171 @@
+|t:|1797937260
+|gametype|doubles
+|player|p1|Stockvishy|266|1751
+|player|p2|Opponent|169|1917
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1797937267
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Delphox|Delphox, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797937273
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p2b: Delphox|Delphox-Mega, L50, F
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Delphox|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|121/154
+|move|p1b: Sneasler|Close Combat|p2a: Sylveon
+|-resisted|p2a: Sylveon|1
+|-damage|p2a: Sylveon|71/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|turn|2
+|
+|t:|1797937277
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Dire Claw|p2b: Delphox
+|-damage|p2b: Delphox|54/100
+|move|p2b: Delphox|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Indeedee|70/154
+|-damage|p1b: Sneasler|114/187
+|move|p2a: Sylveon|Yawn|p1a: Indeedee
+|-start|p1a: Indeedee|move: Yawn|[of] p2a: Sylveon
+|
+|upkeep
+|turn|3
+|
+|t:|1797937281
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p1a: Gardevoir|Pixilate|Trace|[from] ability: Trace|[of] p2a: Sylveon
+|move|p1b: Sneasler|Dire Claw|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|move|p2b: Delphox|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1797937297
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1797937301
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Delphox|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|182/275
+|move|p1a: Gardevoir|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Delphox|1
+|-damage|p2a: Kingambit|38/100
+|-damage|p2b: Delphox|33/100
+|move|p2a: Kingambit|Iron Head|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|155/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797937303
+|switch|p1a: Indeedee|Indeedee-F, L50, F|70/154
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797937306
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797937309
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Delphox|Encore|p1b: Regidrago
+|-start|p1b: Regidrago|Encore
+|move|p1b: Regidrago|Protect||[still]
+|-fail|p1b: Regidrago
+|
+|upkeep
+|turn|7
+|
+|t:|1797937310
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Delphox|Heat Wave|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797937312
+|move|p1b: Regidrago|Protect||[still]
+|-fail|p1b: Regidrago
+|move|p2a: Basculegion|Aqua Jet|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|114/275
+|move|p2b: Delphox|Encore||[still]
+|-fail|p2b: Delphox
+|
+|-end|p1b: Regidrago|Encore
+|upkeep
+|turn|9
+|
+|t:|1797937314
+|move|p2b: Delphox|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|20/275
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Opponent

@@ -1,0 +1,117 @@
+|t:|1797948809
+|gametype|doubles
+|player|p1|Opponent|266|1424
+|player|p2|Stockvishy|266|1632
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797948811
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797948814
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Fake Out|p1a: Salamence
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1a: Salamence|88/100
+|move|p1b: Basculegion|Wave Crash|p2a: Indeedee
+|-damage|p2a: Indeedee|10/154
+|-damage|p1b: Basculegion|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1b: Basculegion|59/100|[from] Recoil
+|cant|p1a: Salamence|flinch
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797948816
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Regidrago|194/275
+|-damage|p2b: Sneasler|31/187
+|move|p2b: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|58/100
+|
+|-heal|p2a: Regidrago|211/275|[from] Grassy Terrain
+|-heal|p2b: Sneasler|42/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797948818
+|switch|p2b: Indeedee|Indeedee-F, L50, F|10/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Rillaboom|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Psychic Terrain
+|move|p2a: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|41/100
+|faint|p1a: Salamence
+|-damage|p2a: Regidrago|184/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797948818
+|switch|p1a: Basculegion|Basculegion, L50, M|59/100
+|turn|4
+|
+|t:|1797948820
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Rillaboom
+|-damage|p2a: Regidrago|157/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797948820
+|switch|p1a: Basculegion|Basculegion, L50, M|59/100
+|turn|5
+|
+|t:|1797948823
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Regidrago|130/275|[from] item: Life Orb
+|
+|win|Stockvishy

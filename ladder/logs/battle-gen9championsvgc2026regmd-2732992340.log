@@ -1,0 +1,236 @@
+|t:|1797968891
+|gametype|doubles
+|player|p1|Opponent|1|1429
+|player|p2|Stockvishy|266|1500
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Baxcalibur, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797968906
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|1
+|
+|t:|1797968918
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Basculegion|Flip Turn|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|92/100
+|
+|t:|1797968921
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189|[from] Flip Turn
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-damage|p1a: Dragonite|67/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797968959
+|switch|p2a: Heatran|Heatran, L50, F|168/168
+|move|p1b: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Heatran|155/168
+|-damage|p2b: Kingambit|186/207
+|move|p1a: Dragonite|Flamethrower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|88/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-damage|p1a: Dragonite|38/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797968963
+|switch|p1b: Baxcalibur|Baxcalibur, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|move|p1a: Dragonite|Flamethrower|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|155/197
+|move|p2a: Heatran|Heat Wave|p1b: Baxcalibur|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|27/100
+|-damage|p1b: Baxcalibur|81/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Baxcalibur|88/100|[from] ability: Ice Body
+|upkeep
+|turn|4
+|
+|t:|1797968999
+|move|p1b: Baxcalibur|Dragon Claw|p2b: Basculegion
+|-damage|p2b: Basculegion|46/197
+|move|p1a: Dragonite|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Heatran|Flash Cannon|p1b: Baxcalibur
+|-supereffective|p1b: Baxcalibur|1
+|-damage|p1b: Baxcalibur|41/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Baxcalibur|47/100|[from] ability: Ice Body
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797969001
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Baxcalibur|atk|1
+|turn|5
+|
+|t:|1797969005
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Baxcalibur|Icicle Spear|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|147/189
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|111/189
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|69/189
+|-hitcount|p2b: Staraptor|3
+|move|p2a: Heatran|Flash Cannon|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|85/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797969043
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Baxcalibur|High Horsepower|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Basculegion|75/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797969043
+|switch|p2b: Kingambit|Kingambit, L50, M|88/207
+|turn|7
+|
+|t:|1797969047
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|30/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|56/207
+|move|p2a: Heatran|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|8/100
+|move|p1b: Baxcalibur|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1797969060
+|move|p1a: Basculegion|Aqua Jet|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|79/168
+|move|p2a: Heatran|Heat Wave|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Baxcalibur|29/100
+|faint|p1a: Basculegion
+|move|p1b: Baxcalibur|High Horsepower|p2a: Heatran|[miss]
+|-miss|p1b: Baxcalibur|p2a: Heatran
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1797969068
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|9
+|
+|t:|1797969081
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Heatran|Flash Cannon|p1b: Baxcalibur
+|-supereffective|p1b: Baxcalibur|1
+|-damage|p1b: Baxcalibur|0 fnt
+|faint|p1b: Baxcalibur
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797969090
+|switch|p1b: Dragonite|Dragonite-Mega, L50, M|27/100
+|turn|10
+|
+|t:|1797969127
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Heatran|Flash Cannon|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1797969131
+|move|p1b: Dragonite|Dragon Pulse|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|32/168
+|move|p2a: Heatran|Flash Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|4/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1797969145
+|move|p2a: Heatran|Flash Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Stockvishy

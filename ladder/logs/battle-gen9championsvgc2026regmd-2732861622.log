@@ -1,0 +1,167 @@
+|t:|1797950660
+|gametype|doubles
+|player|p1|Stockvishy|266|1589
+|player|p2|Opponent|102|1730
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri-Stretchy, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Flamigo, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797950727
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797950743
+|detailschange|p2a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p2a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p2a: tatsugiristretchy|Special Order|boost
+|-boost|p2a: tatsugiristretchy|spa|1
+|move|p2b: Rillaboom|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|127/150
+|cant|p1a: Ninetales|flinch
+|move|p2a: tatsugiristretchy|Muddy Water|p1b: Glimmora|[spread] p1a
+|-miss|p2a: tatsugiristretchy|p1b: Glimmora
+|-damage|p1a: Ninetales|33/150
+|move|p1b: Glimmora|Sludge Bomb|p2a: tatsugiristretchy
+|-damage|p2a: tatsugiristretchy|46/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|42/150|[from] Grassy Terrain
+|-heal|p2a: tatsugiristretchy|52/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797950758
+|move|p2b: Rillaboom|Grassy Glide|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2a: tatsugiristretchy|Muddy Water|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-crit|p1b: Glimmora
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-unboost|p1b: Glimmora|accuracy|1
+|move|p1b: Glimmora|Sludge Bomb|p2a: tatsugiristretchy
+|-damage|p2a: tatsugiristretchy|4/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: tatsugiristretchy|11/100|[from] Grassy Terrain
+|-heal|p1b: Glimmora|11/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797950760
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: tatsugiristretchy|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1797950775
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Grassy Glide|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|122/150
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|64/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ceruledge|131/150|[from] Grassy Terrain
+|-heal|p2a: Dondozo|71/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|77/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797950791
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|6/100
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2b: Rillaboom
+|move|p2b: Rillaboom|Wood Hammer|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-crit|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|83/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|89/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797950806
+|switch|p1b: Glimmora|Glimmora, L50, F|11/160
+|switch|p2b: Flamigo|Flamigo, L50, M|100/100
+|-copyboost|p2b: Flamigo|p2a: Dondozo|[from] ability: Costar
+|turn|5
+|
+|t:|1797950821
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|53/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Flamigo|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|91/189
+|-damage|p2b: Flamigo|79/100|[from] Recoil
+|move|p1b: Glimmora|Sludge Bomb|p2a: Dondozo
+|-damage|p2a: Dondozo|10/100
+|-status|p2a: Dondozo|psn
+|move|p2a: Dondozo|Order Up|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|
+|-weather|none
+|-heal|p2a: Dondozo|16/100 psn|[from] Grassy Terrain
+|-heal|p2a: Dondozo|22/100 psn|[from] item: Leftovers
+|-damage|p2a: Dondozo|10/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797950836
+|move|p1a: Staraptor|Brave Bird|p2b: Flamigo
+|-supereffective|p2b: Flamigo|1
+|-damage|p2b: Flamigo|0 fnt
+|faint|p2b: Flamigo
+|-damage|p1a: Staraptor|49/189|[from] Recoil
+|move|p2a: Dondozo|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Dondozo|4/100 psn|[from] Recoil
+|
+|win|Opponent

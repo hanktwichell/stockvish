@@ -1,0 +1,125 @@
+|t:|1797943103
+|gametype|doubles
+|player|p1|Opponent|2|1621
+|player|p2|Stockvishy|266|1616
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797943106
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-ability|p1b: Gardevoir|Clear Body|Trace|[from] ability: Trace|[of] p2b: Dragapult
+|turn|1
+|
+|t:|1797943197
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Floette|100/173
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Floette|Dazzling Gleam|p1a: Talonflame|[spread] p1a,p1b
+|-resisted|p1a: Talonflame|1
+|-damage|p1a: Talonflame|74/100
+|-damage|p1b: Gardevoir|66/100
+|
+|upkeep
+|
+|t:|1797943200
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|2
+|
+|t:|1797943203
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Talonflame|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|105/172
+|-damage|p1a: Talonflame|60/100|[from] Recoil
+|move|p1b: Gardevoir|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|3/173
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Floette|Moonblast|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|upkeep
+|
+|t:|1797943206
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|3
+|
+|t:|1797943210
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Talonflame|Flare Blitz|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|53/183
+|move|p2b: Garchomp|Power Gem|p1b: Basculegion
+|-damage|p1b: Basculegion|76/100
+|
+|upkeep
+|turn|4
+|
+|t:|1797943212
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Talonflame|Flare Blitz|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1a: Talonflame|59/100|[from] Recoil
+|move|p1b: Basculegion|Last Respects|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797943214
+|move|p1a: Talonflame|Flare Blitz|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|26/183
+|-damage|p1a: Talonflame|47/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|-damage|p1a: Talonflame|41/100|[from] Recoil
+|move|p2b: Garchomp|Power Gem|p1a: Talonflame
+|-supereffective|p1a: Talonflame|2
+|-damage|p1a: Talonflame|0 fnt
+|faint|p1a: Talonflame
+|move|p1b: Basculegion|Liquidation|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Basculegion|64/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|
+|win|Opponent

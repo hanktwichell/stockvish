@@ -1,0 +1,151 @@
+|t:|1797968203
+|gametype|doubles
+|player|p1|Opponent|169|1645
+|player|p2|Stockvishy|266|1733
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797968206
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|1
+|
+|t:|1797968208
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2b: Basculegion|Flip Turn|p1a: Froslass
+|-damage|p1a: Froslass|66/100
+|
+|t:|1797968210
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Sneasler|Dire Claw|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|146/177
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|157/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797968210
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797968212
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|140/197
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1a: Heatran|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|114/197
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|126/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797968215
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/199
+|turn|3
+|
+|t:|1797968218
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2a: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|84/100
+|move|p2b: Basculegion|Wave Crash|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Basculegion|67/197|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|79/197|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|90/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797968218
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797968221
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|182/199
+|move|p2b: Basculegion|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Basculegion|27/197|[from] Recoil
+|cant|p2a: Rillaboom|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|39/197|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|194/199|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797968223
+|move|p2b: Basculegion|Wave Crash|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|62/100
+|-damage|p2b: Basculegion|16/197|[from] Recoil
+|move|p1b: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|147/199
+|-damage|p1b: Rillaboom|55/100|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|4/100
+|-damage|p2a: Rillaboom|113/199|[from] Recoil
+|
+|-weather|none
+|-heal|p2b: Basculegion|28/197|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|10/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|125/199|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797968225
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|move|p2b: Basculegion|Wave Crash|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Basculegion|21/197|[from] Recoil
+|
+|win|Stockvishy

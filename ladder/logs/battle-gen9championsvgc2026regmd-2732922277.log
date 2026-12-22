@@ -1,0 +1,138 @@
+|t:|1797959300
+|gametype|doubles
+|player|p1|Opponent|1|1719
+|player|p2|Stockvishy|266|1776
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797959303
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797959307
+|move|p1a: Dragapult|Draco Meteor|p2b: Glimmora
+|-damage|p2b: Glimmora|4/160
+|-unboost|p1a: Dragapult|spa|2
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2a: Ninetales|Blizzard|p1a: Dragapult|[spread] p1a,p1b
+|-supereffective|p1a: Dragapult|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Dragapult|0 fnt
+|-damage|p1b: Kingambit|81/100
+|faint|p1a: Dragapult
+|move|p2b: Glimmora|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|16/100
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797959309
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1797959312
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797959312
+|switch|p1b: Camerupt|Camerupt, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-status|p1b: Camerupt|psn
+|turn|3
+|
+|t:|1797959314
+|detailschange|p1b: Camerupt|Camerupt-Mega, L50, F
+|-mega|p1b: Camerupt|Camerupt|Cameruptite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Camerupt|Heat Wave|p2a: Staraptor|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Camerupt|87/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797959317
+|move|p1b: Camerupt|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|85/189
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|59/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Camerupt|75/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797959319
+|move|p1b: Camerupt|Ancient Power|p2a: Staraptor
+|-damage|p2a: Staraptor|53/189
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

@@ -1,0 +1,137 @@
+|t:|1797971288
+|gametype|doubles
+|player|p1|Opponent|265|1693
+|player|p2|Stockvishy|266|1738
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797971296
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797971298
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Kingambit
+|-status|p1b: Kingambit|brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Kingambit|94/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797971301
+|move|p2a: Sneasler|Dire Claw|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|79/100
+|-status|p1a: Froslass|psn
+|move|p2b: Dragapult|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|168/187
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|179/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1b: Kingambit|100/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797971302
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797971305
+|move|p1a: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|149/187
+|move|p1b: Kingambit|Sucker Punch|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|71/165
+|cant|p2a: Sneasler|flinch
+|move|p2b: Dragapult|Draco Meteor|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Sneasler
+|-damage|p2b: Dragapult|55/165|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|160/187|[from] Grassy Terrain
+|-heal|p2b: Dragapult|65/165|[from] Grassy Terrain
+|-heal|p1b: Kingambit|100/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797971305
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797971308
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Basculegion
+|-status|p1a: Basculegion|brn
+|move|p1a: Basculegion|Last Respects|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|171/187|[from] Grassy Terrain
+|-damage|p1a: Basculegion|93/100 brn|[from] brn
+|upkeep
+|
+|t:|1797971310
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|turn|5
+|
+|t:|1797971312
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

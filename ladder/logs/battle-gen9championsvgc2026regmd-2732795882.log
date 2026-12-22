@@ -1,0 +1,138 @@
+|t:|1797938700
+|gametype|doubles
+|player|p1|Opponent|102|1574
+|player|p2|Stockvishy|266|1677
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797938703
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1797938705
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Gholdengo|Shadow Ball|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797938707
+|switch|p2b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p1b: Basculegion|Last Respects|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|71/183
+|move|p1a: Froslass|Shadow Ball|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|93/100|[from] Sandstorm
+|-damage|p1a: Froslass|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797938711
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|turn|3
+|
+|t:|1797938713
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Excadrill|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|84/100
+|move|p1b: Basculegion|Last Respects|p2a: Excadrill
+|-damage|p2a: Excadrill|99/187
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|87/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797938715
+|move|p2a: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|7/100
+|move|p1b: Basculegion|Last Respects|p2a: Excadrill
+|-damage|p2a: Excadrill|13/187
+|move|p2b: Tyranitar|Rock Slide|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Basculegion|21/100
+|faint|p1a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|14/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797938715
+|switch|p1a: Froslass|Froslass-Mega, L50, F|93/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|5
+|
+|t:|1797938717
+|move|p1b: Basculegion|Last Respects|p2b: Tyranitar
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|138/177
+|move|p2b: Tyranitar|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Froslass
+|faint|p1b: Basculegion
+|move|p2a: Excadrill|Rock Slide|p1: Froslass|[notarget]
+|-fail|p2a: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797938717
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|6
+|
+|t:|1797938720
+|move|p2b: Tyranitar|Rock Slide|p1a: Heatran
+|-damage|p1a: Heatran|33/100
+|move|p2a: Excadrill|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy

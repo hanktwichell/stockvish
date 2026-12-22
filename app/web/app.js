@@ -183,7 +183,7 @@ async function loadSpecies() {
     const names = [...new Set([...data.popular.map(p => p.name), ...data.all])];
     S.speciesNames = new Map(names.map(n => [toID(n), n]));
     $('#species-list').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
-    const src = data.source;
+    const src = S.source = data.source;
     const full = src ? usageText(src) : 'No usage stats found for this regulation';
     // Short in the top bar; the full sentence on hover.
     $('#source').textContent = !src ? full : src.lists ? `Sets of ${src.lists.teams.toLocaleString()} teams` : `Usage ${src.month} · ${src.rating}+${src.borrowedFrom ? ` · from ${src.borrowedFrom.replace(/^\[.*?\] /, '').replace(/^VGC \d{4} /, '').replace(/ \(.*\)$/, '')}` : ''}`;
@@ -299,7 +299,7 @@ async function parseOpp() {
       const r = await api('/api/likely-sets', { format: S.format, species, known });
       S.opp.team = r.team; S.opp.summaries = r.summaries;
       const used = Object.keys(seen).length;
-      $('#opp-team').innerHTML = `<details><summary>Most likely sets (from usage stats${used ? ', and what they showed in your logged games' : ''})</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
+      $('#opp-team').innerHTML = `<details><summary>Most likely sets (from ${guessedFrom()}${used ? ', and what they showed in your logged games' : ''})</summary><pre class="paste">${esc(r.paste)}</pre></details>`;
       renderOppNotes();
       if ($('#speed-wrap').open) loadSpeedTiers();
     }
@@ -604,7 +604,7 @@ function renderReplay() {
     : `${esc(x.species)}: ${x.mega ? 'Mega Evolve + ' : ''}${x.tera ? 'Tera + ' : ''}${esc(x.move)}${x.targetSpecies ? ' → ' + esc(x.targetSpecies) : ''}`).join('<br>') || '<span class="muted">—</span>';
   $('#replay-view').innerHTML = `
     <p>${esc(fmtOk ? fmtOk.name : r.formatName)} · ${name(0)} vs ${name(1)}${r.winner ? ` · winner <b>${esc(r.winner)}</b>` : ''} · ${r.turns.length} turns
-      ${r.inferred[1 - me] ? '<span class="muted small">· closed sheets: opponent sets inferred from what they revealed + usage</span>' : '<span class="muted small">· open team sheets</span>'}</p>
+      ${r.inferred[1 - me] ? '<span class="muted small">· closed sheets: opponent sets guessed from what they revealed and teams like theirs</span>' : '<span class="muted small">· open team sheets</span>'}</p>
     <div class="row">
       <span>Play as:</span>
       ${[0, 1].map(s => `<label class="radio"><input type="radio" name="replay-side" value="${s}" ${s === me ? 'checked' : ''}> ${name(s)}</label>`).join('')}
@@ -975,6 +975,9 @@ function compareTeamsHtml(a, b, nameB) {
   </div>`;
 }
 
+/** What closed sheets' sets are guessed from, in words. */
+const guessedFrom = () => { const t = S.source?.teams; return t ? `the teams most like theirs, of ${(t.lists + t.ladder).toLocaleString()} played in this regulation` : 'usage stats'; };
+
 /** Where usage and sets come from, in words. */
 const usageText = src => (src.lists
   ? `Usage and sets from ${src.lists.teams.toLocaleString()} teams in ${src.lists.events} online tournaments up to ${src.lists.latest}`
@@ -1104,7 +1107,7 @@ async function loadCurated() {
       <table class="event-table">${e.teams.map((t, ti) => `<tr>
         <td class="num">${t.place}</td><td class="nowrap">${esc(t.player)}<br><span class="muted small">${esc(t.record)}</span></td>
         <td class="team-strip">${strip(t.pokemon, t.megaForms)}</td>
-        <td><button class="small" data-ev-opp="${ei}:${ti}" title="${t.paste ? 'Their exact list, as an open sheet (stat points are the usual ones)' : 'Closed sheet: sets filled in from usage stats, with this player’s Mega Stones'}">Use as opponent</button>${t.paste ? ` <button class="small" data-ev-mine="${ei}:${ti}" title="Their exact list (stat points are the usual ones)">Use as my team</button>` : ''}</td></tr>`).join('')}
+        <td><button class="small" data-ev-opp="${ei}:${ti}" title="${t.paste ? 'Their exact list, as an open sheet (stat points are the usual ones)' : 'Closed sheet: the likeliest sets, with this player’s Mega Stones'}">Use as opponent</button>${t.paste ? ` <button class="small" data-ev-mine="${ei}:${ti}" title="Their exact list (stat points are the usual ones)">Use as my team</button>` : ''}</td></tr>`).join('')}
       </table>
       ${/^https?:/.test(e.source) ? `<p class="small"><a href="${esc(e.source)}" target="_blank" rel="noopener">Full standings</a></p>` : ''}
     </details>`).join('');
@@ -2010,6 +2013,21 @@ function killRust(slot = 0) {
 const rustWhere = r => r.engine === 'native' ? `Rust, native on ${r.threads} thread${r.threads === 1 ? '' : 's'}`
   : r.engine === 'wasm' ? 'Rust, as WebAssembly' : 'Rust, running in this tab as WebAssembly';
 
+/**
+ * The engine's best move for a position from /api/engine-position. On closed sheets it answers several guesses at the
+ * opponent's sets, each with a share of the time, and the answers are averaged.
+ */
+async function askBest(pos, ms, top) {
+  if (!pos.guesses?.length) return askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top }, 0);
+  const answers = [];
+  // All the choices: the average needs every guess's value for each. `share`: this question's part of the whole search.
+  const share = 1 / pos.guesses.length;
+  for (const g of pos.guesses) answers.push(await askRust({ op: 'best', id: Date.now(), ...g, ms: ms * share, share, top: 300 }, 0));
+  const r = await api('/api/engine-merge', { answers });
+  return { ...r, values: r.values?.slice(0, top) };
+}
+const guessNote = pos => pos.guesses?.length ? `Closed sheets: the average over ${pos.guesses.length} guesses at their sets, from ${guessedFrom()}.` : pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : '';
+
 const rustMs = () => ({ fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000);
 
 /**
@@ -2070,17 +2088,28 @@ function teamPick(choice, team) {
   return { lead: names.slice(0, 2), back: names.slice(2, 4) };
 }
 
-/** Team preview with the Engine project's simulator: its pick, its mix over picks, and our matchup table. */
+/**
+ * Team preview for the Rust engines: your picks from quick games (/api/quick-preview) against what people tend to bring
+ * with their team, by Dragonite's model of human play. Dragonite's own preview search answers when those games can't
+ * play a team, or when its build has no such model.
+ */
 async function rustPreview() {
   const out = $('#preview-results');
   out.innerHTML = '';
   const ms = rustMs();
-  let pos, theirs;
-  const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms, async () => {
-    pos = await api('/api/engine-preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team });
+  let pos, theirs, quick;
+  const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms * 0.7, async () => {
+    const teams = { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team };
+    pos = await api('/api/engine-preview', teams);
+    const t = pos.theirs;
+    if ((S.rustOps || []).includes('policy')) {
+      // They're asked with both teams known, as if they had guessed your sets.
+      theirs = await askRust({ op: 'policy', who: 'self', id: Date.now(), log: t.log, request: t.request, sheets: 'open', teams: [t.teams[0], pos.teams[0]], top: 90 }, 1).catch(() => null);
+      if (theirs?.policy?.length) quick = await api('/api/quick-preview', { ...teams, policy: theirs.policy, quality: $('#quality').value });
+      if (quick) return quick;
+    }
     // The same preview from the opponent's chair, in a second worker at the same time: their likely
     // picks, and the lead the board starts with.
-    const t = pos.theirs;
     const [mine, opp] = await Promise.all([
       askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, ms, sheets: pos.sheets, teams: pos.teams, top: 10 }, 0),
       askRust({ op: 'best', id: Date.now() + 1, log: t.log, request: t.request, ms, sheets: t.sheets, teams: t.teams, top: 10 }, 1).catch(e => ({ error: e.message })),
@@ -2091,31 +2120,34 @@ async function rustPreview() {
   if (!r) return;
   const pickList = (res, team) => (res.policy && res.policy.length ? res.policy : [[res.choice, 1]])
     .map(([c, p]) => ({ ...teamPick(c, team), mix: Math.round(p * 1000) / 10 }))
-    .sort((a, b) => b.mix - a.mix);
-  const picks = pickList(r, pos.team);
-  const oppPicks = theirs && !theirs.error ? pickList(theirs, pos.theirs.team) : [];
-  const best = teamPick(r.choice, pos.team);
-  const pct = v => `${Math.round(v * 1000) / 10}%`;
+    .sort((a, b) => b.mix - a.mix).slice(0, 10);
+  const picks = quick ? quick.picks : pickList(r, pos.team);
+  const oppPicks = theirs && !theirs.error ? pickList(theirs, pos.theirs.team).slice(0, quick ? 6 : 10) : [];
+  const best = quick ? picks[0] : teamPick(r.choice, pos.team);
+  const win = quick ? best.winChance : Math.round((r.value ?? r.p1_win) * 1000) / 10;
+  const closed = pos.sheets === 'closed';
   const hist = historyForPreview();
   out.innerHTML = `
   <div class="card">
     <h2>Team preview <span class="tag la">${DRAGONITE}</span></h2>
-    ${previewCallout(best, pct(r.value ?? r.p1_win))}
+    ${previewCallout(best, `${win}%`)}
     ${hist.html}
     <div class="result-grid">
       <div>
         <h3>Your options</h3>
-        <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
-        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
+        <table><tr><th>Lead</th><th>Back</th><th class="num">${quick ? 'Win chance' : 'Mix'}</th><th></th></tr>
+        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${quick ? winCell(p.winChance, win) : shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
-        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
+        <p class="muted small">${quick
+          ? `From ${quick.games.toLocaleString()} quick games in ${(quick.ms / 1000).toFixed(1)}s: all 90 ways to bring and lead your team, against what people tend to bring with theirs. Win chance = scaled to how such games compared with 893 real battles; picks a point or two apart are about level. ${closed ? `Closed sheets: played against ${quick.guesses} guesses at their sets, from ${guessedFrom()}.` : ''}`
+          : `From ${DRAGONITE} (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${closed ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}`}</p>
       </div>
       <div>
         <h3>Opponent's likely picks</h3>
         ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
         ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
+        <p class="muted small">${quick ? `How people tend to pick here, from ${DRAGONITE}'s model of human play${closed ? ', with their likeliest sets' : ''}.` : `The same search from their side of the table${closed ? ', with their likeliest sets' : ''}.`} The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
       </div>
     </div>
     ${matchupDetails(pos.table)}
@@ -2124,7 +2156,7 @@ async function rustPreview() {
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0]));
   out.scrollIntoView({ behavior: 'smooth' });
-  wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win: Math.round((r.value ?? r.p1_win) * 1000) / 10 });
+  wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win });
 }
 
 async function rustBestMove() {
@@ -2138,7 +2170,7 @@ async function rustBestMove() {
     // The opponent's likely plays from the Engine's model of human play, in a second worker meanwhile.
     const opp = (S.rustOps || []).includes('policy')
       ? askRust({ ...msg, op: 'policy', who: 'opp', id: Date.now() + 1, top: 30 }, 1).catch(() => null) : null;
-    const best = await askRust({ ...msg, op: 'best', id: Date.now(), ms, top: 30 }, 0);
+    const best = await askBest(pos, ms, 30);
     oppPolicy = await opp;
     return best;
   });
@@ -2181,7 +2213,7 @@ async function rustBestMove() {
         <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${winCell(a.win, bestWin)}${shareCell(a.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 3 an Inaccuracy, 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 3 an Inaccuracy, 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${guessNote(pos)}</p>
       </div>
       ${oppTop.length ? `<div>
         <h3>Opponent's likely plays</h3>
@@ -2211,7 +2243,7 @@ async function rankBoard(button) {
     let pos;
     const r = await withRustProgress($('#move-progress'), button, ms, async () => {
       pos = await api('/api/engine-position', { board: engineBoard() });
-      return askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top: 60 }, 0);
+      return askBest(pos, ms, 60);
     });
     if (!r) return null;
     const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
@@ -2466,7 +2498,7 @@ async function compareEngines() {
     const board = engineBoard();
     const policy = await humanPolicy();
     pos = await api('/api/engine-position', { board });
-    const rustRun = askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top: 30 }, 0)
+    const rustRun = askBest(pos, ms, 30)
       .then(r => { if (r.error) throw new Error(r.error); return r; });
     [rust, ts] = await Promise.all([rustRun, runJob('/api/jobs/move', { board, quality: $('#quality').value, policy }, $('#move-progress'), null)]);
   } catch (e) {

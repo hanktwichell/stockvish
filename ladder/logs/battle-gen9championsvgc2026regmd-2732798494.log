@@ -1,0 +1,180 @@
+|t:|1797939262
+|gametype|doubles
+|player|p1|Opponent|265|1583
+|player|p2|Stockvishy|266|1743
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797939305
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797939321
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Gengar|move: Protect
+|-resisted|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|138/187
+|move|p1b: Milotic|Icy Wind|p2b: Gengar|[spread] p2a
+|-activate|p2b: Gengar|move: Protect
+|-damage|p2a: Sneasler|116/187
+|-unboost|p2a: Sneasler|spe|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|105/187|[from] Sandstorm
+|-damage|p2b: Gengar|127/135|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797939334
+|move|p2a: Sneasler|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Tyranitar
+|move|p2b: Gengar|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|53/100
+|move|p1b: Milotic|Scald|p2a: Sneasler
+|-damage|p2a: Sneasler|14/187
+|-status|p2a: Sneasler|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|3/187 brn|[from] Sandstorm
+|-damage|p2b: Gengar|119/135|[from] Sandstorm
+|-damage|p1b: Milotic|47/100|[from] Sandstorm
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|72/100|[from] item: Sitrus Berry
+|-damage|p2a: Sneasler|0 fnt|[from] brn
+|faint|p2a: Sneasler
+|upkeep
+|
+|t:|1797939336
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|turn|3
+|
+|t:|1797939350
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|move|p1b: Milotic|Ice Beam|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Gengar|111/135|[from] Sandstorm
+|-damage|p1b: Milotic|66/100|[from] Sandstorm
+|-damage|p2a: Regidrago|258/275|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797939364
+|move|p1a: Excadrill|High Horsepower|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p1b: Milotic|Ice Beam|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|164/275
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|56/100
+|-damage|p1b: Milotic|27/100
+|-damage|p2a: Regidrago|137/275|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|21/100|[from] Sandstorm
+|-damage|p2a: Regidrago|120/275|[from] Sandstorm
+|upkeep
+|
+|t:|1797939364
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|5
+|
+|t:|1797939380
+|move|p2b: Incineroar|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|9/100
+|move|p1a: Excadrill|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|12/275
+|cant|p1b: Milotic|flinch
+|move|p2a: Regidrago|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|-damage|p2a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2a: Regidrago
+|
+|-weather|none
+|upkeep
+|
+|t:|1797939380
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|6
+|
+|t:|1797939386
+|move|p1a: Gholdengo|Shadow Ball|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|124/172
+|-unboost|p2b: Incineroar|spd|1
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Incineroar|Throat Chop|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|upkeep
+|turn|7
+|
+|t:|1797939391
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p2b: Incineroar|Flare Blitz|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|-damage|p2b: Incineroar|68/172|[from] Recoil
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|111/172|[from] item: Sitrus Berry
+|
+|win|Stockvishy

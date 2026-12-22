@@ -1,0 +1,136 @@
+|t:|1797959484
+|gametype|doubles
+|player|p1|Opponent|1|1765
+|player|p2|Stockvishy|266|1693
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797959488
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|1
+|
+|t:|1797959491
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Metagross|Psychic Fangs|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|upkeep
+|
+|t:|1797959493
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1797959495
+|move|p2a: Incineroar|Fake Out|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|95/100
+|move|p1a: Whimsicott|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|129/275
+|cant|p1b: Metagross|flinch
+|move|p2b: Regidrago|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|32/100
+|-damage|p2b: Regidrago|102/275|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1797959497
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Incineroar|Throat Chop|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|upkeep
+|
+|t:|1797959498
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1797959500
+|move|p1a: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|118/187
+|move|p1b: Metagross|Psychic Fangs|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Incineroar|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Occa Berry|[eat]
+|-enditem|p1a: Whimsicott|Occa Berry|[weaken]
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Incineroar|127/172|[from] Recoil
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797959500
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1797959502
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|move|p1b: Metagross|Bullet Punch|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|94/172
+|move|p2a: Incineroar|Throat Chop|p1a: Garchomp
+|-damage|p1a: Garchomp|58/100
+|-start|p1a: Garchomp|Throat Chop|[silent]
+|-damage|p2a: Incineroar|73/172|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|116/172|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|6
+|
+|t:|1797959504
+|move|p1b: Metagross|Bullet Punch|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|85/172
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

@@ -1,0 +1,154 @@
+|t:|1797959642
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1562
+|player|p2|Stockvishy|266|1688
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Politoed, L50, M, shiny|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797959666
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: General Wing|Flamigo, L50, F|100/100
+|switch|p1b: Commander Wraith|Gengar, L50, M, shiny|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1797959672
+|move|p1b: Commander Wraith|Protect|p1b: Commander Wraith
+|-singleturn|p1b: Commander Wraith|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: General Wing
+|-resisted|p1a: General Wing|1
+|-damage|p1a: General Wing|70/100
+|move|p2b: Sneasler|Dire Claw|p1a: General Wing
+|-damage|p1a: General Wing|0 fnt
+|faint|p1a: General Wing
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797959680
+|switch|p1a: Sir Titus|Incineroar, L50, M|100/100
+|-ability|p1a: Sir Titus|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1797959689
+|move|p1a: Sir Titus|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|199/207
+|move|p2b: Sneasler|Close Combat|p1a: Sir Titus
+|-supereffective|p1a: Sir Titus|1
+|-damage|p1a: Sir Titus|7/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p1b: Commander Wraith|Perish Song|p1b: Commander Wraith
+|-start|p1a: Sir Titus|perish3|[silent]
+|-start|p1b: Commander Wraith|perish3|[silent]
+|-start|p2a: Kingambit|perish3|[silent]
+|-start|p2b: Sneasler|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|cant|p2a: Kingambit|flinch
+|
+|-start|p2b: Sneasler|perish3
+|-start|p1b: Commander Wraith|perish3
+|-start|p1a: Sir Titus|perish3
+|-start|p2a: Kingambit|perish3
+|upkeep
+|turn|3
+|
+|t:|1797959696
+|detailschange|p1b: Commander Wraith|Gengar-Mega, L50, M, shiny
+|-mega|p1b: Commander Wraith|Gengar|Gengarite
+|move|p1b: Commander Wraith|Protect|p1b: Commander Wraith
+|-singleturn|p1b: Commander Wraith|Protect
+|move|p1a: Sir Titus|Protect|p1a: Sir Titus
+|-singleturn|p1a: Sir Titus|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Sir Titus
+|-activate|p1a: Sir Titus|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sir Titus
+|-activate|p1a: Sir Titus|move: Protect
+|
+|-start|p1b: Commander Wraith|perish2
+|-start|p2b: Sneasler|perish2
+|-start|p1a: Sir Titus|perish2
+|-start|p2a: Kingambit|perish2
+|upkeep
+|turn|4
+|
+|t:|1797959702
+|switch|p1b: Sir Harambe|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Sir Harambe
+|move|p2b: Sneasler|Dire Claw|p1b: Sir Harambe
+|-supereffective|p1b: Sir Harambe|1
+|-damage|p1b: Sir Harambe|24/100
+|-enditem|p1b: Sir Harambe|Eject Button
+|-damage|p2b: Sneasler|110/155|[from] item: Life Orb
+|
+|t:|1797959712
+|switch|p1b: Commander Wraith|Gengar-Mega, L50, M, shiny|100/100
+|move|p1a: Sir Titus|Parting Shot|p2b: Sneasler
+|-unboost|p2b: Sneasler|atk|1
+|-unboost|p2b: Sneasler|spa|1
+|
+|t:|1797959714
+|switch|p1a: Sir Harambe|Rillaboom, L50, M|24/100|[from] Parting Shot
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Commander Wraith
+|-supereffective|p1b: Commander Wraith|1
+|-damage|p1b: Commander Wraith|0 fnt
+|faint|p1b: Commander Wraith
+|
+|-heal|p2b: Sneasler|119/155|[from] Grassy Terrain
+|-heal|p1a: Sir Harambe|30/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|-start|p2b: Sneasler|perish1
+|-start|p2a: Kingambit|perish1
+|upkeep
+|
+|t:|1797959716
+|switch|p1b: Sir Titus|Incineroar, L50, M|7/100
+|-ability|p1b: Sir Titus|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|5
+|
+|t:|1797959722
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|move|p1b: Sir Titus|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1a: Sir Harambe|Low Kick|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|133/168
+|
+|-heal|p1a: Sir Harambe|36/100|[from] Grassy Terrain
+|-heal|p1b: Sir Titus|13/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

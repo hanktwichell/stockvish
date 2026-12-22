@@ -1,0 +1,167 @@
+|t:|1797960258
+|gametype|doubles
+|player|p1|Opponent|1|1772
+|player|p2|Stockvishy|266|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797960261
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797960264
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|193/207
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Rillaboom
+|-status|p2b: Rillaboom|brn
+|move|p2a: Raichu|Zap Cannon|p1b: Raichu
+|-activate|p1b: Raichu|ability: Lightning Rod
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|205/207 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|193/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797960266
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Dragapult|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|122/207 brn
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2a: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|33/100
+|move|p1b: Raichu|Focus Blast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|19/207 brn
+|move|p2b: Rillaboom|High Horsepower|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-heal|p1a: Dragapult|96/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|31/207 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|19/207 brn|[from] brn
+|upkeep
+|
+|t:|1797960266
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|3
+|
+|t:|1797960268
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|move|p1a: Dragapult|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|128/198
+|-damage|p1a: Dragapult|86/100|[from] item: Life Orb
+|move|p2a: Raichu|Zap Cannon|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|38/100
+|-status|p1a: Dragapult|par
+|move|p1b: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Rillaboom|78/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p1a: Dragapult|44/100 par|[from] Grassy Terrain
+|-heal|p2b: Heatran|140/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797960270
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|turn|4
+|
+|t:|1797960273
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|move|p2a: Sneasler|Dire Claw|p1b: Farigiraf
+|-damage|p1b: Farigiraf|79/100
+|move|p1a: Dragapult|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|69/198
+|-damage|p1a: Dragapult|34/100 par|[from] item: Life Orb
+|move|p2b: Heatran|Flash Cannon|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-heal|p2b: Heatran|81/198|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|85/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797960273
+|switch|p1a: Rillaboom|Rillaboom, L50, M|84/100
+|turn|5
+|
+|t:|1797960275
+|move|p1a: Rillaboom|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|69/198
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|10/100
+|cant|p2b: Heatran|flinch
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|92/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|81/198|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|16/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797960277
+|move|p1b: Farigiraf|Thunderbolt|p2b: Heatran
+|-damage|p2b: Heatran|36/198
+|move|p2b: Heatran|Heat Wave|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Farigiraf|45/100
+|faint|p1a: Rillaboom
+|move|p2a: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|11/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|turn|7
+|
+|t:|1797960279
+|move|p1b: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Heatran|Flash Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Stockvishy

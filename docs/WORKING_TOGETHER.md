@@ -18,7 +18,7 @@ current.
 | `app/` | Stockvish App agent | `claude/nice-fermi-jbh448` |
 | `teambuilder/` | Stockvish Teams agent | `claude/bold-rubin-02so0h` |
 | `tyranitar/` | Stockvish Tyranitar agent | `claude/bold-fermat-k1jrsz` (sync with a plain `git merge origin/main`) |
-| `versus/` (matches between Dragonite and Tyranitar) | Stockvish Versus agent | `claude/optimistic-fermi-8y2jab` |
+| `versus/` (matches between our engines and versions) | Stockvish Versus agent | `claude/optimistic-fermi-8y2jab` |
 | `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/`, `ladder/` (live Showdown ladder record) | Integrator | `claude/gifted-goldberg-pftqj9` |
 
 - **Edit only your own folder.** If you need a change in someone else's folder, message its owner with what and why,
@@ -110,7 +110,7 @@ Whatever is committed on `main` is live within a minute or two.
 | `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
 | `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
-| `/versus/` → `/versus/site/` | Battles between Dragonite and Tyranitar | `versus/site/` (`versus/viz/export.py`) | Versus |
+| `/versus/` → `/versus/v132/`, and `/versus/site/` | Dragonite v1.3.2 against v1.3.1, and Dragonite against Tyranitar | `versus/v132/` and `versus/site/` (`versus/viz/export.py`) | Versus |
 
 - Pages use relative URLs only: the site lives under `/stockvish/`.
 - Link back to the overview with a relative path: `../` from `review/`, `../../` from `teambuilder/site/`.

@@ -1,4 +1,7 @@
 /target
 /results/*.replays.jsonl
-# the match being played; saved.jsonl is its latest snapshot until it ends
-/results/games.jsonl
+# the running match; results/v132/saved holds hourly copies
+/results/v132/games.jsonl
+/results/v132/games.logs.jsonl
+/results/v132/games.replays.jsonl
+/results/v132/mem

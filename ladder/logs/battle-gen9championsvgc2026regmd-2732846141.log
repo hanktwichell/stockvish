@@ -1,0 +1,131 @@
+|t:|1797948266
+|gametype|doubles
+|player|p1|Opponent|2|1706
+|player|p2|Stockvishy|266|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797948268
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797948274
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Floette|[spread] p1a
+|-activate|p1b: Dragapult|move: Protect
+|-crit|p1a: Floette
+|-damage|p1a: Floette|60/100
+|move|p1a: Floette|Dazzling Gleam|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Ninetales|71/150
+|-damage|p2b: Glimmora|108/160
+|move|p2b: Glimmora|Sludge Bomb|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797948283
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1797948288
+|move|p1b: Dragapult|Draco Meteor|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2b: Glimmora
+|-damage|p1b: Dragapult|90/100|[from] item: Life Orb
+|move|p2a: Ninetales|Blizzard|p1b: Dragapult|[spread] p1a,p1b
+|-supereffective|p1b: Dragapult|1
+|-damage|p1a: Sneasler|53/100
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p1a: Sneasler|Close Combat|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797948292
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797948296
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Rock Slide|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2a: Staraptor|163/189
+|-damage|p2b: Ceruledge|14/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|51/150|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|43/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2b: Ceruledge|96/150|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|59/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|105/150|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797948298
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|24/100
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|130/189
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|116/189|[from] Recoil
+|
+|win|Stockvishy

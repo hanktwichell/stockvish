@@ -1,0 +1,225 @@
+|t:|1797945664
+|gametype|doubles
+|player|p1|Opponent|102|1607
+|player|p2|Stockvishy|266|1826
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797945733
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797945748
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Heatran|Heatran-Mega, L50, F
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|91/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797945763
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1797945779
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|174/204
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Rillaboom|62/204
+|faint|p2a: Raichu
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|74/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797945781
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1797945796
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Rillaboom
+|move|p1a: Rillaboom|U-turn|p2: Salamence|[notarget]
+|-fail|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1797945799
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1797945814
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|37/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|151/207
+|move|p1a: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|106/207
+|-damage|p1a: Rillaboom|92/100|[from] Recoil
+|
+|-heal|p1b: Regidrago|44/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|118/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797945829
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1b: Regidrago|50/100g|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|130/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797945844
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Kingambit|110/207|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|78/207
+|-damage|p1a: Rillaboom|94/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797945845
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|turn|7
+|
+|t:|1797945860
+|move|p1b: tatsugiristretchy|Muddy Water|p2a: Kingambit|[miss]
+|-miss|p1b: tatsugiristretchy|p2a: Kingambit
+|move|p1a: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|45/207
+|-damage|p1a: Rillaboom|89/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|32/100
+|-damage|p2a: Kingambit|25/207|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1797945875
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Kingambit|5/207|[from] item: Life Orb
+|move|p1b: tatsugiristretchy|Icy Wind|p2a: Kingambit|[miss]
+|-miss|p1b: tatsugiristretchy|p2a: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1797945891
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1797945906
+|move|p1b: tatsugiristretchy|Protect||[still]
+|-fail|p1b: tatsugiristretchy
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1797945921
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|12
+|
+|t:|1797945936
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|13
+|
+|t:|1797945952
+|move|p1b: tatsugiristretchy|Protect||[still]
+|-fail|p1b: tatsugiristretchy
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|14
+|
+|t:|1797945967
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: tatsugiristretchy
+|-activate|p1b: tatsugiristretchy|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1797945982
+|move|p1b: tatsugiristretchy|Muddy Water|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """export.py GAMES.jsonl OUTDIR [--planned N] [--note TEXT] [--site] [--live URL]
 
-Builds the match viewer in OUTDIR: index.html, match.json, games.json, replays/<Dragonite team>.json and the sprites
-(fetched from Pokémon Showdown once, then kept). Run it again to add newer games. Look at it with
+Builds the match viewer in OUTDIR: index.html, match.json, games.json, replays/<first engine's team>.json and the sprites.
+Who played (names, sprites, colours) is in match.json next to GAMES.jsonl. (Sprites are
+fetched from Pokémon Showdown once, then kept). Run it again to add newer games. Look at it with
 `python3 -m http.server -d OUTDIR`. --site is for the project's website: sprites load from Showdown instead of being copied,
 and the page links back to the overview. There the replays go in
 batches, one file a run with that run's new games, so that updating a running match rewrites little. --live: where the page
@@ -14,6 +15,7 @@ a = sys.argv[1:]
 opt = {k: a[a.index(k) + 1] if k in a else d for k, d in (('--planned', '0'), ('--note', ''), ('--live', ''))}
 src, out = a[0], a[1]
 site = '--site' in a
+who = json.load(open(os.path.join(os.path.dirname(os.path.abspath(src)), 'match.json'))); A, B = who['a'], who['b']; KA, KB = A['key'], B['key']
 SD = 'https://play.pokemonshowdown.com/sprites'
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(out + '/replays', exist_ok=True); keep = os.path.join(os.environ.get('XDG_CACHE_HOME', os.path.expanduser('~/.cache')), 'versus') if site else out; os.makedirs(keep + '/sprites', exist_ok=True)
@@ -30,7 +32,7 @@ def lines(p):
 games = {(r['i'], r['j'], r['game']): r for r in lines(src)}
 reps = {(r['i'], r['j'], r['game']): r for r in lines(src.replace('.jsonl', '.replays.jsonl'))}
 names = {}
-for r in games.values(): names[r['i']] = r['dragonite_team']; names[r['j']] = r['tyranitar_team']
+for r in games.values(): names[r['i']] = r[KA + '_team']; names[r['j']] = r[KB + '_team']
 order = sorted(games, key=lambda k: (k[2], k[0], k[1]))
 
 def dump(path, rows):  # one record a line; the site's replays are gzipped to keep the repository small
@@ -43,8 +45,8 @@ if site:
     batch = {k: b for k, b in batch.items() if k in games}
     new = [k for k in order if k in reps and k not in batch]; n = 1 + max([int(b) for b in batch.values()], default=-1)
     batch.update({k: n for k in new})
-# w: 1 Dragonite won, 0 Tyranitar won, -1 neither; p: which player Dragonite was; e: Dragonite's estimate (%) turn by turn
-dump(out + '/games.json', [{'i': i, 'j': j, 'g': g, 'w': {'dragonite': 1, 'tyranitar': 0}.get(r['winner'], -1), 'p': 0 if r['p1'] == 'dragonite' else 1, 't': r['turns'],
+# w: 1 the first engine won, 0 the second did, -1 neither; p: which player the first was; e: its estimate (%) turn by turn
+dump(out + '/games.json', [{'i': i, 'j': j, 'g': g, 'w': {KA: 1, KB: 0}.get(r['winner'], -1), 'p': 0 if r['p1'] == KA else 1, 't': r['turns'],
                             'e': [round(v * 100) for _, v in r['eval']], **({'b': int(batch[i, j, g])} if (i, j, g) in batch else {})} for (i, j, g) in order for r in [games[i, j, g]]])
 if site:
     if new: dump(f'{out}/replays/{n}.json.gz', [reps[k] for k in new])
@@ -68,11 +70,15 @@ def get(id, back):
         return [f'{SD}/{d}{"-back" if back else ""}/{id}.{e}' if site else p, *size(open(f'{keep}/{p}', 'rb').read())]
     if not back: print('no sprite:', id)
 with ThreadPoolExecutor(8) as ex:
-    species = sorted({'Dragonite', 'Tyranitar'} | {m[0] for r in reps.values() for s in r['steps'] for x in s['state']['sides'] for m in x['mons']})
+    species = sorted({m[0] for r in reps.values() for s in r['steps'] for x in s['state']['sides'] for m in x['mons']})
     front, back = [list(ex.map(lambda n: get(sid(n), b), species)) for b in (False, True)]
 json.dump({'gz': site, 'live': opt['--live'], 'planned': int(opt['--planned']) or len(games), 'note': opt['--note'], 'updated': int(time.time()), 'teams': {i: {'name': n, 'short': SHORT.get(n, n)} for i, n in sorted(names.items())},
            'sprites': {n: {'front': f, 'back': b} for n, f, b in zip(species, front, back)}}, open(out + '/match.json', 'w'), ensure_ascii=False)
 page = open(here + '/index.html').read()
-if site: page = page.replace('src="sprites/', f'src="{SD}/ani/').replace('<p id="state">', '<p><a href="../../">Stockvish</a></p><p id="state">')
+for e in (A, B):
+    if not site and not os.path.exists(f'{out}/sprites/{e["key"]}.gif'): subprocess.run(['curl', '-sS', '-f', '-m', '20', '-o', f'{out}/sprites/{e["key"]}.gif', f'{SD}/{e["sprite"]}'], check=True)
+at = lambda e: f'{SD}/{e["sprite"]}' if site else f'sprites/{e["key"]}.gif'
+for k, v in {'TITLE': who['title'], 'A': A['name'], 'B': B['name'], 'SA': at(A), 'SB': at(B), 'CA': A['colour'], 'CB': B['colour'], 'IA': A['ink'], 'IB': B['ink'], 'COLOUR': A['word']}.items(): page = page.replace('{{' + k + '}}', v)
+if site: page = page.replace('<p id="state">', '<p><a href="../../">Stockvish</a></p>' + ''.join(f'<p><a href="{u}">{t}</a></p>' for u, t in who.get('links', [])) + '<p id="state">')
 open(out + '/index.html', 'w').write(page)
 print(len(games), 'games,', sum(k in games for k in reps), 'replays,', len(species), 'sprites,', sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs) // 1000, 'KB')

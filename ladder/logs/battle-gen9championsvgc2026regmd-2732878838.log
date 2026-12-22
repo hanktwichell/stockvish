@@ -1,0 +1,242 @@
+|t:|1797953156
+|gametype|doubles
+|player|p1|Opponent|1|1340
+|player|p2|Stockvishy|266|1591
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Baxcalibur, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797953171
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797953208
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Ninetales|Blizzard|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|136/187
+|-damage|p2b: Arcanine|169/202
+|move|p1a: Dragonite|Dragon Pulse|p2b: Arcanine
+|-damage|p2b: Arcanine|46/202
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Arcanine|58/202|[from] Grassy Terrain
+|-heal|p2a: Annihilape|147/187|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797953212
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Dragonite|Dragon Pulse|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Annihilape|Drain Punch|p1b: Ninetales
+|-damage|p1b: Ninetales|58/100
+|-heal|p2a: Annihilape|178/187|[from] drain|[of] p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|64/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|187/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797953215
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1797953223
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Raichu|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|97/100
+|cant|p1a: Dragonite|flinch
+|move|p2a: Annihilape|Rage Fist|p1a: Dragonite
+|-damage|p1a: Dragonite|50/100g
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|70/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797953261
+|move|p2b: Raichu|Zap Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|11/100
+|-status|p1a: Dragonite|par
+|move|p1b: Ninetales|Blizzard|p2a: Annihilape|[spread] p2a,p2b
+|-crit|p2b: Raichu
+|-damage|p2a: Annihilape|138/187
+|-damage|p2b: Raichu|32/137
+|move|p2a: Annihilape|Drain Punch|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|-heal|p2a: Annihilape|149/187|[from] drain|[of] p1a: Dragonite
+|faint|p1a: Dragonite
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|40/137|[from] Grassy Terrain
+|-heal|p1b: Ninetales|76/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|160/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797953265
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1797953302
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-weather|none
+|-heal|p2b: Raichu|48/137|[from] Grassy Terrain
+|-heal|p2a: Annihilape|171/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797953307
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Annihilape|Rage Fist|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1797953317
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|76/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1797953324
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|move|p1b: Ninetales|Freeze-Dry|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|118/204
+|cant|p1a: Sneasler|flinch
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|82/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|182/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|130/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797953337
+|move|p1b: Ninetales|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|134/187
+|-damage|p2b: Rillaboom|34/204
+|-status|p2a: Annihilape|frz
+|cant|p2a: Annihilape|frz
+|move|p2b: Rillaboom|Wood Hammer|p1b: Ninetales
+|-damage|p1b: Ninetales|20/100r
+|-damage|p2b: Rillaboom|3/204|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|26/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|145/187 frz|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|15/204|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797953342
+|move|p2b: Rillaboom|Grassy Glide|p1b: Ninetales
+|-damage|p1b: Ninetales|1/100
+|move|p1b: Ninetales|Blizzard|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|94/187 frz
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|cant|p2a: Annihilape|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|6/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|105/187 frz|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|10
+|
+|t:|1797953355
+|-curestatus|p2a: Annihilape|frz|[msg]
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ninetales|12/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|116/187|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1797953364
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|none
+|-heal|p1b: Ninetales|18/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|127/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1797953377
+|move|p1b: Ninetales|Freeze-Dry|p2a: Annihilape
+|-damage|p2a: Annihilape|84/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|130/187|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Rage Fist|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Stockvishy

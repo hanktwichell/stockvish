@@ -1,0 +1,167 @@
+|t:|1797956601
+|gametype|doubles
+|player|p1|Opponent|1|1804
+|player|p2|Stockvishy|266|1669
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797956608
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797956617
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|22/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-damage|p2b: Sneasler|115/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Indeedee|Psyshock|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797956620
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1797956622
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Dragonite|Dragon Pulse|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|35/168
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|33/100
+|
+|upkeep
+|
+|t:|1797956632
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797956637
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Salamence|Double-Edge|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Dragonite|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-damage|p2b: Farigiraf|167/224
+|
+|upkeep
+|turn|4
+|
+|t:|1797956640
+|move|p1b: Salamence|Double-Edge|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1b: Salamence|92/100|[from] Recoil
+|move|p1a: Regidrago|Draco Meteor|p2b: Farigiraf|[miss]
+|-miss|p1a: Regidrago|p2b: Farigiraf
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1797956641
+|switch|p2a: Basculegion|Basculegion, L50, M|1/210
+|turn|5
+|
+|t:|1797956643
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Basculegion|Last Respects|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797956645
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|6
+|
+|t:|1797956648
+|move|p2b: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|60/100
+|move|p1a: Primarina|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Farigiraf|113/224
+|faint|p2a: Basculegion
+|move|p1b: Salamence|Earthquake|p2b: Farigiraf|[spread] p1a,p2b
+|-damage|p1a: Primarina|71/100
+|-damage|p2b: Farigiraf|47/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|103/224|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1797956650
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p1a: Primarina|Hyper Voice|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797956653
+|move|p2b: Farigiraf|Psychic|p1a: Primarina
+|-damage|p1a: Primarina|51/100
+|-unboost|p1a: Primarina|spd|1
+|move|p1a: Primarina|Hydro Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-mustrecharge|p1a: Primarina
+|faint|p2b: Farigiraf
+|
+|win|Opponent

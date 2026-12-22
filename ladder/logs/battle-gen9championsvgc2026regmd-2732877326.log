@@ -1,0 +1,181 @@
+|t:|1797952947
+|gametype|doubles
+|player|p1|Stockvishy|266|1627
+|player|p2|Opponent|266|1657
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797952952
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797952954
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|91/100
+|move|p1a: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|63/100
+|-status|p2a: Salamence|psn
+|cant|p2a: Salamence|flinch
+|
+|-damage|p2a: Salamence|51/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797952956
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Sneasler|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Salamence|29/100 psn
+|-damage|p2b: Kingambit|93/100
+|move|p2a: Salamence|Hyper Voice|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-resisted|p1b: Tyranitar|1
+|-damage|p1a: Sneasler|17/187
+|-damage|p1b: Tyranitar|153/177
+|cant|p2b: Kingambit|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|6/187|[from] Sandstorm
+|-damage|p2a: Salamence|23/100 psn|[from] Sandstorm
+|-heal|p1a: Sneasler|17/187|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|164/177|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|-damage|p2a: Salamence|11/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797952958
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|5/100 psn|[from] Sandstorm
+|-heal|p1b: Tyranitar|175/177|[from] Grassy Terrain
+|-damage|p2a: Salamence|0 fnt|[from] psn
+|faint|p2a: Salamence
+|upkeep
+|
+|t:|1797952960
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Excadrill|Excadrill, L50, M|187/187
+|turn|4
+|
+|t:|1797952963
+|move|p2a: Basculegion|Aqua Jet|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|35/187
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|1/100
+|move|p2b: Kingambit|Low Kick|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|93/100|[from] Sandstorm
+|-heal|p1a: Excadrill|46/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797952964
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|turn|5
+|
+|t:|1797952966
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Excadrill|Rock Slide|p2a: Basculegion|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|93/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1a: Excadrill|57/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|12/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797952969
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|73/207
+|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Rillaboom|8/207|[from] Recoil
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797952969
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|7
+|
+|t:|1797952972
+|move|p2b: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2a: Heatran|Flash Cannon|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

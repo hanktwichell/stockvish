@@ -1,0 +1,236 @@
+|t:|1797949708
+|gametype|doubles
+|player|p1|Opponent|wattson|1414
+|player|p2|Stockvishy|266|1508
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Droopy, L50, M|
+|poke|p1|Glimmora, L50, F, shiny|
+|poke|p1|Tsareena, L50, F|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797949724
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tsareena|Tsareena, L50, F|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F, shiny|100/100
+|switch|p2a: Gengar|Gengar, L50, F|137/137
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797949731
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1a: Tsareena|Zen Headbutt|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|13/137
+|move|p2a: Gengar|Sludge Bomb|p1a: Tsareena
+|-supereffective|p1a: Tsareena|1
+|-damage|p1a: Tsareena|0 fnt
+|faint|p1a: Tsareena
+|move|p1b: Glimmora|Mortal Spin|p2a: Gengar|[spread] p2a,p2b
+|-resisted|p2a: Gengar|2
+|-crit|p2b: Politoed
+|-damage|p2a: Gengar|11/137
+|-damage|p2b: Politoed|185/197
+|-status|p2b: Politoed|psn
+|move|p2b: Politoed|Weather Ball|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/100
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Politoed|161/197 psn|[from] psn
+|upkeep
+|
+|t:|1797949741
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1797949755
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Glimmora|Earth Power|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p2b: Politoed|Hypnosis|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Politoed|137/197 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797949761
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Gengar|Sludge Bomb|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p1b: Glimmora|Earth Power|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p2b: Politoed|Hypnosis|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Politoed|113/197 psn|[from] psn
+|upkeep
+|
+|t:|1797949763
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|turn|4
+|
+|t:|1797949771
+|switch|p1b: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Order Up|p2b: Politoed
+|-damage|p2b: Politoed|55/197 psn
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|104/197 psn|[from] item: Sitrus Berry
+|-boost|p1a: Dondozo|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|75/100
+|move|p2b: Politoed|Weather Ball|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|65/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dondozo|72/100|[from] item: Leftovers
+|-damage|p2b: Politoed|80/197 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797949787
+|move|p1a: Dondozo|Order Up|p2b: Politoed
+|-damage|p2b: Politoed|16/197 psn
+|-boost|p1a: Dondozo|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|47/100
+|move|p2b: Politoed|Hypnosis|p1a: Dondozo|[miss]
+|-miss|p2b: Politoed|p1a: Dondozo
+|
+|-weather|none
+|-heal|p1a: Dondozo|53/100|[from] item: Leftovers
+|-damage|p2b: Politoed|0 fnt|[from] psn
+|faint|p2b: Politoed
+|upkeep
+|
+|t:|1797949787
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|turn|6
+|
+|t:|1797949793
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Archaludon|Draco Meteor|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|59/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797949796
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Dondozo|Body Press|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|54/100
+|-damage|p2b: Incineroar|198/202|[from] Recoil
+|
+|-heal|p1a: Dondozo|60/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797949799
+|move|p1a: Dondozo|Body Press|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Incineroar|Flare Blitz|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|56/100
+|-damage|p2b: Incineroar|194/202|[from] Recoil
+|
+|-heal|p1a: Dondozo|62/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797949802
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1a: Dondozo|Body Press|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|
+|-heal|p1a: Dondozo|68/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797949805
+|move|p1a: Dondozo|Body Press|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|96/202
+|move|p2b: Incineroar|Flare Blitz|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|63/100
+|-damage|p2b: Incineroar|92/202|[from] Recoil
+|
+|-heal|p1a: Dondozo|70/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1797949808
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1a: Dondozo|Earthquake|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|
+|-heal|p1a: Dondozo|76/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1797949812
+|move|p1a: Dondozo|Body Press|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

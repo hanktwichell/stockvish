@@ -1,0 +1,189 @@
+|t:|1797959852
+|gametype|doubles
+|player|p1|Opponent|170|1549
+|player|p2|Stockvishy|266|1660
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Gallade, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|player|p1|
+|player|p1|Opponent|170|
+|
+|t:|1797959863
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797959870
+|move|p1a: Sneasler|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|148/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Ninetales|Blizzard|p1b: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Sneasler|64/100
+|-damage|p1b: Froslass|78/100
+|-status|p1a: Sneasler|frz
+|cant|p2b: Glimmora|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797959875
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|87/100
+|-status|p1a: Kingambit|frz
+|move|p2b: Glimmora|Power Gem|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797959880
+|cant|p1a: Kingambit|frz
+|move|p1b: Froslass|Blizzard|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|89/150
+|-damage|p2b: Glimmora|60/160
+|move|p2a: Ninetales|Blizzard|p1b: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Kingambit|75/100 frz
+|-damage|p1b: Froslass|63/100
+|move|p2b: Glimmora|Power Gem|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797959881
+|switch|p1b: Gallade|Gallade, L50, M|100/100
+|-status|p1b: Gallade|psn
+|turn|4
+|
+|t:|1797959887
+|move|p2a: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-crit|p1b: Gallade
+|-damage|p1a: Kingambit|64/100 frz
+|-damage|p1b: Gallade|40/100 psn
+|move|p2b: Glimmora|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|22/100 frz
+|cant|p1a: Kingambit|frz
+|move|p1b: Gallade|Trick Room|p1b: Gallade
+|-fieldstart|move: Trick Room|[of] p1b: Gallade
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Gallade|27/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797959892
+|-curestatus|p1a: Kingambit|frz|[msg]
+|move|p1a: Kingambit|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p1b: Gallade|Sacred Sword|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|none
+|-damage|p1b: Gallade|15/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1797959895
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Gallade|atk|1
+|turn|6
+|
+|t:|1797959899
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1b: Gallade|Psycho Cut|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|61/189
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|-damage|p1b: Gallade|2/100 psn|[from] psn
+|upkeep
+|
+|t:|1797959899
+|switch|p1a: Sneasler|Sneasler, L50, M|64/100 frz
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|7
+|
+|t:|1797959901
+|cant|p1a: Sneasler|frz
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Gallade|Psycho Cut|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-damage|p1b: Gallade|0 fnt|[from] psn
+|faint|p1b: Gallade
+|upkeep
+|turn|8
+|
+|t:|1797959904
+|cant|p1a: Sneasler|frz
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|28/189|[from] Recoil
+|
+|win|Stockvishy

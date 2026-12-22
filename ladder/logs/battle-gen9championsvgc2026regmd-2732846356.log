@@ -1,0 +1,229 @@
+|t:|1797948301
+|gametype|doubles
+|player|p1|Opponent|102|1674
+|player|p2|Stockvishy|266|1761
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797948376
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|1
+|
+|t:|1797948392
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797948407
+|move|p1a: Dondozo|Earthquake|p2a: Politoed|[spread] p2a,p2b
+|-supereffective|p2b: Archaludon|1
+|-damage|p2a: Politoed|123/197
+|-damage|p2b: Archaludon|63/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|67/100
+|move|p2a: Politoed|Weather Ball|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|55/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dondozo|61/100|[from] item: Leftovers
+|-heal|p2b: Archaludon|75/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797948422
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p2a: Politoed|Hypnosis|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dondozo|68/100|[from] item: Leftovers
+|-heal|p2b: Archaludon|87/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797948437
+|move|p1a: Dondozo|Earthquake|p2b: Archaludon|[spread] p2a,p2b
+|-supereffective|p2b: Archaludon|1
+|-damage|p2a: Politoed|51/197
+|-damage|p2b: Archaludon|0 fnt
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|100/197|[from] item: Sitrus Berry
+|faint|p2b: Archaludon
+|move|p2a: Politoed|Hypnosis|p1a: Dondozo
+|-status|p1a: Dondozo|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dondozo|74/100 slp|[from] item: Leftovers
+|upkeep
+|
+|t:|1797948439
+|switch|p2b: Gengar|Gengar, L50, F|137/137
+|turn|5
+|
+|t:|1797948455
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2b: Gengar|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|45/100 slp
+|cant|p1a: Dondozo|slp
+|
+|-weather|none
+|-heal|p1a: Dondozo|52/100 slp|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797948470
+|-curestatus|p1a: Dondozo|slp|[msg]
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Gengar|Sludge Bomb|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Swampert|High Horsepower|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|58/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797948485
+|move|p2b: Gengar|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|29/100
+|move|p2a: Swampert|Ice Punch|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|25/100
+|move|p1a: Dondozo|Earthquake|p2a: Swampert|[spread] p2a,p2b
+|-supereffective|p2b: Gengar|1
+|-damage|p2a: Swampert|84/177
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|-heal|p1a: Dondozo|31/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797948485
+|switch|p2b: Politoed|Politoed, L50, F|100/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|8
+|
+|t:|1797948500
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Dondozo|Earthquake|p2b: Politoed|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Politoed|30/197
+|move|p2b: Politoed|Hypnosis|p1a: Dondozo
+|-status|p1a: Dondozo|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dondozo|38/100 slp|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797948516
+|move|p2a: Swampert|High Horsepower|p1a: Dondozo
+|-damage|p1a: Dondozo|21/100 slp
+|cant|p1a: Dondozo|slp
+|move|p2b: Politoed|Weather Ball|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|10/100 slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dondozo|16/100 slp|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797948531
+|move|p2a: Swampert|High Horsepower|p1a: Dondozo
+|-damage|p1a: Dondozo|1/100 slp
+|cant|p1a: Dondozo|slp
+|move|p2b: Politoed|Weather Ball|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797948546
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|11
+|
+|t:|1797948561
+|detailschange|p1b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1b: tatsugiristretchy|Special Order|boost
+|-boost|p1b: tatsugiristretchy|spa|1
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Swampert|[spread] 
+|-activate|p2a: Swampert|move: Protect
+|-activate|p2b: Politoed|move: Protect
+|move|p1b: tatsugiristretchy|Muddy Water|p2b: Politoed|[spread] 
+|-activate|p2a: Swampert|move: Protect
+|-activate|p2b: Politoed|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1797948577
+|move|p1a: Regidrago|Dragon Energy|p2a: Swampert|[spread] p2a,p2b
+|-damage|p2a: Swampert|0 fnt
+|-damage|p2b: Politoed|0 fnt
+|faint|p2a: Swampert
+|faint|p2b: Politoed
+|
+|win|Opponent

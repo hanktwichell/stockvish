@@ -1,0 +1,140 @@
+|t:|1797952138
+|gametype|doubles
+|player|p1|Opponent|169|1669
+|player|p2|Stockvishy|266|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797952142
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Sneasler|Sneasler, L50, M|157/157
+|turn|1
+|
+|t:|1797952144
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Sneasler|Fake Out|p1a: Floette
+|-damage|p1a: Floette|84/100
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|cant|p1a: Floette|flinch
+|
+|upkeep
+|
+|t:|1797952146
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1797952148
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Garchomp|Earth Power|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2b: Heatran|Flash Cannon|p1b: Garchomp
+|-damage|p1b: Garchomp|47/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797952150
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Raichu|Focus Blast|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p1a: Floette|Draining Kiss|p2a: Raichu
+|-damage|p2a: Raichu|11/137
+|-heal|p1a: Floette|100/100|[from] drain|[of] p2a: Raichu
+|move|p2b: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|54/100
+|
+|upkeep
+|turn|4
+|
+|t:|1797952153
+|move|p2a: Raichu|Focus Blast|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Floette|Dazzling Gleam|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Heatran|171/198
+|faint|p2a: Raichu
+|move|p2b: Heatran|Earth Power|p1a: Floette
+|-damage|p1a: Floette|38/100
+|
+|upkeep
+|
+|t:|1797952154
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|5
+|
+|t:|1797952157
+|move|p2a: Rillaboom|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|91/100
+|move|p1a: Floette|Draining Kiss|p2a: Rillaboom
+|-damage|p2a: Rillaboom|113/207
+|-heal|p1a: Floette|78/100|[from] drain|[of] p2a: Rillaboom
+|move|p2b: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|cant|p1b: Incineroar|flinch
+|
+|-heal|p2a: Rillaboom|125/207|[from] Grassy Terrain
+|-heal|p2b: Heatran|183/198|[from] Grassy Terrain
+|-heal|p1b: Incineroar|97/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797952159
+|move|p2a: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|52/100
+|move|p2b: Heatran|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

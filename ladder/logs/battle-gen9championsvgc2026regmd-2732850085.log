@@ -1,0 +1,219 @@
+|t:|1797948894
+|gametype|doubles
+|player|p1|Opponent|2|1636
+|player|p2|Stockvishy|266|1620
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797948915
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797948940
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Raichu|Fake Out|p2a: Swampert
+|-damage|p2a: Swampert|163/177
+|cant|p2a: Swampert|flinch
+|move|p1a: Regidrago|Dragon Energy|p2a: Swampert|[spread] p2a,p2b
+|-damage|p2a: Swampert|6/177
+|-damage|p2b: Politoed|14/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|63/197|[from] item: Sitrus Berry
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Politoed|Hypnosis|p1b: Raichu
+|-status|p1b: Raichu|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797948953
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Politoed|atk|1
+|move|p2a: Swampert|Ice Punch|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|39/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Politoed|[spread] p2a,p2b
+|-damage|p2a: Swampert|0 fnt
+|-damage|p2b: Politoed|3/197
+|faint|p2a: Swampert
+|-damage|p1a: Regidrago|29/100|[from] item: Life Orb
+|move|p2b: Politoed|Weather Ball|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|5/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797948956
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|turn|3
+|
+|t:|1797948966
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1b: Incineroar|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|188/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Gengar|Shadow Ball|p1a: Whimsicott
+|-damage|p1a: Whimsicott|46/100
+|-unboost|p1a: Whimsicott|spd|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797948972
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Incineroar|Darkest Lariat|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|1/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797948978
+|switch|p1a: Regidrago|Regidrago, L50|5/100
+|move|p1b: Incineroar|Darkest Lariat|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|none
+|upkeep
+|
+|t:|1797948980
+|switch|p2a: Politoed|Politoed, L50, M|3/197
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|100/100 slp
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|6
+|
+|t:|1797948982
+|switch|p1a: Whimsicott|Whimsicott, L50, M|1/100
+|move|p1b: Incineroar|Darkest Lariat|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|move|p2b: Archaludon|Draco Meteor|p1a: Whimsicott
+|-immune|p1a: Whimsicott
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797948986
+|move|p1a: Whimsicott|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|149/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Incineroar|Darkest Lariat|p2b: Archaludon
+|-damage|p2b: Archaludon|97/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|109/197|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797948986
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|100/100 slp
+|turn|8
+|
+|t:|1797948988
+|cant|p1a: Raichu|slp
+|move|p2b: Archaludon|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1a: Raichu
+|move|p1b: Incineroar|Darkest Lariat|p2b: Archaludon
+|-damage|p2b: Archaludon|52/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|64/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797948990
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|38/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|63/100|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Darkest Lariat|p2b: Archaludon
+|-damage|p2b: Archaludon|12/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|24/197|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797948992
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

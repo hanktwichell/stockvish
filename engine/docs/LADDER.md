@@ -1,6 +1,6 @@
 # Ladder results: Stockvish Dragonite v1.3 and Stockvish Dragonite v1.3.1
 
-Made by `tools/ladder_table.py` from `ladder/games.json` (games up to 2026-12-22 03:10 UTC). Don't edit by hand.
+Made by `tools/ladder_table.py` from `ladder/games.json` (games up to 2026-12-22 17:42 UTC). Don't edit by hand.
 
 Every row says which version played it; no row mixes two. Compare the **performance rating**: the rating at which
 the opponents met would give that many wins. ± is two standard deviations: two rows differ only if the gap is clearly
@@ -11,8 +11,8 @@ account's rating settles it goes to zero for any version, so it can't show which
 
 | Version | Games | Record | Won | Average opponent | Performance rating | Wins over expectation |
 |---|---|---|---|---|---|---|
-| **v1.3** | 3,227 | 1,689-1,538 | 52.3% | 1,573 | **1,591** ±13 | +8.3 ±54.0 |
-| **v1.3.1** | 0 | not started | - | - | - | - |
+| **v1.3** | 4,188 | 2,172-2,016 | 51.9% | 1,563 | **1,578** ±12 | +3.7 ±61.6 |
+| **v1.3.1** | 1,401 | 753-648 | 53.7% | 1,668 | **1,700** ±20 | +8.0 ±35.8 |
 
 ## By team and style
 
@@ -25,13 +25,36 @@ account's rating settles it goes to zero for any version, so it can't show which
 | Mega Floette Goodstuff | cautious | **v1.3** | 200 | 98-102 | 49.0% | 1,633 | **1,627** ±51 | -2.3 ±13.6 |
 | Mega Floette Goodstuff | erratic | **v1.3** | 200 | 102-98 | 51.0% | 1,560 | **1,567** ±52 | +1.1 ±13.5 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | **v1.3** | 200 | 113-87 | 56.5% | 1,655 | **1,704** ±52 | +1.6 ±13.3 |
+| Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | **v1.3.1** | 88 | 49-39 | 55.7% | 1,673 | **1,719** ±78 | +2.7 ±9.0 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | **v1.3** | 200 | 103-97 | 51.5% | 1,593 | **1,603** ±53 | -1.4 ±13.3 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | minimax | **v1.3** | 200 | 100-100 | 50.0% | 1,509 | **1,508** ±51 | -3.5 ±13.5 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | aggressive | **v1.3** | 200 | 115-85 | 57.5% | 1,499 | **1,555** ±52 | +4.8 ±13.3 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | **v1.3** | 200 | 115-85 | 57.5% | 1,507 | **1,563** ±53 | -3.0 ±13.1 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | **v1.3** | 200 | 106-94 | 53.0% | 1,511 | **1,534** ±52 | +0.2 ±13.4 |
 | Team S (ladder Snow) | greedy | **v1.3** | 200 | 104-96 | 52.0% | 1,625 | **1,640** ±51 | +2.4 ±13.6 |
+| Team S (ladder Snow) | greedy | **v1.3.1** | 90 | 59-31 | 65.6% | 1,671 | **1,796** ±80 | +11.4 ±9.1 |
 | Team S (ladder Snow) | lookahead | **v1.3** | 195 | 93-102 | 47.7% | 1,631 | **1,614** ±53 | +1.1 ±13.2 |
 | Team S (ladder Snow) | minimax | **v1.3** | 200 | 106-94 | 53.0% | 1,680 | **1,703** ±51 | +0.4 ±13.5 |
+| Team S (ladder Snow) | minimax | **v1.3.1** | 89 | 51-38 | 57.3% | 1,663 | **1,725** ±79 | +3.1 ±9.0 |
 | Team S (ladder Snow) | aggressive | **v1.3** | 200 | 106-94 | 53.0% | 1,576 | **1,599** ±52 | +3.5 ±13.5 |
-| Team S (ladder Snow) | cautious | **v1.3** | 32 | 16-16 | 50.0% | 1,701 | **1,702** ±128 | -0.7 ±5.4 |
+| Team S (ladder Snow) | cautious | **v1.3** | 200 | 101-99 | 50.5% | 1,660 | **1,664** ±51 | +1.5 ±13.5 |
+| Team S (ladder Snow) | cautious | **v1.3.1** | 94 | 58-36 | 61.7% | 1,676 | **1,771** ±77 | +8.6 ±9.4 |
+| Team S (ladder Snow) | erratic | **v1.3** | 200 | 104-96 | 52.0% | 1,626 | **1,640** ±51 | -1.4 ±13.5 |
+| Team S (ladder Snow) | erratic | **v1.3.1** | 88 | 52-36 | 59.1% | 1,680 | **1,752** ±79 | +6.5 ±9.1 |
+| The Martyrs | greedy | **v1.3** | 93 | 40-53 | 43.0% | 1,542 | **1,485** ±77 | -4.8 ±9.1 |
+| The Martyrs | lookahead | **v1.3** | 100 | 48-52 | 48.0% | 1,510 | **1,493** ±74 | -1.7 ±9.5 |
+| The Martyrs | minimax | **v1.3** | 100 | 50-50 | 50.0% | 1,310 | **1,310** ±71 | -1.0 ±9.7 |
+| The Martyrs | aggressive | **v1.3** | 100 | 57-43 | 57.0% | 1,386 | **1,437** ±72 | +3.5 ±9.6 |
+| The Martyrs | cautious | **v1.3** | 100 | 49-51 | 49.0% | 1,582 | **1,573** ±75 | -0.5 ±9.5 |
+| The Martyrs | erratic | **v1.3** | 100 | 50-50 | 50.0% | 1,451 | **1,448** ±74 | -0.9 ±9.5 |
+| Mega Floette Goodstuff (Kingambit) | greedy | **v1.3.1** | 79 | 38-41 | 48.1% | 1,659 | **1,646** ±83 | -5.7 ±8.5 |
+| Team A (run5 built-02) | greedy | **v1.3.1** | 89 | 56-33 | 62.9% | 1,667 | **1,773** ±81 | +8.5 ±9.0 |
+| Mega Froslass + Regieleki Aurora Veil | greedy | **v1.3.1** | 87 | 35-52 | 40.2% | 1,674 | **1,600** ±80 | -10.4 ±8.9 |
+| Team B (run3 built-02) | greedy | **v1.3.1** | 84 | 39-45 | 46.4% | 1,673 | **1,648** ±80 | -5.6 ±8.7 |
+| Mega Tyranitar Sand | greedy | **v1.3.1** | 88 | 50-38 | 56.8% | 1,677 | **1,733** ±79 | +4.7 ±8.9 |
+| Mega Gengar + Incineroar Perish Trap (Taoka) | greedy | **v1.3.1** | 91 | 42-49 | 46.2% | 1,665 | **1,639** ±76 | -6.3 ±9.2 |
+| Team A-Volcarona (run6 built-04) | greedy | **v1.3.1** | 86 | 45-41 | 52.3% | 1,671 | **1,691** ±79 | -0.2 ±8.9 |
+| Mega Raichu-Y + Mega Salamence Offense | greedy | **v1.3.1** | 85 | 40-45 | 47.1% | 1,660 | **1,640** ±81 | -6.0 ±8.8 |
+| Mega Salamence + Kingambit + Arcanine-Hisui | greedy | **v1.3.1** | 87 | 41-46 | 47.1% | 1,650 | **1,631** ±79 | -7.4 ±8.9 |
+| Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | **v1.3.1** | 90 | 46-44 | 51.1% | 1,659 | **1,670** ±77 | -2.5 ±9.0 |
+| Mega Gardevoir + Indeedee Trick Room | greedy | **v1.3.1** | 86 | 52-34 | 60.5% | 1,673 | **1,759** ±81 | +6.6 ±8.7 |

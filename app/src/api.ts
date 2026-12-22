@@ -11,11 +11,12 @@ import { findTeams, testTeam } from './engine/teamfinder.ts';
 import { speedTiers } from './engine/speed.ts';
 import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
+import { quickPreview } from './engine/quick-preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
-import type { RustEngine } from './engine/rust-search.ts';
+import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
 import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
@@ -31,6 +32,8 @@ export { loadUsage, listVgcFormats };
  */
 let rustProvider: (() => Promise<RustEngine | null>) | null = null;
 export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
+/** Team preview: how many quick games, as a multiple of quick-preview.ts's rounds (2,350). */
+const QUICK_SCALE: Record<string, number> = { fast: 1, normal: 2, deep: 6 };
 const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
@@ -143,7 +146,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     }
     return send(200, {
       popular, all,
-      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom, lists: usage.lists } : null,
+      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom, lists: usage.lists, teams: usage.teams && { lists: usage.teams.lists, ladder: usage.teams.ladder, latest: usage.teams.latest } } : null,
     });
   }
   if (method === 'GET' && p === '/api/curated') {
@@ -173,7 +176,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
         const f = await factoryFor(body.format);
     const used = new Set<string>();
     const sets = (body.species as string[]).map((name, i) => {
-      const set = f.likelySet(name, body.known?.[i] || {}, used);
+      const set = f.likelySet(name, { ...body.known?.[i], team: body.species }, used);
       if (set.item) used.add(toID(set.item));
       return set;
     });
@@ -201,9 +204,9 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const mine: PokemonSet[] = body.myTeam;
     let theirs: PokemonSet[] = body.oppTeam;
     if (body.sheets === 'closed') {
-      const used = new Set<string>();
+      const used = new Set<string>(), team = theirs.map(s => s.species);
       theirs = theirs.map(s => {
-        const set = f.likelySet(s.species, {}, used);
+        const set = f.likelySet(s.species, { team }, used);
         if (set.item) used.add(toID(set.item));
         return set;
       });
@@ -216,6 +219,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     }
     const job = startJob('preview', prog => analysePreview(body.format, mine, theirs, body.quality, prog));
     return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/quick-preview') {
+    // Your picks ranked by quick games. body.policy: how people bring their team (the Engine's `policy` answer from their chair).
+    // Null when those games can't play one of the teams.
+    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: QUICK_SCALE[body.quality] }));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
@@ -278,8 +286,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/engine-position') {
     // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
     const board: Board = body.board;
-    return send(200, positionLog(board, await factoryFor(board.formatId)));
+    const f = await factoryFor(board.formatId);
+    return send(200, { ...positionLog(board, f), guesses: closedGuesses(board, f) });
   }
+  // The engine's answers for each guess at a closed team, as one.
+  if (method === 'POST' && p === '/api/engine-merge') return send(200, mergeAnswers(body.answers || []));
   if (method === 'POST' && p === '/api/turn-options') {
     // Every legal play for both sides (analysis board).
     const board: Board = body.board;
