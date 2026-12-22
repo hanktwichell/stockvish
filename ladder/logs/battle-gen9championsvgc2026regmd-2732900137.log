@@ -1,0 +1,155 @@
+|t:|1797956195
+|gametype|doubles
+|player|p1|Opponent|1|1743
+|player|p2|Stockvishy|266|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797956198
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797956200
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Glimmora|Power Gem|p1a: Golisopod
+|-damage|p1a: Golisopod|60/100
+|move|p1b: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|32/160
+|-damage|p2b: Kingambit|146/207
+|-unboost|p2a: Glimmora|accuracy|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|26/100
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|53/207
+|-heal|p1a: Golisopod|52/100|[from] drain|[of] p2b: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1797956203
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797956205
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797956207
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Basculegion|Muddy Water|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|60/150
+|-damage|p2b: Staraptor|96/189
+|-unboost|p2a: Ninetales|accuracy|1
+|move|p2b: Staraptor|Close Combat|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|64/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797956209
+|move|p1b: Basculegion|Muddy Water|p2b: Staraptor|[spread] p2b
+|-miss|p1b: Basculegion|p2a: Ninetales
+|-damage|p2b: Staraptor|36/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797956210
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|52/100
+|turn|5
+|
+|t:|1797956213
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|19/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Basculegion|[spread] 
+|-miss|p2a: Ninetales|p1a: Golisopod
+|-miss|p2a: Ninetales|p1b: Basculegion
+|move|p1b: Basculegion|Muddy Water|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Staraptor
+|move|p1a: Golisopod|Iron Head|p2: Ninetales|[notarget]
+|-fail|p1a: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797956216
+|switch|p2a: Glimmora|Glimmora, L50, M|32/160
+|turn|6
+|
+|t:|1797956218
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797956220
+|move|p1b: Basculegion|Ice Beam|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent
