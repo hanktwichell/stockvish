@@ -1,0 +1,170 @@
+|t:|1797962834
+|gametype|doubles
+|player|p1|Stockvishy|266|1630
+|player|p2|Opponent|102|1805
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri-Stretchy, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Flamigo, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797962912
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797962928
+|switch|p2a: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: tatsugiristretchy
+|-damage|p2a: tatsugiristretchy|85/100
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Rillaboom|Wood Hammer|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|90/164
+|-damage|p2b: Rillaboom|88/100|[from] Recoil
+|
+|-heal|p2a: tatsugiristretchy|91/100|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|100/164|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|94/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797962943
+|detailschange|p2a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p2a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p2a: tatsugiristretchy|Special Order|boost
+|-boost|p2a: tatsugiristretchy|spa|1
+|move|p2b: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|31/137
+|move|p1a: Raichu|Zap Cannon|p2a: tatsugiristretchy
+|-damage|p2a: tatsugiristretchy|22/100
+|-status|p2a: tatsugiristretchy|par
+|move|p1b: Gholdengo|Make It Rain|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: tatsugiristretchy|1
+|-crit|p2b: Rillaboom
+|-damage|p2a: tatsugiristretchy|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: tatsugiristretchy
+|faint|p2b: Rillaboom
+|-damage|p1b: Gholdengo|84/164|[from] item: Life Orb
+|
+|-heal|p1a: Raichu|39/137|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|94/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797962958
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797962973
+|move|p2b: Regidrago|Dragon Energy|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Gholdengo|20/164
+|faint|p1a: Raichu
+|move|p1b: Gholdengo|Make It Rain|p2a: Dondozo|[spread] p2a
+|-miss|p1b: Gholdengo|p2b: Regidrago
+|-resisted|p2a: Dondozo|1
+|-damage|p2a: Dondozo|67/100
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|4/164|[from] item: Life Orb
+|move|p2a: Dondozo|Wave Crash|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Dondozo|66/100|[from] Recoil
+|
+|-heal|p2a: Dondozo|73/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|79/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797962975
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|4
+|
+|t:|1797962991
+|move|p1a: Rillaboom|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|82/100
+|cant|p2b: Regidrago|flinch
+|move|p1b: Arcanine|Head Smash|p2b: Regidrago|[miss]
+|-miss|p1b: Arcanine|p2b: Regidrago
+|move|p2a: Dondozo|Wave Crash|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|156/207
+|-damage|p2a: Dondozo|72/100|[from] Recoil
+|
+|-heal|p2b: Regidrago|88/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|168/207|[from] Grassy Terrain
+|-heal|p2a: Dondozo|78/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|85/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797963006
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|63/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|60/207
+|-damage|p1b: Arcanine|72/172
+|move|p1b: Arcanine|Head Smash|p2b: Regidrago|[miss]
+|-miss|p1b: Arcanine|p2b: Regidrago
+|
+|-heal|p2b: Regidrago|70/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|82/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|72/207|[from] Grassy Terrain
+|-heal|p2a: Dondozo|91/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|97/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797963021
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Dondozo|Protect||[still]
+|-fail|p2a: Dondozo
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797963036
+|move|p1b: Arcanine|Extreme Speed|p2b: Regidrago
+|-damage|p2b: Regidrago|41/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent
