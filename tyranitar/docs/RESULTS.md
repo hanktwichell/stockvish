@@ -55,6 +55,10 @@ games did not beat tuning for the metagame: -0.15% ± 0.19.
 | `quick` on both sides, all 15, 1,600 games | | +1.9% ± 1.0 (10 up, 4 down) |
 | `quick` against `human` opponents, 11 teams | | +0.5% ± 0.4 (the teams win 90% either way) |
 
+With `quick` on both sides Team A and Team A-Volcarona lost 4.6 and 5.8 points, so they were played again with new seeds, 3,000 games
+each: Team A lost again (-2.0 on the ladder opponents, -1.1 on the M-D teams), A-Volcarona gained (+2.0, +1.3). The file keeps Team A's
+original spreads and has tuned ones for the other 14.
+
 The Martyrs' row values are from a first tuning; the one in the file also tried natures that lower a defence, and scored +4.2% and
 +3.4% with the `human` player instead of +2.8% and +1.0%. None of this was measured on the real ladder.
 
