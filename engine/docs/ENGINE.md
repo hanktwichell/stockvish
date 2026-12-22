@@ -970,6 +970,17 @@ See the log at the end of this file.
   - Team S with either engine against v1.3 playing the pool (300 games each, the same teams and seeds): v1.3.1 177-123
     (59.0%), v1.3 163-137 (54.3%); paired, +4.7 points [-2.4, +11.7]. Its Ninetales used Encore 71 times in 644
     moves, against 4 in 551. Both tests lean v1.3.1's way (z 1.1 and 1.3); together they still aren't proof.
+  - Both versions' models on our 1,923 positions in 401 held-out v1.3 ladder games, judged against the opponents'
+    real replies (`offeval`, 300 ms, `--judge play:quick --k 16`; both on the fixed code and records, so this is the
+    refits alone): v1.3's 0.4825; the new human model with v1.3's value net 0.4804 (-0.0021 [-0.0061, +0.0019]); both
+    new models 0.4838 (+0.0014 [-0.0041, +0.0068]). Flat: predicting people four points better doesn't choose better
+    moves. What v1.3.1 gains, if anything, is the fixes'.
+  - **v1.3.1 as proposed**: this code with `eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:`
+    `h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5`. The engine and harness both
+    changed: freeze them together. Preview's turn-1 look is in the code and off. The matches above were played by
+    e229b653's code; since then only that switch and the id line. 20 games of the final build with the ladder's player
+    (1 s a move, a fresh memory file): no fallbacks, errors or timeouts. It fixes real bugs, leans ahead in both
+    matches and isn't proven stronger; the owner decides whether it plays.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
 - Dec 22, **the opponent's six is an opening book** (4,128 ladder games of v1.1 to v1.3, each predicted only from the
