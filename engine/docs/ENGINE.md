@@ -924,7 +924,8 @@ See the log at the end of this file.
   [-0.3, +0.9] for us, -0.0 [-0.5, +0.5] for them, and the same for switches. Next: the value net and the human model
   (whose `repeat_move` input was always 0 in training) refit on re-ingested records, then judged against real replies.
 - Dec 21, **team preview can't see Tailwind, but showing it doesn't win games (yet)** (a lead from the Teams agent). The two-Mega team is 1-12 against Mega
-  Gardevoir + Talonflame leads, all one repeat opponent, who led that pair in all 14 v1.3 games. Gale Wings Tailwind,
+  Gardevoir + Talonflame leads, nearly all from the same six, which led that pair in all 14 v1.3 games. (This entry
+  first said one repeat opponent; the committed logs hide the names, so that isn't known.) Gale Wings Tailwind,
   then Hyper Voice takes Dragapult and Mega Garchomp-Z before they move; the engine led those two into it six times.
   The search isn't at fault: in five of those games it has the opponent at 93-99% at turn 1. Preview is. It scores
   each pairing with greedy playouts of 3 turns, and the greedy player gives every status move 0.05, so there is no
@@ -968,3 +969,22 @@ See the log at the end of this file.
   with either engine, and both versions' choices against real opponents' replies on 401 held-out ladder games.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
+- Dec 22, **the opponent's six is an opening book** (4,128 ladder games of v1.1 to v1.3, each predicted only from the
+  games before it).
+  - We have met only 361 different sixes; in 72% of v1.2's and v1.3's games the six had been met ten times or more. A
+    six met again is the same sheet: items match 99.7% of the time (5,305) and moves 99.8% (19,349). One game against
+    a six is worth its open team sheet.
+  - The opponent's lead pair, over 3,321 games (chance: log loss 2.71, 6.7% right):
+
+    | Predicted by | Log loss | Right |
+    |---|---|---|
+    | the human model's rates (what preview uses) | 2.681 | 11.6% |
+    | its preview network | 2.648 | 11.7% |
+    | the six's past leads, recent games counting more (0.9 a game) | 1.707 | 49.9% |
+    | the same, plus what it led against this team of ours | 1.617 | 54.0% |
+
+    On v1.3's games: 2.671 and 11.8% against 1.413 and 59.7%.
+  - The live memory (`mem=`) has this only by player name and six, and with every game counting the same. How much of
+    it v1.3 already had can't be told here, as the logs hide the names; asked the integrator.
+  - `previeweval` (new) scores preview settings against what opponents really brought: real previews from the ladder,
+    each setting's pick played out against their real four. Running.
