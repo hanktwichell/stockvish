@@ -1,0 +1,115 @@
+|t:|1797926734
+|gametype|doubles
+|player|p1|Stockvishy|266|1372
+|player|p2|Opponent|1|1256
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1797926742
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797926797
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Froslass|Destiny Bond|p1a: Froslass
+|-singlemove|p1a: Froslass|Destiny Bond
+|move|p2b: Floette|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|58/227
+|move|p1b: Basculegion|Last Respects|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|87/100
+|-damage|p1b: Basculegion|36/227|[from] item: Life Orb
+|move|p2a: Incineroar|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-activate|p1a: Froslass|move: Destiny Bond
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1797926799
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1797926803
+|move|p2a: Rillaboom|Fake Out|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|122/192
+|-damage|p2a: Rillaboom|90/100|[from] item: Life Orb
+|cant|p1a: Staraptor|flinch
+|move|p2b: Floette|Moonblast|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Basculegion|14/227|[from] item: Life Orb
+|
+|-heal|p1b: Basculegion|28/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797926804
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen2|[silent]
+|turn|3
+|
+|t:|1797926812
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Floette|Moonblast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Basculegion|6/227|[from] item: Life Orb
+|
+|-heal|p1b: Basculegion|20/227|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797926814
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Floette|Moonblast|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Kingambit|Iron Head|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|win|Stockvishy
