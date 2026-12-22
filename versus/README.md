@@ -10,6 +10,14 @@ Internal matches between the repository's two engines, for every pairing of our 
   is player 1. Neither has an opponent memory. They don't think equally long: Dragonite takes about 2 s a move, Tyranitar
   about 1 ms.
 
+Read a result with these in mind (the first three are from Dragonite's session):
+
+- Dragonite searches with the simulator that referees, so any rule that simulator gets wrong favours Dragonite.
+- `hp=0.9` makes Dragonite expect a human-like opponent, which is tuned for the ladder and costs it a little here; `ad`
+  corrects for it during a game.
+- Ten games say little about one pairing (about ±30 points). The total over all pairings is the result.
+- Open teams and no memory of opponents aren't ladder conditions.
+
 ```bash
 cd versus && cargo build --release && ./teams.sh > teams.txt
 ```
