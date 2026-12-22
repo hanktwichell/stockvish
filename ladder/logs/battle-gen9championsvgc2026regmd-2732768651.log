@@ -1,0 +1,145 @@
+|t:|1797932343
+|gametype|doubles
+|player|p1|Opponent|265|1712
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797932362
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|157/157
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|1
+|
+|t:|1797932385
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|13/157
+|move|p2b: Heatran|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|44/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797932411
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|18/100
+|-status|p1a: Primarina|psn
+|move|p1a: Primarina|Hyper Voice|p2b: Heatran|[spread] p2a,p2b
+|-supereffective|p2b: Heatran|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Heatran|96/198
+|faint|p2a: Sneasler
+|move|p2b: Heatran|Earth Power|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1797932413
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1797932427
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|92/100
+|cant|p1a: Rillaboom|flinch
+|move|p1b: Heatran|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|51/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797932427
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|turn|4
+|
+|t:|1797932431
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|87/100
+|move|p2a: Raichu|Zap Cannon|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1797932431
+|switch|p1b: Rillaboom|Rillaboom, L50, F|98/100
+|turn|5
+|
+|t:|1797932434
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Rillaboom|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|98/137
+|cant|p2a: Raichu|flinch
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|70/100
+|-damage|p2b: Rillaboom|188/207|[from] Recoil
+|
+|-heal|p1b: Rillaboom|76/100|[from] Grassy Terrain
+|-heal|p2a: Raichu|106/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|200/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797932436
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Staraptor|52/100|[from] Recoil
+|move|p1b: Rillaboom|High Horsepower|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Opponent
