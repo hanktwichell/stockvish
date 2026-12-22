@@ -109,6 +109,7 @@ async function init() {
   $('#my-delete').addEventListener('click', deleteSavedTeam);
   renderSavedTeams();
   $('#opp-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.oppPaste', $('#opp-paste').value); parseOpp(); }, 400));
+  $$('[data-picker]').forEach(wirePicker);
   $('#find-teams').addEventListener('click', () => findTeams());
   $('#beat-team').addEventListener('click', () => findTeams(true));
   $('#test-team').addEventListener('click', testMyTeam);
@@ -177,6 +178,7 @@ async function loadSpecies() {
   try {
     const data = await api(`/api/species?format=${S.format}`);
     const names = [...new Set([...data.popular.map(p => p.name), ...data.all])];
+    S.speciesNames = new Map(names.map(n => [toID(n), n]));
     $('#species-list').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
     const src = data.source;
     const full = src ? `Usage stats: ${src.month}, ${src.rating}+ rating${src.borrowedFrom ? ` (borrowed from ${src.borrowedFrom.replace(/^\[.*?\] /, '')})` : ''}` : 'No usage stats found for this regulation';
@@ -257,11 +259,12 @@ function deleteSavedTeam() {
 
 async function parseMine() {
   const paste = $('#my-paste').value.trim();
-  if (!paste) { S.my = { team: [], summaries: [], problems: [] }; teamStrip($('#my-team'), []); return; }
+  if (!paste) { S.my = { team: [], summaries: [], problems: [] }; teamStrip($('#my-team'), []); renderKeepRow(); return; }
   try {
     const r = await api('/api/parse-team', { format: S.format, paste });
     S.my = r;
     teamStrip($('#my-team'), r.summaries, r.problems);
+    renderKeepRow();
     if ($('#speed-wrap').open) loadSpeedTiers();
   } catch (e) {
     $('#my-team').innerHTML = `<span class="error">${esc(e.message)}</span>`;
@@ -816,10 +819,80 @@ async function applyReplayTurn() {
 
 /* ---------------- team finder ---------------- */
 
+/** The names picked in "Build around" and "Leave out", and your own sets to keep (by species). */
+const picks = { include: [], exclude: [] };
+const kept = new Set();
+
+/** Take what's typed in a picker as names (commas separate several). Returns the names it doesn't know. */
+function commitPicker(k) {
+  const input = $(`#${k}`), unknown = [];
+  for (const part of input.value.split(',').map(x => x.trim()).filter(Boolean)) {
+    const name = S.speciesNames ? S.speciesNames.get(toID(part)) : part;
+    if (!name) unknown.push(part);
+    else if (!picks[k].includes(name)) picks[k].push(name);
+  }
+  input.value = unknown.join(', ');
+  input.setAttribute('aria-invalid', unknown.length ? 'true' : 'false');
+  input.title = unknown.length ? `Not a Pokémon in this regulation: ${unknown.join(', ')}` : '';
+  renderPicker(k);
+  return unknown;
+}
+
+function renderPicker(k) {
+  const box = $(`[data-picker=${k}]`);
+  $$('.token', box).forEach(t => t.remove());
+  $('input', box).insertAdjacentHTML('beforebegin', picks[k].map(n =>
+    `<span class="token">${showdownSprite(n)}${esc(n)}<button type="button" data-drop="${esc(n)}" aria-label="Remove ${esc(n)}">×</button></span>`).join(''));
+  $$('[data-drop]', box).forEach(b => b.addEventListener('click', () => {
+    picks[k] = picks[k].filter(n => n !== b.dataset.drop);
+    renderPicker(k);
+    $('input', box).focus();
+  }));
+}
+
+/** A name joins the list on Enter, a comma, leaving the field or a click on a suggestion; Backspace in the empty field takes the last one off. */
+function wirePicker(box) {
+  const k = box.dataset.picker, input = $('input', box);
+  input.addEventListener('change', () => commitPicker(k));
+  input.addEventListener('input', e => {
+    input.setAttribute('aria-invalid', 'false');
+    const suggestion = (!e.inputType || e.inputType === 'insertReplacementText') && S.speciesNames?.has(toID(input.value));
+    if (suggestion || input.value.includes(',')) commitPicker(k);
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); if (input.value.trim()) commitPicker(k); else $('#find-teams').click(); }
+    if (e.key === 'Backspace' && !input.value && picks[k].length) { picks[k].pop(); renderPicker(k); }
+  });
+  box.addEventListener('click', e => { if (e.target === box) input.focus(); });
+}
+
+/** "Keep from your team": your pasted Pokémon as on/off chips. The finder keeps those exact sets and fills the rest. */
+function renderKeepRow() {
+  const row = $('#keep-row'), team = S.my.team;
+  for (const n of [...kept]) if (!team.some(t => t.species === n)) kept.delete(n);
+  if (!team.length) {
+    row.innerHTML = '<span class="muted small">To keep Pokémon with your own sets, <button type="button" class="link" data-go-paste>paste them in the Battle Assistant</button> (one is enough) and pick them here.</span>';
+    $('[data-go-paste]', row).addEventListener('click', () => { showTab('battle'); $('#my-paste').focus(); });
+    return;
+  }
+  row.innerHTML = `<span>Keep from your team <span class="muted small">your exact sets; the finder fills the other places</span></span>
+    <div class="team-strip">${team.map(t => `<button type="button" class="mon-chip keep" data-keep="${esc(t.species)}" aria-pressed="${kept.has(t.species)}">${showdownSprite(t.species)}${esc(t.species)}</button>`).join('')}</div>`;
+  $$('[data-keep]', row).forEach(b => b.addEventListener('click', () => {
+    const n = b.dataset.keep;
+    if (!kept.delete(n)) kept.add(n);
+    b.setAttribute('aria-pressed', kept.has(n));
+  }));
+}
+
 /** Find teams for the regulation, or (target) teams built to beat the Battle Assistant's opponent. */
 async function findTeams(target = false) {
-  const split = s => s.split(',').map(x => x.trim()).filter(Boolean);
   const out = $('#finder-results');
+  const unknown = [...commitPicker('include'), ...commitPicker('exclude')];
+  if (unknown.length) {
+    out.innerHTML = `<div class="card error">Not a Pokémon in this regulation: ${unknown.map(esc).join(', ')}. Pick names from the suggestions.</div>`;
+    return;
+  }
+  const keep = S.my.team.filter(t => kept.has(t.species));
   if (target && !S.opp.team.length) {
     out.innerHTML = `<div class="card error">Enter the opponent's team in the Battle Assistant first (their sheet, or their six Pokémon on closed sheets); this finds teams that beat it.</div>`;
     return;
@@ -827,22 +900,22 @@ async function findTeams(target = false) {
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, include: split($('#include').value), exclude: split($('#exclude').value), target: target ? S.opp.team : undefined }, $('#finder-progress'), target ? $('#beat-team') : $('#find-teams'));
+    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, include: picks.include, keep, exclude: picks.exclude, target: target ? S.opp.team : undefined }, $('#finder-progress'), target ? $('#beat-team') : $('#find-teams'));
   } catch { return; }
   const src = r.source;
   const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
-  out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): scored mostly against that team, with a little of the wider metagame, then ${Math.round(r.games / Math.max(1, r.teams.length))} simulated games each against it.</p>` : '') +
-    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s</p>` +
+  out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): scored mostly against that team, with a little of the wider metagame, then ${r.games} simulated games against it.</p>` : '') +
+    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>All the teams play a first round, then the better half plays on, so the top teams' win rates are the surest. ± is how far luck alone could move one.</p>` +
     r.teams.map((t, i) => `
     <div class="team-card">
       <div class="head">
-        <div><span class="muted">#${i + 1}</span> <span class="big-num">${t.winRate}%</span> <span class="muted small">${vs}</span></div>
+        <div><span class="muted">#${i + 1}</span> <span class="big-num">${Math.round(t.winRate)}%</span> <span class="muted">±${t.margin}</span> <span class="muted small">${vs}, ${t.games} games</span></div>
         <div class="row">
           <button class="small" data-copy="${i}">Copy team</button>
           <button class="small" data-use="${i}">Use as my team</button>
         </div>
       </div>
-      <div class="team-strip">${t.species.map(s => `<span class="mon-chip">${showdownSprite(s)}${esc(s)}</span>`).join('')}</div>
+      <div class="team-strip">${t.species.map((s, k) => `<span class="mon-chip${k < (r.locked || 0) ? ' fixed" title="You fixed this one' : ''}">${showdownSprite(s)}${esc(s)}</span>`).join('')}</div>
       <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
       ${t.bestVs ? `<div class="vs-grid">
         <div><div class="vs-head">Best into</div>${t.bestVs.map(v => vsChip(v, 'good')).join('')}</div>
@@ -918,7 +991,7 @@ async function testMyTeam() {
   const pctClass = w => w >= 60 ? 'good' : w <= 40 ? 'bad' : '';
   out.innerHTML = (other ? compareTeamsHtml(r, other, otherName) : '') + `<div class="card test-team">
     <h2>Your team against the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame</h2>
-    <div class="row"><span class="big-num">${t.winRate}%</span><span class="muted">simulated win rate over ${r.games} games against ${t.matchups.length} metagame teams</span></div>
+    <div class="row"><span class="big-num">${t.winRate}%</span><span class="muted">±${t.margin} · simulated win rate over ${t.games} games against ${t.matchups.length} metagame teams</span></div>
     <div class="team-strip">${t.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
     <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
     <div class="result-grid">
@@ -1179,7 +1252,7 @@ async function analysePreview() {
   } catch { return; }
   const best = r.mine[0];
   const hist = historyForPreview();
-  const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.winChance}%</td><td class="num">${p.mix}%</td>${mine ? `<td class="act"><button class="small" data-lead="${i}">Start</button></td>` : ''}</tr>`;
+  const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.winChance}%</td>${shareCell(p.mix)}${mine ? `<td class="act"><button class="small" data-lead="${i}">Start</button></td>` : ''}</tr>`;
   out.innerHTML = `
   <div class="card">
     <h2>Team preview</h2>
@@ -1201,8 +1274,17 @@ async function analysePreview() {
   </div>`;
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(r.mine[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0])));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : r.opponent[0]));
+  out.scrollIntoView({ behavior: 'smooth' });
   wirePlan(out, { picks: r.mine, oppPicks: r.opponent, table: r.table, engine: 'Stockvish search', win: best.winChance });
 }
+
+/** A table cell with a share (0-100) and a bar for it, so a mix reads at a glance. */
+const shareCell = p => `<td class="num bar-cell">${p}%<span class="bar-track"><span style="width:${Math.max(0, Math.min(100, p))}%"></span></span></td>`;
+/** Win chance, with what the play gives up against the best one under it. The bar is full at 15 points, a review's Blunder. */
+const winCell = (win, best) => {
+  const cost = Math.max(0, Math.round((best - win) * 10) / 10);
+  return `<td class="num bar-cell cost">${cost ? `<span class="muted small">−${cost}</span> ` : ''}${win}%<span class="bar-track"><span style="width:${Math.min(100, cost / 15 * 100)}%"></span></span></td>`;
+};
 
 /* ---------------- battle board ---------------- */
 
@@ -1259,9 +1341,8 @@ function monCard(side, m, i) {
       <label class="checkbox"><input type="checkbox" data-k="fainted" ${m.fainted ? 'checked' : ''}>Fainted</label>
       ${summ.canMega || (closed && fmt().mega) ? `<label class="checkbox"><input type="checkbox" data-k="mega" ${m.mega ? 'checked' : ''}>Mega Evolved</label>` : ''}
       ${fmt().tera ? `<label class="checkbox"><input type="checkbox" data-k="tera" ${m.tera ? 'checked' : ''}>Terastallized</label>` : ''}
-      <label class="checkbox" title="Its held item was used up, knocked off or stolen"><input type="checkbox" data-k="itemConsumed" ${m.itemConsumed ? 'checked' : ''}>${onField ? 'Item used up' : 'Item used'}</label>
-      ${onField ? `<label class="checkbox" title="Protect / Detect used last turn"><input type="checkbox" data-k="protectedLastTurn" ${m.protectedLastTurn ? 'checked' : ''}>Protected last turn</label>
-      <label class="checkbox" title="Fake Out / First Impression no longer work"><input type="checkbox" data-k="notFirstTurn" ${m.notFirstTurn ? 'checked' : ''}>Out 1+ turns</label>` : ''}
+      ${onField ? `<label class="checkbox" title="Protect / Detect used last turn"><input type="checkbox" data-k="protectedLastTurn" ${m.protectedLastTurn ? 'checked' : ''}>Protected last turn</label>`
+        : monFlag(m, 'itemConsumed', 'Item used', ITEM_USED)}
     </div>
     ${m.slot === 0 || m.slot === 1 ? fxEditor(side, m, summ) : ""}
     ${closed ? `<div class="line"><span class="muted">Revealed:</span>
@@ -1271,14 +1352,23 @@ function monCard(side, m, i) {
   </div>`;
 }
 
+const ITEM_USED = 'Its held item was used up, knocked off or stolen';
+const monFlag = (m, k, label, title) => `<label class="checkbox" title="${title}"><input type="checkbox" data-k="${k}" ${m[k] ? 'checked' : ''}>${label}</label>`;
+/** What the closed Effects drawer says is set inside it. */
+function fxSummary(m) {
+  const n = fxCount(m.fx);
+  const on = [m.itemConsumed && 'item used up', m.notFirstTurn && 'out 1+ turns', n && `${n} active`].filter(Boolean);
+  return `Effects${on.map(x => `<span class="fx-badge">${x}</span>`).join('')}`;
+}
+
 function fxEditor(side, m, summ) {
   const fx = m.fx || (m.fx = { ...FX_DEFAULTS });
   const known = side === 'opp' && S.sheets === 'closed' ? [...new Set([...(m.known.moves || []), ...(summ.moves || [])])] : (summ.moves || []);
   const moveSel = (k, v) => `<select data-fx="${k}"><option value="">—</option>${known.map(mv => `<option ${mv === v ? 'selected' : ''}>${esc(mv)}</option>`).join('')}</select>`;
   const num = (k, v, min, max) => `<input type="number" class="mini" min="${min}" max="${max}" value="${v}" data-fx="${k}">`;
   const chk = (k, label, title = '') => `<label class="checkbox" title="${esc(title)}"><input type="checkbox" data-fx="${k}" ${fx[k] ? 'checked' : ''}>${label}</label>`;
-  const n = fxCount(fx);
-  return `<details class="fx" ${m.showFx ? 'open' : ''} data-fxtoggle><summary>Effects${n ? `<span class="fx-badge">${n} active</span>` : ''}</summary><div class="fx-grid">
+  return `<details class="fx" ${m.showFx ? 'open' : ''} data-fxtoggle><summary>${fxSummary(m)}</summary><div class="fx-grid">
+    ${monFlag(m, 'itemConsumed', 'Item used up', ITEM_USED)}${monFlag(m, 'notFirstTurn', 'Out 1+ turns', 'Fake Out / First Impression no longer work')}
     <label title="Locked into this move">Encore ${moveSel('encoreMove', fx.encoreMove)} ${num('encoreTurns', fx.encoreTurns, 1, 4)} turns</label>
     <label title="Substitute HP as % of max HP; a fresh one is 25">Substitute ${num('subHp', fx.subHp, 0, 25)}% HP</label>
     <label title="Perish count last shown; 1 = faints at the end of this turn">Perish count <select data-fx="perish">${[0, 3, 2, 1].map(v => `<option value="${v}" ${fx.perish === v ? 'selected' : ''}>${v || '—'}</option>`).join('')}</select></label>
@@ -1360,6 +1450,8 @@ function bindBoard() {
           m[k] = inp.checked;
           if (k === 'fainted') { if (m.fainted) m.hp = 0; else if (!m.hp) m.hp = 100; renderBoard(); }
           if (k === 'mega') renderBoard();
+          const summary = $('.fx summary', card);
+          if (summary) summary.innerHTML = fxSummary(m);
         }
       });
     });
@@ -1371,9 +1463,8 @@ function bindBoard() {
     $$('[data-fx]', card).forEach(inp => inp.addEventListener('change', () => {
       const k = inp.dataset.fx;
       m.fx[k] = inp.type === 'checkbox' ? inp.checked : (inp.type === 'number' || ['perish', 'chargingTarget'].includes(k)) ? Number(inp.value) || 0 : inp.value;
-      const badge = $('.fx-badge', card), n = fxCount(m.fx);
       const summary = $('.fx summary', card);
-      if (summary) summary.innerHTML = `Effects${n ? `<span class="fx-badge">${n} active</span>` : ''}`;
+      if (summary) summary.innerHTML = fxSummary(m);
     }));
   });
   $$('[data-cond]', root).forEach(inp => inp.addEventListener('change', () => { S.board[inp.dataset.side][inp.dataset.cond] = Number(inp.value) || 0; }));
@@ -1977,14 +2068,14 @@ async function rustPreview() {
       <div>
         <h3>Your options</h3>
         <table><tr><th>Lead</th><th>Back</th><th class="num">Mix</th><th></th></tr>
-        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td><td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
+        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
         <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.playouts || r.sims || 0).toLocaleString()} playouts in ${((r.ms || ms) / 1000).toFixed(1)}s. Mix = how often its search's strategy picks each bring-and-lead; the recommendation is the likeliest. ${pos.sheets === 'closed' ? "Closed sheets: it sees only the opponent's six species, as in a real preview." : ''}</p>
       </div>
       <div>
         <h3>Opponent's likely picks</h3>
         ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
-        ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.mix}%</td></tr>`).join('')}
+        ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}</tr>`).join('')}
         </table>
         <p class="muted small">The same search from their side of the table${pos.sheets === 'closed' ? ', with their likeliest sets from usage stats' : ''}. The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
       </div>
@@ -1994,6 +2085,7 @@ async function rustPreview() {
   </div>`;
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0]));
+  out.scrollIntoView({ behavior: 'smooth' });
   wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: 'Rust engine', win: Math.round((r.value ?? r.p1_win) * 1000) / 10 });
 }
 
@@ -2029,6 +2121,7 @@ async function rustBestMove() {
   // The recommendation first, then by win chance (all of them rank the replay's play; the table shows ten).
   const rows = (r.values || []).map(([c, v]) => ({ c, labels: labelsOf(c), win: Math.round(v * 1000) / 10, mix: Math.round((mix.get(canonicalChoice(c)) || 0) * 1000) / 10 }))
     .sort((a, b) => (canonicalChoice(b.c) === chosen) - (canonicalChoice(a.c) === chosen) || b.win - a.win);
+  const bestWin = Math.max(...rows.map(a => a.win));
   const top = labelsOf(r.choice);
   S.lastPlays = { key: boardKey(), mine: top, opp: oppTop[0]?.labels };
   const why = await whyLines(top);
@@ -2048,14 +2141,14 @@ async function rustBestMove() {
       <div>
         <h3>Your options</h3>
         <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
-        ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${a.win}%</td><td class="num">${a.mix}%</td></tr>`).join('')}
+        ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${winCell(a.win, bestWin)}${shareCell(a.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
+        <p class="muted small">From the Engine project's simulator (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 3 an Inaccuracy, 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : ''}</p>
       </div>
       ${oppTop.length ? `<div>
         <h3>Opponent's likely plays</h3>
         <table><tr><th>Play</th><th class="num">Likelihood</th></tr>
-        ${oppTop.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${Math.round(o.p / oppTotal * 1000) / 10}%</td></tr>`).join('')}
+        ${oppTop.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${shareCell(Math.round(o.p / oppTotal * 1000) / 10)}</tr>`).join('')}
         </table>
         <p class="muted small">How people tend to play here, from the Engine project's model of human play (no search).</p>
       </div>` : ''}
@@ -2417,14 +2510,14 @@ async function bestMove() {
         <h3>Your options</h3>
         <table><tr><th>Play</th><th class="num">Position</th><th class="num">Worst case</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${r.best.map((a, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}${a.lookahead ? '<span class="tag la" title="Scored two turns deep: this turn plus the best replies on the next">2 turns</span>' : ''}</td>
-          <td class="num">${bar(a.score)}${a.score}</td><td class="num"${a.worstReply ? ` title="If they play ${esc(a.worstReply.join(' / '))}"` : ''}>${a.worst}</td><td class="num">${a.winChance !== undefined ? a.winChance + '%' : '—'}</td><td class="num">${a.mix}%</td></tr>`).join('')}
+          <td class="num">${bar(a.score)}${a.score}</td><td class="num"${a.worstReply ? ` title="If they play ${esc(a.worstReply.join(' / '))}"` : ''}>${a.worst}</td><td class="num">${a.winChance !== undefined ? a.winChance + '%' : '—'}</td>${shareCell(a.mix)}</tr>`).join('')}
         </table>
         <p class="muted small">Position = expected board score after the turn (50 = even) against the opponent's best mix of replies. Worst case = the score against their most punishing likely reply (hover it to see which). Win chance = games played out from there by the engine's own players. Mix = how often the game-theory optimal strategy picks this play. Plays tagged “2 turns” were also scored on the turn after, against both sides' best follow-ups. ${r.sims.toLocaleString()} simulations, ${(r.ms / 1000).toFixed(1)}s.</p>
       </div>
       <div>
         <h3>Opponent's likely plays</h3>
         <table><tr><th>Play</th><th class="num">Likelihood</th></tr>
-        ${r.opponent.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td><td class="num">${o.prob}%</td></tr>`).join('')}
+        ${r.opponent.map(o => `<tr><td>${o.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${shareCell(o.prob)}</tr>`).join('')}
         </table>
         <details><summary>Opponent sets assumed (${r.worlds.length} scenario${r.worlds.length > 1 ? 's' : ''})</summary>
           ${r.worlds.map((w, i) => `<div class="small muted">Scenario ${i + 1}</div><pre class="paste">${esc(w.opponentSets.join('\n\n'))}</pre>`).join('')}

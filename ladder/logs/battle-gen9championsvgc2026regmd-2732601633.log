@@ -1,0 +1,126 @@
+|t:|1797898244
+|gametype|doubles
+|player|p1|Opponent|169|1450
+|player|p2|Stockvishy|266|1617
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797898271
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797898282
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|25/137
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|10/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797898292
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Freeze-Dry|p1a: Charizard
+|-damage|p1a: Charizard|70/100
+|move|p1a: Charizard|Heat Wave|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797898294
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1797898305
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Glimmora|Power Gem|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797898306
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1797898316
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Garchomp|Earthquake|p2b: Glimmora|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-immune|p1a: Charizard
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|move|p1a: Charizard|Heat Wave|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797898327
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|23/100
+|move|p1a: Charizard|Weather Ball|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

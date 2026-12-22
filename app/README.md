@@ -48,7 +48,12 @@ Pick a **Regulation** and a **Search depth** (Fast / Normal / Deep) in the top b
 
 ### Team Finder
 
-Click **Find best teams**. You can optionally name Pokémon to build around or leave out. Each result shows:
+Click **Find best teams**. You can optionally:
+
+- **Build around** Pokémon by name (their most common sets), or **leave out** others.
+- **Keep from your team:** paste one or more Pokémon under **Your team** in the Battle Assistant, then click the ones to keep. Their exact sets stay and the finder fills the other places.
+
+Each result shows:
 
 - its win rate against the metagame: recent tournament top-cut teams (when the Teams project has event results for the regulation) plus teams sampled from usage stats
 - its speed control, Fake Out, Intimidate, redirection and weather cores

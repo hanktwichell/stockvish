@@ -102,12 +102,19 @@
    "target": {
     "perTeam": 1200,
     "perCell": 200,
-    "unviableLosses": 101
+    "unviableLosses": 101,
+    "teams": {
+     "The Martyrs": {
+      "perCell": 100,
+      "unviableLosses": 51
+     }
+    }
    },
    "circuit": [
     "Mega Floette Goodstuff",
     "Mega Floette + Mega Garchomp-Z (Dragapult)",
     "Recommended S (ladder Snow)",
+    "The Martyrs",
     "Team A (run5 built-02)",
     "Team B (run3 built-02)",
     "Team A-Volcarona (run6 built-04)",
@@ -170,6 +177,11 @@
    "date": "2026-12-21T08:15:00Z",
    "takes_effect": "v1.3's circuit, second team (after Mega Floette Goodstuff's six combos)",
    "change": "The owner added the two-Mega Garchomp-Z team to the circuit: Mega Floette + Mega Garchomp-Z (Dragapult), our Floette team with Dragon Pulse on Garchomp-Z, Chople Berry Incineroar and Life Orb Dragapult for Basculegion (Engine 71.5% on the 47 lists, 69.7% on holdout-dec; teambuilder d6b0555; teams/added/garchomp-z-floette.txt). Floette Goodstuff stays in the circuit as it was."
+  },
+  {
+   "date": "2026-12-22T01:40:00Z",
+   "takes_effect": "v1.3's circuit, after Team S",
+   "change": "The owner added The Martyrs, a gimmick team built around fainting on purpose: Regieleki (Explosion), Choice Scarf Staraptor (Final Gambit), Mega Froslass (Destiny Bond), Whimsicott (Memento), Basculegion (Last Respects) and Kingambit (Supreme Overlord). 100 games per play style instead of 200, unviable at 51 losses (teambuilder fe606ea; 55.8% on the 47 lists; teams/added/martyrs.txt)."
   }
  ]
 }

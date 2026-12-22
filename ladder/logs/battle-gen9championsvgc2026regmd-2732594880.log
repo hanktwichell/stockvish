@@ -1,0 +1,147 @@
+|t:|1797897090
+|gametype|doubles
+|player|p1|Opponent|265|1472
+|player|p2|Stockvishy|266|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797897129
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1797897146
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Raichu|Fake Out|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p1b: Milotic|Icy Wind|p2a: Glimmora|[spread] p2a,p2b
+|-crit|p2b: Raichu
+|-damage|p2a: Glimmora|138/160
+|-damage|p2b: Raichu|104/137
+|-unboost|p2a: Glimmora|spe|1
+|-unboost|p2b: Raichu|spe|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797897164
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|
+|t:|1797897166
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1797897185
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Ninetales|Blizzard|p1a: Excadrill|[spread] p1a,p1b
+|-crit|p1a: Excadrill
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Excadrill|17/100
+|-damage|p1b: Milotic|87/100
+|move|p1a: Excadrill|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|147/207
+|-status|p2a: Kingambit|brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Kingambit|135/207 brn|[from] brn
+|upkeep
+|
+|t:|1797897185
+|switch|p2b: Glimmora|Glimmora, L50, M|138/160
+|turn|4
+|
+|t:|1797897203
+|move|p2a: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2b: Glimmora|Power Gem|p1b: Milotic
+|-damage|p1b: Milotic|60/100
+|move|p1b: Milotic|Scald|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|24/160
+|-status|p2b: Glimmora|brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Glimmora|14/160 brn|[from] brn
+|-damage|p2a: Kingambit|123/207 brn|[from] brn
+|upkeep
+|
+|t:|1797897203
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Glimmora|atk|1
+|turn|5
+|
+|t:|1797897215
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Milotic|Scald|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Glimmora|4/160 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797897224
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Glimmora|Sludge Bomb|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Milotic|Ice Beam|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|win|Opponent

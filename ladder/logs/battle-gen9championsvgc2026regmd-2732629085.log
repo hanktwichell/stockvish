@@ -1,0 +1,219 @@
+|t:|1797902900
+|gametype|doubles
+|player|p1|Opponent|1|1526
+|player|p2|Stockvishy|266|1601
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797902903
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|1
+|
+|t:|1797902906
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Politoed|Muddy Water|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|34/160
+|-damage|p2b: Ninetales|105/150
+|move|p2a: Glimmora|Sludge Bomb|p1a: Politoed
+|-damage|p1a: Politoed|47/100
+|-status|p1a: Politoed|psn
+|move|p1b: Annihilape|Drain Punch|p2b: Ninetales
+|-damage|p2b: Ninetales|60/150
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Politoed|35/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797902910
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Ninetales|Freeze-Dry|p1a: Archaludon
+|-damage|p1a: Archaludon|71/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Glimmora|Earth Power|p1b: Annihilape
+|-damage|p1b: Annihilape|78/100
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|77/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797902913
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Archaludon|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-damage|p1b: Annihilape|56/100
+|move|p2a: Glimmora|Earth Power|p1b: Annihilape
+|-damage|p1b: Annihilape|37/100
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|62/100|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Rage Fist|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|83/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797902915
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|4
+|
+|t:|1797902918
+|switch|p1a: Politoed|Politoed, L50, M|35/100 psn
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Annihilape|Drain Punch|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Politoed|23/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1797902921
+|move|p1a: Politoed|Muddy Water|p2a: Staraptor|[spread] p2a
+|-miss|p1a: Politoed|p2b: Ninetales
+|-damage|p2a: Staraptor|113/189
+|-boost|p2a: Staraptor|accuracy|1
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2a: Staraptor|68/189|[from] Recoil
+|move|p2b: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797902921
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|83/100
+|-status|p1a: Golisopod|psn
+|turn|6
+|
+|t:|1797902924
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Golisopod|Iron Head|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|89/100|[from] item: Leftovers
+|-damage|p1a: Golisopod|87/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797902929
+|move|p2a: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|13/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Ninetales|Freeze-Dry|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Golisopod|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Golisopod|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1797902931
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1797902934
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|none
+|-damage|p1a: Golisopod|63/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1797902937
+|move|p2b: Ninetales|Freeze-Dry|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|51/100 psn
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|14/100 psn
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|110/207
+|-heal|p1a: Golisopod|41/100 psn|[from] drain|[of] p2a: Kingambit
+|
+|-damage|p1a: Golisopod|29/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1797902940
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Stockvishy

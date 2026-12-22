@@ -1,0 +1,100 @@
+|t:|1797900726
+|gametype|doubles
+|player|p1|Stockvishy|266|1705
+|player|p2|Opponent|265|1690
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797900746
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1797900750
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|79/137
+|move|p1b: Ceruledge|Bitter Blade|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Incineroar|Flare Blitz|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Incineroar|87/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797900752
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|2
+|
+|t:|1797900754
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|133/207
+|-damage|p2b: Basculegion|87/100|[from] Recoil
+|move|p1a: Staraptor|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1797900756
+|switch|p2a: Volcarona|Volcarona, L50, M|100/100
+|turn|3
+|
+|t:|1797900758
+|move|p2b: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|131/189
+|-damage|p2b: Basculegion|77/100|[from] Recoil
+|move|p1a: Staraptor|Brave Bird|p2a: Volcarona
+|-supereffective|p2a: Volcarona|1
+|-crit|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|-status|p1a: Staraptor|brn|[from] ability: Flame Body|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|-damage|p1a: Staraptor|68/189 brn|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy
