@@ -68,32 +68,62 @@ pub fn encode(b: &Battle, c: &Chart, x: &mut Input) {
 
 pub const E1: usize = 48; pub const H1: usize = 64; pub const H2: usize = 32;
 const IN: usize = 2 * (2 * E1 + SF) + GF;
-/// Weights by input, so that a zero input costs nothing
-pub struct Net { w0: Vec<[f32; E1]>, b0: [f32; E1], w1: Vec<[f32; H1]>, b1: [f32; H1], w2: Vec<[f32; H2]>, b2: [f32; H2], w3: [f32; H2] }
+/// Weights by input, so that a zero input costs nothing. The first trunk layer's rows for a side hold its part as "us" and as
+/// "them" next to each other.
+#[repr(C, align(64))] #[derive(Clone, Copy)] struct Row<const N: usize>([f32; N]);
+pub struct Net { w0: Vec<Row<E1>>, b0: Row<E1>, side: Vec<Row<{ 2 * H1 }>>, field: Vec<Row<H1>>, b1: Row<H1>, w2: Vec<Row<H2>>, b2: Row<H2>, w3: Row<H2> }
+/// Inputs that aren't zero
+struct Live { n: usize, i: [u32; 144], v: [f32; 144] }
+impl Live {
+    #[inline(always)] fn new() -> Live { Live { n: 0, i: [0; 144], v: [0.0; 144] } }
+    #[inline(always)] fn take(&mut self, x: &[f32], base: usize) {
+        #[cfg(target_arch = "x86_64")] if std::is_x86_feature_detected!("avx512f") { return unsafe { self.take16(x, base) }; }
+        for (k, &v) in x.iter().enumerate() { self.i[self.n] = (base + k) as u32; self.v[self.n] = v; self.n += (v != 0.0) as usize; }
+    }
+    #[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx512f")] unsafe fn take16(&mut self, x: &[f32], base: usize) { unsafe {
+        use std::arch::x86_64::*; let step = _mm512_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); let mut k = 0;
+        while k < x.len() { let left = x.len() - k; let part: u16 = if left >= 16 { 0xFFFF } else { (1u16 << left) - 1 }; let v = _mm512_maskz_loadu_ps(part, x.as_ptr().add(k)); let m = _mm512_cmp_ps_mask::<_CMP_NEQ_OQ>(v, _mm512_setzero_ps());
+            _mm512_storeu_ps(self.v.as_mut_ptr().add(self.n), _mm512_maskz_compress_ps(m, v)); _mm512_storeu_si512(self.i.as_mut_ptr().add(self.n) as *mut _, _mm512_maskz_compress_epi32(m, _mm512_add_epi32(step, _mm512_set1_epi32((base + k) as i32)))); self.n += m.count_ones() as usize; k += 16; }
+    } }
+}
+/// o += sum of v * row i, a few registers of the output at a time so the sums stay in them
+#[inline(always)] fn plain<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) { for k in 0..x.n { let (r, v) = (&w[x.i[k] as usize].0, x.v[k]); for i in 0..N { o.0[i] += v * r[i]; } } }
+#[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx512f")] unsafe fn wide<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) { unsafe {
+    use std::arch::x86_64::*; let mut at = 0;
+    while at < N { let k = ((N - at) / 16).min(8); let p = o.0.as_mut_ptr().add(at); let mut a = [_mm512_setzero_ps(); 8]; for q in 0..k { a[q] = _mm512_loadu_ps(p.add(16 * q)); }
+        macro_rules! go { ($($q:literal)*) => { { for z in 0..x.n { let v = _mm512_set1_ps(*x.v.get_unchecked(z)); let r = w.get_unchecked(*x.i.get_unchecked(z) as usize).0.as_ptr().add(at); $( a[$q] = _mm512_fmadd_ps(v, _mm512_loadu_ps(r.add(16 * $q)), a[$q]); )* } } } }
+        match k { 8 => go!(0 1 2 3 4 5 6 7), 4 => go!(0 1 2 3), 3 => go!(0 1 2), 2 => go!(0 1), _ => unreachable!() }
+        for q in 0..k { _mm512_storeu_ps(p.add(16 * q), a[q]); } at += 16 * k; }
+} }
+#[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx2,fma")] unsafe fn mid<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) { unsafe {
+    use std::arch::x86_64::*; let mut at = 0;
+    while at < N { let k = ((N - at) / 8).min(8); let p = o.0.as_mut_ptr().add(at); let mut a = [_mm256_setzero_ps(); 8]; for q in 0..k { a[q] = _mm256_loadu_ps(p.add(8 * q)); }
+        macro_rules! go { ($($q:literal)*) => { for z in 0..x.n { let v = _mm256_set1_ps(*x.v.get_unchecked(z)); let r = w.get_unchecked(*x.i.get_unchecked(z) as usize).0.as_ptr().add(at); $( a[$q] = _mm256_fmadd_ps(v, _mm256_loadu_ps(r.add(8 * $q)), a[$q]); )* } } }
+        match k { 8 => go!(0 1 2 3 4 5 6 7), 6 => go!(0 1 2 3 4 5), 4 => go!(0 1 2 3), _ => unreachable!() }
+        for q in 0..k { _mm256_storeu_ps(p.add(8 * q), a[q]); } at += 8 * k; }
+} }
+#[inline(always)] fn add<const N: usize>(o: &mut Row<N>, w: &[Row<N>], x: &Live) {
+    #[cfg(target_arch = "x86_64")] { if std::is_x86_feature_detected!("avx512f") { return unsafe { wide(o, w, x) }; } if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") { return unsafe { mid(o, w, x) }; } }
+    plain(o, w, x)
+}
 impl Net {
     /// Little-endian f32s in the order w0 b0 w1 b1 w2 b2 w3, input-major
     pub fn load(raw: &[u8]) -> Net {
-        let mut it = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])); fn row<const N: usize>(it: &mut dyn Iterator<Item = f32>) -> [f32; N] { std::array::from_fn(|_| it.next().expect("network file too short")) }
-        let n = Net { w0: (0..MF).map(|_| row(&mut it)).collect(), b0: row(&mut it), w1: (0..IN).map(|_| row(&mut it)).collect(), b1: row(&mut it), w2: (0..H1).map(|_| row(&mut it)).collect(), b2: row(&mut it), w3: row(&mut it) };
+        let mut it = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])); fn row<const N: usize>(it: &mut dyn Iterator<Item = f32>) -> Row<N> { Row(std::array::from_fn(|_| it.next().expect("network file too short"))) }
+        let w0 = (0..MF).map(|_| row(&mut it)).collect(); let b0 = row(&mut it); let w1: Vec<Row<H1>> = (0..IN).map(|_| row(&mut it)).collect(); let half = 2 * E1 + SF;
+        let n = Net { w0, b0, side: (0..half).map(|i| Row(std::array::from_fn(|k| if k < H1 { w1[i].0[k] } else { w1[half + i].0[k - H1] }))).collect(), field: w1[2 * half..].to_vec(), b1: row(&mut it), w2: (0..H1).map(|_| row(&mut it)).collect(), b2: row(&mut it), w3: row(&mut it) };
         assert!(it.next().is_none(), "network file too long"); n
     }
-    #[inline(always)] fn go(&self, x: &Input) -> f32 {
-        #[inline(always)] fn add<const N: usize>(o: &mut [f32; N], w: &[f32; N], k: f32) { for i in 0..N { o[i] += k * w[i]; } }
-        let mut sides = [[0.0f32; 2 * E1]; 2];
-        for k in 0..8 { if !x.there[k] { continue; } let mut h = self.b0; for (w, &v) in self.w0.iter().zip(&x.mon[k]) { if v != 0.0 { add(&mut h, w, v); } }
-            let o = &mut sides[k / 4][if k % 4 < 2 { 0 } else { E1 }..][..E1]; for i in 0..E1 { o[i] += h[i].max(0.0); } }
-        // the first trunk layer is a sum over inputs: each side's part as "us" and as "them"
-        let mut part = [[[0.0f32; H1]; 2]; 2];
-        for s in 0..2 { for (role, base) in [(0, 0), (1, 2 * E1 + SF)] { let o = &mut part[s][role]; for i in 0..2 * E1 { let v = sides[s][i]; if v != 0.0 { add(o, &self.w1[base + i], v); } } for i in 0..SF { let v = x.side[s][i]; if v != 0.0 { add(o, &self.w1[base + 2 * E1 + i], v); } } } }
-        let mut f = self.b1; for i in 0..GF { let v = x.field[i]; if v != 0.0 { add(&mut f, &self.w1[2 * (2 * E1 + SF) + i], v); } }
-        let mut out = [0.0f32; 2];
-        for us in 0..2 { let mut h = self.b2; for i in 0..H1 { let v = f[i] + part[us][0][i] + part[1 - us][1][i]; if v > 0.0 { add(&mut h, &self.w2[i], v); } } for i in 0..H2 { if h[i] > 0.0 { out[us] += h[i] * self.w3[i]; } } }
-        1.0 / (1.0 + (out[1] - out[0]).exp())
-    }
-    #[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx2,fma")] unsafe fn fast(&self, x: &Input) -> f32 { self.go(x) }
     pub fn run(&self, x: &Input) -> f32 {
-        #[cfg(target_arch = "x86_64")] if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") { return unsafe { self.fast(x) }; }
-        self.go(x)
+        let mut sides = [[0.0f32; 2 * E1]; 2]; let mut z = Live::new();
+        for k in 0..8 { if !x.there[k] { continue; } let mut h = self.b0; z.n = 0; z.take(&x.mon[k], 0); add(&mut h, &self.w0, &z);
+            let o = &mut sides[k / 4][if k % 4 < 2 { 0 } else { E1 }..][..E1]; for i in 0..E1 { o[i] += h.0[i].max(0.0); } }
+        let mut part = [Row([0.0f32; 2 * H1]); 2];
+        for s in 0..2 { z.n = 0; z.take(&sides[s], 0); z.take(&x.side[s], 2 * E1); add(&mut part[s], &self.side, &z); }
+        let mut f = self.b1; z.n = 0; z.take(&x.field, 0); add(&mut f, &self.field, &z);
+        let mut out = [0.0f32; 2];
+        for us in 0..2 { let mut h = self.b2; z.n = 0; let t: [f32; H1] = std::array::from_fn(|i| (f.0[i] + part[us].0[i] + part[1 - us].0[H1 + i]).max(0.0)); z.take(&t, 0); add(&mut h, &self.w2, &z); for i in 0..H2 { out[us] += h.0[i].max(0.0) * self.w3.0[i]; } }
+        1.0 / (1.0 + (out[1] - out[0]).exp())
     }
 }
 impl Judge for Net { fn value(&self, b: &Battle, c: &Chart) -> f32 { let mut x = Input { mon: [[0.0; MF]; 8], there: [false; 8], side: [[0.0; SF]; 2], field: [0.0; GF] }; encode(b, c, &mut x); self.run(&x) } }

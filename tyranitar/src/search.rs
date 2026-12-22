@@ -49,7 +49,7 @@ pub struct Found { pub mix: [Vec<(Joint, f32)>; 2], pub value: f32, pub nodes: u
 
 impl<'a, J: Judge> Search<'a, J> {
     pub fn new(judge: &'a J, c: &'a Chart, lim: Limits, seed: u64) -> Self { Search { judge, c, lim, nodes: vec![], r: Rng::new(seed), sims: 0, deepest: 0 } }
-    fn ahead(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Sends { judge: self.judge, c: self.c }); self.sims += 1; self.score(&g) }
+    fn ahead(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(self.c)); self.sims += 1; self.score(&g) }
     fn score(&self, g: &Battle) -> f32 { if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { self.judge.value(g, self.c) } }
     /// A side's `keep` best joint actions: by the value against the other side's likeliest action and its best answers
     fn narrow(&mut self, b: &Battle, j: &mut [Vec<(Joint, f32)>; 2], keep: usize) {
@@ -71,7 +71,7 @@ impl<'a, J: Judge> Search<'a, J> {
         let id = self.nodes.len() as u32;
         if b.over() || b.turn >= MAX_TURNS { let v = self.score(&b); self.nodes.push(Node { b, js: [vec![], vec![]], fixed: vec![], val: vec![], n: vec![], kids: vec![], p: [vec![], vec![]], v, visits: 0, since: 0 }); return id; }
         let mut j: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for s in 0..2 { joints(&b, s, if root { 14 } else { self.lim.one }, &mut j[s]); }
-        if !root { self.narrow(&b, &mut j, self.lim.joint); }
+        self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint });
         let (mut n, mut m) = (j[0].len(), j[1].len()); let mut a = vec![0.0f32; n * m];
         for x in 0..n { for y in 0..m { a[x * m + y] = self.ahead(&b, &j[0][x].0, &j[1][y].0); } }
         let mut sol = nash(&a, n, m, if root { 400 } else { 60 });
