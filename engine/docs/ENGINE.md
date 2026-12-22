@@ -1013,10 +1013,38 @@ See the log at the end of this file.
 
     | Setting | Value | Difference (95%) |
     |---|---|---|
-    | history (`h=1`, as live) | 0.4962 | +0.0112 [-0.0096, +0.0321] |
+    | history (`h=1`; recent games counting more, which the live memory doesn't do) | 0.4962 | +0.0112 [-0.0096, +0.0321] |
     | history, turn-1 look, the same 2.4 s | 0.4800 | -0.0050 [-0.0299, +0.0199] |
     | history, turn-1 look for 80% of 8 s | **0.5302** | **+0.0452 [+0.0222, +0.0682]** |
 
-    To be confirmed before it means anything: the judge plays turn 1 by the same small matrix game the look uses, and
-    the last setting also has more time. Running on 500 fresh previews with the search as judge and 8 s without the look
-    as a control.
+    The judge there plays turn 1 by the same small matrix game the look uses, and the last setting also has more time.
+    **Confirmed** on 500 fresh previews with the search as judge (`search:20:hp=0.9:max`, `--k 4`), all with the
+    recent-games history:
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | 2.4 s, no look | 0.5055 | |
+    | 8 s, no look | 0.5185 | +0.0130 [-0.0141, +0.0401] |
+    | 8 s, turn-1 look for 80% of it | **0.5475** | **+0.0420 [+0.0117, +0.0723]** |
+
+    The whole change is worth about 4 points of win chance in both runs. How much of it is the look rather than the time
+    isn't settled: look against 8 s without it, +0.0290 [-0.0022, +0.0602]. What this can't show: the opponents' picks
+    are fixed, so it doesn't count them adapting to better leads of ours, and both sheets are known, as they are for a
+    six met before (by the integrator's counts, 90% of v1.3's games met a six seen at least three times).
+  - The memory's weights: **`mw=D/S`** in the harness player's spec (off by default; `opp_memory.js`'s `weighted`). An
+    earlier game counts D for each game since, and S times as much if we had the team we have now; the memory now keeps
+    each entry's last 60 games for it (older files work, their games counting as old ones). Through the preview
+    search's own mix, on the leads of 1,994 v1.3 games (by the six alone, each from the games before it): every game
+    equal, as v1.3 and v1.3.1 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
+    59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. Whether that picks better fours is the next
+    `previeweval` run.
+- Dec 22, **the next turn's game with only the pairs it needs** (`nash::solve_lazy`, double oracle: solve among a few
+  choices, add each side's best reply to the other's mix, stop when neither gains more than 0.005). Both the turn-1
+  look and the search's two-turn lookahead solve a one-sample matrix of ~28 by 28 reduced choices, and nearly all their
+  time is its simulations. At turn 1 (120 pairings) it simulates 222 of 782 pairs and gives the whole matrix's value to
+  0.0004 on average, 0.0037 at worst; a look costs 12.5 ms against about 31. On 60 logged positions the lookahead's
+  game costs 7.1 ms against 16.8 (2.4 times faster; mean value 0.5522 against 0.5531), measured beside a running test.
+  The turn-1 look uses it; the search only with `$VGC_LAZY=1` (player spec `lz=1`), off: 1,000 games
+  against the full matrix at 300 ms a move came out 493-507 (49.3% [46.2, 52.4]), so the time it saves buys no
+  strength there. It stays on for the turn-1 look, where it is what makes the look affordable. The harness takes the
+  look as `t1=W[/SHARE]` with a longer `pv=`.

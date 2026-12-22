@@ -2,14 +2,16 @@
 //! four, and the pick is played out against the opponent's real four and leads.
 //!
 //!   previeweval ROWS.jsonl SETTING... [--k 4] [--threads 4] [--max N] [--judge search:20:hp=0.9:max] [--seed 1]
+//!                [--save FILE]
 //!
 //! ROWS: {"g", "state": a `teampreview` state (both sixes, ours side 0), "their": [lead, lead, back, back] (indexes
 //! into the opponent's six), "hist": the opponent's earlier previews ({"n", "leads": [[i, j, count]...], "brought":
-//! [6 counts]}, `preview::PreviewHistory`), "seen"}. SETTING: colon-separated `ms=N` (default 2400), `h=0|1` (use the
-//! history, default 1), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `hp=X` (the prior's weight, default 0.9). The first
+//! [6 counts]}, `preview::PreviewHistory`), "seen"}, and optionally "hist2", another account
+//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `hp=X` (the prior's weight, default 0.9). The first
 //! is the baseline; the others as their mean difference from it with a 95% interval, in all and by how often the
-//! opponent's six had been seen.
-use std::io::BufRead;
+//! opponent's six had been seen. With `--save`, each preview's scores are appended to FILE as they finish, and a run
+//! with the same arguments goes on from there after a stop.
+use std::io::{BufRead, Write};
 use vgc::position::from_json;
 use vgc::rng::Xoshiro;
 use vgc::search::player::from_spec;
@@ -59,6 +61,7 @@ fn main() {
     let max: usize = opt("--max", "1000000").parse().unwrap();
     let seed: u64 = opt("--seed", "1").parse().unwrap();
     let spec = opt("--judge", "search:20:hp=0.9:max");
+    let save = opt("--save", "");
     let settings: Vec<String> = a[1..].to_vec();
     let mut rows = vec![];
     for l in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
@@ -69,29 +72,60 @@ fn main() {
         }
         let nums = |x: &serde_json::Value| x.as_array().map(|a| a.iter().map(|y| y.as_f64().unwrap_or(0.0) as f32).collect::<Vec<f32>>()).unwrap_or_default();
         let t = nums(&v["their"]);
-        let h = &v["hist"];
-        let mut hist = PreviewHistory { n: h["n"].as_f64().unwrap_or(0.0) as f32, ..Default::default() };
-        for x in h["leads"].as_array().into_iter().flatten() {
-            let x = nums(x);
-            hist.leads.push(((x[0] as u8, x[1] as u8), x[2]));
-        }
-        for (i, x) in nums(&h["brought"]).into_iter().enumerate().take(6) {
-            hist.brought[i] = x;
-        }
+        let hist = ["hist", "hist2"].map(|key| {
+            let h = &v[key];
+            let mut hist = PreviewHistory { n: h["n"].as_f64().unwrap_or(0.0) as f32, ..Default::default() };
+            for x in h["leads"].as_array().into_iter().flatten() {
+                let x = nums(x);
+                hist.leads.push(((x[0] as u8, x[1] as u8), x[2]));
+            }
+            for (i, x) in nums(&h["brought"]).into_iter().enumerate().take(6) {
+                hist.brought[i] = x;
+            }
+            hist
+        });
         rows.push((p.battle, TeamChoice([t[0] as u8, t[1] as u8, t[2] as u8, t[3] as u8]), hist, v["seen"].as_u64().unwrap_or(0)));
     }
     rows.truncate(max);
     eprintln!("{} previews, {} settings, {k} games a pick, judge {spec}", rows.len(), settings.len());
+    // what an earlier run of the same settings saved: the header line names them, then one line a preview
+    let head = serde_json::json!({"rows": a[0], "settings": settings, "k": k, "judge": spec, "seed": seed}).to_string();
+    let mut old: std::collections::HashMap<usize, Vec<(TeamChoice, f32)>> = Default::default();
+    let file = (!save.is_empty()).then(|| {
+        let text = std::fs::read_to_string(&save).unwrap_or_default();
+        let mut lines = text.lines();
+        if let Some(h) = lines.next() {
+            assert_eq!(h, head, "{save} is another run's");
+        }
+        for v in lines.filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
+            let vals = v["v"].as_array().unwrap().iter().map(|x| (TeamChoice([0; 4]), x.as_f64().unwrap() as f32)).collect();
+            old.insert(v["i"].as_u64().unwrap() as usize, vals);
+        }
+        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&save).unwrap();
+        if text.is_empty() {
+            writeln!(f, "{head}").unwrap();
+        } else if !text.ends_with('\n') {
+            writeln!(f).unwrap();
+        }
+        std::sync::Mutex::new(f)
+    });
+    old.retain(|&i, _| i < rows.len());
+    if !old.is_empty() {
+        eprintln!("{} already done", old.len());
+    }
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let res: Vec<(usize, Vec<(TeamChoice, f32)>)> = std::thread::scope(|s| {
+    let mut res: Vec<(usize, Vec<(TeamChoice, f32)>)> = std::thread::scope(|s| {
         let hs: Vec<_> = (0..threads)
             .map(|_| {
-                let (rows, settings, spec, next) = (&rows, &settings, &spec, &next);
+                let (rows, settings, spec, next, old, file) = (&rows, &settings, &spec, &next, &old, &file);
                 s.spawn(move || {
                     let mut out = vec![];
                     loop {
                         let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                         let Some((b, theirs, hist, _)) = rows.get(i) else { return out };
+                        if old.contains_key(&i) {
+                            continue;
+                        }
                         let sd = seed.wrapping_mul(1_000_003) ^ (i as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15);
                         let mut done: Vec<(TeamChoice, f32)> = vec![];
                         let r: Vec<(TeamChoice, f32)> = settings
@@ -101,7 +135,11 @@ fn main() {
                                 let ms = get("ms=").map_or(2400, |x| x.parse().unwrap());
                                 let hp = get("hp=").map_or(0.9, |x| x.parse().unwrap());
                                 PREVIEW_T1.with(|c| c.set(Some(get("t1=").and_then(parse_t1).unwrap_or((0.0, 0.6)))));
-                                let h = (get("h=") != Some("0")).then(|| hist.clone());
+                                let h = match get("h=") {
+                                    Some("0") => None,
+                                    Some("2") => Some(hist[1].clone()),
+                                    _ => Some(hist[0].clone()),
+                                };
                                 OPP_PREVIEW_HISTORY.with(|c| *c.borrow_mut() = h);
                                 let r = preview_search(b, 0, ms, 1, sd, 3, hp);
                                 let mine = r.pick(&mut Xoshiro::new(sd ^ 0x99));
@@ -118,6 +156,10 @@ fn main() {
                                 (mine, v)
                             })
                             .collect();
+                        if let Some(f) = file {
+                            let v: Vec<f32> = r.iter().map(|x| x.1).collect();
+                            writeln!(f.lock().unwrap(), "{}", serde_json::json!({"i": i, "v": v})).unwrap();
+                        }
                         out.push((i, r));
                         if (i + 1) % 50 == 0 {
                             eprintln!("{} done", i + 1);
@@ -128,6 +170,7 @@ fn main() {
             .collect();
         hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
     });
+    res.extend(old);
     let groups: [(&str, u64, u64); 4] = [("all", 0, u64::MAX), ("six seen 0-2", 0, 2), ("six seen 3-9", 3, 9), ("six seen 10+", 10, u64::MAX)];
     for (nm, lo, hi) in groups {
         let g: Vec<&Vec<(TeamChoice, f32)>> = res.iter().filter(|(i, _)| (lo..=hi).contains(&rows[*i].3)).map(|x| &x.1).collect();

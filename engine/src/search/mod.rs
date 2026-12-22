@@ -432,6 +432,10 @@ fn nested_value_count(b: &Battle, rng: &mut Xoshiro) -> (f32, u32) {
     let c0 = reduced_candidates(b, 0);
     let c1 = reduced_candidates(b, 1);
     let (r, c) = (c0.len(), c1.len());
+    if lazy() {
+        let (v, n) = nash::solve_lazy(r, c, 200, 0.005, |i, j| sample_pair(b, c0[i], c1[j], rng, false).0);
+        return (v, n as u32);
+    }
     let mut m = vec![0f32; r * c];
     for i in 0..r {
         for j in 0..c {
@@ -439,6 +443,17 @@ fn nested_value_count(b: &Battle, rng: &mut Xoshiro) -> (f32, u32) {
         }
     }
     (nash::solve(&m, r, c, 200).value, (r * c) as u32)
+}
+
+thread_local! {
+    /// The lookahead's next-turn games solved with only the pairs they need (`nash::solve_lazy`): a player's own
+    /// (spec `lz=0|1`; one-thread searches only, as the others' threads don't see it), over $VGC_LAZY=1.
+    pub static LAZY: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
+}
+
+fn lazy() -> bool {
+    static ENV: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    LAZY.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_LAZY").map(|x| x == "1").unwrap_or(false)))
 }
 
 pub fn search(b: &Battle, side: usize, p: &SearchParams) -> SearchResult {

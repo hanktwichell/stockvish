@@ -11,6 +11,8 @@
 //              opponent's play looks like it; each game's belief is its own, and with mem= it carries to the next game
 //   mem=FILE   per-opponent memory (harness/opp_memory.js): an opponent met before with the same team starts with
 //              the sets, Megas and picks it showed then; each finished game is added to FILE
+//   mw=D/S     with mem=: at team preview an earlier game counts D for each game since (0.9), and S times as much if we
+//              had the team we have now (4); without it every game counts the same
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
@@ -19,6 +21,8 @@
 //              cautious, erratic; it replaces pick for moves (minimax also searches with no human prior)
 //   crn        common random numbers in the search's samples
 //   bring      closed sheets: the human preview model's odds for which unseen Pokémon the opponent brought
+//   t1=W[/S]   team preview: the last share S (0.6) of its time looks at the likely picks' real first turn, weight W
+//              ($VGC_PREVIEW_T1, src/search/preview.rs); worth it with a longer pv= (docs/ENGINE.md)
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
@@ -274,7 +278,13 @@ function enginePlayer(o = {}) {
     // v1.2: what this opponent did at earlier previews with this team, as preview indexes of their side
     if (request.teamPreview && m.memEntry && m.memEntry.n > 0) {
       const opp = state.sides && state.sides[ctx.side === 'p1' ? 1 : 0];
-      if (opp && opp.pokemon) state.oppPreview = previewHistory(m.memEntry, opp.pokemon);
+      const us = state.sides && state.sides[ctx.side === 'p1' ? 0 : 1];
+      let entry = m.memEntry;
+      if (o.memWeights && us && us.pokemon) {
+        const {weighted, sixKey} = require('./opp_memory');
+        entry = weighted(entry, sixKey(us.pokemon.map(p => p.baseSpecies || p.species)), o.memWeights);
+      }
+      if (opp && opp.pokemon) state.oppPreview = previewHistory(entry, opp.pokemon);
     }
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
@@ -413,7 +423,7 @@ function enginePlayer(o = {}) {
       const mine = factsFromLog(lines, ctx.side);
       const won = result && result.winner !== undefined && result.winner !== '' &&
         (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
-      mem.record(opp.name, factsFromLog(lines, foe), mine && {leads: mine.leads, brought: mine.brought}, won,
+      mem.record(opp.name, factsFromLog(lines, foe), mine && {leads: mine.leads, brought: mine.brought, preview: mine.preview}, won,
         typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null);
     } catch (e) { stats.lastError = 'memory: ' + e.message; }
   }
@@ -474,6 +484,7 @@ function single(spec) {
     else if (/^d\d+$/.test(p)) o.dets = +p.slice(1);
     else if (p === 'noinfer') o.infer = false;
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
+    else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
@@ -482,6 +493,7 @@ function single(spec) {
     else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
     else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
+    else if (/^t1=[\d.]+(\/[\d.]+)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_T1: p.slice(3)};   // preview's turn-1 look
     else if (/^te=\d+$/.test(p)) o.env = {...(o.env || {}), VGC_TREE_END: p.slice(3)};   // the tree to the end in endgames
     else if (/^(u|h|w|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
