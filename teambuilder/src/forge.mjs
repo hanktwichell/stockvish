@@ -356,6 +356,15 @@ export function meanDiff(ds) {
 	return { diff: ds.reduce((a, d) => a + d.diff, 0) / ds.length, se: Math.sqrt(ds.reduce((a, d) => a + d.se ** 2, 0)) / ds.length };
 }
 
+// Do the held-out lists agree that a change helps? `diffs` holds one paired difference to the seed (from pairedDiff) per
+// held-out set. They disagree when any set is worse by more than `maxZ` of its own se, or when they are worse on average.
+export function heldOutAgree(diffs, { maxZ = 1.5 } = {}) {
+	const ds = diffs.filter(d => d && d.n);
+	if (!ds.length) return { ok: true, mean: null };
+	const mean = meanDiff(ds);
+	return { ok: mean.diff >= 0 && ds.every(d => d.diff >= -maxZ * d.se), mean };
+}
+
 // Compatible combinations of the given changes: every pair, and every larger set up to `maxSize` drawn from the
 // first `topForTriples` changes. Each combination is an array of changes in the input order.
 export function combinations(changes, { maxSize = 3, topForTriples = 5 } = {}) {

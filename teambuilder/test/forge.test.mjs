@@ -208,3 +208,11 @@ test('weighByRecords moves member swaps by the records and leaves other changes 
 	assert.equal(w[2].prior, 0.2);
 	assert.equal(cs[0].prior, 0.2);
 });
+
+test('held-out lists veto a team that is clearly worse on one set or worse on average', () => {
+	const d = (diff, se) => ({ n: 240, diff, se });
+	assert.equal(F.heldOutAgree([d(0.006, 0.033), d(0.01, 0.033), d(-0.092, 0.044)]).ok, false); // the Dec 22 Sneasler team
+	assert.equal(F.heldOutAgree([d(0.03, 0.033), d(-0.02, 0.033)]).ok, true);
+	assert.equal(F.heldOutAgree([d(0.01, 0.033), d(-0.02, 0.033)]).ok, false);
+	assert.equal(F.heldOutAgree([]).ok, true);
+});

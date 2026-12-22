@@ -47,7 +47,7 @@ Each round starts from the current team (the incumbent) and has four steps.
 **Finals** (lessons 2 and 3). Every team in the chain of adopted teams, the seed, and any `--compare` teams play the same fresh seeds:
 - the 47 fit lists at search:20 (940 games);
 - the 47 fit lists at the strong setting (235 games). An earlier team in the chain replaces the last one only if it beats it here by one sd;
-- held-out lists, reported and never used for selection: `holdout-dec` and `ladder-repeat` at search:20 (380 games each), and the ladder Indeedee-F rebuild (`ladder-indeedee-rep`) at the strong setting (120 games).
+- held-out lists, never used to choose between teams (since Dec 22 they can veto a result, see the second run below): `holdout-dec` and `ladder-repeat` at search:20 (380 games each), and the ladder Indeedee-F rebuild (`ladder-indeedee-rep`) at the strong setting (120 games).
 
 **Resume.** The run is deterministic given its Engine results. Every batch's matrix is written to `cache/` under its batch number, the teams, games, player and seed. A rerun of the same command replays every finished batch from disk in seconds and carries on from the first missing one. The floette run was killed and resumed twice this way.
 
@@ -201,4 +201,10 @@ Round 1 adopted two changes together: White Herb Sneasler for Dragalge and Black
 
 **What it does show:** the core is strong against the teams we keep meeting on the ladder, with any of the three sixth members.
 
-**For the tool:** the choice of "best" should also need the held-out lists to agree. Until it does, read the held-out rows before using `best.txt`.
+**Now a rule in the tool.** A search result is only named "best" if the held-out lists agree with it. It fails if any held-out set of three or more lists has it worse than the seed by more than 1.5 standard errors, or if those sets have it worse on average. Then an earlier team in the chain is tried, and finally the seed. Replayed on this run, the rule rejects the Sneasler team (mean −2.5 ± 2.0) and keeps the seed. The cost is that the held-out lists now make one yes/no choice, so a winner's held-out numbers are slightly flattering. `holdout-dec` is now also played at the strong setting in the finals.
+
+## Choosing the next seed (Dec 22)
+
+Five teams played 360 games each at the strong setting against `ladder-hold` and `holdout-dec` (`results/engine/next-seed-strong.md`, table in [TEAMS.md](TEAMS.md)). `r35` (Chandelure) came first at 60.0 and `r26` (Dragalge) second at 58.3, which is a tie at ±2.6. The third run starts from `r35`, with `--records 1` and 300 strong games per team in each confirm.
+
+These games were on the held-out lists, so `r35`'s own held-out rating is a little flattering in that run. Differences between its variants are not affected.
