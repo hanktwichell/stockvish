@@ -17,6 +17,7 @@ current.
 | `engine/` | Stockvish Engine agent | `claude/cool-planck-6y2thk` |
 | `app/` | Stockvish App agent | `claude/nice-fermi-jbh448` |
 | `teambuilder/` | Stockvish Teams agent | `claude/bold-rubin-02so0h` |
+| `tyranitar/` | Stockvish Tyranitar agent | `claude/bold-fermat-k1jrsz` (sync with a plain `git merge origin/main`) |
 | `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/`, `ladder/` (live Showdown ladder record) | Integrator | `claude/gifted-goldberg-pftqj9` |
 
 - **Edit only your own folder.** If you need a change in someone else's folder, message its owner with what and why,

@@ -194,7 +194,7 @@ function results(games) {
   for (const b of bots) out.push(`- ${b}: ${record(games.filter(g => bot(g) === b))}`);
   out.push('');
   out.push('## Version history', '');
-  out.push('Stockvish is the engine. It has two models: Dragonite (v1.x), which plays these games, and Tyranitar, a rebuild that hasn\'t played here yet. Each version is the engine build and settings that played; `ladder/versions.json` lists them.', '');
+  out.push('Stockvish is the engine. It has two models: Dragonite (v1.x), which plays these games, and Tyranitar, which tunes EV spreads and doesn\'t play here. Each version is the engine build and settings that played; `ladder/versions.json` lists them.', '');
   out.push('| Version | Played (UTC) | Accounts | Engine | Record | What it was |');
   out.push('|---|---|---|---|---|---|');
   for (const v of [...VERSIONS].reverse()) {
