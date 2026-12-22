@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T06:41:47.968Z",
+ "updated": "2026-12-22T06:43:58.469Z",
  "versions": [
   {
    "version": "1.0",
@@ -158,6 +158,194 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732725783",
+   "date": "2026-12-22T06:41:10.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.3",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "The Martyrs",
+   "teamId": null,
+   "rating": 1375,
+   "ratingAfter": 1394,
+   "oppRating": 1361,
+   "ourBrought": [
+    "Froslass",
+    "Whimsicott",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Regice",
+    "Froslass",
+    "Basculegion",
+    "Garchomp",
+    "Heatran",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Primarina",
+    "Heatran",
+    "Regice"
+   ],
+   "archetype": "Mega Froslass / Mega Latias / Garchomp / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732725783",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732725783.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732725783.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732725731",
+   "date": "2026-12-22T06:40:56.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.3",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "The Martyrs",
+   "teamId": null,
+   "rating": 1358,
+   "ratingAfter": 1383,
+   "oppRating": 1455,
+   "ourBrought": [
+    "Regieleki",
+    "Kingambit",
+    "Basculegion",
+    "Froslass"
+   ],
+   "oppTeam": [
+    "Froslass",
+    "Salamence",
+    "Heatran",
+    "Rillaboom",
+    "Primarina",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Primarina",
+    "Heatran",
+    "Sneasler"
+   ],
+   "archetype": "Mega Floette / Mega Salamence / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732725731",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732725731.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732725731.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732725718",
+   "date": "2026-12-22T06:40:53.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.3",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "The Martyrs",
+   "teamId": null,
+   "rating": 1394,
+   "ratingAfter": 1374,
+   "oppRating": 1402,
+   "ourBrought": [
+    "Staraptor",
+    "Froslass",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Garchomp",
+    "Gholdengo",
+    "Archaludon",
+    "Pelipper",
+    "Grimmsnarl"
+   ],
+   "oppBrought": [
+    "Archaludon",
+    "Grimmsnarl",
+    "Pelipper"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732725718",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732725718.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732725718.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732725709",
+   "date": "2026-12-22T06:40:50.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "1.3",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "The Martyrs",
+   "teamId": null,
+   "rating": 1383,
+   "ratingAfter": 1398,
+   "oppRating": 1307,
+   "ourBrought": [
+    "Whimsicott",
+    "Kingambit",
+    "Staraptor",
+    "Froslass"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Excadrill",
+    "Milotic",
+    "Staraptor",
+    "Tyranitar"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732725709",
+   "file": "replays/battle-gen9championsvgc2026regmd-2732725709.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732725709.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2732725589-7kgaud9vinntluem95x6cgh7fyryowlpw",
+   "date": "2026-12-22T06:40:20.000Z",
+   "result": "loss",
+   "turns": 4,
+   "version": "1.3",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "The Martyrs",
+   "teamId": null,
+   "rating": 1374,
+   "ratingAfter": 1358,
+   "oppRating": 1440,
+   "ourBrought": [
+    "Staraptor",
+    "Froslass",
+    "Basculegion",
+    "Regieleki"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Sneasler",
+    "Regidrago",
+    "Farigiraf",
+    "Golisopod",
+    "Torkoal"
+   ],
+   "oppBrought": [
+    "Farigiraf",
+    "Golisopod",
+    "Regidrago"
+   ],
+   "archetype": "Mega Mawile / Mega Salamence / Farigiraf / Rillaboom",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2732725589-7kgaud9vinntluem95x6cgh7fyryowlpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2732725589-7kgaud9vinntluem95x6cgh7fyryowlpw.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2732725419",
    "date": "2026-12-22T06:39:31.000Z",
