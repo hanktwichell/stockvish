@@ -1,0 +1,189 @@
+|t:|1797968537
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1521
+|player|p2|Stockvishy|266|1713
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797968540
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|1
+|
+|t:|1797968552
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|17/100
+|-damage|p2a: Basculegion|151/197|[from] Recoil
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2b: Staraptor|[spread] p2b
+|-miss|p1a: Charizard|p2a: Basculegion
+|-damage|p2b: Staraptor|69/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797968574
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Dragapult|Phantom Force|p2a: Heatran|[from] lockedmove
+|-damage|p2a: Heatran|44/168
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797968597
+|move|p1a: Charizard|Protect||[still]
+|-fail|p1a: Charizard
+|move|p2b: Staraptor|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Charizard
+|move|p2a: Heatran|Heat Wave|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|43/100
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797968609
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1797968621
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Heatran|Earth Power|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Dragapult|Phantom Force|p2b: Staraptor|[from] lockedmove
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797968623
+|switch|p2b: Basculegion|Basculegion, L50, M|151/197
+|turn|5
+|
+|t:|1797968644
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|9/100
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|none
+|upkeep
+|
+|t:|1797968644
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1797968667
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Dragapult|[miss]
+|-miss|p2b: Basculegion|p1b: Dragapult
+|move|p1b: Dragapult|Phantom Force|p2a: Kingambit|[from] lockedmove
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|158/207
+|
+|upkeep
+|turn|7
+|
+|t:|1797968680
+|switch|p1b: Sneasler|Sneasler, L50, F|9/100
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1797968692
+|switch|p1b: Dragapult|Dragapult, L50, F|43/100
+|turn|8
+|
+|t:|1797968715
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1797968726
+|move|p1b: Dragapult|Phantom Force|p2a: Kingambit|[from] lockedmove
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|109/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-crit|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|win|Stockvishy
