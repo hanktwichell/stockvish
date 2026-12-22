@@ -1084,8 +1084,9 @@ See the log at the end of this file.
   - On our ladder games of Dec 21-22, each opposing six once (418), what they went on to show was given these chances
     at turn 1: item 0.60 before, 0.70 now (log loss 0.959 to 0.685); moves 0.75 to 0.81 (0.480 to 0.406). Sixes in the
     file (30% of them) gain most (item 0.61 to 0.78), new ones less (0.59 to 0.66). At turns 3 and 5 the gain is as big.
-  - Whether that wins more is being played: v1.3.1 against itself with `tp`, 600 closed-sheet games with real ladder
-    teams, most of them taken out of the file.
+  - Does it win more? v1.3.1 against itself with `tp`, 600 closed-sheet games with real ladder teams, 70% of them taken
+    out of the file, 1 s a move: **317-283, 52.8% [48.8, 56.8]**. Not proof by itself, but it fits the App's own 53.1%
+    of 414 [49.3, 57.2], and the rule set beforehand was to keep it if it won or did no harm. It goes into v1.3.2.
 - Dec 22, **a move sealed by Imprison is asked of the engine again** (`hiddenRejection`, `harness/lib/choices.js`). On our
   right-hand Pokémon Showdown only shows the seal by rejecting the choice, as with a hidden trap; the player took that
   for a fault and let the fallback choose. It also made the harness's fault test fail about once in 50 runs. It never
