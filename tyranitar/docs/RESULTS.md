@@ -27,6 +27,25 @@ the lead over `spreadopt` (0.4% ± 0.4) is within the noise.
 +3.5% ± 1.5 on B and +2.4% ± 0.9 over both (22 up, 12 down). It is noisier but agrees that they gain. The other spreads
 were not run with it, and the search players were too slow for a useful sample.
 
+## The second version: half as much again (Dec 22)
+
+The tests above are of the first version. The second starts each tuning from what 80 other teams taught, has two more
+features, and spends its games on the search and not on checking single changes (METHOD.md). Compared on 40 other
+ladder teams (numbers 81-120 of METATEST.md), 27,720 search games each, 10,000 games a team with the `human` player:
+
+| Against the starting spreads | 53 Reg M-D teams | 400 opponents from our later ladder games |
+|---|---|---|
+| first version | +1.56% ± 0.27 (34 up, 6 down) | +1.64% ± 0.24 (33 up, 6 down) |
+| **second version** | **+2.41% ± 0.24** (40 up) | **+2.44% ± 0.26** (39 up, 1 down) |
+| second, tuned for our earlier ladder opponents | +2.28% ± 0.23 | +2.29% ± 0.22 |
+
+Second less first: +0.85% ± 0.21 and +0.80% ± 0.19. The three changes were not tested apart. Those starting spreads are typical
+ones off the ladder; players' own are harder to beat, and the 38-team test against them was not rerun.
+
+**Our own opponents.** Our bots met only 285 different sixes in 5,086 games rated 1400+, and 90% of the later games were against one
+met earlier. Tuning for exactly those (`tools/ladder_field.py`, `opponents=FILE`, games before Dec 21 18:00) and judging on the later
+games did not beat tuning for the metagame: -0.15% ± 0.19.
+
 ## Does following the metagame help? Not shown, in two tests
 
 **C.** B's 18 teams tuned instead for the metagame of Dec 3, before Reg M-D brought Heatran, Regidrago, Regieleki and
