@@ -1,0 +1,140 @@
+|t:|1797964378
+|gametype|doubles
+|player|p1|Opponent|1|1616
+|player|p2|Stockvishy|266|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797964381
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|1
+|
+|t:|1797964383
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|1/100
+|-status|p1a: Glimmora|par
+|move|p2b: Gholdengo|Shadow Ball|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Glimmora|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1797964386
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1797964389
+|move|p1b: Metagross|Protect||[still]
+|-fail|p1b: Metagross
+|move|p2a: Rillaboom|Fake Out|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|94/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|move|p1a: Glimmora|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p1a: Glimmora|8/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964390
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1797964394
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Charizard|Weather Ball|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Arcanine|Head Smash|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Glimmora|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|164/164|[from] Grassy Terrain
+|-heal|p1a: Glimmora|14/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964395
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|4
+|
+|t:|1797964397
+|move|p2a: Arcanine|Extreme Speed|p1b: Whimsicott
+|-damage|p1b: Whimsicott|58/100
+|move|p1b: Whimsicott|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Gholdengo|Make It Rain|p1a: Glimmora|[spread] p1a
+|-miss|p2b: Gholdengo|p1b: Whimsicott
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Glimmora
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|64/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|158/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797964400
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Whimsicott
+|-damage|p2b: Gholdengo|142/164|[from] item: Life Orb
+|
+|win|Stockvishy
