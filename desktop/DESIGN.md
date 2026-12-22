@@ -86,3 +86,5 @@ The payload is 27 MB. Showdown is 164 MB as installed, and 14 MB after leaving o
 ## Updates
 
 `electron-updater` reads `desktop-latest`, a release whose files are replaced at each version. GitHub's "latest release" was not used because the repository may get releases for other things.
+
+The website's download links find files in `desktop-latest` by how their names end: `mac-arm64.dmg`, `mac-x64.dmg`, `win-x64.exe`, `linux-x86_64.AppImage` and `linux-amd64.deb`. Keep `artifactName` producing those.
