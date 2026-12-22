@@ -1,0 +1,148 @@
+|t:|1797967298
+|gametype|doubles
+|player|p1|Opponent|1|1635
+|player|p2|Stockvishy|266|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797967301
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Heatran|Heatran, L50, F|168/168
+|turn|1
+|
+|t:|1797967304
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Garchomp|Earthquake|p2a: Froslass|[spread] p2b
+|-activate|p2a: Froslass|move: Protect
+|-immune|p1a: Charizard
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|30/168
+|move|p1a: Charizard|Heat Wave|p2a: Froslass|[spread] 
+|-activate|p2a: Froslass|move: Protect
+|-start|p2b: Heatran|ability: Flash Fire
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Charizard|50/100g
+|-damage|p1b: Garchomp|44/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797967306
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Garchomp|Earthquake|p2a: Froslass|[spread] p2a
+|-activate|p2b: Heatran|move: Protect
+|-immune|p1a: Charizard
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|26/177
+|move|p2a: Froslass|Blizzard|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|2
+|-damage|p1a: Charizard|10/100
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Charizard|Weather Ball|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797967309
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/199
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797967312
+|move|p2a: Rillaboom|Fake Out|p1b: Pelipper
+|-damage|p1b: Pelipper|80/100
+|move|p1a: Charizard|Weather Ball|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|129/199
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Pelipper|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Pelipper|54/100
+|faint|p1a: Charizard
+|cant|p1b: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Heatran|40/168|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|141/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797967312
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1797967315
+|move|p2a: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p2b: Heatran|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|43/100
+|-unboost|p1a: Archaludon|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p1a: Archaludon|Sitrus Berry|[eat]
+|-heal|p1a: Archaludon|68/100|[from] item: Sitrus Berry
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|83/199
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Heatran|50/168|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|95/199|[from] Grassy Terrain
+|-heal|p1a: Archaludon|74/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797967317
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|move|p2b: Heatran|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|Stockvishy

@@ -1,0 +1,159 @@
+|t:|1797981240
+|gametype|doubles
+|player|p1|Opponent|169|1603
+|player|p2|Stockvishy|266|1699
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797981248
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p1a: Whimsicott
+|turn|1
+|
+|t:|1797981250
+|switch|p1b: Metagross|Metagross, L50|100/100
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Whimsicott|Moonblast|p2b: Indeedee
+|-damage|p2b: Indeedee|108/154
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|upkeep
+|turn|2
+|
+|t:|1797981253
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-damage|p1a: Whimsicott|24/100
+|move|p1a: Whimsicott|Moonblast|p2b: Indeedee
+|-damage|p2b: Indeedee|63/154
+|
+|upkeep
+|turn|3
+|
+|t:|1797981255
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|75/100
+|move|p1b: Metagross|Psychic Fangs|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Metagross|58/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1797981257
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797981260
+|move|p1a: Whimsicott|Protect||[still]
+|-fail|p1a: Whimsicott
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Whimsicott|[spread] 
+|-activate|p1b: Metagross|move: Protect
+|-immune|p1a: Whimsicott
+|move|p2a: Gardevoir|Hyper Voice|p1b: Metagross|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1797981260
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1797981262
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Regidrago|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797981262
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797981264
+|move|p1b: Regidrago|Dragon Energy|p2b: Regidrago|[spread] p2b
+|-immune|p2a: Gardevoir
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Sneasler|Dire Claw|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|
+|upkeep
+|
+|t:|1797981265
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|7
+|
+|t:|1797981268
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797981270
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

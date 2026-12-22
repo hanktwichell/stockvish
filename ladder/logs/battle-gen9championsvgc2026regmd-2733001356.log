@@ -1,0 +1,147 @@
+|t:|1797970165
+|gametype|doubles
+|player|p1|Opponent|1|1706
+|player|p2|Stockvishy|266|1709
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797970173
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797970176
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1797970179
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Sneasler|Poison Jab|p2b: Staraptor
+|-damage|p2b: Staraptor|138/189
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|3/100
+|-unboost|p1a: Sneasler|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797970183
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Sneasler|Poison Jab|p2b: Staraptor
+|-damage|p2b: Staraptor|86/189
+|-status|p2b: Staraptor|psn
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|54/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Power Gem|p1b: Farigiraf
+|-damage|p1b: Farigiraf|18/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|43/100|[from] item: Sitrus Berry
+|
+|-damage|p2b: Staraptor|63/189 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797970186
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-crit|p2a: Glimmora
+|-damage|p2a: Glimmora|4/160
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Farigiraf
+|move|p2a: Glimmora|Sludge Bomb|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-damage|p2b: Staraptor|40/189 psn|[from] psn
+|upkeep
+|
+|t:|1797970186
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-status|p1b: Torkoal|psn
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|5
+|
+|t:|1797970188
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Glimmora|Power Gem|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Staraptor|17/189 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797970190
+|move|p1a: Kingambit|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

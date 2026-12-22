@@ -1,0 +1,182 @@
+|t:|1797964204
+|gametype|doubles
+|player|p1|Opponent|1|1607
+|player|p2|Stockvishy|266|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797964208
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|1
+|
+|t:|1797964211
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Incineroar|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|188/207
+|move|p1a: Basculegion|Liquidation|p2b: Sneasler
+|-damage|p2b: Sneasler|83/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|72/187|[from] Sandstorm
+|-damage|p1a: Basculegion|93/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|176/207|[from] Sandstorm
+|-damage|p1b: Incineroar|94/100|[from] Sandstorm
+|-heal|p2b: Sneasler|83/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|188/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797964214
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|42/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Rillaboom|166/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|72/187|[from] Sandstorm
+|-damage|p1a: Basculegion|93/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|154/207|[from] Sandstorm
+|-heal|p2b: Sneasler|83/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|166/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964214
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1797964269
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|1/187
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Froslass|Blizzard|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|22/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964272
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|4
+|
+|t:|1797964274
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Iron Head|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|85/100
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1a: Basculegion|Liquidation|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|33/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|1/100|[from] Sandstorm
+|-damage|p1b: Incineroar|79/100|[from] Sandstorm
+|-heal|p2a: Tyranitar|44/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|85/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797964276
+|move|p1b: Incineroar|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|172/187
+|move|p1a: Basculegion|Aqua Jet|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|cant|p2b: Excadrill|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|1/100|[from] Sandstorm
+|-damage|p1b: Incineroar|79/100|[from] Sandstorm
+|-heal|p2b: Excadrill|183/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|85/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797964278
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Excadrill|Rock Slide|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Froslass|70/100
+|-damage|p1b: Incineroar|60/100
+|move|p1b: Incineroar|Flare Blitz|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1b: Incineroar|31/100|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|55/100|[from] item: Sitrus Berry
+|
+|win|Opponent

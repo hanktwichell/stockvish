@@ -1,0 +1,157 @@
+|t:|1797975822
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1571
+|player|p2|Stockvishy|266|1825
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797975834
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797975846
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1b: Dragapult|Dragon Darts|p2a: Dragapult
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797975858
+|move|p2b: Garchomp|Dragon Pulse|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Sneasler
+|-status|p1a: Sneasler|brn
+|move|p1a: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|120/183
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-damage|p1a: Sneasler|93/100 brn|[from] brn
+|upkeep
+|
+|t:|1797975861
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1797975883
+|move|p1a: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|60/183
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Kingambit
+|-status|p1b: Kingambit|brn
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|53/165
+|
+|-damage|p1b: Kingambit|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797975895
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797975907
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|44/100
+|move|p1a: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|
+|-damage|p1b: Kingambit|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1797975909
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1797975930
+|move|p1b: Kingambit|Sucker Punch|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p1a: Basculegion|Last Respects|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-damage|p2b: Incineroar|39/172
+|move|p2b: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-damage|p1b: Kingambit|82/100 brn|[from] brn
+|upkeep
+|
+|t:|1797975930
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|6
+|
+|t:|1797975953
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-damage|p1b: Kingambit|76/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797975964
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

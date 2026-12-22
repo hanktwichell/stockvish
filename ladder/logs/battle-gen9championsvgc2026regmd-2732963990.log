@@ -1,0 +1,122 @@
+|t:|1797965014
+|gametype|doubles
+|player|p1|Opponent|1|1643
+|player|p2|Stockvishy|266|1612
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797965017
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797965020
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Kingambit|[miss]
+|-miss|p2b: Dragapult|p1b: Kingambit
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797965022
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797965024
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p1a: Indeedee|Psyshock|p2a: Floette
+|-damage|p2a: Floette|106/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|30/100
+|-damage|p1b: Kingambit|24/100
+|
+|upkeep
+|
+|t:|1797965026
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1797965029
+|move|p2b: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|18/100
+|cant|p1b: Kingambit|flinch
+|move|p1a: Indeedee|Psyshock|p2a: Floette
+|-damage|p2a: Floette|61/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Kingambit
+|
+|-heal|p2a: Floette|71/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797965029
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1797965031
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|54/100
+|-damage|p2b: Rillaboom|181/204|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Staraptor
+|
+|win|Stockvishy

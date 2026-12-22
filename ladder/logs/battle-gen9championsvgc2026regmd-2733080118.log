@@ -1,0 +1,158 @@
+|t:|1797981624
+|gametype|doubles
+|player|p1|Opponent|265|1587
+|player|p2|Stockvishy|266|1768
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797981667
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|1
+|
+|t:|1797981686
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2a: Sneasler|Fake Out|p1a: Milotic
+|-damage|p1a: Milotic|88/100
+|move|p2b: Gengar|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|14/100
+|move|p1b: Gholdengo|Shadow Ball|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1b: Gholdengo|4/100|[from] item: Life Orb
+|cant|p1a: Milotic|flinch
+|
+|upkeep
+|
+|t:|1797981688
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1797981707
+|move|p2a: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|36/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|61/100|[from] item: Sitrus Berry
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Gholdengo|Make It Rain|p2b: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Sneasler|77/187
+|-damage|p2b: Regidrago|162/275
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p1a: Milotic|Scald|p2a: Sneasler
+|-damage|p2a: Sneasler|17/187
+|move|p2b: Regidrago|Dragon Energy|p1a: Milotic
+|-damage|p1a: Milotic|3/100
+|-damage|p2b: Regidrago|135/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797981708
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|3
+|
+|t:|1797981733
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Excadrill|Rock Slide|p2a: Sneasler|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Regidrago|move: Protect
+|move|p1a: Milotic|Icy Wind|p2b: Regidrago|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797981753
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|upkeep
+|
+|t:|1797981753
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|5
+|
+|t:|1797981766
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Excadrill|Rock Slide|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Indeedee|110/154
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Indeedee|101/154|[from] Sandstorm
+|upkeep
+|
+|t:|1797981766
+|switch|p2a: Regidrago|Regidrago, L50|135/275
+|turn|6
+|
+|t:|1797981777
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Excadrill|Rock Slide|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Indeedee|63/154
+|move|p1a: Tyranitar|Knock Off|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Tyranitar|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-enditem|p2b: Indeedee|Rocky Helmet|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Indeedee
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|118/275|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1797981783
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Opponent

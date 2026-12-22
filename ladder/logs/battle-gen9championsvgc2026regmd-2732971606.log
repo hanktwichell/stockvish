@@ -1,0 +1,162 @@
+|t:|1797966070
+|gametype|doubles
+|player|p1|Opponent|1|1641
+|player|p2|Stockvishy|266|1613
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797966073
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1797966075
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|161/168
+|move|p1a: Dragapult|Draco Meteor|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-unboost|p1a: Dragapult|spa|2
+|faint|p2a: Dragonite
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Raichu
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797966077
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|turn|2
+|
+|t:|1797966079
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|57/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Milotic|Scald|p1b: Farigiraf
+|-damage|p1b: Farigiraf|20/100y
+|-status|p1b: Farigiraf|brn
+|move|p1b: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Farigiraf|26/100 brn|[from] Grassy Terrain
+|-damage|p1b: Farigiraf|20/100y brn|[from] brn
+|upkeep
+|
+|t:|1797966080
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|3
+|
+|t:|1797966082
+|switch|p1a: Dragapult|Dragapult, L50, F|90/100
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Milotic|Ice Beam|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|27/100
+|move|p1b: Farigiraf|Thunderbolt|p2b: Indeedee
+|-damage|p2b: Indeedee|137/177
+|
+|-damage|p1b: Farigiraf|14/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797966084
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Dragapult|Draco Meteor|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-unboost|p1a: Dragapult|spa|2
+|faint|p2b: Indeedee
+|-damage|p1a: Dragapult|17/100|[from] item: Life Orb
+|
+|-damage|p1b: Farigiraf|7/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797966086
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Milotic
+|-status|p2a: Milotic|brn
+|move|p2a: Milotic|Icy Wind|p1a: Dragapult|[spread] p1a,p1b
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1a: Dragapult
+|faint|p1b: Farigiraf
+|
+|-damage|p2a: Milotic|190/202 brn|[from] brn
+|upkeep
+|
+|t:|1797966086
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1797966089
+|move|p1a: Rillaboom|Grassy Glide|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|20/202 brn
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|70/202 brn|[from] item: Sitrus Berry
+|move|p2a: Milotic|Ice Beam|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|43/100
+|-status|p1a: Rillaboom|frz
+|
+|-heal|p1a: Rillaboom|49/100 frz|[from] Grassy Terrain
+|-heal|p2a: Milotic|82/202 brn|[from] Grassy Terrain
+|-damage|p2a: Milotic|70/202 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797966091
+|cant|p1a: Rillaboom|frz
+|move|p2a: Milotic|Ice Beam|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

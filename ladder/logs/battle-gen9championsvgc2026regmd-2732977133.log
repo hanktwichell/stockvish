@@ -1,0 +1,182 @@
+|t:|1797966811
+|gametype|doubles
+|player|p1|Opponent|265|1656
+|player|p2|Stockvishy|266|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797966853
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797966871
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|53/100
+|-damage|p2b: Basculegion|168/197|[from] Recoil
+|move|p2a: Froslass|Blizzard|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Milotic|88/100
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Milotic|Scald|p2a: Froslass
+|-damage|p2a: Froslass|126/177
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797966871
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Milotic|100/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|2
+|
+|t:|1797966887
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Froslass|Blizzard|p1b: Sinistcha|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1a: Milotic|87/100
+|-damage|p1b: Sinistcha|23/100
+|move|p1a: Milotic|Scald|p2a: Froslass
+|-damage|p2a: Froslass|69/177
+|-status|p2a: Froslass|brn
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Froslass|26/177 brn
+|-heal|p1b: Sinistcha|36/100|[from] drain|[of] p2a: Froslass
+|-damage|p2b: Kingambit|191/207
+|-heal|p1b: Sinistcha|40/100|[from] drain|[of] p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Froslass|15/177 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797966904
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|move|p2a: Froslass|Blizzard|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|74/100
+|-damage|p1b: Excadrill|49/100
+|move|p1a: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|148/207
+|-status|p2b: Kingambit|brn
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|52/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Froslass|4/177 brn|[from] brn
+|-damage|p2b: Kingambit|136/207 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797966919
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Froslass|Blizzard|p1b: Excadrill|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|40/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|64/100|[from] item: Sitrus Berry
+|move|p1a: Milotic|Scald|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|166/199
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|15/177 brn|[from] Grassy Terrain
+|-heal|p1b: Excadrill|55/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|178/199|[from] Grassy Terrain
+|-heal|p1a: Milotic|70/100|[from] Grassy Terrain
+|-damage|p2a: Froslass|4/177 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797966933
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2b: Rillaboom|Fake Out|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|44/100
+|move|p2a: Froslass|Blizzard|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|57/100
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Milotic|Icy Wind|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Rillaboom|130/199
+|-unboost|p2b: Rillaboom|spe|1
+|faint|p2a: Froslass
+|
+|-weather|none
+|-heal|p1a: Milotic|63/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|142/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797966935
+|switch|p2a: Basculegion|Basculegion, L50, M|168/197
+|switch|p1b: Sinistcha|Sinistcha, L50|40/100
+|-heal|p1a: Milotic|88/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|6
+|
+|t:|1797966946
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p2a: Basculegion|Last Respects|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|
+|-heal|p2a: Basculegion|180/197|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|46/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|154/199|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797966952
+|switch|p2b: Kingambit|Kingambit, L50, M|136/207 brn
+|move|p2a: Basculegion|Last Respects|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|
+|win|Stockvishy

@@ -1,0 +1,91 @@
+|t:|1797969674
+|gametype|doubles
+|player|p1|Stockvishy|266|1550
+|player|p2|Opponent|169|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1797969683
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p2b: Sneasler
+|turn|1
+|
+|t:|1797969687
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Regidrago|Dragon Energy|p1b: Indeedee|[spread] p1b
+|-immune|p1a: Gardevoir
+|-damage|p1b: Indeedee|49/154
+|move|p2b: Sneasler|Rock Slide|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|131/171
+|-damage|p1b: Indeedee|10/154
+|cant|p1a: Gardevoir|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797969691
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Regidrago|Dragon Energy|p1b: Indeedee|[spread] p1b
+|-immune|p1a: Gardevoir
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2b: Sneasler|Dire Claw|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1797969693
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|3
+|
+|t:|1797969695
+|move|p1b: Incineroar|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Psychic Terrain
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p2a: Regidrago|Dragon Energy|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Opponent

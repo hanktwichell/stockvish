@@ -1,0 +1,124 @@
+|t:|1797966582
+|gametype|doubles
+|player|p1|Opponent|emmet|1415
+|player|p2|Stockvishy|266|1637
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797966600
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|1
+|
+|t:|1797966607
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Garchomp|Dragon Claw|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|17/275
+|move|p2b: Gengar|Icy Wind|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|25/100
+|-damage|p1b: Raichu|75/100
+|-unboost|p1a: Garchomp|spe|1
+|-unboost|p1b: Raichu|spe|1
+|move|p1b: Raichu|Zap Cannon|p2b: Gengar
+|-crit|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Regidrago|Dragon Energy|p1b: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|11/100
+|-damage|p1b: Raichu|67/100
+|-damage|p2a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1797966610
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1797966622
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Raichu|91/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|55/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1797966634
+|switch|p1b: Garchomp|Garchomp, L50, M|11/100
+|turn|3
+|
+|t:|1797966639
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|71/100
+|-status|p1a: Sinistcha|par
+|-damage|p2b: Sneasler|156/187|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|4/187
+|move|p2a: Incineroar|Flare Blitz|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p2a: Incineroar|144/172|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p1a: Sinistcha
+|-damage|p2a: Incineroar|102/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1797966645
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|91/100
+|turn|4
+|
+|t:|1797966648
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

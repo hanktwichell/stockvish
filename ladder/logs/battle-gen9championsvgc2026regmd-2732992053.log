@@ -1,0 +1,185 @@
+|t:|1797968852
+|gametype|doubles
+|player|p1|Opponent|170|1384
+|player|p2|Stockvishy|266|1524
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797968857
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|1
+|
+|t:|1797968867
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Basculegion|Flip Turn|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-damage|p1b: Grimmsnarl|64/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797968879
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Basculegion|Flip Turn|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|67/100
+|
+|t:|1797968881
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207|[from] Flip Turn
+|move|p1a: Charizard|Weather Ball|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|47/100
+|-damage|p1b: Grimmsnarl|29/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797968883
+|switch|p2b: Froslass|Froslass, L50, F|177/177
+|turn|3
+|
+|t:|1797968892
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Heatran
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2a: Heatran|spa|1
+|
+|t:|1797968904
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100|[from] Parting Shot
+|move|p2b: Froslass|Blizzard|p1b: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Charizard|20/100r
+|-damage|p1b: Archaludon|79/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Charizard|Heat Wave|p2a: Heatran|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|19/177
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|7/100
+|-damage|p1b: Archaludon|54/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|60/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797968914
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|36/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|42/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797968926
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Froslass|Blizzard|p1b: Archaludon|[spread] p1a
+|-miss|p2b: Froslass|p1b: Archaludon
+|-damage|p1a: Pelipper|63/100
+|move|p2a: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|14/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|20/100y|[from] item: Leftovers
+|upkeep
+|
+|t:|1797968926
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|6
+|
+|t:|1797968938
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Pelipper
+|-damage|p1a: Pelipper|13/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|38/100|[from] item: Sitrus Berry
+|move|p2a: Heatran|Earth Power|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p1a: Pelipper|Weather Ball|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-crit|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|26/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797968944
+|move|p2b: Basculegion|Last Respects|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

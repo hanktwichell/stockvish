@@ -44,7 +44,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player, plus a **daily puzzle** with a streak.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
-- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
+- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses its model of human play for the opponent's likely picks, and quick games against those for yours: 58.1% against the engine's own preview over 480 games ([BENCHMARKS.md](BENCHMARKS.md#team-preview-which-four-to-bring)). So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
 - **UI pass:** a one-row top bar, recommendation callouts, sprite chips in pick tables, a sticky board action bar, compact bench cards, HP-coloured sliders, board keyboard shortcuts, sprite strips for opposing teams in the finder and Test my team, and no sideways scrolling on phones ([DESIGN.md](DESIGN.md#layout-and-ui-conventions)).
 - **Finish my team:** the Team Finder keeps the Pokémon you pick from your pasted team, with your exact sets, and fills the other places. Any number of fixed Pokémon now gives several different teams (two or more used to give one), and the results say how far luck alone can move a win rate.
 - **Surer, faster team ranking:** finalists race, so the leading teams get most of the games, and each win rate shows its margin of luck.
@@ -67,13 +67,17 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
 5. **Closed-sheet follow-ups.**
    - Refresh the teams as the regulation moves: the Engine project's `tools/logs/refresh_meta.sh`, then `npx tsx scripts/fetch-teams.ts` and rebuild the site.
-   - Team preview with the engine still uses its own guesses. Try the four drawn teams there too.
    - Collect teams for Reg M-C (its lists are here; its open-sheet ladder battles aren't).
    - Stat points aren't on any sheet. Damage and turn order during the game say something about them; the Engine's ladder player already infers them.
-6. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
-7. **Player review follow-ups.**
+6. **Team preview follow-ups.**
+   - Use it for the built-in engine as well, which still solves its own damage-and-speed table.
+   - Count your own logged games: how this opponent really leads should weigh on their likely picks.
+   - Best-of-three: after game 1 people change their picks, and what they showed is known.
+   - Tried and dropped: four drawn teams for the engine's preview search (0.9 points for four times the wait, within the noise).
+7. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
+8. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
-8. **Team Finder follow-ups.**
+9. **Team Finder follow-ups.**
    - Done: games on Tyranitar's battles, and real tournament records in every comparison.
    - Propose changes by the tournament ratings and the games so far, instead of drawing newcomers by usage alone.
    - After new events: `npx tsx scripts/fetch-lists.ts`, `npx tsx scripts/tune-sets.ts` (about 15 minutes a regulation), then rebuild the site.

@@ -1068,6 +1068,42 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **v1.3.2 against v1.3.1: 219-181 over 400 games, 54.75% [49.9, 59.6], about +33 Elo [-1, +67].** Both exactly
+  as they run on the ladder (closed sheets, 2 s a move, `greedy`, each learning the other in its own memory), our own 11
+  teams, sides and teams swapped in pairs, our teams taken out of v1.3.2's team file. Two independent halves: 112-88 and
+  107-93. No fallback, rejection, timeout or crash in 7,499 decisions. The number of games was set at 400 before the
+  start. The interval just touches even, so this alone doesn't prove it; each part was also measured better on real
+  ladder replies. What the match can't show: the opponent here is another engine with 11 teams, not the ladder.
+  - **Spec**: `eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5:op:hb:tp`,
+    models as in v1.3.1. The memory must be rebuilt with the current `opp_memory.js` (`op` and `hb` read what it adds).
+    Preview takes 8 s instead of 2.4; every other decision 2 s as before. **The owner said yes (Dec 22), the 8 s preview
+    included: it starts on the best six combos after v1.3.1's 1,600-game qualifier.** Code: 059d7bc3.
+  - The memory rebuild, tried on all 7,502 ladder games: 2 min 18 s, 3.4 MB, 4,414 of the 4,459 recent games kept have
+    their turn 1 and 2. It needs the ladder client's own files (opponent, side, result, log in one); the published
+    `ladder/games/*.json` have no log in them and give "0 games".
+- Dec 22, **the preview for v1.3.2 is settled: `pv=8000:t1=0.6/0.8:mw=0.9/4`.** A last run on 571 fresh previews, scored
+  as before (what the opponent really brought, then played out):
+  - 8 s with the turn-1 look and the weighted memory against v1.3.1's preview: +4.8 points [+1.5, +8.0]; with the 500
+    previews of the run before, **+5.8 [+3.5, +8.2]**.
+  - Weighted against flat memory, both with the look: -0.3 [-3.0, +2.4] here, +6.0 [+3.1, +9.0] before, +2.7
+    [+0.7, +4.7] together. The first run overstated it; it stays in, as the likelier of the two.
+  - Most of these opponents are regulars (463 of 571 previews had their six met 10 times or more). Of the 62 with a six
+    met twice or less the gain can't be told: -0.8 [-11, +9].
+- Dec 22, **a closed team's sets guessed from whole real teams** (`tp`, `harness/team_prior.js`, `data/teams_md.json`;
+  off by default). The App project's finding: a set depends on its teammates, so a team counts e^2.5 times as much for
+  each Pokémon more it shares with the one we face (their 10,671 Reg M-D teams, the newest of Dec 20). `infer.js` starts
+  its beliefs from them (90%, usage stats the rest) and keeps what goes together: the nature with the item, whole move
+  sets, and a revealed move now makes the items and Megas of the sets that have it likelier.
+  - On our ladder games of Dec 21-22, each opposing six once (418), what they went on to show was given these chances
+    at turn 1: item 0.60 before, 0.70 now (log loss 0.959 to 0.685); moves 0.75 to 0.81 (0.480 to 0.406). Sixes in the
+    file (30% of them) gain most (item 0.61 to 0.78), new ones less (0.59 to 0.66). At turns 3 and 5 the gain is as big.
+  - Does it win more? v1.3.1 against itself with `tp`, 600 closed-sheet games with real ladder teams, 70% of them taken
+    out of the file, 1 s a move: **317-283, 52.8% [48.8, 56.8]**. Not proof by itself, but it fits the App's own 53.1%
+    of 414 [49.3, 57.2], and the rule set beforehand was to keep it if it won or did no harm. It goes into v1.3.2.
+- Dec 22, **a move sealed by Imprison is asked of the engine again** (`hiddenRejection`, `harness/lib/choices.js`). On our
+  right-hand Pokémon Showdown only shows the seal by rejecting the choice, as with a hidden trap; the player took that
+  for a fault and let the fallback choose. It also made the harness's fault test fail about once in 50 runs. It never
+  came up in 6,746 ladder games (four hidden traps did), so no result is affected. In v1.3.2.
 - Dec 22, **the turn-1 memory stays out of the preview (`op`, not `op=2`).** Over all 2,968 first turns, does preview's
   turn-1 look at the leads really played know what they were worth against the real replies (judged by playouts)?
   Correlation without the openings 0.523, with them 0.513 (difference -0.010 [-0.022, +0.003]); against a six met five
@@ -1114,6 +1150,8 @@ See the log at the end of this file.
     +3.2]**, by quarters of the games +2.5, +2.0, +2.7 and +3.1, each beyond its error, with fewer attacks into Protects
     (17.7% against 21.5%). That is one turn's gain, once a game. The refit human model, the last thing to predict moves
     better, gained nothing in the same test over all turns.
+  - With the openings in, how far turn 1 trusts the prediction hardly matters: human weight 0.72 (where `ad` starts it)
+    against 0.9 +0.0 points [-0.6, +0.6], 0.97 +0.1 [-0.3, +0.6]. The weight stays as it is.
   - Remembering both Pokémon's acts as a pair adds nothing over each one's (joint log loss 2.66 against 2.68).
   - **Turn 2** repeats less, and later turns hardly (`hb`, `human::Habits`, `opp_memory.js`'s `habits`; off by default). The memory keeps what
     each Pokémon chose from turn 2 on, and turn 2's acts with the leads. A move's probability is multiplied by how much

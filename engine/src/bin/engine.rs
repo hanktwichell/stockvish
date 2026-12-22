@@ -33,7 +33,7 @@ struct BringPrior {
 
 /// The model that plays, Stockvish Dragonite v1.x, as the ladder counts its versions (the crate's own version stays put: other
 /// builds lock it).
-const VERSION: &str = "1.3.1";
+const VERSION: &str = "1.3.2";
 
 /// `$VGC_BRING=1`, closed sheets: each unrevealed opponent entry's chance of having been brought, from the preview
 /// model's distribution over the opponent's picks given which entries have been seen (in place of a uniform

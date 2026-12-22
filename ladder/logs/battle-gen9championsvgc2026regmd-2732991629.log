@@ -1,0 +1,165 @@
+|t:|1797968790
+|gametype|doubles
+|player|p1|Opponent|1|1614
+|player|p2|Stockvishy|266|1560
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797968793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797968795
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Charizard|Weather Ball|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|77/197
+|move|p1a: Glimmora|Power Gem|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797968797
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Glimmora|50/100g
+|move|p1a: Glimmora|Power Gem|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|7/177
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797968800
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|72/100
+|-damage|p2b: Basculegion|59/197|[from] Recoil
+|move|p2a: Froslass|Blizzard|p1a: Glimmora|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|54/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797968804
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Kingambit|44/100|[from] item: Life Orb
+|move|p2a: Froslass|Blizzard|p1a: Glimmora|[spread] 
+|-miss|p2a: Froslass|p1a: Glimmora
+|-miss|p2a: Froslass|p1b: Kingambit
+|move|p1a: Glimmora|Power Gem|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797968806
+|switch|p2a: Heatran|Heatran, L50, F|168/168
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797968808
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p2a: Heatran|Heat Wave|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1797968808
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|6
+|
+|t:|1797968810
+|move|p1b: Kingambit|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|81/168
+|-damage|p1b: Kingambit|34/100|[from] item: Life Orb
+|move|p2b: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|38/100
+|move|p1a: Charizard|Heat Wave|p2a: Heatran|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|7/207
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Charizard
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797968810
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|7
+|
+|t:|1797968813
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|59/100
+|-damage|p2b: Kingambit|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p2b: Kingambit
+|move|p1a: Garchomp|Earthquake|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent

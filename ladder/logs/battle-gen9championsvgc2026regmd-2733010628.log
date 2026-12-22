@@ -1,0 +1,175 @@
+|t:|1797971493
+|gametype|doubles
+|player|p1|Opponent|265|1547
+|player|p2|Stockvishy|266|1752
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797971501
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Competitive|Trace|[from] ability: Trace|[of] p1b: Milotic
+|turn|1
+|
+|t:|1797971515
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Excadrill|Iron Head|p2b: Indeedee
+|-damage|p2b: Indeedee|66/154
+|-damage|p1a: Excadrill|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Expanding Force|p1a: Excadrill|[spread] p1a
+|-immune|p1b: Tyranitar
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|37/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Gardevoir|161/171|[from] Sandstorm
+|-damage|p2b: Indeedee|57/154|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797971531
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Excadrill|Iron Head|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Excadrill|20/100y|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p1b: Tyranitar|Rock Slide|p2a: Gardevoir
+|-damage|p2a: Gardevoir|73/171
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Gardevoir|63/171|[from] Sandstorm
+|upkeep
+|
+|t:|1797971533
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797971549
+|move|p2b: Regidrago|Dragon Energy|p1a: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|-damage|p1b: Tyranitar|40/100
+|faint|p1a: Excadrill
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Hyper Voice|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Regidrago|231/275|[from] Sandstorm
+|-damage|p2a: Gardevoir|53/171|[from] Sandstorm
+|upkeep
+|
+|t:|1797971550
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1797971563
+|move|p2b: Regidrago|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|36/100
+|-damage|p2b: Regidrago|204/275|[from] item: Life Orb
+|move|p1b: Milotic|Ice Beam|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|114/275
+|move|p2a: Gardevoir|Expanding Force|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|4/100
+|-damage|p1b: Milotic|51/100
+|move|p1a: Gholdengo|Make It Rain|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Gardevoir
+|faint|p2b: Regidrago
+|-damage|p1a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|46/100|[from] Sandstorm
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|70/100|[from] item: Sitrus Berry
+|upkeep
+|
+|t:|1797971565
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|5
+|
+|t:|1797971570
+|move|p1b: Milotic|Scald|p2a: Sneasler
+|-damage|p2a: Sneasler|124/187
+|move|p2a: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|18/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797971576
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Milotic|Scald|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1797971580
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797971584
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Stockvishy

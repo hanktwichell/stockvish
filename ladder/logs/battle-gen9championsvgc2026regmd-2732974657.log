@@ -1,0 +1,158 @@
+|t:|1797966477
+|gametype|doubles
+|player|p1|Stockvishy|266|1621
+|player|p2|Opponent|265|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797966483
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Garchomp|atk|1
+|turn|1
+|
+|t:|1797966506
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Garchomp|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|40/100
+|move|p1a: Dragapult|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-crit|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1a: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|69/183
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|upkeep
+|
+|t:|1797966507
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|turn|2
+|
+|t:|1797966524
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Staraptor
+|-status|p2a: Staraptor|brn
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2b: Milotic|Ice Beam|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|53/165
+|
+|-damage|p2a: Staraptor|94/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797966542
+|move|p1b: Garchomp|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|62/100 brn
+|move|p1a: Dragapult|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|10/100 brn
+|-unboost|p1a: Dragapult|spa|2
+|-damage|p1a: Dragapult|37/165|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|9/183
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Icy Wind|p1a: Dragapult|[spread] p1a,p1b
+|-supereffective|p1a: Dragapult|1
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Dragapult|0 fnt
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1a: Dragapult
+|faint|p1b: Garchomp
+|
+|-damage|p2a: Staraptor|4/100 brn|[from] brn
+|upkeep
+|
+|t:|1797966544
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797966558
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Rillaboom|Wood Hammer|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2a: Excadrill|6/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797966575
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Excadrill
+|move|p1b: Rillaboom|Wood Hammer|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|
+|t:|1797966576
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|4/100 brn
+|turn|6
+|
+|t:|1797966587
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1b: Rillaboom|137/204|[from] Recoil
+|
+|-heal|p1b: Rillaboom|149/204|[from] Grassy Terrain
+|-damage|p2a: Staraptor|0 fnt|[from] brn
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

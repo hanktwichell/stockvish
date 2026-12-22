@@ -76,6 +76,11 @@ async function waitForServer() {
     assert.match(lead, /Bring .+ \+ .+ lead .+ back/i, `preview recommends a bring and a lead: ${lead}`);
     assert.equal(await page.locator('#preview-results .callout-pick .pk').count(), 4, 'the callout shows all four brought');
     assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
+    if (previewEngine === 'Rust') {
+      const card = await page.locator('#preview-results .result-grid').innerText();
+      assert.match(card, /From [\d,]+ quick games/, 'your picks come from quick games');
+      assert.match(card, /model of human play/, "and the opponent's from how people pick");
+    }
     console.log(`  preview [${previewEngine}]: ${lead}`);
     // Game plan: one row per opposing Pokémon, with the bring and the speed order.
     await page.click('#plan-btn');
