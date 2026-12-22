@@ -229,7 +229,18 @@ function results(games) {
       out.push('');
     });
   }
-  for (const pv of VERSIONS.filter(v => v.kind === 'pilots' || v.pilots)) { const pg = games.filter(g => g.version === pv.version);
+  // a shuffled set of combos (the qualifier): ranked by performance rating, the rating at which the expected wins equal the actual ones
+  for (const v of VERSIONS.filter(v => v.combos)) {
+    const rows = v.combos.map(c => { const xs = games.filter(g => g.version === v.version && g.us.team === c.team && g.arm === c.arm), r = xs.filter(g => g.them.rating != null && (g.result === 'win' || g.result === 'loss'));
+      const w = r.filter(g => g.result === 'win').length, p = x => r.map(g => 1 / (1 + 10 ** ((g.them.rating - x) / 400)));
+      let lo = 0, hi = 4000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (p(m).reduce((a, x) => a + x, 0) < w) lo = m; else hi = m; }
+      const perf = w && w < r.length ? {r: Math.round(lo), se: Math.round(400 / Math.LN10 / Math.sqrt(p(lo).reduce((a, x) => a + x * (1 - x), 0)))} : null;
+      return {...c, perf, n: xs.length, w: xs.filter(g => g.result === 'win').length, l: xs.filter(g => g.result === 'loss').length}; }).sort((a, b) => (b.perf ? b.perf.r : -1) - (a.perf ? a.perf.r : -1));
+    out.push(`## ${v.label || 'Stockvish Dragonite v' + v.version}`, '', `${v.combos.length} team and play style pairs, shuffled together, ${v.target.perCell} games each.${v.keep ? ` The best ${v.keep} go on.` : ''} Performance is the rating at which a pair's expected wins against the opponents it met equal its actual wins; ± is one standard error.`, '');
+    out.push('| # | Team | Style | Version | Performance | Record | Games |', '|---|---|---|---|---|---|---|');
+    rows.forEach((c, i) => out.push(`| ${i + 1} | ${c.team} | ${c.arm} | v${v.version} | ${c.perf ? `${c.perf.r} ±${c.perf.se}` : '–'} | ${c.w}-${c.l} | ${c.n}/${v.target.perCell} |`));
+    out.push(''); }
+  for (const pv of VERSIONS.filter(v => (v.kind === 'pilots' || v.pilots) && !v.combos)) { const pg = games.filter(g => g.version === pv.version);
     if (pg.length || pv.circuit) {
       const played = [...new Set(pg.map(g => g.us.team))].sort();
       const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played;
