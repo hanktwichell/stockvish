@@ -1007,4 +1007,15 @@ See the log at the end of this file.
     greedy playouts'. The Gardevoir + Talonflame six is one player, met 18 times in v1.3: the engine knew the lead.
   - It also means our ladder record is against a few people who know the bot, not against the ladder at large.
   - `previeweval` (new) scores preview settings against what opponents really brought: real previews from the ladder,
-    each setting's pick played out against their real four. Running.
+    each setting's pick played out against their real four. 400 of v1.3's previews, `--judge quick --k 12`, against
+    preview with no history (`h=0`, 0.4850):
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | history (`h=1`, as live) | 0.4962 | +0.0112 [-0.0096, +0.0321] |
+    | history, turn-1 look, the same 2.4 s | 0.4800 | -0.0050 [-0.0299, +0.0199] |
+    | history, turn-1 look for 80% of 8 s | **0.5302** | **+0.0452 [+0.0222, +0.0682]** |
+
+    To be confirmed before it means anything: the judge plays turn 1 by the same small matrix game the look uses, and
+    the last setting also has more time. Running on 500 fresh previews with the search as judge and 8 s without the look
+    as a control.
