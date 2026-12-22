@@ -1,4 +1,10 @@
-# The engine: how it plays, how to run it, how strong it is
+# Stockvish Dragonite: how it plays, how to run it, how strong it is
+
+**Names (the owner, Dec 22, 2026).** Stockvish is the engine, and each model that plays has a name of its own. This
+folder's is **Stockvish Dragonite v1.x**: the search with its settings, value network and human model, frozen under
+one number. The numbers are the same as before: Stockvish Dragonite v1.3 is on the ladder, v1.3.1 is the candidate,
+and "v1.0" to "v1.3" below are Dragonite's. The new engine rebuild, another session's, is **Stockvish Tyranitar
+vX.Y**. (In the team lists, Dragonite and Tyranitar are the Pokémon.)
 
 Agent 1's part (`src/`, `tools/`). The interfaces are in `docs/ARCHITECTURE.md`; agent 2's harness in
 `docs/agent2/STATUS.md`; the simulator's agreement with Showdown in `docs/SIM_FIDELITY.md`.
@@ -917,3 +923,48 @@ See the log at the end of this file.
   `position.rs` locks a Choice item's user to it. With both, the gap is gone: Protect against attack +0.2 points
   [-0.3, +0.9] for us, -0.0 [-0.5, +0.5] for them, and the same for switches. Next: the value net and the human model
   (whose `repeat_move` input was always 0 in training) refit on re-ingested records, then judged against real replies.
+- Dec 21, **team preview can't see Tailwind, but showing it doesn't win games (yet)** (a lead from the Teams agent). The two-Mega team is 1-12 against Mega
+  Gardevoir + Talonflame leads, all one repeat opponent, who led that pair in all 14 v1.3 games. Gale Wings Tailwind,
+  then Hyper Voice takes Dragapult and Mega Garchomp-Z before they move; the engine led those two into it six times.
+  The search isn't at fault: in five of those games it has the opponent at 93-99% at turn 1. Preview is. It scores
+  each pairing with greedy playouts of 3 turns, and the greedy player gives every status move 0.05, so there is no
+  Tailwind, Trick Room, Protect or redirection in it (nor can the opponent memory help: it changes how likely a lead
+  is, not what it's worth).
+  - `leadcheck` (new) scores estimates of a pairing against games played to the end from it (`search:20` on both
+    sides). Our two-Mega team into that lead pair, 55 random pairings of fours: truth 0.38, preview's playouts 0.51
+    (correlation 0.41), a short turn-1 search 0.45 (0.65). Dragapult + Garchomp: truth 0.00, preview 0.56 (2
+    pairings); Floette + Rillaboom: 0.67 and 0.39 (5).
+  - Random pairings of our 11 ladder teams (69): preview's playouts correlate 0.26 with the truth, the turn-1 search
+    0.45 (+0.20 [-0.06, +0.43], not settled). `player::quick_value`, the turn's matrix game over reduced candidates,
+    costs about a tenth of that search; a bigger sample with it is running. If it holds, the plan is a second stage
+    in `preview_search`: the likely cells re-scored with it, judged in games against v1.3's preview.
+  - **Built, and it doesn't pay.** `$VGC_PREVIEW_T1=W[/SHARE]` (player spec `t1=`): the last SHARE of preview's time
+    re-scores the pairings that matter with `quick_value`, W of the value theirs. Against the Gardevoir + Talonflame
+    six it stops leading Dragapult + Garchomp (v1.3's preview: 91% and 21% of the mix in two runs; with the look, not
+    once in four). Over 38 teams (ours and 27 tournament lists), against an opponent who previews as people do
+    (`search:20:hp=0.9:max`, `p=2400`, 800 games each, same teams and seeds):
+
+    | Preview | Score against `pv=h` |
+    |---|---|
+    | v1.3's | 0.610 [0.576, 0.643] |
+    | `t1=0.5/0.6` | 0.598 [0.563, 0.631] |
+    | `t1=0.8/0.6` | 0.598 [0.563, 0.631] |
+
+    So it stays off. A better guess at single pairings didn't make better picks across teams: one reason may be that
+    the looks take 60% of the time from the playouts, on a loaded machine. Untested: more preview time, and the look
+    only against a repeat opponent whose lead we know.
+- Dec 22, **the models refit on the corrected records** (last move, Choice lock, Unburden; `vnet_v131.json`,
+  `human_policy_v131.json`; the v1.3 recipes, the human model with 80% of 3,883 ladder games).
+  - Human model, on opponents' choices in 401 held-out v1.3 ladder games: log loss 1.5306 against v1.3's 1.5916, a
+    slot's move 41.7% against 37.6%, both slots' 22.0% against 17.8%. On held-out Reg M-D Bo3 games: 1.6326 against
+    1.6699, 38.3% against 36.4%. The largest step the human model has made; earlier refits moved the log loss by
+    0.02. Two things changed at once: `repeat_move` now has data, and there are 3,100 ladder games in the fit instead
+    of 1,132. Better prediction hasn't always played better, so the match below decides.
+  - Value net: 0.4459 against 0.4482 on the corrected Reg M-D test (2,564 positions): the same, within noise.
+- Dec 22, **v1.3.1's candidate against v1.3** (the record fixes, the desktop project's two patches and both refit
+  models; the ladder player, closed sheets, 600 ms a move, our 11 ladder teams, Showdown's sim): 313-287, 52.2%
+  [48.2, 56.1], +15 Elo [-13, +43], no fallbacks, errors or timeouts. Not proven stronger. The opponent is our own
+  engine, so this can't show what a better model of people is worth: next, Team S (whose Encore v1.3 can't click)
+  with either engine, and both versions' choices against real opponents' replies on 401 held-out ladder games.
+  - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
+    Pokémon). That kind of bug is used up in these records.
