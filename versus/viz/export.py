@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""export.py GAMES.jsonl OUTDIR [--planned N] [--note TEXT]
+
+Builds the match viewer in OUTDIR: index.html, match.json, games.json, replays/<Dragonite team>.json and the sprites
+(fetched from Pokémon Showdown once, then kept). Run it again to add newer games. Look at it with
+`python3 -m http.server -d OUTDIR`."""
+import json, os, re, shutil, struct, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+
+a = sys.argv[1:]
+opt = {k: a[a.index(k) + 1] if k in a else d for k, d in (('--planned', '0'), ('--note', ''))}
+src, out = a[0], a[1]
+here = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(out + '/replays', exist_ok=True); os.makedirs(out + '/sprites', exist_ok=True)
+
+SHORT = {'Team S (ladder Snow)': 'Team S', 'Team A (run5 built-02)': 'Team A', 'Team B (run3 built-02)': 'Team B', 'Team A-Volcarona (run6 built-04)': 'A-Volcarona', 'Mega Floette Goodstuff': 'Floette',
+         'Mega Froslass + Regieleki Aurora Veil': 'Froslass Veil', 'Mega Gardevoir + Indeedee Trick Room': 'Gardevoir TR', 'Mega Raichu-Y + Mega Salamence Offense': 'Raichu Salamence', 'Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)': 'Raichu Staraptor',
+         'Mega Salamence + Kingambit + Arcanine-Hisui': 'Salamence', 'Mega Tyranitar Sand': 'Sand', 'Mega Floette Goodstuff (Kingambit)': 'Floette Gambit', 'Mega Floette + Mega Garchomp-Z (Dragapult)': 'Floette Garchomp', 'The Martyrs': 'Martyrs',
+         'Mega Gengar + Incineroar Perish Trap (Taoka)': 'Perish Gengar'}
+
+def lines(p):
+    for l in open(p):
+        try: yield json.loads(l)
+        except ValueError: pass  # a line still being written
+games = {(r['i'], r['j'], r['game']): r for r in lines(src)}
+reps = {(r['i'], r['j'], r['game']): r for r in lines(src.replace('.jsonl', '.replays.jsonl'))}
+names = {}
+for r in games.values(): names[r['i']] = r['dragonite_team']; names[r['j']] = r['tyranitar_team']
+order = sorted(games, key=lambda k: (k[2], k[0], k[1]))
+
+def dump(path, rows):  # one record a line
+    with open(path + '.new', 'w') as f: f.write('[\n' + ',\n'.join(json.dumps(r, separators=(',', ':'), ensure_ascii=False) for r in rows) + '\n]\n')
+    os.replace(path + '.new', path)
+# w: 1 Dragonite won, 0 Tyranitar won, -1 neither; p: which player Dragonite was; e: Dragonite's estimate (%) turn by turn
+dump(out + '/games.json', [{'i': i, 'j': j, 'g': g, 'w': {'dragonite': 1, 'tyranitar': 0}.get(r['winner'], -1), 'p': 0 if r['p1'] == 'dragonite' else 1, 't': r['turns'],
+                            'e': [round(v * 100) for _, v in r['eval']], 'r': int((i, j, g) in reps)} for (i, j, g) in order for r in [games[i, j, g]]])
+for i in sorted({k[0] for k in order}): dump(f'{out}/replays/{i}.json', [reps[k] for k in sorted(reps) if k[0] == i and k in games])
+
+def sid(name):
+    b, *f = name.lower().split('-'); f = re.sub('[^a-z0-9]', '', ''.join(f)); b = re.sub('[^a-z0-9]', '', b)
+    return f'{b}-{f}' if f else b
+def size(b): return struct.unpack('<HH', b[6:10]) if b[:3] == b'GIF' else struct.unpack('>II', b[16:24])
+def get(id, back):
+    for d, e in (('ani', 'gif'), ('gen5', 'png')):
+        p = f'sprites/{id}{"-back" if back else ""}.{e}'
+        if not os.path.exists(f'{out}/{p}'):
+            # curl: Showdown's server turns Python's own client away
+            c = subprocess.run(['curl', '-sS', '-f', '-m', '20', f'https://play.pokemonshowdown.com/sprites/{d}{"-back" if back else ""}/{id}.{e}'], capture_output=True)
+            if c.returncode:
+                if b'404' not in c.stderr: sys.exit(f'{id}: {c.stderr.decode().strip()}')
+                continue
+            open(f'{out}/{p}', 'wb').write(c.stdout)
+        return [p, *size(open(f'{out}/{p}', 'rb').read())]
+    if not back: print('no sprite:', id)
+with ThreadPoolExecutor(8) as ex:
+    species = sorted({'Dragonite', 'Tyranitar'} | {m[0] for r in reps.values() for s in r['steps'] for x in s['state']['sides'] for m in x['mons']})
+    front, back = [list(ex.map(lambda n: get(sid(n), b), species)) for b in (False, True)]
+json.dump({'planned': int(opt['--planned']) or len(games), 'note': opt['--note'], 'updated': int(time.time()), 'teams': {i: {'name': n, 'short': SHORT.get(n, n)} for i, n in sorted(names.items())},
+           'sprites': {n: {'front': f, 'back': b} for n, f, b in zip(species, front, back)}}, open(out + '/match.json', 'w'), ensure_ascii=False)
+shutil.copy(here + '/index.html', out + '/index.html')
+print(len(games), 'games,', sum(k in games for k in reps), 'replays,', len(species), 'sprites,', sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs) // 1000, 'KB')

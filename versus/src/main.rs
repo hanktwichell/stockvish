@@ -3,7 +3,7 @@
 //! Dragonite (engine/'s arena player) against Tyranitar (tyranitar/'s pilot) for every ordered pairing of the teams in
 //! TEAMS: Dragonite plays team I and Tyranitar team J, mirrors included. engine/'s simulator is the referee. Both see
 //! both full teams. Each pairing's games alternate who is player 1. One JSON line a game is appended to OUT; games already
-//! in it are skipped, so an interrupted run carries on.
+//! in it are skipped, so an interrupted run carries on. Each game's replay goes to OUT with `.replays.jsonl` for `.jsonl`.
 mod convert;
 use std::collections::HashSet;
 use std::io::Write;
@@ -67,7 +67,21 @@ impl Tyranitar {
 
 struct Opt { games: usize, threads: usize, seed: u64, spec: String, width: Width, scout: usize, only: Option<(usize, usize)>, log: bool }
 
-fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyranitar::team::Team], i: usize, j: usize, g: usize, o: &Opt) -> serde_json::Value {
+/// Everything a replay shows that the log may leave out: each Pokémon [species, HP, max HP, status, item, boosts] in the
+/// order brought, who is on the field, and what is up. Sides are the players' (0 = player 1).
+fn snap(b: &Battle) -> serde_json::Value {
+    let d = vgc::dex::dex(); let f = &b.field;
+    let side = |s: usize| { let x = &b.sides[s]; let c = &x.cond;
+        let up: Vec<String> = [("Tailwind", c.tailwind), ("Reflect", c.reflect), ("Light Screen", c.light_screen), ("Aurora Veil", c.aurora_veil), ("Safeguard", c.safeguard), ("Spikes", c.spikes), ("Toxic Spikes", c.toxic_spikes), ("Stealth Rock", c.stealth_rock as u8), ("Sticky Web", c.sticky_web as u8)]
+            .iter().filter(|y| y.1 > 0).map(|y| y.0.to_string()).collect();
+        let mons: Vec<_> = x.mons[..x.n as usize].iter().map(|m| { let bo: Vec<i8> = if m.active { (0..7).map(|i| m.boosts[i]).collect() } else { vec![] };
+            serde_json::json!([d.sp(m.species).name, m.hp, m.maxhp, m.status.id(), if m.item == vgc::dex::NO_ITEM { "" } else { d.item(m.item).name.as_str() }, if bo.iter().any(|&z| z != 0) { bo } else { vec![] }]) }).collect();
+        serde_json::json!({ "mons": mons, "active": x.active.map(|a| if a == NONE { -1 } else { a as i32 }), "up": up }) };
+    let mut up = vec![]; if f.weather != Weather::None { up.push(f.weather.id()); } if f.terrain != Terrain::None { up.push(f.terrain.id()); } if f.trick_room > 0 { up.push("trickroom"); }
+    serde_json::json!({ "turn": b.turn, "sides": [side(0), side(1)], "field": up })
+}
+
+fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyranitar::team::Team], i: usize, j: usize, g: usize, o: &Opt) -> (serde_json::Value, serde_json::Value) {
     // Dragonite is player 1 in even games
     let ds = g % 2; let ts = 1 - ds;
     let seed = Xoshiro::new(o.seed.wrapping_mul(0x9E37_79B9) ^ ((i * 1000 + j) as u64) << 20 ^ (g as u64)).next_u64() >> 12;
@@ -75,23 +89,29 @@ fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyran
     let mut b = Battle::new([&v[at(0)].1, &v[at(1)].1]);
     let mut d: Box<dyn Player> = from_spec(&o.spec, seed ^ 0xD4A6);
     let mut y = Tyranitar::new([&t[at(0)], &t[at(1)]], o.width, seed ^ 0x7E44, o.scout);
-    let mut rng = Xoshiro::new(seed); let mut cx = Ctx::new(&mut rng);
+    let mut rng = Xoshiro::new(seed);
     let t0 = Instant::now();
     let mut picks = [TeamChoice([0, 1, 2, 3]); 2];
     let x0 = Instant::now(); picks[ds] = d.team_preview(&b, ds); let dprev = x0.elapsed().as_secs_f64();
     let x0 = Instant::now(); picks[ts] = TeamChoice(y.preview(ts)); let yprev = x0.elapsed().as_secs_f64();
-    b.team_preview(&mut cx, picks);
+    // the replay: the simulator's log and the state after each step
+    let mut lines: Vec<String> = vec![]; let mut replay = vec![]; let mut evals: Vec<(u16, f64)> = vec![];
+    b.team_preview(&mut Ctx::with_log(&mut rng, &mut lines), picks);
+    replay.push(serde_json::json!({ "log": std::mem::take(&mut lines), "state": snap(&b) }));
     y.start(picks);
     let (mut steps, mut dthink, mut dmoves, mut log) = (0, 0.0, 0u32, vec![]);
     while !b.ended && steps < 400 {
         steps += 1;
         let x0 = Instant::now(); let dc = d.choose(&b, ds); let el = x0.elapsed().as_secs_f64();
         if b.request == RequestKind::Move && el > 0.02 { dthink += el; dmoves += 1; }
+        // Dragonite's own estimate of its result, as it chose this turn's moves
+        if b.request == RequestKind::Move { if let Some(v) = d.last_value() { evals.push((b.turn, (v as f64 * 1000.0).round() / 1000.0)); } }
         let yc = y.choose(&b, ts);
         d.observe(&b, ds, yc);
         let c = if ds == 0 { [dc, yc] } else { [yc, dc] };
         if o.log { log.push(format!("t{} D: {} | T: {}", b.turn, b.choice_string(ds, &dc), b.choice_string(ts, &yc))); }
-        b.choose(&mut cx, c);
+        b.choose(&mut Ctx::with_log(&mut rng, &mut lines), c);
+        replay.push(serde_json::json!({ "log": std::mem::take(&mut lines), "state": snap(&b) }));
     }
     let who = |s: usize| if s == ds { "dragonite" } else { "tyranitar" };
     let brought = |s: usize| -> Vec<&str> { picks[s].0.iter().map(|&k| vgc::dex::dex().sp(v[at(s)].1[k as usize].species).name.as_str()).collect() };
@@ -102,10 +122,10 @@ fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyran
         "brought": { "dragonite": brought(ds), "tyranitar": brought(ts) },
         "seconds": (t0.elapsed().as_secs_f64() * 10.0).round() / 10.0,
         "think": { "dragonite_preview": dprev, "dragonite_move": dthink / dmoves.max(1) as f64, "tyranitar_preview": yprev, "tyranitar_move": y.think / y.moves.max(1) as f64, "tyranitar_slowest": y.slowest },
-        "tyranitar_actions": y.asked, "tyranitar_replaced": y.off, "rule_disagreements": y.disagree,
+        "tyranitar_actions": y.asked, "tyranitar_replaced": y.off, "rule_disagreements": y.disagree, "eval": evals,
     });
     if o.log { r["choices"] = serde_json::json!(log); }
-    r
+    (r, serde_json::json!({ "i": i, "j": j, "game": g, "steps": replay }))
 }
 
 fn main() {
@@ -139,12 +159,13 @@ fn main() {
     let mut jobs = vec![];
     for g in 0..o.games { for i in 0..v.len() { for j in 0..v.len() { if o.only.map_or(true, |x| x == (i, j)) && !done.contains(&(i, j, g)) { jobs.push((i, j, g)); } } } }
     eprintln!("{} teams, {} games to play, {} already recorded; Dragonite {}", v.len(), jobs.len(), done.len(), o.spec);
-    let f = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(out).unwrap());
+    let open = |p: &str| std::fs::OpenOptions::new().create(true).append(true).open(p).unwrap();
+    let f = Mutex::new((open(out), open(&out.replace(".jsonl", ".replays.jsonl"))));
     let next = AtomicUsize::new(0); let t0 = Instant::now();
     std::thread::scope(|s| for _ in 0..o.threads { s.spawn(|| loop {
         let n = next.fetch_add(1, Ordering::SeqCst); let Some(&(i, j, g)) = jobs.get(n) else { break };
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| game(&names, &v, &t, i, j, g, &o)));
-        match r { Ok(r) => { let mut f = f.lock().unwrap(); writeln!(f, "{r}").unwrap(); f.flush().unwrap(); } Err(_) => eprintln!("CRASHED: {} vs {} game {g}", names[i], names[j]) }
+        match r { Ok((r, p)) => { let mut f = f.lock().unwrap(); writeln!(f.1, "{p}").unwrap(); f.1.flush().unwrap(); writeln!(f.0, "{r}").unwrap(); f.0.flush().unwrap(); } Err(_) => eprintln!("CRASHED: {} vs {} game {g}", names[i], names[j]) }
         if (n + 1) % 50 == 0 { eprintln!("{} of {}, {:.0} s", n + 1, jobs.len(), t0.elapsed().as_secs_f64()); }
     }); });
 }

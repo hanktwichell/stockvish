@@ -31,3 +31,20 @@ python3 report.py games.jsonl > RESULTS.md
 ```
 
 A stopped run carries on where it left off. `only=I,J log=1` plays one pairing (numbered from 0) and keeps every choice.
+
+## Watching the games
+
+The runner also saves each game's replay (the simulator's log and the full state after every step) next to the games file, as
+`GAMES.replays.jsonl`, and Dragonite's estimate of its result each turn (`eval`). `viz/` turns them into a page: dozens of
+games at once as evaluation bars with the record in the middle, and any game played back move by move.
+
+```bash
+python3 viz/export.py GAMES.jsonl OUTDIR --planned 2250
+```
+
+```bash
+python3 -m http.server -d OUTDIR 8000
+```
+
+The bars are Dragonite's own opinion, not a neutral one. The sprites come from Pokémon Showdown and are not kept in the repository.
+Recording changes nothing in the games: 225 games against `greedy` were identical with and without it.
