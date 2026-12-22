@@ -12,7 +12,7 @@ function hasSpread(set: PokemonSet) {
 }
 
 /** Open sheets don't show stat spreads; fill them from usage data when the paste has none. */
-function completeSet(set: PokemonSet, factory: SetFactory): PokemonSet {
+export function completeSet(set: PokemonSet, factory: SetFactory): PokemonSet {
   const s = { ...set, evs: { ...set.evs }, ivs: { ...set.ivs }, moves: [...set.moves], level: 50 };
   if (!s.name) s.name = s.species;
   if (!hasSpread(s)) {

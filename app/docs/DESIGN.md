@@ -132,9 +132,17 @@ For Champions regulations, an **Engine** selector in the top bar switches **Best
 
 Its card ranks a replay's actual play the same way the TS card does. The benchmark runs the same worker in Node (`scripts/rust-host.cjs`, `src/engine/rust-host.ts`, `npm run benchmark -- --engine rust`), so both engines are scored on identical positions.
 
-**Closed sheets: several open guesses.** The engine has its own guesses for unseen sets, but takes each item and move apart and doesn't look at the teammates. So the app draws four whole teams for the opponent (`guessedBoards()`, from the teams most like theirs, keeping everything revealed), asks `best` about each as if it were their open sheet, with a quarter of the time each, and averages the mixes and win chances (`closedGuesses()`, `mergeAnswers()`; the page's `askBest()`). It gives up about as little as with the real sheet in hand, and won 53.1% of 414 games against the engine's own guesses ([BENCHMARKS.md](BENCHMARKS.md#guessing-a-closed-teams-sets)). Reviews and puzzles do the same. Each of those messages carries `share` (0.25), so the desktop app can tell it's part of one search. Team preview still uses the engine's own guesses.
+**Closed sheets: several open guesses.** The engine has its own guesses for unseen sets, but takes each item and move apart and doesn't look at the teammates. So the app draws four whole teams for the opponent (`guessedBoards()`, from the teams most like theirs, keeping everything revealed), asks `best` about each as if it were their open sheet, with a quarter of the time each, and averages the mixes and win chances (`closedGuesses()`, `mergeAnswers()`; the page's `askBest()`). It gives up about as little as with the real sheet in hand, and won 53.1% of 414 games against the engine's own guesses ([BENCHMARKS.md](BENCHMARKS.md#guessing-a-closed-teams-sets)). Reviews and puzzles do the same. Each of those messages carries `share` (0.25), so the desktop app can tell it's part of one search.
 
-**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). The two searches run at once in two workers (the page keeps worker slots for this), so preview takes about as long as one search.
+**Team preview** takes two steps. First the engine's `policy` op says what people tend to bring with the opponent's team, asked from their chair (`POST /api/engine-preview`, `previewPosition()`). That is "Opponent's likely picks", and its first row is the lead the board starts with. Then quick games find your answer (`POST /api/quick-preview`, `src/engine/quick-preview.ts`):
+
+- All 90 ways to bring and lead play the same games: the same dice against the same opposing four, drawn from those likely picks. The better ones play on, in four rounds. So luck cancels between picks, and most games go to the ones worth telling apart.
+- A pick's rate is pulled toward what its leads and backs did in the other picks, so a plan isn't chosen for eight lucky games.
+- On closed sheets, 16 teams drawn from the teams most like theirs take turns.
+- The win chance shown is scaled down to match real battles (`realChance()`), because quick games overstate an edge.
+- Quality sets the number of games: about 2,350 on Fast, twice that on Normal, six times on Deep.
+
+It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480 Showdown games ([measurements](BENCHMARKS.md#team-preview-which-four-to-bring)). That search still answers when the quick games lack something in a team, when a team isn't six Pokémon, or when the engine build has no `policy` op: its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back. The matchup heat table is ours (calcs only, instant).
 
 **Opponent's likely plays on the Rust card.** While its search runs, a second worker answers the `policy` op for the opponent: how people tend to play in this spot, mapped to our labels by what they do. That fills the same panel the Stockvish card has, at no extra wait.
 
@@ -422,9 +430,10 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 
 ## Testing
 
-- `npm test` runs four tests:
+- `npm test` runs these tests:
   - `test/lists.ts`: tournament lists, tuned sets, and sets guessed from teams alike.
   - `test/closed.ts`: drawn teams for closed sheets, and the engine's answers for them as one.
+  - `test/preview.ts`: team preview by quick games: the 90 picks, their weights and rates, open and closed sheets.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.

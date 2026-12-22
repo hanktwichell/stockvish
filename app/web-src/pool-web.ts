@@ -2,7 +2,7 @@
  * Browser build of src/engine/pool.ts: the same chunked pool over Web Workers. Each worker loads
  * its own copy of the simulator (tens of MB), so the pool is smaller than on the desktop.
  */
-type Task = { type: 'pairs' | 'rollouts' | 'games' | 'matches' | 'lookahead'; key: string; json?: string; extraTurns?: number; k?: number };
+type Task = { type: 'pairs' | 'rollouts' | 'games' | 'matches' | 'picks' | 'lookahead'; key: string; json?: string; extraTurns?: number; k?: number };
 interface Job { msg: any; resolve: (v: number[]) => void; reject: (e: Error) => void }
 
 /** One worker per spare core, fewer on low-memory devices (each holds a copy of the simulator). */

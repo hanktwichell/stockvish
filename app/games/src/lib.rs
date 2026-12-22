@@ -41,3 +41,22 @@ pub extern "C" fn play_games(a: usize, b: usize, seed: u32, lo: u32, hi: u32, sc
     }
     out as *const u8
 }
+/// One game for each of `n` ways to bring team `a`, all against the same four of `b` with the same dice. In the buffer (f32): how often
+/// `b` brings each of its 90 plans, then `a`'s `n` plan numbers; out: 1 a win, 0 a loss. Null unless both teams are six.
+#[no_mangle]
+pub extern "C" fn play_picks(a: usize, b: usize, seed: u32, game: u32, n: usize) -> *const u8 {
+    let teams = unsafe { &*std::ptr::addr_of!(TEAMS) };
+    let (x, y, ps) = (&teams[a], &teams[b], plans(6));
+    if x.len() != 6 || y.len() != 6 { return std::ptr::null(); }
+    let asked = unsafe { std::slice::from_raw_parts(buffer((ps.len() + n) * 4) as *const f32, ps.len() + n) }.to_vec();
+    let (weights, mine) = asked.split_at(ps.len());
+    let mut r = Rng::new((seed as u64) << 32 | game as u64);
+    let theirs = pick(y, &ps[r.pick(&weights.iter().map(|&w| w as f64).collect::<Vec<_>>())]);
+    let dice = r.next();
+    let out = buffer(n * 4) as *mut f32;
+    for (i, &p) in mine.iter().enumerate() {
+        let v = play(&pick(x, &ps[p as usize]), &theirs, dice, [&WEIGHTS; 2], [FAST; 2]);
+        unsafe { *out.add(i) = v; }
+    }
+    out as *const u8
+}
