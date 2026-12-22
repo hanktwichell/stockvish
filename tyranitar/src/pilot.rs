@@ -106,7 +106,7 @@ impl Replacer for Bench<'_> {
     }
 }
 
-type Joint = [Act; 2];
+pub type Joint = [Act; 2];
 /// How wide a pilot looks: single actions per Pokémon, joint actions in the matrix
 #[derive(Clone, Copy)] pub struct Width { pub one: usize, pub joint: usize, pub deep: bool, pub rounds: usize }
 pub const FAST: Width = Width { one: 4, joint: 3, deep: false, rounds: 1 };
@@ -153,7 +153,7 @@ fn singles(b: &Battle, p: usize, w: usize, out: &mut Vec<(Act, f32)>) {
     if !forced && !b.trapped(p) { for i in b.bench(s) { out.push((Act::Switch(i), 0.3)); } }
     out.sort_by(|x, y| y.1.total_cmp(&x.1)); out.truncate(w);
 }
-fn joints(b: &Battle, s: usize, w: usize, out: &mut Vec<(Joint, f32)>) {
+pub fn joints(b: &Battle, s: usize, w: usize, out: &mut Vec<(Joint, f32)>) {
     let (mut x, mut y) = (Vec::with_capacity(16), Vec::with_capacity(16));
     singles(b, s * 2, w, &mut x); singles(b, s * 2 + 1, w, &mut y);
     out.clear();
