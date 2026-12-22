@@ -1,0 +1,146 @@
+|t:|1797970934
+|gametype|doubles
+|player|p1|Opponent|dancer|1502
+|player|p2|Stockvishy|266|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sableye, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797970956
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Sataint|Sableye, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797970967
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Rillaboom|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|156/168
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|cant|p2a: Dragonite|flinch
+|move|p1b: Sataint|Foul Play|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|66/155
+|
+|-heal|p2b: Sneasler|75/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797970984
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1797970988
+|move|p1b: Sataint|Encore|p2b: Sneasler
+|-start|p2b: Sneasler|Encore
+|move|p2b: Sneasler|Dire Claw|p1a: Heatran
+|-immune|p1a: Heatran
+|move|p2a: Dragonite|Dragon Pulse|p1b: Sataint
+|-damage|p1b: Sataint|25/100
+|-enditem|p1b: Sataint|Sitrus Berry|[eat]
+|-heal|p1b: Sataint|50/100y|[from] item: Sitrus Berry
+|move|p1a: Heatran|Magma Storm|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|117/168
+|-activate|p2a: Dragonite|move: Magma Storm|[of] p1a: Heatran
+|
+|-heal|p2b: Sneasler|84/155|[from] Grassy Terrain
+|-heal|p1b: Sataint|56/100|[from] Grassy Terrain
+|-damage|p2a: Dragonite|96/168|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|3
+|
+|t:|1797971018
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Sataint|Detect|p1b: Sataint
+|-singleturn|p1b: Sataint|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Sataint
+|-activate|p1b: Sataint|move: Protect
+|move|p1a: Heatran|Magma Storm|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1b: Sataint|62/100|[from] Grassy Terrain
+|-damage|p2a: Dragonite|75/168|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|
+|t:|1797971020
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1797971054
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Sataint|Disable|p2a: Dragonite
+|-start|p2a: Dragonite|Disable|Dragon Pulse
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1b: Sataint
+|-crit|p1b: Sataint
+|-damage|p1b: Sataint|0 fnt
+|faint|p1b: Sataint
+|
+|-damage|p2a: Dragonite|54/168|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|
+|t:|1797971057
+|switch|p1b: Golisopod|Golisopod, L50, M, shiny|100/100
+|turn|5
+|
+|t:|1797971068
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M, shiny
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|move|p2a: Dragonite|Heat Wave|p1b: Golisopod|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|5/100
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-heal|p2b: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p1b: Golisopod|11/100|[from] Grassy Terrain
+|-end|p2a: Dragonite|Magma Storm|[partiallytrapped]|[silent]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797971071
+|switch|p2a: Sneasler|Sneasler, L50, M|84/155
+|move|p2b: Basculegion|Aqua Jet|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|Stockvishy

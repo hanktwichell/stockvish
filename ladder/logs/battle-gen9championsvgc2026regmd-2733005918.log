@@ -1,0 +1,150 @@
+|t:|1797970814
+|gametype|doubles
+|player|p1|Stockvishy|266|1717
+|player|p2|Opponent|266|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797970823
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797970825
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|switch|p1b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p1b: Gardevoir|Unaware|Trace|[from] ability: Trace|[of] p2a: Dondozo
+|move|p2a: Dondozo|Earthquake|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|73/154
+|-damage|p1b: Gardevoir|125/171
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797970827
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Gardevoir|Expanding Force|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797970830
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Expanding Force|p2a: Dondozo
+|-damage|p2a: Dondozo|16/100
+|move|p2a: Dondozo|Earthquake|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Gardevoir|41/171
+|faint|p1a: Indeedee
+|
+|-heal|p2a: Dondozo|22/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797970832
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797970834
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Gardevoir|Hyper Voice|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|29/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797970837
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Gardevoir|Hyper Voice|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|35/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797970840
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Dondozo|Earthquake|p1a: Regidrago|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|-heal|p2a: Dondozo|41/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797970840
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|turn|7
+|
+|t:|1797970842
+|move|p1b: Gengar|Icy Wind|p2a: Dondozo
+|-resisted|p2a: Dondozo|1
+|-damage|p2a: Dondozo|36/100
+|-unboost|p2a: Dondozo|spe|1
+|move|p2a: Dondozo|Order Up|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-boost|p2a: Dondozo|atk|1
+|
+|-heal|p2a: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797970845
+|move|p1b: Gengar|Shadow Ball|p2a: Dondozo
+|-damage|p2a: Dondozo|18/100
+|-unboost|p2a: Dondozo|spd|1
+|move|p2a: Dondozo|Earthquake|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|win|Opponent
