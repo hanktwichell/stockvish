@@ -1,0 +1,264 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732850772",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T14:16:43.000Z",
+ "version": "1.3.1",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732850772",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1589,
+  "ratingAfter": 1599,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects",
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1391,
+  "preview": [
+   "Raichu",
+   "Salamence",
+   "Rillaboom",
+   "Heatran",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "brought": [
+   "Raichu",
+   "Basculegion",
+   "Salamence",
+   "Heatran"
+  ],
+  "leads": [
+   "Raichu",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.1.json:pick=max:style=greedy:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4635",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.718",
+    "oppbring {\"mons\":[{\"name\":\"Raichu\",\"lead\":0.525,\"bring\":0.775},{\"name\":\"Salamence\",\"lead\":0.330,\"bring\":0.636},{\"name\":\"Rillaboom\",\"lead\":0.330,\"bring\":0.636},{\"name\":\"Heatran\",\"lead\":0.293,\"bring\":0.669},{\"name\":\"Sneasler\",\"lead\":0.317,\"bring\":0.579},{\"name\":\"Basculegion\",\"lead\":0.205,\"bring\":0.706}],\"leads\":[{\"lead\":[\"Raichu\",\"Salamence\"],\"p\":0.120},{\"lead\":[\"Raichu\",\"Rillaboom\"],\"p\":0.120},{\"lead\":[\"Raichu\",\"Heatran\"],\"p\":0.116},{\"lead\":[\"Raichu\",\"Sneasler\"],\"p\":0.112},{\"lead\":[\"Salamence\",\"Sneasler\"],\"p\":0.059}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4635",
+     "p": 1
+    }
+   ],
+   "memory": 12
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 60400 rows 47 cols 79 dets 4 value 0.679 time 2040 human 0.852"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 3 1",
+     "p": 0.411
+    },
+    {
+     "choice": "move 3, move 2",
+     "p": 0.352
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.237
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 104500 rows 2 cols 2 dets 4 value 0.808 time 2014 human 0.852"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.947",
+    "sims 119488 rows 47 cols 17 dets 4 value 0.793 time 2014 human 0.852"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.939",
+    "sims 194555 rows 19 cols 6 dets 4 value 0.999 time 2001 human 0.845"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.832",
+    "sims 207765 rows 19 cols 5 dets 4 value 1.000 time 2001 human 0.748"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.282
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.282
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.272
+    },
+    {
+     "choice": "switch 4, move 3 1",
+     "p": 0.162
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
