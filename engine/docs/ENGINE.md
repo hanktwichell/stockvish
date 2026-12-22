@@ -1017,9 +1017,20 @@ See the log at the end of this file.
     | history, turn-1 look, the same 2.4 s | 0.4800 | -0.0050 [-0.0299, +0.0199] |
     | history, turn-1 look for 80% of 8 s | **0.5302** | **+0.0452 [+0.0222, +0.0682]** |
 
-    To be confirmed before it means anything: the judge plays turn 1 by the same small matrix game the look uses, and
-    the last setting also has more time. Running on 500 fresh previews with the search as judge and 8 s without the look
-    as a control.
+    The judge there plays turn 1 by the same small matrix game the look uses, and the last setting also has more time.
+    **Confirmed** on 500 fresh previews with the search as judge (`search:20:hp=0.9:max`, `--k 4`), all with the
+    recent-games history:
+
+    | Setting | Value | Difference (95%) |
+    |---|---|---|
+    | 2.4 s, no look | 0.5055 | |
+    | 8 s, no look | 0.5185 | +0.0130 [-0.0141, +0.0401] |
+    | 8 s, turn-1 look for 80% of it | **0.5475** | **+0.0420 [+0.0117, +0.0723]** |
+
+    The whole change is worth about 4 points of win chance in both runs. How much of it is the look rather than the time
+    isn't settled: look against 8 s without it, +0.0290 [-0.0022, +0.0602]. What this can't show: the opponents' picks
+    are fixed, so it doesn't count them adapting to better leads of ours, and both sheets are known, as they are for a
+    six met before (by the integrator's counts, 90% of v1.3's games met a six seen at least three times).
   - The memory's weights: **`mw=D/S`** in the harness player's spec (off by default; `opp_memory.js`'s `weighted`). An
     earlier game counts D for each game since, and S times as much if we had the team we have now; the memory now keeps
     each entry's last 60 games for it (older files work, their games counting as old ones). Through the preview
