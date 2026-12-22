@@ -1,0 +1,137 @@
+|t:|1797917037
+|gametype|doubles
+|player|p1|Stockvishy|266|1524
+|player|p2|Opponent|cynthia-gen4|1469
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797917042
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1797917045
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p2b: Heatran|Flash Cannon|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797917048
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Regieleki|Explosion|p2b: Heatran|[spread] p2a,p2b
+|-immune|p1b: Froslass
+|-enditem|p1a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p2b: Heatran|1
+|-crit|p2b: Heatran
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Heatran|55/100
+|faint|p1a: Regieleki
+|faint|p2a: Raichu
+|move|p1b: Froslass|Destiny Bond|p1b: Froslass
+|-singlemove|p1b: Froslass|Destiny Bond
+|move|p2b: Heatran|Heat Wave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-activate|p1b: Froslass|move: Destiny Bond
+|faint|p2b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797917050
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen2|[silent]
+|turn|3
+|
+|t:|1797917052
+|move|p2a: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|157/192
+|cant|p1a: Staraptor|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|34/100
+|move|p2b: Golisopod|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|40/192
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|40/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797917054
+|move|p2a: Rillaboom|Grassy Glide|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Golisopod|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|131/207
+|-unboost|p1b: Kingambit|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kingambit|143/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797917057
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Golisopod|Liquidation|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1b: Kingambit|155/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797917059
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|46/100
+|move|p2b: Golisopod|Liquidation|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen2|[silent]
+|
+|win|Opponent

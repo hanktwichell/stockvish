@@ -1,0 +1,114 @@
+|t:|1797916919
+|gametype|doubles
+|player|p1|Opponent|101|1594
+|player|p2|Stockvishy|266|1559
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797916922
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797916925
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p2a: Staraptor|Final Gambit|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p2a: Staraptor
+|faint|p1a: Golisopod
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797916927
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|2
+|
+|t:|1797916930
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Froslass|Blizzard|p1a: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Pelipper|42/100
+|-damage|p1b: Archaludon|55/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Basculegion|Last Respects|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|61/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797916931
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797916934
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|3/100
+|-damage|p2a: Basculegion|183/227|[from] item: Life Orb
+|move|p2b: Froslass|Blizzard|p1b: Archaludon|[spread] 
+|-activate|p1b: Archaludon|move: Protect
+|-miss|p2b: Froslass|p1a: Sneasler
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion|[spread] p2b
+|-miss|p1a: Sneasler|p2a: Basculegion
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|41/147
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|67/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797916936
+|move|p2b: Froslass|Blizzard|p1b: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Archaludon|23/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|faint|p1a: Sneasler
+|move|p1b: Archaludon|Flash Cannon|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Basculegion|Last Respects|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|-damage|p2a: Basculegion|161/227|[from] item: Life Orb
+|
+|win|Stockvishy

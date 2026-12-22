@@ -1,0 +1,301 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732704543",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T05:17:49.000Z",
+ "version": "1.3",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732704543",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "The Martyrs",
+  "ratingBefore": 1629,
+  "ratingAfter": 1617,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Regieleki",
+   "Kingambit",
+   "Froslass",
+   "Basculegion"
+  ],
+  "leads": [
+   "Regieleki",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Explosion"
+    ],
+    "item": "Normal Gem",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Froslass",
+    "moves": [],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet",
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1841,
+  "preview": [
+   "Gengar",
+   "Kommo-o",
+   "Incineroar",
+   "Primarina",
+   "Rillaboom",
+   "Raichu"
+  ],
+  "brought": [
+   "Raichu",
+   "Rillaboom",
+   "Primarina",
+   "Incineroar"
+  ],
+  "leads": [
+   "Raichu",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Protect",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Hyper Voice",
+     "Moonblast"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Fake Out",
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:pick=max:style=greedy:te=5",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1635",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.587",
+    "oppbring {\"mons\":[{\"name\":\"Gengar\",\"lead\":0.395,\"bring\":0.500},{\"name\":\"Kommo-o\",\"lead\":0.187,\"bring\":0.512},{\"name\":\"Incineroar\",\"lead\":0.465,\"bring\":0.861},{\"name\":\"Primarina\",\"lead\":0.219,\"bring\":0.767},{\"name\":\"Rillaboom\",\"lead\":0.352,\"bring\":0.807},{\"name\":\"Raichu\",\"lead\":0.382,\"bring\":0.554}],\"leads\":[{\"lead\":[\"Gengar\",\"Incineroar\"],\"p\":0.197},{\"lead\":[\"Rillaboom\",\"Raichu\"],\"p\":0.124},{\"lead\":[\"Incineroar\",\"Raichu\"],\"p\":0.115},{\"lead\":[\"Gengar\",\"Rillaboom\"],\"p\":0.095},{\"lead\":[\"Primarina\",\"Raichu\"],\"p\":0.072}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1635",
+     "p": 0.97
+    },
+    {
+     "choice": "team 1623",
+     "p": 0.03
+    }
+   ],
+   "memory": 73
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 42944 rows 61 cols 88 dets 4 value 0.574 time 2256 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.546
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.325
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.125
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 75634 rows 2 cols 1 dets 4 value 0.363 time 2012 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 mega, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.959",
+    "sims 81973 rows 47 cols 33 dets 4 value 0.394 time 2012 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 mega, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.959",
+    "sims 74214 rows 42 cols 40 dets 4 value 0.102 time 2012 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.948
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.052
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.894",
+    "sims 91562 rows 49 cols 47 dets 4 value 0.075 time 2009 human 0.805"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 4",
+     "p": 0.992
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.985",
+    "sims 112068 rows 6 cols 24 dets 4 value 0.001 time 2003 human 0.886"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2",
+     "p": 0.997
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

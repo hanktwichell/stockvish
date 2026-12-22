@@ -1,0 +1,168 @@
+|t:|1797916420
+|gametype|doubles
+|player|p1|Stockvishy|266|1553
+|player|p2|Opponent|265|1503
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797916461
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|turn|1
+|
+|t:|1797916476
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Brave Bird|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|6/100
+|-damage|p1a: Staraptor|134/192|[from] Recoil
+|move|p2b: Staraptor|Close Combat|p1b: Froslass
+|-immune|p1b: Froslass
+|move|p2a: Milotic|Scald|p1a: Staraptor
+|-damage|p1a: Staraptor|55/192
+|
+|upkeep
+|turn|2
+|
+|t:|1797916492
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Blizzard|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-crit|p2a: Milotic
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Milotic|79/100
+|-damage|p2b: Gholdengo|79/100
+|move|p1a: Staraptor|Brave Bird|p2a: Milotic
+|-damage|p2a: Milotic|28/100
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|53/100|[from] item: Sitrus Berry
+|-damage|p1a: Staraptor|21/192|[from] Recoil
+|move|p2a: Milotic|Scald|p1b: Froslass
+|-damage|p1b: Froslass|98/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797916509
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Froslass|Shadow Ball|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797916523
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Gholdengo|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1b: Froslass|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|19/100
+|move|p1a: Staraptor|Brave Bird|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1a: Staraptor|9/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797916524
+|switch|p2b: Milotic|Milotic, L50, M|53/100
+|turn|5
+|
+|t:|1797916537
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1b: Froslass|Blizzard|p2b: Milotic|[spread] p2b
+|-activate|p2a: Sinistcha|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|39/100
+|move|p1a: Staraptor|Brave Bird|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797916539
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|6/100
+|turn|6
+|
+|t:|1797916546
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Froslass|Blizzard|p2a: Sinistcha|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|10/100
+|move|p1a: Basculegion|Last Respects|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|faint|p2a: Sinistcha
+|-damage|p1a: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797916551
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Froslass|Shadow Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797916555
+|switch|p1a: Basculegion|Basculegion, L50, M|205/227
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Froslass|Shadow Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Stockvishy
