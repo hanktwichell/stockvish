@@ -1,0 +1,119 @@
+|t:|1797965721
+|gametype|doubles
+|player|p1|Opponent|1|1627
+|player|p2|Stockvishy|266|1729
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797965725
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797965728
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|60/100
+|-damage|p2b: Rillaboom|180/207|[from] Recoil
+|move|p2a: Primarina|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|192/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797965728
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|turn|2
+|
+|t:|1797965730
+|move|p1a: Politoed|Ice Beam|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|112/207
+|move|p1b: Dragapult|Dragon Darts|p2b: Rillaboom
+|-damage|p2b: Rillaboom|60/207
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Rillaboom
+|-damage|p2b: Rillaboom|5/207
+|move|p2b: Rillaboom|Wood Hammer|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|move|p2a: Primarina|Moonblast|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-enditem|p1b: Dragapult|Focus Sash
+|-damage|p1b: Dragapult|1/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dragapult|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797965732
+|switch|p1a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|3
+|
+|t:|1797965735
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Heatran|Flash Cannon|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|move|p2a: Primarina|Moonblast|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|32/100
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|57/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dragapult|12/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|63/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797965738
+|move|p1b: Dragapult|Protect||[still]
+|-fail|p1b: Dragapult
+|move|p1a: Annihilape|Rage Fist|p2a: Primarina
+|-damage|p2a: Primarina|63/187
+|move|p2b: Heatran|Earth Power|p1b: Dragapult
+|-crit|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p2a: Primarina|Moonblast|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|win|Stockvishy
