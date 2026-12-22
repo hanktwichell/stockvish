@@ -1,0 +1,131 @@
+|t:|1797907353
+|gametype|doubles
+|player|p1|Opponent|266|1476
+|player|p2|Stockvishy|266|1588
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797907356
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797907361
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2b: Raichu|Zap Cannon|p1a: Metagross
+|-damage|p1a: Metagross|21/100
+|-status|p1a: Metagross|par
+|move|p1b: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|64/137
+|move|p2a: Ninetales|Blizzard|p1b: Whimsicott|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Metagross|2/100 par
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|cant|p1a: Metagross|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797907365
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Raichu|Zap Cannon|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p2a: Ninetales|Blizzard|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797907366
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797907369
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|6/150
+|move|p1b: Indeedee|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Sneasler|64/100
+|-damage|p1b: Indeedee|65/100
+|-status|p1a: Sneasler|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797907371
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|4
+|
+|t:|1797907375
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|cant|p1a: Sneasler|frz
+|move|p2a: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Sneasler|28/100 frz
+|-damage|p1b: Indeedee|27/100
+|move|p2b: Staraptor|Brave Bird|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Staraptor|158/189|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2b: Staraptor|142/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797907377
+|-curestatus|p1a: Sneasler|frz|[msg]
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|127/189|[from] Recoil
+|
+|win|Stockvishy
