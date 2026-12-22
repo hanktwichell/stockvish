@@ -157,3 +157,31 @@ fn habits_move_the_model() {
     assert!(probs(2, 2, h.clone())[2] > probs(2, 2, serde_json::json!({"moves": h["moves"]}))[2]);
     assert_eq!(probs(3, 2, h), base);
 }
+
+/// Whole combinations of the unseen are drawn by their chances where the client sends them, for the opponent only.
+#[test]
+fn backs_are_drawn_whole() {
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cts_state.json")).unwrap();
+    let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let me = v["side"].as_u64().unwrap() as usize;
+    let list = v["sides"][1 - me]["pokemon"].as_array().unwrap().clone();
+    let shown = list.iter().filter(|p| p["revealed"] == true).count();
+    let rest: Vec<usize> = (0..list.len()).filter(|&i| list[i]["revealed"] != true).collect();
+    let left = 4 - shown;
+    assert!(left >= 1 && rest.len() >= left + 1, "the state needs Pokémon still to be seen");
+    let a: Vec<usize> = rest[..left].to_vec();
+    let b: Vec<usize> = rest[rest.len() - left..].to_vec();
+    // a combination that can't be (too many, or one already shown) is left out
+    v["sides"][1 - me]["backs"] = serde_json::json!([[a, 0.2], [b, 0.8], [rest, 5.0]]);
+    let dex = vgc::dex::dex();
+    let names = |q: &vgc::position::Position| -> Vec<u16> { (0..4).map(|i| q.battle.sides[1 - me].mons[i].species as u16).collect() };
+    let has = |q: &vgc::position::Position, c: &[usize]| {
+        let n = names(q);
+        c.iter().all(|&i| n.contains(&(dex.species_id(list[i]["species"].as_str().unwrap()).unwrap() as u16)))
+    };
+    let dets = determinizations(&v, 400, 7).unwrap();
+    assert!(has(&dets[0], &b), "the first guess is the likeliest");
+    let (na, nb) = (dets.iter().filter(|q| has(q, &a)).count(), dets.iter().filter(|q| has(q, &b)).count());
+    assert_eq!(na + nb, 400);
+    assert!((50..=112).contains(&na), "{na} of 400 with a chance of 0.2");
+}

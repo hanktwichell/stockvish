@@ -17,6 +17,8 @@
 //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
 //   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
 //              too (`oppHabits` in the state, src/search/human.rs `Habits`); hb=all on every later turn as well
+//   bk         with mem=, closed sheets: which two they have in the back, from the games they led as they do now
+//              (`backs` on their side of the state, src/position.rs), not from how often each was brought
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -197,6 +199,24 @@ function legalize(choice, request) {
 const toIDLocal = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** The opponent's name and their six at team preview, from the room's log (null before the preview). */
+/** Puts the chances of what they have in the back (opp_memory.js `backs`) on their side of the state. */
+function addBacks(m, state, ctx) {
+  const {backs, baseId, factsFromLog, sixKey} = require('./opp_memory');
+  const me = ctx.side === 'p1' ? 0 : 1;
+  const foe = state.sides[1 - me];
+  if (foe.pokemon.length !== 6) return;
+  const ids = foe.pokemon.map(p => baseId(p.baseSpecies || p.species));
+  if (!m.foeLeads) {
+    const f = factsFromLog(ctx.log(), ctx.side === 'p1' ? 'p2' : 'p1');
+    m.foeLeads = ((f && f.leads) || []).map(x => ids.indexOf(baseId(x)));
+    m.ourSix = f && sixKey(m.sb.tracker.sides[ctx.side].preview.map(p => p.species));
+  }
+  if (m.foeLeads.length !== 2 || m.foeLeads.includes(-1)) return;
+  const seen = foe.pokemon.map((p, i) => (p.revealed ? i : -1)).filter(i => i >= 0);
+  const b = backs(m.memEntry, ids, m.foeLeads, seen, m.ourSix);
+  if (b) foe.backs = b;
+}
+
 /** A memory entry's leads and brought counts by the opponent's preview indexes (`oppPreview` for the engine). */
 function previewHistory(entry, pokemon) {
   const {baseId} = require('./opp_memory');
@@ -303,6 +323,7 @@ function enginePlayer(o = {}) {
       const h = habits(m.memEntry, state.turn, them, us);
       if (h) state.oppHabits = h;
     }
+    if (o.backs && m.memEntry && !request.teamPreview) addBacks(m, state, ctx);
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
@@ -504,6 +525,7 @@ function single(spec) {
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
+    else if (p === 'bk') o.backs = true;
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
     else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)

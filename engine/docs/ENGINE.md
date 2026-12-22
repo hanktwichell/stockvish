@@ -1068,6 +1068,18 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **which two a regular has in the back, from the leads they show** (`bk`, `opp_memory.js` `backs`, `backs` in the
+  state; off by default, not in v1.3.2). Until now memory gave each Pokémon's overall rate of being brought, and the
+  engine drew the unseen two one after the other from those, so even a pair known at 70% was drawn about 38% of the time.
+  Now whole pairs are weighed by the earlier games: fully with the same leads, 0.15 with one of them, 0.05 with neither,
+  0.93 for each game since, eight times as much with our team of now; and the engine draws whole pairs.
+  - On 7,502 ladder games, 6,725 with both back Pokémon seen, first tuned on the earlier half, on the 3,363 later ones: the
+    true pair got a chance of 0.30 before and 0.51 now, the likeliest pair was right 46% and 64% of the time, log loss 1.417
+    to 0.997 (gain [0.394, 0.447]). Met 1-9 times: 1.462 to 1.272; new sixes: no change. (Published names are hidden, so
+    this goes by the six alone; the ladder's memory also knows the name.) The final weights are slightly better still.
+  - Is it worth anything in play? `offeval` has a new setting for it, `cl=NAME`: the engine searches what the player knew
+    at the time (closed sheets, the memory of the games before) and is judged against the true four and the real reply.
+    Running on 2,500 of 5,328 positions of turns 1 to 3: today's guesses, `bk`, the true back, everything known.
 - Dec 22, **v1.3.2 against v1.3.1: 219-181 over 400 games, 54.75% [49.9, 59.6], about +33 Elo [-1, +67].** Both exactly
   as they run on the ladder (closed sheets, 2 s a move, `greedy`, each learning the other in its own memory), our own 11
   teams, sides and teams swapped in pairs, our teams taken out of v1.3.2's team file. Two independent halves: 112-88 and

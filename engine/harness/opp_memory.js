@@ -192,6 +192,43 @@ function weighted(entry, ourSix, {decay = 0.9, same = 4} = {}) {
   return out;
 }
 
+/**
+ * Which Pokémon wait in the back, from the entry's earlier games: every way to fill the places still unseen, with its
+ * chance. `ids` are their six (baseId, preview order), `leads` the indexes they led with, `seen` those shown so far.
+ * A game with these leads counts fully, with one of them 0.15, with neither 0.05; 0.93 for each game since, and 8 times
+ * as much if we had the team we have now (`ourSix`). On top, one game's weight of how often each was brought at all.
+ * Fitted on the first half of 6,725 ladder games whose four were all seen (docs/ENGINE.md, Dec 22).
+ * [[[index, ...], chance], ...], likeliest first; null when nothing is left to guess or remembered.
+ */
+function backs(entry, ids, leads, seen, ourSix, {decay = 0.93, same = 8, one = 0.15, none = 0.05, base = 1} = {}) {
+  const left = 4 - seen.length;
+  if (!entry || !entry.n || leads.length !== 2 || ids.length !== 6 || left < 1 || left > 2 || !leads.every(i => seen.includes(i))) return null;
+  const rest = ids.map((_, i) => i).filter(i => !leads.includes(i));
+  // how often each was brought, shrunk toward 4 of 6, as the chance of each pair drawn one after the other
+  const w = i => ((entry.brought[ids[i]] || 0) + 4 / 3) / (entry.n + 2);
+  const tot = rest.reduce((a, i) => a + w(i), 0);
+  const pairs = [];
+  rest.forEach((i, k) => rest.slice(k + 1).forEach(j => pairs.push({
+    p: [i, j], ids: [ids[i], ids[j]], c: 0, b: w(i) / tot * w(j) / (tot - w(i)) + w(j) / tot * w(i) / (tot - w(j))})));
+  const lead = leads.map(i => ids[i]);
+  const recent = entry.recent || [];
+  recent.forEach((g, k) => {
+    const theirs = String(g.l || '').split('+');
+    if (theirs.length !== 2) return;
+    const both = theirs.filter(x => lead.includes(x)).length;
+    const wt = decay ** (recent.length - 1 - k) * (g.us && g.us === ourSix ? same : 1) * (both === 2 ? 1 : both ? one : none);
+    const had = g.b.filter(x => !lead.includes(x));   // the others it showed then: up to two fit a pair, more hold it
+    if (!had.length) return;
+    const fits = pairs.filter(x => had.every(y => x.ids.includes(y)) || (both < 2 && x.ids.every(y => had.includes(y))));
+    const sum = fits.reduce((a, x) => a + x.b, 0);
+    for (const x of fits) x.c += wt * x.b / sum;
+  });
+  const out = pairs.filter(x => seen.every(i => leads.includes(i) || x.p.includes(i)))
+    .map(x => [x.p.filter(i => !seen.includes(i)), x.c + base * x.b]);
+  const all = out.reduce((a, x) => a + x[1], 0);
+  return all > 0 ? out.map(([p, c]) => [p, +(c / all).toFixed(4)]).sort((a, b) => b[1] - a[1]) : null;
+}
+
 class OppMemory {
   constructor(file) {
     this.file = file;
@@ -285,4 +322,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs};

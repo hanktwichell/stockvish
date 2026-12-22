@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings, habits} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -112,4 +112,23 @@ test('later turns: what each Pokémon chose, turn 2 by the leads, and no replace
   assert.deepEqual(habits(e, 2, ['pikachu', 'talonflame'], []).t2, []);
   assert.deepEqual(habits(e, 3, ['indeedeef', 'talonflame'], []).t2, []);
   assert.equal(habits({n: 1, recent: [{l: 'a+b', b: [], us: ''}]}, 2, [], []), null);
+});
+
+test('the back follows the leads they show, and what they have shown since', () => {
+  const m = new OppMemory(null);
+  const play = (l, b) => m.record('someone', {preview: SIX, leads: l, brought: [...l, ...b], sets: {}}, ours(US), true);
+  for (let i = 0; i < 6; i++) play(['gardevoir', 'indeedeef'], ['basculegion', 'pikachu']);
+  for (let i = 0; i < 6; i++) play(['talonflame', 'regidrago'], ['pikachu', 'gardevoir']);
+  const e = m.lookup('someone', SIX), ids = SIX.map(x => x.toLowerCase().replace('-', ''));
+  const b = backs(e, ids, [0, 5], [0, 5], sixKey(US));
+  assert.equal(b.length, 6);
+  assert.deepEqual(b[0][0], [2, 3]);
+  assert.ok(b[0][1] > 0.7, `${b[0][1]}`);
+  assert.ok(Math.abs(b.reduce((a, x) => a + x[1], 0) - 1) < 1e-3);
+  assert.deepEqual(backs(e, ids, [1, 4], [1, 4], sixKey(US))[0][0], [0, 3]);
+  // one of the back has come in: only the other is left to guess
+  const c = backs(e, ids, [0, 5], [0, 3, 5], sixKey(US));
+  assert.deepEqual([c.length, c[0][0]], [3, [2]]);
+  assert.equal(backs(e, ids, [0, 5], [0, 2, 3, 5], sixKey(US)), null);
+  assert.equal(backs(null, ids, [0, 5], [0, 5], ''), null);
 });
