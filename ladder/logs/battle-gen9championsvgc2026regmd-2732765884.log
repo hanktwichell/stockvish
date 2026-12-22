@@ -1,0 +1,161 @@
+|t:|1797931673
+|gametype|doubles
+|player|p1|Opponent|265|1726
+|player|p2|Stockvishy|266|1707
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Meganium, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797931679
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Meganium|Meganium, L50, F|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797931706
+|detailschange|p1b: Meganium|Meganium-Mega, L50, F
+|-mega|p1b: Meganium|Meganium|Meganiumite
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2b: Rillaboom|Fake Out|p1b: Meganium
+|-damage|p1b: Meganium|89/100
+|move|p2a: Swampert|Ice Punch|p1b: Meganium
+|-supereffective|p1b: Meganium|1
+|-crit|p1b: Meganium
+|-damage|p1b: Meganium|4/100
+|cant|p1b: Meganium|flinch
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|146/207
+|
+|-heal|p1b: Meganium|10/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|158/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797931723
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Meganium
+|-activate|p1b: Meganium|move: Protect
+|move|p2a: Swampert|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|8/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|64/207
+|
+|-heal|p1b: Meganium|16/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|76/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|14/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797931736
+|move|p2b: Rillaboom|Grassy Glide|p1b: Meganium
+|-resisted|p1b: Meganium|1
+|-damage|p1b: Meganium|2/100
+|move|p2a: Swampert|Ice Punch|p1b: Meganium
+|-supereffective|p1b: Meganium|1
+|-damage|p1b: Meganium|0 fnt
+|faint|p1b: Meganium
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Kingambit|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797931739
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Basculegion|atk|1
+|turn|4
+|
+|t:|1797931746
+|move|p2b: Incineroar|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|16/100
+|cant|p1a: Kingambit|flinch
+|move|p2a: Swampert|High Horsepower|p1b: Basculegion
+|-damage|p1b: Basculegion|25/100
+|move|p1b: Basculegion|Flip Turn|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|102/202
+|
+|t:|1797931746
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100|[from] Flip Turn
+|
+|-heal|p1a: Kingambit|22/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|114/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797931752
+|move|p1b: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|35/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Swampert|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Swampert|119/177|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Incineroar|20/202|[from] Recoil
+|
+|-heal|p2b: Incineroar|32/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797931753
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|switch|p1a: Basculegion|Basculegion, L50, M|25/100
+|turn|6
+|
+|t:|1797931756
+|move|p1a: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Incineroar|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Incineroar|15/202|[from] Recoil
+|
+|win|Stockvishy
