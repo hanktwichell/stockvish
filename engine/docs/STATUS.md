@@ -1,4 +1,4 @@
-# Dragonite: status (agent 1, Dec 20, 2026)
+# Status (agent 1, Dec 20, 2026)
 
 Branch `claude/cool-planck-6y2thk`. Agent 2's harness work is on `claude/agent2-showdown-harness` and merged here
 regularly (`docs/agent2/STATUS.md`).

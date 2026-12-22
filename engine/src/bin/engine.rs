@@ -31,7 +31,8 @@ struct BringPrior {
     leads: Option<[u8; 2]>,
 }
 
-/// The engine's own version, as the ladder counts them (the crate's stays put: other builds lock it).
+/// The model that plays, Dragonite v1.x, as the ladder counts its versions (the crate's own version stays put: other
+/// builds lock it).
 const VERSION: &str = "1.3.1-dev";
 
 /// `$VGC_BRING=1`, closed sheets: each unrevealed opponent entry's chance of having been brought, from the preview
@@ -137,7 +138,7 @@ fn main() {
         let (cmd, rest) = line.split_once(' ').unwrap_or((line, ""));
         match cmd {
             "vgc" => {
-                writeln!(out, "id name Dragonite V{VERSION}").ok();
+                writeln!(out, "id name Stockvish (Dragonite v{VERSION})").ok();
                 writeln!(out, "vgcok").ok();
             }
             "isready" => {

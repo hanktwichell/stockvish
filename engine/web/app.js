@@ -134,7 +134,7 @@
     if (worker) worker.terminate();
     worker = new Worker('worker.js');
     $('go').disabled = true;
-    $('status').textContent = 'Starting Dragonite…';
+    $('status').textContent = 'Starting the engine…';
     $('bar').style.width = '0';
     let total = 0, done = 0;
     worker.onmessage = e => {
@@ -156,7 +156,7 @@
         render();
       } else if (m.type === 'error') {
         const k = String(m.error);
-        $('status').textContent = WHY[k] || (/^(species|item|ability|move) /.test(k) ? `Dragonite doesn't know the ${k} (only Regulation M-D's Pokémon, items and moves).` : `Couldn't review this game: ${k}`);
+        $('status').textContent = WHY[k] || (/^(species|item|ability|move) /.test(k) ? `The engine doesn't know the ${k} (only Regulation M-D's Pokémon, items and moves).` : `Couldn't review this game: ${k}`);
         $('go').disabled = false;
       }
     };
@@ -183,7 +183,7 @@
 
   addEventListener('claude:export', e => e.detail.setRows('#tbl', game.rows.map(r => ({
     Turn: r.turn, Player: `P${r.side + 1}`, 'P1 win': `${pct(r.p1_win)}%`, Played: r.played,
-    Cost: (100 * r.loss).toFixed(1), Verdict: r.verdict, "Dragonite's choice": r.same ? 'same' : r.best,
+    Cost: (100 * r.loss).toFixed(1), Verdict: r.verdict, "Engine's choice": r.same ? 'same' : r.best,
   }))));
 
   fetch('sample.json').then(r => r.json()).then(s => {

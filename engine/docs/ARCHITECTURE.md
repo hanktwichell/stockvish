@@ -1,4 +1,4 @@
-# Dragonite: architecture and interfaces
+# VGC engine: architecture and interfaces
 
 Target format: **[Gen 9 Champions] VGC 2026 Reg M-D** (`gen9championsvgc2026regmd`): doubles, bring 6 pick 4,
 level 50, Mega Evolution, no Terastallization, Champions stat points (HP = base + SP + 75, other = base + SP + 20,
@@ -79,7 +79,7 @@ IDs (lowercase, no spaces: `toID`). Fields marked *opt* may be omitted.
 ## Engine protocol (UCI-like, line based, stdin/stdout)
 
 ```
-> vgc                                 < id name Dragonite ... / vgcok
+> vgc                                 < id name Stockvish (Dragonite v...) / vgcok
 > position <state JSON on one line>
 > go movetime 2000 [threads 4] [dets K]  < info sims .. rows .. cols .. dets .. value 0.62 time ..
                                       < bestmove move 1 2, move 3 -1 mega   (Showdown choice syntax)

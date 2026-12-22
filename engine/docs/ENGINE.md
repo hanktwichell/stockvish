@@ -1,10 +1,9 @@
-# Dragonite: how it plays, how to run it, how strong it is
+# Stockvish's engine: how it plays, how to run it, how strong it is
 
-The engine is called **Dragonite** (the owner, Dec 22, 2026). Stockvish is the project around it: the site, the app
-(which has a TypeScript search of its own) and the teams. Its versions are **Dragonite V1.x**, the same numbers as
-before: V1.3 is on the ladder, V1.3.1 is the candidate, and the "v1.0" to "v1.3" below are these. The crate stays
-`vgc`, the binary `engine` and the environment variables `VGC_*`, as other builds use them; older entries say "the
-engine". The Pokémon appears in a few team lists here, as Dragonite or Mega Dragonite with its partners.
+**Names (the owner, Dec 22, 2026).** Stockvish is the engine; **Dragonite v1.x** is the model that plays: the search
+with its settings, value network and human model, frozen under one number. The numbers are the same as before:
+Dragonite v1.3 is on the ladder, v1.3.1 is the candidate, and "v1.0" to "v1.3" below are Dragonite's. (Dragonite and
+Mega Dragonite in the team lists are the Pokémon.)
 
 Agent 1's part (`src/`, `tools/`). The interfaces are in `docs/ARCHITECTURE.md`; agent 2's harness in
 `docs/agent2/STATUS.md`; the simulator's agreement with Showdown in `docs/SIM_FIDELITY.md`.
