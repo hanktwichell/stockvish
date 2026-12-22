@@ -10,3 +10,4 @@ pub mod rng;
 pub mod search;
 pub mod team;
 pub mod value;
+pub mod foresee;
