@@ -1,0 +1,132 @@
+|t:|1797961444
+|gametype|doubles
+|player|p1|Opponent|266|1832
+|player|p2|Stockvishy|266|1799
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797961447
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Emergency Exit|Trace|[from] ability: Trace|[of] p1b: Golisopod
+|turn|1
+|
+|t:|1797961449
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Expanding Force|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Farigiraf|1
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|74/100
+|-damage|p1b: Golisopod|72/100
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1797961452
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Expanding Force|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Farigiraf|1
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|38/100
+|-damage|p1b: Golisopod|28/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|63/100|[from] item: Sitrus Berry
+|move|p1b: Golisopod|Leech Life|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-heal|p1b: Golisopod|79/100|[from] drain|[of] p2b: Indeedee
+|-damage|p1b: Golisopod|62/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797961455
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797961457
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Golisopod|Leech Life|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2b: Regidrago
+|faint|p2b: Regidrago
+|move|p2a: Gardevoir|Expanding Force|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Primarina|42/100
+|-damage|p1b: Golisopod|70/100
+|
+|-heal|p1a: Primarina|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797961458
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|4
+|
+|t:|1797961460
+|move|p1b: Golisopod|Leech Life|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Gardevoir
+|faint|p2a: Gardevoir
+|move|p1a: Primarina|Hyper Voice|p2b: Gengar
+|-damage|p2b: Gengar|15/135
+|-start|p1a: Primarina|Disable|Hyper Voice|[from] ability: Cursed Body|[of] p2b: Gengar
+|move|p2b: Gengar|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|66/100
+|-unboost|p1b: Golisopod|spd|1
+|
+|-heal|p1a: Primarina|54/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797961462
+|switch|p1a: Farigiraf|Farigiraf, L50, M|63/100
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Golisopod|Leech Life|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797961464
+|move|p1b: Golisopod|Sucker Punch|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|win|Opponent

@@ -1,0 +1,140 @@
+|t:|1797961522
+|gametype|doubles
+|player|p1|Opponent|1|1721
+|player|p2|Stockvishy|266|1768
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797961526
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1797961531
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Basculegion|Flip Turn|p2b: Indeedee
+|-damage|p2b: Indeedee|117/177
+|-damage|p1a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|
+|t:|1797961536
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Salamence|Hyper Voice|p2a: Milotic|[spread] p2a,p2b
+|-damage|p2a: Milotic|141/202
+|-damage|p2b: Indeedee|53/177
+|move|p2a: Milotic|Ice Beam|p1b: Salamence
+|-supereffective|p1b: Salamence|2
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-heal|p2b: Indeedee|64/177|[from] Grassy Terrain
+|-heal|p2a: Milotic|153/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797961541
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1797961554
+|move|p2b: Indeedee|Helping Hand|p2a: Milotic
+|-singleturn|p2a: Milotic|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Rillaboom|Fake Out|p2a: Milotic
+|-damage|p2a: Milotic|126/202
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|cant|p2a: Milotic|flinch
+|
+|-heal|p2b: Indeedee|75/177|[from] Grassy Terrain
+|-heal|p2a: Milotic|138/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797961559
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Kingambit|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p2a: Milotic|Scald|p1b: Kingambit
+|-damage|p1b: Kingambit|20/100y
+|move|p1a: Rillaboom|High Horsepower|p2a: Milotic
+|-damage|p2a: Milotic|82/202
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|132/202|[from] item: Sitrus Berry
+|
+|-heal|p1b: Kingambit|26/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|144/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797961561
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|4
+|
+|t:|1797961563
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Rillaboom|Grassy Glide|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|4/202
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|77/168
+|move|p2a: Milotic|Ice Beam|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|21/100
+|move|p2b: Dragonite|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Kingambit
+|
+|-heal|p2a: Milotic|16/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797961565
+|switch|p1a: Basculegion|Basculegion, L50, M|83/100
+|turn|5
+|
+|t:|1797961570
+|move|p2a: Milotic|Scald|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|48/100
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy
