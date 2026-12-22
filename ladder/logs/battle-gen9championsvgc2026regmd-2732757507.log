@@ -1,0 +1,187 @@
+|t:|1797929638
+|gametype|doubles
+|player|p1|Opponent|265|1685
+|player|p2|Stockvishy|266|1692
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797929655
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Garchomp|Garchomp, L50, M|185/185
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797929676
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Rillaboom|U-turn|p2a: Garchomp
+|-damage|p2a: Garchomp|142/185
+|-damage|p1a: Rillaboom|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|t:|1797929677
+|switch|p1a: Kommo-o|Kommo-o, L50, M|100/100|[from] U-turn
+|move|p2b: Heatran|Heat Wave|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|76/100
+|-status|p1a: Kommo-o|brn
+|
+|-heal|p2a: Garchomp|153/185|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|83/100 brn|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|89/100 brn|[from] item: Leftovers
+|-damage|p1a: Kommo-o|83/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797929696
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|move|p2a: Garchomp|Dragon Claw|p1a: Kommo-o
+|-supereffective|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|0 fnt
+|faint|p1a: Kommo-o
+|-damage|p2a: Garchomp|135/185|[from] item: Life Orb
+|move|p2b: Heatran|Earth Power|p1b: Primarina
+|-damage|p1b: Primarina|69/100
+|
+|-heal|p2a: Garchomp|146/185|[from] Grassy Terrain
+|-heal|p1b: Primarina|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797929696
+|switch|p1a: Rillaboom|Rillaboom, L50, M|87/100
+|turn|3
+|
+|t:|1797929716
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Primarina
+|-damage|p1b: Primarina|43/100
+|-damage|p2a: Garchomp|128/185|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Rillaboom|75/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|-damage|p1a: Rillaboom|55/100|[from] Recoil
+|move|p2b: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Primarina|24/100
+|faint|p1a: Rillaboom
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-heal|p1b: Primarina|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797929718
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1797929721
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Raichu|Fake Out|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p2b: Heatran|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|11/100
+|move|p1b: Primarina|Hyper Voice|p2b: Heatran|[spread] p2b
+|-activate|p2a: Regieleki|move: Protect
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|28/198
+|
+|-heal|p1a: Raichu|18/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|40/198|[from] Grassy Terrain
+|-heal|p1b: Primarina|36/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797929723
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Regieleki|Volt Switch|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p1a: Raichu|Focus Blast|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Raichu|24/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|43/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797929724
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|6
+|
+|t:|1797929726
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Primarina|Protect||[still]
+|-fail|p1b: Primarina
+|move|p2a: Regieleki|Thunderbolt|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Raichu|Zap Cannon|p2b: Froslass
+|-damage|p2b: Froslass|29/147
+|-status|p2b: Froslass|par
+|cant|p2b: Froslass|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797929728
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Regieleki|Thunderbolt|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797929730
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Regieleki|Thunderbolt|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|win|Stockvishy

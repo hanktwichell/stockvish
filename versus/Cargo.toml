@@ -1,0 +1,16 @@
+[package]
+name = "versus"
+version = "0.1.0"
+edition = "2021"
+description = "Internal matches between the repository's two engines, refereed by engine/'s simulator"
+license = "MIT"
+
+[dependencies]
+vgc = { path = "../engine" }
+tyranitar = { path = "../tyranitar" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+debug = 1

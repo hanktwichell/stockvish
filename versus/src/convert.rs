@@ -1,0 +1,100 @@
+//! A position of the referee (engine/'s simulator) as Tyranitar's `Battle`, and Tyranitar's answer as the referee's choice.
+use tyranitar::battle as tb;
+use tyranitar::dex as td;
+use vgc::dex::{dex, Status};
+use vgc::sim::choice::SlotChoice;
+use vgc::state::{self as vs, Pos, ProtectKind};
+
+fn at(b: &vs::Battle, src: Option<(u8, u8)>) -> Option<u8> {
+    let (s, i) = src?;
+    (0..2).find(|&k| b.sides[s as usize].active[k] == i && b.sides[s as usize].mons[i as usize].alive()).map(|k| s * 2 + k as u8)
+}
+fn weather(w: vs::Weather) -> tb::Weather {
+    match w { vs::Weather::None => tb::Weather::None, vs::Weather::Sun => tb::Weather::Sun, vs::Weather::Rain => tb::Weather::Rain, vs::Weather::Sand => tb::Weather::Sand, vs::Weather::Snow => tb::Weather::Snow }
+}
+fn terrain(t: vs::Terrain) -> tb::Terrain {
+    match t { vs::Terrain::None => tb::Terrain::None, vs::Terrain::Electric => tb::Terrain::Electric, vs::Terrain::Grassy => tb::Terrain::Grassy, vs::Terrain::Misty => tb::Terrain::Misty, vs::Terrain::Psychic => tb::Terrain::Psychic }
+}
+
+/// `base`: each side's four as Tyranitar built them from the paste, in the order they were brought.
+pub fn position(b: &vs::Battle, base: &[[tb::Mon; 4]; 2], seed: u64) -> tb::Battle {
+    let (d, t) = (dex(), td::dex());
+    let mut g = tb::Battle::new(&base[0], &base[1], tb::Dice::Keyed(seed));
+    g.weather = weather(b.field.weather); g.wt = b.field.weather_turns;
+    g.terrain = terrain(b.field.terrain); g.tt = b.field.terrain_turns;
+    g.tr = b.field.trick_room; g.turn = b.turn.min(250) as u8;
+    for s in 0..2 {
+        let (v, o) = (&b.sides[s], &mut g.sides[s]);
+        o.act = v.active; o.tailwind = v.cond.tailwind; o.reflect = v.cond.reflect; o.lscreen = v.cond.light_screen; o.veil = v.cond.aurora_veil;
+        o.mega_used = v.mega_used; o.tspikes = v.cond.toxic_spikes; o.spikes = v.cond.spikes; o.rocks = v.cond.stealth_rock; o.web = v.cond.sticky_web;
+        o.fainted = v.mons[..v.n as usize].iter().filter(|m| !m.alive()).count() as u8;
+        for i in 0..v.n as usize {
+            let (m, x) = (&v.mons[i], &mut o.mons[i]);
+            // forme: a Mega keeps its slot in `mega`; Palafin and Aegislash trade stats with the spare set
+            if let Some(sp) = t.species(&d.sp(m.species).id) {
+                if sp != x.sp { if !t.species[sp as usize].mega { std::mem::swap(&mut x.stats, &mut x.mega_stats); } x.sp = sp; }
+            }
+            x.stats = m.stats; x.stats[0] = m.maxhp; x.hp = if m.alive() { m.hp } else { 0 };
+            x.item_ix = if m.item == vgc::dex::NO_ITEM { u16::MAX } else { t.item(&d.item(m.item).id).unwrap_or(u16::MAX) };
+            x.item = if x.item_ix == u16::MAX { td::It::None } else { t.items[x.item_ix as usize].kind };
+            x.base_ab = td::Ab::from_id(&d.abilities[m.base_ability as usize].id);
+            x.status = match m.status { Status::None => 0, Status::Brn => tb::BRN, Status::Par => tb::PAR, Status::Slp => tb::SLP, Status::Frz => tb::FRZ, Status::Psn => tb::PSN, Status::Tox => tb::TOX };
+            x.ctr = m.status_turns;
+            if m.vol.disguise_busted || d.sp(m.species).id.contains("busted") { x.busted = true; }
+            x.fresh();
+            if !m.active { continue; }
+            let (u, y) = (&m.vol, &mut x.v);
+            let slot = |id| m.move_slot(id).map_or(tb::NONE, |k| k as u8);
+            let foe_or_ally = |loc: i8| { let p = Pos::new(s, (v.active[1] == i as u8) as usize); p.from_loc(loc).map_or((1 - s as u8) * 2, |q| q.side * 2 + q.slot) };
+            for k in 0..7 { y.boosts[k] = m.boosts[k]; }
+            let ty = |q: vgc::dex::Type| if (q as u8) < 18 { q as u8 } else { td::NOTYPE };
+            y.types = [ty(m.types[0]), ty(m.types[1])];
+            y.ab = if u.ability_suppressed { td::Ab::None } else { td::Ab::from_id(&d.abilities[m.ability as usize].id) };
+            y.acts = m.move_actions; y.fresh = m.active_turns == 0;
+            if u.stall_active && u.stall_counter > 1 { y.stall = u.stall_counter; y.stall_turn = g.turn.saturating_sub(1); }
+            if u.ally_switch > 0 { y.aswitch = (u.ally_switch_counter.min(243) as u8, g.turn.saturating_sub(1)); }
+            if u.protect != ProtectKind::None { y.protect = td::Fx::Protect; }
+            if let Some(l) = u.choice_lock { y.lock = slot(l); }
+            if u.encore_turns > 0 { y.encore = (u.encore_turns, u.encore_move); }
+            if u.disable_turns > 0 { y.disable = (u.disable_turns, slot(u.disable_move)); }
+            // Tyranitar doesn't count PP: a move that has run out is barred the way Disable would
+            if y.disable.0 == 0 { if let Some(k) = (0..m.nmoves as usize).find(|&k| m.pp[k] == 0) { y.disable = (9, k as u8); } }
+            y.taunt = u.taunt_turns; y.sub = u.substitute; y.conf = u.confusion; y.yawn = u.yawn; y.perish = u.perish;
+            y.seed = u.leech_seed.map_or(tb::NONE, |(a, k)| a * 2 + k);
+            if u.partial_trap > 0 { if let Some(p) = at(b, u.ptrap_source) { y.trap = (u.partial_trap, p); } }
+            y.trapped = u.trapped || u.ingrain;
+            if let Some((mv, loc)) = u.charging { let k = slot(mv); if k != tb::NONE { y.charging = (k, foe_or_ally(loc)); y.hidden = matches!(t.moves[x.moves[k as usize] as usize].fx, td::Fx::PhantomForce | td::Fx::Dig | td::Fx::Fly); } }
+            if let Some((mv, n, _)) = u.locked_move { let k = slot(mv); if k != tb::NONE { y.rampage = (k, n); } }
+            y.recharge = u.recharge; y.dbond = u.destiny_bond; y.imprison = u.imprison; y.throat = u.throat_chop; y.healblock = u.heal_block;
+            y.hits_taken = m.times_attacked; y.last = m.last_move.map_or(tb::NONE, slot); y.failed = m.move_last_turn_failed;
+            y.flash = u.flash_fire; y.unburden = m.item_lost && m.item == vgc::dex::NO_ITEM; y.glaive = u.glaive_rush > 0; y.charge = u.charge;
+            y.slow = u.slow_start; y.protean = u.protean_used; y.curse = u.curse; y.salt = u.salt_cure;
+            y.commanding = u.commanding; y.commanded = u.commanded.is_some();
+        }
+    }
+    g
+}
+
+/// Tyranitar's action for `p` as one of the referee's options; `None` when it isn't one of them.
+pub fn action(side: usize, slot: usize, a: tb::Act, opts: &[SlotChoice]) -> Option<SlotChoice> {
+    if opts.len() == 1 { return Some(opts[0]); }
+    let p = Pos::new(side, slot);
+    let same = |x: &&SlotChoice, sl: u8, mg: bool| matches!(**x, SlotChoice::Move { slot, mega, .. } if slot == sl && mega == mg);
+    match a {
+        tb::Act::Pass => opts.iter().find(|o| **o == SlotChoice::Pass).copied(),
+        tb::Act::Switch(i) => opts.iter().find(|o| **o == SlotChoice::Switch(i)).copied(),
+        tb::Act::Move { slot: ms, target, mega } => {
+            let loc = p.loc_of(Pos { side: target >> 1, slot: target & 1 });
+            let o: Vec<&SlotChoice> = opts.iter().filter(|x| same(x, ms, mega)).collect();
+            let to = |x: &SlotChoice| if let SlotChoice::Move { target, .. } = x { *target } else { 0 };
+            o.iter().find(|x| to(x) == loc)
+                // a move that asks for no target has the one option
+                .or_else(|| o.iter().find(|x| to(x) == 0 && o.len() == 1))
+                // Expanding Force in Psychic Terrain hits both foes; Tyranitar names the first slot even when it's empty
+                .or_else(|| o.iter().find(|x| loc > 0 && to(x) > 0))
+                .map(|x| **x)
+        }
+    }
+}
+/// The move slots the referee lets `p` choose, as Tyranitar's mask
+pub fn usable(b: &vs::Battle, p: Pos) -> u8 { b.usable_moves(p).iter().filter(|&&i| i < 4).fold(0, |a, &i| a | 1 << i) }

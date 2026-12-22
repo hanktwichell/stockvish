@@ -220,7 +220,7 @@ pub fn optimize(team: &Team, field: &[Team], fresh: &[Team], seen: &(dyn Fn(&Set
     let tried: Vec<usize> = ms.iter().map(|m| m.arms.len()).collect();
     let worth: Vec<Vec<(&'static str, f64)>> = (0..ms.len()).map(|i| (0..FN).map(|k| (FEATURES[k], f.mean[f.off[i] + k])).collect()).collect();
     let cm: Vec<Member> = ms.iter().enumerate().map(|(i, m)| { let mut arms = vec![Arm { spread: m.arms[0].spread, feat: [0.0; FN], why: "original", live: true }]; if best[i].0 != 0 { let a = &m.arms[best[i].0]; arms.push(Arm { spread: a.spread, feat: [0.0; FN], why: a.why, live: true }); } Member { set: m.set.clone(), arms } }).collect();
-    let hmu = scouts(&team.sets, &hm, b, r.next());
+    let sd = r.next(); let hmu = if b.confirm < b.block { vec![] } else { scouts(&team.sets, &hm, b, sd) };
     let o = run_blocks(&cm, &hm, &hmu, b.confirm / b.block, b, r.next(), &|i, r, _| r.below(cm[i].arms.len()) as u16); games += o.len();
     let base = o.iter().map(|x| x.y as f64).sum::<f64>() / o.len().max(1) as f64;
     let eff = plain(&cm, &o);

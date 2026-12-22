@@ -27,17 +27,27 @@ the lead over `spreadopt` (0.4% ± 0.4) is within the noise.
 +3.5% ± 1.5 on B and +2.4% ± 0.9 over both (22 up, 12 down). It is noisier but agrees that they gain. The other spreads
 were not run with it, and the search players were too slow for a useful sample.
 
-## Does following the metagame help? Not measurably, so far
+## Does following the metagame help? Not shown, in two tests
 
 **C.** B's 18 teams tuned instead for the metagame of Dec 3, before Reg M-D brought Heatran, Regidrago, Regieleki and
 others, and judged against the same 35 Reg M-D teams: +1.6% ± 0.4, the same as tuning for the right one (difference
 0.0% ± 0.4).
 
+**The larger test**, planned in writing before it ran ([plan and full result](METATEST.md)): 120 ladder teams tuned for the current
+metagame and for the one of Dec 3, this time with only the old Pokémon and the old spread statistics.
+
+| Current minus old | |
+|---|---|
+| against 53 Reg M-D teams (the measure that counts) | +0.24% ± 0.14, 95% interval -0.04% to +0.52%: not significant |
+| against 49 Las Vegas teams (Reg M-C) | +0.26% ± 0.14 |
+| the first less the second: fit to the metagame itself | -0.02% ± 0.12 |
+
+The spreads tuned for today do no better against today's teams than against last regulation's, relative to the old ones. The gain
+from tuning (+1.4% ± 0.2 here, over typical ladder spreads) comes from what works for the team in general.
+
 What is shown: the metagame model predicts the next tournament much better than the alternatives (excess log loss
 1.44, against 1.87 for the last event alone and 2.26 for all past events alike; 38 events predicted). What isn't:
-that this turns into better spreads. The gains found so far seem to come from what works for the team in general.
-A real effect of up to about 0.8% would fit these numbers too. The test may also understate it, because the Dec 3 field was
-drawn from December teams reweighted to the older usage, so its sets already belong to the new regulation.
+that this turns into better spreads.
 
 ## Limits
 
