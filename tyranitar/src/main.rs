@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use tyranitar::{dex::dex, meta::{self, *}, opt::{self, Budget}, rng::Rng, team::*};
+use tyranitar::{dex::dex, explain, meta::{self, *}, opt::{self, Budget}, pilot::*, rng::Rng, team::*};
 
 fn backtest(m: &Meta) {
     // every event with enough teams, predicted from the ones before it
@@ -29,31 +29,85 @@ fn same(a: &Team, b: &Team) -> bool { let k = |t: &Team| { let mut v: Vec<u16> =
 fn optimize(m: &Meta, a: &[String], o: &HashMap<String, String>) {
     let teams = read_teams(&a[1]);
     let asof = o.get("asof").map_or(day(&m.latest().date) + 1, |d| day(d)); let reg = o.get("reg").cloned().unwrap_or_else(|| m.latest().regulation.clone());
-    let u = usage(&m.events, asof, &reg, PARAMS); let n: usize = num(o, "field", 160); let seed: u64 = num(o, "seed", 1);
+    let u = usage(&m.events, asof, &reg, PARAMS); let n: usize = num(o, "field", 400); let seed: u64 = num(o, "seed", 1);
     let ex = o.get("exclude").map(|f| read_teams(f)).unwrap_or_default();
-    let b = Budget::seconds(num(o, "seconds", 60.0), num(o, "threads", 4)); let lock: Vec<String> = o.get("lock").map_or(vec![], |s| s.split(',').map(tyranitar::dex::to_id).collect());
-    let mut out = String::new(); let quiet = o.contains_key("out");
+    let b = Budget::seconds(num(o, "seconds", 90.0), num(o, "threads", 4)); let list = |k: &str| -> Vec<String> { o.get(k).map_or(vec![], |s| s.split(',').map(tyranitar::dex::to_id).collect()) }; let (lock, only) = (list("lock"), list("only"));
+    let (mut out, mut raw) = (String::new(), String::new()); let quiet = o.contains_key("out");
     for team in &teams {
         if team.sets.len() != 6 { eprintln!("{}: {} Pokémon, 6 needed", team.name, team.sets.len()); continue; }
         let mut team = team.clone(); let mut r = Rng::new(seed); for s in &mut team.sets { if !s.has_sp { s.spread = m.fill(s, &mut r); } }
         let keep = |t: &Team| !same(t, &team) && !ex.iter().any(|e| same(e, t));
         let (f, h) = (m.field(&u, n, seed * 2 + 11, &keep), m.field(&u, n, seed * 2 + 12, &keep));
         let t0 = std::time::Instant::now();
-        let rep = opt::optimize(&team, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| lock.contains(&dex().species[s.species as usize].id), b, seed, &mut |l| if !quiet { eprintln!("  {l}") });
+        let rep = opt::optimize(&team, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| { let id = &dex().species[s.species as usize].id; lock.contains(id) || (!only.is_empty() && !only.contains(id)) }, b, seed, &mut |l| if !quiet { eprintln!("  {l}") });
         println!("{} ({} games, {:.0} s; wins {:.0}% of its games)", team.name, rep.games, t0.elapsed().as_secs_f64(), 100.0 * rep.base);
-        let mut new = team.clone();
+        let mut bold = team.clone(); for (v, s) in rep.members.iter().zip(&mut bold.sets) { s.spread = v.new; } raw += &bold.paste(); raw += "\n";
+        let mut new = team.clone(); let foes = opt::Foes::new(&f);
         for (v, s) in rep.members.iter().zip(&mut new.sets) {
             if v.new == v.set.spread { println!("  {:<18} {}   (best of {})", v.set.name(), v.set.spread.text(), v.tried); continue; }
             println!("  {:<18} {}  ->  {}   {:+.1}% ± {:.1}  {}", v.set.name(), v.set.spread.text(), v.new.text(), 100.0 * v.gain, 100.0 * v.se, if v.kept { "TAKEN" } else { "not confirmed, kept as it was" });
-            if v.kept { s.spread = v.new; }
+            if v.kept {
+                s.spread = v.new; let l = explain::lines(&v.set, v.new, &foes);
+                for (good, mark) in [(true, "+"), (false, "-")] { let t: Vec<String> = l.iter().filter(|x| x.good == good).take(4).map(|x| format!("{} ({:.0}%)", x.text, 100.0 * x.share)).collect(); if !t.is_empty() { println!("       {mark} {}", t.join("; ")); } }
+            }
         }
         out += &new.paste(); out += "\n";
     }
     if let Some(f) = o.get("out") { std::fs::write(f, out).unwrap(); }
+    // every proposal, confirmed or not (to measure what confirming is worth)
+    if let Some(f) = o.get("raw") { std::fs::write(f, raw).unwrap(); }
 }
+/// Likely spreads for sets that show none
+fn fill(m: &Meta, a: &[String], o: &HashMap<String, String>) {
+    let mut r = Rng::new(num(o, "seed", 1)); let mut text = String::new();
+    for mut t in read_teams(&a[1]) { for s in &mut t.sets { if !s.has_sp { s.spread = m.fill(s, &mut r); } } text += &t.paste(); text += "\n"; }
+    match o.get("out") { Some(p) => std::fs::write(p, text).unwrap(), None => print!("{text}") }
+}
+/// Opponents drawn from the expected metagame, as a file for any other tool
+fn write_field(m: &Meta, o: &HashMap<String, String>) {
+    let asof = o.get("asof").map_or(day(&m.latest().date) + 1, |d| day(d)); let reg = o.get("reg").cloned().unwrap_or_else(|| m.latest().regulation.clone()); let ex = o.get("exclude").map(|f| read_teams(f)).unwrap_or_default();
+    let f = m.field(&usage(&m.events, asof, &reg, PARAMS), num(o, "field", 240), num(o, "seed", 1), &|t| !ex.iter().any(|e| same(e, t)));
+    let text: String = f.iter().map(|t| t.paste() + "\n").collect(); match o.get("out") { Some(p) => std::fs::write(p, text).unwrap(), None => print!("{text}") }
+}
+fn show_meta(m: &Meta, o: &HashMap<String, String>) {
+    let asof = o.get("asof").map_or(day(&m.latest().date) + 1, |d| day(d)); let reg = o.get("reg").cloned().unwrap_or_else(|| m.latest().regulation.clone()); let back: i64 = num(o, "back", 14);
+    let (now, was) = (usage(&m.events, asof, &reg, PARAMS), usage(&m.events, asof - back, &reg, PARAMS)); let d = dex(); let old = |k: &str| was.get(k).copied().unwrap_or(0.0);
+    let name = |k: &str| d.species(k).map_or(k.to_string(), |i| d.species[i as usize].name.clone());
+    let used: Vec<&Event> = m.events.iter().filter(|e| day(&e.date) < asof).collect(); let last = used.iter().max_by_key(|e| day(&e.date)).unwrap();
+    println!("Reg {reg}, from {} events up to {} ({})\n\n  expected on teams, and {back} days before", used.len(), last.date, last.name);
+    let mut v: Vec<(&String, f64)> = now.iter().map(|(k, x)| (k, *x)).collect(); v.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(b.0))); let top: usize = num(o, "top", 24);
+    for (k, x) in v.iter().take(top) { println!("  {:<22} {:5.1}%  {:+5.1}", name(k), 100.0 * x, 100.0 * (x - old(k))); }
+    v.sort_by(|a, b| (b.1 - old(b.0)).total_cmp(&(a.1 - old(a.0)))); let f = |x: &(&String, f64)| format!("{} {:+.1}", name(x.0), 100.0 * (x.1 - old(x.0)));
+    println!("\n  rising:  {}\n  falling: {}", v.iter().take(8).map(f).collect::<Vec<_>>().join(", "), v.iter().rev().take(8).map(f).collect::<Vec<_>>().join(", "));
+}
+/// Two files of the same teams with different spreads, in paired games against a third file's teams
+fn duel(a: &[String], o: &HashMap<String, String>) {
+    let (x, y, f) = (read_teams(&a[1]), read_teams(&a[2]), read_teams(&a[3])); let b = Budget::seconds(1.0, num(o, "threads", 4)); let (mut s, mut v) = (0.0, vec![]);
+    for (p, q) in x.iter().zip(&y) { let (base, d, se) = opt::duel(p, q, &f, num(o, "games", 4000), Budget { scout: num(o, "scout", 128), width: match o.get("pilot").map(|x| x.as_str()) { Some("full") => FULL, Some("best") => BEST, _ => WIDE }, ..b }, num(o, "seed", 1)); println!("{:.3} {:+.1}% ± {:.1}  {}", base, 100.0 * d, 100.0 * se, p.name); s += d; v.push(d); }
+    let n = v.len() as f64; let m = s / n; println!("mean {:+.1}% ± {:.1}", 100.0 * m, 100.0 * (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0) / n).sqrt());
+}
+const HELP: &str = "Tyranitar: stat point spreads for the current metagame
+
+  tyranitar optimize TEAMS [seconds=90] [out=FILE] [lock=A,B] [only=A,B] [asof=DATE] [reg=M-D] [exclude=TEAMS]
+                           [field=400] [seed=1] [threads=4]
+      tunes each team of a Showdown paste file; keeps what is not clearly beaten
+  tyranitar meta [asof=DATE] [back=14] [reg=M-D] [top=24]
+      what to expect on teams, and what is rising and falling
+  tyranitar field [out=FILE] [field=240] [asof=DATE] [reg=M-D] [exclude=TEAMS]
+      opponents drawn from the expected metagame, as pastes
+  tyranitar fill TEAMS [out=FILE]
+      likely spreads for sets that show none (open team sheets)
+  tyranitar duel OLD NEW OPPONENTS [games=4000]
+      two versions of the same teams in paired games
+  tyranitar backtest
+      how well past events predicted the next, by setting
+
+  After new events or teams are added to the repository: python3 -I tools/meta.py
+";
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let o: HashMap<String, String> = a.iter().filter_map(|x| x.split_once('=')).map(|(a, b)| (a.trim_start_matches('-').to_string(), b.to_string())).collect();
     let m = Meta::load().unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) });
-    match a.first().map(|s| s.as_str()) { Some("backtest") => backtest(&m), Some("optimize") => optimize(&m, &a, &o), _ => {} }
+    match a.first().map(|s| s.as_str()) { Some("backtest") => backtest(&m), Some("meta") => show_meta(&m, &o), Some("field") => write_field(&m, &o), Some("fill") if a.len() > 1 => fill(&m, &a, &o), Some("duel") if a.len() > 3 => duel(&a, &o), Some("optimize") if a.len() > 1 => optimize(&m, &a, &o),
+        _ => { eprint!("{HELP}"); std::process::exit(2) } }
 }

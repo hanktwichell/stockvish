@@ -12,7 +12,7 @@ pub const WEIGHTS: Weights = include!("../data/weights.txt");
 /// Best damage each Pokémon does to each other one, as a share of full HP, Mega Evolved where it can be: `[side][i][j]`
 pub type Chart = [[[f32; 4]; 4]; 2];
 
-fn grown(m: &Mon) -> Mon { let mut m = *m; if m.mega != u16::MAX && m.item == It::Stone { m.sp = m.mega; m.stats = m.mega_stats; m.base_ab = m.mega_ab; } m.fresh(); m }
+pub fn mega_form(m: &Mon) -> Mon { let mut m = *m; if m.mega != u16::MAX && m.item == It::Stone { m.sp = m.mega; m.stats = m.mega_stats; m.base_ab = m.mega_ab; } m.fresh(); m }
 fn sky(a: Ab) -> Weather { match a { Ab::Drizzle => Weather::Rain, Ab::Drought => Weather::Sun, Ab::SandStream => Weather::Sand, Ab::SnowWarning => Weather::Snow, _ => Weather::None } }
 pub fn best_hit(b: &Battle, p: usize, t: usize) -> f32 {
     let m = b.m(p); let mut x = 0.0f32;
@@ -21,10 +21,15 @@ pub fn best_hit(b: &Battle, p: usize, t: usize) -> f32 {
         if mv.has(flag::CHARGE) || mv.has(flag::RECHARGE) || mv.boom { d *= 0.6; } if d > x { x = d; } }
     x
 }
-pub fn pair(a: &Mon, b: &Mon) -> (f32, f32) {
-    let (a, b) = (grown(a), grown(b));
-    let mut g = Battle::new(&[a], &[b], Dice::Fixed(0.5));
+/// Two Pokémon face to face, in the weather one of them brings
+pub fn duel(a: &Mon, b: &Mon) -> Battle {
+    let mut g = Battle::new(&[*a], &[*b], Dice::Fixed(0.5));
     let (x, y) = (sky(a.base_ab), sky(b.base_ab)); g.weather = if x != Weather::None { x } else { y }; if g.weather != Weather::None { g.wt = 5; }
+    g
+}
+pub fn pair(a: &Mon, b: &Mon) -> (f32, f32) {
+    let (a, b) = (mega_form(a), mega_form(b));
+    let g = duel(&a, &b);
     (best_hit(&g, 0, 2) / b.stats[0] as f32, best_hit(&g, 2, 0) / a.stats[0] as f32)
 }
 pub fn chart(a: &[Mon], b: &[Mon]) -> Chart {
@@ -103,10 +108,13 @@ impl Replacer for Bench<'_> {
 
 type Joint = [Act; 2];
 /// How wide a pilot looks: single actions per Pokémon, joint actions in the matrix
-#[derive(Clone, Copy)] pub struct Width { pub one: usize, pub joint: usize }
-pub const FAST: Width = Width { one: 4, joint: 3 };
-pub const FULL: Width = Width { one: 6, joint: 6 };
+#[derive(Clone, Copy)] pub struct Width { pub one: usize, pub joint: usize, pub deep: bool, pub rounds: usize }
+pub const FAST: Width = Width { one: 4, joint: 3, deep: false, rounds: 1 };
+pub const FULL: Width = Width { one: 6, joint: 6, deep: false, rounds: 1 };
+pub const DEEP: Width = Width { one: 6, joint: 6, deep: true, rounds: 1 };
+pub const WIDE: Width = Width { one: 9, joint: 10, deep: false, rounds: 1 };
 
+pub const BEST: Width = Width { one: 7, joint: 49, deep: false, rounds: 0 };
 /// One Pokémon's actions with a rough score each, best first
 fn singles(b: &Battle, p: usize, w: usize, out: &mut Vec<(Act, f32)>) {
     out.clear();
@@ -160,10 +168,21 @@ fn joints(b: &Battle, s: usize, w: usize, out: &mut Vec<(Joint, f32)>) {
     } }
 }
 /// Side 0's value after one turn of `x` against `y`, everything rolling its middle value
-fn ahead(b: &Battle, x: &Joint, y: &Joint, c: &Chart, w: &Weights) -> f32 {
+fn ahead(b: &Battle, x: &Joint, y: &Joint, c: &Chart, w: &Weights, deep: bool) -> f32 {
     let mut g = *b; g.dice = Dice::Fixed(0.5);
     g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(c));
-    eval(&g, c, w)
+    if !deep || g.over() { return eval(&g, c, w); }
+    let v = eval(&g, c, w);
+    // one more turn of what both would most likely do
+    let (p, q) = (likely(&g, 0), likely(&g, 1)); g.play_turn([p[0], p[1], q[0], q[1]], &mut Bench(c));
+    0.35 * v + 0.65 * eval(&g, c, w)
+}
+/// The joint action that scores best without looking ahead
+fn likely(b: &Battle, s: usize) -> Joint {
+    let (mut x, mut y) = (Vec::with_capacity(16), Vec::with_capacity(16)); singles(b, s * 2, 2, &mut x); singles(b, s * 2 + 1, 2, &mut y);
+    let (a, mut c) = (x[0].0, y[0].0); if let (Act::Switch(i), Act::Switch(j)) = (a, c) { if i == j { c = y.get(1).map_or(Act::Pass, |z| z.0); } }
+    if let (Act::Move { mega: true, .. }, Act::Move { slot, target, .. }) = (a, c) { c = Act::Move { slot, target, mega: false }; }
+    [a, c]
 }
 
 /// Both sides' actions for this turn
@@ -171,19 +190,23 @@ pub fn choose(b: &Battle, c: &Chart, w: [&Weights; 2], width: [Width; 2]) -> [Ac
     let mut j: [Vec<(Joint, f32)>; 2] = [Vec::with_capacity(48), Vec::with_capacity(48)];
     for s in 0..2 { joints(b, s, width[s].one, &mut j[s]); }
     let top = |v: &Vec<(Joint, f32)>| v.iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0;
-    let guess = [top(&j[0]), top(&j[1])];
-    for s in 0..2 {
-        // against the other side's likeliest action first; the best of those meet in the matrix
-        if j[s].len() > width[s].joint {
-            for e in j[s].iter_mut() { let v = if s == 0 { ahead(b, &e.0, &guess[1], c, w[0]) } else { 1.0 - ahead(b, &guess[0], &e.0, c, w[1]) }; e.1 = v + 0.02 * e.1; }
-            j[s].sort_by(|x, y| y.1.total_cmp(&x.1)); j[s].truncate(width[s].joint);
-        }
+    // narrow each side to the actions that do best against the other's likeliest ones: its best by the rough score, then
+    // the best answers to that
+    let mut foe: [Vec<Joint>; 2] = [vec![top(&j[0])], vec![top(&j[1])]]; let rough: [Vec<f32>; 2] = [0, 1].map(|s| j[s].iter().map(|e| 0.02 * e.1).collect());
+    let mut sum = [vec![0.0f32; j[0].len()], vec![0.0f32; j[1].len()]]; let mut seen = [0, 0];
+    for _ in 0..width[0].rounds.max(width[1].rounds) {
+        let mut next: [Option<Joint>; 2] = [None, None];
+        for s in 0..2 { if j[s].len() <= width[s].joint && j[1 - s].len() <= width[1 - s].joint { continue; }
+            while seen[s] < foe[1 - s].len() { let f = foe[1 - s][seen[s]]; seen[s] += 1; for (k, e) in j[s].iter().enumerate() { sum[s][k] += if s == 0 { ahead(b, &e.0, &f, c, w[0], false) } else { 1.0 - ahead(b, &f, &e.0, c, w[1], false) }; } }
+            let mut o: Vec<usize> = (0..j[s].len()).collect(); o.sort_by(|&x, &y| (sum[s][y] + rough[s][y]).total_cmp(&(sum[s][x] + rough[s][x]))); next[s] = o.iter().map(|&k| j[s][k].0).find(|x| !foe[s].contains(x)); }
+        for s in 0..2 { if let Some(x) = next[s] { foe[s].push(x); } }
     }
-    let same = std::ptr::eq(w[0], w[1]);
+    for s in 0..2 { if j[s].len() > width[s].joint { let mut o: Vec<usize> = (0..j[s].len()).collect(); let n = seen[s].max(1) as f32; o.sort_by(|&x, &y| (sum[s][y] / n + rough[s][y]).total_cmp(&(sum[s][x] / n + rough[s][x]))); o.truncate(width[s].joint); j[s] = o.iter().map(|&k| j[s][k]).collect(); } }
+    let same = std::ptr::eq(w[0], w[1]) && width[0].deep == width[1].deep;
     let (n, m) = (j[0].len(), j[1].len());
     let mut mat = [vec![0.0f32; n * m], vec![]];
-    for x in 0..n { for y in 0..m { mat[0][x * m + y] = ahead(b, &j[0][x].0, &j[1][y].0, c, w[0]); } }
-    if !same { mat[1] = vec![0.0; n * m]; for x in 0..n { for y in 0..m { mat[1][x * m + y] = ahead(b, &j[0][x].0, &j[1][y].0, c, w[1]); } } }
+    for x in 0..n { for y in 0..m { mat[0][x * m + y] = ahead(b, &j[0][x].0, &j[1][y].0, c, w[0], width[0].deep); } }
+    if !same { mat[1] = vec![0.0; n * m]; for x in 0..n { for y in 0..m { mat[1][x * m + y] = ahead(b, &j[0][x].0, &j[1][y].0, c, w[1], width[1].deep); } } }
     let p0 = solve(&mat[0], n, m).0; let p1 = solve(&mat[if same { 0 } else { 1 }], n, m).1;
     let (x, y) = (b.draw(0, &p0), b.draw(1, &p1));
     let (x, y) = (j[0][x].0, j[1][y].0);
@@ -212,6 +235,14 @@ fn solve(a: &[f32], n: usize, m: usize) -> (Vec<f32>, Vec<f32>) {
 pub const MAX_TURNS: u8 = 40;
 /// A whole game: 1.0 if side 0 wins, 0.5 if nobody has after `MAX_TURNS`
 pub fn play(a: &[Mon], b: &[Mon], seed: u64, w: [&Weights; 2], width: [Width; 2]) -> f32 { play_with(a, b, seed, w, width, &mut |_, _| {}) }
+/// How far ahead side 0 finished: the HP shares left, as a value from 0 to 1. Says more than the result alone about a
+/// game that was close to turning.
+pub fn margin(g: &Battle) -> f32 { let h = |s: usize| g.sides[s].mons[..g.sides[s].n as usize].iter().map(|m| if m.hp > 0 { 0.5 + 0.5 * m.hp as f32 / m.stats[0] as f32 } else { 0.0 }).sum::<f32>(); 0.5 + 0.125 * (h(0) - h(1)) }
+pub fn play_margin(a: &[Mon], b: &[Mon], seed: u64, w: [&Weights; 2], width: [Width; 2]) -> (f32, f32) {
+    let c = chart(a, b); let mut g = Battle::new(a, b, Dice::Keyed(seed)); let mut r = Bench(&c); g.start(&mut r);
+    while !g.over() && g.turn < MAX_TURNS { let acts = choose(&g, &c, w, width); g.play_turn(acts, &mut r); }
+    (if !g.over() { 0.5 } else if g.winner == 0 { 1.0 } else { 0.0 }, margin(&g))
+}
 pub fn play_with(a: &[Mon], b: &[Mon], seed: u64, w: [&Weights; 2], width: [Width; 2], see: &mut dyn FnMut(&Battle, &Chart)) -> f32 {
     let c = chart(a, b); let mut g = Battle::new(a, b, Dice::Keyed(seed)); let mut r = Bench(&c);
     g.start(&mut r);

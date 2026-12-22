@@ -1,10 +1,10 @@
-//! `bench TEAMS GAMES [WEIGHTS] [fast]`: games a second on one thread; with a weights file, its score against the built-in ones
+//! `bench TEAMS GAMES [WEIGHTS|-] [fast|deep|wide]`: games a second on one thread; with a weights file, its score against the built-in ones
 use tyranitar::{battle::*, pilot::*, rng::Rng, team::*};
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let (teams, _) = parse_teams(&std::fs::read_to_string(&a[1]).unwrap(), "t"); let n: usize = a[2].parse().unwrap();
     let w2: Option<Weights> = a.get(3).filter(|x| *x != "-").map(|f| { let v: Vec<f32> = serde_json::from_str(&std::fs::read_to_string(f).unwrap()).unwrap(); v.try_into().unwrap() });
-    let wide = if a.get(4).map_or(false, |x| x == "fast") { FAST } else { FULL };
+    let wide = match a.get(4).map(|x| x.as_str()) { Some("fast") => FAST, Some("deep") => DEEP, Some("wide") => WIDE, Some(x) if x.contains(':') => { let v: Vec<usize> = x.split(':').map(|y| y.parse().unwrap()).collect(); Width { one: v[0], joint: v[1], deep: false, rounds: v[2] } } _ => FULL };
     let t0 = std::time::Instant::now(); let threads = 4;
     let r: Vec<(f64, u64, f64, f64)> = std::thread::scope(|s| (0..threads).map(|k| { let teams = &teams; let w2 = &w2; s.spawn(move || {
         let (mut sc, mut turns, mut draws, mut sq) = (0.0, 0u64, 0.0, 0.0); let mut r = Rng::new(77 + k as u64);
@@ -13,7 +13,7 @@ fn main() {
             let (x, y) = (pick(), pick()); let mut two = 0.0;
             for sw in 0..2 {
                 let (p, q) = if sw == 0 { (&x, &y) } else { (&y, &x) };
-                let v = play_with(p, q, (k * 1_000_000 + g) as u64, [w2.as_ref().unwrap_or(&WEIGHTS), &WEIGHTS], [wide, FULL], &mut |_, _| turns += 1);
+                let v = play_with(p, q, (k * 1_000_000 + g) as u64, [w2.as_ref().unwrap_or(&WEIGHTS), &WEIGHTS], [wide, WIDE], &mut |_, _| turns += 1);
                 if v == 0.5 { draws += 1.0; } two += v as f64 / 2.0;
             }
             sc += two; sq += (two - 0.5) * (two - 0.5);

@@ -25,14 +25,16 @@ impl Foes {
         Foes { mons: v }
     }
 }
+/// Speed on the field, Mega Evolved and with a Choice Scarf where it has them
+pub fn speed_of(m: &Mon) -> f64 { (if m.mega != u16::MAX && m.item == It::Stone { m.mega_stats[SPE] } else { m.stats[SPE] }) as f64 * if m.item == It::ChoiceScarf { 1.5 } else { 1.0 } }
 /// Chance over the 16 rolls that a hit whose best roll does `x` of the HP takes it all
 fn sure(x: f64) -> f64 { if x <= 0.0 { 0.0 } else { ((x - 1.0) / (0.15 * x)).clamp(0.0, 1.0) } }
 pub fn features(s: &Set, foes: &Foes) -> Feat {
-    let m = Mon::new(s); let spe = if m.mega != u16::MAX && m.item == It::Stone { m.mega_stats[SPE] } else { m.stats[SPE] } as f64 * if m.item == It::ChoiceScarf { 1.5 } else { 1.0 };
+    let m = Mon::new(s); let spe = speed_of(&m);
     let mut f = [0.0; FN];
     for (o, w) in &foes.mons {
         let (x, y) = pair(&m, o); let (x, y) = (x as f64 / 0.92, y as f64 / 0.92);
-        let os = if o.mega != u16::MAX && o.item == It::Stone { o.mega_stats[SPE] } else { o.stats[SPE] } as f64 * if o.item == It::ChoiceScarf { 1.5 } else { 1.0 };
+        let os = speed_of(o);
         // a member at three quarters, or a foe hit once by its partner, makes the thresholds matter more often
         f[0] += w * (0.6 * sure(x) + 0.4 * sure(x / 0.7)); f[1] += w * sure(2.0 * x);
         f[2] += w * (1.0 - 0.6 * sure(y) - 0.4 * sure(y / 0.7)); f[3] += w * (1.0 - sure(2.0 * y));
@@ -47,15 +49,15 @@ pub struct Arm { pub spread: Spread, pub feat: Feat, pub why: &'static str, pub 
 pub struct Member { pub set: Set, pub arms: Vec<Arm> }
 
 #[derive(Clone, Copy)]
-pub struct Budget { pub rounds: usize, pub games: usize, pub confirm: usize, pub scout: usize, pub threads: usize, pub block: usize }
-impl Budget { pub fn seconds(s: f64, threads: usize) -> Budget { let g = (s * 330.0 * threads as f64) as usize; Budget { rounds: 5, games: g * 65 / 100 / 5, confirm: g * 35 / 100, scout: 128, threads, block: 6 } } }
+pub struct Budget { pub rounds: usize, pub games: usize, pub confirm: usize, pub scout: usize, pub threads: usize, pub block: usize, pub width: Width }
+impl Budget { pub fn seconds(s: f64, threads: usize) -> Budget { let g = (s * 210.0 * threads as f64) as usize; Budget { rounds: 5, games: g * 55 / 100 / 5, confirm: g * 45 / 100, scout: 64, threads, block: 6, width: WIDE } } }
 
-pub struct Verdict { pub set: Set, pub new: Spread, pub gain: f64, pub se: f64, pub kept: bool, pub tried: usize, pub worth: Vec<(&'static str, f64)> }
+pub struct Verdict { pub set: Set, pub new: Spread, pub gain: f64, pub se: f64, pub belief: (f64, f64), pub kept: bool, pub tried: usize, pub worth: Vec<(&'static str, f64)> }
 pub struct Report { pub members: Vec<Verdict>, pub games: usize, pub base: f64 }
 
 /// A game to play: matchup, plans, dice, and which arm each of the six uses
 struct Job { opp: usize, seed: u64, a: Plan, b: Plan }
-struct Obs { arms: [(u8, u16); 4], block: u32, y: f32 }
+struct Obs { arms: [(u8, u16); 4], block: u32, opp: u32, y: f32, m: f32 }
 
 fn run_blocks(ms: &[Member], field: &[Vec<Mon>], mus: &[Matchup], blocks: usize, b: Budget, seed: u64, choose: &(dyn Fn(usize, &mut Rng, usize) -> u16 + Sync)) -> Vec<Obs> {
     let mons: Vec<Vec<Mon>> = ms.iter().map(|m| m.arms.iter().map(|a| { let mut s = m.set.clone(); s.spread = a.spread; Mon::new(&s) }).collect()).collect();
@@ -68,13 +70,14 @@ fn run_blocks(ms: &[Member], field: &[Vec<Mon>], mus: &[Matchup], blocks: usize,
             let j = Job { opp, seed: r.next(), a: mus[opp].draw(0, &mut r), b: mus[opp].draw(1, &mut r) }; let foe = pick(&field[j.opp], &j.b);
             for g in 0..b.block {
                 let arms = j.a.map(|i| (i, choose(i as usize, &mut r, g))); let us = arms.map(|(i, a)| mons[i as usize][a as usize]);
-                out.push(Obs { arms, block: k as u32, y: play(&us, &foe, j.seed, [&WEIGHTS; 2], [FULL; 2]) });
+                let (y, m) = play_margin(&us, &foe, j.seed, [&WEIGHTS; 2], [b.width; 2]); out.push(Obs { arms, block: k as u32, opp: opp as u32, y, m });
             }
         }
     }) }).collect::<Vec<_>>().into_iter().flat_map(|h| h.join().unwrap()).collect())
 }
 
-/// Posterior of the member effects: y (within its block) = sum over the four brought of rates·features + the arm's own
+/// Posterior of the member effects. In the search y is half the result and half the margin, which tells close games
+/// apart and needs fewer of them; the confirmation counts wins alone. y (within its block) = sum over the four brought of rates·features + the arm's own
 struct Fit { mean: Vec<f64>, cov: Vec<Vec<f64>>, off: Vec<usize> }
 const RATE_SD: f64 = 0.15; const ARM_SD: f64 = 0.008;
 fn fit(ms: &[Member], obs: &[Obs], block: usize) -> Fit {
@@ -189,7 +192,7 @@ pub fn optimize(team: &Team, field: &[Team], fresh: &[Team], seen: &(dyn Fn(&Set
         let live: Vec<Vec<u16>> = ms.iter().map(|m| (0..m.arms.len() as u16).filter(|&x| m.arms[x as usize].live).collect()).collect();
         let nb = b.games / b.block; let sd = r.next();
         let mut o = run_blocks(&ms, &fm, &mus, nb, b, sd, &|i, r, _| live[i][r.below(live[i].len())]);
-        for x in &mut o { x.block += blocks_done; } blocks_done += nb as u32; games += o.len(); obs.extend(o);
+        for x in &mut o { x.block += blocks_done; x.y = 0.5 * (x.y + x.m); } blocks_done += nb as u32; games += o.len(); obs.extend(o);
         let f = fit(&ms, &obs, b.block);
         let sds: Vec<u64> = ms.iter().map(|_| r.next()).collect();
         if round + 1 < b.rounds {
@@ -221,17 +224,36 @@ pub fn optimize(team: &Team, field: &[Team], fresh: &[Team], seen: &(dyn Fn(&Set
     let o = run_blocks(&cm, &hm, &hmu, b.confirm / b.block, b, r.next(), &|i, r, _| r.below(cm[i].arms.len()) as u16); games += o.len();
     let base = o.iter().map(|x| x.y as f64).sum::<f64>() / o.len().max(1) as f64;
     let eff = plain(&cm, &o);
-    let members = (0..cm.len()).map(|i| { let (g, se) = eff[i]; let new = cm[i].arms.last().unwrap().spread; Verdict { set: cm[i].set.clone(), new, gain: g, se, kept: cm[i].arms.len() > 1 && g > 1.3 * se && g > 0.0, tried: tried[i], worth: worth[i].clone() } }).collect();
+    let members = (0..cm.len()).map(|i| { let (g, se) = eff[i]; let new = cm[i].arms.last().unwrap().spread;
+        // the search's own estimate counts too, with twice its stated error (its games share opponents); it is already
+        // shrunk toward no change, so having been picked as the best doesn't inflate it much
+        let (pg, ps) = f.gain(&ms, i, best[i].0); let (w0, w1) = (1.0 / (4.0 * ps * ps + 1e-6), 1.0 / (se * se + 1e-9)); let belief = ((pg * w0 + g * w1) / (w0 + w1), (w0 + w1).powf(-0.5));
+        Verdict { set: cm[i].set.clone(), new, gain: g, se, belief, kept: cm[i].arms.len() > 1 && g > 0.0 && belief.0 > belief.1, tried: tried[i], worth: worth[i].clone() } }).collect();
     Report { members, games, base }
 }
-/// Unshrunk least squares for two-armed members: the confirmation takes nothing from the search
+/// Unshrunk least squares for two-armed members: the confirmation takes nothing from the search. A change's worth differs
+/// from opponent to opponent by more than the dice do, so the errors are clustered by opponent.
 fn plain(ms: &[Member], obs: &[Obs]) -> Vec<(f64, f64)> {
-    let n = ms.len(); let mut a = vec![vec![0.0; n]; n]; let mut b = vec![0.0; n]; let (mut ss, mut df) = (0.0, 0.0);
-    let mut by: std::collections::HashMap<u32, Vec<&Obs>> = Default::default(); for o in obs { by.entry(o.block).or_default().push(o); }
+    let n = ms.len(); let mut a = vec![vec![0.0; n]; n]; let mut b = vec![0.0; n];
+    let mut by: std::collections::BTreeMap<u32, Vec<&Obs>> = Default::default(); for o in obs { by.entry(o.block).or_default().push(o); }
+    let mut rows: Vec<(u32, Vec<f64>, f64)> = vec![];
     for v in by.values() { let c = v.len() as f64; let x: Vec<Vec<f64>> = v.iter().map(|o| { let mut z = vec![0.0; n]; for &(i, k) in &o.arms { z[i as usize] = k as f64; } z }).collect();
         let mx: Vec<f64> = (0..n).map(|i| x.iter().map(|r| r[i]).sum::<f64>() / c).collect(); let my = v.iter().map(|o| o.y as f64).sum::<f64>() / c;
-        for (r, o) in x.iter().zip(v) { let e = o.y as f64 - my; ss += e * e; for i in 0..n { b[i] += (r[i] - mx[i]) * e; for j in 0..n { a[i][j] += (r[i] - mx[i]) * (r[j] - mx[j]); } } } df += c - 1.0; }
+        for (r, o) in x.iter().zip(v) { let e = o.y as f64 - my; let z: Vec<f64> = (0..n).map(|i| r[i] - mx[i]).collect(); for i in 0..n { b[i] += z[i] * e; for j in 0..n { a[i][j] += z[i] * z[j]; } } rows.push((o.opp, z, e)); } }
     let dead: Vec<bool> = (0..n).map(|i| a[i][i] < 1e-9).collect(); for i in 0..n { if dead[i] { a[i][i] = 1.0; } else { a[i][i] += 1e-9; } }
-    let inv = invert(a); let s2 = ss / f64::max(df, 1.0);
-    (0..n).map(|i| if dead[i] { (0.0, 0.0) } else { ((0..n).map(|j| inv[i][j] * b[j]).sum(), (inv[i][i] * s2).sqrt()) }).collect()
+    let inv = invert(a); let beta: Vec<f64> = (0..n).map(|i| (0..n).map(|j| inv[i][j] * b[j]).sum()).collect();
+    let mut g: std::collections::BTreeMap<u32, Vec<f64>> = Default::default();
+    for (o, z, e) in &rows { let r = e - z.iter().zip(&beta).map(|(a, b)| a * b).sum::<f64>(); let v = g.entry(*o).or_insert_with(|| vec![0.0; n]); for i in 0..n { v[i] += z[i] * r; } }
+    (0..n).map(|i| if dead[i] { (0.0, 0.0) } else { (beta[i], g.values().map(|v| (0..n).map(|j| inv[i][j] * v[j]).sum::<f64>().powi(2)).sum::<f64>().sqrt()) }).collect()
+}
+/// Two versions of a team (same species in the same order) in paired games against `field`: the first's score, what the
+/// second adds, and its error clustered by opponent
+pub fn duel(a: &Team, b: &Team, field: &[Team], games: usize, bu: Budget, seed: u64) -> (f64, f64, f64) {
+    let fm: Vec<Vec<Mon>> = field.iter().map(|t| t.sets.iter().map(Mon::new).collect()).collect(); let mus = scouts(&a.sets, &fm, bu, seed);
+    let arm = |s: &Set| Arm { spread: s.spread, feat: [0.0; FN], why: "", live: true };
+    let ms: Vec<Member> = a.sets.iter().zip(&b.sets).map(|(x, y)| Member { set: x.clone(), arms: vec![arm(x), arm(y)] }).collect();
+    let o = run_blocks(&ms, &fm, &mus, games / 2, Budget { block: 2, ..bu }, seed ^ 0x55, &|_, _, g| g as u16);
+    let mut by = vec![(0.0, 0.0); fm.len()]; for p in o.chunks(2) { let e = &mut by[p[0].opp as usize]; let d = p.iter().map(|x| if x.arms[0].1 == 1 { x.y } else { -x.y }).sum::<f32>() as f64; e.0 += d; e.1 += 1.0; }
+    let n: f64 = by.iter().map(|x| x.1).sum(); let d = by.iter().map(|x| x.0).sum::<f64>() / n; let se = by.iter().map(|x| (x.0 - d * x.1).powi(2)).sum::<f64>().sqrt() / n;
+    (o.iter().filter(|x| x.arms[0].1 == 0).map(|x| x.y as f64).sum::<f64>() / n, d, se)
 }
