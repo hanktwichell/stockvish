@@ -1,0 +1,160 @@
+|t:|1797920746
+|gametype|doubles
+|player|p1|Opponent|unknown|1233
+|player|p2|Stockvishy|266|1158
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Alcremie, L50, F|
+|poke|p1|Sableye, L50, F|
+|poke|p1|Tauros-Paldea-Aqua, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797920759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Sableye|Sableye, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797920767
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Bullet Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|45/147
+|move|p2a: Regieleki|Volt Switch|p1a: Metagross
+|-damage|p1a: Metagross|67/100
+|
+|t:|1797920769
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192|[from] Volt Switch
+|move|p2b: Froslass|Shadow Ball|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p1b: Sableye|Light Screen|p1b: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920776
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797920786
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Froslass|Blizzard|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-damage|p1b: Sableye|63/100
+|-status|p1b: Sableye|frz
+|move|p2a: Staraptor|Brave Bird|p1b: Sableye
+|-damage|p1b: Sableye|0 fnt
+|faint|p1b: Sableye
+|-damage|p2a: Staraptor|159/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920799
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1797920804
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|move|p1b: Rillaboom|Fake Out|p2a: Regieleki
+|-damage|p2a: Regieleki|118/157
+|move|p2b: Froslass|Blizzard|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Heatran|94/100
+|-damage|p1b: Rillaboom|55/100
+|move|p1a: Heatran|Heat Wave|p2a: Regieleki|[spread] p2a,p2b
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Regieleki|9/157
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regieleki|18/157|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|61/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797920806
+|switch|p2b: Staraptor|Staraptor, L50, M|159/192
+|turn|4
+|
+|t:|1797920811
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Staraptor|117/192|[from] Recoil
+|move|p1a: Heatran|Heat Wave|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Regieleki|move: Protect
+|-damage|p2b: Staraptor|30/192
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regieleki|27/157|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797920814
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p2a: Regieleki|Explosion|p1a: Heatran|[spread] p1a
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|71/100
+|faint|p2a: Regieleki
+|move|p1a: Heatran|Heat Wave|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|181/227
+|
+|-weather|none
+|-heal|p2b: Basculegion|195/227|[from] Grassy Terrain
+|-heal|p1a: Heatran|77/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|
+|t:|1797920814
+|switch|p2a: Staraptor|Staraptor, L50, M|30/192
+|turn|6
+|
+|t:|1797920817
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|6/100
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|move|p2b: Basculegion|Last Respects|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Basculegion|173/227|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,158 @@
+|t:|1797920659
+|gametype|doubles
+|player|p1|Opponent|1|1288
+|player|p2|Stockvishy|266|1232
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Scrafty, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797920662
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797920672
+|switch|p1b: Regice|Regice, L50|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Basculegion|Wave Crash|p1b: Regice
+|-damage|p1b: Regice|35/100
+|-damage|p2b: Basculegion|187/227|[from] Recoil
+|-damage|p2b: Basculegion|165/227|[from] item: Life Orb
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|41/100|[from] ability: Ice Body
+|upkeep
+|turn|2
+|
+|t:|1797920684
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|95/100
+|move|p1b: Regice|Blizzard|p2a: Whimsicott|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/167
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|47/100|[from] ability: Ice Body
+|upkeep
+|turn|3
+|
+|t:|1797920694
+|switch|p1a: Scrafty|Scrafty, L50, M|100/100
+|-ability|p1a: Scrafty|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2a: Whimsicott|Memento|p1b: Regice
+|-unboost|p1b: Regice|atk|2
+|-unboost|p1b: Regice|spa|2
+|faint|p2a: Whimsicott
+|move|p2b: Basculegion|Wave Crash|p1a: Scrafty
+|-damage|p1a: Scrafty|50/100g
+|-damage|p2b: Basculegion|142/227|[from] Recoil
+|-damage|p2b: Basculegion|120/227|[from] item: Life Orb
+|move|p1b: Regice|Blizzard|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|90/227
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|53/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797920696
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|4
+|
+|t:|1797920700
+|switch|p1a: Heatran|Heatran, L50, M|95/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Froslass|Blizzard|p1b: Regice|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Regice|1
+|-damage|p1a: Heatran|89/100
+|-damage|p1b: Regice|44/100
+|move|p1b: Regice|Blizzard|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|129/147
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|50/100g|[from] ability: Ice Body
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797920707
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Heatran|Heat Wave|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Froslass|move: Protect
+|-damage|p2b: Staraptor|90/192
+|move|p1b: Regice|Blizzard|p2a: Froslass|[spread] p2b
+|-activate|p2a: Froslass|move: Protect
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1797920707
+|switch|p2b: Basculegion|Basculegion, L50, M|90/227
+|turn|6
+|
+|t:|1797920714
+|move|p2a: Froslass|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|53/100
+|move|p1a: Heatran|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|48/227
+|faint|p2a: Froslass
+|move|p2b: Basculegion|Last Respects|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Basculegion|26/227|[from] item: Life Orb
+|move|p1b: Regice|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

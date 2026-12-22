@@ -1,0 +1,137 @@
+|t:|1797920710
+|gametype|doubles
+|player|p1|Stockvishy|266|1211
+|player|p2|Opponent|265|1285
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797920719
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797920735
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Regieleki|Electroweb|p2b: Gholdengo|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-damage|p2a: Tyranitar|91/100
+|-unboost|p2a: Tyranitar|spe|1
+|move|p2a: Tyranitar|Knock Off|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|-enditem|p1a: Regieleki|Normal Gem|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Regieleki
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797920737
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797920754
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Gholdengo|Make It Rain|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|149/207
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Tyranitar|Rock Slide|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|122/207
+|move|p1b: Kingambit|Iron Head|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|26/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797920769
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Gholdengo|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1b: Kingambit|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|3/100
+|move|p1a: Froslass|Blizzard|p2a: Sinistcha|[spread] p2a,p2b
+|-supereffective|p2a: Sinistcha|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Sinistcha|2/100
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920770
+|switch|p2b: Tyranitar|Tyranitar-Mega, L50, M|26/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|4
+|
+|t:|1797920783
+|move|p1a: Froslass|Shadow Ball|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|faint|p2a: Sinistcha
+|move|p2b: Tyranitar|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Kingambit|96/207
+|faint|p1a: Froslass
+|move|p1b: Kingambit|Iron Head|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797920784
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|turn|5
+|
+|t:|1797920790
+|move|p1a: Staraptor|Final Gambit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|faint|p2a: Staraptor
+|
+|win|Stockvishy
