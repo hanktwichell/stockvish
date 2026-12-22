@@ -1044,5 +1044,7 @@ See the log at the end of this file.
   time is its simulations. At turn 1 (120 pairings) it simulates 222 of 782 pairs and gives the whole matrix's value to
   0.0004 on average, 0.0037 at worst; a look costs 12.5 ms against about 31. On 60 logged positions the lookahead's
   game costs 7.1 ms against 16.8 (2.4 times faster; mean value 0.5522 against 0.5531), measured beside a running test.
-  The turn-1 look uses it; the search only with `$VGC_LAZY=1` (player spec `lz=1`), off by default until it has won
-  games: 1,000 against the full matrix at 300 ms are queued.
+  The turn-1 look uses it; the search only with `$VGC_LAZY=1` (player spec `lz=1`), off: 1,000 games
+  against the full matrix at 300 ms a move came out 493-507 (49.3% [46.2, 52.4]), so the time it saves buys no
+  strength there. It stays on for the turn-1 look, where it is what makes the look affordable. The harness takes the
+  look as `t1=W[/SHARE]` with a longer `pv=`.

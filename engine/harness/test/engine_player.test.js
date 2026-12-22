@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const {runMatch} = require('../battle');
 const {makePlayer} = require('../players');
-const {legalize, parseResponse, defaultEnginePath} = require('../engine_player');
+const {legalize, parseResponse, defaultEnginePath, fromSpec} = require('../engine_player');
 const {loadTeams} = require('../lib/teams');
 
 const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'sample'));
@@ -73,6 +73,16 @@ async function match(a, b, games, seed) {
   return runMatch({makeA: () => makePlayer(a), makeB: () => makePlayer(b), nameA: a, nameB: b, games,
     teamsA: teams, teamsB: teams, seed});
 }
+
+test('spec: the preview turn-1 look and the memory weights reach the engine player', () => {
+  const o = fromSpec('eng:500:cts:pv=8000:t1=0.6/0.8:te=5:mw=0.9/4').options;
+  assert.strictEqual(o.previewTime, 8000);
+  assert.strictEqual(o.env.VGC_PREVIEW_T1, '0.6/0.8');
+  assert.strictEqual(o.env.VGC_TREE_END, '5');
+  assert.deepStrictEqual(o.memWeights, {decay: 0.9, same: 4});
+  assert.strictEqual((fromSpec('eng:500:cts').options.env || {}).VGC_PREVIEW_T1, undefined);
+  assert.throws(() => fromSpec('eng:500:t1=x'), /unknown option/);
+});
 
 test('stub engine plays whole games in OTS and CTS with no fallbacks and no schema errors', async () => {
   for (const [spec, opp] of [['stub:50:ots', 'heuristic'], ['stub-cts:50', 'random']]) {
