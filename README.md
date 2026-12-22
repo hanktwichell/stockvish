@@ -21,7 +21,7 @@ before you run anything.
 | [`app/`](app) | **Stockvish App** | The app people use: Team Finder, team preview advisor, Battle Assistant with replay import, damage & speed panel, game and player review. Every VGC regulation from 2024 on. | TypeScript (Node server + web UI) |
 | [`teambuilder/`](teambuilder) | **Stockvish Teams** | Champions damage calculator and spread optimizer, team validator, tournament simulations against real event lists, holdout tests, team ratings and meta forecast. | JavaScript (no dependencies) |
 | [`tyranitar/`](tyranitar) | **Stockvish Tyranitar** | EV (stat point) spread tuning by simulated doubles games against the expected metagame. In held-out tests its spreads won about 1 more game in 100. That gain comes from tuning itself: following the current metagame was not shown to add to it. | Rust and Python tools |
-| [`versus/`](versus) | **Stockvish Versus** | Internal matches between Dragonite and Tyranitar for every pairing of our teams, and the page that plays the games back. | Rust and Python |
+| [`versus/`](versus) | **Stockvish Versus** | Internal matches between our engines and their versions (Dragonite v1.3.2 against v1.3.1, Dragonite against Tyranitar) for every pairing of our teams, and the pages that play the games back. | Rust and Python |
 
 How they fit together, who owns what and how changes reach `main`: [`docs/WORKING_TOGETHER.md`](docs/WORKING_TOGETHER.md).
 
