@@ -1247,3 +1247,15 @@ See the log at the end of this file.
   - Embeddings of species, items, abilities and moves in the value network (`train_vnet.py --ids 1`) did worse on
     human records alone: too few results to learn from. The data files carry the IDs (`XROW`) for a larger try.
 
+  - **Move choices judged against real replies: no clear difference.** 2,400 turns of 1,098 held-out ladder games, 300 ms
+    a move, scored by quick play to the end (`offeval`, which keeps the old models as its judge). Against today's
+    models: the new human model +0.0002 a turn [-0.0056, +0.0060], the new value net -0.0039 [-0.0100, +0.0022], both
+    +0.0021 [-0.0046, +0.0088]. An interval that wide is about ±5 points over a nine-turn game, so this test can't
+    settle a gain of the size we expect; matches of whole games can, for the same time. Both models read Protect a
+    little better (attacks into one: 21.1% to 19.0% with the new human model).
+- Dec 22, **how v1.3.3 will be judged.** The Teams agent found that a team's win rate in games between two engines says
+  nearly nothing about its ladder rating (r = -0.09 over 14 teams; single matchups carry some signal, 0.43 ± 0.13).
+  So the tests that count are the ones with people's play in them: real replies, real previews (`previeweval`), and
+  matches against the human model's player (`human`); an engine-against-engine match only shows nothing got worse.
+  The integrator also asked for proof that v1.3.2's models play the same on the new code: whole games with a fixed
+  number of simulated turns (no clock), every winner, length and final HP compared.
