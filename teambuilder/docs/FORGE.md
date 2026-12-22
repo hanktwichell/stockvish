@@ -75,6 +75,11 @@ ENGINE_BIN=/path/to/teameval ENGINE_DIR=/path/to/engine \
 - `--pool`: where real sets come from.
 - `--spreadopt 0`: turns off spreadopt's spread proposals.
 - `--records 1`: weigh member swaps by real tournament records (`results/records/ratings.json`, made by `scripts/record-rating.py`). A swap's prior grows by exp(5 × the gain in rating). It only decides which swaps are tried first; games still decide what is kept. Off by default.
+- `--lists 1`: use whole sets from the 1,322 published Reg M-D tournament lists the app counted (`app/src/data/lists/`). Off by default. It does two things:
+  - A new member gets the most used real set whose item is free. Without it, the most typical set of the small pool can be an odd one: Rillaboom came with Miracle Seed, while 690 of 800 real Rillaboom run one of two Assault Vest sets.
+  - Each member also gets up to three whole-set changes (kind `set`), which replace moves, item and ability together. Single changes can only reach such a set one step at a time.
+  - The lists don't publish stat points. A changed member keeps its own spread; a new one gets the most used spread that fits.
+  - The counts include some of the `holdout-dec` events, so popular sets there are not fully unseen.
 
 **Output** goes to `results/forge/<name>/`:
 - `progress.log`;

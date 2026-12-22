@@ -59,7 +59,9 @@ const C = {
 	pool: (args.pool ?? 'meta/gauntlet,meta/holdout,meta/holdout-official,meta/holdout-extra,meta/sets-extra.txt,teams,../engine/teams/real/lasvegas-regional-2026-12.txt').split(','),
 	spreadopt: args.spreadopt !== '0',
 	records: args.records ? (args.records === '1' ? 'results/records/ratings.json' : args.records) : null, // weigh member swaps by tournament records
+	lists: args.lists ? (args.lists === '1' ? `../app/src/data/lists/${FORMAT}.json` : args.lists) : null, // whole sets from published tournament lists
 };
+const listSets = C.lists ? F.loadListSets(path.resolve(ROOT, C.lists)) : null;
 const records = C.records ? JSON.parse(fs.readFileSync(path.resolve(ROOT, C.records), 'utf8')).ratings : null;
 for (const d of ['cache', 'teams']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'config.json'), JSON.stringify({ args, ...C }, null, 1) + '\n');
@@ -200,7 +202,7 @@ let seedTeam;
 if (args.seed) seedTeam = F.parseTeam(fs.readFileSync(path.resolve(ROOT, args.seed), 'utf8'));
 else {
 	const taken = new Set();
-	seedTeam = args.archetype.split(',').map(x => x.trim()).map(name => { const s = F.setFor(usage, pool, name.replace(/-Mega.*$/, ''), { mega: /-Mega/.test(name) ? name : null, taken }); if (s?.item) taken.add(s.item); return s; });
+	seedTeam = args.archetype.split(',').map(x => x.trim()).map(name => { const s = F.setFor(usage, pool, name.replace(/-Mega.*$/, ''), { mega: /-Mega/.test(name) ? name : null, taken, listSets }); if (s?.item) taken.add(s.item); return s; });
 }
 seedTeam = seedTeam.map(s => { delete s.usage; delete s.role; return s; });
 const seedProblems = F.legal(seedTeam);
@@ -218,7 +220,7 @@ for (let round = 1; round <= C.rounds; round++) {
 	const left = C.budget - gamesUsed - (C.finalists + 1) * (C.confirm + (C.guard.length ? STRONG_COST * C.guardGames : 0));
 	if (left < 20 * C.rungs[0]) { say(`round ${round}: budget left (${C.budget - gamesUsed}) too small, stopping`); break; }
 	// a change cut on the first rung of an earlier round is not raced again; near misses are, on the new team
-	const all = F.neighborhood(incTeam, usage, pool, { extraSpreads: spreadoptProposals(incTeam), listMembers: C.listMembers })
+	const all = F.neighborhood(incTeam, usage, pool, { extraSpreads: spreadoptProposals(incTeam), listMembers: C.listMembers, listSets })
 		.filter(ch => { const r = tried.get(ch.sig) ?? 0; return r === 0 || (r >= 2 && r < 99); });
 	const singlesBudget = Math.floor(left * 0.6);
 	// fewer candidates rather than fewer games: drop the least likely ones until every rung fits (slack keeps some extra)
