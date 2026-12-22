@@ -251,3 +251,9 @@ Run: `results/forge/staraptor-chandelure/`, 25,104 search games. **Nothing was a
 - **Tournament records and the simulator hardly agree** about these 50 teams (correlation 0.07). All of them did well for real, so the range of records is narrow, but it is a reason not to pick by either one alone.
 - **The top of a 50-team screen is flattered by luck.** The order needs fresh games.
 - **Next:** the best ten and `t01` play 192 games each at the strong setting on `ladder-fit`, with the same two references (seed 9301).
+
+**Strong test** (`results/engine/top-cuts-strong.md`): 192 games each on `ladder-fit`, ±3.6. `t09` 69.3, `t16` 64.1, `t43` 59.4, `r35` 57.3, `t18` and `t12` 54.2, `garchomp-z-floette` 53.6, `t11` 52.6, `t01` 52.1, the three sand teams 48 to 51, `t24` 46.9.
+
+- `t09` leads `r35` by 12.0 ± 4.9 and `t16` leads it by 6.8 ± 5.0. As the best of eleven, `t09`'s number is a little flattering. The held-out lists decide.
+- Both share six species with ladder opponents our bot has trouble with: `r15` (our bot 29-31) and `r14` (26-37). Those two were also among the hardest lists in this test: they beat the 13 teams 67% and 64% of the time (`r40` 65%).
+- Running: `t09`, `t16` and `r35` on `ladder-hold` and `holdout-dec` (440 games each, seed 9401), then `r15`, `r14`, `r40`, `r13` and `r32` on the same lists (264 games each).
