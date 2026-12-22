@@ -1,0 +1,183 @@
+|t:|1797936784
+|gametype|doubles
+|player|p1|Opponent|169|1700
+|player|p2|Stockvishy|266|1779
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797936787
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1797936791
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|89/100
+|cant|p1a: Regidrago|flinch
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1797936791
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797936794
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Regidrago
+|-damage|p1a: Regidrago|61/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p1b: Rillaboom|High Horsepower|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-heal|p1a: Regidrago|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797936796
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1797936798
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|move|p2a: Raichu|Zap Cannon|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|24/100
+|-status|p1a: Regidrago|par
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|68/137
+|-damage|p2b: Annihilape|156/187
+|
+|-heal|p2a: Raichu|76/137|[from] Grassy Terrain
+|-heal|p2b: Annihilape|167/187|[from] Grassy Terrain
+|-heal|p1a: Regidrago|31/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797936800
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Annihilape|Drain Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|59/100
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1a: Rillaboom
+|
+|-heal|p2a: Raichu|84/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|65/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797936805
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Charizard|atk|1
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Charizard|Heat Wave|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Salamence|1
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|61/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Raichu|92/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|71/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797936808
+|move|p2a: Raichu|Zap Cannon|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Rillaboom|56/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Rillaboom|62/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797936809
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Regidrago|Regidrago, L50|31/100 par
+|turn|7
+|
+|t:|1797936812
+|move|p2b: Salamence|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|18/100
+|-unboost|p2b: Salamence|spa|2
+|move|p2a: Annihilape|Drain Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|100/187
+|-damage|p1a: Rillaboom|4/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797936815
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy
