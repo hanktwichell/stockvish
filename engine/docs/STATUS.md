@@ -48,8 +48,10 @@ regularly (`docs/agent2/STATUS.md`).
 
 ## Dragonite v1.3.1 (on the ladder) and v1.3.2 (next, approved Dec 22)
 
-- **v1.3.1**, frozen at d26eae8d, plays the qualifier: 16 team and style combos at 100 games each, the best six go on.
-  Results: docs/LADDER.md.
+- **v1.3.1**, frozen at d26eae8d, finished its qualifier on Dec 22 (16 team and style combos, 100 games each): 865-735,
+  54.1%, performance rating 1,697 ±18 against v1.3's 1,578 ±12. The six that go on: Team S greedy, cautious and erratic,
+  Team A, Mega Floette + Mega Garchomp-Z and Gardevoir + Indeedee Trick Room, all greedy. The last three are 1,739, 1,739
+  and 1,736, 30 points ahead of the next, within the noise. All results: docs/LADDER.md.
 - **v1.3.2** plays the best six combos once the qualifier ends (the owner's yes, Dec 22; code 059d7bc3): a longer team preview (8 s) that plays out turn 1, memory of how
   regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves Imprison seals. It
   beat v1.3.1 219-181 (54.75% [49.9, 59.6]). Spec and measurements: docs/ENGINE.md, Dec 22.
