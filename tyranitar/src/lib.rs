@@ -6,6 +6,7 @@ pub mod meta;
 pub mod net;
 pub mod opt;
 pub mod pilot;
+pub mod player;
 pub mod rng;
 pub mod search;
 pub mod team;

@@ -63,4 +63,5 @@ impl Deep {
 }
 impl Judge for Deep { fn value(&self, b: &Battle, c: &Chart) -> f32 { let mut x = Wide::default(); read(b, c, &mut x); self.run(&x) } }
 /// Either network, told apart by the size of its file
-pub fn judge(file: &str) -> Box<dyn Judge + Send + Sync> { let raw = std::fs::read(file).unwrap_or_else(|e| panic!("{file}: {e}")); if raw.len() < 200_000 { Box::new(crate::net::Net::load(&raw)) } else { Box::new(Deep::load(&raw)) } }
+pub fn judge(file: &str) -> Box<dyn Judge + Send + Sync> { judge_of(&std::fs::read(file).unwrap_or_else(|e| panic!("{file}: {e}"))) }
+pub fn judge_of(raw: &[u8]) -> Box<dyn Judge + Send + Sync> { if raw.len() < 200_000 { Box::new(crate::net::Net::load(raw)) } else { Box::new(Deep::load(raw)) } }
