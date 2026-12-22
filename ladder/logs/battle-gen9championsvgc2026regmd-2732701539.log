@@ -1,0 +1,128 @@
+|t:|1797916014
+|gametype|doubles
+|player|p1|Opponent|1|1651
+|player|p2|Stockvishy|266|1598
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797916017
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797916019
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|move|p2a: Regieleki|Electroweb|p1a: Armarouge|[spread] p1a
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|-damage|p1a: Armarouge|79/100
+|-unboost|p1a: Armarouge|spe|1
+|move|p2b: Whimsicott|Moonblast|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|59/100
+|move|p1a: Armarouge|Expanding Force|p2b: Whimsicott|[spread] p2a,p2b
+|-crit|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|-damage|p2b: Whimsicott|20/167
+|faint|p2a: Regieleki
+|
+|upkeep
+|
+|t:|1797916022
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797916024
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Psychic Terrain
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|move|p1a: Armarouge|Expanding Force|p2b: Whimsicott|[spread] p2a,p2b
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Whimsicott
+|
+|upkeep
+|
+|t:|1797916025
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|3
+|
+|t:|1797916029
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Shadow Ball|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-crit|p1a: Armarouge
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p1b: Indeedee|Psyshock|p2a: Froslass
+|-damage|p2a: Froslass|96/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797916029
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1797916032
+|move|p2a: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|59/100
+|-damage|p1b: Indeedee|54/100
+|move|p1a: Sneasler|Rock Slide|p2a: Froslass|[miss]
+|-miss|p1a: Sneasler|p2a: Froslass
+|move|p1b: Indeedee|Psyshock|p2a: Froslass
+|-damage|p2a: Froslass|42/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797916034
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Froslass|Blizzard|p1b: Indeedee|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Indeedee|10/100
+|move|p1b: Indeedee|Psyshock|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Opponent

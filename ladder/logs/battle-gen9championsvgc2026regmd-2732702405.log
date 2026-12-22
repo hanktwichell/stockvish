@@ -1,0 +1,108 @@
+|t:|1797916204
+|gametype|doubles
+|player|p1|Stockvishy|266|1588
+|player|p2|Opponent|265|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797916210
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1797916229
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|move|p1a: Staraptor|Brave Bird|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1a: Staraptor|160/192|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|-damage|p1a: Staraptor|101/192|[from] Recoil
+|move|p2a: Pelipper|Weather Ball|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797916231
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Swampert|Swampert, L50, M|100/100
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1797916243
+|detailschange|p2b: Swampert|Swampert-Mega, L50, M
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p2b: Swampert|Ice Punch|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Pelipper|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|95/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Swampert
+|-damage|p2b: Swampert|44/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797916244
+|switch|p1a: Whimsicott|Whimsicott, L50, F|167/167
+|turn|3
+|
+|t:|1797916247
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Kingambit|Sucker Punch|p2b: Swampert
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|move|p2a: Pelipper|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen1|[silent]
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797916248
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1797916252
+|move|p1a: Whimsicott|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|81/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Flash Cannon|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|23/167
+|move|p2a: Pelipper|Weather Ball|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Opponent
