@@ -1,0 +1,262 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732733680",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T07:14:10.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732733680",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "The Martyrs",
+  "ratingBefore": 1528,
+  "ratingAfter": 1540,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Staraptor",
+   "Basculegion",
+   "Regieleki"
+  ],
+  "leads": [
+   "Staraptor",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash",
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Volt Switch",
+     "Explosion"
+    ],
+    "item": "Normal Gem",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1371,
+  "preview": [
+   "Froslass",
+   "Staraptor",
+   "Heatran",
+   "Rillaboom",
+   "Primarina",
+   "Sneasler"
+  ],
+  "brought": [
+   "Heatran",
+   "Rillaboom",
+   "Staraptor",
+   "Primarina"
+  ],
+  "leads": [
+   "Heatran",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Heatran",
+    "moves": [
+     "Protect",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Moonblast",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2513",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.670",
+    "oppbring {\"mons\":[{\"name\":\"Froslass\",\"lead\":0.426,\"bring\":0.601},{\"name\":\"Staraptor\",\"lead\":0.262,\"bring\":0.420},{\"name\":\"Heatran\",\"lead\":0.296,\"bring\":0.705},{\"name\":\"Rillaboom\",\"lead\":0.305,\"bring\":0.705},{\"name\":\"Primarina\",\"lead\":0.212,\"bring\":0.764},{\"name\":\"Sneasler\",\"lead\":0.500,\"bring\":0.806}],\"leads\":[{\"lead\":[\"Froslass\",\"Sneasler\"],\"p\":0.202},{\"lead\":[\"Staraptor\",\"Sneasler\"],\"p\":0.096},{\"lead\":[\"Froslass\",\"Rillaboom\"],\"p\":0.086},{\"lead\":[\"Primarina\",\"Sneasler\"],\"p\":0.083},{\"lead\":[\"Froslass\",\"Heatran\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2513",
+     "p": 0.998
+    }
+   ],
+   "memory": 34
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 52187 rows 88 cols 54 dets 4 value 0.552 time 2035 human 0.845"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.738
+    },
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.261
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.789",
+    "sims 84727 rows 30 cols 35 dets 4 value 0.924 time 2012 human 0.710"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 143549 rows 2 cols 1 dets 4 value 0.925 time 2000 human 0.710"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.789",
+    "sims 103801 rows 47 cols 30 dets 4 value 0.954 time 2005 human 0.710"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.989",
+    "sims 93875 rows 47 cols 20 dets 4 value 1.000 time 2005 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.275
+    },
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.275
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.238
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.212
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+|t:|1797925291
+|gametype|doubles
+|player|p1|Stockvishy|266|1584
+|player|p2|Opponent|169|1597
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797925296
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1797925299
+|move|p2b: Sneasler|Fake Out|p1a: Regieleki
+|-damage|p1a: Regieleki|112/157
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|cant|p1a: Regieleki|flinch
+|
+|upkeep
+|
+|t:|1797925301
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797925303
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|move|p2a: Kingambit|Sucker Punch|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|-damage|p2a: Kingambit|80/100|[from] item: Life Orb
+|move|p2b: Sneasler|Gunk Shot|p1b: Staraptor|[miss]
+|-miss|p2b: Sneasler|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1797925304
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|turn|3
+|
+|t:|1797925306
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-damage|p1b: Staraptor|62/192
+|-damage|p2a: Kingambit|71/100|[from] item: Life Orb
+|move|p1a: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|50/100g
+|-damage|p2b: Sneasler|38/100
+|-status|p2a: Kingambit|frz
+|move|p2b: Sneasler|Close Combat|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Staraptor
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797925308
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|cant|p2a: Kingambit|frz
+|move|p1a: Froslass|Blizzard|p2b: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|29/100 frz
+|-damage|p2b: Charizard|38/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797925311
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Froslass|Blizzard|p2b: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|7/100 frz
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|cant|p2a: Kingambit|frz
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797925311
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1797925313
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|-curestatus|p2a: Kingambit|frz|[msg]
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Kingambit|13/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797925316
+|move|p2a: Kingambit|Sucker Punch|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Kingambit|3/100|[from] item: Life Orb
+|
+|win|Opponent

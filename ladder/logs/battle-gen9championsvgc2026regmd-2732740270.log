@@ -1,0 +1,91 @@
+|t:|1797925313
+|gametype|doubles
+|player|p1|Opponent|169|1436
+|player|p2|Stockvishy|266|1584
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797925339
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797925350
+|switch|p1b: Tsareena|Tsareena, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1b: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p2b: Kingambit
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|37/227
+|-damage|p2b: Kingambit|129/207
+|move|p2a: Basculegion|Wave Crash|p1b: Tsareena
+|-resisted|p1b: Tsareena|1
+|-damage|p1b: Tsareena|31/100
+|-damage|p2a: Basculegion|4/227|[from] Recoil
+|-damage|p2a: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1797925352
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797925362
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Tsareena|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Tsareena
+|move|p1a: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Kingambit|3/207
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Tsareena
+|-damage|p1b: Tsareena|0 fnt
+|faint|p1b: Tsareena
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925363
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1797925373
+|move|p2b: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Kingambit
+|
+|win|Opponent

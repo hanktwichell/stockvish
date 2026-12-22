@@ -1,0 +1,150 @@
+|t:|1797921906
+|gametype|doubles
+|player|p1|Opponent|170|1373
+|player|p2|Stockvishy|266|1398
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797921909
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797921919
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Whimsicott|Moonblast|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|54/100
+|move|p2a: Staraptor|Brave Bird|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|4/100
+|-damage|p2a: Staraptor|159/192|[from] Recoil
+|move|p1a: Archaludon|Flash Cannon|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|11/167
+|-unboost|p2b: Whimsicott|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797921928
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2b: Whimsicott|Memento|p1a: Archaludon
+|-unboost|p1a: Archaludon|atk|2
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2b: Whimsicott
+|move|p2a: Staraptor|Brave Bird|p1b: Pelipper
+|-damage|p1b: Pelipper|58/100
+|-damage|p2a: Staraptor|136/192|[from] Recoil
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|10/192
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797921930
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|3
+|
+|t:|1797921937
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2b: Froslass|Blizzard|p1b: Pelipper|[spread] 
+|-activate|p1a: Archaludon|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p2a: Staraptor|Brave Bird|p1b: Pelipper
+|-damage|p1b: Pelipper|21/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|46/100|[from] item: Sitrus Berry
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p1a: Archaludon|Flash Cannon|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|69/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921939
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|4
+|
+|t:|1797921948
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2b: Froslass|Blizzard|p1a: Archaludon|[spread] 
+|-activate|p1a: Archaludon|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p1a: Archaludon|Flash Cannon|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|13/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|19/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797921954
+|move|p1a: Archaludon|Flash Cannon|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|180/227
+|move|p2a: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|-damage|p2a: Basculegion|158/227|[from] item: Life Orb
+|move|p1b: Pelipper|Hurricane|p2a: Basculegion
+|-damage|p2a: Basculegion|67/227
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921956
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|6
+|
+|t:|1797921960
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Weather Ball|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent
