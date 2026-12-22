@@ -1,0 +1,149 @@
+|t:|1797918064
+|gametype|doubles
+|player|p1|Opponent|170|1447
+|player|p2|Stockvishy|266|1435
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797918101
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797918113
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Staraptor|126/192|[from] Recoil
+|move|p2b: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Basculegion|168/227|[from] Recoil
+|-damage|p2b: Basculegion|146/227|[from] item: Life Orb
+|
+|-heal|p2b: Basculegion|160/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797918115
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797918124
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|40/100
+|-damage|p2a: Staraptor|90/192|[from] Recoil
+|move|p1a: Primarina|Moonblast|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p1a: Primarina|46/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|52/100|[from] item: Leftovers
+|-heal|p2b: Basculegion|174/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797918126
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1797918134
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Regieleki|Volt Switch|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Heatran|Earth Power|p2a: Regieleki
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Basculegion|119/227|[from] Recoil
+|-damage|p2b: Basculegion|97/227|[from] item: Life Orb
+|
+|-heal|p1a: Primarina|58/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|64/100|[from] item: Leftovers
+|-heal|p2b: Basculegion|111/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797918135
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|4
+|
+|t:|1797918144
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Primarina
+|-damage|p1a: Primarina|22/100
+|move|p1a: Primarina|Moonblast|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|28/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|34/100|[from] item: Leftovers
+|-heal|p2b: Basculegion|125/227|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797918153
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|40/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|46/100|[from] item: Leftovers
+|-heal|p2b: Basculegion|139/227|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797918161
+|move|p2b: Basculegion|Aqua Jet|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|32/100
+|-damage|p2b: Basculegion|117/227|[from] item: Life Orb
+|move|p2a: Froslass|Shadow Ball|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy
