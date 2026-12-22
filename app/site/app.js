@@ -884,13 +884,6 @@ function renderKeepRow() {
   }));
 }
 
-/** How far luck alone can move the win rates (95%), so a small lead isn't read as a better team. */
-function luck(r) {
-  const each = Math.round(r.games / Math.max(1, r.teams.length));
-  if (!each) return '';
-  return `<br>${each} games per team, so luck alone can move a win rate by about ${Math.round(98 / Math.sqrt(each))} points${r.target ? '' : `; “best into” and “struggles into” rest on only a few games each`}. A greater depth plays more.`;
-}
-
 /** Find teams for the regulation, or (target) teams built to beat the Battle Assistant's opponent. */
 async function findTeams(target = false) {
   const out = $('#finder-results');
@@ -911,12 +904,12 @@ async function findTeams(target = false) {
   } catch { return; }
   const src = r.source;
   const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
-  out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): scored mostly against that team, with a little of the wider metagame, then ${Math.round(r.games / Math.max(1, r.teams.length))} simulated games each against it.</p>` : '') +
-    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s${luck(r)}</p>` +
+  out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): scored mostly against that team, with a little of the wider metagame, then ${r.games} simulated games against it.</p>` : '') +
+    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>All the teams play a first round, then the better half plays on, so the top teams' win rates are the surest. ± is how far luck alone could move one.</p>` +
     r.teams.map((t, i) => `
     <div class="team-card">
       <div class="head">
-        <div><span class="muted">#${i + 1}</span> <span class="big-num">${t.winRate}%</span> <span class="muted small">${vs}</span></div>
+        <div><span class="muted">#${i + 1}</span> <span class="big-num">${Math.round(t.winRate)}%</span> <span class="muted">±${t.margin}</span> <span class="muted small">${vs}, ${t.games} games</span></div>
         <div class="row">
           <button class="small" data-copy="${i}">Copy team</button>
           <button class="small" data-use="${i}">Use as my team</button>
@@ -998,7 +991,7 @@ async function testMyTeam() {
   const pctClass = w => w >= 60 ? 'good' : w <= 40 ? 'bad' : '';
   out.innerHTML = (other ? compareTeamsHtml(r, other, otherName) : '') + `<div class="card test-team">
     <h2>Your team against the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame</h2>
-    <div class="row"><span class="big-num">${t.winRate}%</span><span class="muted">simulated win rate over ${r.games} games against ${t.matchups.length} metagame teams</span></div>
+    <div class="row"><span class="big-num">${t.winRate}%</span><span class="muted">±${t.margin} · simulated win rate over ${t.games} games against ${t.matchups.length} metagame teams</span></div>
     <div class="team-strip">${t.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
     <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
     <div class="result-grid">
