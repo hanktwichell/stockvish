@@ -230,3 +230,24 @@ Run: `results/forge/staraptor-chandelure/`, 25,104 search games. **Nothing was a
 - **Finals.** After the one-round search only the fast fit final was played (940 games: seed 70.9, `r26` 68.3, `garchomp-z-floette` 69.8, ±1.5). The strong and held-out finals were skipped, because there was no new team to judge.
 
 **What this says about the method.** Two runs from good teams have found no single change or small combination that survives fresh games. Where the seed starts matters more than the polishing. The next step is a wider choice of seeds: the real top-8 teams of ten Reg M-D events, ordered by tournament records and tested in games.
+
+## Real top-cut teams as seeds (Dec 22)
+
+`scripts/top-cuts.mjs` takes the 77 published top-cut teams of ten Reg M-D events (Dec 4 to 19) and writes the 50 with the best record ratings to `meta/top-cuts/` (75 were legal and distinct). Each file names the event and place. Tournament lists give no stat points, so those are filled in from usage. Many of these teams share six species with a list we already test against.
+
+**Fast screen** (`results/engine/top-cuts-screen.md`): 146 games each on the 73 fit lists, `search:20`, seed 9201, ±4. Below, the opponent list with the same six species is left out for each team.
+
+| Team | Finish | Win rate |
+|---|---|---|
+| `t16` Froslass / Staraptor / Heatran / Rillaboom / Basculegion / Kingambit | 1st, MetaVGC Arena 6 | 71.5 |
+| `t18` Raichu / Salamence / Rillaboom / Heatran / Sneasler / Basculegion | 1st, Donuts GCQ 1 | 68.1 |
+| `t11` Floette / Garchomp / Incineroar / Rillaboom / Sneasler / Basculegion | 6th, Chadweezy 46 | 68.1 |
+| `r35` Chandelure (reference) | | 67.1 |
+| `t43` Staraptor / Raichu / Heatran / Rillaboom / Farigiraf / Sylveon | 7th, Donuts GCQ 1 | 67.1 |
+| `t09` Salamence / Basculegion / Heatran / Sneasler / Kingambit / Rillaboom | 3rd, MetaVGC Arena 7 | 66.7 |
+| `garchomp-z-floette` (reference) | | 64.4 |
+| `t01` Raichu / Salamence / Kingambit / Rillaboom / Sneasler / Basculegion (best record rating) | 1st, Chadweezy 46 | 58.9 |
+
+- **Tournament records and the simulator hardly agree** about these 50 teams (correlation 0.07). All of them did well for real, so the range of records is narrow, but it is a reason not to pick by either one alone.
+- **The top of a 50-team screen is flattered by luck.** The order needs fresh games.
+- **Next:** the best ten and `t01` play 192 games each at the strong setting on `ladder-fit`, with the same two references (seed 9301).
