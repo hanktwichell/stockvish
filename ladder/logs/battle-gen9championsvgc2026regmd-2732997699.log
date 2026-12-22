@@ -1,0 +1,142 @@
+|t:|1797969644
+|gametype|doubles
+|player|p1|Stockvishy|266|1564
+|player|p2|Opponent|1|1805
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797969652
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797969657
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|47/100
+|move|p2b: Primarina|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Ninetales|67/150
+|-damage|p1b: Kingambit|116/207
+|-damage|p2b: Primarina|37/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797969660
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1a: Ninetales|Blizzard|p2a: Farigiraf
+|-damage|p2a: Farigiraf|62/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797969664
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1797969668
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|move|p2b: Incineroar|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|167/189
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797969671
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1797969674
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Staraptor
+|-damage|p1a: Staraptor|88/189
+|-damage|p2b: Incineroar|87/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|42/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797969678
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|35/100
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Sneasler
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Incineroar|23/100|[from] Recoil
+|
+|-weather|none
+|upkeep
+|
+|t:|1797969680
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|67/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|6
+|
+|t:|1797969683
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Staraptor|72/189|[from] Recoil
+|
+|win|Stockvishy
