@@ -1068,6 +1068,16 @@ See the log at the end of this file.
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
+- Dec 22, **a closed team's sets guessed from whole real teams** (`tp`, `harness/team_prior.js`, `data/teams_md.json`;
+  off by default). The App project's finding: a set depends on its teammates, so a team counts e^2.5 times as much for
+  each Pokémon more it shares with the one we face (their 10,671 Reg M-D teams, the newest of Dec 20). `infer.js` starts
+  its beliefs from them (90%, usage stats the rest) and keeps what goes together: the nature with the item, whole move
+  sets, and a revealed move now makes the items and Megas of the sets that have it likelier.
+  - On our ladder games of Dec 21-22, each opposing six once (418), what they went on to show was given these chances
+    at turn 1: item 0.60 before, 0.70 now (log loss 0.959 to 0.685); moves 0.75 to 0.81 (0.480 to 0.406). Sixes in the
+    file (30% of them) gain most (item 0.61 to 0.78), new ones less (0.59 to 0.66). At turns 3 and 5 the gain is as big.
+  - Whether that wins more is being played: v1.3.1 against itself with `tp`, 600 closed-sheet games with real ladder
+    teams, most of them taken out of the file.
 - Dec 22, **a move sealed by Imprison is asked of the engine again** (`hiddenRejection`, `harness/lib/choices.js`). On our
   right-hand Pokémon Showdown only shows the seal by rejecting the choice, as with a hidden trap; the player took that
   for a fault and let the fallback choose. It also made the harness's fault test fail about once in 50 runs. It never

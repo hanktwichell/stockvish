@@ -17,6 +17,8 @@
 //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
 //   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
 //              too (`oppHabits` in the state, src/search/human.rs `Habits`); hb=all on every later turn as well
+//   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
+//              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
 //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
 //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
@@ -346,13 +348,14 @@ function enginePlayer(o = {}) {
       m.sb = new StateBuilder(ctx, m.mode);
       if (m.mode === 'cts' && o.infer) {
         const {Inference} = require('./infer');
+        const {teamBook} = require('./team_prior');
         // per-opponent memory (mem=FILE): what this player showed with this team in earlier games
         const opp = mem && oppIdentity(ctx);
         const entry = opp && mem.lookup(opp.name, opp.preview);
         if (entry) m.memEntry = entry;
         // a reader of the engine stays one: the adaptive prior starts from where it ended last time
         if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
-        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null});
+        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
         m.infFed = 0;
       }
     }
@@ -501,6 +504,7 @@ function single(spec) {
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
+    else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
     else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
