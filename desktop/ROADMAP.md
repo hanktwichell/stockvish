@@ -13,12 +13,13 @@ Living plan for the app in `desktop/`. The reasoning is in [DESIGN.md](DESIGN.md
 - Watching a folder for downloaded replays.
 - Import from Clipboard, and Keep on Top.
 - Linux installers built and tested here. Tests that start the real app.
-- Auto-update, not yet tried on a real release, and a CI workflow for all three systems, on `main` since ca6dea1.
+- First release, `desktop-v0.1.0`, on 22 December 2026. Installers and the update files are in the release `desktop-latest`.
+- Auto-update, not yet tried from one release to the next, and a CI workflow for all three systems, on `main` since ca6dea1.
 
 ## Next
 
-1. **Try the installers on a real Mac and PC.** The workflow passes on all three systems and builds their installers (d7530c7), but nobody has installed one yet.
-2. **First release,** then check that an installed copy updates itself.
+1. **Try the installers on a real Mac and PC.** The released installers were built and tested by the workflow. As far as we know, nobody has installed one yet.
+2. **Second release,** to check that an installed copy updates itself. An unsigned Mac app can't, and offers the download page.
 3. **Signing,** when Hank has the certificates (README.md, "Signing").
 4. **Progress for longer think times.** With a longer time in Settings, the page's bar waits at 97% until the engine answers. It needs a hook in the page.
 5. **Engine speed on Windows.** The CI figure varies too much between runs to compare systems: 33,532 simulations in one, 110,072 in another with the same allocator. It needs a longer search on a real PC.
