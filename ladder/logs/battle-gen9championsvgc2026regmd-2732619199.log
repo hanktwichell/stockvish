@@ -1,0 +1,150 @@
+|t:|1797901204
+|gametype|doubles
+|player|p1|Opponent|265|1781
+|player|p2|Stockvishy|266|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797901208
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797901212
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Sneasler|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1b: Regidrago|Dragon Energy|p2b: Staraptor|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797901215
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|102/189
+|-status|p2b: Staraptor|par
+|move|p1b: Regidrago|Dragon Energy|p2a: Glimmora|[spread] p2a,p2b
+|-crit|p2a: Glimmora
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797901218
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1797901220
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Ninetales|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Ninetales|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797901223
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Regidrago|Dragon Energy|p2a: Ceruledge|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Ceruledge|32/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|69/150|[from] item: Sitrus Berry
+|move|p2b: Ninetales|Freeze-Dry|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|33/100
+|move|p1a: Charizard|Heat Wave|p2b: Ninetales|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797901223
+|switch|p2b: Glimmora|Glimmora, L50, M|1/160
+|turn|5
+|
+|t:|1797901225
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Glimmora|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Glimmora|move: Protect
+|move|p1a: Charizard|Scorching Sands|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797901227
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|9/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Ceruledge|60/150
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p1a: Charizard|Scorching Sands|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent
