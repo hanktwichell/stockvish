@@ -35,12 +35,13 @@ fn optimize(m: &Meta, a: &[String], o: &HashMap<String, String>) {
     let (mut out, mut raw) = (String::new(), String::new()); let quiet = o.contains_key("out");
     for team in &teams {
         if team.sets.len() != 6 { eprintln!("{}: {} Pokémon, 6 needed", team.name, team.sets.len()); continue; }
-        let mut team = team.clone(); let mut r = Rng::new(seed); for s in &mut team.sets { if !s.has_sp { s.spread = m.fill(s, &mut r); } }
+        let mut team = team.clone(); let mut r = Rng::new(seed); let mut guessed = vec![]; for s in &mut team.sets { if !s.has_sp { s.spread = m.fill(s, &mut r); guessed.push(s.name().to_string()); } }
         let keep = |t: &Team| !same(t, &team) && !ex.iter().any(|e| same(e, t));
         let (f, h) = (m.field(&u, n, seed * 2 + 11, &keep), m.field(&u, n, seed * 2 + 12, &keep));
         let t0 = std::time::Instant::now();
         let rep = opt::optimize(&team, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| { let id = &dex().species[s.species as usize].id; lock.contains(id) || (!only.is_empty() && !only.contains(id)) }, b, seed, &mut |l| if !quiet { eprintln!("  {l}") });
         println!("{} ({} games, {:.0} s; wins {:.0}% of its games)", team.name, rep.games, t0.elapsed().as_secs_f64(), 100.0 * rep.base);
+        if !guessed.is_empty() { println!("  no spread in the paste for {}: a typical one was assumed", guessed.join(", ")); }
         let mut bold = team.clone(); for (v, s) in rep.members.iter().zip(&mut bold.sets) { s.spread = v.new; } raw += &bold.paste(); raw += "\n";
         let mut new = team.clone(); let foes = opt::Foes::new(&f);
         for (v, s) in rep.members.iter().zip(&mut new.sets) {
