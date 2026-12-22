@@ -31,33 +31,42 @@ fn optimize(m: &Meta, a: &[String], o: &HashMap<String, String>) {
     let asof = o.get("asof").map_or(day(&m.latest().date) + 1, |d| day(d)); let reg = o.get("reg").cloned().unwrap_or_else(|| m.latest().regulation.clone());
     let u = usage(&m.events, asof, &reg, PARAMS); let n: usize = num(o, "field", 400); let seed: u64 = num(o, "seed", 1);
     let ex = o.get("exclude").map(|f| read_teams(f)).unwrap_or_default();
+    let mut pool = o.get("opponents").map(|f| read_teams(f)).unwrap_or_default(); Rng::new(seed).shuffle(&mut pool);
     // strict: only opponents made of Pokémon already seen in this regulation by then, as someone tuning that day would meet
     let known: Option<std::collections::HashSet<String>> = o.get("strict").map(|_| m.events.iter().filter(|e| e.regulation == reg && day(&e.date) < asof).flat_map(|e| e.teams.iter().flat_map(|t| t.0.iter().cloned())).collect());
-    let mut b = Budget::seconds(num(o, "seconds", 90.0), num(o, "threads", 4)); if let Some(c) = o.get("confirm").and_then(|x| x.parse().ok()) { b.confirm = c; }
+    let mut b = Budget::seconds(num(o, "seconds", 90.0), num(o, "threads", 4)); if let Some(w) = o.get("width") { let v: Vec<usize> = w.split(':').map(|x| x.parse().unwrap()).collect(); b.width = Width { one: v[0], joint: v[1], deep: false, rounds: v[2] }; }
+    if let Some(g) = o.get("games").and_then(|x| x.parse::<usize>().ok()) { b.games = g / b.rounds; } if let Some(c) = o.get("confirm").and_then(|x| x.parse().ok()) { b.confirm = c; }
+    // what a point is worth: from other teams' tunings, a file, or (prior=SD) nothing but a scale
+    let prior = match o.get("prior") { Some(p) => match p.parse::<f64>() { Ok(sd) => opt::Prior::flat(sd), Err(_) => opt::Prior::load(&std::fs::read_to_string(p).unwrap()) }, None => opt::Prior::flat(0.15) };
     let list = |k: &str| -> Vec<String> { o.get(k).map_or(vec![], |s| s.split(',').map(tyranitar::dex::to_id).collect()) }; let (lock, only) = (list("lock"), list("only"));
-    let (mut out, mut raw) = (String::new(), String::new()); let quiet = o.contains_key("out");
+    let (mut out, mut raw, mut rates) = (String::new(), String::new(), String::new()); let quiet = o.contains_key("out");
     for team in &teams {
         if team.sets.len() != 6 { eprintln!("{}: {} Pokémon, 6 needed", team.name, team.sets.len()); continue; }
         let mut team = team.clone(); let mut r = Rng::new(seed); let mut guessed = vec![]; for s in &mut team.sets { if !s.has_sp { s.spread = m.fill(s, &mut r); guessed.push(s.name().to_string()); } }
         let keep = |t: &Team| !same(t, &team) && !ex.iter().any(|e| same(e, t)) && known.as_ref().map_or(true, |k| t.sets.iter().all(|s| k.contains(&dex().species[s.species as usize].id)));
-        let (f, h) = (m.field(&u, n, seed * 2 + 11, &keep), m.field(&u, n, seed * 2 + 12, &keep));
+        // a file's teams as they are, each as often as it is listed, or a draw from the expected metagame
+        let given = |sd: u64| -> Vec<Team> { let mut r = Rng::new(sd); pool.iter().filter(|t| keep(t)).cloned().map(|mut t| { for s in &mut t.sets { if !s.has_sp { s.spread = m.fill(s, &mut r); s.has_sp = true; } } t }).collect() };
+        let (f, h) = if pool.is_empty() { (m.field(&u, n, seed * 2 + 11, &keep), m.field(&u, n, seed * 2 + 12, &keep)) } else { (given(seed * 2 + 11), given(seed * 2 + 12)) };
         let t0 = std::time::Instant::now();
-        let rep = opt::optimize(&team, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| { let id = &dex().species[s.species as usize].id; lock.contains(id) || (!only.is_empty() && !only.contains(id)) }, b, seed, &mut |l| if !quiet { eprintln!("  {l}") });
+        let rep = opt::optimize(&team, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| { let id = &dex().species[s.species as usize].id; lock.contains(id) || (!only.is_empty() && !only.contains(id)) }, &prior, b, seed, &mut |l| if !quiet { eprintln!("  {l}") });
         println!("{} ({} games, {:.0} s; wins {:.0}% of its games)", team.name, rep.games, t0.elapsed().as_secs_f64(), 100.0 * rep.base);
         if !guessed.is_empty() { println!("  no spread in the paste for {}: a typical one was assumed", guessed.join(", ")); }
+        for v in &rep.members { rates += &serde_json::json!({"team": team.name, "species": v.set.name(), "mean": v.rates.0, "cov": v.rates.1}).to_string(); rates += "\n"; }
         let mut bold = team.clone(); for (v, s) in rep.members.iter().zip(&mut bold.sets) { s.spread = v.new; } raw += &bold.paste(); raw += "\n";
         let mut new = team.clone(); let foes = opt::Foes::new(&f);
         for (v, s) in rep.members.iter().zip(&mut new.sets) {
             if v.new == v.set.spread { println!("  {:<18} {}   (best of {})", v.set.name(), v.set.spread.text(), v.tried); continue; }
-            println!("  {:<18} {}  ->  {}   {:+.1}% ± {:.1}  {}", v.set.name(), v.set.spread.text(), v.new.text(), 100.0 * v.gain, 100.0 * v.se, if v.kept { "TAKEN" } else { "not confirmed, kept as it was" });
+            println!("  {:<18} {}  ->  {}   {:+.1}% ± {:.1}  {}", v.set.name(), v.set.spread.text(), v.new.text(), 100.0 * v.gain, 100.0 * v.se, if v.kept { "" } else { "not taken" });
             if v.kept {
                 s.spread = v.new; let l = explain::lines(&v.set, v.new, &foes);
                 for (good, mark) in [(true, "+"), (false, "-")] { let t: Vec<String> = l.iter().filter(|x| x.good == good).take(4).map(|x| format!("{} ({:.0}%)", x.text, 100.0 * x.share)).collect(); if !t.is_empty() { println!("       {mark} {}", t.join("; ")); } }
             }
         }
+        if rep.team.1 > 0.0 { println!("  all of it together, in new games: {:+.1}% ± {:.1}; with what the search saw: {:+.1}% ± {:.1}{}", 100.0 * rep.team.0, 100.0 * rep.team.1, 100.0 * rep.belief.0, 100.0 * rep.belief.1, if rep.belief.0 > 0.0 { "" } else { ". Nothing changed" }); }
         out += &new.paste(); out += "\n";
     }
     if let Some(f) = o.get("out") { std::fs::write(f, out).unwrap(); }
+    if let Some(f) = o.get("rates") { std::fs::write(f, rates).unwrap(); }
     // every proposal, confirmed or not (to measure what confirming is worth)
     if let Some(f) = o.get("raw") { std::fs::write(f, raw).unwrap(); }
 }
