@@ -1047,8 +1047,21 @@ See the log at the end of this file.
 
     So knowing the reply better is worth nothing while the pairings' values are the greedy playouts', and the third run
     of the 8 s look is the third to gain (+4.5, +4.2, +7.0 points; the two halves of this one +3.6 and +10.4, each
-    ±4.8). The time matters: 8 s beats 3.5 s by 4.6 ±2.6. Queued on the same previews: 8 s without the look, the look
-    with the flat memory, and the look with 16 s.
+    ±4.8). The time matters: 8 s beats 3.5 s by 4.6 ±2.6.
+    Three more settings on the same 500 previews:
+
+    | Setting | Value | Against `mw=0.9/4`, look, 8 s (0.5805) |
+    |---|---|---|
+    | `mw=0.9/4`, 8 s, no look | 0.5215 | -5.9 points [-9.5, -2.3] |
+    | flat memory, look for 80% of 8 s | 0.5200 | -6.0 [-9.0, -3.1] |
+    | `mw=0.9/4`, look for 80% of 16 s | 0.5510 | -2.9 [-5.4, -0.5] |
+
+    So the gain is the look's, not only the time's (+2.9 and +5.9 in the two runs that compared them, about +4 pooled).
+    16 s is no better, so 8 s it is. That twice the time should do *worse* is hard to believe, which says the 0.5805 is
+    partly luck: it is also the best of seven settings on one sample. Take +4 to +5 as the size of the change, not +7.
+    The look with the flat memory gained only +0.9 [-2.0, +3.9] over v1.3's preview, and every other look test used the
+    recent-games history, so the look goes with `mw=0.9/4`. That rests on this one lucky sample, so it is queued again
+    on fresh previews: v1.3.1's preview against the 8 s look with each memory.
   - The look in full games, against v1.3.1 (600 in Showdown's sim, 600 ms a move, closed sheets, no opponent memory):
     305-295, 50.8% [46.8, 54.8]. So no harm, and no gain where the opponent is the engine itself with no history: the
     gain above is against people's real picks. 38 decisions there ran past 5.6 s, 33 of them v1.3.1's (which side got
