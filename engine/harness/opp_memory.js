@@ -12,7 +12,9 @@
 // The file is a JSON object; it holds player names, so it belongs with the ladder's local logs, never in the repo.
 //
 //   node harness/opp_memory.js build OUT.json GAME.json...   builds a memory from the ladder client's game files
-//                                                            (each with {opponent, side, result, log})
+//                                                            (each with {opponent, side, result, log}); with
+//                                                            --belief=OLD.json, the beliefs of an earlier memory
+//                                                            (the game files don't hold them)
 const fs = require('fs');
 const {Tracker} = require('./tracker');
 const {toID} = require('./lib/sd');
@@ -201,7 +203,9 @@ class OppMemory {
 }
 
 function main() {
-  const [cmd, out, ...files] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const old = args.find(a => a.startsWith('--belief='));
+  const [cmd, out, ...files] = args.filter(a => a !== old);
   if (cmd !== 'build' || !out) {
     console.error('usage: node harness/opp_memory.js build OUT.json GAME.json...');
     process.exit(2);
@@ -217,6 +221,11 @@ function main() {
     const mine = factsFromLog(lines, g.side);
     mem.record(g.opponent || '', facts, mine, g.result === 'win');
     n++;
+  }
+  if (old) {
+    const was = JSON.parse(fs.readFileSync(old.slice(9), 'utf8'));
+    for (const [k, e] of Object.entries(mem.data)) if (was[k] && typeof was[k].belief === 'number') e.belief = was[k].belief;
+    mem.save();
   }
   console.error(`${n} games, ${Object.keys(mem.data).length} opponents with their teams`);
 }

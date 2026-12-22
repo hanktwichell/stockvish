@@ -45,8 +45,7 @@ test('an entry from before the latest games were kept still counts, as older gam
   assert.ok(Math.abs(x.leads['gardevoir+pikachu'] - 0.9 * w.leads['gardevoir+pikachu']) < 1e-9);
 });
 
-test('what each of their leads did on turn 1 is kept for the next game with them', () => {
-  const log = `|player|p1|Us|1|1500
+const LOG = `|player|p1|Us|1|1500
 |player|p2|someone|2|1500
 |poke|p1|Rillaboom, L50, M|
 |poke|p1|Sneasler, L50, M|
@@ -68,6 +67,9 @@ test('what each of their leads did on turn 1 is kept for the next game with them
 |upkeep
 |turn|2
 |move|p2a: Bird|Protect|p2a: Bird`.split('\n');
+
+test('what each of their leads did on turn 1 is kept for the next game with them', () => {
+  const log = LOG;
   const m = new OppMemory(null);
   const f = factsFromLog(log, 'p2');
   m.record('someone', f, factsFromLog(log, 'p1'), true);
@@ -76,4 +78,18 @@ test('what each of their leads did on turn 1 is kept for the next game with them
     a: [['indeedeef', 'switch:gardevoir', '', 0], ['talonflame', 'bravebird', 'sneasler', 1]]}]);
   // an entry from before turn 1s were kept has none
   assert.deepEqual(openings({n: 1, recent: [{l: 'a+b', b: [], us: ''}]}), []);
+});
+
+test('a memory built from game files can take the beliefs of an earlier one', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oppmem-'));
+  const f = n => path.join(dir, n);
+  fs.writeFileSync(f('g.json'), JSON.stringify({opponent: 'someone', side: 'p1', result: 'win', log: LOG}));
+  const key = Object.keys((() => { const m = new OppMemory(null); m.record('someone', factsFromLog(LOG, 'p2'), null, true); return m.data; })())[0];
+  fs.writeFileSync(f('old.json'), JSON.stringify({[key]: {n: 3, belief: 0.4}, other: {n: 1, belief: 0.9}}));
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'opp_memory.js'), 'build', f('out.json'), `--belief=${f('old.json')}`, f('g.json')], {stdio: 'ignore'});
+  const out = JSON.parse(fs.readFileSync(f('out.json'), 'utf8'));
+  assert.deepEqual(Object.keys(out), [key]);
+  assert.equal(out[key].belief, 0.4);
+  assert.equal(out[key].n, 1);
+  assert.equal(openings(out[key]).length, 1);
 });
