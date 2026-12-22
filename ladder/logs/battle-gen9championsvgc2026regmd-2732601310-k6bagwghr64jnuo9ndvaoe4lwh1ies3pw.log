@@ -1,0 +1,99 @@
+|t:|1797898190
+|gametype|doubles
+|player|p1|Opponent|169|1486
+|player|p2|Stockvishy|266|1577
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Weavile, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Grimmsnarl, L50, M, shiny|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sinistcha, L50, shiny|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797898196
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M, shiny|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Grimmsnarl|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1797898199
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Grimmsnarl|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|138/150
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|33/100
+|-damage|p2b: Staraptor|147/189|[from] Recoil
+|cant|p2a: Ninetales|flinch
+|move|p1b: Staraptor|Close Combat|p2a: Ninetales
+|-damage|p2a: Ninetales|80/150
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797898204
+|move|p1a: Grimmsnarl|Scary Face|p1b: Staraptor
+|-boost|p1b: Staraptor|spe|2
+|move|p1b: Staraptor|Close Combat|p2a: Ninetales
+|-damage|p2a: Ninetales|28/150
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Grimmsnarl|71/100
+|-damage|p1b: Staraptor|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797898208
+|switch|p1a: Sinistcha|Sinistcha, L50, shiny|100/100
+|-heal|p1b: Staraptor|33/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|1/100
+|-damage|p2b: Staraptor|127/189|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Sinistcha|35/100
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
