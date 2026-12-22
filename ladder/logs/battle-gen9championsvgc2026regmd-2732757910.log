@@ -1,0 +1,133 @@
+|t:|1797929734
+|gametype|doubles
+|player|p1|Stockvishy|266|1696
+|player|p2|Opponent|265|1635
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Meganium, L50, F|
+|teampreview|4
+|
+|t:|1797929739
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Latias|Latias, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Latias|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1797929764
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|42/150
+|move|p2a: Latias|Mist Ball|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797929766
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1797929773
+|detailschange|p2a: Latias|Latias-Mega, L50, F
+|-mega|p2a: Latias|Latias|Latiasite
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2a: Latias
+|-resisted|p2a: Latias|1
+|-damage|p2a: Latias|74/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Latias|Tailwind|p2a: Latias
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797929773
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797929781
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|141/189
+|move|p2a: Latias|Mist Ball|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|19/189
+|-boost|p1b: Staraptor|spa|1
+|move|p1b: Staraptor|Close Combat|p2a: Latias
+|-resisted|p2a: Latias|1
+|-damage|p2a: Latias|52/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797929783
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-crit|p1a: Glimmora
+|-damage|p1a: Glimmora|21/160
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Latias|Mist Ball|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797929785
+|move|p2b: Sneasler|Close Combat|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Staraptor
+|
+|win|Opponent

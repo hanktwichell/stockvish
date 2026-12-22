@@ -1,0 +1,157 @@
+|t:|1797927499
+|gametype|doubles
+|player|p1|Opponent|266|1315
+|player|p2|Stockvishy|266|1454
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797927501
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797927505
+|move|p1a: Rillaboom|Fake Out|p2a: Regieleki
+|-damage|p2a: Regieleki|114/157
+|cant|p2a: Regieleki|flinch
+|move|p1b: Heatran|Earth Power|p2a: Regieleki
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|42/100
+|
+|-heal|p1a: Rillaboom|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927507
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797927509
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Heatran|89/100
+|faint|p1a: Rillaboom
+|move|p1b: Heatran|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|73/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|37/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|43/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|50/100y|[from] item: Leftovers
+|-heal|p2b: Kingambit|85/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927510
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|turn|3
+|
+|t:|1797927512
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Regieleki
+|-damage|p1a: Regieleki|11/100
+|move|p1a: Regieleki|Volt Switch|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Froslass|[spread] 
+|-activate|p2a: Froslass|move: Protect
+|-miss|p1b: Heatran|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regieleki|17/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|56/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|62/100|[from] item: Leftovers
+|-heal|p2b: Kingambit|97/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797927515
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|move|p2b: Kingambit|Sucker Punch|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|move|p1b: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|185/227
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|68/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|74/100|[from] item: Leftovers
+|-heal|p2a: Basculegion|199/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927515
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Froslass|Froslass-Mega, L50, F|147/147
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1797927517
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Sneasler|Rock Tomb|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|75/147
+|-unboost|p2b: Froslass|spe|1
+|move|p2b: Froslass|Shadow Ball|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Basculegion|177/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|84/147|[from] Grassy Terrain
+|-heal|p1b: Heatran|80/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|86/100|[from] item: Leftovers
+|-heal|p2a: Basculegion|191/227|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797927519
+|move|p2a: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|20/100r
+|-damage|p2a: Basculegion|169/227|[from] item: Life Orb
+|move|p2b: Froslass|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

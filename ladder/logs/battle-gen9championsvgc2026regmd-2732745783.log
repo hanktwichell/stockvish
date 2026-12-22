@@ -1,0 +1,191 @@
+|t:|1797926714
+|gametype|doubles
+|player|p1|Stockvishy|266|1394
+|player|p2|Opponent|169|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sinistcha, L50|
+|teampreview|4
+|
+|t:|1797926719
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|turn|1
+|
+|t:|1797926722
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Milotic
+|-damage|p2b: Milotic|83/100
+|move|p1a: Staraptor|U-turn|p2b: Milotic
+|-damage|p2b: Milotic|59/100
+|
+|t:|1797926724
+|switch|p1a: Froslass|Froslass, L50, F|147/147|[from] U-turn
+|move|p2b: Milotic|Ice Beam|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|122/147
+|-start|p2b: Milotic|Disable|Ice Beam|[from] ability: Cursed Body|[of] p1a: Froslass
+|
+|upkeep
+|turn|2
+|
+|t:|1797926726
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Froslass|Blizzard|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Excadrill|43/100
+|-damage|p2b: Milotic|46/100
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|71/100|[from] item: Sitrus Berry
+|move|p2a: Excadrill|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|3/167
+|move|p2b: Milotic|Icy Wind|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Froslass|113/147
+|-damage|p1b: Whimsicott|0 fnt
+|-unboost|p1a: Froslass|spe|1
+|faint|p1b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797926729
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|turn|3
+|
+|t:|1797926731
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p2a: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|49/207
+|move|p1a: Froslass|Blizzard|p2b: Tyranitar|[spread] 
+|-miss|p1a: Froslass|p2a: Excadrill
+|-miss|p1a: Froslass|p2b: Tyranitar
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Tyranitar
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|70/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Froslass|104/147|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797926735
+|switch|p2a: Milotic|Milotic, L50, F|71/100
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Froslass|Destiny Bond|p1a: Froslass
+|-singlemove|p1a: Froslass|Destiny Bond
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Froslass|95/147|[from] Sandstorm
+|-damage|p2a: Milotic|65/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1797926741
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|move|p1b: Kingambit|Iron Head|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|move|p2a: Milotic|Scald|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen1|[silent]
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|180/192|[from] Sandstorm
+|-damage|p2a: Milotic|59/100|[from] Sandstorm
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797926744
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Froslass|Froslass-Mega, L50, F|95/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|-heal|p2a: Milotic|84/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|6
+|
+|t:|1797926748
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1b: Froslass|Blizzard|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Milotic|69/100
+|-damage|p2b: Sinistcha|8/100
+|move|p1a: Staraptor|Brave Bird|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1a: Staraptor|148/192|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|-damage|p1a: Staraptor|143/192|[from] Recoil
+|move|p2a: Milotic|Ice Beam|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|29/192
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797926748
+|switch|p2b: Excadrill|Excadrill, L50, F|43/100
+|turn|7
+|
+|t:|1797926750
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Froslass|Blizzard|p2b: Excadrill|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|56/100
+|move|p1a: Staraptor|Brave Bird|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797926753
+|move|p1b: Froslass|Blizzard|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Stockvishy

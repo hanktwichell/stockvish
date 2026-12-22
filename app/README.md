@@ -55,7 +55,10 @@ Click **Find best teams**. You can optionally:
 
 Each result shows:
 
-- its win rate against the metagame: recent tournament top-cut teams (when the Teams project has event results for the regulation) plus teams sampled from usage stats
+- **what to expect in real matches** against tournament teams, for two equally good players. It weighs two things the way real results say they should count:
+  - its win rate in simulated games against the metagame: recent tournament top-cut teams plus teams sampled from usage stats
+  - how teams with each of its Pokémon really did, from every player's record in the regulation's online tournaments
+- just the simulated win rate where there are no tournament records (Reg M-B, Scarlet/Violet formats)
 - its speed control, Fake Out, Intimidate, redirection and weather cores
 - shared weaknesses
 - its best and worst matchups, naming the tournament teams (e.g. "Tzegu's team (1st)")
@@ -154,7 +157,9 @@ What the numbers mean:
 | Player review | `src/engine/profile.ts` | Reviews a player's recent games and groups their mistakes into patterns. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
-| Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame decide every step. |
+| Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |
+| Fast games | `games/`, `src/engine/fast-games.ts` | The finder's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
+| Tournament ratings | `src/data/results.ts` | How each Pokémon has really done, from the standings in `teambuilder/meta/events`. Worked out when the app loads them, so new events count by themselves. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 

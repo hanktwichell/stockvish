@@ -1,0 +1,138 @@
+|t:|1797921936
+|gametype|doubles
+|player|p1|Opponent|1|1381
+|player|p2|Stockvishy|266|1398
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797921939
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797921950
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Regidrago|Dragon Energy|p2b: Froslass|[spread] p2a,p2b
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Froslass|9/147
+|faint|p2a: Staraptor
+|move|p2b: Froslass|Blizzard|p1b: Regidrago|[spread] p1b
+|-miss|p2b: Froslass|p1a: Charizard
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Charizard|Heat Wave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797921952
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen2|[silent]
+|turn|2
+|
+|t:|1797921956
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797921956
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|3
+|
+|t:|1797921959
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Charizard|Heat Wave|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|159/227
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|7/100
+|-damage|p2b: Basculegion|137/227|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797921962
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Wave Crash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|37/100
+|-damage|p2b: Basculegion|96/227|[from] Recoil
+|-damage|p2b: Basculegion|74/227|[from] item: Life Orb
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen2|[silent]
+|-damage|p1b: Incineroar|3/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Incineroar|9/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797921967
+|move|p2b: Basculegion|Aqua Jet|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Basculegion|52/227|[from] item: Life Orb
+|move|p1b: Incineroar|Flare Blitz|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Incineroar|1/100|[from] Recoil
+|
+|win|Opponent

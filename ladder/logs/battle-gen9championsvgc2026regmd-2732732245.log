@@ -1,0 +1,94 @@
+|t:|1797923274
+|gametype|doubles
+|player|p1|Opponent|266|1315
+|player|p2|Stockvishy|266|1403
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797923277
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797923286
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Regieleki|Explosion|p1a: Sneasler|[spread] p1a,p1b
+|-immune|p2b: Froslass
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p2a: Regieleki
+|faint|p1a: Sneasler
+|faint|p1b: Raichu
+|move|p2b: Froslass|Blizzard|p1: Sneasler|[notarget]
+|-fail|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797923295
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|2
+|
+|t:|1797923304
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p2a: Staraptor|Brave Bird|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Heatran|Magma Storm|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-activate|p2b: Froslass|move: Destiny Bond
+|faint|p1b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797923305
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797923314
+|move|p2a: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|23/100
+|-damage|p2a: Staraptor|147/192|[from] Recoil
+|move|p2b: Basculegion|Wave Crash|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-crit|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Basculegion|213/227|[from] Recoil
+|-damage|p2b: Basculegion|191/227|[from] item: Life Orb
+|
+|win|Stockvishy

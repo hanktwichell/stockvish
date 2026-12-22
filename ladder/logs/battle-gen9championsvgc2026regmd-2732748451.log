@@ -1,0 +1,120 @@
+|t:|1797927408
+|gametype|doubles
+|player|p1|Opponent|266|1328
+|player|p2|Stockvishy|266|1433
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797927410
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797927420
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Regieleki|Explosion|p1b: Raichu|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1b: Raichu|0 fnt
+|faint|p2a: Regieleki
+|faint|p1b: Raichu
+|move|p2b: Basculegion|Wave Crash|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1797927429
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797927438
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|157/192
+|cant|p2a: Staraptor|flinch
+|move|p1a: Heatran|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|164/227
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|7/100
+|-damage|p2b: Basculegion|142/227|[from] item: Life Orb
+|
+|-heal|p1b: Rillaboom|13/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|156/227|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797927447
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Staraptor|148/192|[from] Recoil
+|
+|-heal|p2b: Basculegion|170/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927448
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1797927457
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Heatran|Magma Storm|p2a: Staraptor|[miss]
+|-miss|p1b: Heatran|p2a: Staraptor
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Basculegion|105/227|[from] Recoil
+|-damage|p2b: Basculegion|83/227|[from] item: Life Orb
+|
+|-heal|p2b: Basculegion|97/227|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797927466
+|move|p2b: Basculegion|Aqua Jet|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|81/100
+|-damage|p2b: Basculegion|75/227|[from] item: Life Orb
+|move|p2a: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2a: Staraptor|100/192|[from] Recoil
+|
+|win|Stockvishy

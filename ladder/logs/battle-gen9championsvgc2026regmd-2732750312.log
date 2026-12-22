@@ -1,0 +1,138 @@
+|t:|1797927886
+|gametype|doubles
+|player|p1|Opponent|169|1645
+|player|p2|Stockvishy|266|1553
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Baxcalibur, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797927912
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797927922
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regieleki|atk|1
+|-unboost|p2b: Froslass|atk|1
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Regieleki|Explosion|p1a: Raichu|[spread] p1a,p1b
+|-immune|p2b: Froslass
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Raichu|20/100y
+|-damage|p1b: Incineroar|57/100
+|faint|p2a: Regieleki
+|move|p2b: Froslass|Blizzard|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-crit|p1b: Incineroar
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Incineroar|30/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|55/100|[from] item: Sitrus Berry
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Incineroar|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927925
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1a: Volcarona|Volcarona, L50, F|100/100
+|-enditem|p1a: Volcarona|Grassy Seed
+|-boost|p1a: Volcarona|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797927935
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p1b: Incineroar|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|168/192
+|cant|p2a: Staraptor|flinch
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Incineroar|67/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797927946
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Volcarona
+|-activate|p1a: Volcarona|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Basculegion|183/227|[from] Recoil
+|-damage|p2b: Basculegion|161/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|175/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927946
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|4
+|
+|t:|1797927957
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Staraptor|100/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|189/227|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797927967
+|move|p1a: Volcarona|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Basculegion|111/227
+|faint|p2a: Staraptor
+|move|p2b: Basculegion|Wave Crash|p1a: Volcarona
+|-supereffective|p1a: Volcarona|1
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|-damage|p2b: Basculegion|48/227|[from] Recoil
+|-damage|p2b: Basculegion|26/227|[from] item: Life Orb
+|
+|win|Stockvishy

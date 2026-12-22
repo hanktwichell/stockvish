@@ -1,0 +1,148 @@
+|t:|1797924310
+|gametype|doubles
+|player|p1|Opponent|265|1376
+|player|p2|Stockvishy|266|1484
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797924355
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Whimsicott|Whimsicott, L50, F|167/167
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797924373
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Staraptor|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Tyranitar
+|move|p1b: Milotic|Scald|p2a: Staraptor
+|-damage|p2a: Staraptor|65/192
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|53/192|[from] Sandstorm
+|-damage|p2b: Froslass|138/147|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797924374
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|turn|2
+|
+|t:|1797924387
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Blizzard|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Excadrill|40/100
+|-damage|p1b: Milotic|78/100
+|move|p2a: Staraptor|Close Combat|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Excadrill
+|move|p1b: Milotic|Ice Beam|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797924389
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|-heal|p1b: Milotic|100/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|3
+|
+|t:|1797924405
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Froslass|Blizzard|p1a: Sinistcha|[spread] p1b
+|-activate|p1a: Sinistcha|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|86/100
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|143/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|27/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|52/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797924416
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Froslass|Blizzard|p1b: Milotic|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Sinistcha|10/100
+|-damage|p1b: Milotic|39/100
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Froslass|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Froslass|98/147
+|-heal|p1a: Sinistcha|22/100|[from] drain|[of] p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797924428
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Froslass|Blizzard|p1a: Sinistcha|[spread] p1a
+|-activate|p1b: Milotic|move: Protect
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797924434
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Stockvishy

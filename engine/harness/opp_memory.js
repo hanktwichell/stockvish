@@ -7,7 +7,8 @@
 //   brought  how often each Pokémon was brought, leads how often each pair led, n games, w our wins
 //   belief   the adaptive prior's belief at the end of the last game (how much they play like the logged humans)
 //   ours     our brought four (leads first) and the result, per game
-//   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`
+//   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`; and for
+//            `openings` tl and ol: their leads and ours, t1: what each of their leads did on turn 1 (`openingFromLog`)
 // The file is a JSON object; it holds player names, so it belongs with the ladder's local logs, never in the repo.
 //
 //   node harness/opp_memory.js build OUT.json GAME.json...   builds a memory from the ladder client's game files
@@ -25,13 +26,17 @@ function keyOf(name, preview) {
 /** The facts of one finished (or running) game from the opponent's side: {preview, leads, brought, sets}. */
 function factsFromLog(lines, foe) {
   const t = new Tracker({});
+  const leadDex = {};
   const leadAt = {};   // position letter -> species (a log may hold a switch line twice: |split| copies)
   let turn = 0;
   for (const l of lines) {
     t.feed(l);
     if (/^\|turn\|/.test(l)) turn = +l.split('|')[2];
     const m = turn === 0 && /^\|(switch|drag)\|(p[12])([a-d]): /.exec(l);
-    if (m && m[2] === foe && !leadAt[m[3]]) leadAt[m[3]] = baseId(l.split('|')[3].split(',')[0]);
+    if (m && m[2] === foe && !leadAt[m[3]]) {
+      leadAt[m[3]] = baseId(l.split('|')[3].split(',')[0]);
+      leadDex[m[3]] = dexId(l.split('|')[3].split(',')[0]);
+    }
   }
   const leads = Object.keys(leadAt).sort().map(k => leadAt[k]).slice(0, 2);
   const side = t.sides[foe];
@@ -49,7 +54,58 @@ function factsFromLog(lines, foe) {
       moves: [...new Set(mon.moves)],
     };
   }
-  return {preview, leads, brought: Object.keys(sets), sets};
+  return {preview, leads, brought: Object.keys(sets), sets, dexLeads: Object.keys(leadAt).sort().map(k => leadDex[k]).slice(0, 2),
+    opening: openingFromLog(lines, foe)};
+}
+
+/** The species whose name or forme the engine's dex knows it by. */
+const dexId = s => require('./state').baseSpeciesOf(String(s || '').replace(/-\*$/, ''));
+
+/**
+ * What each of `foe`'s leads did on turn 1: [[species, move id | "switch:SPECIES", whom the log says it was aimed at
+ * (one of the other side's species, "own" for its own, "" unknown), 1 if it Mega Evolved], ...]. A Pokémon that didn't
+ * act (flinched, KO'd first) isn't listed; moves another effect called don't count.
+ */
+function openingFromLog(lines, foe) {
+  const at = {};   // position -> species
+  const mega = {};
+  const out = [];
+  const done = new Set();
+  let turn = 0;
+  let moved = false;
+  for (const l of lines) {
+    const p = l.split('|');
+    if (p[1] === 'turn') { turn = +p[2]; if (turn > 1) break; continue; }
+    if (p[1] === 'upkeep') break;
+    const m = /^(p[12])([ab]): /.exec(p[2] || '');
+    if (!m) continue;
+    const pos = m[1] + m[2];
+    if (p[1] === 'switch' || p[1] === 'drag') {
+      const sp = dexId(p[3].split(',')[0]);
+      if (turn === 1 && p[1] === 'switch' && !moved && m[1] === foe && !done.has(pos) && at[pos] && at[pos] !== sp) {
+        out.push([at[pos], `switch:${sp}`, '', 0]);
+        done.add(pos);
+      }
+      at[pos] = sp;
+    } else if (turn === 1 && p[1] === '-mega') mega[pos] = 1;
+    else if (turn === 1 && (p[1] === 'move' || p[1] === 'cant')) {
+      moved = true;
+      if (m[1] !== foe || done.has(pos)) continue;
+      if (p[1] === 'cant') { done.add(pos); continue; }
+      if (p.slice(5).some(x => x.startsWith('[from]'))) continue;
+      const t = /^(p[12])([ab]): /.exec(p[4] || '');
+      const aim = !t ? '' : t[1] === foe ? 'own' : at[t[1] + t[2]] || '';
+      out.push([at[pos], toID(p[3]), aim, mega[pos] || 0]);
+      done.add(pos);
+    }
+  }
+  return out;
+}
+
+/** The entry's earlier turn 1s as the engine reads them (`oppOpenings` in the state, `human::Openings`). */
+function openings(entry) {
+  return ((entry && entry.recent) || []).filter(g => g.t1 && g.t1.length && g.ol && g.tl)
+    .map(g => ({l: g.tl, b: g.ol, a: g.t1}));
 }
 
 const RECENT = 60;
@@ -120,7 +176,11 @@ class OppMemory {
     if (won) e.w++;
     for (const id of facts.brought) e.brought[id] = (e.brought[id] || 0) + 1;
     const pair = facts.leads.length === 2 ? [...facts.leads].sort().join('+') : '';
-    (e.recent ||= []).push({l: pair, b: [...facts.brought], us: ours && ours.preview ? sixKey(ours.preview) : ''});
+    const g = {l: pair, b: [...facts.brought], us: ours && ours.preview ? sixKey(ours.preview) : ''};
+    if (facts.opening && facts.opening.length && facts.dexLeads.length === 2 && ours && ours.dexLeads && ours.dexLeads.length === 2) {
+      Object.assign(g, {tl: facts.dexLeads, ol: ours.dexLeads, t1: facts.opening});
+    }
+    (e.recent ||= []).push(g);
     if (e.recent.length > RECENT) e.recent = e.recent.slice(-RECENT);
     if (pair) {
       const lk = pair;
@@ -155,7 +215,7 @@ function main() {
     const lines = Array.isArray(g.log) ? g.log : String(g.log).split('\n');
     const facts = factsFromLog(lines, foe);
     const mine = factsFromLog(lines, g.side);
-    mem.record(g.opponent || '', facts, mine && {leads: mine.leads, brought: mine.brought, preview: mine.preview}, g.result === 'win');
+    mem.record(g.opponent || '', facts, mine, g.result === 'win');
     n++;
   }
   console.error(`${n} games, ${Object.keys(mem.data).length} opponents with their teams`);
@@ -163,4 +223,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings};

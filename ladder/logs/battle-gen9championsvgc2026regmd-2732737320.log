@@ -1,0 +1,188 @@
+|t:|1797924568
+|gametype|doubles
+|player|p1|Opponent|265|1834
+|player|p2|Stockvishy|266|1602
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797924575
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797924590
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2a: Regieleki|[spread] p2b
+|-miss|p1a: Charizard|p2a: Regieleki
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|160/227
+|-status|p2b: Basculegion|brn
+|move|p2a: Regieleki|Explosion|p1b: Whimsicott|[spread] p1a,p1b
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Charizard|27/100
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|faint|p2a: Regieleki
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Basculegion|146/227 brn|[from] brn
+|upkeep
+|
+|t:|1797924592
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797924602
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Basculegion|Aqua Jet|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Basculegion|124/227 brn|[from] item: Life Orb
+|move|p1b: Whimsicott|Moonblast|p2a: Froslass
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|48/147
+|move|p2a: Froslass|Blizzard|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|110/227 brn|[from] brn
+|upkeep
+|
+|t:|1797924603
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|3
+|
+|t:|1797924606
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|96/227 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797924608
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|move|p1a: Indeedee|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|82/227 brn|[from] brn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797924610
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Regidrago
+|-damage|p1b: Regidrago|17/100
+|-damage|p2a: Staraptor|117/192|[from] Recoil
+|move|p1b: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Staraptor|74/192
+|-damage|p2b: Basculegion|46/227 brn
+|-damage|p1b: Regidrago|8/100|[from] item: Life Orb
+|move|p2b: Basculegion|Wave Crash|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2b: Basculegion|39/227 brn|[from] Recoil
+|-damage|p2b: Basculegion|17/227 brn|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|3/227 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797924612
+|move|p2a: Staraptor|Brave Bird|p1a: Indeedee
+|-damage|p1a: Indeedee|20/100y
+|-damage|p2a: Staraptor|42/192|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p1a: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|none
+|upkeep
+|
+|t:|1797924615
+|switch|p2a: Froslass|Froslass-Mega, L50, F|48/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|7
+|
+|t:|1797924617
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Froslass|Blizzard|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1797924619
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Froslass|Blizzard|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797924621
+|move|p1a: Indeedee|Protect||[still]
+|-fail|p1a: Indeedee
+|move|p2a: Froslass|Blizzard|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|win|Stockvishy

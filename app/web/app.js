@@ -887,6 +887,12 @@ function renderKeepRow() {
   }));
 }
 
+/** A team's headline: what to expect in real matches when tournament records are known, and what that comes from. */
+const rateHtml = (t, vs) => (t.expected === undefined
+  ? `<span class="big-num">${Math.round(t.winRate)}%</span> <span class="muted">±${t.margin}</span> <span class="muted small">${vs}, ${t.games} games</span>`
+  : `<span class="big-num">${Math.round(t.expected)}%</span> <span class="muted small">expected against tournament teams<br>${t.winRate}% ±${t.margin} in ${t.games} simulated games · its Pokémon's tournament records: ${t.records > 0 ? '+' : ''}${t.records} points</span>`);
+const recordsNote = x => `“Expected” is for two equally good players: it weighs the simulated games and how teams with each Pokémon really did in ${x.events ? `${x.events} online tournaments (${x.matches.toLocaleString()} matches)` : 'the last regulation'}, the way real results say they should count. Even the best real teams come out around 55–58%; the rest is how you play.`;
+
 /** Find teams for the regulation, or (target) teams built to beat the Battle Assistant's opponent. */
 async function findTeams(target = false) {
   const out = $('#finder-results');
@@ -908,11 +914,11 @@ async function findTeams(target = false) {
   const src = r.source;
   const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
   out.innerHTML = (r.target ? `<p class="notice">Teams built to beat <b>${r.target.map(esc).join(', ')}</b> (the opponent in the Battle Assistant${S.sheets === 'closed' ? ', with their likeliest sets' : ''}): chosen by ${r.games} simulated games against it.</p>` : '') +
-    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>Starts from tournament teams and teams built from usage, then keeps changing one Pokémon of the best and playing again. The top teams play the most games. ± is how far luck alone could move a win rate. These are simulated games: a guide to what to try, not a ladder forecast.</p>` +
+    `<p class="muted small">${esc(r.format)} · usage from ${esc(src.month)} (${src.rating}+${src.borrowedFrom ? `, borrowed from ${esc(src.borrowedFrom)}` : ''}) · ${r.games} simulated games · ${(r.ms / 1000).toFixed(1)}s<br>Starts from tournament teams and teams built from usage, then keeps changing one Pokémon of the best and playing again. The top teams play the most games. ± is how far luck alone could move a win rate.${r.results ? ` ${recordsNote(r.results)}` : ' These are simulated games: a guide to what to try, not a ladder forecast.'}</p>` +
     r.teams.map((t, i) => `
     <div class="team-card">
       <div class="head">
-        <div><span class="muted">#${i + 1}</span> <span class="big-num">${Math.round(t.winRate)}%</span> <span class="muted">±${t.margin}</span> <span class="muted small">${vs}, ${t.games} games</span></div>
+        <div><span class="muted">#${i + 1}</span> ${rateHtml(t, vs)}</div>
         <div class="row">
           <button class="small" data-copy="${i}">Copy team</button>
           <button class="small" data-use="${i}">Use as my team</button>
@@ -951,12 +957,12 @@ function compareTeamsHtml(a, b, nameB) {
   const bBy = new Map(tb.matchups.map(x => [key(x), x]));
   const rows = ta.matchups.map(x => ({ x, y: bBy.get(key(x)) })).filter(r => r.y)
     .map(r => ({ ...r, d: Math.round((r.y.win - r.x.win) * 10) / 10 })).sort((p, q) => q.d - p.d);
-  const d = Math.round((tb.winRate - ta.winRate) * 10) / 10;
+  const rate = t => t.expected ?? t.winRate, d = Math.round((rate(tb) - rate(ta)) * 10) / 10;
   const sign = v => `<span class="${v > 0 ? 'good-text' : v < 0 ? 'bad-text' : 'muted'}">${v > 0 ? '+' : ''}${v}</span>`;
   const threats = r => (r.threats || []).slice(0, 5).map(x => esc(x.species)).join(', ') || 'none';
   return `<div class="card compare-teams">
     <h2>Your team vs “${esc(nameB)}”</h2>
-    <p class="recommend">Your team <b>${ta.winRate}%</b> · ${esc(nameB)} <b>${tb.winRate}%</b> (${sign(d)} points)</p>
+    <p class="recommend">Your team <b>${rate(ta)}%</b> · ${esc(nameB)} <b>${rate(tb)}%</b> (${sign(d)} points${ta.expected === undefined ? '' : ' expected'})</p>
     <div class="result-grid">
       <div><h3>Your team</h3><div class="small">${ta.species.map(esc).join(', ')}</div><p class="small">Top threats: ${threats(a)}</p></div>
       <div><h3>${esc(nameB)}</h3><div class="small">${tb.species.map(esc).join(', ')}</div><p class="small">Top threats: ${threats(b)}</p></div>
@@ -970,11 +976,11 @@ function compareTeamsHtml(a, b, nameB) {
 
 /** The swaps or set tweaks that beat your team as it is, with a button to use each. */
 function changesTable(kind, changes, name) {
-  const better = changes.map((x, i) => ({ x, i })).filter(({ x }) => x.delta > 0);
+  const better = changes.map((x, i) => ({ x, i })).filter(({ x }) => (x.gain ?? x.delta) > 0), records = changes.some(x => x.gain !== undefined);
   if (!better.length) return '<p class="muted">None of the ones tried did better than your team as it is.</p>';
-  return `<table><tr><th>${kind === 'swap' ? 'Swap' : 'Change'}</th><th class="num">Change in win rate</th><th></th></tr>
+  return `<table><tr><th>${kind === 'swap' ? 'Swap' : 'Change'}</th>${records ? '<th class="num" title="Weighs the simulated games and tournament records">Expected</th>' : ''}<th class="num">${records ? 'Simulated games' : 'Change in win rate'}</th><th></th></tr>
     ${better.map(({ x, i }) => `<tr><td>${name(x)}</td>
-      <td class="num"><span class="${x.delta > x.margin ? 'good-text' : ''}">+${x.delta}</span> <span class="muted" title="How far luck alone could move it">±${x.margin}</span></td>
+      ${records ? `<td class="num"><b>+${x.gain}</b></td>` : ''}<td class="num"><span class="${x.delta > x.margin ? 'good-text' : ''}">${x.delta > 0 ? '+' : ''}${x.delta}</span> <span class="muted" title="How far luck alone could move it">±${x.margin}</span></td>
       <td><button class="small" data-${kind}="${i}" title="Put this version of the team under “Your team”">Use this version</button></td></tr>`).join('')}
     </table>`;
 }
@@ -1005,7 +1011,8 @@ async function testMyTeam() {
   const pctClass = w => w >= 60 ? 'good' : w <= 40 ? 'bad' : '';
   out.innerHTML = (other ? compareTeamsHtml(r, other, otherName) : '') + `<div class="card test-team">
     <h2>Your team against the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame</h2>
-    <div class="row"><span class="big-num">${t.winRate}%</span><span class="muted">±${t.margin} · simulated win rate over ${t.games} games against ${t.matchups.length} metagame teams</span></div>
+    <div class="row">${t.expected === undefined ? `<span class="big-num">${t.winRate}%</span><span class="muted">±${t.margin} · simulated win rate over ${t.games} games against ${t.matchups.length} metagame teams</span>` : `<div>${rateHtml(t)}</div>`}</div>
+    ${r.results ? `<p class="muted small">${recordsNote(r.results)}</p>` : ''}
     <div class="team-strip">${t.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
     <div style="margin-top:8px">${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
     <div class="result-grid">
@@ -1027,7 +1034,7 @@ async function testMyTeam() {
         <table><tr><th>Team</th><th class="num">You win</th></tr>
         ${t.matchups.map(x => `<tr><td><span class="vs-mons" title="${esc(x.species.join(', '))}">${x.species.map(sp => showdownSprite(sp)).join('')}</span><div class="muted small">${x.source ? esc(x.source) : 'sampled from usage'}</div></td><td class="num"><span class="pill ${pctClass(x.win)}">${x.win}%</span></td></tr>`).join('')}
         </table>
-        <p class="muted small">Win rates come from simulated games with both sides picking their bring and lead by the preview model; ${t.matchups.length ? Math.round(t.games / t.matchups.length) : 0} games per matchup, so treat single matchups as rough. Deeper search depth plays more.</p>
+        <p class="muted small">Win rates come from simulated games ${r.quick ? 'between quick players, each side bringing any four of its six' : 'with both sides picking their bring and lead by the preview model'}; ${t.matchups.length ? Math.round(t.games / t.matchups.length) : 0} games per matchup, so treat single matchups as rough. Deeper search depth plays more.</p>
       </div>
     </div>
   </div>`;
@@ -1091,8 +1098,16 @@ async function loadCurated() {
       </table>
       ${/^https?:/.test(e.source) ? `<p class="small"><a href="${esc(e.source)}" target="_blank" rel="noopener">Full standings</a></p>` : ''}
     </details>`).join('');
+  // Who wins: the Pokémon whose teams did best and worst, from every player's record.
+  const rated = Object.values(c.results?.ratings || {}).filter(x => x.teams >= 8).sort((a, b) => b.rating - a.rating);
+  const row = x => `<tr><td><span class="pk">${showdownSprite(x.name)}${esc(x.name)}</span></td><td class="num ${x.rating > 0 ? 'good-text' : 'bad-text'}">${x.rating > 0 ? '+' : ''}${(x.rating * 17.5).toFixed(1)}</td><td class="num">${Math.round(x.won * 100)}%</td><td class="num">${x.teams}</td></tr>`;
+  const head = '<tr><th>Pokémon</th><th class="num">Worth</th><th class="num">Teams won</th><th class="num">Teams</th></tr>';
+  const records = rated.length < 20 ? '' : `<h3>Who really wins</h3>
+    <p class="muted small">From every player's record in ${c.results.events} online tournaments (${c.results.matches.toLocaleString()} matches), not just the top cuts. Worth: how many points it adds to a team's chance in a match next to the same team with an average Pokémon, allowing for its teammates; ones seen less are pulled toward their rating in the last regulation, or zero. An average team wins a little under half, as players who drop out leave on a loss. Good players' favourites look a little better than they are.</p>
+    <div class="vs-grid records"><table>${head}${rated.slice(0, 10).map(row).join('')}</table><table>${head}${rated.slice(-10).reverse().map(row).join('')}</table></div>`;
   out.innerHTML = `<div class="card curated">
     <h2>Tournament teams <span class="muted small">Reg ${esc(c.regulation)}</span></h2>
+    ${records}
     ${teams ? `<h3>Tested teams</h3><p class="muted small">Built from archetypes that won events and tested in simulated tournaments by the project's team builder (<code>teambuilder/docs/TEAMS.md</code>), ranked by real results first.</p>${teams}` : ''}
     ${events ? `<h3>Recent event top cuts</h3>${events}` : ''}
   </div>`;

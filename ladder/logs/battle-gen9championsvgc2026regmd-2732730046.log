@@ -1,0 +1,94 @@
+|t:|1797922721
+|gametype|doubles
+|player|p1|Opponent|2|1307
+|player|p2|Stockvishy|266|1398
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F, shiny|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kommo-o, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797922815
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797922870
+|move|p2a: Basculegion|Aqua Jet|p1b: Raichu
+|-damage|p1b: Raichu|53/100
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Gengar|Sludge Bomb|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|154/227
+|
+|upkeep
+|
+|t:|1797922925
+|switch|p1b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|turn|2
+|
+|t:|1797922980
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|move|p1b: Kommo-o|Clanging Scales|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|92/192
+|-damage|p2b: Kingambit|171/207
+|-unboost|p1b: Kommo-o|def|1
+|move|p1a: Gengar|Sludge Bomb|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p2b: Kingambit|Iron Head|p1b: Kommo-o
+|-damage|p1b: Kommo-o|31/100
+|
+|-heal|p1b: Kommo-o|37/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797923035
+|move|p2b: Kingambit|Sucker Punch|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-crit|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|move|p2a: Staraptor|Brave Bird|p1b: Kommo-o
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1b: Kommo-o
+|-damage|p2a: Staraptor|73/192|[from] Recoil
+|
+|upkeep
+|
+|t:|1797923090
+|switch|p1a: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797923145
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|5/192|[from] Recoil
+|
+|win|Stockvishy

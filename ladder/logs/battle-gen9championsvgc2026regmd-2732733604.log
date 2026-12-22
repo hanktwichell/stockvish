@@ -1,0 +1,173 @@
+|t:|1797923630
+|gametype|doubles
+|player|p1|Opponent|1|1552
+|player|p2|Stockvishy|266|1503
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797923632
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797923635
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Regieleki|Volt Switch|p1b: Kingambit
+|-damage|p1b: Kingambit|71/100
+|
+|t:|1797923637
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207|[from] Volt Switch
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|19/100
+|-damage|p2b: Basculegion|191/227|[from] Recoil
+|-damage|p2b: Basculegion|169/227|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797923639
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|2
+|
+|t:|1797923642
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Regieleki|Volt Switch|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797923644
+|move|p1b: Kingambit|Sucker Punch|p2b: Regieleki
+|-damage|p2b: Regieleki|16/157
+|move|p2b: Regieleki|Volt Switch|p1b: Kingambit
+|-damage|p1b: Kingambit|2/100
+|
+|t:|1797923645
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192|[from] Volt Switch
+|move|p1a: Archaludon|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|104/192
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797923645
+|switch|p1b: Froslass|Froslass-Mega, L50, F|100/100
+|turn|4
+|
+|t:|1797923647
+|move|p2b: Staraptor|Brave Bird|p1b: Froslass
+|-damage|p1b: Froslass|44/100
+|-damage|p2b: Staraptor|77/192|[from] Recoil
+|move|p1b: Froslass|Blizzard|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2a: Kingambit|154/207
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Archaludon|Dragon Pulse|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|121/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797923648
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regieleki|Regieleki, L50|16/157
+|turn|5
+|
+|t:|1797923650
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Regieleki|Explosion|p1a: Archaludon|[spread] p1a,p1b
+|-activate|p2a: Kingambit|move: Protect
+|-enditem|p2b: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|82/100
+|-damage|p1b: Sneasler|19/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p2b: Regieleki
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Archaludon|Aura Sphere|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1797923652
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|turn|7
+|
+|t:|1797923654
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Archaludon|Aura Sphere|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797923656
+|move|p1a: Archaludon|Aura Sphere|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

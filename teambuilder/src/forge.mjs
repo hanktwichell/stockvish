@@ -320,6 +320,15 @@ export function listMembers(team, pool, n) {
 	return out;
 }
 
+// Member swaps weighed by real tournament records (results/records/ratings.json from scripts/record-rating.py): the
+// prior of X → Y grows by exp(k × (rating of Y - rating of X)). The records predicted held-out results about as well as
+// simulated games did, and they come from people. They only order the changes; games still decide.
+export function weighByRecords(changes, ratings, k = 5) {
+	const key = n => { const s = Dex.species(n); const b = s?.isMega ? s.baseSpecies : s?.name ?? n; return /^(Floette|Basculegion|Indeedee)/.exec(b)?.[0] ?? b; };
+	const r = n => ratings[key(n)]?.rating ?? 0;
+	return changes.map(c => (c.kind === 'member' ? { ...c, prior: c.prior * Math.exp(k * (r(c.to) - r(c.from))) } : c));
+}
+
 // The `n` most promising changes by prior, keeping each kind's share of the list (priors are not comparable between
 // kinds: a common move has a share near 1, a common teammate near 0.3).
 export function trimByPrior(changes, n) {
@@ -345,6 +354,15 @@ export function entrantsFor(budget, rungs, keep, most) {
 // The mean of independent paired differences (the fast and the strong confirm), each weighted the same.
 export function meanDiff(ds) {
 	return { diff: ds.reduce((a, d) => a + d.diff, 0) / ds.length, se: Math.sqrt(ds.reduce((a, d) => a + d.se ** 2, 0)) / ds.length };
+}
+
+// Do the held-out lists agree that a change helps? `diffs` holds one paired difference to the seed (from pairedDiff) per
+// held-out set. They disagree when any set is worse by more than `maxZ` of its own se, or when they are worse on average.
+export function heldOutAgree(diffs, { maxZ = 1.5 } = {}) {
+	const ds = diffs.filter(d => d && d.n);
+	if (!ds.length) return { ok: true, mean: null };
+	const mean = meanDiff(ds);
+	return { ok: mean.diff >= 0 && ds.every(d => d.diff >= -maxZ * d.se), mean };
 }
 
 // Compatible combinations of the given changes: every pair, and every larger set up to `maxSize` drawn from the

@@ -1,0 +1,137 @@
+|t:|1797924786
+|gametype|doubles
+|player|p1|Opponent|1|1592
+|player|p2|Stockvishy|266|1676
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797924789
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797924792
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Dragapult|Dragon Darts|p2b: Froslass
+|-damage|p2b: Froslass|104/147
+|-anim|p1b: Dragapult|Dragon Darts|p2a: Staraptor
+|-damage|p2a: Staraptor|125/192
+|move|p2b: Froslass|Blizzard|p1b: Dragapult|[spread] p1a,p1b
+|-supereffective|p1b: Dragapult|1
+|-damage|p1a: Annihilape|72/100
+|-enditem|p1b: Dragapult|Focus Sash
+|-damage|p1b: Dragapult|1/100
+|move|p2a: Staraptor|Brave Bird|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2a: Staraptor|73/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797924792
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1797924794
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Dragapult|Dragon Darts|p2b: Froslass
+|-damage|p2b: Froslass|61/147
+|-anim|p1b: Dragapult|Dragon Darts|p2a: Staraptor
+|-damage|p2a: Staraptor|7/192
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p2a: Staraptor|Brave Bird|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-damage|p2a: Staraptor|6/192|[from] Recoil
+|move|p1a: Golisopod|Leech Life|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797924796
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797924798
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Froslass|Destiny Bond||[still]
+|-fail|p2b: Froslass
+|move|p1b: Archaludon|Flash Cannon|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Basculegion|Last Respects|p1b: Archaludon
+|-damage|p1b: Archaludon|7/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|13/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797924799
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|4
+|
+|t:|1797924802
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|18/100
+|-damage|p2a: Basculegion|183/227|[from] item: Life Orb
+|move|p1a: Golisopod|Iron Head|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/167
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|19/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797924804
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2a: Basculegion|161/227|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|Stockvishy

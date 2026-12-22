@@ -1,0 +1,198 @@
+|t:|1797931620
+|gametype|doubles
+|player|p1|Opponent|102|1679
+|player|p2|Stockvishy|266|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797931623
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|1
+|
+|t:|1797931626
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Regieleki|Electroweb|p1a: Froslass|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-damage|p1b: Kingambit|76/100
+|-unboost|p1b: Kingambit|spe|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2b: Heatran|Heat Wave|p1a: Froslass|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797931626
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1797931628
+|move|p1b: Rillaboom|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|187/198
+|move|p2a: Regieleki|Volt Switch|p1a: Froslass
+|-damage|p1a: Froslass|48/100
+|
+|t:|1797931631
+|switch|p2a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|cant|p2b: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|55/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|198/198|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797931634
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1a: Froslass|Shadow Ball|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|42/147
+|-unboost|p2a: Froslass|spd|1
+|move|p1b: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|123/198
+|move|p2b: Heatran|Heat Wave|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Rillaboom|63/100
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|51/147|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|69/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|135/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797931634
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797931638
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1b: Rillaboom|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|185/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|74/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|197/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797931640
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|5
+|
+|t:|1797931642
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|31/100
+|move|p2a: Regieleki|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Rillaboom|High Horsepower|p2a: Regieleki
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|17/157
+|
+|-weather|none
+|-heal|p2a: Regieleki|26/157|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|80/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797931644
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|53/100
+|-damage|p2b: Rillaboom|189/207|[from] Recoil
+|
+|-heal|p2a: Regieleki|35/157|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|59/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|201/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797931646
+|move|p2a: Regieleki|Thunderbolt|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|40/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Regieleki
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|10/100
+|-damage|p2b: Rillaboom|181/207|[from] Recoil
+|
+|-sideend|p2: Stockvishy|move: Aurora Veil
+|upkeep
+|
+|t:|1797931647
+|switch|p2a: Heatran|Heatran, L50, M|135/198
+|turn|8
+|
+|t:|1797931649
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Rillaboom|174/207|[from] Recoil
+|
+|win|Stockvishy

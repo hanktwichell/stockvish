@@ -1,0 +1,142 @@
+|t:|1797933595
+|gametype|doubles
+|player|p1|Opponent|102|1624
+|player|p2|Stockvishy|266|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797933598
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|1
+|
+|t:|1797933600
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Hyper Voice|p2a: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|161/197
+|-damage|p2b: Politoed|131/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Heatran|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|18/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Salamence
+|-damage|p1b: Salamence|41/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|30/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797933604
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Salamence|Hyper Voice|p2a: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-damage|p2b: Politoed|64/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|113/197|[from] item: Sitrus Berry
+|faint|p2a: Archaludon
+|move|p2b: Politoed|Weather Ball|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|75/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|81/100|[from] Grassy Terrain
+|-heal|p2b: Politoed|125/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797933606
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|turn|3
+|
+|t:|1797933608
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Salamence|atk|1
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Ice Punch|p1b: Salamence
+|-supereffective|p1b: Salamence|2
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Rillaboom|Wood Hammer|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|-damage|p1a: Rillaboom|53/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|59/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797933608
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Politoed|Politoed, L50, F|125/197
+|turn|4
+|
+|t:|1797933611
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1b: Basculegion|Wave Crash|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|-damage|p1a: Rillaboom|39/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|45/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797933613
+|move|p1b: Basculegion|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Basculegion|65/100|[from] Recoil
+|
+|win|Opponent

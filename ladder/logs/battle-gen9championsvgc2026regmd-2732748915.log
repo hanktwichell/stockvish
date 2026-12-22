@@ -1,0 +1,135 @@
+|t:|1797927529
+|gametype|doubles
+|player|p1|Opponent|102|1344
+|player|p2|Stockvishy|266|1444
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797927533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797927541
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Whimsicott|Moonblast|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|51/100
+|move|p2a: Staraptor|Final Gambit|p1a: Archaludon
+|-damage|p1a: Archaludon|2/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p2a: Staraptor
+|move|p1a: Archaludon|Flash Cannon|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|27/167
+|-unboost|p2b: Whimsicott|spd|1
+|
+|-heal|p1a: Archaludon|8/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797927544
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797927549
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Froslass|Blizzard|p1b: Grimmsnarl|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-damage|p1b: Grimmsnarl|23/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|14/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797927555
+|move|p1a: Archaludon|Protect||[still]
+|-fail|p1a: Archaludon
+|move|p2b: Basculegion|Aqua Jet|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p2a: Froslass|Shadow Ball|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797927562
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|4
+|
+|t:|1797927569
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Froslass|Shadow Ball|p1a: Charizard
+|-damage|p1a: Charizard|70/100
+|move|p1a: Charizard|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|133/227
+|faint|p2a: Froslass
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Basculegion|111/227|[from] item: Life Orb
+|move|p1b: Pelipper|Hurricane|p2b: Basculegion|[miss]
+|-miss|p1b: Pelipper|p2b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797927569
+|switch|p2a: Whimsicott|Whimsicott, L50, M|27/167
+|turn|5
+|
+|t:|1797927571
+|move|p2a: Whimsicott|Moonblast|p1b: Pelipper
+|-crit|p1b: Pelipper
+|-damage|p1b: Pelipper|46/100
+|-unboost|p1b: Pelipper|spa|1
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|70/100|[from] item: Sitrus Berry
+|move|p2b: Basculegion|Last Respects|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|-damage|p2b: Basculegion|89/227|[from] item: Life Orb
+|
+|win|Stockvishy

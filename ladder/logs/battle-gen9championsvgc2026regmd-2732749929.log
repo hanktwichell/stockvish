@@ -1,0 +1,153 @@
+|t:|1797927786
+|gametype|doubles
+|player|p1|Opponent|169|1599
+|player|p2|Stockvishy|266|1492
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797927793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797927795
+|move|p1b: Sneasler|Fake Out|p2a: Regieleki
+|-damage|p2a: Regieleki|114/157
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|48/100
+|cant|p2a: Regieleki|flinch
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Regieleki|0 fnt
+|-damage|p2b: Kingambit|169/207
+|faint|p2a: Regieleki
+|
+|upkeep
+|
+|t:|1797927797
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797927799
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|64/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Froslass|78/147
+|-damage|p2b: Kingambit|133/207
+|move|p2a: Froslass|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Sneasler|20/100y
+|faint|p1a: Regidrago
+|move|p1b: Sneasler|Gunk Shot|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|34/147
+|-status|p2a: Froslass|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Froslass|16/147 psn|[from] psn
+|upkeep
+|
+|t:|1797927800
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1797927802
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Froslass|Blizzard|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|39/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|21/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|25/147 psn|[from] Grassy Terrain
+|-heal|p1b: Sneasler|26/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|44/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|33/207|[from] Grassy Terrain
+|-damage|p2a: Froslass|7/147 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797927804
+|move|p1a: Rillaboom|Grassy Glide|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|50/100g|[from] Grassy Terrain
+|-heal|p2b: Kingambit|45/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927805
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1797927807
+|move|p2b: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|7/100
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|13/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797927810
+|move|p1a: Rillaboom|Grassy Glide|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|123/192
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

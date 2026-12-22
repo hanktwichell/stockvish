@@ -1,0 +1,163 @@
+|t:|1797930021
+|gametype|doubles
+|player|p1|Stockvishy|266|1641
+|player|p2|Opponent|265|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Meganium, L50, M|
+|teampreview|4
+|
+|t:|1797930027
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797930054
+|switch|p2a: Latias|Latias, L50, F|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Latias
+|-resisted|p2a: Latias|1
+|-damage|p2a: Latias|61/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797930082
+|detailschange|p2a: Latias|Latias-Mega, L50, F
+|-mega|p2a: Latias|Latias|Latiasite
+|move|p1b: Sneasler|Dire Claw|p2a: Latias
+|-damage|p2a: Latias|22/100
+|-status|p2a: Latias|slp
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|60/204
+|-status|p1a: Rillaboom|slp
+|cant|p2a: Latias|slp
+|cant|p1a: Rillaboom|slp
+|
+|-heal|p1a: Rillaboom|72/204 slp|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797930102
+|cant|p2a: Latias|slp
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|62/100
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|119/187
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|cant|p1a: Rillaboom|slp
+|
+|-heal|p2b: Sneasler|68/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|130/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|84/204 slp|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797930113
+|move|p2b: Sneasler|Rock Tomb|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|107/187
+|-unboost|p1b: Sneasler|spe|1
+|move|p1b: Sneasler|Dire Claw|p2a: Latias
+|-damage|p2a: Latias|0 fnt
+|faint|p2a: Latias
+|-curestatus|p1a: Rillaboom|slp|[msg]
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Sneasler|118/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|96/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930113
+|switch|p2b: Meganium|Meganium, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1797930118
+|move|p1a: Rillaboom|Grassy Glide|p2b: Meganium
+|-resisted|p2b: Meganium|1
+|-damage|p2b: Meganium|81/100
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Meganium|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Meganium|86/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|108/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797930120
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|turn|6
+|
+|t:|1797930122
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Meganium|Protect|p2b: Meganium
+|-singleturn|p2b: Meganium|Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Meganium
+|-activate|p2b: Meganium|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2b: Meganium
+|-activate|p2b: Meganium|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797930124
+|move|p2b: Meganium|Protect||[still]
+|-fail|p2b: Meganium
+|move|p1b: Floette|Moonblast|p2b: Meganium
+|-damage|p2b: Meganium|2/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Meganium
+|-resisted|p2b: Meganium|1
+|-damage|p2b: Meganium|0 fnt
+|faint|p2b: Meganium
+|-damage|p1a: Rillaboom|107/204|[from] Recoil
+|
+|win|Stockvishy

@@ -5,6 +5,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 ## Done
 
 - Team Finder for every VGC regulation from 2024 on (Champions Reg M-B/M-C/M-D, SV Reg G/I), with restricted limits.
+- **Team Finder on real results:** about 15 times as many games in the same time, tournament records in every comparison, an expected real win rate as the headline, and a “Who really wins” table.
 - Team preview: bring-4 and lead, the opponent's likely picks, and a 1-on-1 matchup grid.
 - Best move for any board state, with open or closed team sheets, a Nash mix and win chances.
 - Board effects: Encore, Substitute, Perish Song, Taunt, Disable, confusion, Leech Seed, Salt Cure, Yawn, Throat Chop, charging two-turn moves and recharge. All are enforced by the engine.
@@ -66,7 +67,11 @@ This is a living plan. Move items between sections as they land or get repriorit
 6. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
 7. **Team Finder follow-ups.**
-   - More strength per second: play the finder's games on the Rust engine, or learn each Pokémon's worth from the games as they come in and propose better changes.
+   - Done: games on Tyranitar's battles, and real tournament records in every comparison.
+   - Propose changes by the tournament ratings and the games so far, instead of drawing newcomers by usage alone.
+   - Real sets: the tournament files link to team lists. With them, ratings could tell sets apart, not only species.
+   - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
+   - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
    - The set tweaks in Test my team are still picked by the fast score, which doesn't predict results. Their effects are small, so testing many needs far more games.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
    - The finder's sets for newcomers are the most common ones; try the tweak search on the winner.

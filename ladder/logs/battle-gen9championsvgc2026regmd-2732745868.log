@@ -1,0 +1,147 @@
+|t:|1797926737
+|gametype|doubles
+|player|p1|Stockvishy|266|1395
+|player|p2|Opponent|2|1307
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1797926742
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|1
+|
+|t:|1797926749
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Staraptor|Final Gambit|p2a: Archaludon
+|-damage|p2a: Archaludon|2/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|faint|p1a: Staraptor
+|move|p2a: Archaludon|Dragon Pulse|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|169/207
+|move|p1b: Kingambit|Iron Head|p2b: Grimmsnarl
+|-supereffective|p2b: Grimmsnarl|1
+|-damage|p2b: Grimmsnarl|38/100
+|
+|-heal|p2a: Archaludon|8/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797926751
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797926757
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Froslass|Blizzard|p2b: Grimmsnarl|[spread] p2b
+|-activate|p2a: Archaludon|move: Protect
+|-damage|p2b: Grimmsnarl|10/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|14/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797926763
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1b: Basculegion|Aqua Jet|p2b: Grimmsnarl
+|-damage|p2b: Grimmsnarl|0 fnt
+|faint|p2b: Grimmsnarl
+|-damage|p1b: Basculegion|205/227|[from] item: Life Orb
+|move|p1a: Froslass|Blizzard|p2a: Pelipper|[miss]
+|-miss|p1a: Froslass|p2a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797926769
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1797926776
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1a: Froslass|Destiny Bond|p1a: Froslass
+|-singlemove|p1a: Froslass|Destiny Bond
+|move|p2b: Charizard|Heat Wave|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Basculegion|131/227
+|faint|p1a: Froslass
+|-activate|p1a: Froslass|move: Destiny Bond
+|faint|p2b: Charizard
+|move|p1b: Basculegion|Last Respects|p2a: Pelipper
+|-damage|p2a: Pelipper|33/100
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|58/100|[from] item: Sitrus Berry
+|-damage|p1b: Basculegion|109/227|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797926778
+|switch|p1a: Kingambit|Kingambit, L50, M|169/207
+|switch|p2b: Archaludon|Archaludon, L50, M|14/100
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen2|[silent]
+|turn|5
+|
+|t:|1797926785
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Basculegion|Last Respects|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1b: Basculegion|87/227|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|20/100y|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797926788
+|move|p2b: Archaludon|Protect||[still]
+|-fail|p2b: Archaludon
+|move|p1b: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|-damage|p1b: Basculegion|65/227|[from] item: Life Orb
+|
+|win|Stockvishy
