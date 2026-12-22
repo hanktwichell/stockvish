@@ -1,0 +1,94 @@
+|t:|1797925991
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1383
+|player|p2|Stockvishy|266|1527
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, M, shiny|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797926044
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Harambe|Rillaboom, L50, F|100/100
+|switch|p1b: Trixie|Whimsicott, L50, M, shiny|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Harambe
+|turn|1
+|
+|t:|1797926053
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Trixie|Tailwind|p1b: Trixie
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Regieleki|Explosion|p1b: Trixie|[spread] p1a,p1b
+|-immune|p2b: Froslass
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Harambe|33/100
+|-enditem|p1b: Trixie|Focus Sash
+|-damage|p1b: Trixie|1/100
+|faint|p2a: Regieleki
+|move|p1a: Harambe|Wood Hammer|p2b: Froslass
+|-crit|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1a: Harambe|9/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Trixie|6/100|[from] Grassy Terrain
+|-heal|p1a: Harambe|15/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797926055
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797926069
+|move|p1a: Harambe|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Trixie|Moonblast|p2a: Staraptor
+|-damage|p2a: Staraptor|93/192
+|move|p2a: Staraptor|Brave Bird|p1a: Harambe
+|-supereffective|p1a: Harambe|1
+|-damage|p1a: Harambe|0 fnt
+|faint|p1a: Harambe
+|-damage|p2a: Staraptor|82/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Trixie|12/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797926077
+|switch|p1a: Burpy|Charizard, L50, F, shiny|100/100
+|turn|3
+|
+|t:|1797926080
+|detailschange|p1a: Burpy|Charizard-Mega-Y, L50, F, shiny
+|-mega|p1a: Burpy|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Burpy
+|move|p1b: Trixie|Moonblast|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent
