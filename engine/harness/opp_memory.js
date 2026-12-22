@@ -7,6 +7,7 @@
 //   brought  how often each Pokémon was brought, leads how often each pair led, n games, w our wins
 //   belief   the adaptive prior's belief at the end of the last game (how much they play like the logged humans)
 //   ours     our brought four (leads first) and the result, per game
+//   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`
 // The file is a JSON object; it holds player names, so it belongs with the ladder's local logs, never in the repo.
 //
 //   node harness/opp_memory.js build OUT.json GAME.json...   builds a memory from the ladder client's game files
@@ -51,6 +52,36 @@ function factsFromLog(lines, foe) {
   return {preview, leads, brought: Object.keys(sets), sets};
 }
 
+const RECENT = 60;
+const sixKey = preview => [...preview].map(baseId).sort().join(',');
+
+/**
+ * An entry's previews with the latest games counting most: a game's weight is `decay` for each game since, times `same`
+ * if we brought the team we bring now (`ourSix`, sixKey). Games from before `recent` was kept count as average ones of
+ * their age. {n, leads, brought}, as the entry's own but for the weights.
+ */
+function weighted(entry, ourSix, {decay = 0.9, same = 4} = {}) {
+  const out = {n: 0, leads: {}, brought: {}};
+  const add = (o, k, w) => { if (w) o[k] = (o[k] || 0) + w; };
+  const recent = entry.recent || [];
+  recent.forEach((g, i) => {
+    const w = decay ** (recent.length - 1 - i) * (g.us && g.us === ourSix ? same : 1);
+    out.n += w;
+    add(out.leads, g.l, g.l ? w : 0);
+    for (const id of g.b) add(out.brought, id, w);
+  });
+  // the older games, known only as sums: the entry's counts less the recent games'
+  const older = entry.n - recent.length;
+  if (older > 0) {
+    const mass = decay ** recent.length * (decay < 1 ? (1 - decay ** older) / (1 - decay) : older) / older;
+    const less = (o, k, c) => c - recent.filter(g => o === 'l' ? g.l === k : g.b.includes(k)).length;
+    out.n += mass * older;
+    for (const [k, c] of Object.entries(entry.leads)) add(out.leads, k, mass * Math.max(0, less('l', k, c)));
+    for (const [k, c] of Object.entries(entry.brought)) add(out.brought, k, mass * Math.max(0, less('b', k, c)));
+  }
+  return out;
+}
+
 class OppMemory {
   constructor(file) {
     this.file = file;
@@ -79,7 +110,7 @@ class OppMemory {
     return this.data[keyOf(name, preview)] || null;
   }
 
-  /** Adds one game: facts from factsFromLog, ours {leads, brought}, won (bool). */
+  /** Adds one game: facts from factsFromLog, ours {leads, brought, preview}, won (bool). */
   record(name, facts, ours, won, belief) {
     if (!facts || !facts.preview.length) return;
     this.reload();
@@ -88,8 +119,11 @@ class OppMemory {
     e.n++;
     if (won) e.w++;
     for (const id of facts.brought) e.brought[id] = (e.brought[id] || 0) + 1;
-    if (facts.leads.length === 2) {
-      const lk = [...facts.leads].sort().join('+');
+    const pair = facts.leads.length === 2 ? [...facts.leads].sort().join('+') : '';
+    (e.recent ||= []).push({l: pair, b: [...facts.brought], us: ours && ours.preview ? sixKey(ours.preview) : ''});
+    if (e.recent.length > RECENT) e.recent = e.recent.slice(-RECENT);
+    if (pair) {
+      const lk = pair;
       e.leads[lk] = (e.leads[lk] || 0) + 1;
     }
     for (const [id, s] of Object.entries(facts.sets)) {
@@ -121,7 +155,7 @@ function main() {
     const lines = Array.isArray(g.log) ? g.log : String(g.log).split('\n');
     const facts = factsFromLog(lines, foe);
     const mine = factsFromLog(lines, g.side);
-    mem.record(g.opponent || '', facts, mine && {leads: mine.leads, brought: mine.brought}, g.result === 'win');
+    mem.record(g.opponent || '', facts, mine && {leads: mine.leads, brought: mine.brought, preview: mine.preview}, g.result === 'win');
     n++;
   }
   console.error(`${n} games, ${Object.keys(mem.data).length} opponents with their teams`);
@@ -129,4 +163,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted};

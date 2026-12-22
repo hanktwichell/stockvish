@@ -1013,10 +1013,17 @@ See the log at the end of this file.
 
     | Setting | Value | Difference (95%) |
     |---|---|---|
-    | history (`h=1`, as live) | 0.4962 | +0.0112 [-0.0096, +0.0321] |
+    | history (`h=1`; recent games counting more, which the live memory doesn't do) | 0.4962 | +0.0112 [-0.0096, +0.0321] |
     | history, turn-1 look, the same 2.4 s | 0.4800 | -0.0050 [-0.0299, +0.0199] |
     | history, turn-1 look for 80% of 8 s | **0.5302** | **+0.0452 [+0.0222, +0.0682]** |
 
     To be confirmed before it means anything: the judge plays turn 1 by the same small matrix game the look uses, and
     the last setting also has more time. Running on 500 fresh previews with the search as judge and 8 s without the look
     as a control.
+  - The memory's weights: **`mw=D/S`** in the harness player's spec (off by default; `opp_memory.js`'s `weighted`). An
+    earlier game counts D for each game since, and S times as much if we had the team we have now; the memory now keeps
+    each entry's last 60 games for it (older files work, their games counting as old ones). Through the preview
+    search's own mix, on the leads of 1,994 v1.3 games (by the six alone, each from the games before it): every game
+    equal, as v1.3 and v1.3.1 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
+    59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. Whether that picks better fours is the next
+    `previeweval` run.
