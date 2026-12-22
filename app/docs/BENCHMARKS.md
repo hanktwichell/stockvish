@@ -251,6 +251,59 @@ It's best at telling bad teams from good ones. Among good teams, it says little:
 - "Expected" uses the weights above, and the finder now searches by that same score, so this isn't an independent test. The ratings also include every event so far. The human-like player is the only judge here that nothing was tuned on: it can't tell the new Normal from the last one (each team ±3).
 - Quick games alone weren't enough. A version that searched only by them reached 66.5% in its own games and 56.3% with the human-like player.
 
+## Sets: what people run, and what's better
+
+**Real lists.** Online tournaments publish every player's full list: 1,322 from 10 Reg M-D events and 1,900 from 14 Reg M-C ones (`scripts/fetch-lists.ts`). Until then the app guessed Reg M-D sets from borrowed Reg M-C ladder stats, which was wrong wherever the regulation brought something new: 742 of 830 Rillaboom hold Assault Vest, and the app gave them Miracle Seed.
+
+**Do lists guess ladder opponents better?** On 6,170 of this repo's Reg M-D ladder games (opponents rated 1300+, 21,274 opposing Pokémon), the average log-probability of what they showed:
+
+| Guess from | Moves (39,467 shown) | Items (only ones that always show themselves) |
+|---|---|---|
+| Borrowed ladder stats | -0.367 | -0.971 |
+| Lists, with borrowed stats counting as 5 teams (used) | **-0.314** | **-0.878** |
+| Lists alone | | -0.868 |
+
+Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
+
+**Do sets decide matches?** 3,337 Reg M-D and 4,813 Reg M-C matches have both full lists. The gain in log-likelihood on players left out of the fit, with ratings for each Pokémon:
+
+| Quick games played with | Reg M-D | Reg M-C |
+|---|---|---|
+| Everyone's most common sets | +13 to +16 | +11.0 |
+| The players' real sets | **+21 to +24** | **+22.8** |
+
+- A team whose own sets do better in the games than the usual ones also wins more: +0.145 log-odds per standard deviation in Reg M-D (0.044 to 0.257) and +0.106 in Reg M-C (0.045 to 0.183).
+- Usual moves win more than the games say, by 0.05 to 0.11 per standard deviation. Good players' habits are part of that, so the finder counts about half of it.
+
+**Tuning live doesn't work.** Set changes are worth 1 to 3 points, and telling them apart takes thousands of games each. Changes chosen by a live race for a finished team, then judged on new games against 100 real lists:
+
+| Method | Time per team | Gain per team |
+|---|---|---|
+| Race over 16 games per opponent, then a check | 2-3 s | +0.1 |
+| Race over 30 games per opponent, then a check | 6-7 s | +1.3 |
+| The first one again, on teams with measured sets | 2-3 s | -0.3 |
+
+**Measuring ahead of time does** (`scripts/tune-sets.ts`): 380 versions of 70 Reg M-D Pokémon, 1.63 million games in 17 minutes. An average alternative loses 0.9 points to the most common set; their true spread is 1.6. Players choose well: for half the Pokémon, nothing beat the most common set. Among the clearest gains:
+
+| Pokémon | Change | Gain (95%) |
+|---|---|---|
+| Sinistcha | Sitrus Berry, Life Dew and Trick Room for Rocky Helmet, Protect and Strength Sap | +4.2 ±1.1 |
+| Regidrago | Choice Scarf and Dragon Pulse for Life Orb and Protect | +2.7 ±1.1 |
+| Indeedee-F | Sitrus Berry and Trick Room for Rocky Helmet and Protect | +2.2 ±1.0 |
+| Milotic | Icy Wind for Coil | +2.1 ±0.9 |
+
+**Does it hold with other players?** 28 teams the finder found, with everyone's most common sets and with tuned ones, against 60 real lists. Only the first kind of player was used to choose the sets:
+
+| Played by | Most common sets | Tuned sets | Change |
+|---|---|---|---|
+| Quick pilots | 52.0% | 54.0% | +2.0 ±1.0 |
+| Quick pilots that learn what to bring | 51.1% | 53.3% | +2.2 ±1.2 |
+| A wider-looking pilot | 52.9% | 54.6% | +1.7 ±1.3 |
+| Tyranitar's full pilot | 52.3% | 53.9% | +1.5 ±1.3 |
+| The Rust engine's human-like player | 50.4% | 53.0% | **+2.6 ±1.2** |
+
+**In real matches it can't be seen yet.** Among real teams the measured gains of their own sets only spread by 1.9 points, and 3,337 matches are too few for that: +1.25 log-odds per unit (-4.2 to +7.8), where the games would predict about 3.
+
 ## Team Finder: does it find strong teams?
 
 *These are the measurements behind the finder before it used quick games and tournament records (previous section).*

@@ -4,7 +4,10 @@
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { listVgcFormats, getFormat } from './formats.ts';
+import { withLists, type Lists, type ListedSet } from './lists.ts';
+import type { TunedSets } from './tuned-sets.ts';
 
 const STATS_URL = 'https://www.smogon.com/stats/';
 export const CACHE_DIR = process.env.VGC_CACHE_DIR || path.join(process.cwd(), 'cache');
@@ -21,6 +24,9 @@ export interface UsageEntry {
   moves: Dist;
   teras: Dist;
   teammates: Dist;
+  /** From tournament lists (lists.ts): how often each nature, and whole sets with the share of teams that ran them. */
+  natures?: Dist;
+  sets?: (ListedSet & { share: number })[];
 }
 export interface UsageData {
   formatId: string;
@@ -30,6 +36,10 @@ export interface UsageData {
   battles: number;
   /** Set when this format has no stats of its own and borrowed another regulation's. */
   borrowedFrom?: string;
+  /** Set when this regulation's tournament lists corrected the borrowed stats. */
+  lists?: { events: number; teams: number; latest: string };
+  /** How much each Pokémon gains with its other sets (tuned-sets.ts). */
+  tuned?: TunedSets['pokemon'];
   entries: UsageEntry[];
 }
 
@@ -155,13 +165,28 @@ async function findStats(statsIds: string[]): Promise<{ statsId: string; month: 
 
 const memo = new Map<string, Promise<UsageData | null>>();
 
-/** Usage data for a format, borrowing the closest regulation's stats if it has none yet. */
-export function loadUsage(formatId: string): Promise<UsageData | null> {
-  let p = memo.get(formatId);
+const readData = (dir: string, formatId: string) => {
+  const p = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.', dir, `${formatId}.json`);
+  return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
+};
+/** The regulation's tournament lists (scripts/fetch-lists.ts), if any were collected. */
+export const loadLists = (formatId: string): Lists | null => readData('lists', formatId);
+
+/**
+ * Usage data for a format. One without stats yet borrows the closest regulation's, corrected by its own tournament
+ * lists where there are some (`lists`: false for the borrowed stats alone).
+ */
+export function loadUsage(formatId: string, lists = true): Promise<UsageData | null> {
+  const key = formatId + (lists ? '' : ' borrowed');
+  let p = memo.get(key);
   if (!p) {
-    p = loadUsageUncached(formatId);
-    p.catch(() => memo.delete(formatId));
-    memo.set(formatId, p);
+    p = loadUsageUncached(formatId).then(u => {
+      if (!u || !lists) return u;
+      const l = u.borrowedFrom ? loadLists(formatId) : null, tuned: TunedSets | null = readData('sets', formatId);
+      return { ...(l ? withLists(u, l) : u), ...(tuned ? { tuned: tuned.pokemon } : {}) };
+    });
+    p.catch(() => memo.delete(key));
+    memo.set(key, p);
   }
   return p;
 }

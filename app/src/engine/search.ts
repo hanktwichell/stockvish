@@ -114,7 +114,8 @@ export async function bestMove(board: Board, quality: Quality = 'normal', onProg
   const notes: string[] = [];
   if (opts.prior?.opp && opts.prior.oppWeight) notes.push(`The opponent's likely plays blend the game-theory mix (${Math.round((1 - opts.prior.oppWeight) * 100)}%) with a model of how people play (${Math.round(opts.prior.oppWeight * 100)}%, the Engine project's).`);
   if (opts.prior?.self && opts.prior.selfWeight) notes.push('Plays people usually pick in this spot get a small bonus (the same model).');
-  if (usage?.borrowedFrom) notes.push(`No usage stats for this regulation yet; opponent sets inferred from ${usage.borrowedFrom}.`);
+  if (usage?.lists) notes.push(`Opponent sets inferred from ${usage.lists.teams.toLocaleString('en')} tournament teams of this regulation.`);
+  else if (usage?.borrowedFrom) notes.push(`No usage stats for this regulation yet; opponent sets inferred from ${usage.borrowedFrom}.`);
   let sims = 0;
   let seedCounter = 1;
   const runPairs = async (w: WorldState, pairs: [string, string][], seeds: number) => {

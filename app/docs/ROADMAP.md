@@ -37,6 +37,8 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Beat their team:** teams built to beat a given opponent's team.
 - **Compare two versions** of a team against the same metagame.
 - **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
+- **Real sets:** new regulations use the full lists from their own online tournaments, in every part of the app, and top cuts load with their exact lists.
+- **Tuned sets:** the finder gives each Pokémon the version of its set that won the most over thousands of games, and says what it changed. Test my team tries every common set, item and move, status moves included.
 - **Analysis board:** play a turn with any two plays and the board moves to the result (switch choices included), with Back and a reroll for other luck. **Practice mode:** the engine picks their replies in secret, so you can play a game out against it, with **grades** for each of your plays and a running accuracy.
 - **Game plan:** a printable one-page plan for a matchup after team preview: the bring and lead, plan B, their likely leads, the speed order, and how to handle each of their Pokémon.
 - **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player, plus a **daily puzzle** with a streak.
@@ -69,12 +71,13 @@ This is a living plan. Move items between sections as they land or get repriorit
 7. **Team Finder follow-ups.**
    - Done: games on Tyranitar's battles, and real tournament records in every comparison.
    - Propose changes by the tournament ratings and the games so far, instead of drawing newcomers by usage alone.
-   - Real sets: the tournament files link to team lists. With them, ratings could tell sets apart, not only species.
+   - After new events: `npx tsx scripts/fetch-lists.ts`, `npx tsx scripts/tune-sets.ts` (about 15 minutes a regulation), then rebuild the site.
+   - Ratings by set: the lists make it possible, but few sets have enough teams yet.
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
-   - The set tweaks in Test my team are still picked by the fast score, which doesn't predict results. Their effects are small, so testing many needs far more games.
+   - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
+   - Stat points: lists don't give them. Tune those too, from the usual spreads.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
-   - The finder's sets for newcomers are the most common ones; try the tweak search on the winner.
 
 ## Later
 

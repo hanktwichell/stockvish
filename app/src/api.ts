@@ -143,7 +143,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     }
     return send(200, {
       popular, all,
-      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom } : null,
+      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom, lists: usage.lists } : null,
     });
   }
   if (method === 'GET' && p === '/api/curated') {
