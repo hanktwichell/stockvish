@@ -135,6 +135,51 @@ impl PreviewHistory {
     }
 }
 
+thread_local! {
+    /// The turn-1 look (`$VGC_PREVIEW_T1=W[:SHARE]`, the player's `t1=`): the last SHARE of the time (default 0.6)
+    /// re-scores the pairings that matter with the turn's matrix game (`player::quick_value`), which knows Tailwind,
+    /// Trick Room, Fake Out, Protect and redirection where the greedy playouts don't; a pairing's value is then W of
+    /// it and the rest the playouts'. None: the environment's; 0 (the default there): off.
+    pub static PREVIEW_T1: std::cell::Cell<Option<(f32, f32)>> = const { std::cell::Cell::new(None) };
+}
+
+pub fn parse_t1(s: &str) -> Option<(f32, f32)> {
+    let mut it = s.split([':', '/']);
+    let w: f32 = it.next()?.parse().ok()?;
+    let share: f32 = it.next().map_or(Some(0.6), |x| x.parse().ok())?;
+    Some((w.clamp(0.0, 1.0), share.clamp(0.05, 0.95)))
+}
+
+fn preview_t1() -> (f32, f32) {
+    static ENV: std::sync::OnceLock<(f32, f32)> = std::sync::OnceLock::new();
+    PREVIEW_T1.with(|c| c.get()).unwrap_or_else(|| {
+        *ENV.get_or_init(|| std::env::var("VGC_PREVIEW_T1").ok().and_then(|v| parse_t1(&v)).unwrap_or((0.0, 0.6)))
+    })
+}
+
+/// The pairings' values with the turn-1 looks taken so far: a scored one mixes its look with its playouts, another
+/// moves by how far the looks moved its row and column (shrunk toward none). Without that the pairings nobody has
+/// looked at keep the playouts' optimism and win for it.
+fn blend_t1(play: &[f32], looks: &[f32], rows: usize, cols: usize, w: f32) -> Vec<f32> {
+    let (mut r, mut c) = (vec![(0f32, 0f32); rows], vec![(0f32, 0f32); cols]);
+    for (idx, &x) in looks.iter().enumerate().filter(|(_, x)| !x.is_nan()) {
+        let d = x - play[idx];
+        r[idx / cols].0 += d;
+        r[idx / cols].1 += 1.0;
+        c[idx % cols].0 += d;
+        c[idx % cols].1 += 1.0;
+    }
+    (0..rows * cols)
+        .map(|idx| {
+            if !looks[idx].is_nan() {
+                return w * looks[idx] + (1.0 - w) * play[idx];
+            }
+            let (a, b) = (r[idx / cols], c[idx % cols]);
+            (play[idx] + w * 0.5 * (a.0 / (a.1 + 2.0) + b.0 / (b.1 + 2.0))).clamp(0.0, 1.0)
+        })
+        .collect()
+}
+
 /// `horizon`: turns a playout runs before the evaluation scores it (30: in effect to the end).
 /// With `human` > 0, the opponent brings and leads as human players do (`human::HumanModel::preview_probs`) with that
 /// probability, and plays its best otherwise (a restricted Nash response, as in the turn search).
@@ -166,6 +211,20 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
     let mut round = 0u64;
     let threads = threads.max(1);
     let mut sol = nash::Solution { row: vec![1.0 / rows as f32; rows], col: vec![1.0 / cols as f32; cols], value: 0.5 };
+    let (t1w, t1share) = preview_t1();
+    let play_ms = if t1w > 0.0 { (time_ms as f32 * (1.0 - t1share)) as u64 } else { time_ms };
+    // the opponent as the human model has it, with the prior's weight
+    let with_prior = |m: &mut Vec<f32>| {
+        if lam > 0.0 {
+            for i in 0..rows {
+                let r = &mut m[i * cols..(i + 1) * cols];
+                let v: f32 = r.iter().zip(&q_human).map(|(a, q)| a * q).sum();
+                for x in r.iter_mut() {
+                    *x = lam * v + (1.0 - lam) * *x;
+                }
+            }
+        }
+    };
     loop {
         // the first rounds cover every pair; later ones follow the equilibrium
         let work: Vec<usize> = if (round as usize) < 1 {
@@ -224,18 +283,59 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
         playouts += work.len() as u64;
         round += 1;
         let mut m: Vec<f32> = (0..n).map(|i| if cnt[i] > 0 { (sum[i] / cnt[i] as f64) as f32 } else { 0.5 }).collect();
-        if lam > 0.0 {
-            for i in 0..rows {
-                let r = &mut m[i * cols..(i + 1) * cols];
-                let v: f32 = r.iter().zip(&q_human).map(|(a, q)| a * q).sum();
-                for x in r.iter_mut() {
-                    *x = lam * v + (1.0 - lam) * *x;
-                }
-            }
-        }
+        with_prior(&mut m);
         sol = nash::solve(&m, rows, cols, 600);
-        if t0.elapsed().as_millis() as u64 >= time_ms {
+        if t0.elapsed().as_millis() as u64 >= play_ms {
             break;
+        }
+    }
+    if t1w > 0.0 {
+        let play: Vec<f32> = (0..n).map(|i| if cnt[i] > 0 { (sum[i] / cnt[i] as f64) as f32 } else { 0.5 }).collect();
+        let mut looks = vec![f32::NAN; n];
+        let mut round = 0u64;
+        // at least two rounds, however short the time
+        while round < 2 || (t0.elapsed().as_millis() as u64) < time_ms {
+            let mut pri: Vec<(f32, usize)> = (0..n)
+                .filter(|&i| looks[i].is_nan())
+                .map(|idx| {
+                    let (i, j) = (idx / cols, idx % cols);
+                    let cj = if lam > 0.0 { lam * q_human[j] + (1.0 - lam) * sol.col[j] } else { sol.col[j] };
+                    ((sol.row[i] + 0.05 / rows as f32) * (cj + 0.05 / cols as f32), idx)
+                })
+                .collect();
+            if pri.is_empty() {
+                break;
+            }
+            let k = (threads * 8).min(pri.len());
+            pri.select_nth_unstable_by(k - 1, |a, b| b.0.partial_cmp(&a.0).unwrap());
+            let work: Vec<usize> = pri[..k].iter().map(|x| x.1).collect();
+            let look = |ti: usize, w: &[usize]| -> Vec<(usize, f32)> {
+                let mut rng = Xoshiro::new(seed ^ 0x71 ^ (round << 20) ^ ((ti as u64 + 1) << 44));
+                w.iter()
+                    .map(|&idx| {
+                        let (i, j) = (idx / cols, idx % cols);
+                        let picks = if side == 0 { [mine[i], theirs[j]] } else { [theirs[j], mine[i]] };
+                        let mut t = *b;
+                        t.team_preview(&mut Ctx::new(&mut rng), picks);
+                        (idx, super::player::quick_value(&t, side, 1, &mut rng))
+                    })
+                    .collect()
+            };
+            let res: Vec<(usize, f32)> = if threads <= 1 {
+                look(0, &work)
+            } else {
+                std::thread::scope(|s| {
+                    let hs: Vec<_> = work.chunks(k.div_ceil(threads)).enumerate().map(|(ti, w)| s.spawn({ let look = &look; move || look(ti, w) })).collect();
+                    hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+                })
+            };
+            for (idx, v) in res {
+                looks[idx] = v;
+            }
+            round += 1;
+            let mut m = blend_t1(&play, &looks, rows, cols, t1w);
+            with_prior(&mut m);
+            sol = nash::solve(&m, rows, cols, 600);
         }
     }
     PreviewResult { options: mine, policy: sol.row, value: sol.value, playouts }
@@ -329,5 +429,25 @@ mod history_tests {
         assert_eq!(back, [2, 3]);
         assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
         assert!(q[best] > 0.2, "{}", q[best]);
+    }
+}
+
+#[cfg(test)]
+mod t1_tests {
+    use super::*;
+
+    #[test]
+    fn looks_move_their_row_and_column() {
+        assert_eq!(parse_t1("0.5/0.6"), Some((0.5, 0.6)));
+        assert_eq!(parse_t1("0.8"), Some((0.8, 0.6)));
+        let play = [0.6f32; 9];
+        let mut looks = [f32::NAN; 9];
+        // none taken: the playouts as they are
+        assert_eq!(blend_t1(&play, &looks, 3, 3, 0.5), play.to_vec());
+        looks[0] = 0.0;
+        let m = blend_t1(&play, &looks, 3, 3, 0.5);
+        assert!((m[0] - 0.3).abs() < 1e-6);
+        // its row and column fall with it, less than it does; the rest stay
+        assert!(m[1] < 0.6 && m[1] > m[0] && m[3] < 0.6 && m[4] == 0.6);
     }
 }

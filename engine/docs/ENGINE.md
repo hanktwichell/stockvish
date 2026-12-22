@@ -924,7 +924,8 @@ See the log at the end of this file.
   [-0.3, +0.9] for us, -0.0 [-0.5, +0.5] for them, and the same for switches. Next: the value net and the human model
   (whose `repeat_move` input was always 0 in training) refit on re-ingested records, then judged against real replies.
 - Dec 21, **team preview can't see Tailwind, but showing it doesn't win games (yet)** (a lead from the Teams agent). The two-Mega team is 1-12 against Mega
-  Gardevoir + Talonflame leads, all one repeat opponent, who led that pair in all 14 v1.3 games. Gale Wings Tailwind,
+  Gardevoir + Talonflame leads, nearly all from the same six, which led that pair in all 14 v1.3 games (one player,
+  by the integrator's records). Gale Wings Tailwind,
   then Hyper Voice takes Dragapult and Mega Garchomp-Z before they move; the engine led those two into it six times.
   The search isn't at fault: in five of those games it has the opponent at 93-99% at turn 1. Preview is. It scores
   each pairing with greedy playouts of 3 turns, and the greedy player gives every status move 0.05, so there is no
@@ -966,5 +967,44 @@ See the log at the end of this file.
   [48.2, 56.1], +15 Elo [-13, +43], no fallbacks, errors or timeouts. Not proven stronger. The opponent is our own
   engine, so this can't show what a better model of people is worth: next, Team S (whose Encore v1.3 can't click)
   with either engine, and both versions' choices against real opponents' replies on 401 held-out ladder games.
+  - Team S with either engine against v1.3 playing the pool (300 games each, the same teams and seeds): v1.3.1 177-123
+    (59.0%), v1.3 163-137 (54.3%); paired, +4.7 points [-2.4, +11.7]. Its Ninetales used Encore 71 times in 644
+    moves, against 4 in 551. Both tests lean v1.3.1's way (z 1.1 and 1.3); together they still aren't proof.
+  - Both versions' models on our 1,923 positions in 401 held-out v1.3 ladder games, judged against the opponents'
+    real replies (`offeval`, 300 ms, `--judge play:quick --k 16`; both on the fixed code and records, so this is the
+    refits alone): v1.3's 0.4825; the new human model with v1.3's value net 0.4804 (-0.0021 [-0.0061, +0.0019]); both
+    new models 0.4838 (+0.0014 [-0.0041, +0.0068]). Flat: predicting people four points better doesn't choose better
+    moves. What v1.3.1 gains, if anything, is the fixes'.
+  - **v1.3.1 as proposed**: this code with `eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:`
+    `h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5`. The engine and harness both
+    changed: freeze them together. Preview's turn-1 look is in the code and off. The matches above were played by
+    e229b653's code; since then only that switch and the id line. 20 games of the final build with the ladder's player
+    (1 s a move, a fresh memory file): no fallbacks, errors or timeouts. It fixes real bugs, leans ahead in both
+    matches and isn't proven stronger; the owner decides whether it plays.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
+- Dec 22, **the opponent's six is an opening book** (4,128 ladder games of v1.1 to v1.3, each predicted only from the
+  games before it).
+  - We have met only 361 different sixes; in 72% of v1.2's and v1.3's games the six had been met ten times or more. A
+    six met again is the same sheet: items match 99.7% of the time (5,305) and moves 99.8% (19,349). One game against
+    a six is worth its open team sheet.
+  - The opponent's lead pair, over 3,321 games (chance: log loss 2.71, 6.7% right):
+
+    | Predicted by | Log loss | Right |
+    |---|---|---|
+    | the human model's rates (what preview uses) | 2.681 | 11.6% |
+    | its preview network | 2.648 | 11.7% |
+    | the six's past leads, recent games counting more (0.9 a game) | 1.707 | 49.9% |
+    | the same, plus what it led against this team of ours | 1.617 | 54.0% |
+
+    On v1.3's games: 2.671 and 11.8% against 1.413 and 59.7%.
+  - **The live memory already had most of it** (the integrator's counts over v1.3's 2,878 games, from the unredacted
+    records). v1.3 met only 139 players, with 300 name-and-six pairs. When a game started, the memory held 0 games of
+    that pair in 6.7%, 1-2 in 6.8%, 3-9 in 12.5% and 10 or more in 73.9%; by the six alone, any name, 5.0, 5.3, 9.6
+    and 80.1%. A book keyed by the six would lift only 2.9% of games to 3 or more. So the room is in how preview uses
+    what it knows: every past game counts the same there (for sixes seen ten times or more, log loss 1.64 with nearly
+    equal weights against 1.48 with 0.9 a game and 1.38 with our team counted too), and the pairings' values are the
+    greedy playouts'. The Gardevoir + Talonflame six is one player, met 18 times in v1.3: the engine knew the lead.
+  - It also means our ladder record is against a few people who know the bot, not against the ladder at large.
+  - `previeweval` (new) scores preview settings against what opponents really brought: real previews from the ladder,
+    each setting's pick played out against their real four. Running.
