@@ -74,6 +74,7 @@ ENGINE_BIN=/path/to/teameval ENGINE_DIR=/path/to/engine \
 - `--player` (default search:20) and `--strong`: the two players. The strong player also gets the v13 value net and human model through `VGC_EVAL_WEIGHTS` / `VGC_HUMAN`.
 - `--pool`: where real sets come from.
 - `--spreadopt 0`: turns off spreadopt's spread proposals.
+- `--records 1`: weigh member swaps by real tournament records (`results/records/ratings.json`, made by `scripts/record-rating.py`). A swap's prior grows by exp(5 × the gain in rating). It only decides which swaps are tried first; games still decide what is kept. Off by default.
 
 **Output** goes to `results/forge/<name>/`:
 - `progress.log`;

@@ -58,7 +58,9 @@ const C = {
 	compare: (args.compare ?? '').split(',').filter(Boolean),
 	pool: (args.pool ?? 'meta/gauntlet,meta/holdout,meta/holdout-official,meta/holdout-extra,meta/sets-extra.txt,teams,../engine/teams/real/lasvegas-regional-2026-12.txt').split(','),
 	spreadopt: args.spreadopt !== '0',
+	records: args.records ? (args.records === '1' ? 'results/records/ratings.json' : args.records) : null, // weigh member swaps by tournament records
 };
+const records = C.records ? JSON.parse(fs.readFileSync(path.resolve(ROOT, C.records), 'utf8')).ratings : null;
 for (const d of ['cache', 'teams']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'config.json'), JSON.stringify({ args, ...C }, null, 1) + '\n');
 const say = (...x) => { const line = `[${new Date().toISOString().slice(11, 19)}] ${x.join(' ')}`; console.log(line); fs.appendFileSync(path.join(OUT, 'progress.log'), line + '\n'); };
@@ -220,7 +222,7 @@ for (let round = 1; round <= C.rounds; round++) {
 		.filter(ch => { const r = tried.get(ch.sig) ?? 0; return r === 0 || (r >= 2 && r < 99); });
 	const singlesBudget = Math.floor(left * 0.6);
 	// fewer candidates rather than fewer games: drop the least likely ones until every rung fits (slack keeps some extra)
-	const singles = F.trimByPrior(all, F.entrantsFor(singlesBudget, C.rungs, Math.min(0.5, C.keep * (C.slack ? 1.25 : 1)), all.length));
+	const singles = F.trimByPrior(records ? F.weighByRecords(all, records) : all, F.entrantsFor(singlesBudget, C.rungs, Math.min(0.5, C.keep * (C.slack ? 1.25 : 1)), all.length));
 	if (singles.length < all.length) say(`round ${round}: ${all.length} changes trimmed to ${singles.length} by prior`);
 	const entrants = singles.map(ch => { const t = F.applyChanges(incTeam, [ch]); return { ch, id: remember(t, ch.label) }; });
 	const uniq = [...new Map(entrants.map(e => [e.id, e])).values()].filter(e => e.id !== inc);
