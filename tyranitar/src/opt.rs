@@ -88,6 +88,7 @@ pub struct Prior { pub mean: Feat, pub prec: Vec<Vec<f64>>, pub arm_sd: f64 }
 impl Prior {
     /// Knows nothing: any worth of either sign
     pub fn flat(sd: f64) -> Prior { Prior { mean: [0.0; FN], prec: (0..FN).map(|i| (0..FN).map(|j| if i == j { 1.0 / (sd * sd) } else { 0.0 }).collect()).collect(), arm_sd: 0.008 } }
+    pub fn learned() -> Prior { Prior::load(include_str!("../data/rates.json")) }
     pub fn load(text: &str) -> Prior { let f: PriorFile = serde_json::from_str(text).unwrap(); Prior { mean: f.mean.try_into().unwrap(), prec: invert(f.cov), arm_sd: f.arm_sd } }
 }
 fn fit(ms: &[Member], obs: &[Obs], prior: &Prior) -> Fit {

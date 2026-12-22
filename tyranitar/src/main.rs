@@ -36,8 +36,8 @@ fn optimize(m: &Meta, a: &[String], o: &HashMap<String, String>) {
     let known: Option<std::collections::HashSet<String>> = o.get("strict").map(|_| m.events.iter().filter(|e| e.regulation == reg && day(&e.date) < asof).flat_map(|e| e.teams.iter().flat_map(|t| t.0.iter().cloned())).collect());
     let mut b = Budget::seconds(num(o, "seconds", 90.0), num(o, "threads", 4)); if let Some(w) = o.get("width") { let v: Vec<usize> = w.split(':').map(|x| x.parse().unwrap()).collect(); b.width = Width { one: v[0], joint: v[1], deep: false, rounds: v[2] }; }
     if let Some(g) = o.get("games").and_then(|x| x.parse::<usize>().ok()) { b.games = g / b.rounds; } if let Some(c) = o.get("confirm").and_then(|x| x.parse().ok()) { b.confirm = c; }
-    // what a point is worth: from other teams' tunings, a file, or (prior=SD) nothing but a scale
-    let prior = match o.get("prior") { Some(p) => match p.parse::<f64>() { Ok(sd) => opt::Prior::flat(sd), Err(_) => opt::Prior::load(&std::fs::read_to_string(p).unwrap()) }, None => opt::Prior::flat(0.15) };
+    // what a point is worth: from other teams' tunings (data/rates.json or a file), or with prior=SD nothing but a scale
+    let prior = match o.get("prior") { Some(p) => match p.parse::<f64>() { Ok(sd) => opt::Prior::flat(sd), Err(_) => opt::Prior::load(&std::fs::read_to_string(p).unwrap()) }, None => opt::Prior::learned() };
     let list = |k: &str| -> Vec<String> { o.get(k).map_or(vec![], |s| s.split(',').map(tyranitar::dex::to_id).collect()) }; let (lock, only) = (list("lock"), list("only"));
     let (mut out, mut raw, mut rates) = (String::new(), String::new(), String::new()); let quiet = o.contains_key("out");
     for team in &teams {
@@ -103,7 +103,7 @@ const HELP: &str = "Tyranitar: stat point spreads for the current metagame
 
   tyranitar optimize TEAMS [seconds=90] [out=FILE] [lock=A,B] [only=A,B] [asof=DATE] [reg=M-D] [exclude=TEAMS]
                            [field=400] [seed=1] [threads=4] [strict=1] [raw=FILE] [confirm=GAMES]
-      tunes each team of a Showdown paste file; keeps what is not clearly beaten
+      tunes each team of a Showdown paste file and checks the result in new games; if it doesn't hold, nothing changes
   tyranitar meta [asof=DATE] [back=14] [reg=M-D] [top=24]
       what to expect on teams, and what is rising and falling
   tyranitar field [out=FILE] [field=240] [asof=DATE] [reg=M-D] [exclude=TEAMS]
