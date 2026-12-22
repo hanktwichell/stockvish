@@ -1,0 +1,196 @@
+|t:|1797963236
+|gametype|doubles
+|player|p1|Opponent|265|1499
+|player|p2|Stockvishy|266|1736
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797963278
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Sneasler|Sneasler, L50, M|157/157
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797963292
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Gholdengo
+|-damage|p1b: Gholdengo|31/100
+|-status|p1b: Gholdengo|par
+|move|p2b: Sneasler|Close Combat|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p1b: Gholdengo|Shadow Ball|p2a: Raichu
+|-damage|p2a: Raichu|34/137
+|-damage|p1b: Gholdengo|21/100 par|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|26/137|[from] Sandstorm
+|-damage|p2b: Sneasler|148/157|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797963305
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Heatran|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|175/198
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|12/100 par|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|18/137|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797963319
+|move|p1a: Excadrill|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Raichu|Focus Blast|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100
+|move|p1b: Gholdengo|Shadow Ball|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Gholdengo|2/100 par|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797963321
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|148/157
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1797963334
+|switch|p1b: Sinistcha|Sinistcha, L50|94/100
+|-heal|p1a: Excadrill|25/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|62/100
+|-damage|p2a: Rillaboom|173/207|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|-damage|p2a: Rillaboom|155/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|139/157|[from] Sandstorm
+|-damage|p2a: Rillaboom|143/207|[from] Sandstorm
+|-damage|p1b: Sinistcha|56/100|[from] Sandstorm
+|-heal|p1a: Excadrill|31/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|148/157|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|155/207|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|62/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797963350
+|move|p2a: Rillaboom|Grassy Glide|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2b: Sneasler|Dire Claw|p1b: Sinistcha
+|-damage|p1b: Sinistcha|31/100
+|-damage|p2b: Sneasler|122/157|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|move|p1b: Sinistcha|Strength Sap|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-heal|p1b: Sinistcha|100/100
+|
+|-weather|none
+|-heal|p2b: Sneasler|131/157|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|167/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797963350
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|6
+|
+|t:|1797963362
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2a: Rillaboom|Grassy Glide|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|65/100
+|move|p2b: Sneasler|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p1a: Tyranitar|Knock Off|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-enditem|p2a: Rillaboom|Assault Vest|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|122/157|[from] Sandstorm
+|-damage|p1b: Sinistcha|94/100|[from] Sandstorm
+|-heal|p2b: Sneasler|131/157|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|72/100|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|100/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797963374
+|switch|p1a: Gholdengo|Gholdengo, L50|2/100 par
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|122/157|[from] Sandstorm
+|-damage|p1b: Sinistcha|94/100|[from] Sandstorm
+|-heal|p2b: Sneasler|131/157|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|100/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|8/100 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797963384
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Sneasler
+|-damage|p1a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1a: Gholdengo
+|
+|win|Opponent

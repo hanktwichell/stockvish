@@ -1,0 +1,161 @@
+|t:|1797963992
+|gametype|doubles
+|player|p1|Opponent|169|1589
+|player|p2|Stockvishy|266|1688
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797963995
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1797963998
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|54/210
+|move|p1b: Froslass|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Basculegion|72/100
+|-damage|p1b: Froslass|61/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797964001
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1797964004
+|switch|p2b: Farigiraf|Farigiraf, L50, F|226/226
+|move|p1a: Basculegion|Last Respects|p2b: Farigiraf
+|-immune|p2b: Farigiraf
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Kingambit|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|2/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797964007
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797964007
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1797964009
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|75/207
+|-unboost|p2a: Kingambit|spd|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797964010
+|switch|p1a: Basculegion|Basculegion, L50, M|72/100
+|turn|5
+|
+|t:|1797964012
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797964014
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p2b: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|36/100
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1797964017
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1797964019
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

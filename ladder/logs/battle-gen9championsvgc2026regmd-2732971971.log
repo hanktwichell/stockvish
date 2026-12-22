@@ -1,0 +1,208 @@
+|t:|1797966117
+|gametype|doubles
+|player|p1|Opponent|1|1619
+|player|p2|Stockvishy|266|1635
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797966121
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797966126
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Sneasler|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Sneasler|80/100
+|-damage|p1b: Froslass|51/100
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|154/205
+|-damage|p2b: Sneasler|88/187
+|cant|p1a: Sneasler|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|99/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|166/205|[from] Grassy Terrain
+|-heal|p1b: Froslass|57/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|85/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797966129
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|49/100
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|41/187
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|54/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|52/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|178/205|[from] Grassy Terrain
+|-heal|p1b: Froslass|63/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797966132
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|60/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|63/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|190/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797966133
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797966135
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|66/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797966138
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|5
+|
+|t:|1797966140
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797966140
+|switch|p1b: Sneasler|Sneasler, L50, F|66/100
+|turn|6
+|
+|t:|1797966142
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|81/204
+|
+|upkeep
+|turn|7
+|
+|t:|1797966144
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|upkeep
+|turn|8
+|
+|t:|1797966146
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|move|p2b: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|76/100
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|
+|upkeep
+|turn|9
+|
+|t:|1797966150
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|move|p2b: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|56/100
+|-damage|p2b: Kingambit|147/207|[from] item: Life Orb
+|
+|upkeep
+|turn|10
+|
+|t:|1797966152
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|10/207
+|move|p2b: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|34/100
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|win|Opponent

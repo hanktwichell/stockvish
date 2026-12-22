@@ -1,0 +1,133 @@
+|t:|1797964354
+|gametype|doubles
+|player|p1|Opponent|266|1779
+|player|p2|Stockvishy|266|1657
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797964357
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|1
+|
+|t:|1797964359
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Froslass|Shadow Ball|p1a: Primarina
+|-damage|p1a: Primarina|62/100
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Primarina
+|-crit|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797964360
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1797964362
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|140/185
+|-damage|p1a: Sneasler|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|-status|p2b: Garchomp|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|cant|p2b: Garchomp|flinch
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Garchomp|117/185 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797964365
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Garchomp|99/185 psn|[from] item: Life Orb
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Garchomp|76/185 psn|[from] psn
+|upkeep
+|
+|t:|1797964365
+|switch|p1a: Sneasler|Sneasler, L50, F|87/100
+|turn|4
+|
+|t:|1797964368
+|move|p1a: Sneasler|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|190/198
+|move|p1b: Golisopod|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Golisopod|88/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|cant|p2a: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797964372
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|5
+|
+|t:|1797964374
+|move|p1b: Golisopod|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|13/198
+|move|p2b: Regieleki|Thunderbolt|p1b: Golisopod
+|-damage|p1b: Golisopod|42/100
+|move|p1a: Sneasler|Dire Claw|p2b: Regieleki
+|-damage|p2b: Regieleki|69/157
+|move|p2a: Heatran|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Sneasler|28/100
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797964376
+|switch|p2a: Froslass|Froslass-Mega, L50, F|147/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Regieleki|Thunderbolt|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

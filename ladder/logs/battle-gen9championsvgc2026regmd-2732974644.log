@@ -1,0 +1,205 @@
+|t:|1797966475
+|gametype|doubles
+|player|p1|Opponent|102|1498
+|player|p2|Stockvishy|266|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797966478
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1797966486
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Sneasler|Dire Claw|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|20/100y
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|52/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Sneasler
+|-damage|p2b: Sneasler|59/155
+|
+|-heal|p1a: Archaludon|58/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797966495
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Sneasler|Dire Claw|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-crit|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|-damage|p2b: Sneasler|44/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|30/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Archaludon|36/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797966498
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1797966508
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|42/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797966517
+|move|p1b: Charizard|Heat Wave|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Dragonite|143/168
+|-damage|p2b: Basculegion|145/210
+|move|p2a: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|14/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|1/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|29/168
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|6/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797966526
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Charizard|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Basculegion|74/210
+|faint|p2a: Dragonite
+|move|p2b: Basculegion|Last Respects|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|12/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797966528
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|6
+|
+|t:|1797966540
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p1b: Pelipper|Hurricane|p2a: Indeedee
+|-damage|p2a: Indeedee|114/177
+|-start|p2a: Indeedee|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797966543
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|-activate|p2a: Indeedee|confusion
+|-damage|p2a: Indeedee|104/177|[from] confusion
+|move|p1b: Pelipper|Hurricane|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797966546
+|-activate|p2a: Indeedee|confusion
+|move|p2a: Indeedee|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Basculegion|Last Respects|p1b: Pelipper
+|-damage|p1b: Pelipper|18/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|43/100|[from] item: Sitrus Berry
+|move|p1b: Pelipper|Hurricane|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|Reflect
+|upkeep
+|turn|9
+|
+|t:|1797966549
+|move|p1b: Pelipper|Weather Ball|p2a: Indeedee
+|-damage|p2a: Indeedee|19/177
+|-end|p2a: Indeedee|confusion
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|10
+|
+|t:|1797966551
+|move|p1b: Pelipper|Hurricane|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|
+|win|Opponent

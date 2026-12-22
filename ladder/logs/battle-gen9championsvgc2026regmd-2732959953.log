@@ -1,0 +1,158 @@
+|t:|1797964468
+|gametype|doubles
+|player|p1|Opponent|1|1651
+|player|p2|Stockvishy|266|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797964471
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797964473
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Rillaboom|Fake Out|p1b: Indeedee
+|-damage|p1b: Indeedee|85/100
+|-damage|p2b: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Armarouge|Armor Cannon|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|cant|p1b: Indeedee|flinch
+|
+|-heal|p1b: Indeedee|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964475
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|2
+|
+|t:|1797964478
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p1a: Armarouge|Armor Cannon|p2a: Floette
+|-damage|p2a: Floette|119/173
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|move|p2a: Floette|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|-heal|p2a: Floette|129/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964478
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797964480
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Armarouge|Expanding Force|p2b: Basculegion
+|-damage|p2b: Basculegion|96/205
+|
+|-heal|p2b: Basculegion|108/205|[from] Grassy Terrain
+|-heal|p2a: Floette|139/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797964483
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|56/205|[from] Recoil
+|move|p1a: Armarouge|Expanding Force|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Floette|Dazzling Gleam|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-enditem|p1a: Armarouge|Focus Sash
+|-damage|p1a: Armarouge|1/100
+|
+|-heal|p1a: Armarouge|6/100|[from] Grassy Terrain
+|-heal|p2a: Floette|149/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797964484
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|5
+|
+|t:|1797964486
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2a: Floette|Moonblast|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|
+|-heal|p1a: Armarouge|12/100|[from] Grassy Terrain
+|-heal|p2a: Floette|159/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797964489
+|move|p1a: Armarouge|Protect||[still]
+|-fail|p1a: Armarouge
+|move|p1b: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|68/173
+|-damage|p1b: Staraptor|84/100|[from] Recoil
+|move|p2a: Floette|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2b: Incineroar|Throat Chop|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|
+|win|Stockvishy

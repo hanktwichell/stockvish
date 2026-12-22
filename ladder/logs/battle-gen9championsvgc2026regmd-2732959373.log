@@ -1,0 +1,102 @@
+|t:|1797964388
+|gametype|doubles
+|player|p1|Opponent|169|1633
+|player|p2|Stockvishy|266|1675
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797964419
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Regieleki|atk|1
+|turn|1
+|
+|t:|1797964430
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Regieleki|Thunderbolt|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Froslass|Blizzard|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797964430
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1797964441
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Regieleki|Electroweb|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-damage|p1a: Ninetales|75/100
+|-unboost|p1a: Ninetales|spe|1
+|move|p2a: Froslass|Shadow Ball|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Ninetales|Hypnosis|p2b: Regieleki|[miss]
+|-miss|p1a: Ninetales|p2b: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797964451
+|move|p2b: Regieleki|Thunderbolt|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p2a: Froslass|Blizzard|p1a: Ninetales|[spread] p1a,p1b
+|-resisted|p1a: Ninetales|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Ninetales|52/100
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Ninetales|Hypnosis|p2b: Regieleki
+|-status|p2b: Regieleki|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797964462
+|cant|p2b: Regieleki|slp
+|move|p2a: Froslass|Shadow Ball|p1a: Ninetales
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|win|Stockvishy

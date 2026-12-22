@@ -1,0 +1,192 @@
+|t:|1797962278
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1502
+|player|p2|Stockvishy|266|1742
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797962291
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797962313
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Heat Wave|p2a: Indeedee|[spread] p2a,p2b
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Indeedee|78/154
+|-damage|p2b: Regidrago|212/275
+|-status|p2a: Indeedee|brn
+|-status|p2b: Regidrago|brn
+|move|p1a: Rillaboom|High Horsepower|p2b: Regidrago
+|-damage|p2b: Regidrago|123/275 brn
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|67/100
+|-damage|p1b: Charizard|53/100
+|-damage|p2b: Regidrago|96/275 brn|[from] item: Life Orb
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Regidrago|79/275 brn|[from] brn
+|-damage|p2a: Indeedee|69/154 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797962336
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Charizard|atk|1
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Regidrago|Draco Meteor|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|42/100
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|52/275 brn|[from] item: Life Orb
+|move|p1b: Charizard|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Incineroar|112/172
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797962338
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|3
+|
+|t:|1797962359
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797962371
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Incineroar|Throat Chop|p1b: Charizard
+|-damage|p1b: Charizard|5/100
+|-start|p1b: Charizard|Throat Chop|[silent]
+|move|p2b: Sneasler|Close Combat|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Charizard
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797962383
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797962395
+|switch|p1b: Rillaboom|Rillaboom, L50, M|67/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|106/187
+|move|p2a: Incineroar|Throat Chop|p1b: Rillaboom
+|-damage|p1b: Rillaboom|28/100
+|-start|p1b: Rillaboom|Throat Chop|[silent]
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|-weather|none
+|-heal|p2a: Incineroar|122/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|34/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|117/187|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797962396
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1797962407
+|switch|p2a: Indeedee|Indeedee-F, L50, F|69/154 brn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Psychic Terrain
+|move|p2b: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Rillaboom
+|move|p1a: Basculegion|Wave Crash|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1a: Basculegion|71/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797962407
+|switch|p2a: Incineroar|Incineroar, L50, F|122/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|turn|7
+|
+|t:|1797962419
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|46/100
+|move|p1a: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1a: Basculegion|25/100|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1797962431
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

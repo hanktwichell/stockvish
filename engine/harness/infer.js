@@ -156,6 +156,76 @@ function variantsFor(previewSpecies) {
   return out;
 }
 
+// Real teams (harness/team_prior.js), when the caller has them: how much of the prior they get where they have the
+// Pokémon, and the pseudo-counts (shares of its real sets) that keep the correlations inside a set from being certain.
+const REAL = {blend: 0.9, thin: 0.01, nature: 0.05, moves: 0.1};
+
+const add = (m, k, w) => m.set(k, (m.get(k) || 0) + w);
+
+/** A usage list and the real sets' shares mixed, the real ones weighing `lam`. */
+function mixed(list, real, lam) {
+  const out = new Map();
+  for (const [k, w] of list) add(out, k, (1 - lam) * w);
+  for (const [k, w] of real) add(out, k, lam * w);
+  return [...out].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+}
+
+/**
+ * The variants of variantsFor with the sets real teams like this one run (TeamBook.sets) worked in: how likely each
+ * Mega is, and per variant the items, abilities, moves and natures. `v.real` keeps its whole sets, so the belief knows
+ * which item, nature and moves go together.
+ */
+function withRealSets(variants, sets, previewSpecies) {
+  const base = dex.species.get(previewSpecies);
+  const out = variants.map(v => ({...v}));
+  const tot = out.reduce((a, v) => a + v.raw, 0) || 1;
+  for (const {item} of sets) {
+    const mega = dex.species.get(megaOf(item, base) || 'none');
+    if (mega.exists && mega.isMega && !out.some(v => v.stone === item)) {
+      out.push({species: mega.name, id: mega.id, mega: true, stone: item, u: null, raw: 0, borrowMoves: null});
+    }
+  }
+  if (!out.some(v => !v.mega)) return variants;
+  const stones = new Set(out.filter(v => v.mega).map(v => v.stone));
+  const physical = base.baseStats.atk >= base.baseStats.spa;
+  for (const v of out) {
+    const mine = sets.filter(s => (v.mega ? s.item === v.stone : !stones.has(s.item)));
+    const w = mine.reduce((a, s) => a + s.w, 0);
+    v.raw = REAL.blend * w + (1 - REAL.blend) * v.raw / tot;
+    if (!w) continue;
+    v.real = mine.map(s => ({...s, w: s.w / w}));
+    const u = v.u || {abilities: [], items: [], moves: v.borrowMoves ? v.borrowMoves.moves : [], spreads: []};
+    // few real sets of this variant among this Pokémon's: its usage list keeps more of a say
+    const lam = v.u ? REAL.blend * w / (w + REAL.thin) : 1;
+    const [items, abilities, moves, natures] = [new Map(), new Map(), new Map(), new Map()];
+    for (const s of v.real) {
+      add(items, s.item, s.w);
+      add(abilities, s.ability, s.w);
+      add(natures, s.nature, s.w);
+      for (const m of s.moves) add(moves, m, s.w);
+    }
+    // the stat points stay those of the usage list, its natures as common as on the real sets
+    const covered = u.spreads.reduce((a, x) => a + x[1], 0);
+    const had = new Map();
+    for (const [x, p] of u.spreads) add(had, x.split(':')[0], p / covered);
+    const spreads = u.spreads.map(([x, p]) => {
+      const n = x.split(':')[0];
+      return [x, p * ((1 - lam) + lam * (natures.get(n) || 0) / had.get(n))];
+    });
+    for (const [n, p] of natures) {
+      if (had.has(n) || p < 0.02) continue;
+      const like = u.spreads.slice(0, 3);
+      const t = like.reduce((a, x) => a + x[1], 0);
+      if (t) for (const [x, q] of like) spreads.push([`${n}:${x.split(':')[1]}`, covered * lam * p * q / t]);
+      else spreads.push([`${n}:${physical ? '2/32/0/0/0/32' : '2/0/0/32/0/32'}`, 0.3 * p], [`${n}:${physical ? '32/32/0/0/2/0' : '32/0/0/32/2/0'}`, 0.3 * p]);
+    }
+    v.u = {...u, items: mixed(normalize(u.items.filter(([i]) => !stones.has(i))), items, lam),
+      moves: mixed(u.moves, moves, lam), spreads: spreads.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])};
+    v.abil = mixed(normalize(u.abilities), abilities, lam);
+  }
+  return out;
+}
+
 function normalize(list) {
   const tot = list.reduce((s, x) => s + x[1], 0) || 1;
   return list.map(([k, w]) => [k, w / tot]);
@@ -245,7 +315,8 @@ function itemsFor(variant) {
 
 function abilitiesFor(variant, baseVariant) {
   // the set's ability is the base forme's; a Mega's ability only applies once it has mega evolved
-  const src = variant.mega ? (baseVariant && baseVariant.u ? baseVariant.u : null) : variant.u;
+  const src = variant.abil ? {abilities: variant.abil}
+    : variant.mega ? (baseVariant && baseVariant.u ? baseVariant.u : null) : variant.u;
   const legal = Object.values(dex.species.get(variant.mega ? dex.species.get(variant.species).baseSpecies : variant.species)
     .abilities).map(toID);
   let list = src ? src.abilities.filter(([a]) => legal.includes(a)) : [];
@@ -257,11 +328,26 @@ function abilitiesFor(variant, baseVariant) {
 // ---------------------------------------------------------------------------------------------------------------
 // belief for one opponent pokemon
 
+/** How much likelier a nature is with an item than in general, from the variant's real sets (1 without them). */
+function natureGivenItem(v) {
+  if (!v.real || v.mega) return () => 1;
+  const n = new Map(), it = new Map(), both = new Map();
+  for (const s of v.real) { add(n, s.nature, s.w); add(it, s.item, s.w); add(both, `${s.item}|${s.nature}`, s.w); }
+  return (item, nature) => {
+    const p = n.get(nature);
+    const w = it.get(item) || 0;
+    if (!p) return 1;
+    return ((both.get(`${item}|${nature}`) || 0) / p + REAL.nature) / (w + REAL.nature);
+  };
+}
+
 class Belief {
-  constructor(previewSpecies, foeSide) {
+  /** real: the sets of real teams like this one (TeamBook.sets), if any */
+  constructor(previewSpecies, foeSide, real = null) {
     this.preview = previewSpecies;
     this.foeSide = foeSide;
     this.variants = variantsFor(previewSpecies);
+    if (real) this.variants = withRealSets(this.variants, real, previewSpecies);
     const totRaw = this.variants.reduce((a, v) => a + v.raw, 0);
     const baseVariant = this.variants.find(v => !v.mega);
     this.particles = [];
@@ -291,10 +377,12 @@ class Belief {
       v.items = itemsFor(v);
       v.abilities = abilitiesFor(v, baseVariant);
       v.moves = (v.u ? v.u.moves : v.borrowMoves ? v.borrowMoves.moves : []).filter(([m]) => m && dex.moves.get(m).exists).map(([m, f]) => [m, Math.min(0.999, f)]);
+      const goes = natureGivenItem(v);
       for (const [ab, pa] of v.abilities) {
         for (const [it, pi] of v.items) {
           v.spreads.forEach((s, si) => {
-            this.particles.push({v: vi, ability: ab, item: it, s: si, logw: Math.log(v.prior * pa * pi * s.prior)});
+            this.particles.push({v: vi, ability: ab, item: it, s: si,
+              logw: Math.log(v.prior * pa * pi * s.prior * goes(it, s.nature))});
           });
         }
       }
@@ -307,6 +395,39 @@ class Belief {
     this.noAbilities = new Set();
     this.mon = null;                   // tracker Mon once revealed
     this.normalize();
+  }
+
+  /** A move it has. With real sets, what else the sets with these moves have becomes likelier: Megas and items. */
+  addMove(move) {
+    if (this.moves.has(move)) return;
+    const real = this.variants.some(v => v.real) && this.moves.size < 4;
+    const before = real ? this.movesGiven() : null;
+    this.moves.add(move);
+    if (!real) return;
+    const after = this.movesGiven();
+    this.reweight(p => after(p) / before(p), p => `${p.v}|${p.item}`);
+  }
+
+  /** P(the revealed moves | variant, item): the share of its real sets that have them all, and with a pseudo-count the
+   *  chance if moves were independent. */
+  movesGiven() {
+    const known = [...this.moves];
+    const free = this.variants.map(v => {
+      const f = new Map(v.moves);
+      return known.reduce((a, m) => a * Math.max(0.002, f.get(m) || 0), 1);
+    });
+    const with_ = this.variants.map(v => {
+      const all = new Map(), has = new Map();
+      for (const s of v.real || []) {
+        add(all, s.item, s.w);
+        if (known.every(m => s.moves.includes(m))) add(has, s.item, s.w);
+      }
+      return {all, has};
+    });
+    return p => {
+      const {all, has} = with_[p.v];
+      return ((has.get(p.item) || 0) + REAL.moves * free[p.v]) / ((all.get(p.item) || 0) + REAL.moves);
+    };
   }
 
   normalize() {
@@ -418,6 +539,7 @@ class Belief {
   /** P(move in set) for every candidate move, given the revealed ones: the free slots are shared out in
    *  proportion to usage frequency (sum of P over unrevealed candidates = number of free slots). */
   moveProbs() {
+    if (this.variants.some(v => v.real) && this.moves.size < 4) return this.moveProbsReal();
     const vm = this.marginal(p => p.v);
     const out = new Map();
     for (const m of this.moves) out.set(m, 1);
@@ -432,8 +554,51 @@ class Belief {
     return out;
   }
 
-  /** Most likely completions of the move set for variant vi: [{moves, w}] */
-  moveSets(vi, k = 3) {
+  /** The real sets of a variant that have the revealed moves, for one item if given (a set with another item counts a
+   *  tenth) or by how likely each item is now; and how much they say against the independent draw, 0 to 1. */
+  realGiven(vi, item = null) {
+    const v = this.variants[vi];
+    if (!v.real) return {sets: [], trust: 0};
+    const known = [...this.moves];
+    let now = null, was = null;
+    if (item === null && !v.mega) {
+      now = new Map(); was = new Map();
+      for (const p of this.particles) if (p.v === vi) add(now, p.item, Math.exp(p.logw));
+      const t = [...now.values()].reduce((a, x) => a + x, 0) || 1;
+      for (const [k, x] of now) now.set(k, x / t);
+      for (const s of v.real) if (known.every(m => s.moves.includes(m))) add(was, s.item, s.w);
+    }
+    const sets = [];
+    let tot = 0;
+    for (const s of v.real) {
+      if (!known.every(m => s.moves.includes(m))) continue;
+      const w = s.w * (v.mega ? 1 : now ? (now.get(s.item) || 0) / was.get(s.item) : s.item === item ? 1 : 0.1);
+      if (w > 0) { sets.push({moves: s.moves, w}); tot += w; }
+    }
+    for (const s of sets) s.w /= tot;
+    // few sets with these moves: lean on the independent draw
+    const seen = v.real.reduce((a, s) => a + (known.every(m => s.moves.includes(m)) ? s.w : 0), 0);
+    const f = new Map(v.moves);
+    const free = known.reduce((a, m) => a * Math.max(0.002, f.get(m) || 0), 1);
+    return {sets, trust: tot ? seen / (seen + REAL.moves * free) : 0};
+  }
+
+  moveProbsReal() {
+    const out = new Map();
+    for (const m of this.moves) out.set(m, 1);
+    const free = 4 - this.moves.size;
+    for (const [vi, pv] of this.marginal(p => p.v)) {
+      const {sets, trust} = this.realGiven(vi);
+      for (const s of sets) for (const m of s.moves) if (!this.moves.has(m)) add(out, m, pv * trust * s.w);
+      const cands = this.variants[vi].moves.filter(([m]) => !this.moves.has(m));
+      const tot = cands.reduce((a, x) => a + x[1], 0);
+      if (tot) for (const [m, f] of cands) add(out, m, pv * (1 - trust) * Math.min(1, f * free / tot));
+    }
+    return out;
+  }
+
+  /** Most likely completions of the move set for variant vi: [{moves, w}]; with real sets, for one item */
+  moveSets(vi, k = 3, item = null) {
     const v = this.variants[vi];
     const known = [...this.moves];
     const free = Math.max(0, 4 - known.length);
@@ -445,6 +610,17 @@ class Belief {
       for (let i = start; i < cands.length; i++) rec(i + 1, [...picked, cands[i]], w * cands[i][1]);
     };
     rec(0, [], 1);
+    if (v.real) {
+      const {sets, trust} = this.realGiven(vi, item);
+      const t = res.reduce((a, x) => a + x.w, 0) || 1;
+      const by = new Map(res.map(x => [[...x.moves].sort().join(), {moves: x.moves, w: (1 - trust) * x.w / t}]));
+      for (const s of sets) {
+        const key = [...s.moves].sort().join();
+        if (by.has(key)) by.get(key).w += trust * s.w;
+        else by.set(key, {moves: [...known, ...s.moves.filter(m => !this.moves.has(m))], w: trust * s.w});
+      }
+      res.splice(0, res.length, ...by.values());
+    }
     res.sort((a, b) => b.w - a.w);
     const top = res.slice(0, k);
     const tot = top.reduce((a, x) => a + x.w, 0) || 1;
@@ -467,9 +643,10 @@ class Belief {
       if (sets.length >= k * 2) break;
       const w = Math.exp(lw - top0);
       if (w < 1e-6 && sets.length) break;
-      if (!perVariantMoves.has(p.v)) perVariantMoves.set(p.v, this.moveSets(p.v, 3));
+      const mk = this.variants[p.v].real ? `${p.v}|${p.item}` : p.v;
+      if (!perVariantMoves.has(mk)) perVariantMoves.set(mk, this.moveSets(p.v, 3, p.item));
       const s = this.spread(p);
-      for (const ms of perVariantMoves.get(p.v)) {
+      for (const ms of perVariantMoves.get(mk)) {
         sets.push({w: w * ms.w, ability: p.ability, item: p.item, moves: ms.moves, nature: toID(s.nature),
           sp: {...s.sp}, species: this.variants[p.v].id});
       }
@@ -597,7 +774,7 @@ function calcAbility(ability, mon) {
 // ---------------------------------------------------------------------------------------------------------------
 
 class Inference {
-  /** opts: {side: 'p1'|'p2', team: own PokemonSets, k} */
+  /** opts: {side: 'p1'|'p2', team: own PokemonSets, k, memory, book: a TeamBook (harness/team_prior.js)} */
   constructor(opts) {
     this.side = opts.side;
     this.foe = opts.side === 'p1' ? 'p2' : 'p1';
@@ -619,6 +796,7 @@ class Inference {
     this.preResidual = null;          // opponent HP% when the residual phase began
     this.debug = opts.debug || null;  // (info) => void, called for each damage likelihood evaluation
     this.memory = opts.memory || null; // an opp_memory.js entry for this opponent and team
+    this.book = opts.book || null;     // whole real teams to guess sets from, or usage stats alone
     this.bringPrior = null;            // preview index -> how often it was brought before (from memory)
   }
 
@@ -639,7 +817,8 @@ class Inference {
 
   initBeliefs() {
     const prev = this.tracker.sides[this.foe].preview;
-    this.beliefs = prev.map(p => new Belief(p.species, this.foe));
+    const six = prev.map(p => p.species);
+    this.beliefs = six.map(sp => new Belief(sp, this.foe, this.book ? this.book.sets(sp, six) : null));
     if (this.memory) this.applyMemory(this.memory);
     this.applyItemClause();
   }
@@ -662,7 +841,7 @@ class Inference {
           if (s.item && dex.items.get(s.item).exists) b.forceItem(s.item);
           if (s.mega) b.forceVariant(s.mega);
           if (s.ability) b.forceAbility(s.ability);
-          for (const mv of (s.moves || []).slice(0, 4)) b.moves.add(mv);
+          for (const mv of (s.moves || []).slice(0, 4)) b.addMove(mv);
         } catch { /* an unknown name in the memory: skip it */ }
       }
       // brought in k of n games: (k + 0.5) / (n + 1), shrunk toward the 4-of-6 base rate
@@ -690,7 +869,7 @@ class Inference {
     for (const mon of this.tracker.sides[this.foe].mons) {
       const b = this.beliefFor(mon.name);
       if (!b) continue;
-      for (const m of mon.moves) if (!b.moves.has(m)) b.moves.add(m);
+      for (const m of mon.moves) if (!b.moves.has(m)) b.addMove(m);
       if (mon.megaEvolved) b.forceVariant(toID(mon.species));
       const orig = mon.itemKnown && !b.tainted ? (mon.item || mon.lostItem) : null;
       if (orig && !b.item) { b.forceItem(orig); this.applyItemClause(); }

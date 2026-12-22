@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dragonite against Tyranitar</title>
-<meta name="claude:search" content="A match viewer for two battle engines, Dragonite and Tyranitar. Dozens of Pokémon double battles play at once, each as a chess-style evaluation bar with a sprite at both ends and the win-loss record in the middle. Selecting a battle replays it move by move on a battlefield with animated sprites, HP bars and a turn log.">
+<meta name="claude:search" content="A match viewer for two battle engines (Dragonite against Tyranitar). Dozens of Pokémon double battles play at once, each as a chess-style evaluation bar with a sprite at both ends and the win-loss record in the middle. Selecting a battle replays it move by move on a battlefield with animated sprites, HP bars and a turn log.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161a12);--ink:light-dark(#1b2114,#f0f2ea);--soft:light-dark(#5a624f,#a9b19c);--line:light-dark(#d9ddd0,#363d2c);--d:#f6a53c;--t:#567a45;--plate:#1b2114;--hit:#d8412f}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161a12);--ink:light-dark(#1b2114,#f0f2ea);--soft:light-dark(#5a624f,#a9b19c);--line:light-dark(#d9ddd0,#363d2c);--d:#f6a53c;--di:#1b2114;--t:#567a45;--ti:#ffffff;--plate:#1b2114;--hit:#d8412f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -44,7 +44,7 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);bord
 #play{padding-bottom:40px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding-block:4px 12px}.pick label{display:grid;font-size:14px;color:var(--soft);flex:1 1 240px}.pick select{color:var(--ink);width:100%}
 #nums{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
-#nums button{min-width:44px;padding:0 8px;border:0;color:#fff;background:var(--t);font-weight:500}#nums .w{background:var(--d);color:#1b2114}#nums .x{background:var(--soft)}#nums [aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}
+#nums button{min-width:44px;padding:0 8px;border:0;color:var(--ti);background:var(--t);font-weight:500}#nums .w{background:var(--d);color:var(--di)}#nums .x{background:var(--soft)}#nums [aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
 .evalrow{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin-bottom:8px}.evalrow img{height:44px;width:44px;object-fit:contain}.evalrow .l{transform:scaleX(-1)}
 .evalrow .bar{height:30px}.evalrow .bar b{height:26px;line-height:26px;font-size:15px}
@@ -71,7 +71,7 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);bord
 </style></head><body>
 <div id="note" class="pad" hidden></div>
 <section id="home">
-<header class="top pad"><h1>Dragonite against Tyranitar</h1><p><a href="../../">Stockvish</a></p><p id="state">Loading the games</p></header>
+<header class="top pad"><h1>Dragonite against Tyranitar</h1><p><a href="../../">Stockvish</a></p><p><a href="../v132/">Dragonite v1.3.2 against v1.3.1</a></p><p id="state">Loading the games</p></header>
 <div id="hero"><div class="fill"></div><img class="l" alt="Dragonite" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"><img class="r" alt="Tyranitar" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"><div id="score"><b>0–0</b><span></span></div></div>
 <div class="ctl pad"><button id="run" class="main">Pause</button><button id="end">Skip to the result</button><button id="again">Start over</button>
 <label>Speed <select id="speed"><option value=".5">Half</option><option value="1" selected>Normal</option><option value="3">Fast</option><option value="10">Very fast</option></select></label>
@@ -145,9 +145,9 @@ function read(l){const[,k,a,b,c]=l.split('|'),m=/^p([12])([ab]): (.*)$/.exec(a||
   case'-heal':return{...s('',560),hp:b,heal:1};case'-supereffective':return s('It was super effective',60);case'-resisted':return s('It was resisted',60);case'-crit':return s('A critical hit',60);
   case'-boost':case'-unboost':return+c?s(`${who}'s ${STAT[b]||b} ${k==='-boost'?'rose':'fell'}${+c>1?' sharply':''}`,420):s(`${who}'s ${STAT[b]||b} won't go further`,420);
   case'-ability':return s(`${n}'s ${b}`,520,false);case'-activate':return s(/Protect|Detect|Guard|Shield|Bunker/.test(b)&&/^move/.test(b)?`${n} was protected`:`${n}: ${strip(b)}`,520);
-  case'-enditem':return s(c==='[eat]'?`${n} ate its ${b}`:`${n} used up its ${b}`,480);case'-status':return s(`${n} ${COND[b]||b}`,560);case'-curestatus':return s(`${n} recovered`,480);
-  case'cant':return s(b==='flinch'?`${n} flinched`:{slp:`${n} is asleep`,par:`${n} is paralyzed and can't move`,frz:`${n} is frozen`,recharge:`${n} must recharge`}[b]||`${n} can't move (${strip(b)})`,700,false);
-  case'-miss':return s(`It missed${b?' '+show(b.replace(/^p..: /,'')):''}`,600);case'-fail':return s('It failed',500);case'-immune':return s(`It doesn't affect ${n}`,560);case'-block':return s(`${n} blocked it`,500);
+  case'-enditem':return s(c==='[eat]'?`${n} ate its ${b}`:c==='[off]'?`${n} lost its ${b}`:`${n} used up its ${b}`,480);case'-status':return s(`${n} ${COND[b]||b}`,560);case'-curestatus':return s(`${n} recovered`,480);
+  case'cant':if(/^ability/.test(b))return s(`${n}'s ${strip(b)} stopped ${c||'the move'}`,700);return s(b==='flinch'?`${n} flinched`:{slp:`${n} is asleep`,par:`${n} is paralyzed and can't move`,frz:`${n} is frozen`,recharge:`${n} must recharge`}[b]||`${n} can't move (${strip(b)})`,700,false);
+  case'-miss':return s(`It missed${b?' '+show(b.replace(/^p..: /,'')):''}`,600);case'-fail':return s('It failed',500);case'-clearnegativeboost':return s(`${n}'s lowered stats went back to normal`,480);case'-clearboost':return s(`${n}'s stat changes were removed`,480);case'-clearallboost':return s('All stat changes were removed',480);case'-notarget':return s('There was no target',500);case'-hitcount':return s(`Hit ${b} time${b==='1'?'':'s'}`,60);case'-ohko':return s('A one-hit KO',60);case'-item':return s(`${n} has ${b}`,480);case'-endability':return s(`${n} lost its Ability`,480);case'-immune':return s(`It doesn't affect ${n}`,560);case'-block':return s(`${n} blocked it`,500);
   case'-prepare':return s(`${n} is preparing ${b}`,560);case'-start':return s(`${n}: ${strip(b).replace(/^perish(\d)$/,'perish count $1').replace(/^typechange$/,'type changed')}`,480);case'-end':return s(`${n}: ${strip(b)} ended`,420);
   case'-weather':return s(!a||a==='none'?'The weather cleared':`${NICE[a]||a} started`,560);case'-fieldstart':return s(`${NICE[strip(a).toLowerCase().replace(/ /g,'')]||strip(a)} started`,560);case'-fieldend':return s(`${NICE[strip(a).toLowerCase().replace(/ /g,'')]||'The '+strip(a)} ended`,480);
   case'-sidestart':return s(`${strip(b)} is up for \x01`,560);case'-sideend':return s(`${strip(b)} ended for \x01`,460);case'detailschange':case'-transform':return s(`${n} changed form`,560);
@@ -172,7 +172,7 @@ async function open(i,j,g){const p=P.find(x=>x.i===i&&x.j===j),game=p?.games.fin
     if(k==='-damage'||k==='-heal'){const f=e.l.split('|')[3],m=/^(\d+)\/(\d+)/.exec(f),was=R.hpw?.[mon[s]],max=m?+m[2]:0;(R.hpw??={});const now=m?+m[1]:0,mx=max||R.hpm?.[mon[s]]||1;(R.hpm??={})[mon[s]]=mx;const d=Math.round(100*Math.abs((was??mx)-now)/mx);R.hpw[mon[s]]=now;o.text=k==='-heal'?`${me} regained ${d}%${now?`, now ${Math.round(100*now/mx)}%`:''}`:`${me} lost ${d}%${o.from}, ${now?`${Math.max(1,Math.round(100*now/mx))}% left`:'none left'}`}
     if(k==='switch'){const m=/(\d+)\/(\d+)/.exec(e.l);if(m){(R.hpw??={})[nm]=+m[1];(R.hpm??={})[nm]=+m[2]}}
     if(k==='-mega'&&s){const base=nm.replace(/-Mega.*$/,'');for(const z of Object.keys(R.hpw??{}))if(z===base||z.split('-')[0]===base.split('-')[0]){R.hpw[nm]=R.hpw[z];R.hpm[nm]=R.hpm[z]}}
-    if(!o.text)return;const row=el('p',o.sub?'sub':side?(side[0]==='D'?'d':'t'):'',o.text);lg.append(row);e.row=row});
+    if(!o.text)return;const row=el('p',o.sub?'sub':side?(side==='Dragonite'?'d':'t'):'',o.text);lg.append(row);e.row=row});
   $('pp').textContent=R.go?'Pause':'Play';restart()}
 function restart(){const s=copy(R.r.steps[0].state);s.field=[];for(const x of s.sides){x.active=[-1,-1];x.up=[];for(const m of x.mons){m[1]=m[2];m[3]='';m[5]=[]}}R.V=s;R.at=0;draw();mark();$('say').textContent='';if(R.go)R.timer=setTimeout(tick,300)}
 /* to just after event x; the state is the last snapshot before it, then the events since */
