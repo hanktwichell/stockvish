@@ -1,9 +1,10 @@
-# Stockvish's engine: how it plays, how to run it, how strong it is
+# Stockvish Dragonite: how it plays, how to run it, how strong it is
 
-**Names (the owner, Dec 22, 2026).** Stockvish is the engine; **Dragonite v1.x** is the model that plays: the search
-with its settings, value network and human model, frozen under one number. The numbers are the same as before:
-Dragonite v1.3 is on the ladder, v1.3.1 is the candidate, and "v1.0" to "v1.3" below are Dragonite's. (Dragonite and
-Mega Dragonite in the team lists are the Pokémon.)
+**Names (the owner, Dec 22, 2026).** Stockvish is the engine, and each model that plays has a name of its own. This
+folder's is **Stockvish Dragonite v1.x**: the search with its settings, value network and human model, frozen under
+one number. The numbers are the same as before: Stockvish Dragonite v1.3 is on the ladder, v1.3.1 is the candidate,
+and "v1.0" to "v1.3" below are Dragonite's. The new engine rebuild, another session's, is **Stockvish Tyranitar
+vX.Y**. (In the team lists, Dragonite and Tyranitar are the Pokémon.)
 
 Agent 1's part (`src/`, `tools/`). The interfaces are in `docs/ARCHITECTURE.md`; agent 2's harness in
 `docs/agent2/STATUS.md`; the simulator's agreement with Showdown in `docs/SIM_FIDELITY.md`.

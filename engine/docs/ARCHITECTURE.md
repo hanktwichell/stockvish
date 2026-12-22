@@ -79,7 +79,7 @@ IDs (lowercase, no spaces: `toID`). Fields marked *opt* may be omitted.
 ## Engine protocol (UCI-like, line based, stdin/stdout)
 
 ```
-> vgc                                 < id name Stockvish (Dragonite v...) / vgcok
+> vgc                                 < id name Stockvish Dragonite v... / vgcok
 > position <state JSON on one line>
 > go movetime 2000 [threads 4] [dets K]  < info sims .. rows .. cols .. dets .. value 0.62 time ..
                                       < bestmove move 1 2, move 3 -1 mega   (Showdown choice syntax)
