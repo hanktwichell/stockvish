@@ -1,0 +1,144 @@
+|t:|1797936174
+|gametype|doubles
+|player|p1|Opponent|266|1835
+|player|p2|Stockvishy|266|1789
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797936177
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797936181
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Regidrago|Dragon Energy|p1b: Golisopod|[spread] p1b
+|-immune|p1a: Primarina
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|60/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1b: Golisopod|Leech Life|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Indeedee
+|-damage|p1b: Golisopod|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1797936183
+|switch|p2a: Gengar|Gengar, L50, M|135/135
+|turn|2
+|
+|t:|1797936186
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Gengar|Sludge Bomb|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Golisopod|Leech Life|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1797936188
+|move|p2a: Gengar|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|3/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Golisopod|[spread] p1b
+|-immune|p1a: Primarina
+|-resisted|p1b: Golisopod|1
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|20/100y
+|-damage|p2b: Regidrago|221/275|[from] item: Life Orb
+|move|p1a: Primarina|Hyper Voice|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Gengar|62/135
+|-damage|p2b: Regidrago|182/275
+|move|p1b: Golisopod|Leech Life|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|-heal|p1b: Golisopod|81/100|[from] drain|[of] p2b: Regidrago
+|faint|p2b: Regidrago
+|
+|-heal|p1a: Primarina|9/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797936188
+|switch|p2b: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2b: Gardevoir|Liquid Voice|Trace|[from] ability: Trace|[of] p1a: Primarina
+|turn|4
+|
+|t:|1797936191
+|move|p2a: Gengar|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|35/100
+|-unboost|p1b: Golisopod|spd|1
+|move|p2b: Gardevoir|Expanding Force|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Primarina|0 fnt
+|-damage|p1b: Golisopod|2/100
+|faint|p1a: Primarina
+|move|p1b: Golisopod|Leech Life|p2b: Gardevoir
+|-damage|p2b: Gardevoir|44/171
+|-heal|p1b: Golisopod|45/100|[from] drain|[of] p2b: Gardevoir
+|
+|upkeep
+|
+|t:|1797936192
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1797936194
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Gengar|Shadow Ball|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Farigiraf|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-resisted|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|78/100
+|move|p1a: Farigiraf|Psychic|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797936196
+|move|p1b: Golisopod|Sucker Punch|p2b: Gardevoir
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|
+|win|Opponent

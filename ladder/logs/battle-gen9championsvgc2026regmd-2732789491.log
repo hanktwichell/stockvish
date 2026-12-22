@@ -1,0 +1,194 @@
+|t:|1797937233
+|gametype|doubles
+|player|p1|Opponent|169|1803
+|player|p2|Stockvishy|266|1726
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797937236
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797937238
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1a: Sneasler|Fake Out|p2a: Politoed
+|-damage|p2a: Politoed|173/197
+|move|p2b: Rillaboom|Fake Out|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|82/100
+|cant|p1b: Regidrago|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Regidrago|89/100|[from] Grassy Terrain
+|-heal|p2a: Politoed|185/197|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797937241
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|65/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Politoed|[spread] p2b
+|-activate|p2a: Politoed|move: Protect
+|-damage|p2b: Rillaboom|96/207
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Regidrago|71/100|[from] Grassy Terrain
+|-heal|p2a: Politoed|197/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797937244
+|switch|p2b: Swampert|Swampert, L50, F|177/177
+|turn|3
+|
+|t:|1797937246
+|detailschange|p2b: Swampert|Swampert-Mega, L50, F
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p2b: Swampert|Ice Punch|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Sneasler|Close Combat|p2b: Swampert
+|-damage|p2b: Swampert|66/177
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Politoed|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Swampert|77/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797937246
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1797937248
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|cant|p1a: Sneasler|slp
+|move|p1b: Charizard|Heat Wave|p2b: Swampert|[spread] p2a,p2b
+|-resisted|p2a: Politoed|1
+|-resisted|p2b: Swampert|1
+|-damage|p2a: Politoed|146/197
+|-damage|p2b: Swampert|28/177
+|move|p2b: Swampert|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Politoed|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Swampert|39/177|[from] Grassy Terrain
+|-heal|p2a: Politoed|158/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797937249
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|5
+|
+|t:|1797937251
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|move|p1a: Garchomp|Dragon Claw|p2b: Swampert
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|cant|p1b: Charizard|slp
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797937251
+|switch|p2b: Politoed|Politoed, L50, F|158/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|6
+|
+|t:|1797937253
+|move|p1a: Garchomp|Earthquake|p2b: Politoed|[spread] p2a,p2b
+|-immune|p1b: Charizard
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|81/197
+|-damage|p2b: Politoed|91/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|140/197|[from] item: Sitrus Berry
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Scorching Sands|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Politoed|Weather Ball|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|12/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797937255
+|move|p1a: Garchomp|Dragon Claw|p2b: Politoed
+|-damage|p2b: Politoed|70/197
+|move|p1b: Charizard|Scorching Sands|p2b: Politoed
+|-damage|p2b: Politoed|19/197
+|move|p2b: Politoed|Hypnosis|p1a: Garchomp
+|-status|p1a: Garchomp|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797937257
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|cant|p1a: Garchomp|slp
+|move|p1b: Charizard|Scorching Sands|p2b: Politoed
+|-activate|p2b: Politoed|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797937261
+|cant|p1a: Garchomp|slp
+|move|p1b: Charizard|Scorching Sands|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|
+|win|Opponent
