@@ -2,6 +2,7 @@
 // Builds site/index.html: the engine's Reg M-D team ratings as one self-contained web page.
 // Reads results/tournament-pool.json, the team files, docs/TEAMS.md (real-world
 // evidence for our teams) and site/changelog.json. Re-run after every tournament.
+// `--artifact FILE` also writes a stand-alone copy for the claude.ai artifact.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -127,5 +128,20 @@ const data = {
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const tpl = fs.readFileSync(path.join(ROOT, 'site/template.html'), 'utf8');
-fs.writeFileSync(path.join(ROOT, 'site/index.html'), tpl.replace('/*DATA*/null', () => json));
+const page = tpl.replace('/*DATA*/null', () => json);
+fs.writeFileSync(path.join(ROOT, 'site/index.html'), page);
+// `--artifact FILE` also writes a copy that works away from the website: fonts
+// inlined, the site header (links and logo) removed.
+const at = process.argv.indexOf('--artifact');
+if (at > 0) {
+	const out = process.argv[at + 1];
+	if (!out) throw new Error('--artifact needs a file name');
+	const alone = page
+		.replace(/<header class="site-head"[\s\S]*?<\/header>\n?/, '')
+		.replace(/^\$\('site-head'\)\.hidden.*\n/m, '')
+		.replace(/url\("(\.\.\/[^"]+\.woff2)"\)/g, (_, f) => `url("data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'site', f)).toString('base64')}")`);
+	const left = alone.match(/(?:href|src)="\.\.\/[^"]*"|url\("\.\.[^"]*"|site-head'\)/);
+	if (left) throw new Error(`the stand-alone page still points at the website: ${left[0]}`);
+	fs.writeFileSync(out, alone);
+}
 console.log(`wrote site/index.html (${teams.length} teams, updated ${data.updated})`);
