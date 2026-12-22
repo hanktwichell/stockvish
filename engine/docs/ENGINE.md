@@ -1076,7 +1076,11 @@ See the log at the end of this file.
   ladder replies. What the match can't show: the opponent here is another engine with 11 teams, not the ladder.
   - **Spec**: `eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5:op:hb:tp`,
     models as in v1.3.1. The memory must be rebuilt with the current `opp_memory.js` (`op` and `hb` read what it adds).
-    Preview takes 8 s instead of 2.4; every other decision 2 s as before. **Waiting for the owner's yes, not frozen.**
+    Preview takes 8 s instead of 2.4; every other decision 2 s as before. **The owner said yes (Dec 22), the 8 s preview
+    included: it starts on the best six combos after v1.3.1's 1,600-game qualifier.** Code: 059d7bc3.
+  - The memory rebuild, tried on all 7,502 ladder games: 2 min 18 s, 3.4 MB, 4,414 of the 4,459 recent games kept have
+    their turn 1 and 2. It needs the ladder client's own files (opponent, side, result, log in one); the published
+    `ladder/games/*.json` have no log in them and give "0 games".
 - Dec 22, **the preview for v1.3.2 is settled: `pv=8000:t1=0.6/0.8:mw=0.9/4`.** A last run on 571 fresh previews, scored
   as before (what the opponent really brought, then played out):
   - 8 s with the turn-1 look and the weighted memory against v1.3.1's preview: +4.8 points [+1.5, +8.0]; with the 500
