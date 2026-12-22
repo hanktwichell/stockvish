@@ -1,0 +1,202 @@
+|t:|1797969827
+|gametype|doubles
+|player|p1|Opponent|265|1515
+|player|p2|Stockvishy|266|1597
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797969835
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1797969864
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Raichu|Fake Out|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|96/100
+|move|p1b: Staraptor|Close Combat|p2b: Staraptor
+|-damage|p2b: Staraptor|95/189
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|cant|p1a: Excadrill|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797969880
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Excadrill|High Horsepower|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|84/189|[from] Sandstorm
+|upkeep
+|
+|t:|1797969882
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797969900
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p1a: Excadrill|Rock Slide|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|196/207
+|-damage|p2b: Staraptor|16/189
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Excadrill
+|-damage|p1a: Excadrill|11/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|5/189|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797969919
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Kingambit|Iron Head|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|78/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ceruledge|141/150|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1797969931
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2b: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|46/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Ceruledge|132/150|[from] Sandstorm
+|-damage|p1a: Staraptor|40/100|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797969944
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1b: Tyranitar|Rock Slide|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Ceruledge|6/150
+|-damage|p2b: Kingambit|175/207
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|43/150|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Iron Head|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1797969945
+|switch|p1a: Gholdengo|Gholdengo, L50|78/100
+|turn|7
+|
+|t:|1797969958
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Tyranitar|Rock Slide|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|156/207
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|upkeep
+|
+|t:|1797969959
+|switch|p1a: Excadrill|Excadrill, L50, F|11/100
+|turn|8
+|
+|t:|1797969970
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2b: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|21/100
+|
+|upkeep
+|turn|9
+|
+|t:|1797969980
+|move|p1a: Excadrill|Protect||[still]
+|-fail|p1a: Excadrill
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Tyranitar|Rock Slide|p2b: Kingambit|[spread] p2a
+|-miss|p1b: Tyranitar|p2b: Kingambit
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|Stockvishy
