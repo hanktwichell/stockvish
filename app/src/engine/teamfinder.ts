@@ -24,6 +24,11 @@ export interface FinderOptions {
   quality?: 'fast' | 'normal' | 'deep';
   /** Species that must be on every team. */
   include?: string[];
+  /**
+   * Sets that must be on every team, exactly as given (your own Pokémon): the search fills the rest.
+   * A Pokémon named in both `keep` and `include` counts once, with the set in `keep`.
+   */
+  keep?: PokemonSet[];
   /** Species to leave out. */
   exclude?: string[];
   /**
@@ -97,6 +102,8 @@ export interface FinderResult {
   swaps?: Swap[];
   /** Item and attack changes worth trying, played the same way (testTeam() only). */
   tweaks?: Tweak[];
+  /** How many Pokémon were fixed in advance (`keep` + `include`): they come first on every team. */
+  locked?: number;
   /** The team the search was asked to beat (its species), when there was one. */
   target?: string[];
   games: number;
@@ -361,6 +368,27 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       entry: entry || { species: sp.name, usage: 0.001, abilities: [], items: [], spreads: [], moves: [], teras: [], teammates: [] }, mega: !!sp.isMega || !!(set.item && factory.dex.items.get(set.item).megaStone), restricted: isRestricted(factory.dex, sp.name), speed: 0 });
     mineIdx.push(pool.length - 1);
   }
+  // Your own sets that every team must keep, likewise. One pasted without moves gets its usual set.
+  const keepIdx: number[] = [];
+  for (const [k, given] of (opts.keep || []).entries()) {
+    const sp = factory.dex.species.get(given.species);
+    if (!sp.exists) throw new Error(`Unknown Pokémon: ${given.species}`);
+    const set = given.moves?.length ? given : factory.likelySet(sp.name, given.item ? { item: given.item } : {});
+    const entry = factory.entriesFor(sp.name)[0];
+    pool.push({ key: `keep:${k}`, species: given.species, base: factory.baseSpeciesOf(sp.name), set, usage: entry?.usage || 0.001,
+      entry: entry || { species: sp.name, usage: 0.001, abilities: [], items: [], spreads: [], moves: [], teras: [], teammates: [] }, mega: !!sp.isMega || !!(set.item && factory.dex.items.get(set.item).megaStone), restricted: isRestricted(factory.dex, sp.name), speed: 0 });
+    keepIdx.push(pool.length - 1);
+  }
+  const locked = [...keepIdx];
+  for (const i of includeIdx) if (!locked.some(j => dexNum(pool[j].species) === dexNum(pool[i].species))) locked.push(i);
+  if (locked.length > 6) throw new Error(`A team has six Pokémon; ${locked.length} are locked in.`);
+  if (locked.length && !legalTeam(pool, locked)) {
+    const names = locked.map(i => pool[i].species).join(', ');
+    const megas = locked.filter(i => pool[i].mega).length;
+    throw new Error(megas > 2 ? `The finder builds teams with at most two Mega Evolutions, and ${megas} of these have one: ${names}.`
+      : restrictedLimit !== null && locked.filter(i => pool[i].restricted).length > restrictedLimit ? `This regulation allows ${restrictedLimit} restricted Pokémon per team: ${names}.`
+        : `These can't be on one team (two of the same Pokémon): ${names}.`);
+  }
   const targetIdx: number[] = [];
   for (const [k, set] of (opts.target || []).entries()) {
     const sp = factory.dex.species.get(set.species);
@@ -405,31 +433,30 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   onProgress?.('Searching team combinations', 0.12);
   const n = pool.length;
   const beamSearch = (forced: number[], width: number): number[][] => {
-    let beam: number[][] = [];
-    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
-      if (!usable(a) || !usable(b)) continue;
-      const t = [a, b];
-      if (forced.length && !forced.some(x => t.includes(x))) continue;
-      if (!legalTeam(pool, t)) continue;
-      beam.push(t);
+    // Grown from the fixed members when there are any (they stay first), else from the best pairs.
+    let beam: number[][] = forced.length ? [forced] : [];
+    if (!forced.length) {
+      for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+        if (usable(a) && usable(b) && legalTeam(pool, [a, b])) beam.push([a, b]);
+      }
+      beam.sort((x, y) => fitness(y) - fitness(x));
+      beam = beam.slice(0, width * 2);
     }
-    beam.sort((x, y) => fitness(y) - fitness(x));
-    beam = beam.slice(0, width * 2);
-    for (let size = 3; size <= 6; size++) {
+    for (let size = beam[0].length + 1; size <= 6; size++) {
       const next = new Map<string, number[]>();
       for (const t of beam) {
         for (let j = 0; j < n; j++) {
           if (t.includes(j) || !usable(j)) continue;
           const nt = [...t, j];
           if (!legalTeam(pool, nt)) continue;
-          if (forced.filter(x => !nt.includes(x)).length > 6 - nt.length) continue;
           next.set([...nt].sort((a, b) => a - b).join(','), nt);
         }
       }
       beam = [...next.values()].sort((a, b) => fitness(b) - fitness(a)).slice(0, width);
     }
-    // Local search: single swaps (forced members stay).
-    return beam.map(t => {
+    // Local search: single swaps (forced members stay). With few free places every climb ends on the
+    // same team, so the beam itself is kept too.
+    const climbed = beam.map(t => {
       let best = t, bestF = fitness(t);
       for (let pass = 0; pass < 2; pass++) {
         for (let k = 0; k < 6; k++) {
@@ -445,16 +472,18 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       }
       return best;
     });
+    return forced.length > 1 ? [...climbed, ...beam] : climbed;
   };
   const testing = mineIdx.length > 0;
-  const anchors = testing ? [] : includeIdx.length ? [includeIdx] : [[] as number[], ...pool.map((_, i) => [i]).slice(0, Q.top * 2)];
+  // With fixed members: the best completions, then ones built on each popular partner, for variety.
+  const partners = pool.map((_, i) => i).filter(i => usable(i) && !locked.includes(i) && legalTeam(pool, [...locked, i])).slice(0, Q.top * 2);
+  const anchors = testing ? [] : [locked, ...(locked.length < 6 ? partners.map(i => [...locked, i]) : [])];
   const found = new Map<string, number[]>();
   anchors.forEach((anchor, k) => {
-    for (const t of beamSearch(anchor, includeIdx.length ? Q.beam * 2 : Q.beam)) found.set([...t].sort((a, b) => a - b).join(','), t);
+    for (const t of beamSearch(anchor, locked.length && anchor === locked ? Q.beam * 2 : Q.beam)) found.set([...t].sort((a, b) => a - b).join(','), t);
     onProgress?.('Searching team combinations', 0.12 + 0.26 * (k + 1) / anchors.length);
   });
   const teams = [...found.values()].sort((a, b) => fitness(b) - fitness(a));
-  // Keep the finalists diverse: no two teams sharing 5 of 6 members.
   // Testing a team: also try the three best single swaps by fitness (different newcomers, at most
   // two per slot), so the result can say what to change, not just what's wrong.
   const swapPlans: { k: number; j: number; team: number[] }[] = [];
@@ -539,8 +568,11 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     }
   }
   const finalists: number[][] = testing ? [mineIdx, ...swapPlans.map(x => x.team), ...tweakPlans.map(x => x.team)] : [];
+  // Keep the finalists diverse: no two share 4 of 6 members, or that share of the places left to fill.
+  const free = 6 - locked.length;
+  const tooMany = Math.max(1, Math.ceil(free * 0.6));
   for (const t of testing ? [] : teams) {
-    if (finalists.some(f => f.filter(x => t.includes(x)).length >= 4)) continue;
+    if (finalists.some(f => f.filter(x => t.includes(x) && !locked.includes(x)).length >= tooMany && free > 0)) continue;
     finalists.push(t);
     if (finalists.length >= Q.top) break;
   }
@@ -646,6 +678,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     meta: meta.map(o => o.map(i => pool[i].species)),
     metaSource,
     ...(testing ? { threats, swaps, tweaks } : {}),
+    ...(locked.length ? { locked: locked.length } : {}),
     ...(aiming ? { target: targetIdx.map(i => pool[i].species) } : {}),
     games: items.length,
     ms: Date.now() - t0,
@@ -681,7 +714,8 @@ function fixItems(factory: SetFactory, pool: PoolMon[], team: number[]): Pokemon
   return team.map(i => {
     let set = pool[i].set;
     const id = toID(set.item);
-    if (id && used.has(id)) set = factory.likelySet(pool[i].species, {}, used);
+    // Your own sets stay as they are: they come first, so the newcomers give way.
+    if (id && used.has(id) && !pool[i].key.startsWith('keep:')) set = factory.likelySet(pool[i].species, {}, used);
     if (set.item) used.add(toID(set.item));
     return { ...set, name: set.species };
   });
