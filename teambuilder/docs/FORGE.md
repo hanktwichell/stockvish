@@ -375,7 +375,9 @@ Finals (fresh seeds, the same games for every team in a column):
 | **With the change** | **63.8** | **70.7** | **62.5** | **60.0** | **64.5** | **60.0** |
 | Team A-Volcarona | 58.2 | 60.3 | 54.5 | 49.0 | 56.0 | 57.5 |
 
-- **The gain is about 4 points on the ladder field** (+4.0 ± 2.8 and +3.4 ± 3.8) **and about 10 on the held-out tournament lists** (+10.6 ± 2.3 over the four columns). The confirm's 10 points helped choose the change, so they flatter it.
+- **In these finals the gain is about 4 points on the ladder field** (+4.0 ± 2.8 and +3.4 ± 3.8) **and about 10 on the held-out tournament lists** (+10.6 ± 2.3 over the four columns). The confirm's 10 points helped choose the change, so they flatter it.
+- **Fake Out does the work; the item hardly matters.** On another 698 fresh games per team at full strength on the ladder field (`results/engine/team-a-fakeout-strong.md`, seed 8701): White Herb and Fake Out 66.5 ± 1.7, Life Orb and Fake Out 66.0 ± 1.7, Team A 58.6 ± 1.8. We keep White Herb, the version with the held-out results.
+- **All fresh ladder-field games after the choice together** (+4.0, +3.4 and +7.9): +5.6 ± 1.7.
 - **Real matches between people hardly tell the two apart:** 49.2 ± 2.6 for the new version, 48.4 ± 2.4 for Team A (`scripts/match-model.py`). It stays a ladder team. White Herb with these four moves is the most common Sneasler set of all at tournaments (429 of 1,556 White Herb Sneasler).
 - **Known clash:** Psychic Terrain from our own Indeedee-F stops Fake Out against targets on the ground.
 - **The budget ran out before round 2**, so further changes on top of this one have not been tried.
